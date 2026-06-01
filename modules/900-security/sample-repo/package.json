@@ -1,0 +1,20 @@
+{
+  "name": "starassist-mcp-layer",
+  "version": "0.1.0",
+  "description": "StarAssist MCP tool layer — JIRA read/write tools and SharePoint RAG ingestion",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "lint": "eslint src/**/*.ts"
+  },
+  "dependencies": {
+    "@langchain/core": "^0.3.0",
+    "@langchain/openai": "^0.3.0",
+    "@microsoft/microsoft-graph-client": "^3.0.7",
+    "axios": "^1.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.4.0"
+  }
+}

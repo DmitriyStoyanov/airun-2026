@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="760" height="310" fill="#fafafa" rx="8"/>
+  <text x="380" y="22" text-anchor="middle" font-weight="700" fill="#333" font-size="14">Lineage and Governance — Impact Before You Touch Anything</text>
+
+  <!-- Top: Lineage graph -->
+  <!-- Source A -->
+  <rect x="20" y="40" width="110" height="36" fill="#f5e6d3" stroke="#c9956a" stroke-width="1.5" rx="5"/>
+  <text x="75" y="63" text-anchor="middle" fill="#7a4a1e" font-size="11" font-weight="600">Source A</text>
+
+  <!-- Source B -->
+  <rect x="20" y="100" width="110" height="36" fill="#f5e6d3" stroke="#c9956a" stroke-width="1.5" rx="5"/>
+  <text x="75" y="123" text-anchor="middle" fill="#7a4a1e" font-size="11" font-weight="600">Source B</text>
+
+  <!-- Bronze -->
+  <rect x="175" y="64" width="110" height="36" fill="#e8e8e8" stroke="#888" stroke-width="1.5" rx="5"/>
+  <text x="230" y="87" text-anchor="middle" fill="#333" font-size="11" font-weight="600">bronze_orders</text>
+
+  <!-- Silver -->
+  <rect x="330" y="64" width="110" height="36" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5" rx="5"/>
+  <text x="385" y="87" text-anchor="middle" fill="#1d5f8a" font-size="11" font-weight="600">silver_sales</text>
+
+  <!-- Gold KPI -->
+  <rect x="488" y="42" width="115" height="36" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.5" rx="5"/>
+  <text x="545" y="65" text-anchor="middle" fill="#1e6b2a" font-size="11" font-weight="600">gold_kpi</text>
+
+  <!-- Gold Dim -->
+  <rect x="488" y="98" width="115" height="36" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.5" rx="5"/>
+  <text x="545" y="121" text-anchor="middle" fill="#1e6b2a" font-size="11" font-weight="600">gold_dim</text>
+
+  <!-- Dashboard -->
+  <rect x="648" y="64" width="96" height="36" fill="#ede0f5" stroke="#8b5db8" stroke-width="1.5" rx="5"/>
+  <text x="696" y="87" text-anchor="middle" fill="#55237d" font-size="11" font-weight="600">Dashboard</text>
+
+  <!-- Arrows -->
+  <line x1="130" y1="58" x2="173" y2="76" stroke="#c9956a" stroke-width="1.5" marker-end="url(#lg1)"/>
+  <line x1="130" y1="118" x2="173" y2="90" stroke="#c9956a" stroke-width="1.5" marker-end="url(#lg1)"/>
+  <line x1="285" y1="82" x2="328" y2="82" stroke="#888" stroke-width="1.5" marker-end="url(#lg1)"/>
+  <line x1="440" y1="76" x2="486" y2="60" stroke="#5b9ec9" stroke-width="1.5" marker-end="url(#lg1)"/>
+  <line x1="440" y1="88" x2="486" y2="116" stroke="#5b9ec9" stroke-width="1.5" marker-end="url(#lg1)"/>
+  <line x1="603" y1="66" x2="646" y2="75" stroke="#4a9e58" stroke-width="1.5" marker-end="url(#lg1)"/>
+  <line x1="603" y1="116" x2="646" y2="92" stroke="#4a9e58" stroke-width="1.5" marker-end="url(#lg1)"/>
+
+  <!-- Impact analysis callout: rename silver_sales.amount -->
+  <rect x="20" y="155" width="720" height="50" fill="#fff8e6" stroke="#c9956a" stroke-width="1" rx="5"/>
+  <text x="380" y="174" text-anchor="middle" font-weight="600" fill="#7a4a1e" font-size="12">Impact analysis before renaming silver_sales.amount → silver_sales.net_amount</text>
+  <text x="380" y="193" text-anchor="middle" fill="#7a4a1e" font-size="11">Upstream: Source A (raw amount field) → no change needed in bronze</text>
+  <text x="380" y="207" text-anchor="middle" fill="#7a4a1e" font-size="11">Downstream: gold_kpi (SUM(amount) breaks) · gold_dim (joins ok) · Dashboard (formula breaks) — 3 consumers to notify</text>
+
+  <!-- Change management workflow -->
+  <text x="380" y="232" text-anchor="middle" font-weight="600" fill="#333" font-size="12">Schema Change Management Workflow</text>
+
+  <!-- Step boxes -->
+  <rect x="20" y="242" width="118" height="52" fill="#e8e8e8" stroke="#888" stroke-width="1" rx="4"/>
+  <text x="79" y="262" text-anchor="middle" fill="#333" font-size="10" font-weight="600">1. Identify</text>
+  <text x="79" y="276" text-anchor="middle" fill="#555" font-size="10">all consumers</text>
+  <text x="79" y="288" text-anchor="middle" fill="#555" font-size="10">from lineage</text>
+
+  <line x1="138" y1="268" x2="158" y2="268" stroke="#888" stroke-width="1.5" marker-end="url(#lg2)"/>
+
+  <rect x="160" y="242" width="118" height="52" fill="#fde8e8" stroke="#c94a4a" stroke-width="1" rx="4"/>
+  <text x="219" y="262" text-anchor="middle" fill="#8a1d1d" font-size="10" font-weight="600">2. Classify</text>
+  <text x="219" y="276" text-anchor="middle" fill="#8a1d1d" font-size="10">additive or</text>
+  <text x="219" y="288" text-anchor="middle" fill="#8a1d1d" font-size="10">breaking change</text>
+
+  <line x1="278" y1="268" x2="298" y2="268" stroke="#888" stroke-width="1.5" marker-end="url(#lg2)"/>
+
+  <rect x="300" y="242" width="118" height="52" fill="#fff8e6" stroke="#c9956a" stroke-width="1" rx="4"/>
+  <text x="359" y="262" text-anchor="middle" fill="#7a4a1e" font-size="10" font-weight="600">3. Notify</text>
+  <text x="359" y="276" text-anchor="middle" fill="#7a4a1e" font-size="10">consumers +</text>
+  <text x="359" y="288" text-anchor="middle" fill="#7a4a1e" font-size="10">migration guide</text>
+
+  <line x1="418" y1="268" x2="438" y2="268" stroke="#888" stroke-width="1.5" marker-end="url(#lg2)"/>
+
+  <rect x="440" y="242" width="118" height="52" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1" rx="4"/>
+  <text x="499" y="262" text-anchor="middle" fill="#1d5f8a" font-size="10" font-weight="600">4. Deploy v2</text>
+  <text x="499" y="276" text-anchor="middle" fill="#1d5f8a" font-size="10">alongside v1</text>
+  <text x="499" y="288" text-anchor="middle" fill="#1d5f8a" font-size="10">(deprecation window)</text>
+
+  <line x1="558" y1="268" x2="578" y2="268" stroke="#888" stroke-width="1.5" marker-end="url(#lg2)"/>
+
+  <rect x="580" y="242" width="150" height="52" fill="#d4edd8" stroke="#4a9e58" stroke-width="1" rx="4"/>
+  <text x="655" y="262" text-anchor="middle" fill="#1e6b2a" font-size="10" font-weight="600">5. Retire v1</text>
+  <text x="655" y="276" text-anchor="middle" fill="#1e6b2a" font-size="10">after deadline</text>
+  <text x="655" y="288" text-anchor="middle" fill="#1e6b2a" font-size="10">(≥2 release cycles)</text>
+
+  <defs>
+    <marker id="lg1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#888"/></marker>
+    <marker id="lg2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#888"/></marker>
+  </defs>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="680" height="300" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="340" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Decision types by reversibility and impact</text>
+
+  <!-- Axis labels -->
+  <text x="340" y="48" text-anchor="middle" font-size="11" fill="#888">← Low impact                    High impact →</text>
+  <text x="18" y="164" text-anchor="middle" font-size="11" fill="#888" transform="rotate(-90 18 164)">Irreversible (1-way) ↑     ↓ Reversible (2-way)</text>
+
+  <!-- Grid: 2x2 -->
+  <!-- Top-left: Irreversible + Low Impact -->
+  <rect x="60" y="60" width="280" height="100" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="200" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">Irreversible + Low impact</text>
+  <text x="76" y="100" font-size="10" fill="#444">▸ Naming, URL structure</text>
+  <text x="76" y="116" font-size="10" fill="#666">Who: PM + stakeholder</text>
+  <text x="76" y="132" font-size="10" fill="#666">How: Brief consult, document rationale</text>
+  <text x="76" y="150" font-size="10" fill="#888">Speed: moderate</text>
+
+  <!-- Top-right: Irreversible + High Impact -->
+  <rect x="356" y="60" width="286" height="100" fill="#fde8e8" stroke="#c94a4a" rx="4"/>
+  <text x="499" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="#8a1d1d">Irreversible + High impact</text>
+  <text x="372" y="100" font-size="10" fill="#444">▸ Architecture, pricing, data model</text>
+  <text x="372" y="116" font-size="10" fill="#666">Who: PM + Architecture + Delivery</text>
+  <text x="372" y="132" font-size="10" fill="#666">How: Full structured debate, ADR-equiv</text>
+  <text x="372" y="150" font-size="10" fill="#888">Speed: slow down, demand evidence</text>
+
+  <!-- Bottom-left: Reversible + Low Impact -->
+  <rect x="60" y="174" width="280" height="100" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="200" y="194" text-anchor="middle" font-size="11" font-weight="600" fill="#1e6b2a">Reversible + Low impact</text>
+  <text x="76" y="214" font-size="10" fill="#444">▸ UX copy, minor scope</text>
+  <text x="76" y="230" font-size="10" fill="#666">Who: PM alone</text>
+  <text x="76" y="246" font-size="10" fill="#666">How: Decide fast — default bias</text>
+  <text x="76" y="264" font-size="10" fill="#888">Speed: immediate</text>
+
+  <!-- Bottom-right: Reversible + High Impact -->
+  <rect x="356" y="174" width="286" height="100" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="499" y="194" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Reversible + High impact</text>
+  <text x="372" y="214" font-size="10" fill="#444">▸ Feature scope, release timing</text>
+  <text x="372" y="230" font-size="10" fill="#666">Who: PM + trio input</text>
+  <text x="372" y="246" font-size="10" fill="#666">How: 1-page writeup, 24h async review</text>
+  <text x="372" y="264" font-size="10" fill="#888">Speed: within 1–2 days</text>
+
+  <!-- Footer -->
+  <text x="340" y="290" text-anchor="middle" font-size="10" fill="#888">2-way doors: decide fast. 1-way doors: slow down and demand more evidence (Bezos).</text>
+</svg>

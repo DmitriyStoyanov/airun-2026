@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 232" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="800" height="232" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="nfr-arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+
+  <text x="400" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The NFR enforcement chain — a budget without enforcement is a wish</text>
+
+  <!-- Box 1 -->
+  <rect x="20" y="58" width="220" height="72" fill="#d8eaf6" stroke="#5b9ec9" rx="6"/>
+  <text x="130" y="90" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">Written budget</text>
+  <text x="130" y="112" text-anchor="middle" font-size="10" fill="#333">the number + units</text>
+
+  <!-- Box 2 -->
+  <rect x="290" y="58" width="220" height="72" fill="#d8eaf6" stroke="#5b9ec9" rx="6"/>
+  <text x="400" y="90" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">Automated check</text>
+  <text x="400" y="112" text-anchor="middle" font-size="10" fill="#333">(fitness function)</text>
+
+  <!-- Box 3 -->
+  <rect x="560" y="58" width="220" height="72" fill="#d8eaf6" stroke="#5b9ec9" rx="6"/>
+  <text x="670" y="90" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">CI gate / runtime alert</text>
+  <text x="670" y="112" text-anchor="middle" font-size="10" fill="#333">blocks the PR · pages on-call</text>
+
+  <!-- arrows -->
+  <line x1="240" y1="94" x2="288" y2="94" stroke="#999" stroke-width="1.5" marker-end="url(#nfr-arrow)"/>
+  <line x1="510" y1="94" x2="558" y2="94" stroke="#999" stroke-width="1.5" marker-end="url(#nfr-arrow)"/>
+
+  <!-- Worked example -->
+  <text x="400" y="150" text-anchor="middle" font-size="10" fill="#888">Worked example — a latency budget</text>
+  <rect x="20" y="156" width="220" height="28" fill="#eef5fc" stroke="#cde1f0" rx="3"/>
+  <text x="130" y="174" text-anchor="middle" font-size="10" fill="#1d5f8a">p95 &lt; 3 s</text>
+  <rect x="290" y="156" width="220" height="28" fill="#eef5fc" stroke="#cde1f0" rx="3"/>
+  <text x="400" y="174" text-anchor="middle" font-size="10" fill="#1d5f8a">load test runs on every PR</text>
+  <rect x="560" y="156" width="220" height="28" fill="#eef5fc" stroke="#cde1f0" rx="3"/>
+  <text x="670" y="174" text-anchor="middle" font-size="10" fill="#1d5f8a">PR blocked if latency &gt; 3 s</text>
+
+  <!-- Warning -->
+  <rect x="20" y="194" width="760" height="26" fill="#fde8e8" stroke="#c94a4a" rx="4"/>
+  <text x="400" y="211" text-anchor="middle" font-size="11" fill="#8a1d1d">If any link is missing — no check, or a check with no gate — the budget is fiction.</text>
+</svg>

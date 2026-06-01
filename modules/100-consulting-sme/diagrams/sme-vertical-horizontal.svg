@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 326" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="680" height="326" fill="#fafafa" rx="8"/>
+  <text x="340" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Two SME types that don't substitute for each other</text>
+
+  <!-- Vertical header -->
+  <rect x="20" y="44" width="310" height="32" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="175" y="65" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5f8a">Vertical SME — knows an industry</text>
+
+  <!-- Horizontal header -->
+  <rect x="350" y="44" width="310" height="32" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="505" y="65" text-anchor="middle" font-size="13" font-weight="600" fill="#7a4a1e">Horizontal SME — knows a discipline</text>
+
+  <!-- Vertical items -->
+  <text x="36" y="104" fill="#333">▸ Banking · pharma · retail · telco</text>
+  <text x="36" y="128" fill="#333">▸ Industry value drivers</text>
+  <text x="36" y="152" fill="#333">▸ Regulatory context &amp; operating reality</text>
+  <text x="36" y="176" fill="#333">▸ Knows why 97% model accuracy can fail</text>
+
+  <!-- Horizontal items -->
+  <text x="366" y="104" fill="#333">▸ HR · legal · finance · supply chain</text>
+  <text x="366" y="128" fill="#333">▸ A discipline that recurs across industries</text>
+  <text x="366" y="152" fill="#333">▸ Patterns that repeat across verticals</text>
+
+  <!-- divider -->
+  <line x1="340" y1="44" x2="340" y2="206" stroke="#ccc" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- failure modes -->
+  <text x="340" y="236" text-anchor="middle" font-size="10" fill="#888">Vertical-only → domain-accurate but technically unsafe   ·   Horizontal-only → technically clean, wrong problem</text>
+
+  <!-- bottom strip -->
+  <rect x="20" y="290" width="640" height="22" fill="#f0f0f0" rx="3"/>
+  <text x="340" y="305" text-anchor="middle" font-size="10" fill="#666">When a brief names only one type consulted, that is the missing input — the highest-risk briefs get both</text>
+</svg>

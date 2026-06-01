@@ -1,0 +1,60 @@
+<svg viewBox="0 0 960 380" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif">
+  <rect width="960" height="380" fill="#f8f9fa" rx="10"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="960" height="46" rx="10" fill="#1a1a2e"/>
+  <rect x="0" y="34" width="960" height="12" fill="#1a1a2e"/>
+  <text x="480" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" letter-spacing="0.3">Post-release support — tier the stream, escalate only what needs code</text>
+
+  <defs>
+    <marker id="up" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 Z" fill="#e67e22"/>
+    </marker>
+    <marker id="loop" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 Z" fill="#2e7d32"/>
+    </marker>
+  </defs>
+
+  <!-- ticket source -->
+  <rect x="24" y="150" width="120" height="64" rx="8" fill="#fdf2f2" stroke="#e74c3c"/>
+  <text x="84" y="178" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c0392b">Customer</text>
+  <text x="84" y="196" text-anchor="middle" font-size="10" fill="#922b21">ticket / incident</text>
+
+  <!-- L1 -->
+  <rect x="180" y="150" width="150" height="64" rx="8" fill="#e8f5e9" stroke="#2e7d32"/>
+  <text x="255" y="174" text-anchor="middle" font-size="12" font-weight="700" fill="#1b5e20">L1 · first line</text>
+  <text x="255" y="192" text-anchor="middle" font-size="9.5" fill="#2e7d32">follows the playbook;</text>
+  <text x="255" y="205" text-anchor="middle" font-size="9.5" fill="#2e7d32">resolves the known cases</text>
+
+  <!-- L1.5 -->
+  <rect x="358" y="150" width="150" height="64" rx="8" fill="#f1f8e9" stroke="#558b2f"/>
+  <text x="433" y="174" text-anchor="middle" font-size="12" font-weight="700" fill="#33691e">L1.5 · enriched</text>
+  <text x="433" y="192" text-anchor="middle" font-size="9.5" fill="#558b2f">runs deeper diagnostics</text>
+  <text x="433" y="205" text-anchor="middle" font-size="9.5" fill="#558b2f">before escalating</text>
+
+  <!-- L2 -->
+  <rect x="536" y="150" width="150" height="64" rx="8" fill="#fff8e1" stroke="#f39c12"/>
+  <text x="611" y="174" text-anchor="middle" font-size="12" font-weight="700" fill="#b9770e">L2 · application</text>
+  <text x="611" y="192" text-anchor="middle" font-size="9.5" fill="#b9770e">reads logs, reproduces,</text>
+  <text x="611" y="205" text-anchor="middle" font-size="9.5" fill="#b9770e">applies a documented fix</text>
+
+  <!-- L3 -->
+  <rect x="714" y="150" width="150" height="64" rx="8" fill="#fdf2f2" stroke="#c0392b"/>
+  <text x="789" y="174" text-anchor="middle" font-size="12" font-weight="700" fill="#c0392b">L3 · engineering</text>
+  <text x="789" y="192" text-anchor="middle" font-size="9.5" fill="#922b21">changes the code or</text>
+  <text x="789" y="205" text-anchor="middle" font-size="9.5" fill="#922b21">platform — most expensive</text>
+
+  <!-- escalate arrows -->
+  <line x1="144" y1="182" x2="178" y2="182" stroke="#e67e22" stroke-width="2" marker-end="url(#up)"/>
+  <line x1="330" y1="182" x2="356" y2="182" stroke="#e67e22" stroke-width="2" marker-end="url(#up)"/>
+  <line x1="508" y1="182" x2="534" y2="182" stroke="#e67e22" stroke-width="2" marker-end="url(#up)"/>
+  <line x1="686" y1="182" x2="712" y2="182" stroke="#e67e22" stroke-width="2" marker-end="url(#up)"/>
+  <text x="500" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e67e22">escalate only what the tier below cannot resolve →</text>
+
+  <!-- operational improvement loop: L3 back down to playbooks -->
+  <path d="M789 214 C 789 300, 255 300, 255 216" fill="none" stroke="#2e7d32" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#loop)"/>
+  <text x="522" y="296" text-anchor="middle" font-size="11" font-weight="700" fill="#2e7d32">Operational-improvement loop — each fix becomes a new playbook / automation / alert</text>
+
+  <!-- caption -->
+  <text x="480" y="356" text-anchor="middle" font-size="10.5" fill="#555">Hypercare watches closely right after a launch and feeds what it learns straight into the L1 playbook.</text>
+</svg>

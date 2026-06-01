@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 340" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="740" height="340" fill="#fafafa" rx="8"/>
+  <text x="370" y="24" text-anchor="middle" font-weight="700" fill="#333" font-size="14">Human-Owned Decisions — AI Drafts, Human Signs Off</text>
+
+  <!-- Header row -->
+  <rect x="16" y="36" width="220" height="28" fill="#555" rx="3"/>
+  <text x="126" y="55" text-anchor="middle" fill="#fff" font-weight="600" font-size="12">Decision</text>
+  <rect x="242" y="36" width="180" height="28" fill="#555" rx="3"/>
+  <text x="332" y="55" text-anchor="middle" fill="#fff" font-weight="600" font-size="12">Who Owns It</text>
+  <rect x="428" y="36" width="296" height="28" fill="#555" rx="3"/>
+  <text x="576" y="55" text-anchor="middle" fill="#fff" font-weight="600" font-size="12">Why AI Cannot Decide</text>
+
+  <!-- Row 1 -->
+  <rect x="16" y="68" width="220" height="38" fill="#fde8e8" stroke="#c94a4a" stroke-width="1" rx="2"/>
+  <text x="126" y="83" text-anchor="middle" fill="#8a1d1d" font-size="11" font-weight="600">Data Classification</text>
+  <text x="126" y="98" text-anchor="middle" fill="#8a1d1d" font-size="10">(PII · sensitive · regulated)</text>
+  <rect x="242" y="68" width="180" height="38" fill="#fde8e8" stroke="#c94a4a" stroke-width="1" rx="2"/>
+  <text x="332" y="83" text-anchor="middle" fill="#8a1d1d" font-size="11">Data governance lead</text>
+  <text x="332" y="98" text-anchor="middle" fill="#8a1d1d" font-size="11">+ legal</text>
+  <rect x="428" y="68" width="296" height="38" fill="#fde8e8" stroke="#c94a4a" stroke-width="1" rx="2"/>
+  <text x="576" y="83" text-anchor="middle" fill="#8a1d1d" font-size="11">Legal liability and compliance</text>
+  <text x="576" y="98" text-anchor="middle" fill="#8a1d1d" font-size="11">obligations vary by jurisdiction</text>
+
+  <!-- Row 2 -->
+  <rect x="16" y="110" width="220" height="38" fill="#fff8e6" stroke="#c9956a" stroke-width="1" rx="2"/>
+  <text x="126" y="125" text-anchor="middle" fill="#7a4a1e" font-size="11" font-weight="600">Retention Decisions</text>
+  <text x="126" y="140" text-anchor="middle" fill="#7a4a1e" font-size="10">(how long to keep data)</text>
+  <rect x="242" y="110" width="180" height="38" fill="#fff8e6" stroke="#c9956a" stroke-width="1" rx="2"/>
+  <text x="332" y="125" text-anchor="middle" fill="#7a4a1e" font-size="11">Legal + data owner</text>
+  <text x="332" y="140" text-anchor="middle" fill="#7a4a1e" font-size="10"> </text>
+  <rect x="428" y="110" width="296" height="38" fill="#fff8e6" stroke="#c9956a" stroke-width="1" rx="2"/>
+  <text x="576" y="125" text-anchor="middle" fill="#7a4a1e" font-size="11">Regulatory requirements vary</text>
+  <text x="576" y="140" text-anchor="middle" fill="#7a4a1e" font-size="11">by jurisdiction and data type</text>
+
+  <!-- Row 3 -->
+  <rect x="16" y="152" width="220" height="38" fill="#ede0f5" stroke="#8b5db8" stroke-width="1" rx="2"/>
+  <text x="126" y="167" text-anchor="middle" fill="#55237d" font-size="11" font-weight="600">Schema Commitments</text>
+  <text x="126" y="182" text-anchor="middle" fill="#55237d" font-size="10">(breaking-change approval)</text>
+  <rect x="242" y="152" width="180" height="38" fill="#ede0f5" stroke="#8b5db8" stroke-width="1" rx="2"/>
+  <text x="332" y="167" text-anchor="middle" fill="#55237d" font-size="11">Data product owner</text>
+  <text x="332" y="182" text-anchor="middle" fill="#55237d" font-size="10"> </text>
+  <rect x="428" y="152" width="296" height="38" fill="#ede0f5" stroke="#8b5db8" stroke-width="1" rx="2"/>
+  <text x="576" y="167" text-anchor="middle" fill="#55237d" font-size="11">Downstream impact spans</text>
+  <text x="576" y="182" text-anchor="middle" fill="#55237d" font-size="11">organizational boundaries</text>
+
+  <!-- Row 4 -->
+  <rect x="16" y="194" width="220" height="38" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1" rx="2"/>
+  <text x="126" y="209" text-anchor="middle" fill="#1d5f8a" font-size="11" font-weight="600">Source-of-Truth Designation</text>
+  <text x="126" y="224" text-anchor="middle" fill="#1d5f8a" font-size="10">(which system wins)</text>
+  <rect x="242" y="194" width="180" height="38" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1" rx="2"/>
+  <text x="332" y="209" text-anchor="middle" fill="#1d5f8a" font-size="11">Business domain owner</text>
+  <text x="332" y="224" text-anchor="middle" fill="#1d5f8a" font-size="10"> </text>
+  <rect x="428" y="194" width="296" height="38" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1" rx="2"/>
+  <text x="576" y="209" text-anchor="middle" fill="#1d5f8a" font-size="11">Requires org authority when</text>
+  <text x="576" y="224" text-anchor="middle" fill="#1d5f8a" font-size="11">two systems disagree</text>
+
+  <!-- Row 5 -->
+  <rect x="16" y="236" width="220" height="38" fill="#d4edd8" stroke="#4a9e58" stroke-width="1" rx="2"/>
+  <text x="126" y="251" text-anchor="middle" fill="#1e6b2a" font-size="11" font-weight="600">Access Control Decisions</text>
+  <text x="126" y="266" text-anchor="middle" fill="#1e6b2a" font-size="10">(who sees what data)</text>
+  <rect x="242" y="236" width="180" height="38" fill="#d4edd8" stroke="#4a9e58" stroke-width="1" rx="2"/>
+  <text x="332" y="251" text-anchor="middle" fill="#1e6b2a" font-size="11">Data owner + security</text>
+  <text x="332" y="266" text-anchor="middle" fill="#1e6b2a" font-size="10"> </text>
+  <rect x="428" y="236" width="296" height="38" fill="#d4edd8" stroke="#4a9e58" stroke-width="1" rx="2"/>
+  <text x="576" y="251" text-anchor="middle" fill="#1e6b2a" font-size="11">HR and legal implications</text>
+  <text x="576" y="266" text-anchor="middle" fill="#1e6b2a" font-size="11">beyond technical rules</text>
+
+  <!-- Row 6 -->
+  <rect x="16" y="278" width="220" height="38" fill="#e8f0fe" stroke="#5b7ec9" stroke-width="1" rx="2"/>
+  <text x="126" y="293" text-anchor="middle" fill="#1d3f8a" font-size="11" font-weight="600">Metric Definition Sign-off</text>
+  <text x="126" y="308" text-anchor="middle" fill="#1d3f8a" font-size="10">("Revenue" ≠ one formula)</text>
+  <rect x="242" y="278" width="180" height="38" fill="#e8f0fe" stroke="#5b7ec9" stroke-width="1" rx="2"/>
+  <text x="332" y="293" text-anchor="middle" fill="#1d3f8a" font-size="11">Business stakeholder</text>
+  <text x="332" y="308" text-anchor="middle" fill="#1d3f8a" font-size="10"> </text>
+  <rect x="428" y="278" width="296" height="38" fill="#e8f0fe" stroke="#5b7ec9" stroke-width="1" rx="2"/>
+  <text x="576" y="293" text-anchor="middle" fill="#1d3f8a" font-size="11">Means different things in</text>
+  <text x="576" y="308" text-anchor="middle" fill="#1d3f8a" font-size="11">different business units</text>
+
+  <!-- Bottom note -->
+  <text x="370" y="330" text-anchor="middle" fill="#888" font-size="10">Pattern: AI drafts proposal → human reviews → named human signs off with name + date in artefact</text>
+</svg>

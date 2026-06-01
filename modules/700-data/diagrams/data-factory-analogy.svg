@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 160" font-family="system-ui,sans-serif" font-size="13">
+  <!-- Background -->
+  <rect width="820" height="160" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="410" y="24" text-anchor="middle" font-weight="600" fill="#333" font-size="14">The Data Factory: Raw Data → Pipeline → Metrics → Decision</text>
+
+  <!-- Raw Data box -->
+  <rect x="20" y="40" width="160" height="80" fill="#f5e6d3" stroke="#c9956a" stroke-width="1.5" rx="6"/>
+  <text x="100" y="72" text-anchor="middle" font-weight="600" fill="#7a4a1e" font-size="13">Raw Data</text>
+  <text x="100" y="90" text-anchor="middle" fill="#7a4a1e" font-size="11">Orders, events,</text>
+  <text x="100" y="105" text-anchor="middle" fill="#7a4a1e" font-size="11">logs, sensor data</text>
+
+  <!-- Arrow 1 -->
+  <line x1="180" y1="80" x2="240" y2="80" stroke="#888" stroke-width="1.5" marker-end="url(#arr)"/>
+  <!-- Pipeline gear box -->
+  <rect x="240" y="40" width="170" height="80" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5" rx="6"/>
+  <text x="325" y="68" text-anchor="middle" font-weight="600" fill="#1d5f8a" font-size="13">Data Pipeline</text>
+  <text x="325" y="86" text-anchor="middle" fill="#1d5f8a" font-size="11">Bronze → Silver → Gold</text>
+  <text x="325" y="101" text-anchor="middle" fill="#1d5f8a" font-size="11">clean · validate · model</text>
+
+  <!-- Arrow 2 -->
+  <line x1="410" y1="80" x2="470" y2="80" stroke="#888" stroke-width="1.5" marker-end="url(#arr)"/>
+  <!-- Metrics box -->
+  <rect x="470" y="40" width="170" height="80" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.5" rx="6"/>
+  <text x="555" y="68" text-anchor="middle" font-weight="600" fill="#1e6b2a" font-size="13">Business Metrics</text>
+  <text x="555" y="86" text-anchor="middle" fill="#1e6b2a" font-size="11">Dashboards, KPIs,</text>
+  <text x="555" y="101" text-anchor="middle" fill="#1e6b2a" font-size="11">APIs, ML features</text>
+
+  <!-- Arrow 3 -->
+  <line x1="640" y1="80" x2="700" y2="80" stroke="#888" stroke-width="1.5" marker-end="url(#arr)"/>
+  <!-- Decision box -->
+  <rect x="700" y="40" width="100" height="80" fill="#ede0f5" stroke="#8b5db8" stroke-width="1.5" rx="6"/>
+  <text x="750" y="74" text-anchor="middle" font-weight="600" fill="#55237d" font-size="13">Decision</text>
+  <text x="750" y="92" text-anchor="middle" fill="#55237d" font-size="11">acted on</text>
+
+  <!-- Labels below arrows -->
+  <text x="205" y="135" text-anchor="middle" fill="#888" font-size="10">ingestion</text>
+  <text x="437" y="135" text-anchor="middle" fill="#888" font-size="10">transformation</text>
+  <text x="665" y="135" text-anchor="middle" fill="#888" font-size="10">serving</text>
+
+  <!-- Analogy labels -->
+  <text x="100" y="150" text-anchor="middle" fill="#c9956a" font-size="10">timber</text>
+  <text x="325" y="150" text-anchor="middle" fill="#5b9ec9" font-size="10">sawmill</text>
+  <text x="555" y="150" text-anchor="middle" fill="#4a9e58" font-size="10">graded lumber → furniture</text>
+
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#888"/>
+    </marker>
+  </defs>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="260" fill="#fafafa" rx="8"/>
+  <text x="360" y="22" text-anchor="middle" font-weight="700" fill="#333" font-size="14">Adoption and Exploration — Continuous Enhancement Cycle</text>
+
+  <!-- Cycle nodes arranged in a loop -->
+  <!-- Deploy -->
+  <rect x="290" y="36" width="140" height="48" fill="#ede0f5" stroke="#8b5db8" stroke-width="2" rx="6"/>
+  <text x="360" y="58" text-anchor="middle" font-weight="600" fill="#55237d" font-size="12">Deploy</text>
+  <text x="360" y="75" text-anchor="middle" fill="#55237d" font-size="10">gold table goes live</text>
+
+  <!-- Monitor Usage -->
+  <rect x="558" y="100" width="148" height="48" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="2" rx="6"/>
+  <text x="632" y="122" text-anchor="middle" font-weight="600" fill="#1d5f8a" font-size="12">Monitor Usage</text>
+  <text x="632" y="138" text-anchor="middle" fill="#1d5f8a" font-size="10">query counts · active users</text>
+
+  <!-- Consumer Feedback -->
+  <rect x="558" y="190" width="148" height="48" fill="#d4edd8" stroke="#4a9e58" stroke-width="2" rx="6"/>
+  <text x="632" y="212" text-anchor="middle" font-weight="600" fill="#1e6b2a" font-size="12">Consumer Feedback</text>
+  <text x="632" y="228" text-anchor="middle" fill="#1e6b2a" font-size="10">GitHub Issues · Slack</text>
+
+  <!-- Quarterly Review -->
+  <rect x="290" y="190" width="140" height="48" fill="#fff8e6" stroke="#c9956a" stroke-width="2" rx="6"/>
+  <text x="360" y="212" text-anchor="middle" font-weight="600" fill="#7a4a1e" font-size="12">Quarterly Review</text>
+  <text x="360" y="228" text-anchor="middle" fill="#7a4a1e" font-size="10">re-run EDA · compare spec</text>
+
+  <!-- Enhance or Deprecate -->
+  <rect x="14" y="100" width="160" height="48" fill="#fde8e8" stroke="#c94a4a" stroke-width="2" rx="6"/>
+  <text x="94" y="118" text-anchor="middle" font-weight="600" fill="#8a1d1d" font-size="12">Enhance or Deprecate</text>
+  <text x="94" y="134" text-anchor="middle" fill="#8a1d1d" font-size="10">&lt;90-day threshold → act</text>
+
+  <!-- Arrows around the cycle -->
+  <!-- Deploy → Monitor -->
+  <path d="M430,60 Q560,60 558,118" fill="none" stroke="#888" stroke-width="1.5" marker-end="url(#ae1)"/>
+  <!-- Monitor → Feedback -->
+  <line x1="632" y1="148" x2="632" y2="188" stroke="#888" stroke-width="1.5" marker-end="url(#ae1)"/>
+  <!-- Feedback → Review -->
+  <line x1="558" y1="214" x2="432" y2="214" stroke="#888" stroke-width="1.5" marker-end="url(#ae1)"/>
+  <!-- Review → Enhance -->
+  <path d="M290,214 Q174,214 174,124" fill="none" stroke="#888" stroke-width="1.5" marker-end="url(#ae1)"/>
+  <!-- Enhance → Deploy (back up) -->
+  <path d="M94,100 Q94,60 288,60" fill="none" stroke="#888" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#ae1)"/>
+
+  <!-- 90-day rule callout -->
+  <rect x="14" y="165" width="248" height="34" fill="#fde8e8" stroke="#c94a4a" stroke-width="1" rx="4"/>
+  <text x="138" y="182" text-anchor="middle" fill="#8a1d1d" font-size="11" font-weight="600">90-day adoption threshold</text>
+  <text x="138" y="195" text-anchor="middle" fill="#8a1d1d" font-size="10">if usage doesn't cross it → redesign or deprecate</text>
+
+  <!-- Schema drift callout -->
+  <rect x="14" y="36" width="248" height="46" fill="#fff8e6" stroke="#c9956a" stroke-width="1" rx="4"/>
+  <text x="138" y="55" text-anchor="middle" fill="#7a4a1e" font-size="11" font-weight="600">Quarterly Review checks for:</text>
+  <text x="138" y="70" text-anchor="middle" fill="#7a4a1e" font-size="10">schema drift · new null patterns</text>
+  <text x="138" y="82" text-anchor="middle" fill="#7a4a1e" font-size="10">changing business requirements</text>
+
+  <defs>
+    <marker id="ae1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#888"/></marker>
+  </defs>
+</svg>

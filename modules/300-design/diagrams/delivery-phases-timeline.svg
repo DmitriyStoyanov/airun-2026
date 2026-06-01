@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="960" height="250" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="480" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The classic EPAM delivery project — seven phases</text>
+
+  <!-- Scope brackets -->
+  <text x="346" y="52" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Taught at L3 — discovery → handoff (Phases 1–5)</text>
+  <line x1="19" y1="62" x2="673" y2="62" stroke="#5b9ec9" stroke-width="1.5"/>
+  <line x1="19" y1="62" x2="19" y2="70" stroke="#5b9ec9" stroke-width="1.5"/>
+  <line x1="673" y1="62" x2="673" y2="70" stroke="#5b9ec9" stroke-width="1.5"/>
+
+  <text x="815" y="52" text-anchor="middle" font-size="11" font-weight="600" fill="#888">Recognition only (6–7)</text>
+  <line x1="689" y1="62" x2="941" y2="62" stroke="#bbb" stroke-width="1.5"/>
+  <line x1="689" y1="62" x2="689" y2="70" stroke="#bbb" stroke-width="1.5"/>
+  <line x1="941" y1="62" x2="941" y2="70" stroke="#bbb" stroke-width="1.5"/>
+
+  <!-- Phase 1 — FRAME -->
+  <rect x="19" y="78" width="118" height="110" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="78" y="98" text-anchor="middle" font-size="9" font-weight="600" fill="#1d5f8a">PHASE 1</text>
+  <text x="78" y="122" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">FRAME</text>
+  <text x="78" y="148" text-anchor="middle" font-size="9" fill="#4a6a7a">Kickoff &amp; Setup</text>
+  <line x1="31" y1="157" x2="125" y2="157" stroke="#aacbe0" stroke-width="1"/>
+  <text x="78" y="176" text-anchor="middle" font-size="9" fill="#333">Feasibility gate</text>
+
+  <!-- Phase 2 — INVESTIGATE -->
+  <rect x="153" y="78" width="118" height="110" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="212" y="98" text-anchor="middle" font-size="9" font-weight="600" fill="#1d5f8a">PHASE 2</text>
+  <text x="212" y="122" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">INVESTIGATE</text>
+  <text x="212" y="148" text-anchor="middle" font-size="9" fill="#4a6a7a">Research</text>
+  <line x1="165" y1="157" x2="259" y2="157" stroke="#aacbe0" stroke-width="1"/>
+  <text x="212" y="176" text-anchor="middle" font-size="9" fill="#333">Personas · Blueprint</text>
+
+  <!-- Phase 3 — ENVISION -->
+  <rect x="287" y="78" width="118" height="110" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="346" y="98" text-anchor="middle" font-size="9" font-weight="600" fill="#1d5f8a">PHASE 3</text>
+  <text x="346" y="122" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">ENVISION</text>
+  <text x="346" y="148" text-anchor="middle" font-size="9" fill="#4a6a7a">Concept &amp; Prototype</text>
+  <line x1="299" y1="157" x2="393" y2="157" stroke="#aacbe0" stroke-width="1"/>
+  <text x="346" y="176" text-anchor="middle" font-size="9" fill="#333">Assets · UI (Day 1)</text>
+
+  <!-- Phase 4 — ANALYZE & DEFINE -->
+  <rect x="421" y="78" width="118" height="110" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="480" y="98" text-anchor="middle" font-size="9" font-weight="600" fill="#1d5f8a">PHASE 4</text>
+  <text x="480" y="116" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">ANALYZE &amp;</text>
+  <text x="480" y="130" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">DEFINE</text>
+  <text x="480" y="148" text-anchor="middle" font-size="9" fill="#4a6a7a">Synthesis</text>
+  <line x1="433" y1="157" x2="527" y2="157" stroke="#aacbe0" stroke-width="1"/>
+  <text x="480" y="176" text-anchor="middle" font-size="9" fill="#333">UX eval · AI-AC</text>
+
+  <!-- Phase 5 — DESIGN & DEVELOP -->
+  <rect x="555" y="78" width="118" height="110" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="614" y="98" text-anchor="middle" font-size="9" font-weight="600" fill="#1d5f8a">PHASE 5</text>
+  <text x="614" y="116" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">DESIGN &amp;</text>
+  <text x="614" y="130" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">DEVELOP</text>
+  <text x="614" y="148" text-anchor="middle" font-size="9" fill="#4a6a7a">Detail &amp; Handoff</text>
+  <line x1="567" y1="157" x2="661" y2="157" stroke="#aacbe0" stroke-width="1"/>
+  <text x="614" y="176" text-anchor="middle" font-size="9" fill="#333">Handoff · Agent (Day 2)</text>
+
+  <!-- Phase 6 — LAUNCH & SCALE (recognition) -->
+  <rect x="689" y="78" width="118" height="110" fill="#f0f0f0" stroke="#ccc" rx="4"/>
+  <text x="748" y="98" text-anchor="middle" font-size="9" font-weight="600" fill="#999">PHASE 6</text>
+  <text x="748" y="116" text-anchor="middle" font-size="11" font-weight="600" fill="#888">LAUNCH &amp;</text>
+  <text x="748" y="130" text-anchor="middle" font-size="11" font-weight="600" fill="#888">SCALE</text>
+  <text x="748" y="148" text-anchor="middle" font-size="9" fill="#aaa">Go-to-Market</text>
+  <line x1="701" y1="157" x2="795" y2="157" stroke="#ddd" stroke-width="1"/>
+  <text x="748" y="176" text-anchor="middle" font-size="9" fill="#999">recognition only</text>
+
+  <!-- Phase 7 — OPERATE & OPTIMISE (recognition) -->
+  <rect x="823" y="78" width="118" height="110" fill="#f0f0f0" stroke="#ccc" rx="4"/>
+  <text x="882" y="98" text-anchor="middle" font-size="9" font-weight="600" fill="#999">PHASE 7</text>
+  <text x="882" y="116" text-anchor="middle" font-size="11" font-weight="600" fill="#888">OPERATE &amp;</text>
+  <text x="882" y="130" text-anchor="middle" font-size="11" font-weight="600" fill="#888">OPTIMISE</text>
+  <text x="882" y="148" text-anchor="middle" font-size="9" fill="#aaa">Post-launch</text>
+  <line x1="835" y1="157" x2="929" y2="157" stroke="#ddd" stroke-width="1"/>
+  <text x="882" y="176" text-anchor="middle" font-size="9" fill="#999">recognition only</text>
+
+  <!-- Phase arrows -->
+  <line x1="137" y1="133" x2="153" y2="133" stroke="#999" stroke-width="1.5" marker-end="url(#phaseArrow)"/>
+  <line x1="271" y1="133" x2="287" y2="133" stroke="#999" stroke-width="1.5" marker-end="url(#phaseArrow)"/>
+  <line x1="405" y1="133" x2="421" y2="133" stroke="#999" stroke-width="1.5" marker-end="url(#phaseArrow)"/>
+  <line x1="539" y1="133" x2="555" y2="133" stroke="#999" stroke-width="1.5" marker-end="url(#phaseArrow)"/>
+  <line x1="673" y1="133" x2="689" y2="133" stroke="#bbb" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#phaseArrow)"/>
+  <line x1="807" y1="133" x2="823" y2="133" stroke="#bbb" stroke-width="1.5" marker-end="url(#phaseArrow)"/>
+
+  <!-- Footer note -->
+  <rect x="16" y="204" width="928" height="30" fill="#f0f0f0" rx="4"/>
+  <text x="480" y="223" text-anchor="middle" font-size="10.5" fill="#666">Phases 1–5 produce L3 design outcomes (discovery → handoff); Phases 6–7 are recognised here, not taught at L3 depth.</text>
+
+  <!-- Arrow marker -->
+  <defs>
+    <marker id="phaseArrow" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+</svg>

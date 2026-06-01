@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="680" height="320" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="340" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Team AI context repo — shared knowledge layer</text>
+
+  <!-- Root -->
+  <rect x="260" y="42" width="160" height="32" fill="#1a1a2e" rx="4"/>
+  <text x="340" y="63" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">/ (team context repo)</text>
+
+  <!-- Connector lines from root to children -->
+  <line x1="290" y1="74" x2="100" y2="100" stroke="#ccc" stroke-width="1"/>
+  <line x1="320" y1="74" x2="260" y2="100" stroke="#ccc" stroke-width="1"/>
+  <line x1="360" y1="74" x2="400" y2="100" stroke="#ccc" stroke-width="1"/>
+  <line x1="380" y1="74" x2="520" y2="100" stroke="#ccc" stroke-width="1"/>
+  <line x1="400" y1="74" x2="620" y2="100" stroke="#ccc" stroke-width="1"/>
+
+  <!-- /context -->
+  <rect x="30" y="100" width="140" height="64" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="100" y="118" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">/context</text>
+  <text x="44" y="136" font-size="9" fill="#444">product.md</text>
+  <text x="44" y="149" font-size="9" fill="#444">discovery.md</text>
+  <text x="44" y="162" font-size="9" fill="#444">users.md · metrics.md</text>
+
+  <!-- /specs -->
+  <rect x="190" y="100" width="140" height="64" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="260" y="118" text-anchor="middle" font-size="11" font-weight="600" fill="#1e6b2a">/specs</text>
+  <text x="204" y="136" font-size="9" fill="#444">[feature].md — PRD</text>
+  <text x="204" y="149" font-size="9" fill="#444">per feature</text>
+
+  <!-- /decisions -->
+  <rect x="350" y="100" width="140" height="64" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="420" y="118" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">/decisions</text>
+  <text x="364" y="136" font-size="9" fill="#444">[decision].md —</text>
+  <text x="364" y="149" font-size="9" fill="#444">Decision Memory</text>
+
+  <!-- /design -->
+  <rect x="510" y="100" width="140" height="64" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="580" y="118" text-anchor="middle" font-size="11" font-weight="600" fill="#55237d">/design</text>
+  <text x="524" y="136" font-size="9" fill="#444">principles.md</text>
+  <text x="524" y="149" font-size="9" fill="#444">system.md</text>
+
+  <!-- /research (offset below due to space) -->
+  <rect x="510" y="180" width="140" height="50" fill="#f0f0f0" stroke="#ccc" rx="4"/>
+  <text x="580" y="198" text-anchor="middle" font-size="11" font-weight="600" fill="#333">/research</text>
+  <text x="524" y="216" font-size="9" fill="#444">[date]-[topic].md</text>
+  <line x1="580" y1="164" x2="580" y2="180" stroke="#ccc" stroke-width="1"/>
+
+  <!-- onboarding.md -->
+  <rect x="30" y="180" width="140" height="36" fill="#f0f0f0" stroke="#ccc" rx="4"/>
+  <text x="100" y="202" text-anchor="middle" font-size="10" fill="#333">onboarding.md</text>
+  <line x1="100" y1="164" x2="100" y2="180" stroke="#ccc" stroke-width="1"/>
+
+  <!-- Ownership labels -->
+  <text x="340" y="254" text-anchor="middle" font-size="11" font-weight="600" fill="#333">Ownership</text>
+
+  <rect x="30" y="264" width="140" height="24" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="100" y="280" text-anchor="middle" font-size="10" fill="#1d5f8a">PM → /context, /specs</text>
+
+  <rect x="190" y="264" width="150" height="24" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="265" y="280" text-anchor="middle" font-size="10" fill="#55237d">Designer → /design</text>
+
+  <rect x="358" y="264" width="170" height="24" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="443" y="280" text-anchor="middle" font-size="10" fill="#7a4a1e">Engineering → /decisions</text>
+
+  <rect x="546" y="264" width="114" height="24" fill="#f0f0f0" stroke="#ccc" rx="4"/>
+  <text x="603" y="280" text-anchor="middle" font-size="10" fill="#333">All → /research</text>
+
+  <!-- Footer -->
+  <text x="340" y="308" text-anchor="middle" font-size="10" fill="#888">PM is the editorial gate — publish only validated hypotheses</text>
+</svg>

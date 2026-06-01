@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="760" height="220" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Three-stage validation loop</text>
+
+  <!-- Arrow defs -->
+  <defs>
+    <marker id="val--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+    <marker id="val--arrow-red" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#c94a4a"/>
+    </marker>
+  </defs>
+
+  <!-- Stage 1 -->
+  <rect x="40" y="48" width="190" height="80" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="135" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">1. Synthetic pre-validation</text>
+  <text x="135" y="88" text-anchor="middle" font-size="10" fill="#444">AI persona panel +</text>
+  <text x="135" y="102" text-anchor="middle" font-size="10" fill="#444">assumption stress test</text>
+  <text x="135" y="120" text-anchor="middle" font-size="9" fill="#666">Kills bad hypotheses in hours</text>
+
+  <!-- Arrow 1→2 -->
+  <line x1="230" y1="88" x2="274" y2="88" stroke="#999" stroke-width="1.5" marker-end="url(#val--arrow)"/>
+  <text x="252" y="80" text-anchor="middle" font-size="9" fill="#1e6b2a">pass</text>
+
+  <!-- Stage 2 -->
+  <rect x="282" y="48" width="190" height="80" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="377" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#1e6b2a">2. Prototype validation</text>
+  <text x="377" y="88" text-anchor="middle" font-size="10" fill="#444">Functional prototype +</text>
+  <text x="377" y="102" text-anchor="middle" font-size="10" fill="#444">3–5 real user sessions</text>
+  <text x="377" y="120" text-anchor="middle" font-size="9" fill="#666">Tests usability + core value</text>
+
+  <!-- Arrow 2→3 -->
+  <line x1="472" y1="88" x2="516" y2="88" stroke="#999" stroke-width="1.5" marker-end="url(#val--arrow)"/>
+  <text x="494" y="80" text-anchor="middle" font-size="9" fill="#1e6b2a">pass</text>
+
+  <!-- Stage 3 -->
+  <rect x="524" y="48" width="190" height="80" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="619" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#7a4a1e">3. Metrics validation</text>
+  <text x="619" y="88" text-anchor="middle" font-size="10" fill="#444">Live experiment (A/B,</text>
+  <text x="619" y="102" text-anchor="middle" font-size="10" fill="#444">beta, feature flag)</text>
+  <text x="619" y="120" text-anchor="middle" font-size="9" fill="#666">Validates at scale</text>
+
+  <!-- Kill arrows (going down) -->
+  <line x1="135" y1="128" x2="135" y2="158" stroke="#c94a4a" stroke-width="1.5" marker-end="url(#val--arrow-red)"/>
+  <line x1="377" y1="128" x2="377" y2="158" stroke="#c94a4a" stroke-width="1.5" marker-end="url(#val--arrow-red)"/>
+  <line x1="619" y1="128" x2="619" y2="158" stroke="#c94a4a" stroke-width="1.5" marker-end="url(#val--arrow-red)"/>
+
+  <!-- Kill/pivot labels -->
+  <text x="135" y="172" text-anchor="middle" font-size="10" fill="#8a1d1d">Kill or pivot</text>
+  <text x="377" y="172" text-anchor="middle" font-size="10" fill="#8a1d1d">Kill or pivot</text>
+  <text x="619" y="172" text-anchor="middle" font-size="10" fill="#8a1d1d">Kill or pivot</text>
+
+  <!-- Footer -->
+  <text x="380" y="202" text-anchor="middle" font-size="10" fill="#888">Most teams jump straight to stage 3 — six-week sprints building something nobody wanted</text>
+</svg>

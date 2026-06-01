@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="680" height="340" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="340" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Why test independence matters</text>
+
+  <!-- Left header (the trap) -->
+  <rect x="20" y="44" width="305" height="32" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="172" y="65" text-anchor="middle" font-size="13" font-weight="600" fill="#7a4a1e">One session: code + tests</text>
+
+  <!-- Right header (independent) -->
+  <rect x="355" y="44" width="305" height="32" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="507" y="65" text-anchor="middle" font-size="13" font-weight="600" fill="#1e6b2a">Separate session: tests from the spec</text>
+
+  <!-- Left items -->
+  <text x="36" y="104" fill="#333">▸ Same AI writes both, one context</text>
+  <text x="36" y="128" fill="#333">▸ Tests inherit the code's assumptions</text>
+  <text x="36" y="152" fill="#333">▸ They check what the code does</text>
+  <text x="36" y="176" fill="#333">▸ Bug (accepts −$100) passes, ships</text>
+  <text x="36" y="200" fill="#333">▸ "Like solving your own crossword"</text>
+
+  <!-- Right items -->
+  <text x="371" y="104" fill="#333">▸ Tests written in a separate session</text>
+  <text x="371" y="128" fill="#333">▸ Checked against the spec, not the code</text>
+  <text x="371" y="152" fill="#333">▸ Fail when the code misses the spec</text>
+  <text x="371" y="176" fill="#333">▸ Negative-amount case caught day one</text>
+  <text x="371" y="200" fill="#333">▸ Verification independent of generation</text>
+
+  <!-- Divider -->
+  <line x1="340" y1="44" x2="340" y2="222" stroke="#ccc" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- Footer label -->
+  <text x="340" y="258" text-anchor="middle" font-size="11" fill="#888">A test must be independent of the thing it tests.</text>
+
+  <!-- Bottom note -->
+  <rect x="20" y="300" width="640" height="24" fill="#f0f0f0" rx="3"/>
+  <text x="340" y="316" text-anchor="middle" font-size="10" fill="#666">The question to ask: were these tests written from the requirement in a fresh session, or alongside the implementation?</text>
+</svg>

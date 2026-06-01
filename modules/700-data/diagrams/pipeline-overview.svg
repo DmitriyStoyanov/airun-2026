@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 215" font-family="system-ui,sans-serif" font-size="12">
+  <!-- Background -->
+  <rect width="900" height="215" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="450" y="24" text-anchor="middle" font-weight="600" fill="#333" font-size="14">Medallion Architecture: Source → Bronze → Silver → Gold → Consumers</text>
+
+  <defs>
+    <marker id="pipe-arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+
+  <!-- SOURCE (neutral origin) -->
+  <rect x="16" y="44" width="146" height="126" fill="#ededed" stroke="#aaaaaa" stroke-width="1.5" rx="6"/>
+  <text x="89" y="66" text-anchor="middle" font-weight="600" fill="#555" font-size="13">SOURCE</text>
+  <text x="89" y="88" text-anchor="middle" fill="#555" font-size="10.5">Databases</text>
+  <text x="89" y="107" text-anchor="middle" fill="#555" font-size="10.5">APIs / files</text>
+  <text x="89" y="126" text-anchor="middle" fill="#555" font-size="10.5">Event streams</text>
+  <text x="89" y="145" text-anchor="middle" fill="#777" font-size="9.5" font-style="italic">Raw, unvalidated</text>
+
+  <!-- Arrow SOURCE → BRONZE -->
+  <line x1="164" y1="107" x2="204" y2="107" stroke="#999" stroke-width="1.5" marker-end="url(#pipe-arrow)"/>
+  <text x="185" y="99" text-anchor="middle" fill="#888" font-size="9">ingest</text>
+
+  <!-- BRONZE (orange) -->
+  <rect x="208" y="44" width="146" height="126" fill="#f5e6d3" stroke="#c9956a" stroke-width="1.5" rx="6"/>
+  <text x="281" y="66" text-anchor="middle" font-weight="600" fill="#7a4a1e" font-size="13">BRONZE</text>
+  <text x="281" y="88" text-anchor="middle" fill="#7a4a1e" font-size="10.5">Raw as-received</text>
+  <text x="281" y="107" text-anchor="middle" fill="#7a4a1e" font-size="10.5">No modifications</text>
+  <text x="281" y="126" text-anchor="middle" fill="#7a4a1e" font-size="10.5">Audit log of arrivals</text>
+  <rect x="233" y="140" width="96" height="18" fill="#fff" stroke="#c9956a" rx="4"/>
+  <text x="281" y="152" text-anchor="middle" font-weight="600" fill="#7a4a1e" font-size="9">No trust</text>
+
+  <!-- Arrow BRONZE → SILVER -->
+  <line x1="356" y1="107" x2="396" y2="107" stroke="#999" stroke-width="1.5" marker-end="url(#pipe-arrow)"/>
+  <text x="377" y="99" text-anchor="middle" fill="#888" font-size="9">clean</text>
+
+  <!-- SILVER (blue) -->
+  <rect x="400" y="44" width="146" height="126" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5" rx="6"/>
+  <text x="473" y="66" text-anchor="middle" font-weight="600" fill="#1d5f8a" font-size="13">SILVER</text>
+  <text x="473" y="88" text-anchor="middle" fill="#1d5f8a" font-size="10.5">Cleaned &amp; standardized</text>
+  <text x="473" y="107" text-anchor="middle" fill="#1d5f8a" font-size="10.5">Types cast, deduped</text>
+  <text x="473" y="126" text-anchor="middle" fill="#1d5f8a" font-size="10.5">Bad rows removed</text>
+  <rect x="425" y="140" width="96" height="18" fill="#fff" stroke="#5b9ec9" rx="4"/>
+  <text x="473" y="152" text-anchor="middle" font-weight="600" fill="#1d5f8a" font-size="9">Moderate trust</text>
+
+  <!-- Arrow SILVER → GOLD -->
+  <line x1="548" y1="107" x2="588" y2="107" stroke="#999" stroke-width="1.5" marker-end="url(#pipe-arrow)"/>
+  <text x="569" y="99" text-anchor="middle" fill="#888" font-size="9">aggregate</text>
+
+  <!-- GOLD (green) -->
+  <rect x="592" y="44" width="146" height="126" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.5" rx="6"/>
+  <text x="665" y="66" text-anchor="middle" font-weight="600" fill="#1e6b2a" font-size="13">GOLD</text>
+  <text x="665" y="88" text-anchor="middle" fill="#1e6b2a" font-size="10.5">Business-ready metrics</text>
+  <text x="665" y="107" text-anchor="middle" fill="#1e6b2a" font-size="10.5">Joined &amp; aggregated</text>
+  <text x="665" y="126" text-anchor="middle" fill="#1e6b2a" font-size="10.5">Optimized for queries</text>
+  <rect x="617" y="140" width="96" height="18" fill="#fff" stroke="#4a9e58" rx="4"/>
+  <text x="665" y="152" text-anchor="middle" font-weight="600" fill="#1e6b2a" font-size="9">High trust</text>
+
+  <!-- Arrow GOLD → CONSUMERS -->
+  <line x1="740" y1="107" x2="780" y2="107" stroke="#999" stroke-width="1.5" marker-end="url(#pipe-arrow)"/>
+  <text x="761" y="99" text-anchor="middle" fill="#888" font-size="9">serve</text>
+
+  <!-- CONSUMERS (purple) -->
+  <rect x="784" y="44" width="104" height="126" fill="#ede0f5" stroke="#8b5db8" stroke-width="1.5" rx="6"/>
+  <text x="836" y="66" text-anchor="middle" font-weight="600" fill="#55237d" font-size="12">CONSUMERS</text>
+  <text x="836" y="90" text-anchor="middle" fill="#55237d" font-size="10">Dashboards</text>
+  <text x="836" y="109" text-anchor="middle" fill="#55237d" font-size="10">APIs</text>
+  <text x="836" y="128" text-anchor="middle" fill="#55237d" font-size="10">Reports</text>
+  <text x="836" y="147" text-anchor="middle" fill="#55237d" font-size="10">ML models</text>
+
+  <!-- Bottom note -->
+  <text x="450" y="198" text-anchor="middle" fill="#888" font-size="10">Each layer boundary is an audit point and a failure boundary — three places to diagnose, not one mystery blob.</text>
+</svg>

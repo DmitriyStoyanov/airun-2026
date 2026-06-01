@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="760" height="300" fill="#fafafa" rx="8"/>
+  <text x="380" y="22" text-anchor="middle" font-weight="700" fill="#333" font-size="14">Data Product Specification — STTM and Metric Definition</text>
+
+  <!-- STTM table -->
+  <text x="200" y="45" text-anchor="middle" font-weight="700" fill="#1d5f8a" font-size="13">Source-to-Target Mapping (STTM)</text>
+
+  <!-- Header -->
+  <rect x="16" y="52" width="128" height="26" fill="#1d5f8a" rx="2"/>
+  <text x="80" y="70" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">Target Column</text>
+  <rect x="146" y="52" width="128" height="26" fill="#1d5f8a" rx="2"/>
+  <text x="210" y="70" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">Source Column(s)</text>
+  <rect x="276" y="52" width="128" height="26" fill="#1d5f8a" rx="2"/>
+  <text x="340" y="70" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">Transformation</text>
+
+  <!-- Row 1 -->
+  <rect x="16" y="78" width="128" height="28" fill="#edf3fa" stroke="#5b9ec9" stroke-width="0.5"/>
+  <text x="80" y="97" text-anchor="middle" fill="#333" font-size="10">net_revenue</text>
+  <rect x="146" y="78" width="128" height="28" fill="#edf3fa" stroke="#5b9ec9" stroke-width="0.5"/>
+  <text x="210" y="97" text-anchor="middle" fill="#333" font-size="10">orders.amount</text>
+  <rect x="276" y="78" width="128" height="28" fill="#edf3fa" stroke="#5b9ec9" stroke-width="0.5"/>
+  <text x="340" y="97" text-anchor="middle" fill="#333" font-size="10">SUM net of returns</text>
+
+  <!-- Row 2 -->
+  <rect x="16" y="106" width="128" height="28" fill="#fff" stroke="#5b9ec9" stroke-width="0.5"/>
+  <text x="80" y="125" text-anchor="middle" fill="#333" font-size="10">order_week</text>
+  <rect x="146" y="106" width="128" height="28" fill="#fff" stroke="#5b9ec9" stroke-width="0.5"/>
+  <text x="210" y="125" text-anchor="middle" fill="#333" font-size="10">orders.created_at</text>
+  <rect x="276" y="106" width="128" height="28" fill="#fff" stroke="#5b9ec9" stroke-width="0.5"/>
+  <text x="340" y="125" text-anchor="middle" fill="#333" font-size="10">DATE_TRUNC('week')</text>
+
+  <!-- Row 3 -->
+  <rect x="16" y="134" width="128" height="28" fill="#edf3fa" stroke="#5b9ec9" stroke-width="0.5"/>
+  <text x="80" y="153" text-anchor="middle" fill="#333" font-size="10">is_returned</text>
+  <rect x="146" y="134" width="128" height="28" fill="#edf3fa" stroke="#5b9ec9" stroke-width="0.5"/>
+  <text x="210" y="153" text-anchor="middle" fill="#333" font-size="10">returns.order_id</text>
+  <rect x="276" y="134" width="128" height="28" fill="#edf3fa" stroke="#5b9ec9" stroke-width="0.5"/>
+  <text x="340" y="153" text-anchor="middle" fill="#333" font-size="10">LEFT JOIN IS NOT NULL</text>
+
+  <!-- STTM note -->
+  <text x="200" y="178" text-anchor="middle" fill="#888" font-size="10">Human must verify every business rule cell before implementation</text>
+
+  <!-- Divider -->
+  <line x1="420" y1="40" x2="420" y2="290" stroke="#ddd" stroke-width="1"/>
+
+  <!-- Metric Spec -->
+  <text x="590" y="45" text-anchor="middle" font-weight="700" fill="#1e6b2a" font-size="13">KPI Specification</text>
+
+  <rect x="432" y="52" width="312" height="200" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.5" rx="5"/>
+
+  <text x="448" y="72" fill="#1e6b2a" font-size="11" font-weight="600">Metric: Net Revenue</text>
+
+  <text x="448" y="92" fill="#555" font-size="10" font-weight="600">Definition:</text>
+  <text x="448" y="106" fill="#1e6b2a" font-size="10">Sum of completed order amounts</text>
+  <text x="448" y="119" fill="#1e6b2a" font-size="10">net of returns</text>
+
+  <text x="448" y="136" fill="#555" font-size="10" font-weight="600">Formula:</text>
+  <text x="448" y="150" fill="#1e6b2a" font-size="10">SUM(amount) WHERE status='completed'</text>
+  <text x="448" y="163" fill="#1e6b2a" font-size="10">MINUS SUM(return_amount)</text>
+
+  <text x="448" y="180" fill="#555" font-size="10" font-weight="600">Grain:</text>
+  <text x="448" y="194" fill="#1e6b2a" font-size="10">calendar week · regional split</text>
+
+  <text x="448" y="211" fill="#555" font-size="10" font-weight="600">Cadence:</text>
+  <text x="448" y="225" fill="#1e6b2a" font-size="10">daily by 06:00 UTC</text>
+
+  <text x="448" y="242" fill="#555" font-size="10" font-weight="600">Owner:</text>
+  <text x="448" y="254" fill="#c94a4a" font-size="10" font-weight="600">Finance (adjudicates disputes)</text>
+
+  <!-- Bad example -->
+  <rect x="16" y="188" width="388" height="38" fill="#fde8e8" stroke="#c94a4a" stroke-width="1" rx="4"/>
+  <text x="210" y="206" text-anchor="middle" fill="#8a1d1d" font-size="11" font-weight="600">Not a metric spec: "Revenue"</text>
+  <text x="210" y="221" text-anchor="middle" fill="#8a1d1d" font-size="10">Missing: formula · grain · cadence · owner · example calculation</text>
+
+  <!-- Bottom rule -->
+  <text x="380" y="290" text-anchor="middle" fill="#888" font-size="10">STTM is the contract between the engineer who builds and the analyst who consumes</text>
+</svg>

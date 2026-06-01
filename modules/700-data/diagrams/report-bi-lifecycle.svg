@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="760" height="260" fill="#fafafa" rx="8"/>
+  <text x="380" y="22" text-anchor="middle" font-weight="700" fill="#333" font-size="14">Report and Conversational BI — Development Lifecycle</text>
+
+  <!-- Phase boxes: top row (report lifecycle) -->
+  <rect x="16" y="40" width="116" height="56" fill="#e8e8e8" stroke="#888" stroke-width="1.5" rx="5"/>
+  <text x="74" y="62" text-anchor="middle" fill="#333" font-size="11" font-weight="600">Requirement</text>
+  <text x="74" y="78" text-anchor="middle" fill="#555" font-size="10">business question</text>
+  <text x="74" y="91" text-anchor="middle" fill="#555" font-size="10">+ success criteria</text>
+
+  <line x1="132" y1="68" x2="152" y2="68" stroke="#888" stroke-width="1.5" marker-end="url(#rb1)"/>
+
+  <rect x="154" y="40" width="116" height="56" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5" rx="5"/>
+  <text x="212" y="62" text-anchor="middle" fill="#1d5f8a" font-size="11" font-weight="600">Metric Spec</text>
+  <text x="212" y="78" text-anchor="middle" fill="#1d5f8a" font-size="10">formula · grain</text>
+  <text x="212" y="91" text-anchor="middle" fill="#1d5f8a" font-size="10">cadence · owner</text>
+
+  <line x1="270" y1="68" x2="290" y2="68" stroke="#888" stroke-width="1.5" marker-end="url(#rb1)"/>
+
+  <rect x="292" y="40" width="116" height="56" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5" rx="5"/>
+  <text x="350" y="62" text-anchor="middle" fill="#1d5f8a" font-size="11" font-weight="600">Data Model</text>
+  <text x="350" y="78" text-anchor="middle" fill="#1d5f8a" font-size="10">gold table · DDL</text>
+  <text x="350" y="91" text-anchor="middle" fill="#1d5f8a" font-size="10">column dict</text>
+
+  <line x1="408" y1="68" x2="428" y2="68" stroke="#888" stroke-width="1.5" marker-end="url(#rb1)"/>
+
+  <rect x="430" y="40" width="116" height="56" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.5" rx="5"/>
+  <text x="488" y="62" text-anchor="middle" fill="#1e6b2a" font-size="11" font-weight="600">Prototype</text>
+  <text x="488" y="78" text-anchor="middle" fill="#1e6b2a" font-size="10">AI-generated</text>
+  <text x="488" y="91" text-anchor="middle" fill="#1e6b2a" font-size="10">Streamlit / DAX</text>
+
+  <line x1="546" y1="68" x2="566" y2="68" stroke="#888" stroke-width="1.5" marker-end="url(#rb1)"/>
+
+  <rect x="568" y="40" width="84" height="56" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.5" rx="5"/>
+  <text x="610" y="62" text-anchor="middle" fill="#1e6b2a" font-size="11" font-weight="600">Review</text>
+  <text x="610" y="78" text-anchor="middle" fill="#1e6b2a" font-size="10">end user</text>
+  <text x="610" y="91" text-anchor="middle" fill="#1e6b2a" font-size="10">(not data team)</text>
+
+  <line x1="652" y1="68" x2="672" y2="68" stroke="#888" stroke-width="1.5" marker-end="url(#rb1)"/>
+
+  <rect x="674" y="40" width="70" height="56" fill="#ede0f5" stroke="#8b5db8" stroke-width="1.5" rx="5"/>
+  <text x="709" y="62" text-anchor="middle" fill="#55237d" font-size="11" font-weight="600">Deploy</text>
+  <text x="709" y="78" text-anchor="middle" fill="#55237d" font-size="10">production</text>
+  <text x="709" y="91" text-anchor="middle" fill="#55237d" font-size="10">with SLA</text>
+
+  <!-- Failure callout -->
+  <rect x="154" y="108" width="254" height="34" fill="#fde8e8" stroke="#c94a4a" stroke-width="1" rx="4"/>
+  <text x="281" y="124" text-anchor="middle" fill="#8a1d1d" font-size="11" font-weight="600">Most common failure:</text>
+  <text x="281" y="137" text-anchor="middle" fill="#8a1d1d" font-size="10">skip Metric Spec → build from raw data → wrong formula discovered in review</text>
+
+  <!-- Arrow from Requirement to failure zone -->
+  <line x1="212" y1="96" x2="212" y2="106" stroke="#c94a4a" stroke-width="1" stroke-dasharray="3,2"/>
+
+  <!-- Conversational BI section -->
+  <rect x="16" y="155" width="728" height="90" fill="#fff8e6" stroke="#c9956a" stroke-width="1" rx="5"/>
+  <text x="380" y="175" text-anchor="middle" font-weight="600" fill="#7a4a1e" font-size="12">Conversational BI — Requirements for Natural Language Queries to Work</text>
+
+  <!-- Three requirement boxes -->
+  <rect x="30" y="184" width="210" height="50" fill="#fdf3ea" stroke="#c9956a" stroke-width="1" rx="4"/>
+  <text x="135" y="202" text-anchor="middle" fill="#7a4a1e" font-size="11" font-weight="600">Clean Gold Tables</text>
+  <text x="135" y="218" text-anchor="middle" fill="#7a4a1e" font-size="10">well-named columns · no ambiguity</text>
+  <text x="135" y="230" text-anchor="middle" fill="#555" font-size="10">AI cannot compensate for bad naming</text>
+
+  <rect x="270" y="184" width="210" height="50" fill="#fdf3ea" stroke="#c9956a" stroke-width="1" rx="4"/>
+  <text x="375" y="202" text-anchor="middle" fill="#7a4a1e" font-size="11" font-weight="600">Column-Level Data Dictionary</text>
+  <text x="375" y="218" text-anchor="middle" fill="#7a4a1e" font-size="10">every gold column has a definition</text>
+  <text x="375" y="230" text-anchor="middle" fill="#555" font-size="10">mandatory before enabling NL access</text>
+
+  <rect x="510" y="184" width="222" height="50" fill="#fdf3ea" stroke="#c9956a" stroke-width="1" rx="4"/>
+  <text x="621" y="202" text-anchor="middle" fill="#7a4a1e" font-size="11" font-weight="600">Inline Metric Definitions</text>
+  <text x="621" y="218" text-anchor="middle" fill="#7a4a1e" font-size="10">axis labels · freshness timestamp</text>
+  <text x="621" y="230" text-anchor="middle" fill="#555" font-size="10">on every dashboard panel</text>
+
+  <defs>
+    <marker id="rb1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#888"/></marker>
+  </defs>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="680" height="400" fill="#fafafa" rx="8"/>
+
+  <text x="340" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Severity and priority are independent axes</text>
+
+  <!-- grid -->
+  <line x1="130" y1="72" x2="130" y2="312" stroke="#e0e0e0" stroke-width="1"/>
+  <line x1="250" y1="72" x2="250" y2="312" stroke="#e0e0e0" stroke-width="1"/>
+  <line x1="370" y1="72" x2="370" y2="312" stroke="#e0e0e0" stroke-width="1"/>
+  <line x1="490" y1="72" x2="490" y2="312" stroke="#e0e0e0" stroke-width="1"/>
+  <line x1="610" y1="72" x2="610" y2="312" stroke="#e0e0e0" stroke-width="1"/>
+  <line x1="130" y1="72" x2="610" y2="72" stroke="#e0e0e0" stroke-width="1"/>
+  <line x1="130" y1="132" x2="610" y2="132" stroke="#e0e0e0" stroke-width="1"/>
+  <line x1="130" y1="192" x2="610" y2="192" stroke="#e0e0e0" stroke-width="1"/>
+  <line x1="130" y1="252" x2="610" y2="252" stroke="#e0e0e0" stroke-width="1"/>
+  <line x1="130" y1="312" x2="610" y2="312" stroke="#e0e0e0" stroke-width="1"/>
+
+  <!-- axes -->
+  <line x1="130" y1="72" x2="130" y2="312" stroke="#999" stroke-width="1.5"/>
+  <line x1="130" y1="312" x2="610" y2="312" stroke="#999" stroke-width="1.5"/>
+
+  <!-- Y axis label + ticks -->
+  <text x="40" y="192" text-anchor="middle" font-size="11" font-weight="600" fill="#555" transform="rotate(-90 40 192)">Severity — how bad it is</text>
+  <text x="122" y="106" text-anchor="end" font-size="10" fill="#666">1 — blocker</text>
+  <text x="122" y="166" text-anchor="end" font-size="10" fill="#666">2</text>
+  <text x="122" y="226" text-anchor="end" font-size="10" fill="#666">3</text>
+  <text x="122" y="286" text-anchor="end" font-size="10" fill="#666">4 — cosmetic</text>
+
+  <!-- X axis label + ticks -->
+  <text x="370" y="362" text-anchor="middle" font-size="11" font-weight="600" fill="#555">Priority — how soon we fix it</text>
+  <text x="190" y="330" text-anchor="middle" font-size="10" fill="#666">1 — now</text>
+  <text x="310" y="330" text-anchor="middle" font-size="10" fill="#666">2</text>
+  <text x="430" y="330" text-anchor="middle" font-size="10" fill="#666">3</text>
+  <text x="550" y="330" text-anchor="middle" font-size="10" fill="#666">4 — whenever</text>
+
+  <!-- marker: order-corrupting edge case, sev 1 / pri 3 -> (430,102) -->
+  <circle cx="430" cy="102" r="9" fill="#fde8e8" stroke="#c94a4a" stroke-width="2"/>
+  <text x="446" y="99" font-size="10.5" font-weight="600" fill="#8a1d1d">Order-corrupting edge case</text>
+  <text x="446" y="114" font-size="10" fill="#8a1d1d">severity 1 · priority 3</text>
+
+  <!-- marker: homepage typo, sev 3 / pri 1 -> (190,222) -->
+  <circle cx="190" cy="222" r="9" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="2"/>
+  <text x="206" y="219" font-size="10.5" font-weight="600" fill="#1d5f8a">Homepage typo</text>
+  <text x="206" y="234" font-size="10" fill="#1d5f8a">severity 3 · priority 1</text>
+
+  <text x="340" y="388" text-anchor="middle" font-size="10.5" fill="#888">Same two bugs land in opposite corners — severity and priority move independently.</text>
+</svg>

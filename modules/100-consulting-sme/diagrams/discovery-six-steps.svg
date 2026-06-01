@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 185" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="920" height="185" fill="#fafafa" rx="8"/>
+  <text x="460" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The six-step discovery procedure — run in order</text>
+
+  <!-- Step 1 -->
+  <rect x="20" y="60" width="130" height="80" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="85" y="82" text-anchor="middle" font-size="9" font-weight="600" fill="#1d5f8a">STEP 1</text>
+  <text x="85" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#1d5f8a">Capture</text>
+  <text x="85" y="126" text-anchor="middle" font-size="9" fill="#4a6a7a">&amp; gather evidence</text>
+
+  <!-- Step 2 -->
+  <rect x="170" y="60" width="130" height="80" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="235" y="82" text-anchor="middle" font-size="9" font-weight="600" fill="#1d5f8a">STEP 2</text>
+  <text x="235" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#1d5f8a">Synthesise</text>
+  <text x="235" y="126" text-anchor="middle" font-size="9" fill="#4a6a7a">&amp; frame</text>
+
+  <!-- Step 3 -->
+  <rect x="320" y="60" width="130" height="80" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="385" y="82" text-anchor="middle" font-size="9" font-weight="600" fill="#1d5f8a">STEP 3</text>
+  <text x="385" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#1d5f8a">Measure</text>
+  <text x="385" y="126" text-anchor="middle" font-size="9" fill="#4a6a7a">&amp; gate</text>
+
+  <!-- Step 4 -->
+  <rect x="470" y="60" width="130" height="80" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="535" y="82" text-anchor="middle" font-size="9" font-weight="600" fill="#1d5f8a">STEP 4</text>
+  <text x="535" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#1d5f8a">Position</text>
+  <text x="535" y="126" text-anchor="middle" font-size="9" fill="#4a6a7a">&amp; right-size</text>
+
+  <!-- Step 5 -->
+  <rect x="620" y="60" width="130" height="80" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="685" y="82" text-anchor="middle" font-size="9" font-weight="600" fill="#1d5f8a">STEP 5</text>
+  <text x="685" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#1d5f8a">Tell</text>
+  <text x="685" y="126" text-anchor="middle" font-size="9" fill="#4a6a7a">&amp; record</text>
+
+  <!-- Step 6 -->
+  <rect x="770" y="60" width="130" height="80" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="835" y="82" text-anchor="middle" font-size="9" font-weight="600" fill="#1d5f8a">STEP 6</text>
+  <text x="835" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#1d5f8a">Advise</text>
+  <text x="835" y="126" text-anchor="middle" font-size="9" fill="#4a6a7a">through delivery</text>
+
+  <!-- arrows -->
+  <line x1="150" y1="100" x2="170" y2="100" stroke="#999" stroke-width="1.5" marker-end="url(#sArrow)"/>
+  <line x1="300" y1="100" x2="320" y2="100" stroke="#999" stroke-width="1.5" marker-end="url(#sArrow)"/>
+  <line x1="450" y1="100" x2="470" y2="100" stroke="#999" stroke-width="1.5" marker-end="url(#sArrow)"/>
+  <line x1="600" y1="100" x2="620" y2="100" stroke="#999" stroke-width="1.5" marker-end="url(#sArrow)"/>
+  <line x1="750" y1="100" x2="770" y2="100" stroke="#999" stroke-width="1.5" marker-end="url(#sArrow)"/>
+
+  <text x="460" y="170" text-anchor="middle" font-size="11" fill="#888">Each step hands its output to the next — skip one and the next has nothing solid to stand on</text>
+
+  <defs>
+    <marker id="sArrow" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#999"/></marker>
+  </defs>
+</svg>

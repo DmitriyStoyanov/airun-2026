@@ -1,0 +1,56 @@
+<svg viewBox="0 0 960 392" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif">
+  <rect width="960" height="392" fill="#f8f9fa" rx="10"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="960" height="46" rx="10" fill="#1a1a2e"/>
+  <rect x="0" y="34" width="960" height="12" fill="#1a1a2e"/>
+  <text x="480" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" letter-spacing="0.3">Five silent failures behind a green dashboard</text>
+  <text x="480" y="64" text-anchor="middle" font-size="10.5" fill="#666">Every request returns 200 OK in under a second — the uptime dashboard stays green the whole time.</text>
+
+  <!-- Dashboard panel (left) -->
+  <rect x="24" y="80" width="240" height="246" rx="8" fill="#eafaf1" stroke="#a9dfbf"/>
+  <text x="144" y="106" text-anchor="middle" font-size="11.5" font-weight="700" fill="#196f3d">WHAT THE DASHBOARD SEES</text>
+  <text x="144" y="138" text-anchor="middle" font-size="11" fill="#1e8449">✓ 200 OK</text>
+  <text x="144" y="160" text-anchor="middle" font-size="11" fill="#1e8449">✓ under 1 second</text>
+  <text x="144" y="182" text-anchor="middle" font-size="11" fill="#1e8449">✓ uptime 100%</text>
+  <text x="144" y="206" text-anchor="middle" font-size="9.5" fill="#239b56">green for two weeks straight</text>
+  <rect x="44" y="228" width="200" height="80" rx="6" fill="#fff" stroke="#e0a9a3"/>
+  <text x="144" y="250" text-anchor="middle" font-size="9.5" font-weight="700" fill="#c0392b">the number it never showed</text>
+  <text x="144" y="272" text-anchor="middle" font-size="10" fill="#7b241c">in-stock rate</text>
+  <text x="144" y="293" text-anchor="middle" font-size="12" font-weight="700" fill="#c0392b">100% → 14% in 3 days</text>
+
+  <!-- Failure rows (right) -->
+  <!-- 1 -->
+  <rect x="288" y="80" width="648" height="46" rx="6" fill="#fdf2f2" stroke="#f5d0d0"/>
+  <rect x="288" y="80" width="5" height="46" fill="#c0392b"/>
+  <text x="306" y="100" font-size="11.5" font-weight="700" fill="#922b21">1 · Silent quality degradation</text>
+  <text x="306" y="117" font-size="9.5" fill="#7b241c">answer arrives fast, formatted, and confidently wrong — recommends an out-of-stock item</text>
+
+  <!-- 2 -->
+  <rect x="288" y="130" width="648" height="46" rx="6" fill="#fdf2f2" stroke="#f5d0d0"/>
+  <rect x="288" y="130" width="5" height="46" fill="#c0392b"/>
+  <text x="306" y="150" font-size="11.5" font-weight="700" fill="#922b21">2 · Cost runaway</text>
+  <text x="306" y="167" font-size="9.5" fill="#7b241c">a prompt change adds 3 retrieved docs → input tokens double → the bill triples in days</text>
+
+  <!-- 3 -->
+  <rect x="288" y="180" width="648" height="46" rx="6" fill="#fdf2f2" stroke="#f5d0d0"/>
+  <rect x="288" y="180" width="5" height="46" fill="#c0392b"/>
+  <text x="306" y="200" font-size="11.5" font-weight="700" fill="#922b21">3 · Prompt drift</text>
+  <text x="306" y="217" font-size="9.5" fill="#7b241c">small edits to prompt, snippets, and formatting accumulate; behaviour shifts with no code change</text>
+
+  <!-- 4 -->
+  <rect x="288" y="230" width="648" height="46" rx="6" fill="#fdf2f2" stroke="#f5d0d0"/>
+  <rect x="288" y="230" width="5" height="46" fill="#c0392b"/>
+  <text x="306" y="250" font-size="11.5" font-weight="700" fill="#922b21">4 · Model deprecation</text>
+  <text x="306" y="267" font-size="9.5" fill="#7b241c">the provider retires the model in 30 days; you may not know every place it is wired in</text>
+
+  <!-- 5 -->
+  <rect x="288" y="280" width="648" height="46" rx="6" fill="#fdf2f2" stroke="#f5d0d0"/>
+  <rect x="288" y="280" width="5" height="46" fill="#c0392b"/>
+  <text x="306" y="300" font-size="11.5" font-weight="700" fill="#922b21">5 · Non-deterministic bugs</text>
+  <text x="306" y="317" font-size="9.5" fill="#7b241c">a defect in 3% of sessions; not reproducible on demand the way a crash is</text>
+
+  <!-- Footer -->
+  <rect x="24" y="340" width="912" height="34" rx="5" fill="#eef1f4" stroke="#cdd5d8"/>
+  <text x="480" y="361" text-anchor="middle" font-size="10.5" font-weight="600" fill="#34495e">A green "is it up?" dashboard catches none of these — naming each failure and its signal is what AI observability adds.</text>
+</svg>

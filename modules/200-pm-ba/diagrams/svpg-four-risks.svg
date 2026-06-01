@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="680" height="280" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="340" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">SVPG Four Risks — every spec must clear all four</text>
+
+  <!-- Grid: 2x2 -->
+  <!-- Top-left: Value -->
+  <rect x="30" y="46" width="300" height="90" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="180" y="72" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5f8a">Value</text>
+  <text x="180" y="100" text-anchor="middle" font-size="11" fill="#333">Is the problem real</text>
+  <text x="180" y="118" text-anchor="middle" font-size="11" fill="#333">and worth solving?</text>
+
+  <!-- Top-right: Usability -->
+  <rect x="350" y="46" width="300" height="90" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="500" y="72" text-anchor="middle" font-size="13" font-weight="600" fill="#7a4a1e">Usability</text>
+  <text x="500" y="100" text-anchor="middle" font-size="11" fill="#333">Will users</text>
+  <text x="500" y="118" text-anchor="middle" font-size="11" fill="#333">adopt it?</text>
+
+  <!-- Bottom-left: Feasibility -->
+  <rect x="30" y="150" width="300" height="90" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="180" y="176" text-anchor="middle" font-size="13" font-weight="600" fill="#1e6b2a">Feasibility</text>
+  <text x="180" y="200" text-anchor="middle" font-size="11" fill="#333">Can this team and tech build it?</text>
+  <text x="180" y="222" text-anchor="middle" font-size="10" fill="#666" font-style="italic">Often skipped: "engineering will say if it's too hard"</text>
+
+  <!-- Bottom-right: Viability -->
+  <rect x="350" y="150" width="300" height="90" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="500" y="176" text-anchor="middle" font-size="13" font-weight="600" fill="#55237d">Viability</text>
+  <text x="500" y="200" text-anchor="middle" font-size="11" fill="#333">Does it work for the business?</text>
+  <text x="500" y="222" text-anchor="middle" font-size="10" fill="#666" font-style="italic">Often skipped: "legal will figure it out"</text>
+
+  <!-- Footer -->
+  <text x="340" y="266" text-anchor="middle" font-size="10" fill="#888">Most "shipped but failed" features skipped one — usually Viability or Feasibility</text>
+</svg>

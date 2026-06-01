@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 350" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="680" height="350" fill="#fafafa" rx="8"/>
+  <text x="340" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Discovery — where AI adds value vs what stays human-owned</text>
+
+  <!-- AI column header -->
+  <rect x="20" y="44" width="310" height="32" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="175" y="65" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5f8a">AI runs the breadth pass</text>
+
+  <!-- Human column header -->
+  <rect x="350" y="44" width="310" height="32" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="505" y="65" text-anchor="middle" font-size="13" font-weight="600" fill="#7a4a1e">Humans / SME decide</text>
+
+  <!-- AI items -->
+  <text x="36" y="100" fill="#333">▸ User Insights Analysis (clustering)</text>
+  <text x="36" y="122" fill="#333">▸ Competitor Analysis (breadth scan)</text>
+  <text x="36" y="144" fill="#333">▸ Reference Analysis (prior art)</text>
+  <text x="36" y="166" fill="#333">▸ Multi-source aggregation</text>
+  <text x="36" y="188" fill="#333">▸ Synthesis with verbatim quotes</text>
+  <text x="36" y="210" fill="#333">▸ Opportunity mapping</text>
+  <text x="36" y="232" fill="#333">▸ ROI-hypothesis &amp; pre-read drafting</text>
+
+  <!-- Human items -->
+  <text x="366" y="100" fill="#333">▸ Problem selection</text>
+  <text x="366" y="122" fill="#333">▸ Go/no-go at ambiguous stage gates</text>
+  <text x="366" y="144" fill="#333">▸ Ethical boundaries</text>
+  <text x="366" y="166" fill="#333">▸ Building stakeholder trust</text>
+  <text x="366" y="188" fill="#333">▸ Telling fluent output from accurate</text>
+
+  <!-- Divider line -->
+  <line x1="340" y1="44" x2="340" y2="270" stroke="#ccc" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- Footer label -->
+  <text x="340" y="300" text-anchor="middle" font-size="11" fill="#888">AI runs the breadth pass; the SME calibrates what matters</text>
+
+  <!-- Bottom note -->
+  <rect x="20" y="314" width="640" height="22" fill="#f0f0f0" rx="3"/>
+  <text x="340" y="329" text-anchor="middle" font-size="10" fill="#666">The judgments that decide what the discovery is for stay human — AI can rank options, not own the decision to pursue one</text>
+</svg>

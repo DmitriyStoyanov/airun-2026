@@ -1,0 +1,88 @@
+<svg viewBox="0 0 960 430" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif">
+  <rect width="960" height="430" fill="#f8f9fa" rx="10"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="960" height="46" rx="10" fill="#1a1a2e"/>
+  <rect x="0" y="34" width="960" height="12" fill="#1a1a2e"/>
+  <text x="480" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" letter-spacing="0.3">EPAM AI SDLC Maturity — five dimensions, L1 → L3</text>
+
+  <!-- Column headers -->
+  <rect x="160" y="56" width="246" height="36" rx="6" fill="#d5d5d5" stroke="#aaa"/>
+  <text x="283" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#444">L1 · At Risk (1.0–1.9)</text>
+
+  <rect x="426" y="56" width="246" height="36" rx="6" fill="#2980b9"/>
+  <text x="549" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">L2 · Baseline — aim here</text>
+
+  <rect x="692" y="56" width="246" height="36" rx="6" fill="#1a5276"/>
+  <text x="815" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">L3 · Frontier (3.0)</text>
+
+  <!-- Row backgrounds -->
+  <rect x="150" y="94" width="798" height="56" rx="3" fill="#f0f0f0"/>
+  <rect x="150" y="150" width="798" height="56" rx="3" fill="#fafafa"/>
+  <rect x="150" y="206" width="798" height="56" rx="3" fill="#f0f0f0"/>
+  <rect x="150" y="262" width="798" height="56" rx="3" fill="#fafafa"/>
+  <rect x="150" y="318" width="798" height="56" rx="3" fill="#f0f0f0"/>
+
+  <!-- Ops-owned accents (rows 1 and 4) -->
+  <rect x="150" y="94" width="5" height="56" fill="#117a65"/>
+  <rect x="150" y="262" width="5" height="56" fill="#117a65"/>
+
+  <!-- Row labels -->
+  <text x="14" y="120" font-size="10" font-weight="700" fill="#333">AI Capabilities</text>
+  <text x="14" y="134" font-size="8" font-weight="700" fill="#117a65">⚙ ops-owned</text>
+  <text x="14" y="180" font-size="10" font-weight="700" fill="#333">Reusability</text>
+  <text x="14" y="236" font-size="10" font-weight="700" fill="#333">AI Champions</text>
+  <text x="14" y="290" font-size="10" font-weight="700" fill="#333">Performance</text>
+  <text x="14" y="304" font-size="10" font-weight="700" fill="#333">Tracking</text>
+  <text x="14" y="318" font-size="8" font-weight="700" fill="#117a65">⚙ ops-owned</text>
+  <text x="14" y="346" font-size="10" font-weight="700" fill="#333">Daily Active</text>
+  <text x="14" y="360" font-size="10" font-weight="700" fill="#333">Users</text>
+
+  <!-- Row 1 — AI Capabilities -->
+  <text x="283" y="120" text-anchor="middle" font-size="11" font-weight="600" fill="#555">Assisted</text>
+  <text x="283" y="136" text-anchor="middle" font-size="9.5" fill="#888">AI helps; results vary</text>
+  <text x="549" y="120" text-anchor="middle" font-size="11" font-weight="600" fill="#1a4e6e">Augmented</text>
+  <text x="549" y="136" text-anchor="middle" font-size="9.5" fill="#2980b9">&gt;50% deliverables AI-made</text>
+  <text x="815" y="120" text-anchor="middle" font-size="11" font-weight="600" fill="#1a5276">Agentic</text>
+  <text x="815" y="136" text-anchor="middle" font-size="9.5" fill="#2471a3">agents handle sub-tasks</text>
+
+  <!-- Row 2 — Reusability -->
+  <text x="283" y="176" text-anchor="middle" font-size="11" font-weight="600" fill="#555">Siloed</text>
+  <text x="283" y="192" text-anchor="middle" font-size="9.5" fill="#888">personal prompts &amp; scripts</text>
+  <text x="549" y="176" text-anchor="middle" font-size="11" font-weight="600" fill="#1a4e6e">Shared</text>
+  <text x="549" y="192" text-anchor="middle" font-size="9.5" fill="#2980b9">prompts / rules / agents reused</text>
+  <text x="815" y="176" text-anchor="middle" font-size="11" font-weight="600" fill="#1a5276">Codified</text>
+  <text x="815" y="192" text-anchor="middle" font-size="9.5" fill="#2471a3">assets as code, improved</text>
+
+  <!-- Row 3 — AI Champions -->
+  <text x="283" y="232" text-anchor="middle" font-size="11" font-weight="600" fill="#555">Sporadic</text>
+  <text x="283" y="248" text-anchor="middle" font-size="9.5" fill="#888">enthusiasts, no mandate</text>
+  <text x="549" y="232" text-anchor="middle" font-size="11" font-weight="600" fill="#1a4e6e">Designated</text>
+  <text x="549" y="248" text-anchor="middle" font-size="9.5" fill="#2980b9">≥1 champion per team</text>
+  <text x="815" y="232" text-anchor="middle" font-size="11" font-weight="600" fill="#1a5276">Embedded</text>
+  <text x="815" y="248" text-anchor="middle" font-size="9.5" fill="#2471a3">all core roles; network</text>
+
+  <!-- Row 4 — Performance Tracking -->
+  <text x="283" y="288" text-anchor="middle" font-size="11" font-weight="600" fill="#555">Partial</text>
+  <text x="283" y="304" text-anchor="middle" font-size="9.5" fill="#888">anecdotal, no metrics</text>
+  <text x="549" y="288" text-anchor="middle" font-size="11" font-weight="600" fill="#1a4e6e">Tracked</text>
+  <text x="549" y="304" text-anchor="middle" font-size="9.5" fill="#2980b9">productivity metrics measured</text>
+  <text x="815" y="288" text-anchor="middle" font-size="11" font-weight="600" fill="#1a5276">Governed</text>
+  <text x="815" y="304" text-anchor="middle" font-size="9.5" fill="#2471a3">AI cost tracking + reviews</text>
+
+  <!-- Row 5 — Daily Active Users -->
+  <text x="283" y="344" text-anchor="middle" font-size="11" font-weight="600" fill="#555">Low</text>
+  <text x="283" y="360" text-anchor="middle" font-size="9.5" fill="#888">occasional use</text>
+  <text x="549" y="344" text-anchor="middle" font-size="11" font-weight="600" fill="#1a4e6e">Majority</text>
+  <text x="549" y="360" text-anchor="middle" font-size="9.5" fill="#2980b9">&gt;70% daily</text>
+  <text x="815" y="344" text-anchor="middle" font-size="11" font-weight="600" fill="#1a5276">Prevalent</text>
+  <text x="815" y="360" text-anchor="middle" font-size="9.5" fill="#2471a3">&gt;80% daily</text>
+
+  <!-- Column dividers -->
+  <line x1="416" y1="94" x2="416" y2="374" stroke="#ddd" stroke-width="1"/>
+  <line x1="682" y1="94" x2="682" y2="374" stroke="#ddd" stroke-width="1"/>
+
+  <!-- Footer note -->
+  <rect x="150" y="382" width="798" height="34" rx="5" fill="#eef1f4" stroke="#cdd5d8"/>
+  <text x="549" y="403" text-anchor="middle" font-size="10.5" fill="#34495e" font-weight="600">A real cloud deploy moves you on none of these — the ladder measures AI adoption. Operations owns the two ⚙ rows.</text>
+</svg>

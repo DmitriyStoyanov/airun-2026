@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="800" height="340" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="400" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">PM and BA ownership split per delivery phase</text>
+
+  <!-- Header row -->
+  <rect x="20" y="40" width="120" height="30" fill="#1a1a2e" rx="4"/>
+  <text x="80" y="60" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">Phase</text>
+
+  <rect x="148" y="40" width="200" height="30" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="248" y="60" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">PM owns</text>
+
+  <rect x="356" y="40" width="200" height="30" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="456" y="60" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">BA owns</text>
+
+  <rect x="564" y="40" width="216" height="30" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="672" y="60" text-anchor="middle" font-size="11" font-weight="600" fill="#55237d">Shared</text>
+
+  <!-- Row 1: Problem Framing -->
+  <rect x="20" y="78" width="120" height="44" fill="#f0f0f0" rx="2"/>
+  <text x="80" y="104" text-anchor="middle" font-size="10" font-weight="600" fill="#333">Problem framing</text>
+
+  <rect x="148" y="78" width="200" height="44" fill="#fff" stroke="#ddd" rx="2"/>
+  <text x="158" y="98" font-size="10" fill="#444">Problem statement,</text>
+  <text x="158" y="112" font-size="10" fill="#444">opportunity framing</text>
+
+  <rect x="356" y="78" width="200" height="44" fill="#fff" stroke="#ddd" rx="2"/>
+  <text x="366" y="98" font-size="10" fill="#444">Process context,</text>
+  <text x="366" y="112" font-size="10" fill="#444">stakeholder constraints</text>
+
+  <rect x="564" y="78" width="216" height="44" fill="#fff" stroke="#ddd" rx="2"/>
+  <text x="574" y="98" font-size="10" fill="#444">Research inputs,</text>
+  <text x="574" y="112" font-size="10" fill="#444">interviews</text>
+
+  <!-- Row 2: Discovery -->
+  <rect x="20" y="130" width="120" height="44" fill="#fafafa" rx="2"/>
+  <text x="80" y="156" text-anchor="middle" font-size="10" font-weight="600" fill="#333">Discovery</text>
+
+  <rect x="148" y="130" width="200" height="44" fill="#fff" stroke="#ddd" rx="2"/>
+  <text x="158" y="150" font-size="10" fill="#444">Opportunity map,</text>
+  <text x="158" y="164" font-size="10" fill="#444">solution hypothesis</text>
+
+  <rect x="356" y="130" width="200" height="44" fill="#fff" stroke="#ddd" rx="2"/>
+  <text x="366" y="150" font-size="10" fill="#444">Requirements elicitation,</text>
+  <text x="366" y="164" font-size="10" fill="#444">process mapping</text>
+
+  <rect x="564" y="130" width="216" height="44" fill="#fff" stroke="#ddd" rx="2"/>
+  <text x="574" y="150" font-size="10" fill="#444">User interviews,</text>
+  <text x="574" y="164" font-size="10" fill="#444">assumption log</text>
+
+  <!-- Row 3: Validation -->
+  <rect x="20" y="182" width="120" height="44" fill="#f0f0f0" rx="2"/>
+  <text x="80" y="208" text-anchor="middle" font-size="10" font-weight="600" fill="#333">Validation</text>
+
+  <rect x="148" y="182" width="200" height="44" fill="#fff" stroke="#ddd" rx="2"/>
+  <text x="158" y="202" font-size="10" fill="#444">Prototype,</text>
+  <text x="158" y="216" font-size="10" fill="#444">synthetic research</text>
+
+  <rect x="356" y="182" width="200" height="44" fill="#fff" stroke="#ddd" rx="2"/>
+  <text x="366" y="206" font-size="10" fill="#444">Acceptance-criteria definition</text>
+
+  <rect x="564" y="182" width="216" height="44" fill="#fff" stroke="#ddd" rx="2"/>
+  <text x="574" y="202" font-size="10" fill="#444">Edge-case identification</text>
+
+  <!-- Row 4: Spec -->
+  <rect x="20" y="234" width="120" height="44" fill="#fafafa" rx="2"/>
+  <text x="80" y="260" text-anchor="middle" font-size="10" font-weight="600" fill="#333">Spec</text>
+
+  <rect x="148" y="234" width="200" height="44" fill="#fff" stroke="#ddd" rx="2"/>
+  <text x="158" y="254" font-size="10" fill="#444">PRD (problem,</text>
+  <text x="158" y="268" font-size="10" fill="#444">hypothesis, metrics)</text>
+
+  <rect x="356" y="234" width="200" height="44" fill="#fff" stroke="#ddd" rx="2"/>
+  <text x="366" y="254" font-size="10" fill="#444">User stories, business</text>
+  <text x="366" y="268" font-size="10" fill="#444">rules, edge cases</text>
+
+  <rect x="564" y="234" width="216" height="44" fill="#fff" stroke="#ddd" rx="2"/>
+  <text x="574" y="254" font-size="10" fill="#444">Open questions,</text>
+  <text x="574" y="268" font-size="10" fill="#444">scope decisions</text>
+
+  <!-- Row 5: Carry-forward -->
+  <rect x="20" y="286" width="120" height="40" fill="#f0f0f0" rx="2"/>
+  <text x="80" y="310" text-anchor="middle" font-size="10" font-weight="600" fill="#333">Carry-forward</text>
+
+  <rect x="148" y="286" width="200" height="40" fill="#fff" stroke="#ddd" rx="2"/>
+  <text x="158" y="310" font-size="10" fill="#444">Spec-package structure</text>
+
+  <rect x="356" y="286" width="200" height="40" fill="#fff" stroke="#ddd" rx="2"/>
+  <text x="366" y="310" font-size="10" fill="#444">Detailed spec appendix</text>
+
+  <rect x="564" y="286" width="216" height="40" fill="#fff" stroke="#ddd" rx="2"/>
+  <text x="574" y="310" font-size="10" fill="#444">Handoff brief to Design</text>
+</svg>

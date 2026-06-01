@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 296" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="680" height="296" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="340" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">HITL — classify each AI action; reserve confirmation for what's costly</text>
+
+  <!-- Box 1: agent-led -->
+  <rect x="16" y="48" width="204" height="158" fill="#eef5fc" stroke="#5b9ec9" rx="4"/>
+  <rect x="16" y="48" width="204" height="36" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="118" y="65" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">AGENT-LED</text>
+  <text x="118" y="78" text-anchor="middle" font-size="9" fill="#1d5f8a">AI acts · no confirm</text>
+  <text x="28" y="104" font-size="10" fill="#888">Meridian:</text>
+  <text x="28" y="118" font-size="11" fill="#333">estimate &amp; show</text>
+  <text x="28" y="131" font-size="11" fill="#333">availability</text>
+  <text x="28" y="156" font-size="10" fill="#888">Rule:</text>
+  <text x="28" y="170" font-size="11" fill="#333">compensate with</text>
+  <text x="28" y="183" font-size="11" fill="#333">logging</text>
+  <text x="28" y="200" font-size="10" font-weight="600" fill="#1d5f8a">→ emits 1 AI-AC</text>
+
+  <!-- Box 2: confirm-then-act -->
+  <rect x="238" y="48" width="204" height="158" fill="#eef5fc" stroke="#5b9ec9" rx="4"/>
+  <rect x="238" y="48" width="204" height="36" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="340" y="65" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">CONFIRM-THEN-ACT</text>
+  <text x="340" y="78" text-anchor="middle" font-size="9" fill="#1d5f8a">AI proposes · human OKs</text>
+  <text x="250" y="104" font-size="10" fill="#888">Meridian:</text>
+  <text x="250" y="118" font-size="11" fill="#333">place a hold that</text>
+  <text x="250" y="131" font-size="11" fill="#333">commits store stock</text>
+  <text x="250" y="156" font-size="10" fill="#888">Rule:</text>
+  <text x="250" y="170" font-size="11" fill="#333">design the</text>
+  <text x="250" y="183" font-size="11" fill="#333">confirmation surface</text>
+  <text x="250" y="200" font-size="10" font-weight="600" fill="#1d5f8a">→ emits 1 AI-AC / checkpoint</text>
+
+  <!-- Box 3: human-only -->
+  <rect x="460" y="48" width="204" height="158" fill="#fff8f0" stroke="#c9956a" rx="4"/>
+  <rect x="460" y="48" width="204" height="36" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="562" y="65" text-anchor="middle" font-size="12" font-weight="600" fill="#7a4a1e">HUMAN-ONLY</text>
+  <text x="562" y="78" text-anchor="middle" font-size="9" fill="#7a4a1e">AI advises · never acts</text>
+  <text x="472" y="104" font-size="10" fill="#888">Meridian:</text>
+  <text x="472" y="118" font-size="11" fill="#333">override a</text>
+  <text x="472" y="131" font-size="11" fill="#333">"no-stock" signal</text>
+  <text x="472" y="156" font-size="10" fill="#888">Rule:</text>
+  <text x="472" y="170" font-size="11" fill="#333">AI recommends,</text>
+  <text x="472" y="183" font-size="11" fill="#333">human decides</text>
+  <text x="472" y="200" font-size="10" font-weight="600" fill="#7a4a1e">→ emits 1 AI-AC (gate)</text>
+
+  <!-- Stakes axis -->
+  <line x1="44" y1="226" x2="636" y2="226" stroke="#bbb" stroke-width="1.5" marker-end="url(#arrowAxis)"/>
+  <text x="44" y="242" font-size="10" fill="#5b9ec9">reversible · low cost</text>
+  <text x="636" y="242" text-anchor="end" font-size="10" fill="#c9956a">irreversible · high cost</text>
+
+  <!-- Key rule callout -->
+  <rect x="16" y="256" width="648" height="26" fill="#fff8f0" stroke="#c9956a" rx="4"/>
+  <text x="340" y="273" text-anchor="middle" font-size="10" fill="#7a4a1e">Classifying everything as confirm-then-act defeats the AI — keep at least one action agent-led, compensated by logging.</text>
+
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrowAxis" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#bbb"/>
+    </marker>
+  </defs>
+</svg>

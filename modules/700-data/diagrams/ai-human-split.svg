@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="680" height="250" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="340" y="24" text-anchor="middle" font-weight="600" fill="#333" font-size="14">AI Drafts · Humans Decide</text>
+
+  <!-- Divider line -->
+  <line x1="340" y1="38" x2="340" y2="228" stroke="#ccc" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- AI DRAFTS column header -->
+  <rect x="20" y="40" width="295" height="34" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5" rx="5"/>
+  <text x="167" y="62" text-anchor="middle" font-weight="600" fill="#1d5f8a" font-size="14">AI Drafts Well</text>
+
+  <!-- AI items -->
+  <text x="34" y="100" fill="#1d5f8a" font-size="12">▸  SQL for cleaning, aggregation, joins</text>
+  <text x="34" y="122" fill="#1d5f8a" font-size="12">▸  Schema DDL from plain-language description</text>
+  <text x="34" y="144" fill="#1d5f8a" font-size="12">▸  Data quality checks from column profiles</text>
+  <text x="34" y="166" fill="#1d5f8a" font-size="12">▸  Dashboard scaffolding from metric list</text>
+  <text x="34" y="188" fill="#1d5f8a" font-size="12">▸  Pipeline boilerplate (retry, logging)</text>
+  <text x="34" y="210" fill="#1d5f8a" font-size="12">▸  Documentation from code (STTM, lineage)</text>
+
+  <!-- HUMANS DECIDE column header -->
+  <rect x="365" y="40" width="295" height="34" fill="#f5e6d3" stroke="#c9956a" stroke-width="1.5" rx="5"/>
+  <text x="512" y="62" text-anchor="middle" font-weight="600" fill="#7a4a1e" font-size="14">Humans Must Decide</text>
+
+  <!-- Human items -->
+  <text x="379" y="100" fill="#7a4a1e" font-size="12">▸  Business rule interpretation</text>
+  <text x="379" y="122" fill="#7a4a1e" font-size="12">▸  Data classification (PII, sensitive)</text>
+  <text x="379" y="144" fill="#7a4a1e" font-size="12">▸  Schema commitments to consumers</text>
+  <text x="379" y="166" fill="#7a4a1e" font-size="12">▸  Source-of-truth designation</text>
+  <text x="379" y="188" fill="#7a4a1e" font-size="12">▸  Access control decisions</text>
+  <text x="379" y="210" fill="#7a4a1e" font-size="12">▸  Retention period (legal / compliance)</text>
+
+  <!-- Bottom note -->
+  <text x="340" y="238" text-anchor="middle" fill="#888" font-size="11">AI drafts the artefact · human reviews and corrects · named human signs off</text>
+</svg>

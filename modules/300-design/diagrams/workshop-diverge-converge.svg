@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="680" height="260" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="340" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Workshop structure — diverge then converge</text>
+
+  <!-- Left vertex: Frustrations -->
+  <ellipse cx="80" cy="130" rx="60" ry="28" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="80" y="126" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Frustrations</text>
+  <text x="80" y="140" text-anchor="middle" font-size="11" fill="#1d5f8a">(3–5)</text>
+
+  <!-- Top area: HMW questions -->
+  <rect x="230" y="50" width="140" height="40" fill="#d8eaf6" stroke="#5b9ec9" rx="6"/>
+  <text x="300" y="68" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">HMW questions</text>
+  <text x="300" y="82" text-anchor="middle" font-size="11" fill="#1d5f8a">(10)</text>
+
+  <!-- Middle area: Ideas -->
+  <rect x="230" y="110" width="140" height="40" fill="#eef5fc" stroke="#5b9ec9" rx="6"/>
+  <text x="300" y="128" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Ideas</text>
+  <text x="300" y="142" text-anchor="middle" font-size="11" fill="#1d5f8a">(3 per theme)</text>
+
+  <!-- Bottom area: Scoring -->
+  <rect x="230" y="170" width="140" height="40" fill="#f5e6d3" stroke="#c9956a" rx="6"/>
+  <text x="300" y="187" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">Scored matrix</text>
+  <text x="300" y="201" text-anchor="middle" font-size="11" fill="#7a4a1e">(impact × effort)</text>
+
+  <!-- Right vertex: Decision -->
+  <ellipse cx="550" cy="130" rx="80" ry="30" fill="#f5e6d3" stroke="#c9956a"/>
+  <text x="550" y="125" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">1 decided change</text>
+  <text x="550" y="139" text-anchor="middle" font-size="11" fill="#7a4a1e">+ owner</text>
+
+  <!-- Arrows: frustrations → HMW -->
+  <line x1="140" y1="110" x2="230" y2="70" stroke="#5b9ec9" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <!-- HMW → Ideas -->
+  <line x1="300" y1="90" x2="300" y2="110" stroke="#5b9ec9" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <!-- Ideas → Scoring -->
+  <line x1="300" y1="150" x2="300" y2="170" stroke="#c9956a" stroke-width="1.5" marker-end="url(#arrowOrange)"/>
+  <!-- Scoring → Decision -->
+  <line x1="370" y1="190" x2="470" y2="145" stroke="#c9956a" stroke-width="1.5" marker-end="url(#arrowOrange)"/>
+
+  <!-- DIVERGE label -->
+  <text x="210" y="44" text-anchor="middle" font-size="11" font-weight="600" fill="#5b9ec9">DIVERGE →</text>
+
+  <!-- CONVERGE label -->
+  <text x="420" y="218" text-anchor="middle" font-size="11" font-weight="600" fill="#c9956a">← CONVERGE</text>
+
+  <!-- Key rule box -->
+  <rect x="20" y="230" width="640" height="22" fill="#fff8f0" stroke="#c9956a" stroke-width="1" rx="4"/>
+  <text x="340" y="245" text-anchor="middle" font-size="11" fill="#7a4a1e">Key rule: name the decision before booking the room — "Align on the approach" is not a decision</text>
+
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#5b9ec9"/>
+    </marker>
+    <marker id="arrowOrange" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#c9956a"/>
+    </marker>
+  </defs>
+</svg>

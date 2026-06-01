@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 240" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="860" height="240" fill="#fafafa" rx="8"/>
+  <text x="430" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Discovery maturity — from kickoff phase to always-on</text>
+
+  <!-- L1 -->
+  <rect x="20" y="60" width="250" height="120" fill="#eef1f3" stroke="#b8c2cb" rx="4"/>
+  <text x="145" y="84" text-anchor="middle" font-size="10" font-weight="600" fill="#777">L1</text>
+  <text x="145" y="108" text-anchor="middle" font-size="14" font-weight="700" fill="#555">Ad hoc</text>
+  <line x1="40" y1="120" x2="250" y2="120" stroke="#d6dde2" stroke-width="1"/>
+  <text x="145" y="142" text-anchor="middle" font-size="10" fill="#555">Research happens occasionally —</text>
+  <text x="145" y="159" text-anchor="middle" font-size="10" fill="#555">to validate a decision already made</text>
+
+  <!-- L2 -->
+  <rect x="305" y="60" width="250" height="120" fill="#dde8f0" stroke="#8fb4cc" rx="4"/>
+  <text x="430" y="84" text-anchor="middle" font-size="10" font-weight="600" fill="#3a6580">L2</text>
+  <text x="430" y="108" text-anchor="middle" font-size="14" font-weight="700" fill="#3a6580">Project-based</text>
+  <line x1="325" y1="120" x2="535" y2="120" stroke="#b8d0e0" stroke-width="1"/>
+  <text x="430" y="142" text-anchor="middle" font-size="10" fill="#3a6580">A research phase per initiative —</text>
+  <text x="430" y="159" text-anchor="middle" font-size="10" fill="#3a6580">outputs go stale once build starts</text>
+
+  <!-- L3 -->
+  <rect x="590" y="60" width="250" height="120" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.5" rx="4"/>
+  <text x="715" y="84" text-anchor="middle" font-size="10" font-weight="600" fill="#1e6b2a">L3 — target</text>
+  <text x="715" y="108" text-anchor="middle" font-size="14" font-weight="700" fill="#1e6b2a">Continuous</text>
+  <line x1="610" y1="120" x2="820" y2="120" stroke="#a9d6b2" stroke-width="1"/>
+  <text x="715" y="142" text-anchor="middle" font-size="10" fill="#1e6b2a">Weekly user + production-signal contact;</text>
+  <text x="715" y="159" text-anchor="middle" font-size="10" fill="#1e6b2a">the opportunity backlog stays alive</text>
+
+  <!-- arrows -->
+  <line x1="270" y1="120" x2="305" y2="120" stroke="#999" stroke-width="1.5" marker-end="url(#mArrow)"/>
+  <line x1="555" y1="120" x2="590" y2="120" stroke="#999" stroke-width="1.5" marker-end="url(#mArrow)"/>
+
+  <text x="430" y="212" text-anchor="middle" font-size="11" fill="#888">Discovery never ends because the system never stops changing</text>
+
+  <defs>
+    <marker id="mArrow" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#999"/></marker>
+  </defs>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="240" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="360" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The three levers a DM/PM operates — measured, not asserted</text>
+
+  <!-- Direction (blue) -->
+  <rect x="20" y="46" width="218" height="176" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5" rx="6"/>
+  <text x="129" y="72" text-anchor="middle" font-weight="600" fill="#1d5f8a" font-size="14">Direction</text>
+  <text x="129" y="94" text-anchor="middle" fill="#1d5f8a" font-size="11">Answers: on track?</text>
+  <text x="36" y="124" fill="#333" font-size="10">▸ Roadmap names artefacts</text>
+  <text x="36" y="141" fill="#333" font-size="10">  and owners, not only dates</text>
+  <text x="36" y="165" fill="#333" font-size="10">▸ Go-to-green action per red</text>
+  <text x="36" y="182" fill="#333" font-size="10">  item, not a RAG colour</text>
+  <line x1="32" y1="197" x2="226" y2="197" stroke="#5b9ec9" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="129" y="213" text-anchor="middle" fill="#8a1d1d" font-size="9">fails as: commitment nobody can grade</text>
+
+  <!-- Economics (green) -->
+  <rect x="251" y="46" width="218" height="176" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.5" rx="6"/>
+  <text x="360" y="72" text-anchor="middle" font-weight="600" fill="#1e6b2a" font-size="14">Economics</text>
+  <text x="360" y="94" text-anchor="middle" fill="#1e6b2a" font-size="11">Answers: does it pay?</text>
+  <text x="267" y="124" fill="#333" font-size="10">▸ AI cost read as a delivery</text>
+  <text x="267" y="141" fill="#333" font-size="10">  metric, per team / feature</text>
+  <text x="267" y="165" fill="#333" font-size="10">▸ Trade-offs defensible, not</text>
+  <text x="267" y="182" fill="#333" font-size="10">  buried in a finance sheet</text>
+  <line x1="263" y1="197" x2="457" y2="197" stroke="#4a9e58" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="360" y="213" text-anchor="middle" fill="#8a1d1d" font-size="9">fails as: contingency disguised as margin</text>
+
+  <!-- Conditions (purple) -->
+  <rect x="482" y="46" width="218" height="176" fill="#ede0f5" stroke="#8b5db8" stroke-width="1.5" rx="6"/>
+  <text x="591" y="72" text-anchor="middle" font-weight="600" fill="#55237d" font-size="14">Conditions</text>
+  <text x="591" y="94" text-anchor="middle" fill="#55237d" font-size="11">Answers: can the team work?</text>
+  <text x="498" y="124" fill="#333" font-size="10">▸ Context standards, artefact</text>
+  <text x="498" y="141" fill="#333" font-size="10">  standards, AI Champions</text>
+  <text x="498" y="165" fill="#333" font-size="10">▸ Onboarding to productive</text>
+  <text x="498" y="182" fill="#333" font-size="10">  AI use in days, not weeks</text>
+  <line x1="494" y1="197" x2="688" y2="197" stroke="#8b5db8" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="591" y="213" text-anchor="middle" fill="#8a1d1d" font-size="9">fails as: access mistaken for adoption</text>
+</svg>

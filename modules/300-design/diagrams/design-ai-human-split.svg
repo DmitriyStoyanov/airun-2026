@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 350" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="680" height="350" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="340" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Design role — what AI drafts vs what humans decide</text>
+
+  <!-- AI column header -->
+  <rect x="20" y="44" width="310" height="32" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="175" y="65" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5f8a">AI drafts</text>
+
+  <!-- Human column header -->
+  <rect x="350" y="44" width="310" height="32" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="505" y="65" text-anchor="middle" font-size="13" font-weight="600" fill="#7a4a1e">Humans decide</text>
+
+  <!-- AI items -->
+  <text x="36" y="100" fill="#333">▸ JTBD statement from feature brief</text>
+  <text x="36" y="122" fill="#333">▸ Journey map initial draft</text>
+  <text x="36" y="144" fill="#333">▸ Heuristic evaluation scorecard</text>
+  <text x="36" y="166" fill="#333">▸ HMW questions from frustrations</text>
+  <text x="36" y="188" fill="#333">▸ UI concepts (Figma Make / Lovable)</text>
+  <text x="36" y="210" fill="#333">▸ CONTEXT.md + SPEC.md from spec</text>
+  <text x="36" y="232" fill="#333">▸ AI-AC six clauses from story</text>
+  <text x="36" y="254" fill="#333">▸ Synthetic persona walkthrough</text>
+
+  <!-- Human items -->
+  <text x="366" y="100" fill="#333">▸ Brand voice and visual language</text>
+  <text x="366" y="122" fill="#333">▸ Accessibility from lived experience</text>
+  <text x="366" y="144" fill="#333">▸ Ethical tradeoffs (show vs hide)</text>
+  <text x="366" y="166" fill="#333">▸ Strategic IA hierarchy</text>
+  <text x="366" y="188" fill="#333">▸ Feasibility go/no-go verdict</text>
+  <text x="366" y="210" fill="#333">▸ Final AC sign-off</text>
+  <text x="366" y="232" fill="#333">▸ Sensitive copy (medical/financial)</text>
+  <text x="366" y="254" fill="#333">▸ Saying no to an AI feature</text>
+
+  <!-- Divider line -->
+  <line x1="340" y1="44" x2="340" y2="280" stroke="#ccc" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- Footer label -->
+  <text x="340" y="310" text-anchor="middle" font-size="11" fill="#888">L3 designer floor — AI accelerates production, humans own judgment</text>
+
+  <!-- Bottom note -->
+  <rect x="20" y="322" width="640" height="20" fill="#f0f0f0" rx="3"/>
+  <text x="340" y="335" text-anchor="middle" font-size="10" fill="#666">Any item in the AI column still requires a designer audit before it enters a design file or handoff pack</text>
+</svg>

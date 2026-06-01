@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="320" fill="#fafafa" rx="8"/>
+  <text x="360" y="24" text-anchor="middle" font-weight="700" fill="#333" font-size="14">Data Team Collaboration Model</text>
+
+  <!-- Center: Data Team -->
+  <rect x="270" y="120" width="180" height="70" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="2" rx="8"/>
+  <text x="360" y="148" text-anchor="middle" font-weight="700" fill="#1d5f8a" font-size="14">Data Team</text>
+  <text x="360" y="167" text-anchor="middle" fill="#1d5f8a" font-size="11">engineers · analysts</text>
+  <text x="360" y="182" text-anchor="middle" fill="#1d5f8a" font-size="11">architects · BI devs</text>
+
+  <!-- PM/BA box (top-left) -->
+  <rect x="20" y="38" width="150" height="60" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.5" rx="5"/>
+  <text x="95" y="62" text-anchor="middle" font-weight="600" fill="#1e6b2a" font-size="12">PM / BA</text>
+  <text x="95" y="80" text-anchor="middle" fill="#1e6b2a" font-size="10">business questions</text>
+  <text x="95" y="94" text-anchor="middle" fill="#1e6b2a" font-size="10">metric definitions</text>
+
+  <!-- Engineering box (top-right) -->
+  <rect x="550" y="38" width="150" height="60" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.5" rx="5"/>
+  <text x="625" y="62" text-anchor="middle" font-weight="600" fill="#1e6b2a" font-size="12">Engineering</text>
+  <text x="625" y="80" text-anchor="middle" fill="#1e6b2a" font-size="10">source schemas</text>
+  <text x="625" y="94" text-anchor="middle" fill="#1e6b2a" font-size="10">event definitions</text>
+
+  <!-- QA box (bottom-left) -->
+  <rect x="20" y="222" width="150" height="60" fill="#f5e6d3" stroke="#c9956a" stroke-width="1.5" rx="5"/>
+  <text x="95" y="246" text-anchor="middle" font-weight="600" fill="#7a4a1e" font-size="12">QA</text>
+  <text x="95" y="264" text-anchor="middle" fill="#7a4a1e" font-size="10">test datasets</text>
+  <text x="95" y="278" text-anchor="middle" fill="#7a4a1e" font-size="10">DQ acceptance criteria</text>
+
+  <!-- Architecture box (bottom-right) -->
+  <rect x="550" y="222" width="150" height="60" fill="#f5e6d3" stroke="#c9956a" stroke-width="1.5" rx="5"/>
+  <text x="625" y="246" text-anchor="middle" font-weight="600" fill="#7a4a1e" font-size="12">Architecture</text>
+  <text x="625" y="264" text-anchor="middle" fill="#7a4a1e" font-size="10">platform constraints</text>
+  <text x="625" y="278" text-anchor="middle" fill="#7a4a1e" font-size="10">latency · cost budgets</text>
+
+  <!-- DELIVERS box (below center) -->
+  <rect x="230" y="220" width="260" height="76" fill="#ede0f5" stroke="#8b5db8" stroke-width="1.5" rx="5"/>
+  <text x="360" y="240" text-anchor="middle" font-weight="600" fill="#55237d" font-size="12">Data Team Delivers</text>
+  <text x="360" y="257" text-anchor="middle" fill="#55237d" font-size="10">Versioned datasets · Metric definitions</text>
+  <text x="360" y="272" text-anchor="middle" fill="#55237d" font-size="10">Lineage · Data contracts with SLAs</text>
+  <text x="360" y="287" text-anchor="middle" fill="#55237d" font-size="10">Documentation business users can read</text>
+
+  <!-- Arrows: inbound (→ Data Team) -->
+  <!-- PM/BA → -->
+  <line x1="170" y1="68" x2="268" y2="140" stroke="#4a9e58" stroke-width="1.5" marker-end="url(#garrw)"/>
+  <!-- Engineering → -->
+  <line x1="550" y1="68" x2="452" y2="140" stroke="#4a9e58" stroke-width="1.5" marker-end="url(#garrw)"/>
+  <!-- QA → -->
+  <line x1="170" y1="252" x2="268" y2="192" stroke="#c9956a" stroke-width="1.5" marker-end="url(#oarrw)"/>
+  <!-- Architecture → -->
+  <line x1="550" y1="252" x2="452" y2="192" stroke="#c9956a" stroke-width="1.5" marker-end="url(#oarrw)"/>
+  <!-- Data Team → Delivers -->
+  <line x1="360" y1="190" x2="360" y2="218" stroke="#8b5db8" stroke-width="1.5" marker-end="url(#parrw)"/>
+
+  <defs>
+    <marker id="garrw" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#4a9e58"/></marker>
+    <marker id="oarrw" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#c9956a"/></marker>
+    <marker id="parrw" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#8b5db8"/></marker>
+  </defs>
+
+  <!-- Lineage note -->
+  <text x="360" y="312" text-anchor="middle" fill="#c94a4a" font-size="11">Most broken handoff: data shipped without lineage → ask "show me source-to-table lineage"</text>
+</svg>

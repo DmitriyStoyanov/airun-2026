@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="410" fill="#fafafa" rx="8"/>
+  <text x="360" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Risk gates — Wide runs four, the AI-native specialist runs six</text>
+
+  <text x="360" y="50" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Wide level — four gates (all learners)</text>
+
+  <!-- Value -->
+  <rect x="20" y="60" width="330" height="80" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="185" y="84" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5f8a">Value risk</text>
+  <text x="185" y="106" text-anchor="middle" font-size="10" fill="#333">Will the segment want / use / pay —</text>
+  <text x="185" y="124" text-anchor="middle" font-size="10" fill="#333">and will it move the named outcome?</text>
+
+  <!-- Usability -->
+  <rect x="370" y="60" width="330" height="80" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="535" y="84" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5f8a">Usability risk</text>
+  <text x="535" y="106" text-anchor="middle" font-size="10" fill="#333">Can the user use it, calibrate trust,</text>
+  <text x="535" y="124" text-anchor="middle" font-size="10" fill="#333">recover from errors? + change management</text>
+
+  <!-- Feasibility -->
+  <rect x="20" y="150" width="330" height="80" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="185" y="174" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5f8a">Feasibility risk</text>
+  <text x="185" y="196" text-anchor="middle" font-size="10" fill="#333">Can engineering build it? Graded at</text>
+  <text x="185" y="214" text-anchor="middle" font-size="10" fill="#333">demo · POC · operational tiers</text>
+
+  <!-- Viability -->
+  <rect x="370" y="150" width="330" height="80" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="535" y="174" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5f8a">Viability risk</text>
+  <text x="535" y="196" text-anchor="middle" font-size="10" fill="#333">Legal, finance, brand, unit economics</text>
+  <text x="535" y="214" text-anchor="middle" font-size="10" fill="#333">+ operational timeline dependencies</text>
+
+  <!-- divider -->
+  <line x1="20" y1="250" x2="700" y2="250" stroke="#ccc" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="360" y="272" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">AI-native extension → six gates (Deep / specialist)</text>
+
+  <!-- Model Risk -->
+  <rect x="20" y="282" width="330" height="72" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="185" y="312" text-anchor="middle" font-size="13" font-weight="600" fill="#7a4a1e">Model risk</text>
+  <text x="185" y="334" text-anchor="middle" font-size="10" fill="#666">Added for AI-native opportunities (Deep Theory)</text>
+
+  <!-- Data / Ethical Risk -->
+  <rect x="370" y="282" width="330" height="72" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="535" y="312" text-anchor="middle" font-size="13" font-weight="600" fill="#7a4a1e">Data / Ethical risk</text>
+  <text x="535" y="334" text-anchor="middle" font-size="10" fill="#666">Added for AI-native opportunities (Deep Theory)</text>
+
+  <text x="360" y="384" text-anchor="middle" font-size="10" fill="#888">Wide discipline: know the four, grade with operational dimensions. The L3 specialist runs all six.</text>
+</svg>

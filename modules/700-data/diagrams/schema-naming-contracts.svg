@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="760" height="300" fill="#fafafa" rx="8"/>
+  <text x="380" y="22" text-anchor="middle" font-weight="700" fill="#333" font-size="14">Schema, Naming Standards, and Contracts</text>
+
+  <!-- Naming conventions box -->
+  <rect x="16" y="36" width="320" height="130" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5" rx="6"/>
+  <text x="176" y="56" text-anchor="middle" font-weight="700" fill="#1d5f8a" font-size="13">Naming Conventions</text>
+  <text x="34" y="75" fill="#1d5f8a" font-size="11">▸  snake_case for all identifiers</text>
+  <text x="34" y="93" fill="#1d5f8a" font-size="11">▸  _id suffix → surrogate keys   (customer_id)</text>
+  <text x="34" y="111" fill="#1d5f8a" font-size="11">▸  _at suffix → timestamps        (created_at)</text>
+  <text x="34" y="129" fill="#1d5f8a" font-size="11">▸  _date suffix → date columns    (order_date)</text>
+  <text x="34" y="147" fill="#1d5f8a" font-size="11">▸  is_ prefix → booleans          (is_returned)</text>
+  <text x="34" y="165" fill="#888" font-size="10">Enforced by: SQLFluff linter in CI — not by convention alone</text>
+
+  <!-- Additive vs Breaking box -->
+  <rect x="354" y="36" width="390" height="130" fill="#fafafa" stroke="#ccc" stroke-width="1" rx="6"/>
+  <text x="549" y="56" text-anchor="middle" font-weight="700" fill="#333" font-size="13">Schema Change Classification</text>
+
+  <!-- Additive -->
+  <rect x="366" y="64" width="174" height="90" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.5" rx="5"/>
+  <text x="453" y="83" text-anchor="middle" font-weight="600" fill="#1e6b2a" font-size="12">Additive ✓</text>
+  <text x="453" y="100" text-anchor="middle" fill="#1e6b2a" font-size="11">Add nullable column</text>
+  <text x="453" y="116" text-anchor="middle" fill="#1e6b2a" font-size="11">Add new table</text>
+  <text x="453" y="132" text-anchor="middle" fill="#555" font-size="10">Deploy without</text>
+  <text x="453" y="145" text-anchor="middle" fill="#555" font-size="10">consumer coordination</text>
+
+  <!-- Breaking -->
+  <rect x="558" y="64" width="174" height="90" fill="#fde8e8" stroke="#c94a4a" stroke-width="1.5" rx="5"/>
+  <text x="645" y="83" text-anchor="middle" font-weight="600" fill="#8a1d1d" font-size="12">Breaking ✗</text>
+  <text x="645" y="100" text-anchor="middle" fill="#8a1d1d" font-size="11">Remove / rename column</text>
+  <text x="645" y="116" text-anchor="middle" fill="#8a1d1d" font-size="11">Change data type</text>
+  <text x="645" y="132" text-anchor="middle" fill="#555" font-size="10">≥2 release cycle</text>
+  <text x="645" y="145" text-anchor="middle" fill="#555" font-size="10">deprecation window</text>
+
+  <!-- ODCS Contract box -->
+  <rect x="16" y="182" width="728" height="106" fill="#fff8e6" stroke="#c9956a" stroke-width="1.5" rx="6"/>
+  <text x="380" y="202" text-anchor="middle" font-weight="700" fill="#7a4a1e" font-size="13">ODCS Data Contract (machine-readable YAML)</text>
+
+  <!-- YAML snippet -->
+  <rect x="30" y="210" width="340" height="68" fill="#1e1e1e" rx="4"/>
+  <text x="44" y="227" fill="#9cdcfe" font-size="10" font-family="monospace">dataset:</text>
+  <text x="54" y="241" fill="#ce9178" font-size="10" font-family="monospace">name: gold_daily_kpi</text>
+  <text x="54" y="255" fill="#ce9178" font-size="10" font-family="monospace">owner: finance-team@epam.com</text>
+  <text x="54" y="269" fill="#ce9178" font-size="10" font-family="monospace">sla: fresh within 4h · MAJOR.MINOR.PATCH</text>
+  <text x="54" y="283" fill="#9cdcfe" font-size="10" font-family="monospace">quality: [non-null order_id, positive amount]</text>
+
+  <!-- What contract enforces -->
+  <text x="400" y="225" fill="#7a4a1e" font-size="11" font-weight="600">Contract validates on every pipeline run:</text>
+  <text x="400" y="243" fill="#7a4a1e" font-size="11">▸  Schema matches declared columns + types</text>
+  <text x="400" y="259" fill="#7a4a1e" font-size="11">▸  Quality expectations pass (non-null, positive)</text>
+  <text x="400" y="275" fill="#7a4a1e" font-size="11">▸  SLA met (freshness timestamp within window)</text>
+  <text x="400" y="283" fill="#888" font-size="10">Tool: Data Contract CLI — open-source, runs in CI</text>
+</svg>

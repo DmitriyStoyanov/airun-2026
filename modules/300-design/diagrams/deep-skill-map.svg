@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="680" height="300" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="340" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Deep path map — 12 sub-skills, three tiers, building left to right</text>
+
+  <!-- Tier headers -->
+  <rect x="16" y="42" width="204" height="48" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="118" y="60" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">INTERMEDIATE</text>
+  <text x="118" y="76" text-anchor="middle" font-size="9" fill="#1d5f8a">discipline &amp; gating</text>
+  <text x="118" y="87" text-anchor="middle" font-size="9" fill="#1d5f8a">FRAME → INVESTIGATE</text>
+
+  <rect x="238" y="42" width="204" height="48" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="340" y="60" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">ADVANCED</text>
+  <text x="340" y="76" text-anchor="middle" font-size="9" fill="#1d5f8a">generate · evaluate · AI-AC</text>
+  <text x="340" y="87" text-anchor="middle" font-size="9" fill="#1d5f8a">INVESTIGATE → DEFINE</text>
+
+  <rect x="460" y="42" width="204" height="48" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="562" y="60" text-anchor="middle" font-size="12" font-weight="600" fill="#7a4a1e">EXPERT</text>
+  <text x="562" y="76" text-anchor="middle" font-size="9" fill="#7a4a1e">handoff · pipeline · trust</text>
+  <text x="562" y="87" text-anchor="middle" font-size="9" fill="#7a4a1e">DESIGN &amp; DEVELOP</text>
+
+  <!-- Progression arrows -->
+  <line x1="220" y1="66" x2="238" y2="66" stroke="#5b9ec9" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <line x1="442" y1="66" x2="460" y2="66" stroke="#c9956a" stroke-width="1.5" marker-end="url(#arrowOrange)"/>
+
+  <!-- Intermediate chips (4) -->
+  <rect x="22" y="98" width="192" height="30" fill="#eef5fc" stroke="#5b9ec9" rx="3"/>
+  <text x="118" y="117" text-anchor="middle" font-size="11" fill="#333">3-1 AI Prompt Engineering</text>
+  <rect x="22" y="134" width="192" height="30" fill="#eef5fc" stroke="#5b9ec9" rx="3"/>
+  <text x="118" y="153" text-anchor="middle" font-size="11" fill="#333">3-3 Prompt Library Governance</text>
+  <rect x="22" y="170" width="192" height="30" fill="#eef5fc" stroke="#5b9ec9" rx="3"/>
+  <text x="118" y="189" text-anchor="middle" font-size="11" fill="#333">1-1 AI Feasibility Assessment</text>
+  <rect x="22" y="206" width="192" height="30" fill="#eef5fc" stroke="#5b9ec9" rx="3"/>
+  <text x="118" y="225" text-anchor="middle" font-size="11" fill="#333">8-2 Synthetic Persona Testing</text>
+
+  <!-- Advanced chips (5) -->
+  <rect x="244" y="98" width="192" height="26" fill="#eef5fc" stroke="#5b9ec9" rx="3"/>
+  <text x="340" y="115" text-anchor="middle" font-size="11" fill="#333">9-1 AI Service Blueprinting</text>
+  <rect x="244" y="128" width="192" height="26" fill="#eef5fc" stroke="#5b9ec9" rx="3"/>
+  <text x="340" y="145" text-anchor="middle" font-size="11" fill="#333">2-1 AI-Generated Assets</text>
+  <rect x="244" y="158" width="192" height="26" fill="#eef5fc" stroke="#5b9ec9" rx="3"/>
+  <text x="340" y="175" text-anchor="middle" font-size="11" fill="#333">2-2 AI-Generated UI Design</text>
+  <rect x="244" y="188" width="192" height="26" fill="#eef5fc" stroke="#5b9ec9" rx="3"/>
+  <text x="340" y="205" text-anchor="middle" font-size="11" fill="#333">8-1 AI UX Evaluation</text>
+  <rect x="244" y="218" width="192" height="26" fill="#eef5fc" stroke="#5b9ec9" rx="3"/>
+  <text x="340" y="235" text-anchor="middle" font-size="11" fill="#333">4-2 AI Stories &amp; AC</text>
+
+  <!-- Expert chips (3; Skill 6 is the highlighted spine) -->
+  <rect x="466" y="98" width="192" height="32" fill="#fff8f0" stroke="#c9956a" rx="3"/>
+  <text x="562" y="118" text-anchor="middle" font-size="11" fill="#333">4-1 Agent-Ready Handoff</text>
+  <rect x="466" y="138" width="192" height="32" fill="#fff8f0" stroke="#c9956a" rx="3"/>
+  <text x="562" y="158" text-anchor="middle" font-size="11" fill="#333">4-3 Agent-Driven Design</text>
+  <rect x="466" y="178" width="192" height="44" fill="#f5e6d3" stroke="#c9956a" stroke-width="2" rx="3"/>
+  <text x="562" y="199" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">★ Skill 6 — AI Trust UX</text>
+  <text x="562" y="213" text-anchor="middle" font-size="9" fill="#7a4a1e">spine of the Deep katas (D.1 → D.6)</text>
+
+  <!-- Footer note -->
+  <rect x="16" y="260" width="648" height="26" fill="#f0f0f0" rx="4"/>
+  <text x="340" y="277" text-anchor="middle" font-size="10" fill="#666">Each tier is the practical L3 floor — the AI Skill Matrix holds the Novice → Expert ceiling for every sub-skill.</text>
+
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#5b9ec9"/>
+    </marker>
+    <marker id="arrowOrange" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#c9956a"/>
+    </marker>
+  </defs>
+</svg>

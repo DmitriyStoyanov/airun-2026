@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="260" fill="#fafafa" rx="8"/>
+  <text x="360" y="24" text-anchor="middle" font-weight="700" fill="#333" font-size="14">Ingestion Patterns</text>
+
+  <!-- Batch column -->
+  <rect x="20" y="38" width="210" height="44" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.5" rx="5"/>
+  <text x="125" y="56" text-anchor="middle" font-weight="700" fill="#1e6b2a" font-size="13">Batch</text>
+  <text x="125" y="74" text-anchor="middle" fill="#1e6b2a" font-size="11">hourly / daily schedule</text>
+
+  <rect x="20" y="100" width="210" height="100" fill="#edf7ee" stroke="#4a9e58" stroke-width="1" rx="5"/>
+  <text x="125" y="122" text-anchor="middle" fill="#1e6b2a" font-size="11">Bounded data slice per run</text>
+  <text x="125" y="140" text-anchor="middle" fill="#1e6b2a" font-size="11">Low complexity</text>
+  <text x="125" y="158" text-anchor="middle" fill="#1e6b2a" font-size="11">Freshness: hours to days</text>
+  <text x="125" y="176" text-anchor="middle" fill="#1e6b2a" font-size="11">Use: reporting, analytics</text>
+
+  <text x="125" y="222" text-anchor="middle" fill="#555" font-size="11">▼ trigger: clock</text>
+  <text x="125" y="240" text-anchor="middle" fill="#888" font-size="10">Airflow · dbt · SSIS</text>
+
+  <!-- Micro-batch column -->
+  <rect x="255" y="38" width="210" height="44" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5" rx="5"/>
+  <text x="360" y="56" text-anchor="middle" font-weight="700" fill="#1d5f8a" font-size="13">Micro-batch</text>
+  <text x="360" y="74" text-anchor="middle" fill="#1d5f8a" font-size="11">every 1–15 minutes</text>
+
+  <rect x="255" y="100" width="210" height="100" fill="#edf3fa" stroke="#5b9ec9" stroke-width="1" rx="5"/>
+  <text x="360" y="122" text-anchor="middle" fill="#1d5f8a" font-size="11">Near-real-time slice</text>
+  <text x="360" y="140" text-anchor="middle" fill="#1d5f8a" font-size="11">Moderate complexity</text>
+  <text x="360" y="158" text-anchor="middle" fill="#1d5f8a" font-size="11">Freshness: minutes</text>
+  <text x="360" y="176" text-anchor="middle" fill="#1d5f8a" font-size="11">Use: operational dashboards</text>
+
+  <text x="360" y="222" text-anchor="middle" fill="#555" font-size="11">▼ trigger: clock (short interval)</text>
+  <text x="360" y="240" text-anchor="middle" fill="#888" font-size="10">Spark Structured Streaming · Flink</text>
+
+  <!-- Streaming column -->
+  <rect x="490" y="38" width="210" height="44" fill="#f5e6d3" stroke="#c9956a" stroke-width="1.5" rx="5"/>
+  <text x="595" y="56" text-anchor="middle" font-weight="700" fill="#7a4a1e" font-size="13">Streaming</text>
+  <text x="595" y="74" text-anchor="middle" fill="#7a4a1e" font-size="11">event-by-event, sub-second</text>
+
+  <rect x="490" y="100" width="210" height="100" fill="#fdf3ea" stroke="#c9956a" stroke-width="1" rx="5"/>
+  <text x="595" y="122" text-anchor="middle" fill="#7a4a1e" font-size="11">Continuous event stream</text>
+  <text x="595" y="140" text-anchor="middle" fill="#7a4a1e" font-size="11">High complexity (stateful)</text>
+  <text x="595" y="158" text-anchor="middle" fill="#7a4a1e" font-size="11">Freshness: milliseconds</text>
+  <text x="595" y="176" text-anchor="middle" fill="#7a4a1e" font-size="11">Use: fraud, real-time alerts</text>
+
+  <text x="595" y="222" text-anchor="middle" fill="#555" font-size="11">▼ trigger: event arrival</text>
+  <text x="595" y="240" text-anchor="middle" fill="#888" font-size="10">Kafka · Kinesis · Pub/Sub</text>
+
+  <!-- Rule: choose by freshness requirement -->
+  <text x="360" y="258" text-anchor="middle" fill="#888" font-size="10">Choose pattern based on consumer's freshness requirement — not technology preference</text>
+</svg>

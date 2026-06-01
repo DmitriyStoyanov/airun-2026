@@ -1,0 +1,151 @@
+<svg viewBox="0 0 720 430" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif">
+  <rect width="720" height="430" fill="#f8f9fa" rx="10"/>
+  <defs>
+    <clipPath id="c1"><rect x="60" y="110" width="192" height="320"/></clipPath>
+    <clipPath id="c2"><rect x="264" y="110" width="196" height="320"/></clipPath>
+    <clipPath id="c3"><rect x="472" y="110" width="232" height="320"/></clipPath>
+  </defs>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="720" height="46" rx="10" fill="#1a1a2e"/>
+  <rect x="0" y="34" width="720" height="12" fill="#1a1a2e"/>
+  <text x="360" y="27" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">AI Security Control Stack: Preventive · Detective · Responsive</text>
+  <text x="360" y="60" text-anchor="middle" font-size="10" fill="#555">One control per class for every High-severity threat. A single class is not defense in depth.</text>
+
+  <!-- Column headers -->
+  <rect x="60" y="68" width="192" height="40" rx="5" fill="#1a5276"/>
+  <text x="156" y="83" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">PREVENTIVE</text>
+  <text x="156" y="100" text-anchor="middle" font-size="9.5" fill="#aed6f1">Stops before it reaches the asset</text>
+
+  <rect x="264" y="68" width="196" height="40" rx="5" fill="#145a32"/>
+  <text x="362" y="83" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">DETECTIVE</text>
+  <text x="362" y="100" text-anchor="middle" font-size="9.5" fill="#a9dfbf">Notices after it reaches the asset</text>
+
+  <rect x="472" y="68" width="232" height="40" rx="5" fill="#7b241c"/>
+  <text x="588" y="83" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">RESPONSIVE</text>
+  <text x="588" y="100" text-anchor="middle" font-size="9.5" fill="#f1948a">Contains or reverses the damage</text>
+
+  <!-- Row label column (x=0-56) -->
+  <!-- Row backgrounds: 5 rows × 60px, starting at y=110 -->
+  <rect x="60" y="110" width="648" height="60" rx="2" fill="#eaf4fb"/>
+  <rect x="60" y="172" width="648" height="60" rx="2" fill="#f5f5f5"/>
+  <rect x="60" y="234" width="648" height="60" rx="2" fill="#eaf4fb"/>
+  <rect x="60" y="296" width="648" height="60" rx="2" fill="#f5f5f5"/>
+  <rect x="60" y="358" width="648" height="60" rx="2" fill="#eaf4fb"/>
+
+  <!-- Row labels (vertically centered in each 60px row) -->
+  <text x="8" y="145" font-size="9.5" font-weight="700" fill="#2c3e50">Input</text>
+  <text x="8" y="205" font-size="9.5" font-weight="700" fill="#2c3e50">Context</text>
+  <text x="8" y="265" font-size="9.5" font-weight="700" fill="#2c3e50">Output</text>
+  <text x="8" y="325" font-size="9.5" font-weight="700" fill="#2c3e50">Agent</text>
+  <text x="8" y="385" font-size="9.5" font-weight="700" fill="#2c3e50">Infra</text>
+
+  <!-- === ROW 1: Input (y=110-170) === -->
+  <!-- Preventive -->
+  <g clip-path="url(#c1)">
+    <text x="64" y="126" font-size="10" font-weight="600" fill="#1a5276">Llama-Prompt-Guard-2 classifier</text>
+    <text x="64" y="141" font-size="9.5" fill="#444">Rate limits + input length limits</text>
+    <text x="64" y="156" font-size="8.5" fill="#888">→ LLM01 · LLM07</text>
+  </g>
+  <!-- Detective -->
+  <g clip-path="url(#c2)">
+    <text x="268" y="126" font-size="10" font-weight="600" fill="#145a32">Classifier flag-rate alert</text>
+    <text x="268" y="141" font-size="9.5" fill="#444">&gt;2% in 5-min window → page on-call</text>
+    <text x="268" y="156" font-size="8.5" fill="#888">Promptfoo · PyRIT · Garak probes</text>
+  </g>
+  <!-- Responsive -->
+  <g clip-path="url(#c3)">
+    <text x="476" y="126" font-size="10" font-weight="600" fill="#7b241c">Block malicious input; return 400</text>
+    <text x="476" y="141" font-size="9.5" fill="#444">Prompt-template freeze on incident</text>
+    <text x="476" y="156" font-size="8.5" fill="#888">Out-of-band kill-switch (not via agent)</text>
+  </g>
+
+  <!-- === ROW 2: Context (y=172-232) === -->
+  <!-- Preventive -->
+  <g clip-path="url(#c1)">
+    <text x="64" y="188" font-size="10" font-weight="600" fill="#1a5276">Document sanitization pre-context</text>
+    <text x="64" y="203" font-size="9.5" fill="#444">PII redaction; source allowlist</text>
+    <text x="64" y="218" font-size="8.5" fill="#888">→ LLM01 indirect · LLM02 · LLM08</text>
+  </g>
+  <!-- Detective -->
+  <g clip-path="url(#c2)">
+    <text x="268" y="188" font-size="10" font-weight="600" fill="#145a32">Retrieval audit log (doc-IDs + ACL)</text>
+    <text x="268" y="203" font-size="9.5" fill="#444">PII classifier on context chunks</text>
+    <text x="268" y="218" font-size="8.5" fill="#888">OpenTelemetry GenAI conventions</text>
+  </g>
+  <!-- Responsive -->
+  <g clip-path="url(#c3)">
+    <text x="476" y="188" font-size="10" font-weight="600" fill="#7b241c">Retrieval-source quarantine</text>
+    <text x="476" y="203" font-size="9.5" fill="#444">Remove / isolate poisoned RAG sources</text>
+    <text x="476" y="218" font-size="8.5" fill="#888">EchoLeak response: email quarantine</text>
+  </g>
+
+  <!-- === ROW 3: Output (y=234-294) === -->
+  <!-- Preventive -->
+  <g clip-path="url(#c1)">
+    <text x="64" y="250" font-size="10" font-weight="600" fill="#1a5276">Output format constraints + PII filter</text>
+    <text x="64" y="265" font-size="9.5" fill="#444">Structured-output schema enforcement</text>
+    <text x="64" y="280" font-size="8.5" fill="#888">→ LLM05 · LLM02</text>
+  </g>
+  <!-- Detective -->
+  <g clip-path="url(#c2)">
+    <text x="268" y="250" font-size="10" font-weight="600" fill="#145a32">Output PII scan + flag-rate alert</text>
+    <text x="268" y="265" font-size="9.5" fill="#444">Responses sampled for eval scoring</text>
+    <text x="268" y="280" font-size="8.5" fill="#888">Arize AI · WhyLabs · LangSmith</text>
+  </g>
+  <!-- Responsive -->
+  <g clip-path="url(#c3)">
+    <text x="476" y="250" font-size="10" font-weight="600" fill="#7b241c">Output blocker (refusal-by-default)</text>
+    <text x="476" y="265" font-size="9.5" fill="#444">Model rollback to pinned version</text>
+    <text x="476" y="280" font-size="8.5" fill="#888">Feature-flag kill on retrieval source</text>
+  </g>
+
+  <!-- === ROW 4: Agent (y=296-356) === -->
+  <!-- Preventive -->
+  <g clip-path="url(#c1)">
+    <text x="64" y="312" font-size="10" font-weight="600" fill="#1a5276">Scope allowlist (not blocklist)</text>
+    <text x="64" y="327" font-size="9.5" fill="#444">Least-privilege IAM on tool roles</text>
+    <text x="64" y="342" font-size="8.5" fill="#888">→ LLM06 · LLM03 (MCP tools)</text>
+  </g>
+  <!-- Detective -->
+  <g clip-path="url(#c2)">
+    <text x="268" y="312" font-size="10" font-weight="600" fill="#145a32">Full tool-call audit log per session</text>
+    <text x="268" y="327" font-size="9.5" fill="#444">Anomaly on scope-escaping calls</text>
+    <text x="268" y="342" font-size="8.5" fill="#888">SIEM + OpenTelemetry agent spans</text>
+  </g>
+  <!-- Responsive -->
+  <g clip-path="url(#c3)">
+    <text x="476" y="312" font-size="10" font-weight="600" fill="#7b241c">Feature-flag kill switch on the tool</text>
+    <text x="476" y="327" font-size="9.5" fill="#444">Circuit breaker on flag-rate spike</text>
+    <text x="476" y="342" font-size="8.5" fill="#888">Named owner; tested quarterly</text>
+  </g>
+
+  <!-- === ROW 5: Infra (y=358-418) === -->
+  <!-- Preventive -->
+  <g clip-path="url(#c1)">
+    <text x="64" y="374" font-size="10" font-weight="600" fill="#1a5276">Token / cost quotas per identity</text>
+    <text x="64" y="389" font-size="9.5" fill="#444">Network egress allowlist</text>
+    <text x="64" y="404" font-size="8.5" fill="#888">→ LLM10 · LLM06</text>
+  </g>
+  <!-- Detective -->
+  <g clip-path="url(#c2)">
+    <text x="268" y="374" font-size="10" font-weight="600" fill="#145a32">Cost anomaly alert (SIEM / billing)</text>
+    <text x="268" y="389" font-size="9.5" fill="#444">Latency spike = first degradation sign</text>
+    <text x="268" y="404" font-size="8.5" fill="#888">Sysdig LLMjacking detection pattern</text>
+  </g>
+  <!-- Responsive -->
+  <g clip-path="url(#c3)">
+    <text x="476" y="374" font-size="10" font-weight="600" fill="#7b241c">Revoke IAM credentials immediately</text>
+    <text x="476" y="389" font-size="9.5" fill="#444">Block inference endpoint; notify billing</text>
+    <text x="476" y="404" font-size="8.5" fill="#888">NIST SP 800-61 Rev.3 IR playbook</text>
+  </g>
+
+  <!-- Column dividers -->
+  <line x1="256" y1="108" x2="256" y2="420" stroke="#ccc" stroke-width="1"/>
+  <line x1="460" y1="108" x2="460" y2="420" stroke="#ccc" stroke-width="1"/>
+  <!-- Row dividers -->
+  <line x1="60" y1="172" x2="708" y2="172" stroke="#ddd" stroke-width="0.5"/>
+  <line x1="60" y1="234" x2="708" y2="234" stroke="#ddd" stroke-width="0.5"/>
+  <line x1="60" y1="296" x2="708" y2="296" stroke="#ddd" stroke-width="0.5"/>
+  <line x1="60" y1="358" x2="708" y2="358" stroke="#ddd" stroke-width="0.5"/>
+</svg>

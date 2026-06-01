@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 366" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="760" height="366" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="e3l--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+
+  <text x="380" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The three-layer eval stack — run in order</text>
+
+  <!-- top pipeline -->
+  <rect x="150" y="42" width="120" height="40" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="210" y="66" text-anchor="middle" font-size="12" fill="#1d5f8a">input</text>
+  <rect x="300" y="42" width="170" height="40" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="385" y="66" text-anchor="middle" font-size="12" fill="#1d5f8a">model under test</text>
+  <rect x="510" y="42" width="110" height="40" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="565" y="66" text-anchor="middle" font-size="12" fill="#1d5f8a">output</text>
+
+  <line x1="270" y1="62" x2="300" y2="62" stroke="#999" stroke-width="1.5" marker-end="url(#e3l--arrow)"/>
+  <line x1="470" y1="62" x2="510" y2="62" stroke="#999" stroke-width="1.5" marker-end="url(#e3l--arrow)"/>
+  <line x1="565" y1="82" x2="565" y2="102" stroke="#999" stroke-width="1.5" marker-end="url(#e3l--arrow)"/>
+
+  <!-- Layer 1 -->
+  <rect x="40" y="104" width="680" height="66" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="58" y="130" font-size="13" font-weight="600" fill="#1e6b2a">Layer 1 — Code checks</text>
+  <text x="58" y="152" font-size="10.5" fill="#444">Deterministic assertions: schema-valid JSON, no PII, length limit, no banned tokens</text>
+  <text x="702" y="130" text-anchor="end" font-size="10" fill="#1e6b2a">Free · milliseconds</text>
+
+  <line x1="120" y1="170" x2="120" y2="192" stroke="#999" stroke-width="1.5" marker-end="url(#e3l--arrow)"/>
+  <text x="132" y="186" font-size="9.5" fill="#888">reaches the judge</text>
+
+  <!-- Layer 2 -->
+  <rect x="40" y="192" width="680" height="66" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="58" y="218" font-size="13" font-weight="600" fill="#1d5f8a">Layer 2 — LLM-as-judge</text>
+  <text x="58" y="240" font-size="10.5" fill="#444">Scores each output against the rubric — the bulk of the work happens here</text>
+  <text x="702" y="218" text-anchor="end" font-size="10" fill="#1d5f8a">Cents/input · seconds</text>
+
+  <line x1="120" y1="258" x2="120" y2="280" stroke="#999" stroke-width="1.5" marker-end="url(#e3l--arrow)"/>
+  <text x="132" y="274" font-size="9.5" fill="#888">borderlines only</text>
+
+  <!-- Layer 3 -->
+  <rect x="40" y="280" width="680" height="66" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="58" y="306" font-size="13" font-weight="600" fill="#55237d">Layer 3 — Human review</text>
+  <text x="58" y="328" font-size="10.5" fill="#444">Borderline scores, new input categories, periodic judge calibration</text>
+  <text x="702" y="306" text-anchor="end" font-size="10" fill="#55237d">Senior QA judgment</text>
+</svg>

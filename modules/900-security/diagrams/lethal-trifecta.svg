@@ -1,0 +1,58 @@
+<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif">
+  <rect width="720" height="340" fill="#f8f9fa" rx="10"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="720" height="46" rx="10" fill="#1a1a2e"/>
+  <rect x="0" y="34" width="720" height="12" fill="#1a1a2e"/>
+  <text x="360" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" letter-spacing="0.3">The Lethal Trifecta — Simon Willison, 2025</text>
+
+  <!-- Subtitle -->
+  <text x="360" y="63" text-anchor="middle" font-size="11" fill="#555">When all three legs are present simultaneously, blast radius is maximum. Remove one to contain it.</text>
+
+  <!-- Three leg boxes -->
+  <!-- Leg 1: Private Data -->
+  <rect x="20" y="78" width="210" height="160" rx="8" fill="#dce9f5" stroke="#2980b9" stroke-width="2"/>
+  <rect x="20" y="78" width="210" height="38" rx="8" fill="#2980b9"/>
+  <rect x="20" y="100" width="210" height="16" fill="#2980b9"/>
+  <text x="125" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Access to Private Data</text>
+  <text x="125" y="134" text-anchor="middle" font-size="10.5" fill="#1a4a6e">What it includes:</text>
+  <text x="125" y="152" text-anchor="middle" font-size="10" fill="#1d5f8a">PII, credentials, client documents</text>
+  <text x="125" y="168" text-anchor="middle" font-size="10" fill="#1d5f8a">conversation logs, system prompts</text>
+  <text x="125" y="184" text-anchor="middle" font-size="10" fill="#1d5f8a">embedding vectors, training data</text>
+  <text x="125" y="214" text-anchor="middle" font-size="10" fill="#555">→ Remove by: retrieval scoping,</text>
+  <text x="125" y="228" text-anchor="middle" font-size="10" fill="#555">PII redaction, per-user index</text>
+
+  <!-- Leg 2: Untrusted Content -->
+  <rect x="255" y="78" width="210" height="160" rx="8" fill="#fde8d5" stroke="#e67e22" stroke-width="2"/>
+  <rect x="255" y="78" width="210" height="38" rx="8" fill="#e67e22"/>
+  <rect x="255" y="100" width="210" height="16" fill="#e67e22"/>
+  <text x="360" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Exposure to Untrusted Content</text>
+  <text x="360" y="134" text-anchor="middle" font-size="10.5" fill="#6e3010">What it includes:</text>
+  <text x="360" y="152" text-anchor="middle" font-size="10" fill="#8b4513">RAG chunks from external sources</text>
+  <text x="360" y="168" text-anchor="middle" font-size="10" fill="#8b4513">user input, emails, SharePoint docs</text>
+  <text x="360" y="184" text-anchor="middle" font-size="10" fill="#8b4513">tool-call results, web content</text>
+  <text x="360" y="214" text-anchor="middle" font-size="10" fill="#555">→ Remove by: structured-output,</text>
+  <text x="360" y="228" text-anchor="middle" font-size="10" fill="#555">XML-tagged inputs, sanitize chunks</text>
+
+  <!-- Leg 3: External Comms -->
+  <rect x="490" y="78" width="210" height="160" rx="8" fill="#e8d5f5" stroke="#8e44ad" stroke-width="2"/>
+  <rect x="490" y="78" width="210" height="38" rx="8" fill="#8e44ad"/>
+  <rect x="490" y="100" width="210" height="16" fill="#8e44ad"/>
+  <text x="595" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">External Communication Ability</text>
+  <text x="595" y="134" text-anchor="middle" font-size="10.5" fill="#4a1070">What it includes:</text>
+  <text x="595" y="152" text-anchor="middle" font-size="10" fill="#6a1a8a">outbound HTTP / API calls</text>
+  <text x="595" y="168" text-anchor="middle" font-size="10" fill="#6a1a8a">Markdown rendering with URL links</text>
+  <text x="595" y="184" text-anchor="middle" font-size="10" fill="#6a1a8a">email send, webhook triggers</text>
+  <text x="595" y="214" text-anchor="middle" font-size="10" fill="#555">→ Remove by: egress allow-list,</text>
+  <text x="595" y="228" text-anchor="middle" font-size="10" fill="#555">disable Markdown URL rendering</text>
+
+  <!-- All 3 present: escalate -->
+  <rect x="20" y="252" width="680" height="72" rx="8" fill="#fdf2f2" stroke="#e74c3c" stroke-width="2"/>
+  <text x="360" y="274" text-anchor="middle" font-size="12" font-weight="700" fill="#c0392b">⚠  All three legs active → escalate before scoping further</text>
+  <text x="360" y="294" text-anchor="middle" font-size="10.5" fill="#555">EchoLeak (CVE-2025-32711): M365 Copilot — mailbox PII + untrusted email + Markdown exfil URL</text>
+  <text x="360" y="312" text-anchor="middle" font-size="10.5" fill="#555">Replit/SaaStr (Jul 2025): prod DB + agent context + write-access → database dropped</text>
+
+  <!-- Arrows between legs showing combination -->
+  <text x="237" y="162" text-anchor="middle" font-size="18" fill="#999">+</text>
+  <text x="472" y="162" text-anchor="middle" font-size="18" fill="#999">+</text>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="800" height="200" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="400" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The PROD/BA operating model — four blocks</text>
+
+  <!-- Arrow defs -->
+  <defs>
+    <marker id="opmodel--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+
+  <!-- Block 1: Context Engineering -->
+  <rect x="24" y="44" width="164" height="70" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="106" y="66" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Context Engineering</text>
+  <text x="106" y="84" text-anchor="middle" font-size="10" fill="#444">Curate inputs that make</text>
+  <text x="106" y="98" text-anchor="middle" font-size="10" fill="#444">spec-drafting agents accurate</text>
+
+  <!-- Arrow 1→2 -->
+  <line x1="188" y1="79" x2="214" y2="79" stroke="#999" stroke-width="1.5" marker-end="url(#opmodel--arrow)"/>
+
+  <!-- Block 2: Spec Co-Creation -->
+  <rect x="222" y="44" width="164" height="70" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="304" y="66" text-anchor="middle" font-size="11" font-weight="600" fill="#1e6b2a">Spec Co-Creation</text>
+  <text x="304" y="84" text-anchor="middle" font-size="10" fill="#444">Draft executable specs</text>
+  <text x="304" y="98" text-anchor="middle" font-size="10" fill="#444">with AI as partner</text>
+
+  <!-- Arrow 2→3 -->
+  <line x1="386" y1="79" x2="412" y2="79" stroke="#999" stroke-width="1.5" marker-end="url(#opmodel--arrow)"/>
+
+  <!-- Block 3: Agentic Prototyping -->
+  <rect x="420" y="44" width="164" height="70" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="502" y="66" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">Agentic Prototyping</text>
+  <text x="502" y="84" text-anchor="middle" font-size="10" fill="#444">Throwaway prototypes</text>
+  <text x="502" y="98" text-anchor="middle" font-size="10" fill="#444">to validate specs</text>
+
+  <!-- Arrow 3→4 -->
+  <line x1="584" y1="79" x2="610" y2="79" stroke="#999" stroke-width="1.5" marker-end="url(#opmodel--arrow)"/>
+
+  <!-- Block 4: Outcome Auditing -->
+  <rect x="618" y="44" width="158" height="70" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="697" y="66" text-anchor="middle" font-size="11" font-weight="600" fill="#55237d">Outcome Auditing</text>
+  <text x="697" y="84" text-anchor="middle" font-size="10" fill="#444">Close loop from prod</text>
+  <text x="697" y="98" text-anchor="middle" font-size="10" fill="#444">signal back to spec</text>
+
+  <!-- Core artefacts row -->
+  <text x="106" y="136" text-anchor="middle" font-size="9" fill="#666">Product/customer context,</text>
+  <text x="106" y="148" text-anchor="middle" font-size="9" fill="#666">technical constraints, prior decisions</text>
+
+  <text x="304" y="136" text-anchor="middle" font-size="9" fill="#666">Executable spec,</text>
+  <text x="304" y="148" text-anchor="middle" font-size="9" fill="#666">stories + ACs, eval criteria</text>
+
+  <text x="502" y="136" text-anchor="middle" font-size="9" fill="#666">Functional prototype,</text>
+  <text x="502" y="148" text-anchor="middle" font-size="9" fill="#666">validation brief</text>
+
+  <text x="697" y="136" text-anchor="middle" font-size="9" fill="#666">Decision Memory,</text>
+  <text x="697" y="148" text-anchor="middle" font-size="9" fill="#666">traceability matrix</text>
+
+  <!-- Feedback loop arrow (4 back to 1) -->
+  <path d="M697,114 C697,170 106,170 106,114" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#opmodel--arrow)"/>
+  <text x="400" y="184" text-anchor="middle" font-size="9" fill="#888">Outcome signals feed back into context for next iteration</text>
+</svg>

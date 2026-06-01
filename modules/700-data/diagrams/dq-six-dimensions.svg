@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="240" fill="#fafafa" rx="8"/>
+  <text x="360" y="24" text-anchor="middle" font-weight="700" fill="#333" font-size="14">Six Dimensions of Data Quality</text>
+
+  <!-- Row 1 -->
+  <!-- Accuracy -->
+  <rect x="20" y="38" width="210" height="84" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.5" rx="6"/>
+  <text x="125" y="62" text-anchor="middle" font-weight="700" fill="#1e6b2a" font-size="13">Accuracy</text>
+  <text x="125" y="82" text-anchor="middle" fill="#1e6b2a" font-size="11">Value matches reality</text>
+  <text x="125" y="99" text-anchor="middle" fill="#1e6b2a" font-size="11">Example: price = $12.99</text>
+  <text x="125" y="114" text-anchor="middle" fill="#888" font-size="10">not $1299 or -$12.99</text>
+
+  <!-- Completeness -->
+  <rect x="255" y="38" width="210" height="84" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5" rx="6"/>
+  <text x="360" y="62" text-anchor="middle" font-weight="700" fill="#1d5f8a" font-size="13">Completeness</text>
+  <text x="360" y="82" text-anchor="middle" fill="#1d5f8a" font-size="11">Required fields populated</text>
+  <text x="360" y="99" text-anchor="middle" fill="#1d5f8a" font-size="11">Example: no null order_id</text>
+  <text x="360" y="114" text-anchor="middle" fill="#888" font-size="10">in completed orders</text>
+
+  <!-- Consistency -->
+  <rect x="490" y="38" width="210" height="84" fill="#f5e6d3" stroke="#c9956a" stroke-width="1.5" rx="6"/>
+  <text x="595" y="62" text-anchor="middle" font-weight="700" fill="#7a4a1e" font-size="13">Consistency</text>
+  <text x="595" y="82" text-anchor="middle" fill="#7a4a1e" font-size="11">Values agree across systems</text>
+  <text x="595" y="99" text-anchor="middle" fill="#7a4a1e" font-size="11">Example: CRM total = ERP total</text>
+  <text x="595" y="114" text-anchor="middle" fill="#888" font-size="10">for same time window</text>
+
+  <!-- Row 2 -->
+  <!-- Uniqueness -->
+  <rect x="20" y="144" width="210" height="84" fill="#fde8e8" stroke="#c94a4a" stroke-width="1.5" rx="6"/>
+  <text x="125" y="168" text-anchor="middle" font-weight="700" fill="#8a1d1d" font-size="13">Uniqueness</text>
+  <text x="125" y="188" text-anchor="middle" fill="#8a1d1d" font-size="11">No unexpected duplicates</text>
+  <text x="125" y="205" text-anchor="middle" fill="#8a1d1d" font-size="11">Example: one row per order_id</text>
+  <text x="125" y="220" text-anchor="middle" fill="#888" font-size="10">in silver layer</text>
+
+  <!-- Timeliness -->
+  <rect x="255" y="144" width="210" height="84" fill="#ede0f5" stroke="#8b5db8" stroke-width="1.5" rx="6"/>
+  <text x="360" y="168" text-anchor="middle" font-weight="700" fill="#55237d" font-size="13">Timeliness</text>
+  <text x="360" y="188" text-anchor="middle" fill="#55237d" font-size="11">Data fresh enough</text>
+  <text x="360" y="205" text-anchor="middle" fill="#55237d" font-size="11">Example: gold updated</text>
+  <text x="360" y="220" text-anchor="middle" fill="#888" font-size="10">within 4h of source</text>
+
+  <!-- Validity -->
+  <rect x="490" y="144" width="210" height="84" fill="#e8f0fe" stroke="#5b7ec9" stroke-width="1.5" rx="6"/>
+  <text x="595" y="168" text-anchor="middle" font-weight="700" fill="#1d3f8a" font-size="13">Validity</text>
+  <text x="595" y="188" text-anchor="middle" fill="#1d3f8a" font-size="11">Values in allowed domain</text>
+  <text x="595" y="205" text-anchor="middle" fill="#1d3f8a" font-size="11">Example: country_code in</text>
+  <text x="595" y="220" text-anchor="middle" fill="#888" font-size="10">ISO-3166 list</text>
+</svg>

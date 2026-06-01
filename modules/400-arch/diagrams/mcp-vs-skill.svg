@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="760" height="300" fill="#fafafa" rx="8"/>
+
+  <text x="380" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Two ways to equip an agent</text>
+
+  <!-- MCP server panel (left, blue) -->
+  <rect x="20" y="44" width="350" height="200" fill="#eef5fc" stroke="#5b9ec9" rx="6"/>
+  <rect x="20" y="44" width="350" height="28" fill="#d8eaf6" stroke="#5b9ec9" rx="6"/>
+  <text x="195" y="63" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5f8a">MCP server</text>
+
+  <text x="34" y="98" font-size="11" font-weight="600" fill="#1d5f8a">Packages</text>
+  <text x="34" y="116" font-size="11" fill="#333">capabilities + data</text>
+
+  <text x="34" y="150" font-size="11" font-weight="600" fill="#1d5f8a">Gives the agent</text>
+  <text x="34" y="168" font-size="11" fill="#333">its reach — what it can touch</text>
+
+  <text x="34" y="202" font-size="11" font-weight="600" fill="#1d5f8a">Example</text>
+  <text x="34" y="220" font-size="11" fill="#333">read a database, trigger a pipeline</text>
+
+  <!-- Agent Skill panel (right, orange) -->
+  <rect x="390" y="44" width="350" height="200" fill="#fff8f0" stroke="#c9956a" rx="6"/>
+  <rect x="390" y="44" width="350" height="28" fill="#f5e6d3" stroke="#c9956a" rx="6"/>
+  <text x="565" y="63" text-anchor="middle" font-size="13" font-weight="600" fill="#7a4a1e">Agent Skill</text>
+
+  <text x="404" y="98" font-size="11" font-weight="600" fill="#7a4a1e">Packages</text>
+  <text x="404" y="116" font-size="11" fill="#333">procedures + instructions</text>
+
+  <text x="404" y="150" font-size="11" font-weight="600" fill="#7a4a1e">Gives the agent</text>
+  <text x="404" y="168" font-size="11" fill="#333">a reusable how-to, loaded on demand</text>
+
+  <text x="404" y="202" font-size="11" font-weight="600" fill="#7a4a1e">Example</text>
+  <text x="404" y="220" font-size="11" fill="#333">“how we review a PR”, write an ADR</text>
+
+  <!-- Footer -->
+  <text x="380" y="270" text-anchor="middle" font-size="11" fill="#555">Rule of thumb: MCP = capabilities &amp; data  ·  Skill = procedures &amp; instructions</text>
+  <text x="380" y="288" text-anchor="middle" font-size="10" fill="#888">A third primitive — one-off prompt content — and the full choice: specialist depth (Deep §4.7.3.2)</text>
+</svg>

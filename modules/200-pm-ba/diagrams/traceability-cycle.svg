@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="680" height="380" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="340" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Traceability — a continuous chain that closes the loop</text>
+
+  <!-- Arrow marker -->
+  <defs>
+    <marker id="trace--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="9" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#5b6d8a"/>
+    </marker>
+  </defs>
+
+  <!-- Six nodes arranged on a circle, center (340, 200), radius ~120 -->
+  <!-- Angles (clockwise from top): 270°, 330°, 30°, 90°, 150°, 210° -->
+
+  <!-- Node 1: Opportunity (top, 270°) -->
+  <rect x="265" y="56" width="150" height="44" fill="#d8eaf6" stroke="#5b9ec9" rx="6"/>
+  <text x="340" y="76" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Opportunity</text>
+  <text x="340" y="91" text-anchor="middle" font-size="9" fill="#666">(brief from Consulting)</text>
+
+  <!-- Node 2: Spec (top-right, 330°) -->
+  <rect x="475" y="135" width="150" height="44" fill="#d8eaf6" stroke="#5b9ec9" rx="6"/>
+  <text x="550" y="155" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Spec</text>
+  <text x="550" y="170" text-anchor="middle" font-size="9" fill="#666">(executable, with ACs)</text>
+
+  <!-- Node 3: Design (bottom-right, 30°) -->
+  <rect x="475" y="245" width="150" height="44" fill="#d8eaf6" stroke="#5b9ec9" rx="6"/>
+  <text x="550" y="265" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Design</text>
+  <text x="550" y="280" text-anchor="middle" font-size="9" fill="#666">(prototype, flows)</text>
+
+  <!-- Node 4: Implementation (bottom, 90°) -->
+  <rect x="265" y="305" width="150" height="44" fill="#d8eaf6" stroke="#5b9ec9" rx="6"/>
+  <text x="340" y="325" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Implementation</text>
+  <text x="340" y="340" text-anchor="middle" font-size="9" fill="#666">(code, prompts)</text>
+
+  <!-- Node 5: Tests (bottom-left, 150°) -->
+  <rect x="55" y="245" width="150" height="44" fill="#d8eaf6" stroke="#5b9ec9" rx="6"/>
+  <text x="130" y="265" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Tests</text>
+  <text x="130" y="280" text-anchor="middle" font-size="9" fill="#666">(UAT, evals)</text>
+
+  <!-- Node 6: Production signal (top-left, 210°) -->
+  <rect x="55" y="135" width="150" height="44" fill="#d8eaf6" stroke="#5b9ec9" rx="6"/>
+  <text x="130" y="155" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Production signal</text>
+  <text x="130" y="170" text-anchor="middle" font-size="9" fill="#666">(outcome metrics)</text>
+
+  <!-- Arrows around the cycle (clockwise) -->
+  <!-- 1 → 2: Opportunity → Spec -->
+  <path d="M 415,84 Q 460,100 478,138" stroke="#5b6d8a" stroke-width="1.6" fill="none" marker-end="url(#trace--arrow)"/>
+
+  <!-- 2 → 3: Spec → Design -->
+  <line x1="550" y1="179" x2="550" y2="241" stroke="#5b6d8a" stroke-width="1.6" marker-end="url(#trace--arrow)"/>
+
+  <!-- 3 → 4: Design → Implementation -->
+  <path d="M 478,287 Q 460,320 415,328" stroke="#5b6d8a" stroke-width="1.6" fill="none" marker-end="url(#trace--arrow)"/>
+
+  <!-- 4 → 5: Implementation → Tests -->
+  <path d="M 265,328 Q 220,320 202,287" stroke="#5b6d8a" stroke-width="1.6" fill="none" marker-end="url(#trace--arrow)"/>
+
+  <!-- 5 → 6: Tests → Production signal -->
+  <line x1="130" y1="241" x2="130" y2="183" stroke="#5b6d8a" stroke-width="1.6" marker-end="url(#trace--arrow)"/>
+
+  <!-- 6 → 1: Production signal → Opportunity (closes loop) -->
+  <path d="M 202,138 Q 220,100 265,84" stroke="#5b6d8a" stroke-width="1.6" fill="none" marker-end="url(#trace--arrow)"/>
+
+  <!-- Center annotation -->
+  <text x="340" y="200" text-anchor="middle" font-size="11" font-weight="600" fill="#555">Traceability</text>
+  <text x="340" y="218" text-anchor="middle" font-size="10" fill="#888">every link auditable</text>
+  <text x="340" y="232" text-anchor="middle" font-size="10" fill="#888">in both directions</text>
+
+  <!-- Footer -->
+  <text x="340" y="368" text-anchor="middle" font-size="10" fill="#888">Production signal feeds the next opportunity — the chain compounds, it does not terminate</text>
+</svg>

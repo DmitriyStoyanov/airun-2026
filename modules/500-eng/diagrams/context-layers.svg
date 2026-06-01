@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 326" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="800" height="326" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="400" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The three context layers — what loads, when, and how it goes stale</text>
+
+  <!-- Column headers -->
+  <text x="266" y="56" text-anchor="middle" font-size="11" font-weight="600" fill="#555">When it loads</text>
+  <text x="471" y="56" text-anchor="middle" font-size="11" font-weight="600" fill="#555">Example</text>
+  <text x="681" y="56" text-anchor="middle" font-size="11" font-weight="600" fill="#555">Staleness risk</text>
+
+  <!-- HOT band -->
+  <rect x="20" y="66" width="760" height="62" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="36" y="94" font-size="15" font-weight="700" fill="#1d5f8a">HOT</text>
+  <text x="36" y="112" font-size="9.5" fill="#1d5f8a">always on</text>
+  <text x="180" y="92" font-size="11" fill="#333">Every session,</text>
+  <text x="180" y="108" font-size="11" fill="#333">automatically</text>
+  <text x="364" y="92" font-size="11" fill="#333">Rule file</text>
+  <text x="364" y="108" font-size="10" fill="#555">CLAUDE.md, .cursorrules</text>
+  <text x="582" y="100" font-size="11" fill="#333">Contradicts the actual repo</text>
+
+  <!-- WARM band -->
+  <rect x="20" y="138" width="760" height="62" rx="4" fill="#f5e6d3" stroke="#c9956a" stroke-width="1.5"/>
+  <text x="36" y="166" font-size="15" font-weight="700" fill="#7a4a1e">WARM</text>
+  <text x="36" y="184" font-size="9.5" fill="#7a4a1e">does the most work</text>
+  <text x="180" y="164" font-size="11" fill="#333">When the task</text>
+  <text x="180" y="180" font-size="11" fill="#333">calls for it</text>
+  <text x="364" y="164" font-size="11" fill="#333">Architecture doc,</text>
+  <text x="364" y="180" font-size="11" fill="#333">stack reference</text>
+  <text x="582" y="172" font-size="11" fill="#333">Drifts from current state</text>
+
+  <!-- COLD band -->
+  <rect x="20" y="210" width="760" height="62" rx="4" fill="#ede0f5" stroke="#8b5db8" stroke-width="1.5"/>
+  <text x="36" y="238" font-size="15" font-weight="700" fill="#55237d">COLD</text>
+  <text x="36" y="256" font-size="9.5" fill="#55237d">on demand</text>
+  <text x="180" y="236" font-size="11" fill="#333">On demand,</text>
+  <text x="180" y="252" font-size="11" fill="#333">for history</text>
+  <text x="364" y="236" font-size="11" fill="#333">ADR archive,</text>
+  <text x="364" y="252" font-size="11" fill="#333">incident notes</text>
+  <text x="582" y="244" font-size="11" fill="#333">Accumulates obsolete records</text>
+
+  <!-- Footer note -->
+  <text x="400" y="300" text-anchor="middle" font-size="11" fill="#888">Warm context carries the repo's real shape and does the most work; hot context stays short by design.</text>
+</svg>

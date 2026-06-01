@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="320" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="360" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Spec downstream amplification — clarity vs ambiguity</text>
+
+  <!-- Defs: arrow markers -->
+  <defs>
+    <marker id="amp--arrow-green" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#4a9e58"/>
+    </marker>
+    <marker id="amp--arrow-red" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#c94a4a"/>
+    </marker>
+  </defs>
+
+  <!-- TOP ROW: Clear AC path -->
+  <text x="360" y="52" text-anchor="middle" font-size="11" font-weight="600" fill="#1e6b2a">Clear, falsifiable AC</text>
+
+  <!-- Source box -->
+  <rect x="30" y="78" width="140" height="36" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="100" y="100" text-anchor="middle" font-size="11" font-weight="600" fill="#1e6b2a">Spec (clear)</text>
+
+  <!-- Fan-out arrows (parallel, like the bottom row) -->
+  <line x1="170" y1="89" x2="210" y2="78" stroke="#4a9e58" stroke-width="1.5" marker-end="url(#amp--arrow-green)"/>
+  <line x1="170" y1="96" x2="210" y2="96" stroke="#4a9e58" stroke-width="1.5" marker-end="url(#amp--arrow-green)"/>
+  <line x1="170" y1="103" x2="210" y2="114" stroke="#4a9e58" stroke-width="1.5" marker-end="url(#amp--arrow-green)"/>
+
+  <!-- Three aligned downstream artefacts -->
+  <rect x="218" y="64" width="160" height="28" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="298" y="82" text-anchor="middle" font-size="10" fill="#333">Design</text>
+
+  <rect x="218" y="98" width="160" height="28" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="298" y="116" text-anchor="middle" font-size="10" fill="#333">Test</text>
+
+  <rect x="218" y="132" width="160" height="28" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="298" y="150" text-anchor="middle" font-size="10" fill="#333">Eval</text>
+
+  <!-- Convergence arrows to aligned-result -->
+  <line x1="378" y1="78" x2="430" y2="100" stroke="#4a9e58" stroke-width="1.5" marker-end="url(#amp--arrow-green)"/>
+  <line x1="378" y1="112" x2="430" y2="112" stroke="#4a9e58" stroke-width="1.5" marker-end="url(#amp--arrow-green)"/>
+  <line x1="378" y1="146" x2="430" y2="124" stroke="#4a9e58" stroke-width="1.5" marker-end="url(#amp--arrow-green)"/>
+
+  <!-- Aligned-result box -->
+  <rect x="438" y="94" width="220" height="36" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="548" y="110" text-anchor="middle" font-size="11" font-weight="600" fill="#1e6b2a">One aligned design,</text>
+  <text x="548" y="124" text-anchor="middle" font-size="11" font-weight="600" fill="#1e6b2a">test, and eval</text>
+
+  <!-- Divider -->
+  <line x1="30" y1="178" x2="690" y2="178" stroke="#ccc" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- BOTTOM ROW: Ambiguous AC path -->
+  <text x="360" y="200" text-anchor="middle" font-size="11" font-weight="600" fill="#8a1d1d">Ambiguous AC</text>
+
+  <!-- Source box -->
+  <rect x="30" y="222" width="140" height="36" fill="#fde8e8" stroke="#c94a4a" rx="4"/>
+  <text x="100" y="244" text-anchor="middle" font-size="11" font-weight="600" fill="#8a1d1d">Spec (vague)</text>
+
+  <!-- Fan-out arrows -->
+  <line x1="170" y1="233" x2="210" y2="222" stroke="#c94a4a" stroke-width="1.5" marker-end="url(#amp--arrow-red)"/>
+  <line x1="170" y1="240" x2="210" y2="240" stroke="#c94a4a" stroke-width="1.5" marker-end="url(#amp--arrow-red)"/>
+  <line x1="170" y1="247" x2="210" y2="258" stroke="#c94a4a" stroke-width="1.5" marker-end="url(#amp--arrow-red)"/>
+
+  <!-- Three divergent interpretations -->
+  <rect x="218" y="208" width="160" height="28" fill="#fde8e8" stroke="#c94a4a" rx="4"/>
+  <text x="298" y="226" text-anchor="middle" font-size="10" fill="#333">Interpretation A (Design)</text>
+
+  <rect x="218" y="242" width="160" height="28" fill="#fde8e8" stroke="#c94a4a" rx="4"/>
+  <text x="298" y="260" text-anchor="middle" font-size="10" fill="#333">Interpretation B (Eng)</text>
+
+  <rect x="218" y="276" width="160" height="28" fill="#fde8e8" stroke="#c94a4a" rx="4"/>
+  <text x="298" y="294" text-anchor="middle" font-size="10" fill="#333">Interpretation C (QA)</text>
+
+  <!-- Result arrows -->
+  <line x1="378" y1="222" x2="430" y2="244" stroke="#c94a4a" stroke-width="1.5" marker-end="url(#amp--arrow-red)"/>
+  <line x1="378" y1="256" x2="430" y2="256" stroke="#c94a4a" stroke-width="1.5" marker-end="url(#amp--arrow-red)"/>
+  <line x1="378" y1="290" x2="430" y2="268" stroke="#c94a4a" stroke-width="1.5" marker-end="url(#amp--arrow-red)"/>
+
+  <!-- Result box -->
+  <rect x="438" y="238" width="220" height="36" fill="#fde8e8" stroke="#c94a4a" rx="4"/>
+  <text x="548" y="254" text-anchor="middle" font-size="11" font-weight="600" fill="#8a1d1d">Rework, divergence,</text>
+  <text x="548" y="268" text-anchor="middle" font-size="11" font-weight="600" fill="#8a1d1d">fast garbage at scale</text>
+
+  <!-- Footer -->
+  <text x="360" y="312" text-anchor="middle" font-size="10" fill="#888">AI amplifies whatever clarity — or noise — the spec ships</text>
+</svg>

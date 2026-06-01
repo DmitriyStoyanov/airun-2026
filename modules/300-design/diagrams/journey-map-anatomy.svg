@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="680" height="280" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="340" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Journey map — 5 zones (a map without emotions is a flowchart)</text>
+
+  <!-- Zone label column background -->
+  <rect x="10" y="40" width="84" height="224" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+
+  <!-- Zone labels -->
+  <text x="52" y="66" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Actor</text>
+  <text x="52" y="108" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Phases</text>
+  <text x="52" y="152" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Actions</text>
+  <text x="52" y="196" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Emotions</text>
+  <text x="52" y="238" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Opport-</text>
+  <text x="52" y="251" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">unities</text>
+
+  <!-- Row backgrounds -->
+  <rect x="100" y="40" width="570" height="40" fill="#eef5fc" rx="2"/>
+  <rect x="100" y="84" width="570" height="40" fill="#f5f5f5" rx="2"/>
+  <rect x="100" y="128" width="570" height="40" fill="#eef5fc" rx="2"/>
+  <rect x="100" y="172" width="570" height="40" fill="#f5f5f5" rx="2"/>
+  <rect x="100" y="216" width="570" height="48" fill="#eef5fc" rx="2"/>
+
+  <!-- Actor row -->
+  <text x="340" y="65" text-anchor="middle" fill="#333">Click-&amp;-collect shopper</text>
+
+  <!-- Phase cells - 5 columns -->
+  <text x="152" y="109" text-anchor="middle" font-size="11" fill="#333">Search</text>
+  <text x="265" y="109" text-anchor="middle" font-size="11" fill="#333">Reserve</text>
+  <text x="378" y="109" text-anchor="middle" font-size="11" fill="#333">Travel</text>
+  <text x="491" y="109" text-anchor="middle" font-size="11" fill="#333">Pickup</text>
+  <text x="617" y="109" text-anchor="middle" font-size="11" fill="#333">Resolution</text>
+
+  <!-- Phase dividers -->
+  <line x1="213" y1="84" x2="213" y2="264" stroke="#ddd" stroke-width="1"/>
+  <line x1="326" y1="84" x2="326" y2="264" stroke="#ddd" stroke-width="1"/>
+  <line x1="439" y1="84" x2="439" y2="264" stroke="#ddd" stroke-width="1"/>
+  <line x1="552" y1="84" x2="552" y2="264" stroke="#ddd" stroke-width="1"/>
+
+  <!-- Action cells -->
+  <text x="152" y="148" text-anchor="middle" font-size="10" fill="#555">tap search /</text>
+  <text x="152" y="160" text-anchor="middle" font-size="10" fill="#555">check avail.</text>
+  <text x="265" y="148" text-anchor="middle" font-size="10" fill="#555">reserve</text>
+  <text x="265" y="160" text-anchor="middle" font-size="10" fill="#555">online</text>
+  <text x="378" y="148" text-anchor="middle" font-size="10" fill="#555">drive to</text>
+  <text x="378" y="160" text-anchor="middle" font-size="10" fill="#555">store</text>
+  <text x="491" y="148" text-anchor="middle" font-size="10" fill="#555">arrive /</text>
+  <text x="491" y="160" text-anchor="middle" font-size="10" fill="#555">check shelf</text>
+  <text x="617" y="148" text-anchor="middle" font-size="10" fill="#555">cancel /</text>
+  <text x="617" y="160" text-anchor="middle" font-size="10" fill="#555">refund</text>
+
+  <!-- Emotion cells -->
+  <text x="152" y="195" text-anchor="middle" font-size="13">🙂</text>
+  <text x="152" y="210" text-anchor="middle" font-size="10" fill="#555">hopeful</text>
+  <text x="265" y="195" text-anchor="middle" font-size="13">😐</text>
+  <text x="265" y="210" text-anchor="middle" font-size="10" fill="#555">uncertain</text>
+  <text x="378" y="195" text-anchor="middle" font-size="13">😬</text>
+  <text x="378" y="210" text-anchor="middle" font-size="10" fill="#555">committed</text>
+  <text x="491" y="195" text-anchor="middle" font-size="13">😟</text>
+  <text x="491" y="210" text-anchor="middle" font-size="10" fill="#555">anxious</text>
+  <text x="617" y="195" text-anchor="middle" font-size="13">😞</text>
+  <text x="617" y="210" text-anchor="middle" font-size="10" fill="#555">disappointed</text>
+
+  <!-- Opportunity cells -->
+  <text x="152" y="240" text-anchor="middle" font-size="10" fill="#888">—</text>
+  <text x="265" y="240" text-anchor="middle" font-size="10" fill="#888">—</text>
+  <text x="378" y="240" text-anchor="middle" font-size="10" fill="#888">—</text>
+  <text x="491" y="240" text-anchor="middle" font-size="10" fill="#888">—</text>
+
+  <!-- Redesign target highlight -->
+  <rect x="554" y="217" width="114" height="46" fill="#f5e6d3" stroke="#c9956a" stroke-width="2" rx="3"/>
+  <text x="611" y="234" text-anchor="middle" font-size="10" font-weight="600" fill="#7a4a1e">← redesign</text>
+  <text x="611" y="248" text-anchor="middle" font-size="10" font-weight="600" fill="#7a4a1e">target</text>
+
+  <!-- Row borders -->
+  <rect x="100" y="40" width="570" height="224" fill="none" stroke="#ccc" stroke-width="1" rx="2"/>
+  <line x1="100" y1="84" x2="670" y2="84" stroke="#ccc" stroke-width="1"/>
+  <line x1="100" y1="128" x2="670" y2="128" stroke="#ccc" stroke-width="1"/>
+  <line x1="100" y1="172" x2="670" y2="172" stroke="#ccc" stroke-width="1"/>
+  <line x1="100" y1="216" x2="670" y2="216" stroke="#ccc" stroke-width="1"/>
+</svg>

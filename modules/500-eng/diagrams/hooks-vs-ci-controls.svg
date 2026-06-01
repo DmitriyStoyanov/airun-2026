@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 268"
+     font-family="system-ui,sans-serif" font-size="12">
+  <rect width="680" height="268" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="340" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Where controls run — hooks versus CI required checks</text>
+
+  <!-- Left header — Hooks -->
+  <rect x="20" y="40" width="305" height="28" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="172" y="59" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5f8a">Hooks</text>
+
+  <!-- Right header — CI required checks -->
+  <rect x="355" y="40" width="305" height="28" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="507" y="59" text-anchor="middle" font-size="13" font-weight="600" fill="#7a4a1e">CI required checks</text>
+
+  <!-- Dashed divider -->
+  <line x1="340" y1="40" x2="340" y2="204" stroke="#ccc" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- Left items — Hooks -->
+  <text x="36" y="90" font-size="11" fill="#333">▸ Runs on the engineer's workstation</text>
+  <text x="36" y="114" font-size="11" fill="#333">▸ Triggered by the AI tool or a local event</text>
+  <text x="36" y="138" font-size="11" fill="#333">▸ Depends on tool version and machine</text>
+  <text x="36" y="162" font-size="11" fill="#333">▸ Breaks when someone switches tools</text>
+  <text x="36" y="186" font-size="11" fill="#333">▸ Right for: formatting, local lint</text>
+
+  <!-- Right items — CI required checks -->
+  <text x="371" y="90" font-size="11" fill="#333">▸ Runs on the shared CI server</text>
+  <text x="371" y="114" font-size="11" fill="#333">▸ Triggered on every push and PR</text>
+  <text x="371" y="138" font-size="11" fill="#333">▸ Applies regardless of tool or machine</text>
+  <text x="371" y="162" font-size="11" fill="#333">▸ Blocks merge unconditionally</text>
+  <text x="371" y="186" font-size="11" fill="#333">▸ Right for: enforcement — gates that matter</text>
+
+  <!-- Footer -->
+  <text x="340" y="242" text-anchor="middle" font-size="11" fill="#888">A control that matters belongs on the server, not on any one workstation.</text>
+</svg>

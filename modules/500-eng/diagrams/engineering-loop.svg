@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 872 172" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="872" height="172" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="436" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The L3 engineering loop — six steps, in order</text>
+
+  <!-- 1 Requirement -->
+  <rect x="16" y="62" width="120" height="58" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="76" y="88" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Requirement</text>
+  <text x="76" y="105" text-anchor="middle" font-size="9" fill="#555">written first</text>
+
+  <!-- 2 Plan & context -->
+  <rect x="160" y="62" width="120" height="58" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="220" y="88" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Plan &amp; context</text>
+  <text x="220" y="105" text-anchor="middle" font-size="9" fill="#555">load it first</text>
+
+  <!-- 3 Code -->
+  <rect x="304" y="62" width="120" height="58" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="364" y="88" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Code</text>
+  <text x="364" y="105" text-anchor="middle" font-size="9" fill="#555">AI generates</text>
+
+  <!-- 4 Independent tests -->
+  <rect x="448" y="62" width="120" height="58" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="508" y="88" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Independent tests</text>
+  <text x="508" y="105" text-anchor="middle" font-size="9" fill="#555">separate session</text>
+
+  <!-- 5 Review -->
+  <rect x="592" y="62" width="120" height="58" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="652" y="88" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Review</text>
+  <text x="652" y="105" text-anchor="middle" font-size="9" fill="#555">challenge it</text>
+
+  <!-- 6 Evidence -->
+  <rect x="736" y="62" width="120" height="58" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="796" y="88" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Evidence</text>
+  <text x="796" y="105" text-anchor="middle" font-size="9" fill="#555">packaged to hand off</text>
+
+  <!-- Arrows -->
+  <line x1="138" y1="91" x2="158" y2="91" stroke="#888" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="282" y1="91" x2="302" y2="91" stroke="#888" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="426" y1="91" x2="446" y2="91" stroke="#888" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="570" y1="91" x2="590" y2="91" stroke="#888" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="714" y1="91" x2="734" y2="91" stroke="#888" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Footer note -->
+  <text x="436" y="150" text-anchor="middle" font-size="11" fill="#888">The slow part is no longer writing code — it's reviewing the output against the requirement before it ships.</text>
+
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#888"/>
+    </marker>
+  </defs>
+</svg>

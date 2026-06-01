@@ -1,0 +1,134 @@
+<svg viewBox="0 0 800 406" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif">
+  <rect width="800" height="406" fill="#f8f9fa" rx="10"/>
+  <defs>
+    <clipPath id="lft"><rect x="76" y="70" width="318" height="330"/></clipPath>
+    <clipPath id="rgt"><rect x="420" y="70" width="364" height="330"/></clipPath>
+  </defs>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="800" height="46" rx="10" fill="#1a1a2e"/>
+  <rect x="0" y="34" width="800" height="12" fill="#1a1a2e"/>
+  <text x="400" y="27" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">LLM Top 10 vs. Agentic Top 10 — Risk Evolution Map</text>
+
+  <!-- Panel headers -->
+  <rect x="16" y="48" width="376" height="22" rx="4" fill="#1a5276"/>
+  <text x="204" y="63" text-anchor="middle" font-size="10" font-weight="700" fill="#aed6f1">Evolved from LLM Top 10  (7 of 10)</text>
+
+  <rect x="408" y="48" width="376" height="22" rx="4" fill="#6c3483"/>
+  <text x="596" y="63" text-anchor="middle" font-size="10" font-weight="700" fill="#d7bde2">★  New — Agentic-Only  (3 of 10)</text>
+
+  <!-- Vertical divider -->
+  <line x1="400" y1="48" x2="400" y2="395" stroke="#ccc" stroke-width="1.5"/>
+
+  <!-- === LEFT PANEL: 7 evolved risks, each 44px tall, y=70 to y=378 === -->
+
+  <!-- Row 1 — ASI01 (red) y=70 -->
+  <rect x="16" y="70" width="378" height="44" fill="#fdecea" rx="2"/>
+  <rect x="16" y="70" width="54" height="44" rx="2" fill="#e74c3c"/>
+  <text x="43" y="97" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">ASI01</text>
+  <g clip-path="url(#lft)">
+    <text x="80" y="87" font-size="10" font-weight="700" fill="#922b21">Agent Goal Hijack</text>
+    <text x="80" y="103" font-size="9" fill="#666">← LLM01 Prompt Injection (multi-step goals)</text>
+  </g>
+
+  <!-- Row 2 — ASI02 (orange) y=114 -->
+  <rect x="16" y="114" width="378" height="44" fill="#fef9e7" rx="2"/>
+  <rect x="16" y="114" width="54" height="44" rx="2" fill="#f39c12"/>
+  <text x="43" y="141" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">ASI02</text>
+  <g clip-path="url(#lft)">
+    <text x="80" y="131" font-size="10" font-weight="700" fill="#784212">Tool Misuse and Exploitation</text>
+    <text x="80" y="147" font-size="9" fill="#666">← LLM06 Excessive Agency (tool focus)</text>
+  </g>
+
+  <!-- Row 3 — ASI03 (red) y=158 -->
+  <rect x="16" y="158" width="378" height="44" fill="#fdecea" rx="2"/>
+  <rect x="16" y="158" width="54" height="44" rx="2" fill="#e74c3c"/>
+  <text x="43" y="185" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">ASI03</text>
+  <g clip-path="url(#lft)">
+    <text x="80" y="175" font-size="10" font-weight="700" fill="#922b21">Identity and Privilege Abuse</text>
+    <text x="80" y="191" font-size="9" fill="#666">← LLM06 Excessive Agency (cross-agent)</text>
+  </g>
+
+  <!-- Row 4 — ASI04 (green) y=202 -->
+  <rect x="16" y="202" width="378" height="44" fill="#eafaf1" rx="2"/>
+  <rect x="16" y="202" width="54" height="44" rx="2" fill="#27ae60"/>
+  <text x="43" y="229" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">ASI04</text>
+  <g clip-path="url(#lft)">
+    <text x="80" y="219" font-size="10" font-weight="700" fill="#1a5e37">Agentic Supply Chain</text>
+    <text x="80" y="235" font-size="9" fill="#666">← LLM03 Supply Chain (dynamic runtime)</text>
+  </g>
+
+  <!-- Row 5 — ASI05 (red) y=246 -->
+  <rect x="16" y="246" width="378" height="44" fill="#fdecea" rx="2"/>
+  <rect x="16" y="246" width="54" height="44" rx="2" fill="#e74c3c"/>
+  <text x="43" y="273" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">ASI05</text>
+  <g clip-path="url(#lft)">
+    <text x="80" y="263" font-size="10" font-weight="700" fill="#922b21">Unexpected Code Execution</text>
+    <text x="80" y="279" font-size="9" fill="#666">← LLM01 + LLM05 Output Handling</text>
+  </g>
+
+  <!-- Row 6 — ASI06 (red) y=290 -->
+  <rect x="16" y="290" width="378" height="44" fill="#fdecea" rx="2"/>
+  <rect x="16" y="290" width="54" height="44" rx="2" fill="#e74c3c"/>
+  <text x="43" y="317" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">ASI06</text>
+  <g clip-path="url(#lft)">
+    <text x="80" y="307" font-size="10" font-weight="700" fill="#922b21">Memory and Context Poisoning</text>
+    <text x="80" y="323" font-size="9" fill="#666">← LLM04 + LLM08 Vectors (persistent)</text>
+  </g>
+
+  <!-- Row 7 — ASI09 (orange) y=334 -->
+  <rect x="16" y="334" width="378" height="44" fill="#fef9e7" rx="2"/>
+  <rect x="16" y="334" width="54" height="44" rx="2" fill="#f39c12"/>
+  <text x="43" y="361" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">ASI09</text>
+  <g clip-path="url(#lft)">
+    <text x="80" y="351" font-size="10" font-weight="700" fill="#784212">Human-Agent Trust Exploitation</text>
+    <text x="80" y="367" font-size="9" fill="#666">← LLM09 Misinformation + LLM06</text>
+  </g>
+
+  <!-- === RIGHT PANEL: 3 new risks, each 102px tall === -->
+
+  <!-- Box 1 — ASI07 (purple) y=70 to y=172 -->
+  <rect x="408" y="70" width="376" height="102" rx="5" fill="#f5eef8" stroke="#8e44ad" stroke-width="1.5"/>
+  <rect x="408" y="70" width="60" height="102" rx="5" fill="#8e44ad"/>
+  <rect x="452" y="70" width="16" height="102" fill="#8e44ad"/>
+  <text x="438" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">ASI</text>
+  <text x="438" y="130" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">07</text>
+  <g clip-path="url(#rgt)">
+    <text x="476" y="90" font-size="11" font-weight="700" fill="#6c3483">Insecure Inter-Agent Communication</text>
+    <text x="476" y="108" font-size="9.5" fill="#555">Agents exchange via MCP and A2A channels</text>
+    <text x="476" y="123" font-size="9.5" fill="#555">with no authentication or encryption.</text>
+    <text x="476" y="138" font-size="9.5" fill="#555">Spoofed agent identity in multi-agent chains.</text>
+    <text x="476" y="155" font-size="9" fill="#8e44ad" font-weight="600">★ No single-model LLM equivalent</text>
+  </g>
+
+  <!-- Box 2 — ASI08 (blue) y=176 to y=278 -->
+  <rect x="408" y="176" width="376" height="102" rx="5" fill="#eaf4fb" stroke="#2980b9" stroke-width="1.5"/>
+  <rect x="408" y="176" width="60" height="102" rx="5" fill="#2980b9"/>
+  <rect x="452" y="176" width="16" height="102" fill="#2980b9"/>
+  <text x="438" y="224" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">ASI</text>
+  <text x="438" y="236" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">08</text>
+  <g clip-path="url(#rgt)">
+    <text x="476" y="196" font-size="11" font-weight="700" fill="#1a5276">Cascading Agent Failures</text>
+    <text x="476" y="214" font-size="9.5" fill="#555">Multi-step chains: one bad decision</text>
+    <text x="476" y="229" font-size="9.5" fill="#555">propagates to all downstream agents.</text>
+    <text x="476" y="244" font-size="9.5" fill="#555">Hallucinating planner → system outage.</text>
+    <text x="476" y="261" font-size="9" fill="#2980b9" font-weight="600">★ No single-model LLM equivalent</text>
+  </g>
+
+  <!-- Box 3 — ASI10 (purple) y=282 to y=384 -->
+  <rect x="408" y="282" width="376" height="102" rx="5" fill="#f5eef8" stroke="#8e44ad" stroke-width="1.5"/>
+  <rect x="408" y="282" width="60" height="102" rx="5" fill="#8e44ad"/>
+  <rect x="452" y="282" width="16" height="102" fill="#8e44ad"/>
+  <text x="438" y="330" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">ASI</text>
+  <text x="438" y="342" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">10</text>
+  <g clip-path="url(#rgt)">
+    <text x="476" y="302" font-size="11" font-weight="700" fill="#6c3483">Rogue Agents</text>
+    <text x="476" y="320" font-size="9.5" fill="#555">Goal drift and behavioral misalignment</text>
+    <text x="476" y="335" font-size="9.5" fill="#555">emerge in long-horizon autonomous runs.</text>
+    <text x="476" y="350" font-size="9.5" fill="#555">Multi-agent collusion; no human in loop.</text>
+    <text x="476" y="367" font-size="9" fill="#8e44ad" font-weight="600">★ No single-model LLM equivalent</text>
+  </g>
+
+  <!-- Bottom note -->
+  <text x="400" y="397" text-anchor="middle" font-size="9" fill="#888">ASI07 · ASI08 · ASI10 have no predecessor in single-model LLMs — they emerge from multi-step, persistent, autonomous execution.</text>
+</svg>
