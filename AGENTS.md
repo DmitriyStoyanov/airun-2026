@@ -28,5 +28,5 @@ Tools with custom prompts/commands (Cursor, Codex) also expose these as `/setup`
 
 ## Read-only
 
-`modules/` and `README.md` are synced from upstream and overwritten on each sync — don't edit them;
-curriculum changes belong upstream. The `tutor/` files and `.tutor/profile.md` are local.
+`modules/` is a read-only mirror — synced from upstream and overwritten on each sync; don't edit it,
+curriculum changes belong upstream. The README, the `tutor/` files, and `.tutor/profile.md` are owned here.
