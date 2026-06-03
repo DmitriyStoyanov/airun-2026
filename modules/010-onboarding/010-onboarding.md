@@ -3,7 +3,7 @@ type: foundation-module
 module_id: "010"
 title: Onboarding
 created: 2026-05-25
-last_reviewed: 2026-05-29
+last_reviewed: 2026-06-03
 status: review
 prerequisites: []
 carries_forward_to: ["020", "1111"]
@@ -232,7 +232,7 @@ If your running case is a real client project, it runs at Tier 2 under that clie
 
 ### Reference cases
 
-The best practice is your own current project. With no project — or under an NDA — pick ONE reference case and keep it across every module so artefacts compound.
+In most cases, take the scenario from your own production project — a real codebase, real constraints, and artefacts your team can use the day you finish. Fall back to a reference case only when that is blocked: an NDA or client AI policy restricts using project details, or you have no current project. Then pick ONE reference case and keep it across every module so artefacts compound.
 
 | Case | Scenario | Best when your work is… |
 |------|----------|--------------------------|
@@ -240,7 +240,7 @@ The best practice is your own current project. With no project — or under an N
 | **B — Kepler Insurance** | A cloud-to-cloud migration of 50 legacy insurance applications under tight compliance | Brownfield-heavy, internal-facing, governance- and risk-rich |
 | **C — Nordstar Materials** | A Customer 360 data product on Databricks across 38 countries | **Data role only** — use it as your Data deep-dive, with Case A or B as the spine for your Wide work |
 
-Full details: [`001-reference-cases.md`](../001-reference-cases.md).
+Full details: [`001-reference-cases.md` in the public repository](https://eu.git.epam.com/airun-mission-26-ai-factory/curriculum-public/-/blob/main/modules/001-reference-cases.md).
 
 ### On-page glossary
 
@@ -322,7 +322,7 @@ Pick one scenario and confirm it can carry the whole course. A workable running 
 - some data behind it, and
 - a real team context.
 
-If your scenario is missing most of these, widen it or pick a reference case (A / B / C) instead. You do not need to map it to every role now — Module 020 onward revisits fit as you go.
+If your scenario is missing most of these, widen it or pick a reference case (A / B / C) instead — the summary table is in §2, the full write-ups are in [`001-reference-cases.md` in the public repository](https://eu.git.epam.com/airun-mission-26-ai-factory/curriculum-public/-/blob/main/modules/001-reference-cases.md). You do not need to map it to every role now — Module 020 onward revisits fit as you go.
 
 > **If your Deep role is Data:** Case C (Customer 360 on Databricks) is data-centric and won't cover everything — a UI surface, for instance. Use Case A or B, or your own project, as the spine, and treat Case C as your Data deep-dive.
 
