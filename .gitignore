@@ -1,0 +1,7 @@
+# Personal learner state — local to each learner, never committed.
+.tutor/profile.md
+
+# Per-machine Claude Code permissions, not shared.
+.claude/settings.local.json
+
+.DS_Store
