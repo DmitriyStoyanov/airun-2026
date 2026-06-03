@@ -214,7 +214,7 @@ Two artefacts leave this module.
 - **Consuming stage(s):** **the downstream build roles (Design through Management)** load `.claude/skills/pm-ba/` or `.claude/agents/pm-ba.md` when no PROD/BA is on the team — read in place for spec context, not transformed. **Final Assembly Line** lists it in the agent roster a joining teammate reads.
 - **Format:** a runnable Claude Skill or sub-agent, ≤ 2 pages of body, with the guardrails (human-owned decisions) inline.
 - **Engine guide target:** `.ai-run/guides/project.md`, under header `## Acceptance-criteria style + ambiguity heuristics (from Module 200 — PROD/BA)`. This is the authoritative chain mapping; the spec's `<!-- chain:rules:start guide=… topic=… -->` delimiter attributes mirror it, and on any disagreement this line wins.
-- **Optional stand-in override (Deep only):** `product-owner-stand-in` — Module 1111's decision-router uses it at gates `requirements.ambiguous` and `spec.clarification`; the spec's escalation triggers map to its `decision` / `confidence` / `risk_flags` verdict.
+- **Optional stand-in override (Deep only):** `product-owner-stand-in` — the Final Assembly Line's decision-router uses it at gates `requirements.ambiguous` and `spec.clarification`; the spec's escalation triggers map to its `decision` / `confidence` / `risk_flags` verdict.
 
 ---
 

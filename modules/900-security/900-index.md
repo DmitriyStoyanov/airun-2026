@@ -33,7 +33,7 @@ tags: [security, threat-modeling, STRIDE, risk-register, secure-design-review, e
 
 *(Per-role times are firm; the program-wide ~40h total is under recomputation.)*
 
-Security decisions are made in every sprint, by every role, on every solution — not only the ones with AI in them. Which data crosses which boundary. Which service can call which API. Whether a control actually closes the gap or only describes closing it. This module gives you the vocabulary and the practice chain to make those decisions deliberately on any solution your team builds — from a [Level-1 DFD](../000-glossary.md#data-flow-diagram) through a [STRIDE](../000-glossary.md#stride) pass, a scored risk register, a mitigation design, and the evidence pack an auditor reads two minutes before deciding whether to issue a finding. The superpower you walk away with: *"I built a risk-based plan, mitigated one critical risk end-to-end, and specified the assistant that does the first half of this work for the next solution."* AI features carry an extra threat class on top of this baseline; the Deep track covers it — naming the threat class itself (D1) and building the specialist governance pack.
+Security decisions are made in every sprint, by every role, on every solution — not only the ones with AI in them. Which data crosses which boundary. Which service can call which API. Whether a control actually closes the gap or only describes closing it. This module gives you the vocabulary and the practice chain to make those decisions deliberately on any solution your team builds — from a [Level-1 Data Flow Diagram (DFD)](../000-glossary.md#data-flow-diagram) through a [STRIDE](../000-glossary.md#stride) pass, a scored risk register, a mitigation design, and the evidence pack an auditor reads two minutes before deciding whether to issue a finding. The superpower you walk away with: *"I built a risk-based plan, mitigated one critical risk end-to-end, and specified the assistant that does the first half of this work for the next solution."* AI features carry an extra threat class on top of this baseline; the Deep track covers it — naming the threat class itself (D1) and building the specialist governance pack.
 
 **Objectives**
 - **Learn to do:** Build and deliver a complete threat model → risk register → mitigation → evidence pack for any solution or feature your team ships.
@@ -87,11 +87,11 @@ Pre-AI, security sat near the end of the pipeline: a pen-test before release, a 
 
 AI changed how the security work itself gets done, on every solution — not only the ones with a model in them: a model drafts the DFD, runs the first STRIDE pass, proposes controls, and generates eval cases, turning hours of blank-page work into minutes of review. The judgment (is this threat real, is this control sufficient, who accepts the residual risk) stays human. AI features then add a threat class of their own — which data enters a prompt, which tools an agent may call, whether a control closes a gap or only describes it — pulling part of the security surface to design time; that surface is the subject of the Deep track.
 
-### 0.6 — How AI assists the security work
+### 0.6 — What changed at L2 (AI-assistant)
 
 The human owns the security artefact; AI copilots the drafting. You prompt a model to generate a first-pass DFD, a STRIDE enumeration, or a control design, then review and correct it. The threat model is a document a person writes with AI help; the evidence pack is assembled and checked by hand before an audit. AI speeds the first draft; nothing it produces ships without a human reading every line.
 
-### 0.7 — Where the security work is heading
+### 0.7 — What changed at L3 (AI-native)
 
 As the work becomes more automated, it is restructured around agents and policy-as-code: the threat model is regenerated from the architecture on every change; security checks run as a gate in CI; guardrails and access scopes are declared as code, not prose; and a scoped security agent triages findings within a fixed boundary. The human's work shifts to specifying the agent, defining what "pass" means, setting the guardrails and kill-switch, and accepting residual risk. The new artefacts — agent specs, eval rubrics, guardrail context packs, and a governance charter — are what this module's Deep katas produce.
 
@@ -102,7 +102,7 @@ As the work becomes more automated, it is restructured around agents and policy-
 | File | Purpose |
 |---|---|
 | `900-index.md` | This file — frontmatter, module intro, file map, theory/kata overviews |
-| `900-wide-theory.md` | Wide Theory (§9.1–§9.7) for all learners; anti-patterns |
+| `900-wide-theory.md` | Wide Theory (Blocks 1–7) for all learners; anti-patterns |
 | `900-deep-theory.md` | Deep Theory (D1–D10) for specialists; L2/L3 callouts; specialist anti-patterns |
 | `900-wide-katas.md` | 5 wide katas (K 9.W.1–K 9.W.5); carry-forward chain |
 | `900-deep-katas.md` | 7 deep katas (K 9.D.1–K 9.D.7) for specialists; L2/L3 callouts |
@@ -118,13 +118,13 @@ As the work becomes more automated, it is restructured around agents and policy-
 
 | Section | Learning Outcome | What it covers |
 |---|---|---|
-| **9.1 — Security Planning** | Score a threat on Likelihood × Impact; name which CIA property a design decision violates | CIA Triad; Least Privilege; Defense in Depth; the three artifacts any secure solution ships with |
-| **9.2 — Threat Modeling & Risk** | Draw a Level-1 DFD with trust boundaries; run STRIDE-per-Element; score on Likelihood × Impact | DFD shapes and trust boundaries (perimeter, service-to-service, data-store); STRIDE six categories; L/M/H risk scoring |
-| **9.3 — Secure Architecture Review** | Review trust-boundary placement and access scope; quantify blast radius as a count | Trust-boundary and access-scope review; blast radius as a count; the AI/human decision split (what AI drafts, what a human must decide) |
-| **9.4 — Secure Engineering Support** | Design a preventive/detective/responsive control triple; write a residual-risk contract | STRIDE-class → control-class mapping; three control classes and the control stack; five-field residual-risk acceptance contract |
-| **9.5 — Security Testing** | Name one test tool per threat category; write a bypass-case verification log | Bypass-case testing; SAST/DAST and dependency/secret scanners (Semgrep, Snyk, gitleaks); AI red-team tools (Garak/Promptfoo) for features with a model; verification log requirements |
-| **9.6 — Governance & Compliance** | Classify a feature against EU AI Act tiers; name an approved-gateway control for data-leakage risk | Data-leakage and usage policy; approved-gateway routing for model calls; license scanning; EU AI Act four tiers |
-| **9.7 — Security Operations** | State the three requirements for a production-ready kill switch; walk the four-step incident loop and map it to the NIST CSF 2.0 Respond/Recover functions | Kill-switch design for any irreversible-action component; the operational incident loop; NIST SP 800-61 Rev.3 (organized around the CSF 2.0 functions); monitoring thresholds |
+| **Block 1 — Security Planning** | Score a threat on Likelihood × Impact; name which CIA property a design decision violates | CIA Triad; Least Privilege; Defense in Depth; the three artifacts any secure solution ships with |
+| **Block 2 — Threat Modeling & Risk** | Draw a Level-1 DFD with trust boundaries; run STRIDE-per-Element; score on Likelihood × Impact | DFD shapes and trust boundaries (perimeter, service-to-service, data-store); STRIDE six categories; L/M/H risk scoring |
+| **Block 3 — Secure Architecture Review** | Review trust-boundary placement and access scope; quantify blast radius as a count | Trust-boundary and access-scope review; blast radius as a count; the AI/human decision split (what AI drafts, what a human must decide) |
+| **Block 4 — Secure Engineering Support** | Design a preventive/detective/responsive control triple; write a residual-risk contract | STRIDE-class → control-class mapping; three control classes and the control stack; five-field residual-risk acceptance contract |
+| **Block 5 — Security Testing** | Name one test tool per threat category; write a bypass-case verification log | Bypass-case testing; SAST/DAST and dependency/secret scanners (Semgrep, Snyk, gitleaks); AI red-team tools (Garak/Promptfoo) for features with a model; verification log requirements |
+| **Block 6 — Governance & Compliance** | Classify a feature against EU AI Act tiers; name an approved-gateway control for data-leakage risk | Data-leakage and usage policy; approved-gateway routing for model calls; license scanning; EU AI Act four tiers |
+| **Block 7 — Security Operations** | State the three requirements for a production-ready kill switch; walk the four-step incident loop and map it to the NIST CSF 2.0 Respond/Recover functions | Kill-switch design for any irreversible-action component; the operational incident loop; NIST SP 800-61 Rev.3 (organized around the CSF 2.0 functions); monitoring thresholds |
 
 ### Deep Theory — for specialists (`900-deep-theory.md`)
 
@@ -228,11 +228,11 @@ The Wide kata chain (`00-dfd.mmd` → `00-assets.md` → `01-threats.md` → `02
 
 *Answer from memory. Then verify against the theory section cited.*
 
-1. A web app forwards a user-supplied search string from its public API straight into a query the backend service builds against the customer database, with no validation at the boundary. Which STRIDE category applies to the data flow carrying the search string, and which trust boundary failed? *(§9.2)*
+1. A web app forwards a user-supplied search string from its public API straight into a query the backend service builds against the customer database, with no validation at the boundary. Which STRIDE category applies to the data flow carrying the search string, and which trust boundary failed? *(Wide Theory — Block 2)*
 
-2. Your team's risk register has 12 threats, all scored Medium × Medium. What anti-pattern is this, and what is the minimum change required to make the register useful? *(§9.2; Theory → Anti-Patterns)*
+2. Name the three legs of the lethal trifecta, and explain why removing any one leg contains the blast radius of a successful prompt injection. Which kind of system has all three legs live almost by definition? *(Deep Theory — D1)*
 
-3. An auditor asks for evidence that your output PII filter operated during the last quarter. Your team's evidence pack says "tested manually." What is missing, and what two artifacts would make this finding go away? *(§9.5)*
+3. An auditor asks for evidence that your output PII filter operated during the last quarter. Your K 9.W.5 evidence pack says "tested manually." What is missing, and what two artifacts would make this finding go away? *(Kata — K 9.W.5)*
 
 ### Self-Reflection
 
@@ -240,6 +240,6 @@ The Wide kata chain (`00-dfd.mmd` → `00-assets.md` → `01-threats.md` → `02
 
 1. For a solution your team shipped in the last 90 days: does a DFD with internal trust boundaries exist in the repo? Does the risk register have at least one Critical-scored threat with a named owner and an expiry date? If either is absent, which Theory Anti-Pattern (Theory intro) is operating?
 
-2. For the same solution: is every external input treated as untrusted, and does each component hold only the access its job needs? Name one component with more access than its job requires, and what you would scope it down to. If it takes irreversible real-world actions, is a kill-switch documented with a named owner? *(§9.3, §9.7)*
+2. For the same solution: is every external input treated as untrusted, and does each component hold only the access its job needs? Name one component with more access than its job requires, and what you would scope it down to. If it takes irreversible real-world actions, is a kill-switch documented with a named owner? *(Block 3, Block 7)*
 
 3. Take the top critical risk from a solution your team shipped. Is there a control with a named owner, a test that proves it actually blocks the attack (not the happy path), and an evidence line an auditor could read in two minutes? Name the one that is missing — that gap is your next action.

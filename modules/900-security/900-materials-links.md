@@ -17,16 +17,16 @@
 
 | # | Resource | URL | Used in | Type |
 |---|----------|-----|---------|------|
-| I-1 | EPAM SDLC Maturity Framework (part of AI/Run™) | [link](https://leap.epam.com/sp/ai-maturity-program/framework) | §9.1, §9.3, §9.6, K 9.W.2 / W.3, Final Kata | 📌 Required (⏱ ~5 min) |
-| I-2 | EPAM DIAL (multi-model LLM gateway) | [link](https://chat.lab.epam.com/) | §9.6, §9.2, §9.5, K 9.W.4, Final Kata | 📌 Required (access) |
-| I-3 | EPAM AI/Run™ — SDLC Factory bundle (*CodeMie — AI Native Delivery*, owner: CodeMie) | [link](https://leap.epam.com/ai-assets-marketplace/sdlc-factory) | §9.6, K 9.W.1, K 9.W.5, Final Kata | 📌 Required (access) |
+| I-1 | EPAM SDLC Maturity Framework (part of AI/Run™) | [link](https://leap.epam.com/sp/ai-maturity-program/framework) | Block 1, Block 3, Block 6, K 9.W.2 / W.3, Final Kata | 📌 Required (⏱ ~5 min) |
+| I-2 | EPAM DIAL (multi-model LLM gateway) | [link](https://chat.lab.epam.com/) | Block 6, Block 2, Block 5, K 9.W.4, Final Kata | 📌 Required (access) |
+| I-3 | EPAM AI/Run™ — SDLC Factory bundle (*CodeMie — AI Native Delivery*, owner: CodeMie) | [link](https://leap.epam.com/ai-assets-marketplace/sdlc-factory) | Block 6, K 9.W.1, K 9.W.5, Final Kata | 📌 Required (access) |
 | I-4 | EPAM Codemie CLI (`codemie-claude`) — runs Claude Code, including its built-in `/security-review` | [link](https://github.com/codemie-ai/codemie-code) | K 9.W.5 path #4, Final Kata | 📌 Required for path #4 (⏱ ~5 min to install) |
 | I-5 | EPAM Codemie web UI | [link](https://codemie.lab.epam.com/) | Final Kata (deployment platform) | 🔎 Go deeper |
-| I-7 | EPAM MCP Hub (MCP gateway) — *intranet only: EPAM network / GP VPN* | [link](https://mcp.lab.epam.com/) | §9.2 (trust boundaries around MCP tools), reference systems | 🔎 Go deeper |
+| I-7 | EPAM MCP Hub (MCP gateway) — *intranet only: EPAM network / GP VPN* | [link](https://mcp.lab.epam.com/) | Block 2 (trust boundaries around MCP tools), reference systems | 🔎 Go deeper |
 | I-8 | EPAM Elitea (AI agent platform) | [link](https://next.elitea.ai/) | Final Kata (deployment platform, agent host) | 🔎 Go deeper |
-| I-9 | EPAM videoportal — *From Architecture to Attack Surface: AI-Driven Threat Modeling, STRIDE at the speed of AI* | [link](https://videoportal.epam.com/video/L7xklneJ) | §9.2 | 🔎 Go deeper (⏱ 33 min) |
-| I-10 | EPAM videoportal — *Using GenAI for Threat Modeling: A Practical Exercise — Lessons Learnt* | [link](https://videoportal.epam.com/video/V7gZDxpJ) | §9.2 | 🔎 Go deeper (⏱ 51 min) |
-| I-11 | EPAM videoportal — *AI-Powered Applications Development Course 7: AI Guardrails* | [link](https://videoportal.epam.com/video/V7rEAW6J) | §9.5 | 🔎 Go deeper (⏱ 47:45) |
+| I-9 | EPAM videoportal — *From Architecture to Attack Surface: AI-Driven Threat Modeling, STRIDE at the speed of AI* | [link](https://videoportal.epam.com/video/L7xklneJ) | Block 2 | 🔎 Go deeper (⏱ 33 min) |
+| I-10 | EPAM videoportal — *Using GenAI for Threat Modeling: A Practical Exercise — Lessons Learnt* | [link](https://videoportal.epam.com/video/V7gZDxpJ) | Block 2 | 🔎 Go deeper (⏱ 51 min) |
+| I-11 | EPAM videoportal — *AI-Powered Applications Development Course 7: AI Guardrails* | [link](https://videoportal.epam.com/video/V7rEAW6J) | Block 5 | 🔎 Go deeper (⏱ 47:45) |
 
 > 📌 **DIAL is an EPAM-engagement platform.** On a client setup it may be absent — the authentication, logging, and policy-enforcement controls a gateway provides must then be re-acquired through whatever approved gateway the client runs, or rebuilt. Treat the DIAL references here as the EPAM-engagement example of "route model calls through an approved gateway," not a universal requirement.
 
@@ -34,61 +34,61 @@
 
 | # | Source | URL | Used in | Type |
 |---|--------|-----|---------|------|
-| E-R1 | OWASP Top 10 for LLM Applications 2025 (v4.2.0a) | [link](https://owasp.org/www-project-top-10-for-large-language-model-applications/) | §9.2 (taxonomy) | 📌 Required (⏱ ~30 min) |
-| E-R2 | Microsoft — *Threat Modeling AI/ML Systems and Dependencies* (Marshall, Parikh, Kiciman & Siva Kumar, 2019) | [link](https://learn.microsoft.com/en-us/security/engineering/threat-modeling-aiml) | §9.2 (canonical SDL-on-AI extension) | 📌 Required (⏱ ~30 min) |
-| E-R3 | OWASP Risk Rating Methodology | [link](https://owasp.org/www-community/OWASP_Risk_Rating_Methodology) | §9.2 (rubric source) | 📌 Required (⏱ ~10 min) |
-| E-R4 | NIST AI 100-1 — AI Risk Management Framework 1.0 | [link](https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf) | §9.6 | 📌 Required (⏱ ~30 min) |
+| E-R1 | OWASP Top 10 for LLM Applications 2025 (v4.2.0a) | [link](https://owasp.org/www-project-top-10-for-large-language-model-applications/) | Block 2 (taxonomy) | 📌 Required (⏱ ~30 min) |
+| E-R2 | Microsoft — *Threat Modeling AI/ML Systems and Dependencies* (Marshall, Parikh, Kiciman & Siva Kumar, 2019) | [link](https://learn.microsoft.com/en-us/security/engineering/threat-modeling-aiml) | Block 2 (canonical SDL-on-AI extension) | 📌 Required (⏱ ~30 min) |
+| E-R3 | OWASP Risk Rating Methodology | [link](https://owasp.org/www-community/OWASP_Risk_Rating_Methodology) | Block 2 (rubric source) | 📌 Required (⏱ ~10 min) |
+| E-R4 | NIST AI 100-1 — AI Risk Management Framework 1.0 | [link](https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf) | Block 6 | 📌 Required (⏱ ~30 min) |
 
 ### External references (additional)
 
 | # | Source | URL | Used in | Type |
 |---|--------|-----|---------|------|
-| E-1 | Adam Shostack — *Threat Modeling: Designing for Security* (Wiley, 2014, ISBN 9781118809990) | [link](https://shostack.org/books/threat-modeling-book) | §9.2 — canonical textbook; Four-Question Framework | 🔎 Go deeper |
-| E-2 | NIST AI 600-1 — Generative AI Profile (July 2024) | [link](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf) | §9.6 — GV-1.3-007, GV-1.7-001, GV-1.5-002, MG-2.4-003 | 📌 Required (⏱ ~20 min) |
-| E-3 | NIST SP 800-61 Rev. 3 — *Incident Response Recommendations* (April 2025) | [link](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf) | §9.7 — CSF 2.0 IR profile | 🔎 Go deeper |
-| E-4 | ISO/IEC 42001:2023 — AI Management System | [link](https://www.iso.org/standard/81230.html) | §9.6 — certifiable; 38 controls / 9 domains | 🔎 Go deeper |
-| E-5 | EU Regulation 2024/1689 (AI Act) | [link](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) | §9.6 — Annex III high-risk obligations from 2 Aug 2026 (Annex I high-risk: 2 Aug 2027) | 📌 Required (⏱ ~15 min, Articles 5, 6, 50) |
-| E-6 | OWASP AI Exchange | [link](https://owaspai.org/) | §9.2 — 300-page companion to LLM Top 10 | 🔎 Go deeper |
-| E-7 | OpenTelemetry GenAI Semantic Conventions | [link](https://opentelemetry.io/docs/specs/semconv/gen-ai/) | §9.7 — audit-log schema for AI systems | 🔎 Go deeper |
-| E-8 | MITRE ATLAS | [link](https://atlas.mitre.org/) | §9.2 — adversarial taxonomy for AI red teams | 🔎 Go deeper |
-| E-9 | Microsoft Threat Modeling Tool | [link](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool) | §9.2 — free desktop tool; STRIDE-based; Windows-only, slow release cadence (current GA Nov 2025) | 📖 Pre-reading |
-| E-10 | OWASP Threat Dragon | [link](https://www.threatdragon.com/docs/) | §9.2 — open-source modeling tool; cross-platform | 📖 Pre-reading |
-| E-11 | ThreatModeler (acquired IriusRisk, announced 8 Jan 2026) | [link](https://threatmodeler.com/) | §9.2 — commercial; enterprise / Fortune-1000 weighted | 🔎 Go deeper |
-| E-12 | NVIDIA Garak | [link](https://github.com/NVIDIA/garak) | §9.5 — LLM vulnerability scanner; current v0.15.0 (May 2026) | 📌 Required |
-| E-13 | Promptfoo (acquired by OpenAI 9 Mar 2026; OSS license persists) | [link](https://www.promptfoo.dev/) | §9.5 — LLM red-team CLI; OWASP LLM Top 10 preset | 📌 Required |
-| E-14 | Microsoft PyRIT | [link](https://microsoft.github.io/PyRIT/) | §9.5 — Python Risk Identification Toolkit; repo now `microsoft/PyRIT` (v0.13.x, 2026) | 🔎 Go deeper |
-| E-15 | Anchore Syft + Grype | [link](https://github.com/anchore/syft) (and `/grype`) | §9.6 — SBOM generation + vulnerability scanning; KEV+EPSS-aware | 📌 Required |
-| E-16 | Meta Llama-Prompt-Guard-2-86M | [link](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M) | §9.5 — successor to Prompt-Guard-86M (Apr 2025) | 📌 Required |
-| E-17 | Protect AI `deberta-v3-base-prompt-injection-v2` | [link](https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2) | §9.5 — best-in-class small classifier per Hackett et al. arXiv:2504.11168 | 📌 Required |
-| E-18 | NVIDIA NeMo Guardrails | [link](https://github.com/NVIDIA-NeMo/Guardrails) | §9.5 — open-source runtime guardrail framework | 📌 Required |
-| E-19 | Guardrails AI | [link](https://www.guardrailsai.com/) | §9.5 — open-source output-validation framework | 🔎 Go deeper |
-| E-20 | Sigstore (`cosign`) | [link](https://www.sigstore.dev/) | §9.6 — model artifact signing; OpenSSF standard | 📌 Required |
-| E-21 | Trail of Bits Fickling | [link](https://github.com/trailofbits/fickling) | §9.6 — Python pickle security scanner | 🔎 Go deeper |
-| E-22 | Arize AI | [link](https://arize.com/) | §9.7 — AI observability platform | 🔎 Go deeper |
-| E-23 | WhyLabs | [link](https://whylabs.ai/) | §9.7 — AI observability platform | 🔎 Go deeper |
-| E-24 | LangSmith (LangChain) | [link](https://www.langchain.com/langsmith) | §9.7 — LLM tracing and evaluation | 🔎 Go deeper |
-| E-25 | Simon Willison — *The Lethal Trifecta* (June 2025) | [link](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) | §9.2 — practitioner heuristic for blast radius | 📌 Required (⏱ ~5 min) |
-| E-26 | OWASP Threat Modeling Cheat Sheet | [link](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html) | §9.2 | 🔎 Go deeper |
-| E-27 | NTIA — *The Minimum Elements For a Software Bill of Materials* | [link](https://www.ntia.gov/files/ntia/publications/sbom_minimum_elements_report.pdf) | §9.6 | 🔎 Go deeper |
-| E-28 | NIST SP 800-53 Rev. 5 — control families | [link](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final) | §9.4 | 🔎 Go deeper |
-| E-29 | Cisco / Robust Intelligence — *Prompt-Guard-86M bypass technique* (Jul 2024) | Cisco Security blog — no stable link cited; use **E-30** (arXiv) as the academic primary | §9.5 — proof that classifier-only defense is insufficient | 🔎 Go deeper |
-| E-30 | Hackett et al. — *Bypassing LLM Guardrails: An Empirical Analysis of Evasion Attacks against Prompt Injection and Jailbreak Detection Systems* (arXiv:2504.11168, Apr 2025) | [link](https://arxiv.org/abs/2504.11168) | §9.5 — independent academic benchmark; >70% ASR on several modern classifiers (Protect AI v2 held lowest at ~20% ASR) | 🔎 Go deeper |
-| E-31 | Anthropic — Claude Code `/security-review` command + GitHub Action | [link](https://github.com/anthropics/claude-code-security-review) | §9.5, K 9.W.5 path #4 — the built-in security-review the kata runs (via `codemie-claude`) | 🔎 Go deeper |
+| E-1 | Adam Shostack — *Threat Modeling: Designing for Security* (Wiley, 2014, ISBN 9781118809990) | [link](https://shostack.org/books/threat-modeling-book) | Block 2 — canonical textbook; Four-Question Framework | 🔎 Go deeper |
+| E-2 | NIST AI 600-1 — Generative AI Profile (July 2024) | [link](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf) | Block 6 — GV-1.3-007, GV-1.7-001, GV-1.5-002, MG-2.4-003 | 📌 Required (⏱ ~20 min) |
+| E-3 | NIST SP 800-61 Rev. 3 — *Incident Response Recommendations* (April 2025) | [link](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf) | Block 7 — CSF 2.0 IR profile | 🔎 Go deeper |
+| E-4 | ISO/IEC 42001:2023 — AI Management System | [link](https://www.iso.org/standard/81230.html) | Block 6 — certifiable; 38 controls / 9 domains | 🔎 Go deeper |
+| E-5 | EU Regulation 2024/1689 (AI Act) | [link](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) | Block 6 — Annex III high-risk obligations from 2 Aug 2026 (Annex I high-risk: 2 Aug 2027) | 📌 Required (⏱ ~15 min, Articles 5, 6, 50) |
+| E-6 | OWASP AI Exchange | [link](https://owaspai.org/) | Block 2 — 300-page companion to LLM Top 10 | 🔎 Go deeper |
+| E-7 | OpenTelemetry GenAI Semantic Conventions | [link](https://opentelemetry.io/docs/specs/semconv/gen-ai/) | Block 7 — audit-log schema for AI systems | 🔎 Go deeper |
+| E-8 | MITRE ATLAS | [link](https://atlas.mitre.org/) | Block 2 — adversarial taxonomy for AI red teams | 🔎 Go deeper |
+| E-9 | Microsoft Threat Modeling Tool | [link](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool) | Block 2 — free desktop tool; STRIDE-based; Windows-only, slow release cadence (current GA Nov 2025) | 📖 Pre-reading |
+| E-10 | OWASP Threat Dragon | [link](https://www.threatdragon.com/docs/) | Block 2 — open-source modeling tool; cross-platform | 📖 Pre-reading |
+| E-11 | ThreatModeler (acquired IriusRisk, announced 8 Jan 2026) | [link](https://threatmodeler.com/) | Block 2 — commercial; enterprise / Fortune-1000 weighted | 🔎 Go deeper |
+| E-12 | NVIDIA Garak | [link](https://github.com/NVIDIA/garak) | Block 5 — LLM vulnerability scanner; current v0.15.0 (May 2026) | 📌 Required |
+| E-13 | Promptfoo (acquired by OpenAI 9 Mar 2026; OSS license persists) | [link](https://www.promptfoo.dev/) | Block 5 — LLM red-team CLI; OWASP LLM Top 10 preset | 📌 Required |
+| E-14 | Microsoft PyRIT | [link](https://microsoft.github.io/PyRIT/) | Block 5 — Python Risk Identification Toolkit; repo now `microsoft/PyRIT` (v0.13.x, 2026) | 🔎 Go deeper |
+| E-15 | Anchore Syft + Grype | [link](https://github.com/anchore/syft) (and `/grype`) | Block 6 — SBOM generation + vulnerability scanning; KEV+EPSS-aware | 📌 Required |
+| E-16 | Meta Llama-Prompt-Guard-2-86M | [link](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M) | Block 5 — successor to Prompt-Guard-86M (Apr 2025) | 📌 Required |
+| E-17 | Protect AI `deberta-v3-base-prompt-injection-v2` | [link](https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2) | Block 5 — best-in-class small classifier per Hackett et al. arXiv:2504.11168 | 📌 Required |
+| E-18 | NVIDIA NeMo Guardrails | [link](https://github.com/NVIDIA-NeMo/Guardrails) | Block 5 — open-source runtime guardrail framework | 📌 Required |
+| E-19 | Guardrails AI | [link](https://www.guardrailsai.com/) | Block 5 — open-source output-validation framework | 🔎 Go deeper |
+| E-20 | Sigstore (`cosign`) | [link](https://www.sigstore.dev/) | Block 6 — model artifact signing; OpenSSF standard | 📌 Required |
+| E-21 | Trail of Bits Fickling | [link](https://github.com/trailofbits/fickling) | Block 6 — Python pickle security scanner | 🔎 Go deeper |
+| E-22 | Arize AI | [link](https://arize.com/) | Block 7 — AI observability platform | 🔎 Go deeper |
+| E-23 | WhyLabs | [link](https://whylabs.ai/) | Block 7 — AI observability platform | 🔎 Go deeper |
+| E-24 | LangSmith (LangChain) | [link](https://www.langchain.com/langsmith) | Block 7 — LLM tracing and evaluation | 🔎 Go deeper |
+| E-25 | Simon Willison — *The Lethal Trifecta* (June 2025) | [link](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) | Block 2 — practitioner heuristic for blast radius | 📌 Required (⏱ ~5 min) |
+| E-26 | OWASP Threat Modeling Cheat Sheet | [link](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html) | Block 2 | 🔎 Go deeper |
+| E-27 | NTIA — *The Minimum Elements For a Software Bill of Materials* | [link](https://www.ntia.gov/files/ntia/publications/sbom_minimum_elements_report.pdf) | Block 6 | 🔎 Go deeper |
+| E-28 | NIST SP 800-53 Rev. 5 — control families | [link](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final) | Block 4 | 🔎 Go deeper |
+| E-29 | Cisco / Robust Intelligence — *Prompt-Guard-86M bypass technique* (Jul 2024) | Cisco Security blog — no stable link cited; use **E-30** (arXiv) as the academic primary | Block 5 — proof that classifier-only defense is insufficient | 🔎 Go deeper |
+| E-30 | Hackett et al. — *Bypassing LLM Guardrails: An Empirical Analysis of Evasion Attacks against Prompt Injection and Jailbreak Detection Systems* (arXiv:2504.11168, Apr 2025) | [link](https://arxiv.org/abs/2504.11168) | Block 5 — independent academic benchmark; >70% ASR on several modern classifiers (Protect AI v2 held lowest at ~20% ASR) | 🔎 Go deeper |
+| E-31 | Anthropic — Claude Code `/security-review` command + GitHub Action | [link](https://github.com/anthropics/claude-code-security-review) | Block 5, K 9.W.5 path #4 — the built-in security-review the kata runs (via `codemie-claude`) | 🔎 Go deeper |
 
 ### Real-world incident references
 
 | # | Incident | Citation | Used in |
 |---|----------|----------|---------|
-| 1 | EchoLeak (CVE-2025-32711, M365 Copilot, Jun 2025) | [link](https://nvd.nist.gov/vuln/detail/CVE-2025-32711) | §9.2 (opener), §9.7 |
-| 2 | Chevrolet of Watsonville $1 Tahoe chatbot (Dec 2023) | Chris Bakke X post, 17 Dec 2023; AI Incident Database #622 | §9.2 (opener), §9.2 LLM01 |
-| 3 | Samsung semiconductor source-code leak via ChatGPT (Apr 2023) | CIO Dive, citing *The Economist* Korea | §9.2 LLM02 |
-| 4 | Replit AI deletes SaaStr production DB (Jul 2025) | Fast Company (Mark Sullivan, 21 Jul 2025); Replit founder statement on X | §9.2 LLM06, §9.3 |
-| 5 | *Moffatt v. Air Canada*, 2024 BCCRT 149 | CanLII | §9.2 LLM09 |
-| 6 | Sysdig LLMjacking against AWS Bedrock (May 2024) | Sysdig TRT public report | §9.2 LLM10, §9.7 |
-| 7 | NYC Local Law 144 audit (NY State Comptroller, Dec 2025) | NY State Comptroller, audit 2024-N-6 (Dec 2025) | §9.6 (opener) |
-| 8 | *Bartz v. Anthropic* class settlement ($1.5B preliminary approval Sep 2025) | Bartz v. Anthropic, N.D. Cal. (prelim. approval Sep 2025) | §9.6 |
-| 9 | *Getty Images v. Stability AI* [2025] EWHC 2863 (Ch), Nov 2025 | UK High Court | §9.6 |
-| 10 | *NYT v. OpenAI* 1:23-cv-11195 (S.D.N.Y., Dec 2023) | CourtListener | §9.6 |
+| 1 | EchoLeak (CVE-2025-32711, M365 Copilot, Jun 2025) | [link](https://nvd.nist.gov/vuln/detail/CVE-2025-32711) | Block 2 (opener), Block 7 |
+| 2 | Chevrolet of Watsonville $1 Tahoe chatbot (Dec 2023) | Chris Bakke X post, 17 Dec 2023; AI Incident Database #622 | Block 2 (opener), Block 2 LLM01 |
+| 3 | Samsung semiconductor source-code leak via ChatGPT (Apr 2023) | CIO Dive, citing *The Economist* Korea | Block 2 LLM02 |
+| 4 | Replit AI deletes SaaStr production DB (Jul 2025) | Fast Company (Mark Sullivan, 21 Jul 2025); Replit founder statement on X | Block 2 LLM06, Block 3 |
+| 5 | *Moffatt v. Air Canada*, 2024 BCCRT 149 | CanLII | Block 2 LLM09 |
+| 6 | Sysdig LLMjacking against AWS Bedrock (May 2024) | Sysdig TRT public report | Block 2 LLM10, Block 7 |
+| 7 | NYC Local Law 144 audit (NY State Comptroller, Dec 2025) | NY State Comptroller, audit 2024-N-6 (Dec 2025) | Block 6 (opener) |
+| 8 | *Bartz v. Anthropic* class settlement ($1.5B preliminary approval Sep 2025) | Bartz v. Anthropic, N.D. Cal. (prelim. approval Sep 2025) | Block 6 |
+| 9 | *Getty Images v. Stability AI* [2025] EWHC 2863 (Ch), Nov 2025 | UK High Court | Block 6 |
+| 10 | *NYT v. OpenAI* 1:23-cv-11195 (S.D.N.Y., Dec 2023) | CourtListener | Block 6 |
 
 ---
 
@@ -210,7 +210,7 @@ Target release date:   [date]
 ────────────────────────────────────────────────────
 ```
 
-The intake form aligns to §9.2 (data classification per LLM02), §9.2 (trust-boundary detail), §9.3 (lethal-trifecta blast radius), and §9.6 (compliance flagging). A well-filled intake gets a Security decision in hours; an incomplete intake (*"we are building an AI assistant"*) delays everything.
+The intake form aligns to Block 2 (data classification per LLM02), Block 2 (trust-boundary detail), Block 3 (lethal-trifecta blast radius), and Block 6 (compliance flagging). A well-filled intake gets a Security decision in hours; an incomplete intake (*"we are building an AI assistant"*) delays everything.
 
 ---
 

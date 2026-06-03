@@ -11,7 +11,7 @@ reference_case: A
 superpower_moment: In eight 15-minute katas you take a feature from a vague idea to a one-page PRD and traceability matrix a developer could build from — then to a release-readiness and communication pack — on one Meridian feature (or your own), readable by anyone on the team.
 end_to_end_artefact_folder: artefacts/200-wide/
 tool_surface: [1, 2, 7, 9]
-mechanic_surface: [markdown, spreadsheet, diagram, eval-table, critique-deck]
+mechanic_surface: [markdown, spreadsheet, diagram, eval-table]
 input_surface: [text, table, diagram]
 output_surface: [markdown, spreadsheet, diagram]
 katas: [2.W.1, 2.W.2, 2.W.3, 2.W.4, 2.W.5, 2.W.6, 2.W.7, 2.W.8]
@@ -25,7 +25,7 @@ katas: [2.W.1, 2.W.2, 2.W.3, 2.W.4, 2.W.5, 2.W.6, 2.W.7, 2.W.8]
 
 *Superpower moment:* By the end of the eight Wide katas you take a feature from a vague idea to a pack a developer could start building tomorrow — and then to a release-readiness and communication pack — on a real product you chose. Anyone, not only a PM, can read the result and see *what* is being built, *for whom*, *how we'll know it worked*, and *what shipped*. Each kata is hard-capped at ~15 minutes.
 
-*Reference case:* Use a real feature from your current project if you have one; otherwise run on **[Case A — Meridian](../001-reference-cases.md)**. The whole series anchors on one Meridian feature: the **cross-channel availability / click-&-collect assistant** — the AI surface that tells a shopper whether an item is really on the shelf at a nearby store before they reserve it and drive over. The worked fallback chain below follows it. **Stay on one subject across all eight katas** so the artefacts compound into the carry-forward Spec Package (§4) that Design (Module 300) picks up on the same feature.
+*Reference case:* Use a real feature from your current project if you have one; otherwise run on **[Case A — Meridian](../001-reference-cases.md)**. The whole series anchors on one Meridian feature: the **cross-channel availability / click-&-collect assistant** — the AI surface that tells a shopper whether an item is really on the shelf at a nearby store before they reserve it and drive over. The worked fallback chain below follows it. **Stay on one subject across all eight katas** so the artefacts compound into the carry-forward Spec Package (§4) that Design picks up on the same feature.
 
 *Artefact folder:* `artefacts/200-wide/` — every kata writes here. Each kata after the first declares a `consumes_from:` block; fallback inputs live under [`../../resources/reference-case-artefacts/200-pm-ba/wide/`](../../resources/reference-case-artefacts/200-pm-ba/wide/).
 

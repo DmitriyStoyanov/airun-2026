@@ -2,7 +2,7 @@
 
 ### 1.1 — Wide Theory
 
-On most delivery teams there is no dedicated security engineer in the room when the decisions that matter get made. The Wide path assumes that is your situation: you cover the security role with AI on any solution your team builds, produce the three artefacts a security partner expects, and know when a risk is big enough to escalate to a real specialist. Sections 9.1–9.7 build that baseline for any solution your team builds. (The threat class a model adds on top of this baseline — and the specialist governance for it — is the subject of the Deep track.)
+On most delivery teams there is no dedicated security engineer in the room when the decisions that matter get made. The Wide path assumes that is your situation: you cover the security role with AI on any solution your team builds, produce the three artefacts a security partner expects, and know when a risk is big enough to escalate to a real specialist. Blocks 1–7 build that baseline for any solution your team builds. (The threat class a model adds on top of this baseline — and the specialist governance for it — is the subject of the Deep track.)
 
 #### Why This Matters for You
 
@@ -26,33 +26,29 @@ The Onboarding and Fundamentals modules (AI fundamentals). No security backgroun
 
 #### Must Cover
 
-- **The shared vocabulary** (9.1): CIA triad, least privilege, defense in depth, and the three artefacts any secure solution ships with.
-- **The core process** (9.2): DFD + trust boundaries (perimeter, service-to-service, data-store) → STRIDE-per-Element → L/M/H scoring.
-- **Reviewing a design** (9.3): blast radius as a count, trust-boundary placement, and access-scope review.
-- **How to close a risk** (9.4–9.5): STRIDE-class → control-class mapping, preventive/detective/responsive triples, the residual-risk contract, one test tool per category, the verification log.
-- **What to govern and escalate** (9.6–9.7): EU AI Act tiers, approved-gateway routing, license scanning, kill-switch requirements, the incident loop.
+> *Security gets decided at design time or discovered in an incident — on every solution your team ships, with or without a model in it.*
+
+- **The shared vocabulary** (Block 1): CIA triad, least privilege, defense in depth, and the three artefacts any secure solution ships with.
+- **The core process** (Block 2): DFD + trust boundaries (perimeter, service-to-service, data-store) → STRIDE-per-Element → L/M/H scoring.
+- **Reviewing a design** (Block 3): blast radius as a count, trust-boundary placement, and access-scope review.
+- **How to close a risk** (Blocks 4–5): STRIDE-class → control-class mapping, preventive/detective/responsive triples, the residual-risk contract, one test tool per category, the verification log.
+- **What to govern and escalate** (Blocks 6–7): EU AI Act tiers, approved-gateway routing, license scanning, kill-switch requirements, the incident loop.
 
 #### Key Messages / Ideas
 
 - Any secure solution ships with three delivery-team artefacts: a threat model, a scored risk register, and an evidence pack.
 - Threats concentrate at trust boundaries — model the internal boundaries, not the perimeter alone.
+- Blast radius is a count, not an adjective — size the exposure before you size the mitigation.
 - A control that protects one CIA property does not protect the others — match the control class to the threat class.
 - "Tested manually" is not evidence; named test artifacts are.
+- Anything leaving your boundary routes through an approved gateway and intake review — a consumer endpoint has no audit trail, no deletion, and no data-processing agreement.
+- Every irreversible action needs a named, out-of-band, tested kill switch — an untested kill switch is a hypothesis, not a control.
 
-#### Anti-Patterns
+#### Structure (Per-topic context blocks)
 
-- **Late security** — making the data, access, and oversight decisions at PR review instead of design time.
-- **Register of Mediums** — every threat scored 3×3, so nothing is prioritised.
-- **Describe-not-close** — a control that documents closing the gap but is never tested.
-- **Perimeter-only trust boundaries** — modelling the edge but treating everything inside as trusted, missing the internal service-to-service and data-store boundaries.
+Each block elaborates one topic from the Must-Cover list above — mental model first, then the precise definition.
 
-#### Outcomes
-
-You can model any solution as a DFD with trust boundaries, enumerate and score its threats, design and evidence one mitigation, and identify the risks that require a security specialist.
-
----
-
-### 9.1 — Security Planning
+##### Block 1 — Security Planning
 
 *Security decisions happen at design time — not at the PR review.*
 
@@ -67,7 +63,7 @@ Three artifacts:
 
 These are not security-team documents. They are delivery-team documents. The security team reviews them; your team produces them.
 
-Producing them also answers the four questions a security review opens with: **scope** (which data, tools, and actions the feature touches), the **security requirements** it must meet, **which compliance regimes apply** (you flag those in §9.6), and the **acceptance criteria** — the pass/fail bar the evidence pack has to clear before the feature ships (you prove it in §9.5). The threat model sets the scope; the risk register turns requirements into ranked work; the evidence pack is where the acceptance criteria are met.
+Producing them also answers the four questions a security review opens with: **scope** (which data, tools, and actions the feature touches), the **security requirements** it must meet, **which compliance regimes apply** (you flag those in Block 6), and the **acceptance criteria** — the pass/fail bar the evidence pack has to clear before the feature ships (you prove it in Block 5). The threat model sets the scope; the risk register turns requirements into ranked work; the evidence pack is where the acceptance criteria are met.
 
 **Three ideas behind all security decisions**
 
@@ -89,7 +85,7 @@ The katas in this module give you a repeatable process for finding and closing t
 > 📎 EPAM context: these three artefacts — threat model, risk register, evidence pack — are the security deliverables your delivery team owns; on EPAM engagements they are produced and tracked under the AI/Run™ delivery program.
 > `leap.epam.com/sp/ai-maturity-program/framework`
 
-#### 🔍 Check your thinking
+**🔍 Check your thinking**
 
 Pick one solution your team shipped in the last 90 days. Carry this same solution through every section below — you will model, score, and mitigate it across the kata chain.
 
@@ -99,9 +95,7 @@ Pick one solution your team shipped in the last 90 days. Carry this same solutio
 
 If you cannot name who would own the residual risk today, that is the first finding of the module.
 
----
-
-### 9.2 — Threat Modeling & Risk
+##### Block 2 — Threat Modeling & Risk
 
 *Threat modeling is "find the holes before the attackers do." It produces a list of specific ways the system can fail, with enough detail to design a fix.*
 
@@ -175,9 +169,11 @@ Not all threats are equal. Score each one on two dimensions:
 
 Combine the two letters into one severity. Read it as "the worse of the two pulls the score up, but only High-and-High reaches the top": H × H = Critical; H × M or M × H = High; M × M = Medium; anything with an L = Low or Informational.
 
+![Likelihood-by-Impact severity matrix: High and High is Critical, High-Medium and Medium-High are High, Medium-Medium is Medium, and any Low on either axis is Low or Informational](diagrams/severity-matrix.svg)
+
 One forcing rule: at least two threats must score L on Likelihood and two must score H on Impact, with rationale for each. If everything is M × M, the scoring is not discriminating — and a flat register does not tell you which risk to fix first.
 
-#### 🔍 Check your thinking
+**🔍 Check your thinking**
 
 Stay with the same solution. For it:
 
@@ -186,9 +182,7 @@ Stay with the same solution. For it:
 
 If your threat reads "SQL injection could happen," it is a category, not a threat — name the vector. You run the full pass in K 9.W.2.
 
----
-
-### 9.3 — Secure Architecture Review
+##### Block 3 — Secure Architecture Review
 
 *A secure architecture review asks: "how far can damage spread?" — and checks whether the design minimizes that spread.*
 
@@ -212,12 +206,14 @@ AI tools can accelerate threat enumeration, control suggestion, and risk scoring
 
 ![What AI handles vs. what humans must own](diagrams/security-ai-human-split.svg)
 
+*The AI/human split: AI drafts threat enumeration, risk scoring, and control suggestions; a named human owns risk acceptance, kill-switch operation, and the compliance determination.*
+
 The decisions that cannot be delegated to a model (each defined later in this module):
 - Risk acceptance with an expiry date — someone must own the residual risk.
 - Kill-switch ownership and operation — a specific named person, not "on-call."
-- The compliance determination for the feature — for example, the EU AI Act tier (§9.6) — a legal call a qualified person must certify.
+- The compliance determination for the feature — for example, the EU AI Act tier (Block 6) — a legal call a qualified person must certify.
 
-#### 🔍 Check your thinking
+**🔍 Check your thinking**
 
 For the same solution:
 
@@ -227,9 +223,7 @@ For the same solution:
 
 If you cannot place a single internal trust boundary on the diagram, that is the first finding — the perimeter is not the whole boundary.
 
----
-
-### 9.4 — Secure Engineering Support
+##### Block 4 — Secure Engineering Support
 
 *Controls are specific interventions that reduce risk. Every critical risk needs one that stops the attack, one that notices it, and one that contains the damage.*
 
@@ -244,6 +238,8 @@ Think of controls in three classes, because no single class is enough:
 Deploying only one class is not defense in depth. A preventive control that misses a novel attack leaves you blind. A detective control with no response capability gives you a log of what happened but no way to stop it.
 
 ![AI Security Control Stack — one control per class per High-severity threat](diagrams/control-stack.svg)
+
+*The control stack: one preventive, one detective, and one responsive control per High-severity threat — deploying only one class is not defense in depth.*
 
 **Matching the control class to the threat class**
 
@@ -268,7 +264,7 @@ After your three controls are deployed, some risk remains. That remaining risk i
 
 A risk acceptance without all five fields is not an acceptance — it is a deferred decision with no owner.
 
-#### 🔍 Check your thinking
+**🔍 Check your thinking**
 
 Take the top threat for your solution. Design:
 
@@ -278,9 +274,7 @@ Take the top threat for your solution. Design:
 
 If your residual line reads "risk is now acceptable," that is a feeling, not a contract. You build this in K 9.W.4.
 
----
-
-### 9.5 — Security Testing
+##### Block 5 — Security Testing
 
 *A control that is described but not tested is theater.*
 
@@ -318,7 +312,7 @@ The verification log proves the test was run. It contains:
 
 > 📎 EPAM context: Anthropic's Claude Code ships a built-in `/security-review` command that runs this bypass-case discipline against a repository — EPAM teams can reach it through the `codemie-claude` CLI for education purposes.
 
-#### 🔍 Check your thinking
+**🔍 Check your thinking**
 
 Pick one control you could implement for your solution this week:
 
@@ -328,9 +322,7 @@ Pick one control you could implement for your solution this week:
 
 If your evidence would say "tested manually," an auditor reads that as untested. K 9.W.5 turns this into the evidence pack.
 
----
-
-### 9.6 — Governance & Compliance
+##### Block 6 — Governance & Compliance
 
 *Compliance is the paper trail that proves your controls exist, are tested, and have a named person who can be reached at 03:00 on a Sunday.*
 
@@ -370,13 +362,13 @@ The EU AI Act classifies AI systems into four tiers based on risk to fundamental
 
 Most enterprise AI features sit in Limited or Minimal risk. The classification that matters is the highest-risk use case in the feature — not the average. A document triage pipeline that routes legal matters (Minimal risk) plus a credit-worthiness signal extraction component (High risk) is classified as High risk overall.
 
-Tier classification is a human decision (§9.3). AI tools can help prepare the analysis; a qualified person signs the determination.
+Tier classification is a human decision (Block 3). AI tools can help prepare the analysis; a qualified person signs the determination.
 
 **Intake before production**
 
 Any new third-party component — a SaaS integration, a library, or (for AI features) a model, an MCP tool, or an agent framework — goes through your account's intake review before it reaches production, not in through a personal API key or an unreviewed dependency. Operating outside that path creates a governance gap: no IR playbook, no escalation path when an incident lands. On EPAM engagements this intake and the standardized platforms (DIAL, CodeMie) sit under the AI/Run™ program.
 
-#### 🔍 Check your thinking
+**🔍 Check your thinking**
 
 For the same solution:
 
@@ -386,9 +378,7 @@ For the same solution:
 
 If you cannot name the escalation owner for a borderline case, the usage policy is aspirational, not enforced.
 
----
-
-### 9.7 — Security Operations
+##### Block 7 — Security Operations
 
 *Plan for when things go wrong. Who does what, in what order, at 03:00 on a Sunday.*
 
@@ -426,7 +416,7 @@ These three metrics cost an hour to configure and catch the most common operatio
 
 > 📎 EPAM context: these operational primitives — the kill-switch owner and test cadence, the IR playbook, and the monitoring thresholds — are what a delivery team records before a solution ships to production, and the operational evidence tracked under AI/Run™ governance.
 
-#### 🔍 Check your thinking
+**🔍 Check your thinking**
 
 For the same solution:
 
@@ -438,14 +428,23 @@ An untested kill switch is a hypothesis, not a control.
 
 ---
 
+#### Anti-Patterns
+
+- **Late security** — making the data, access, and oversight decisions at PR review instead of design time.
+- **Register of Mediums** — every threat scored 3×3, so nothing is prioritised.
+- **Describe-not-close** — a control that documents closing the gap but is never tested.
+- **Perimeter-only trust boundaries** — modelling the edge but treating everything inside as trusted, missing the internal service-to-service and data-store boundaries.
+
+#### Outcomes
+
+You can model any solution as a DFD with trust boundaries, enumerate and score its threats, design and evidence one mitigation, and identify the risks that require a security specialist.
+
+---
+
 ## Sources
 
 > 📎 NIST SP 800-61 Rev.3 (April 2025) — Incident Response Recommendations and Considerations for Cybersecurity Risk Management: A CSF 2.0 Community Profile. https://csrc.nist.gov/pubs/sp/800/61/r3/final
 
-> 📎 EPAM AI/Run™ — the AI delivery program and standardized platforms (DIAL, CodeMie) EPAM engagements build on. https://leap.epam.com/sp/ai-maturity-program/framework
-
 > 📎 OWASP Threat Modeling Cheat Sheet. https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html
 
-> 📎 EU AI Act (full text) — Regulation (EU) 2024/1689. https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689
 
-> 📖 Optional — Adam Shostack, *Threat Modeling: Designing for Security*. The book behind the Four-Question Framework and the STRIDE methodology.

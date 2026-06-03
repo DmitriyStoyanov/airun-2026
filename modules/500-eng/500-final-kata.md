@@ -481,6 +481,18 @@ re-run:   spec.md -> row 1 now passes (tests generated in a fresh context; tier 
 
 **Outcome.** You have a runnable, project-grounded Engineering role-agent a teammate can load and run on a fresh feature without you — one that produces the evidence chain (context bundle, independent tests with the isolation tier, seven-lens review, PR provenance) rather than code alone, and the same file works whether they're in Claude, Cursor, Codex, or a plain chat. It is the module's contribution to the Module 1111 agent roster.
 
+#### Module 1111 station overlay
+
+When you bring this Final Kata into Module 1111, adapt it into `../1111-assembly-line/factory-template/station-slots/500-engineering.md`; if you run Claude Code, copy the adapted file to `.claude/agents/500-engineering.md`.
+
+- **Role:** Engineering
+- **Reads:** `runs/<feature-slug>/400-architecture.md`
+- **Writes:** `runs/<feature-slug>/500-implementation.md`
+- **Station mode:** one pass, no background teams, no recursive calls, no live writes.
+- **Human gates:** architecture approvals, merge decisions, security-sensitive decisions, scope/spec changes, verification-gate exceptions, and database schema changes.
+- **Fallback-gap instruction:** if this spec cannot produce an implementation plan for one vertical slice from the architecture note, record the gap and use `fallback-specs/500-engineering.md`.
+- **Adapter:** follow [`STATION_ADAPTER.md`](../1111-assembly-line/factory-template/STATION_ADAPTER.md) and mark the source as `own` or `own+overlay`.
+
 **Links.**
 - [Anthropic — Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)
 - [Claude Code — Subagents](https://code.claude.com/docs/en/sub-agents)

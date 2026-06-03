@@ -11,9 +11,9 @@ reference_case: learner-project
 superpower_moment: In nine 30-minute katas you build the eval pack that lets a team ship an AI feature on evidence instead of vibes — metrics with thresholds, a graded rubric, a 20-prompt golden set, a measured two-config comparison, AI-specific DoR/DoD, a one-page release-readiness brief, and a pre-release review — where the eval is the acceptance criterion.
 end_to_end_artefact_folder: artefacts/200-deep/
 tool_surface: [1, 5, 13]
-mechanic_surface: [markdown, eval-table, config-file, spreadsheet, code-snippet]
+mechanic_surface: [markdown, eval-table, config-file, spreadsheet]
 input_surface: [text, table, code]
-output_surface: [markdown, json, yaml, spreadsheet, code]
+output_surface: [markdown, json, yaml, spreadsheet]
 katas: [2.D.1, 2.D.2, 2.D.3, 2.D.4, 2.D.5, 2.D.6, 2.D.7, 2.D.8, 2.D.9]
 ---
 
@@ -29,7 +29,7 @@ katas: [2.D.1, 2.D.2, 2.D.3, 2.D.4, 2.D.5, 2.D.6, 2.D.7, 2.D.8, 2.D.9]
 
 *Artefact folder:* `artefacts/200-deep/` — every kata writes here. Each kata after the first declares a `consumes_from:` block; fallback inputs live under [`../../resources/reference-case-artefacts/200-pm-ba/deep/`](../../resources/reference-case-artefacts/200-pm-ba/deep/).
 
-> *This series fills outline §2.9 (AI Success Metrics & Eval Rubrics) and the §2.6 pre-release review work (UAT coverage, defect triage, readiness call).* It is the BA/PM half of the eval contract: PROD/BA defines what "working" means and gates the release on it; QA (Module 600) inherits and runs the harness in CI and as [Eval-as-monitor](../000-glossary.md#eval-as-monitor) in production. Where a kata runs live model calls (D.5), a **free tier or a local model is a valid fallback** — cap any spend at $2.
+> *This series fills outline §2.9 (AI Success Metrics & Eval Rubrics) and the §2.6 pre-release review work (UAT coverage, defect triage, readiness call).* It is the BA/PM half of the eval contract: PROD/BA defines what "working" means and gates the release on it; QA inherits and runs the harness in CI and as [Eval-as-monitor](../000-glossary.md#eval-as-monitor) in production. Where a kata runs live model calls (D.5), a **free tier or a local model is a valid fallback** — cap any spend at $2.
 >
 > *What this series is, and isn't.* This is the L3 skill all three roles share: making "working" measurable for a non-deterministic feature and gating the release on it. It is **not** a full PM, PO, or BA specialist track — your role's own craft (BA elicitation and process/rule modelling, PM vision/strategy/discovery, PO sprint-readiness) is in Deep Theory §1.2 and in Kata K 2.D.9, the role-specific depth pass that closes this series.
 

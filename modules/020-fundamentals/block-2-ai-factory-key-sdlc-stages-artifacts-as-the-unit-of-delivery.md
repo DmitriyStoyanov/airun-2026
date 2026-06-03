@@ -144,10 +144,51 @@ Two consequences for how a mature team works.
 
 This is why the artifacts in 2.3 matter twice over. They make AI output reviewable and reusable (the quality argument). They also reshape the cost curve from "many expensive runs" to "one expensive spec, many cheap runs" (the economic one). A team that masters one without the other is not yet operating the AI Factory — it is paying for it.
 
-> 📎 Source: Anthropic, *Manage costs effectively (Claude Code)*
+---
+
+### Point of view: who should pay for which tokens
+
+A practical mental model for every EPAMer deciding whether a token spend is justified — and whose budget it belongs to.
+
+**One question cuts through most decisions:**
+> *Does this token spend make me / my team more capable — or does it execute work a client is receiving value from?*
+
+If it improves capability → EPAM bears the cost. If it delivers client work → the client bears the cost. The moment you can answer that question consistently, token spend stops being overhead and starts being a managed input.
+
+---
+
+**Two phases, two cost owners**
+
+| Phase | What it covers | Who can bear the cost | Why |
+|---|---|---|---|
+| **AI Factory creation** | Building prompts, skills, context files, evaluators, agent configs, kata practice, research | EPAM | Capability assets that improve every future engagement — spec spend by another name |
+| **AI Factory operations** | Running client deliverables: user stories for a real sprint, tests in CI, code for a production feature, reports for a client | Client (project budget) | The client receives the output — it belongs in the engagement cost model |
+
+---
+
+**Three rules for EPAMers**
+
+**Rule 1 — Improve → EPAM invests.**
+Research sessions, skill development, building context files, drafting reusable prompt templates, running katas — any spend that makes the team faster or better. Not directly billable, but it compresses future billable token consumption. This is the spec spend that makes the Factory worth having. Treat it as a new way of learning.
+
+**Rule 2 — Deliver → client pays.**
+Any token spend that produces an artifact the client receives, or that runs an agent on a client task, is part of the engagement cost. Model it explicitly: `tokens/call × calls/month × price/token`. It should appear in the project economics, not vanish into overhead.
+
+**Rule 3 — Reuse is the multiplier.**
+A skill or context file built under Rule 1 and reused across ten engagements under Rule 2 is the economic justification for the AI Factory. Without deliberate reuse, Rule 1 and Rule 2 are two separate cost centers with no payoff. The artifact graph is how reuse becomes visible and measurable.
+
+---
+
+**The failure modes**
+
+- **Treating all tokens as overhead** — conflates capability-building (an EPAM asset) with delivery execution (a client cost). Distorts engagement economics and removes the incentive to build reusable artifacts.
+- **Treating all tokens as billable** — turns learning and skill-building into a client charge, which is both contractually wrong and practically unsustainable. EPAMers who stop investing in capability because it "costs tokens" regress to L1.
+- **No model at all** — the most common failure. Token spend accumulates, nobody attributes it, and the bill arrives as a surprise rather than as a managed input. This is what a gateway like EPAM DIAL is designed to prevent.
+
+> 📎 Reference materials: Anthropic, *Manage costs effectively (Claude Code)*
 > https://code.claude.com/docs/en/costs
 
-> 📎 Source: Anthropic engineering, *How we built our multi-agent research system*
+> 📎 Reference materials: Anthropic engineering, *How we built our multi-agent research system*
 > https://www.anthropic.com/engineering/multi-agent-research-system
 
 ---

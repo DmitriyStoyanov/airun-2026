@@ -1,0 +1,55 @@
+<svg viewBox="0 0 880 232" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="880" height="232" fill="#f8f9fa" rx="10"/>
+  <defs>
+    <marker id="grArrow" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="880" height="46" rx="10" fill="#1a1a2e"/>
+  <rect x="0" y="34" width="880" height="12" fill="#1a1a2e"/>
+  <text x="440" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Agentic Guardrails — four layers, applied in sequence</text>
+
+  <!-- Trigger sublabels -->
+  <text x="117" y="70" text-anchor="middle" font-size="9" font-style="italic" fill="#888">before user input</text>
+  <text x="332" y="70" text-anchor="middle" font-size="9" font-style="italic" fill="#888">before context enters</text>
+  <text x="547" y="70" text-anchor="middle" font-size="9" font-style="italic" fill="#888">before a tool call</text>
+  <text x="762" y="70" text-anchor="middle" font-size="9" font-style="italic" fill="#888">before output returns</text>
+
+  <!-- Box 1 — Input -->
+  <rect x="20" y="80" width="195" height="112" rx="6" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="117" y="104" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d5f8a">1 · Input</text>
+  <text x="117" y="126" text-anchor="middle" font-size="9.3" fill="#444">Filter malicious</text>
+  <text x="117" y="141" text-anchor="middle" font-size="9.3" fill="#444">instructions; enforce</text>
+  <text x="117" y="156" text-anchor="middle" font-size="9.3" fill="#444">format; detect injections</text>
+
+  <!-- Box 2 — Context -->
+  <rect x="235" y="80" width="195" height="112" rx="6" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="332" y="104" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d5f8a">2 · Context</text>
+  <text x="332" y="126" text-anchor="middle" font-size="9.3" fill="#444">Sanitize retrieved docs;</text>
+  <text x="332" y="141" text-anchor="middle" font-size="9.3" fill="#444">strip hidden instructions;</text>
+  <text x="332" y="156" text-anchor="middle" font-size="9.3" fill="#444">filter PII before context</text>
+
+  <!-- Box 3 — Action -->
+  <rect x="450" y="80" width="195" height="112" rx="6" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="547" y="104" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d5f8a">3 · Action</text>
+  <text x="547" y="126" text-anchor="middle" font-size="9.3" fill="#444">Validate the tool call is</text>
+  <text x="547" y="141" text-anchor="middle" font-size="9.3" fill="#444">in the agent's scope;</text>
+  <text x="547" y="156" text-anchor="middle" font-size="9.3" fill="#444">block / escalate if not</text>
+
+  <!-- Box 4 — Output -->
+  <rect x="665" y="80" width="195" height="112" rx="6" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="762" y="104" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d5f8a">4 · Output</text>
+  <text x="762" y="126" text-anchor="middle" font-size="9.3" fill="#444">Filter unsafe content;</text>
+  <text x="762" y="141" text-anchor="middle" font-size="9.3" fill="#444">check for PII leakage;</text>
+  <text x="762" y="156" text-anchor="middle" font-size="9.3" fill="#444">validate response format</text>
+
+  <!-- Arrows between boxes -->
+  <line x1="217" y1="136" x2="233" y2="136" stroke="#999" stroke-width="1.5" marker-end="url(#grArrow)"/>
+  <line x1="432" y1="136" x2="448" y2="136" stroke="#999" stroke-width="1.5" marker-end="url(#grArrow)"/>
+  <line x1="647" y1="136" x2="663" y2="136" stroke="#999" stroke-width="1.5" marker-end="url(#grArrow)"/>
+
+  <!-- Footer -->
+  <text x="440" y="216" text-anchor="middle" font-size="10" fill="#888">Each layer adds latency — size the stack to the blast radius of what it protects, not uniformly.</text>
+</svg>

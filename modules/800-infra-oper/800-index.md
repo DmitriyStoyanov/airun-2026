@@ -52,7 +52,7 @@ tags: [infrastructure, cloud, devops, sre, gitops, observability, finops, ai-gat
 | §3.2 Deep kata series | [800-deep-katas.md](800-deep-katas.md) | ~180 min (6 × 30 min) |
 | §3.3 Final Kata | [800-final-kata.md](800-final-kata.md) | 60 min |
 
-§0 Role Context · §4 Carry-Forward · §5 Practical Application · §6 Assessment live in this index file.
+§0 Role Context · §4 Carry-Forward · §5 Assessment live in this index file.
 
 ---
 
@@ -181,23 +181,7 @@ Two artefacts leave this module: the operations work (Wide pack + Deep agent spe
 
 ---
 
-## 5 — Practical Application
-
-In the next 48 hours:
-
-**For non-specialists (Wide path):**
-- Open the deployment manifest or pipeline for an app your team has shipped and run the readiness questions from this module — how does it deploy, who gets paged, what's the rollback, what's monitored? Where you can't answer, that's the next conversation to have.
-- Estimate the app's monthly running cost — cloud resources plus any AI calls (the Kata 8.W.5 method) — then ask the platform team for the real number. The gap between your estimate and their answer is the finding.
-- Score your team on the five EPAM maturity dimensions for operating software (the Kata in this series). Name the weakest dimension and one concrete move that would raise it.
-
-**For specialists (Deep path):**
-- Run one of your Deep kata agent specs against a real input from your project — a real PR, a real alert, a real cost-attribution gap. Save the trace.
-- Pick one ops process your team repeats weekly that has no associated agent. Draft a one-page spec for it using the Final Kata template; commit it to `.claude/skills/` or `.claude/agents/` even as a stub.
-- Audit your most-used async agent workflow for retry caps, fallback paths, and a kill-switch. If any are missing, fix this week.
-
----
-
-## 6 — Assessment
+## 5 — Assessment
 
 ### Knowledge Check (3 retrieval-practice questions)
 
@@ -205,7 +189,7 @@ In the next 48 hours:
 2. The platform watches three classical signals — metrics, logs, traces. Name them, name two failure modes that a green uptime dashboard still misses, and name the one signal the DIAL gateway adds when the app calls an AI model.
 3. The Final Kata produces a runnable Ops agent in your team's native format. Name the seven fields the agent spec requires, and the one field that must always live inline in the agent body, not bundled.
 
-### Self-Reflection (comparison prompts against the L3 standard)
+### Self-Reflection (2–3 comparison prompts against the L3 standard)
 
 1. If an AI feature my team runs suddenly started costing 10× tomorrow, would my platform team know within an hour, a day, or a week? Name the DIAL dashboard, agent, or alert that would catch it — or the gap.
 2. Pick one ops process my team repeats weekly. Compare what my team does today against the L3 picture from §0.7: which agent would I spec to take over the routine 80%? What guardrails would stop it from making the worst mistake on the remaining 20%?

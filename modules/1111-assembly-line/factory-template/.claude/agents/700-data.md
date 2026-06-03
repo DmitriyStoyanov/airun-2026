@@ -1,8 +1,15 @@
-# Station 700 — Data  (placeholder)
+---
+name: ai-run-700-data
+description: Produces `runs/<feature-slug>/700-data-design.md` from `runs/<feature-slug>/400-architecture.md` for the Module 1111 hand-wired factory. NOT for infrastructure, security, QA, implementation, or delivery decisions.
+tools: Read, Write
+---
 
-Replace this file with your **Data** role-agent spec — the Skill or sub-agent you produced as your Final Kata for that role, grounded to your running case.
+# INVALID PLACEHOLDER -- DO NOT RUN
 
+Replace this file with your adapted Data station spec before the required run.
+
+- **Use first:** `station-slots/700-data.md`
+- **Adapter guide:** `STATION_ADAPTER.md`
+- **Fallback:** `fallback-specs/700-data.md`
 - **Reads:** `runs/<feature-slug>/400-architecture.md`
 - **Writes:** `runs/<feature-slug>/700-data-design.md`
-
-Until you do, this station is **missing**: the line stops here and hands back to you, and you record station 700 as the first row of your seam findings.

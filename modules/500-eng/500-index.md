@@ -173,7 +173,7 @@ Tool references (Claude Code CLI, AGENTS.md spec, GitHub Actions, pytest, ruff),
 
 ## 3 — Practice
 
-> **Practice rule for every kata and the Final Kata in this module:** the Wide series runs on the log-summariser CLI sandbox — all context, data, and code is AI-generated on your laptop; synthetic logs only, no real customer data, no production deployments. If you have a real backlog item that fits in 20–25 min of AI-assisted work, use that instead. The Deep series runs on a real repo from your own work — or on the sandbox the Wide series produces, if you have nothing else. Stay on one repo for the full Deep series; switching mid-series breaks the carry-forward chain.
+> **Practice rule for every kata and the Final Kata in this module:** the Wide series runs on the log-summariser CLI sandbox — all context, data, and code is AI-generated on your laptop; synthetic logs only, no real customer data, no production deployments. If you have a real backlog item that fits in ~15 min of AI-assisted work, use that instead. The Deep series runs on a real repo from your own work — or on the sandbox the Wide series produces, if you have nothing else. Stay on one repo for the full Deep series; switching mid-series breaks the carry-forward chain.
 
 ### 3.1 — [Wide Katas](500-wide-katas.md)
 

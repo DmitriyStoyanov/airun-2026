@@ -62,7 +62,7 @@ If you use your own project, describe the solution in one paragraph before K 9.W
 
 **Steps.**
 1. List the components: processes (app, API gateway, services, any background jobs), data stores (databases, object stores, audit logs), external entities (users, third-party APIs, identity providers).
-2. Draw the DFD in Mermaid. Label every data flow with what flows — `"request (untrusted)"`, `"read/write orders"`, `"charge (leaves boundary)"`. Use the generic-solution example from §9.2 as a template.
+2. Draw the DFD in Mermaid. Label every data flow with what flows — `"request (untrusted)"`, `"read/write orders"`, `"charge (leaves boundary)"`. Use the generic-solution example from Block 2 as a template.
 3. Add at least two trust boundaries as dashed subgraphs: user ↔ application (the perimeter) and at least one internal boundary (service ↔ service or service ↔ data store).
 4. In `00-assets.md`, list everything the solution holds or touches — customer records, credentials, payment data, config, logs. Rank each LOW / MEDIUM / HIGH with a one-sentence rationale.
 
@@ -92,7 +92,7 @@ If you use your own project, describe the solution in one paragraph before K 9.W
 | **Micro-skill** | Running STRIDE-per-Element to produce a concrete threat list |
 
 **Tools, cost, and access**
-- Primary tool: Claude or ChatGPT (free tier) + the STRIDE-per-Element table from §9.2
+- Primary tool: Claude or ChatGPT (free tier) + the STRIDE-per-Element table from Block 2
 - Alternatives: EPAM DIAL gateway
 - If you don't have access: walk the STRIDE table by hand against each DFD element
 
@@ -126,7 +126,7 @@ dependency_fallback: artefacts/900-wide/_fallbacks/9.W.1.sample.md
 **Outcome.** You can enumerate the threats against a solution element by element.
 
 **Links.**
-- [STRIDE-per-Element — §9.2 of this module](900-wide-theory.md)
+- [STRIDE-per-Element — Block 2 of this module](900-wide-theory.md)
 
 ---
 
@@ -176,7 +176,7 @@ dependency_fallback: artefacts/900-wide/_fallbacks/9.W.2.sample.md
 > 📎 EPAM context: a scored register like this is the artefact a delivery team brings to its security intake before a solution enters production — a High-severity threat left without a named owner is what blocks the gate.
 
 **Links.**
-- [STRIDE and risk scoring — §9.2 of this module](900-wide-theory.md)
+- [STRIDE and risk scoring — Block 2 of this module](900-wide-theory.md)
 
 ---
 
@@ -211,7 +211,7 @@ dependency_fallback: artefacts/900-wide/_fallbacks/9.W.3.sample.md
 1. Copy the top-critical row from `02-risks.xlsx` to the top of `03-mitigation.md` — L×I score and blast-radius note.
 2. Propose one control per class. For each, name: (a) what it does, (b) which threat property it closes, (c) why it matches the threat's STRIDE category.
 3. Name one accountable individual per control and a concrete deadline within 30 days. If you cannot name an individual, the control is not mitigated.
-4. Write the residual-risk statement using the five-field contract from §9.4: Risk statement (cause / event / consequence), Named owner, Expiry date, Re-evaluation triggers, Approver.
+4. Write the residual-risk statement using the five-field contract from Block 4: Risk statement (cause / event / consequence), Named owner, Expiry date, Re-evaluation triggers, Approver.
 
 **Tips: failure modes I've actually seen.**
 - Control-class mismatch ("encrypt at rest" against an Elevation-of-Privilege threat) → match the control to the threat: "scope the service's IAM role to one resource (Preventive) + audit log of every privileged call (Detective) + feature-flag kill switch on the action (Responsive)."
@@ -225,7 +225,7 @@ dependency_fallback: artefacts/900-wide/_fallbacks/9.W.3.sample.md
 **Outcome.** You can design a three-class mitigation for a critical risk and write the contract under which a named human accepts the residual risk.
 
 **Links.**
-- [Control classes and the residual-risk contract — §9.4](900-wide-theory.md)
+- [Control classes and the residual-risk contract — Block 4](900-wide-theory.md)
 
 ---
 

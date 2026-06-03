@@ -35,7 +35,7 @@ source_files: [900-wide-katas.md, 900-deep-katas.md, 900-final-kata.md]
 
 **Wide:** K 9.W.1 model system; K 9.W.2 run STRIDE; K 9.W.3 score risks; K 9.W.4 design mitigation; K 9.W.5 implement one control and document it. The five-kata Wide path is the ratified lean-form security exception.
 
-**Deep:** K 9.D.1 decompose use case; K 9.D.2 model flow and run STRIDE; K 9.D.3 score and mitigate; K 9.D.4 define eval and run attack; K 9.D.5 build evaluator and guardrail pack; K 9.D.6 write governance charter.
+**Deep:** K 9.D.1 decompose use case; K 9.D.2 model flow and run STRIDE; K 9.D.3 score and mitigate; K 9.D.4 define eval and run attack; K 9.D.5 build evaluator and guardrail pack; K 9.D.6 write governance charter; K 9.D.7 run agentic vulnerability analysis.
 
 ## Module 1111 Contract
 

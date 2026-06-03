@@ -195,7 +195,7 @@ dependency_fallback: artefacts/900-deep/_fallbacks/9.D.2.sample.md
 **Outcome.** You can score an agentic threat model in context, design containment, and produce the signed residual-risk artifact that gates deployment.
 
 **Links.**
-- [Risk scoring and control classes — §9.4 / D4](900-deep-theory.md)
+- [Risk scoring and control classes — Block 4 / D4](900-deep-theory.md)
 
 ---
 

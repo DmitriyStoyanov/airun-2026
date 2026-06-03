@@ -1,8 +1,15 @@
-# Station 200 — Product / BA  (placeholder)
+---
+name: ai-run-200-product
+description: Produces `runs/<feature-slug>/200-spec.md` from `runs/<feature-slug>/100-opportunity-brief.md` for the Module 1111 hand-wired factory. NOT for design, architecture, implementation, QA, security, or delivery decisions.
+tools: Read, Write
+---
 
-Replace this file with your **Product / BA** role-agent spec — the Skill or sub-agent you produced as your Final Kata for that role, grounded to your running case.
+# INVALID PLACEHOLDER -- DO NOT RUN
 
+Replace this file with your adapted Product / BA station spec before the required run.
+
+- **Use first:** `station-slots/200-product.md`
+- **Adapter guide:** `STATION_ADAPTER.md`
+- **Fallback:** `fallback-specs/200-product.md`
 - **Reads:** `runs/<feature-slug>/100-opportunity-brief.md`
 - **Writes:** `runs/<feature-slug>/200-spec.md`
-
-Until you do, this station is **missing**: the line stops here and hands back to you, and you record station 200 as the first row of your seam findings.

@@ -1,38 +1,65 @@
+---
+type: assembly-module
+module_id: 1111
+title: Final Assembly Line
+created: 2026-05-29
+last_reviewed: 2026-06-02
+status: review
+prerequisites: [010, 020, 030, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000]
+consumes_from: [010, 020, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000]
+carries_forward_to: []
+total_minutes: 150
+tags: [assembly-line, ai-factory, capstone, role-agents, seams]
+---
+
 # Final Assembly Line
 
 > *From the EPAM AI Run program team:*
 >
 > *This is the integration capstone of the AI Run 2026 bootcamp. You arrive with a role-agent spec from each role module you completed. You wire them into one factory, run a single feature from your running case through the whole line end to end, and write a short run record for the team bootcamp. The honest run that exposes where the line breaks is worth more than a clean demo that proves nothing.*
 
-> **Total time:** ~120 minutes (10 min Theory + 100 min Practical + 10 min Assessment)
+> **Total time:** ~150 minutes core (15 min Theory + 125 min Practical + 10 min Assessment) + optional 30 min Lane 2 evaluation
 >
 > **Audience:** Everyone who completed the role modules. No role split. This is the capstone.
 
-**How to use this section.** Read the short Theory, then complete the Build-and-Launch practical. You arrive with the **role-agent specs you produced as each role module's Final Kata** — a [Skill](../000-glossary.md#skill) or [sub-agent](../000-glossary.md#subagent) per role, grounded to your [running case](../000-glossary.md#running-case). You wire them into a factory yourself — no plugin, no framework, no libraries — drop in one feature, and run the line end to end. A ready starter repo ships with this module at [`factory-template/`](factory-template/). An optional ⭐ challenge at the close runs the same specs through the bundled [sdlc-factory](../000-glossary.md#sdlc-factory) engine, so you can compare a line you hold together by hand against one an engine holds together by structure: [run it on sdlc-factory](star-challenge-run-on-sdlc-factory.md).
+**How to use this section.** Read the short Theory, then complete the Build-and-Launch practical. You arrive with the **role-agent specs you produced as each role module's Final Kata** — a [Skill](../000-glossary.md#skill) or [sub-agent](../000-glossary.md#subagent) per role, grounded to your [running case](../000-glossary.md#running-case). You wire them into a factory contract, drop in one feature, and run the line end to end. No additional orchestration framework is required. You may run the line in Claude Code, Cursor, Codex, or manually in an approved chat. The starter repo is the orchestration contract. It ships with this module at [`factory-template/`](factory-template/); its 5-step launch guide is [`factory-template/START-HERE.md`](factory-template/START-HERE.md), with a non-developer path in [`factory-template/QUICKSTART.md`](factory-template/QUICKSTART.md).
 
-You will not have all ten role-agent specs — you completed your Deep role plus whichever Wide modules you finished. Bring every one you have; a missing station leaves a gap in the line, and that gap is the first row of your seam findings, not a blocker.
+Module 020 and Module 030 are conceptual prerequisites for the AI Factory vocabulary and EPAM factory-network framing. The validated carry-forward graph remains the role-agent spec chain from Modules 100-1000.
+
+The learner journey has three lanes:
+
+1. **Lane 0 — Golden Reference Run.** Before you build, inspect the complete worked reference run at [`factory-template/examples/meridian-cart-lookup/`](factory-template/examples/meridian-cart-lookup/). It shows all ten stations — Consulting, Product, Design, Architecture, Engineering, Data, Infra/Ops, Security, QA, Management/Delivery — and the evidence pack a reviewer should see.
+2. **Lane 1 — Hand-Wired Factory Run.** Build your local factory from your own specs. Use [`factory-template/STATION_ADAPTER.md`](factory-template/STATION_ADAPTER.md) to adapt a Skill, sub-agent, or plain prompt into the station contract. If you are missing a role spec, copy the matching fallback from [`factory-template/fallback-specs/`](factory-template/fallback-specs/) so all ten station slots exist. Run one feature, one pass per station, no background swarm, no parallel agent army, no enterprise transformation.
+3. **Lane 2 — Existing Factory Evaluation (optional).** After Lane 1, evaluate an existing EPAM factory implementation such as [sdlc-factory](../000-glossary.md#sdlc-factory). Do not migrate the course into it. Map the implementation, adapt one station, compare against the hand-wired run, name risks, and recommend adopt / pilot / defer.
+
+**Three ways to run a factory.** Lanes 1 and 2 give you three concrete run paths — the first two are the same custom factory in [`factory-template/`](factory-template/); the third is a ready-made EPAM product you evaluate:
+
+1. **Custom factory, by hand (Lane 1).** Wire your role-agent specs into the ten station slots and drive the feature station by station yourself, with full control over every handoff. This is the required capstone — the Practical below walks it.
+2. **Custom factory, by command (Lane 1).** The same factory, launched with two slash commands instead of by hand: `/setup` wires and preflights the stations, `/run-factory` drives the feature down the line and drafts the run pack. Pick the path that fits you — [`START-HERE.md`](factory-template/START-HERE.md) (5 steps), [`QUICKSTART.md`](factory-template/QUICKSTART.md) (non-developer), or [`MANUAL_RUN_PROMPTS.md`](factory-template/MANUAL_RUN_PROMPTS.md) (paste-by-hand in any chat).
+3. **SDLC Factory, an EPAM-built alternative (Lane 2).** [sdlc-factory](../000-glossary.md#sdlc-factory) is one of the ready-made factories EPAM builds and runs on real delivery teams, published on its AI Factories Marketplace — background in the [Hyperfactory overview](hyperfactory_overview.md), source in the [CodeMie public-skills repository](https://gitbud.epam.com/epm-cdme/codemie-public-skills.git). Instead of wiring stations, you install it as a plugin and drive it with its own skills — `/plugin install sdlc-factory@sdlc-factory`, then `Use the sdlc-start skill for "<your feature>"` ([install steps](sdlc-factory/INSTALL.md)). It stays optional here: you evaluate it against your hand-wired run and recommend adopt / pilot / defer, not run it as the main path.
 
 ---
 
 ## Learning outcomes
 
-**Theory (~10 min)**
+**Theory (~15 min)**
 
-- **O1.** Explain why ten working role-agents are not yet a delivery system, and why an AI-native line is defined by its handoffs, not its stations.
+- **O1.** Name the seven visible parts of a System of Agency and point to the file or section that represents each one in the starter repo.
 - **O2.** Define a seam and the five marks (clean / under-supply / over-supply / missing / routing), and explain why an honest run that stalls is worth more than a clean demo.
 - **O3.** Define a human gate and identify, for your role, one decision the line must pause for rather than decide on its own.
 
-**Practical (~100 min)**
+**Practical (~125 min)**
 
-- **S1.** Wire your role-agent specs into a factory — a station per role and a handoff map — with no engine or framework (Steps 1–2).
-- **S2.** Run one running-case feature through the line end to end, saving the transcript and the artefact chain (Step 3).
-- **S3.** Read the seams, mark each handoff, distil the top 3–5 findings, and write the run-record README with the bootcamp-handoff statement (Steps 4–5).
+- **S1.** Inspect the complete Lane 0 reference run and identify the expected evidence pack before building your own run.
+- **S2.** Wire ten station slots into a hand-wired factory using your own specs or fallback specs, with a station registry and handoff map.
+- **S3.** Run one running-case feature through the line end to end, saving the transcript, station outputs, seam ledger, human gates, eval report, cost log, risk note, and final recommendation.
+- **S4.** Optionally evaluate one existing EPAM factory implementation by adapting one station and writing a comparison note, not by migrating the course into it.
 
 ---
 
 ## Theory — The line and the seams
 
-⏱ ~10 minutes
+⏱ ~15 minutes
 
 > EPAM frames an [AI Factory](../000-glossary.md#ai-factory) as the delivery line, not the toolbox: the value shows up when one feature flows through every role end to end, not when a single role's agent runs well on its own.
 
@@ -46,7 +73,26 @@ A delivery system is what you get when one feature travels through all of them i
 
 This is the shift the rest of the course has been building toward. Ten faster specialists do not move team velocity — a running line does.
 
-### 2 — Seams and the honest run
+### 2 — A System of Agency has seven visible parts
+
+A working line needs more than role prompts. In this module, a **System of Agency** means the layer
+that turns role-specific agent specs into a governed delivery workflow.
+
+| # | Part | What you can inspect in this module |
+|---|------|-------------------------------------|
+| 1 | Station registry | `station-registry.yaml` and `.claude/agents/*.md` name the ten stations |
+| 2 | Handoff graph | `handoff-map.yaml` and `CLAUDE.md` define order and read/write files |
+| 3 | Context substrate | `feature.md`, station specs, safe project notes, and saved upstream artefacts |
+| 4 | Run protocol | `CLAUDE.md` says how to start, route, stop, and record a run |
+| 5 | Human gates | `human-gates.md` records decisions the line must not make alone |
+| 6 | Verification layer | `eval-report.md`, tests, critiques, policy checks, and seam review |
+| 7 | Telemetry / run record | `transcript.md`, `cost-log.md`, `run-record.md`, and station outputs |
+
+The handoff files are the learning object. You are not building an autonomous delivery robot; you
+are making the work inspectable enough that a team can see which station, handoff, or human gate
+needs hardening next.
+
+### 3 — Seams and the honest run
 
 When a line breaks, it rarely breaks inside a station. The consulting agent does not suddenly forget how to write a brief. It breaks at the **seam** — the handoff where one station's output becomes the next station's input.
 
@@ -56,7 +102,7 @@ This is why the run you do not stage is the one worth doing. A clean demo — wh
 
 You mark each seam as you read it — **clean**, **under-supply** (the upstream file missed something the downstream needed), **over-supply** (it dumped more than the downstream could use), **missing** (no station owns the handoff), or **routing** (the work went to the wrong station).
 
-### 3 — Human gates
+### 4 — Human gates
 
 An AI-native line is not an autonomous one. Some decisions stay with a person, and the line should stop and wait for them.
 
@@ -67,6 +113,7 @@ AI does not decide everything. The line carries the work and surfaces the decisi
 **📌 Recap.**
 
 - **The line is the product** — ten role-agents become a delivery system only when one feature runs through all of them end to end.
+- **The system has seven inspectable parts** — registry, graph, context, protocol, gates, verification, telemetry.
 - **Seams break first** — the value of a run is the handoffs it exposes, not the artefacts it produces; the honest run beats the clean demo.
 - **Human gates stay yours** — name where the line should have paused for a decision and didn't.
 
@@ -74,51 +121,75 @@ AI does not decide everything. The line carries the work and surfaces the decisi
 
 ## Practical — Build and launch your factory
 
-⏱ 100 minutes
+⏱ 125 minutes core + optional Lane 2: 30 minutes if environment is already available; 60-90 minutes if installing for the first time, outside core.
 
-> The capstone build, mandatory for everyone. You wire the role-agent specs you produced into one AI-native factory, drop in a single feature, and run the whole SDLC line end to end — no engine, no framework, no libraries. The run that exposes where the line breaks is the deliverable.
+> The capstone build, mandatory for everyone. You inspect a complete reference run, wire your own hand-run factory, drop in a single feature, and run the whole SDLC line end to end. No additional orchestration framework is required; the starter repo is the contract. The run that exposes where the line breaks is the deliverable.
 
 ### Goal
 
-Wire your role-agent specs into a factory — a station per role, a handoff map between them — drop in one feature from your running case, run the line end to end, and commit a short run record for the team bootcamp.
+Inspect the Lane 0 reference, wire ten station slots into a hand-wired factory, run one feature from your running case, and commit a Factory Run Pack the team bootcamp can review.
 
 ### Prerequisites
 
-The Theory read. Every role-agent file you produced (your Deep one plus the Wide ones from completed modules) accessible. A sandbox repo where you can commit. Your running case in hand, and one small-to-medium feature picked. You will not have all ten role-agents — that is expected; Step 1 handles it.
+The Theory read. Module 020 and Module 030 vocabulary in mind. Every role-agent file you produced (your Deep one plus the Wide ones from completed modules) accessible. A sandbox repo where you can commit. Your running case in hand, and one small-to-medium feature picked. Fallback specs are provided for roles you did not complete, so the required run still has all ten station slots.
 
 ### Tools
 
 | # | Capability | EPAM option | Note |
 |---|------------|-------------|------|
 | 1 | Sandbox repo | Org-visible repo from Module 010 | Factory state commits here |
-| 2 | Agent runtime | **Claude Code**, **Cursor**, **Codex CLI**, or any agent that loads your role-agents | Where the line runs; no plugin or marketplace needed |
+| 2 | Agent runtime | **Claude Code**, **Cursor**, **Codex CLI**, or approved chat | Claude Code ships `/setup` + `/run-factory` and auto-dispatches `.claude/agents/*.md`; Codex uses `AGENTS.md`; Cursor uses `.cursor/rules/ai-factory.mdc`; approved chat uses `MANUAL_RUN_PROMPTS.md` |
 | 3 | Chat assistant | **EPAM DIAL** (chat.lab.epam.com) | Helps draft the orchestrator and the run record |
 | 4 | Version control | Git on org hosting (e.g. **EPAM GitBud**) | Factory state commits here |
 
 > ⚠️ Keep client-confidential material out of every spec, prompt, and run artefact. Use a representative case if the real one carries restricted data.
 
+### Run bounds and cost guardrails
+
+The required capstone is a **bounded hand-wired run**, not an autonomous multi-agent benchmark. Keep the first pass cheap and inspectable:
+
+- Run **one feature** through the line.
+- Run **one pass per station**. If the station under-supplies or asks for context it should have received, record the seam instead of rerunning until it looks clean.
+- Use the default or cheaper model your approved runtime provides. Reserve premium reasoning models for one named human-reviewed decision, not the whole line.
+- Do not run background agent teams, parallel autonomous workers, recursive station calls, or enterprise-transformation planning in the required path. Those belong outside the core run.
+- In Claude Code, check session spend with `/cost`, switch models with `/model`, start unrelated work with `/clear`, and compact long sessions with `/compact`. In runtimes without those commands, use the equivalent account usage screen and start a fresh session between unrelated runs.
+- Stop and write a finding when a station slot is invalid, asks for missing context the saved upstream artefacts should have carried, tries to make a human-owned decision, tries a live write, asks for secrets, or loops without producing its named file.
+
+The target is a small piece of evidence a cohort lead can review, not a polished demo. If the run costs more than your local training budget or becomes hard to explain, switch to the manual path in [`factory-template/QUICKSTART.md`](factory-template/QUICKSTART.md): run each station one at a time, paste the upstream file, save the output, and keep the same seam marks.
+
 ### What to produce
 
-A version-controlled **factory directory** in your sandbox repo, with five parts:
+A version-controlled **Factory Run Pack** in your sandbox repo:
 
-1. **The wired line** — your role-agents placed as stations, plus the orchestrator (`CLAUDE.md`) that drives one feature through them.
-2. **The launch transcript** — the saved log of one feature run end to end: what each station did, what it produced, and where the line stalled or improvised.
-3. **The artefact chain** — the files the run produced in `runs/<feature-slug>/`, in station order. The line's actual output, not a description of it.
-4. **Seam findings** — the top 3–5 breaks the run surfaced, each naming the two stations and the file.
-5. **Run-record README** — one document indexing the line, the transcript, the artefact chain, the findings, and the human gates, with a one-paragraph bootcamp-handoff statement.
+- `factory-passport.md`
+- `station-registry.yaml`
+- `handoff-map.yaml`
+- `feature.md`
+- `runs/<feature-slug>/transcript.md`
+- station output files directly under `runs/<feature-slug>/`
+- `runs/<feature-slug>/seam-ledger.md`
+- `runs/<feature-slug>/human-gates.md`
+- `runs/<feature-slug>/eval-report.md`
+- `runs/<feature-slug>/cost-log.md`
+- `runs/<feature-slug>/risk-note.md`
+- `runs/<feature-slug>/final-recommendation.md`
+- Optional Lane 2: `runs/<feature-slug>/sdlc-factory-adaptation-note.md`
 
 ### Steps
 
+#### Lane 0 — Inspect the Golden Reference Run (~15 min)
+
+Open [`factory-template/examples/meridian-cart-lookup/`](factory-template/examples/meridian-cart-lookup/) before you wire your own run. Read `README.md`, `transcript.md`, `run-record.md`, and the station outputs in this order:
+
+`100 → 200 → 300 → 400 → 500 → 700 → 800 → 900 → 600 → 1000`.
+
+Then scan `seam-ledger.md`, `human-gates.md`, `eval-report.md`, `cost-log.md`, `risk-note.md`, and `final-recommendation.md`. Your own run does not copy the domain; it copies the evidence shape.
+
 #### Step 1 — Wire the line (~20 min)
 
-Copy the starter repo at [`factory-template/`](factory-template/) into your sandbox repo. It ships ready to wire:
+Copy the starter repo at [`factory-template/`](factory-template/) into your sandbox repo and follow its 5-step launch guide, [`factory-template/START-HERE.md`](factory-template/START-HERE.md) (non-developer path: [`factory-template/QUICKSTART.md`](factory-template/QUICKSTART.md)). For each role you completed, adapt the matching wrapper under [`station-slots/`](factory-template/station-slots/) with [`STATION_ADAPTER.md`](factory-template/STATION_ADAPTER.md), grounded to your running case.
 
-- [`CLAUDE.md`](factory-template/CLAUDE.md) — the orchestrator: the station order, the handoff map, and the run protocol.
-- [`.claude/agents/`](factory-template/.claude/agents/) — one slot per station (`100-consulting.md` … `1000-delivery.md`), each a placeholder.
-- [`feature.md`](factory-template/feature.md) — the task you fill in next.
-- `runs/` — where the artefact chain, transcript, and run record land.
-
-For each role module you completed, **replace the matching station placeholder** under `.claude/agents/` with your role-agent spec, grounded to this running case. Leave or delete the stations you did not build — the line marks them missing at run time and stops there. Edit the handoff table in `CLAUDE.md` to match the stations you actually have.
+In Claude Code, run [`/setup`](factory-template/.claude/commands/setup.md): it copies each filled slot into `.claude/agents/`, drops the matching `fallback-specs/` spec into any slot you left empty, and runs [`PREFLIGHT.md`](factory-template/PREFLIGHT.md). Outside Claude Code, do the same by hand. Do not delete station slots — the required run uses all ten, and each records its source as `own`, `own+overlay`, `fallback`, or `fallback-after-gap`.
 
 #### Step 2 — Add the task (~10 min)
 
@@ -138,15 +209,15 @@ One feature, small-to-medium. The point is to watch it travel the whole line, no
 
 #### Step 3 — Run the line end to end (~30 min)
 
-Open the repo in your agent runtime and say *"Run `feature.md` through the factory."* The line runs station to station; each station writes its output file and the next reads it. Save the running log to `runs/<feature-slug>/transcript.md`.
+In Claude Code, run [`/run-factory`](factory-template/.claude/commands/run-factory.md): it drives `feature.md` through all ten stations in low-cost mode — one pass per station, default model, no background teams — each station writing its output file for the next to read, with the running log in `runs/<feature-slug>/transcript.md`. Outside Claude Code, drive the same line by hand with [`factory-template/MANUAL_RUN_PROMPTS.md`](factory-template/MANUAL_RUN_PROMPTS.md): invoke each station in turn, paste the upstream file, save its output, move to the next.
 
-Do not steer the line past its own seams. When a station asks for context it should have received, or stalls at a missing station, **record what it needed and which upstream station should have carried it — then continue.** Do not hand-feed the missing context to keep the run green. The stall is the finding.
+Do not steer the line past its own seams. When a station asks for context it should have received, **record what it needed and which upstream station should have carried it**. Do not answer with new facts. Continue only if the station can produce the named output from saved artefacts plus a labelled training assumption. When the line reaches an invalid station slot or a human gate, stop the automated pass and move to seam reading and the run record. The stall is the finding.
 
-> If your runtime cannot auto-dispatch between agents, run the line by hand: invoke each station's agent in turn, paste in the previous station's output file, save its output, move to the next. The handoffs are the same — you are reading them directly.
+> **Need a model answer shape?** Re-open [`factory-template/examples/meridian-cart-lookup/`](factory-template/examples/meridian-cart-lookup/). It is intentionally small, but it contains all ten station outputs and the evidence pack.
 
 #### Step 4 — Read the seams (~25 min)
 
-Walk the transcript and the artefact chain station by station. For each handoff, mark how it went and name the file:
+Walk the transcript and station outputs in station order. For each handoff, mark how it went and name the file:
 
 | Mark | Means |
 |------|-------|
@@ -156,17 +227,27 @@ Walk the transcript and the artefact chain station by station. For each handoff,
 | missing | no station owned the handoff |
 | routing | the work went to the wrong station |
 
-Distil the top 3–5 into your **seam findings**. Each one is concrete (names the two stations and the file), honest (a stall is more valuable than a hand-fed pass), and actionable in the bootcamp. Then note the **human gates** — every point where the line rolled past a decision a person should have made.
+Distil **at least 3** into your **seam findings**. Each one is concrete (names the two stations and the file), honest (a stall is more valuable than a hand-fed pass), and actionable in the bootcamp. Then record **at least 2 human-gate observations** — places where the line paused correctly, should have paused but continued, or continued only with a labelled training assumption.
 
-#### Step 5 — Write the run record and hand it off (~15 min)
+#### Step 5 — Write the run pack and hand it off (~25 min)
 
-Fill in the run record — ready template at [`factory-template/runs/run-record.template.md`](factory-template/runs/run-record.template.md). It captures the line you wired, where it stalled, the artefact chain, the top 3–5 seam findings, the human gates, and a one-paragraph bootcamp-handoff statement. Write the handoff statement, then commit the whole repo to the org-visible repo root.
+When the run stops or completes, fill the evidence pack from the templates in [`factory-template/runs/`](factory-template/runs/) — seam ledger, human gates, eval, cost, risk, recommendation, and the run record at [`run-record.template.md`](factory-template/runs/run-record.template.md). In Claude Code, `/run-factory` drafts these from the run; read the transcript and confirm and sharpen anything left generic — at least 3 seam findings, at least 2 human-gate observations. Write the handoff statement, then commit the whole repo to the org-visible repo root.
+
+#### Lane 2 — Existing Factory Evaluation (optional)
+
+After Lane 1, evaluate one existing EPAM factory implementation. Use the optional guide at [`star-challenge-run-on-sdlc-factory.md`](star-challenge-run-on-sdlc-factory.md). Budget 30 minutes if environment is already available; 60-90 minutes if installing for the first time, outside core. The deliverable is not a migration. Produce `sdlc-factory-adaptation-note.md` with:
+
+- a mapping against the seven System of Agency parts;
+- one station adaptation;
+- a comparison with your hand-wired run;
+- risks and constraints for customer repositories;
+- a recommendation: adopt, pilot, or defer.
 
 ### Failure modes that hit this build
 
 - **The run is staged as a demo and every handoff reports "clean."** The findings become a marketing document. Re-read the transcript asking *"where did a station improvise something the upstream file should have carried?"* and the weak handoffs surface fast.
-- **You hand-feed missing context to keep the line green.** That hides the under-supply finding the bootcamp needed. Let the line stall; record the gap; continue.
-- **A missing station gets a hastily written stub.** That wastes time and erases the finding. Mark the station missing and move on — the team owns building it.
+- **You hand-feed missing context to keep the line green.** That hides the under-supply finding the bootcamp needed. Let the line stall, record the gap, and continue only when the next station can run from the saved artefacts.
+- **A raw placeholder is treated as a real station.** That hides a registry failure. Use your own spec or the provided fallback spec; record which one you used.
 - **Findings are generic** (*"better cross-role communication"*). Force each one to name the two stations and the file the break occurred on.
 
 ### Review criteria
@@ -175,22 +256,35 @@ All items must be ✅.
 
 | # | Criterion | ✅ / ❌ |
 |---|-----------|--------|
-| 1 | An orchestrator (`CLAUDE.md`) exists and names the station order and the output path each station writes | |
-| 2 | Every role-agent you have is placed as a station and loads without errors | |
-| 3 | The line was run on one running-case feature, with the transcript saved | |
-| 4 | The artefact chain in `runs/<feature-slug>/` shows each present station's output, in order | |
-| 5 | Every missing station is recorded as a finding, not stubbed | |
-| 6 | The seam findings mark each handoff clean / under-supply / over-supply / missing / routing | |
-| 7 | At least one live seam finding is documented with the two stations and the file | |
-| 8 | At least one human gate is identified — where the line should have paused, and the decision | |
-| 9 | The factory and run record are committed as a discoverable, org-visible directory at the repo root | |
-| 10 | A revision history with version 1.0 is present | |
+| 1 | All 10 station slots present | |
+| 2 | Station registry valid | `station-registry.yaml` names the ten station slots |
+| 3 | Handoff map explicit | `handoff-map.yaml` / `CLAUDE.md` make the handoff map explicit |
+| 4 | Feature scoped | |
+| 5 | Station outputs produced or documented stop | |
+| 6 | At least 3 seam findings | |
+| 7 | At least 2 human gates | |
+| 8 | Eval report complete | |
+| 9 | Cost log complete | |
+| 10 | Risk note complete | |
+| 11 | Final recommendation complete | |
+| 12 | Lane 2 comparison complete or n/a | |
 
-**Pass threshold:** 10 / 10. Items 3, 7, 8, and 9 are non-negotiable.
+**Result states.**
+
+- `complete-pass`: all 10 station outputs exist and evidence items 1-11 pass.
+- `documented-stall-pass`: at least 6 station outputs exist, stopped at a documented `hard-stop` or a station contract that looked valid before the run but proved too narrow, and the run record explains why continuing would be unsafe or fake.
+- `incomplete-fail`: fewer than 6 outputs, missing run record, or undocumented stop.
+
+A raw shipped placeholder found during preflight is not a documented stall. Replace it with your
+own spec, an `own+overlay` station, or the matching fallback before the first station call.
+
+**Human gate statuses:** `training-open`, `hard-stop`, `missed`, `paused-approved`, `paused-blocked`, `recorded-open`, `n/a`.
+
+**Pass threshold:** Items 1-11 are required for the core capstone. Item 12 may be `n/a` only when Lane 2 was not attempted.
 
 ### Carry-Forward
 
-- **Artefact:** the wired factory — your role-agents, the orchestrator, the feature, the transcript, the artefact chain, the seam findings, and the run-record README with the bootcamp-handoff statement.
+- **Artefact:** the Factory Run Pack — passport, station registry, handoff map, feature, transcript, station outputs, seam ledger, human gates, eval report, cost log, risk note, final recommendation, and run record.
 - **Consumer:** the **team bootcamp** that follows the self-study. Its first session clones the factory, runs a different feature through the line, and decides which seam to harden first.
 - **Format:** a version-controlled directory at the root of the sandbox repo.
 
@@ -202,14 +296,15 @@ All items must be ✅.
 
 ### Knowledge check (3 retrieval questions)
 
-1. *(O1)* Why does a set of ten working role-agents not constitute a delivery system? Name the thing that exists only once a feature runs through all of them.
+1. *(O1)* Name the seven visible parts of a System of Agency and point to one file in the starter repo for each part.
 2. *(O2)* Name the five seam marks. Pick one handoff in your line and describe what an under-supply break at it would look like, citing the file the upstream station should have carried.
 3. *(O3)* Give one human gate in your line — where it should fire, and the decision a person makes there rather than the agent.
 
-### Self-reflection (2 prompts)
+### Self-reflection (3 prompts)
 
 1. Which handoff in your line broke first, and were you surprised by where it broke? What would the upstream station have to carry to close it?
 2. What is the one seam your bootcamp team hardens first, and why this one over the others?
+3. If you attempt Lane 2, what did the existing factory implementation make safer than the hand-wired run, and what still needs human ownership?
 
 ---
 
@@ -225,9 +320,10 @@ All items must be ✅.
 | 2 | I-2 EPAM AI Maturity Program Framework | [leap.epam.com/sp/ai-maturity-program/framework](https://leap.epam.com/sp/ai-maturity-program/framework) | Practical | 📌 Required |
 | 3 | I-3 EPAM DIAL (multi-model chat) — drafting the orchestrator and the run record | [chat.lab.epam.com](https://chat.lab.epam.com/) | Practical Steps 1, 5 | 📌 Required |
 | 4 | I-4 Starter repo + run-record template | [`factory-template/`](factory-template/) | Practical Steps 1–5 | 📌 Required |
-| 5 | I-5 Bootcamp handoff format | Cohort workspace | Practical Step 5 | 📌 Required |
-| 6 | I-6 sdlc-factory (the optional ⭐ engine) — [README](sdlc-factory/README.md) · [INSTALL.md](sdlc-factory/INSTALL.md) | This repo | ⭐ challenge | 🔎 Go deeper |
-| 7 | I-7 Wired-factory examples from prior cohorts | Cohort workspace (when available) | Practical | 🔎 Go deeper |
+| 5 | I-5 System of Agency appendix and Lane 2 worksheet | [`system-of-agency-use-cases.md`](system-of-agency-use-cases.md) | Practical + ⭐ challenge | 📌 Required |
+| 6 | I-6 Bootcamp handoff format | Cohort workspace | Practical Step 5 | 📌 Required |
+| 7 | I-7 sdlc-factory (the optional ⭐ engine) — [README](sdlc-factory/README.md) · [INSTALL.md](sdlc-factory/INSTALL.md) | Local notes + CodeMie marketplace | ⭐ challenge | 🔎 Go deeper |
+| 8 | I-8 Wired-factory examples from prior cohorts | Cohort workspace (when available) | Practical | 🔎 Go deeper |
 
 ### External resources
 
@@ -246,6 +342,18 @@ All items must be ✅.
 **E-5 — [Matthew Skelton & Manuel Pais, *Team Topologies*](https://teamtopologies.com/book)** — Reference for cross-role flow.
 - 🔎 Go deeper — Theory
 
+**E-6 — [Claude Code: cost management](https://code.claude.com/docs/en/costs)** — Use `/cost`, model choice, context management, and subagent model routing to keep the required run bounded.
+- 📌 Required — Practical Step 3
+
+**E-7 — [Claude Code: Skills](https://code.claude.com/docs/en/skills)** — Current reference for `SKILL.md`, on-demand loading, project skills, and supporting files.
+- 📌 Required — Practical Step 1
+
+**E-8 — [OpenAI Codex CLI](https://developers.openai.com/codex/cli)** — Alternative runtime for learners using Codex rather than Claude Code.
+- 🔎 Go deeper — Practical Step 3
+
+**E-9 — [Cursor Rules](https://docs.cursor.com/en/context)** — Current reference for `.cursor/rules/*.mdc` and `AGENTS.md`-style persistent instructions.
+- 🔎 Go deeper — Practical Step 1
+
 ---
 
-> **Going further (optional ⭐).** Once the line runs by hand, [run it on sdlc-factory](star-challenge-run-on-sdlc-factory.md) puts the same specs through a production engine and has you compare what the engine enforces against what you had to watch for by hand. ~30 minutes, counted outside the capstone budget.
+> **Going further (optional ⭐).** Once the line runs by hand, [evaluate it against sdlc-factory](star-challenge-run-on-sdlc-factory.md) by adapting one station and comparing the implementation against your hand-wired run. ~30 minutes, counted outside the core capstone budget.

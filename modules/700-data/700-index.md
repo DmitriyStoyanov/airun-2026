@@ -42,22 +42,6 @@ Most modules in this course treat data as something your role consumes — a das
 
 ---
 
-## Table of Contents
-
-- [0 — Role Context](#0--role-context)
-- [1 — Theory](#1--theory)
-  - [1.1 — Wide Theory](700-wide-theory.md) (for everyone, ~45 min)
-  - [1.2 — Deep Theory](700-deep-theory.md) (for data specialists, ~180 min)
-- [2 — Materials and Links](700-materials-links.md)
-- [3 — Practice](#3--practice)
-  - [3.1 — Wide kata series](700-wide-katas.md) — K 7.W.1–7 (~105 min, 7 × 15 min)
-  - [3.2 — Deep kata series](700-deep-katas.md) — K 7.D.1–7 (~210 min, 7 × 30 min)
-  - [3.3 — Final Kata](700-final-kata.md) — K 7.3 (~60 min)
-- [4 — Carry-Forward](#4--carry-forward)
-- [5 — Assessment](#5--assessment)
-
----
-
 ## 0 — Role Context
 
 > **How to read this section.** Two audiences share it. If Data is your role, this is your own role description — read it as the L3 standard you produce against. If you take this module Wide — PROD/BA, design, architecture, engineering, QA, infrastructure, security, delivery, or management — read it to understand the role you collaborate with and the evidence a trustworthy data product should hand you. You are not expected to build the pipeline; you are expected to recognise a governed data product and ask for the lineage, contract, and quality guarantees when they are missing.

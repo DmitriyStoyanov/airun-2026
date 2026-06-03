@@ -38,8 +38,8 @@ katas: [7.W.F.1]
 
 **In plain words — what you're building.** One text file that turns a raw data source into:
 - **bronze → silver → gold tables** (the course calls this the [medallion architecture](../000-glossary.md#medallion-architecture) — raw landing, cleaned, then aggregated into business numbers), with the **row-count math written down** at each layer (silver = bronze minus nulls minus duplicates),
-- a **data-quality certificate** — a set of checks you have *force-tested* against a known-bad row, so a clean pass means something (the course calls these the [data-quality dimensions](../000-glossary.md#data-quality-dimensions)),
-- a small [lineage](../000-glossary.md#data-lineage) record (a note tracing each number back to its source and forward to who consumes it).
+- a **data-quality certificate** — a set of checks you have *force-tested* against a known-bad row, so a clean pass means something (the course calls these the data-quality dimensions),
+- a small lineage record (a note tracing each number back to its source and forward to who consumes it).
 
 The file works along the EPAM ADLC — [Analytics Development Life Cycle](../000-glossary.md#analytics-development-lifecycle-adlc) — phases **Learn → Plan → Validate → Build → Verify → Deploy → Operate → Observe** as its spine, so the agent runs an ordered workflow, not an ad-hoc sequence. It **drafts** the pipeline and **hands the big judgment calls back to a human** (which columns are PII, how long to keep the data, which source is the source of truth, what a metric formula means, whether a failed check blocks the pipeline). It never decides those itself.
 
@@ -471,6 +471,18 @@ re-run:   dataset-spec.yaml + raw CSV -> row 1 now passes (8/8 checks fired on i
 ---
 
 **Outcome.** You have a runnable, project-grounded Data role-agent a teammate can load and run on a fresh dataset without you — and the same file works whether they're in Claude, Cursor, Codex, or a plain chat. It is the module's contribution to the Module 1111 agent roster.
+
+#### Module 1111 station overlay
+
+When you bring this Final Kata into Module 1111, adapt it into `../1111-assembly-line/factory-template/station-slots/700-data.md`; if you run Claude Code, copy the adapted file to `.claude/agents/700-data.md`.
+
+- **Role:** Data
+- **Reads:** `runs/<feature-slug>/400-architecture.md`
+- **Writes:** `runs/<feature-slug>/700-data-design.md`
+- **Station mode:** one pass, no background teams, no recursive calls, no live writes.
+- **Human gates:** data classification, retention, schema breaking-change approval, source-of-truth designation, metric sign-off, and DQ blocker-vs-warning calls.
+- **Fallback-gap instruction:** this Final Kata may focus on a governed data pipeline. If it cannot produce feature data design from the architecture note, record the gap and use `fallback-specs/700-data.md` or `own+overlay`.
+- **Adapter:** follow [`STATION_ADAPTER.md`](../1111-assembly-line/factory-template/STATION_ADAPTER.md) and mark the source as `own`, `own+overlay`, or `fallback-after-gap`.
 
 **Links.**
 - [Anthropic — Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)

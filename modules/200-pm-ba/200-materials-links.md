@@ -33,14 +33,16 @@
 | Release comms & demo docs | Jira-Confluence sprint-demo generator; Gamma; Outlook / Teams comms | K 2.W.8; §2 Rollout notes (2.7) |
 | Role-agent build (Final Kata) | Claude Skills; Claude Code sub-agents; OpenAI Agents SDK | K 2.3 |
 
-### Internal Knowledge (EPAM-specific)
+### Internal Knowledge
+
+*EPAM-specific.*
 
 - The SME source modules in `sme-input/` (`PM Module — AI Native Product Management`, `BA Module — AI Native Business Analysis`, plus the per-activity AI-tooling catalogue) — canonical for tool choices and the AI-vs-human split per activity.
 - EPAM AI-tool allow-list (data-class matrix) — *"what can I paste where."*
 - Internal spec/PRD templates, the Jira *Definition of Ready* automation, and the Jira-Confluence sprint-demo and Outlook/Teams release-comms generators.
 - The DDO change templates (full / fast) — see *PM Breadth & Rollout Notes → DDO* below.
 
-### External References (Optional) — self-study shelf
+### External References (Optional)
 
 Organised by theme. Each is a primary source from the originator or standards body behind a method this module teaches — the course is self-contained, so reach for these only when you want the canonical text.
 

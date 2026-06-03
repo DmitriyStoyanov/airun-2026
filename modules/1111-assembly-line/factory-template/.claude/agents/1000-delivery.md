@@ -1,8 +1,15 @@
-# Station 1000 — Delivery / PM  (placeholder)
+---
+name: ai-run-1000-delivery
+description: Produces `runs/<feature-slug>/1000-release-plan.md` from all prior station outputs for the Module 1111 hand-wired factory. NOT for rewriting upstream station evidence or accepting risk without a human owner.
+tools: Read, Write
+---
 
-Replace this file with your **Delivery / PM** role-agent spec — the Skill or sub-agent you produced as your Final Kata for that role, grounded to your running case.
+# INVALID PLACEHOLDER -- DO NOT RUN
 
-- **Reads:** `all prior artefacts in runs/<feature-slug>/`
+Replace this file with your adapted Management / Delivery station spec before the required run.
+
+- **Use first:** `station-slots/1000-delivery.md`
+- **Adapter guide:** `STATION_ADAPTER.md`
+- **Fallback:** `fallback-specs/1000-delivery.md`
+- **Reads:** all prior station outputs in `runs/<feature-slug>/`
 - **Writes:** `runs/<feature-slug>/1000-release-plan.md`
-
-Until you do, this station is **missing**: the line stops here and hands back to you, and you record station 1000 as the first row of your seam findings.

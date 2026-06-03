@@ -210,49 +210,25 @@ Three artefacts leave this module: the Wide-series Architecture Pack, the Deep-s
 
 ## 5 — Assessment
 
-A short knowledge check + self-reflection per track. Run it after you finish reading and practising — it verifies whether the section outcomes landed. Examples use **Case A — Meridian**.
-
-### Wide track assessment (~10 min)
+A short knowledge check + self-reflection. Run it after you finish reading and practising — it verifies whether the section outcomes landed. Examples use **Case A — Meridian**.
 
 ### Knowledge Check (3 retrieval-practice questions)
 
-1. **(Options before diagrams)** Why does this module generate options *before* drawing any C4 — what does the architect lose by drawing the first idea the AI suggests? Name one load-bearing dimension on which three Meridian inventory-bridge options could genuinely diverge.
-2. **(Decisions as constraints)** What makes an ADR's Agent-Readable Summary a *constraint* rather than a *label*? Rewrite "We use Kafka" as a constraint a coding agent could not accidentally reverse.
-3. **(Budgets & stress-test)** Name the five NFR families and write one testable budget for Meridian's EU checkout. Then explain why an adversarial review must run in a *fresh* AI session.
+1. **(Options before diagrams — Wide Theory)** Why does this module generate options *before* drawing any C4 — what does the architect lose by drawing the first idea the AI suggests? Name one load-bearing dimension on which three Meridian inventory-bridge options could genuinely diverge.
+2. **(Agent as component — Deep Theory)** Name the six sections of an agent contract and the two that most often fail review. Why does a missing cost ceiling matter more for an agent than for a microservice?
+3. **(Budgets & stress-test — kata chain)** Name the five NFR families and write one testable budget for Meridian's EU checkout; then explain why the adversarial review (K 4.W.8) must run in a *fresh* AI session.
 
 <details>
 <summary><b>Answer hints</b></summary>
 
 - **(Options before diagrams)** Drawing the first idea skips the actual architectural job — comparing genuinely different shapes and choosing one with evidence; you inherit the AI's default instead of a defended decision. A real divergence dimension: synchronous SAP reads vs an event-driven read model hydrated via Kafka vs a bought cross-channel inventory service (they differ on latency, operability, and cost).
-- **(Decisions as constraints)** A label restates the choice; a constraint tells a tool what *not* to do. e.g. "All cross-service ordering/inventory events transit Kafka with the Outbox pattern; do not introduce direct synchronous calls between Order, Cart, and Inventory services."
+- **(Agent as component)** Purpose, Inputs, Outputs, Constraints, Observability, Dependencies. The two that fail: a missing cost ceiling and a missing scope boundary. An agent has variable, non-deterministic cost — without a ceiling a single invocation can run up an unbounded bill a microservice never would.
 - **(Budgets & stress-test)** Latency, cost, quality, reliability, security & compliance. e.g. "Cart-to-checkout p95 < 1500ms in the EU including PSD2 SCA, tested by a nightly synthetic checkout per region." A fresh session has not seen the design rationale, so it breaks the artefacts instead of defending them.
 
 </details>
 
-### Self-Reflection (2 questions)
+### Self-Reflection (3 comparison prompts against the L3 standard)
 
 1. In your last project, where did a design get drawn before the options were really compared? What did choosing the first idea cost?
 2. What's one architecture decision you've made that an AI coding agent could quietly reverse today — and how would you write its Agent-Readable Summary to stop that?
-
-### Deep track assessment (~15 min)
-
-### Knowledge Check (3 retrieval-practice questions)
-
-1. **(Governance as handoff)** What turns a governance document into a governance *handoff* an agent actually obeys? Name the three required downstream handoffs for the Deep kata series.
-2. **(Agent as component)** Name the six sections of an agent contract and the two that most often fail review. Why does a missing cost ceiling matter more for an agent than for a microservice?
-3. **(AI-native architecture)** For Meridian's Phase 3 LLM personalization, name the three failure modes an AI request flow must design for and one fallback for each. Why does an AI architecture without an eval pipeline reduce to "we added an LLM"?
-
-<details>
-<summary><b>Answer hints</b></summary>
-
-1. A handoff is a one-paragraph constraint in the repo (rule file), read by the agent on every invocation and updated when the architecture changes — not a PDF read once. Required: AI Engineer, AI QA, AI DevOps agents.
-2. Purpose, Inputs, Outputs, Constraints, Observability, Dependencies. The two that fail: a missing cost ceiling and a missing scope boundary. An agent has variable, non-deterministic cost — without a ceiling a single invocation can run up an unbounded bill a microservice never would.
-3. Model down → cache or fallback model; model slow → tighter timeout + degraded response; model returns junk → output validator + human escalation. Without an eval pipeline you cannot tell whether the LLM is getting better or worse, so you cannot govern it.
-
-</details>
-
-### Self-Reflection (3 questions)
-
-- Pick one anti-pattern from the Deep Theory. Have you or your team hit it in the past 6 months? What would you do differently now?
-- Of the four architecture-automation agents, which would save your team the most time this quarter — and what is the one human-owned decision it must always escalate?
-- When did you last design a fallback for an AI feature *before* it shipped? If never — name the first failure mode you'd design for on your current product.
+3. When did you last design a fallback for an AI feature *before* it shipped? If never — name the first failure mode you'd design for on your current product.

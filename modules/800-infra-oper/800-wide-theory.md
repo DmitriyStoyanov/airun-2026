@@ -124,7 +124,7 @@ You can estimate a running cost on the back of an envelope from a few numbers:
 
 Worked example: a service on a small cluster might cost ~$1,500/month in cloud rent — predictable. Add an AI summarise-button at ~1,200 tokens/call × 3,000,000 calls/month × $2.50 per million ≈ **$9,000** in AI alone, and now the meter dominates the bill. Numbers that *feel* small hide here because each call costs a fraction of a cent — until you multiply by the traffic.
 
-**The gateway turns AI cost from a surprise into a signal.** When every model call routes through one gateway (DIAL), spend is attributed to a team and a feature *as it happens*, and a cap can refuse a call that would breach the budget instead of letting the meter run. A $18,000 month-end surprise becomes a daily line you watch and a limit you set — and the usage analytics tell you which feature, and which team, is spending it.
+**The gateway turns AI cost from a surprise into a signal.** When every model call routes through one gateway (i.e. DIAL), spend is attributed to a team and a feature *as it happens*, and a cap can refuse a call that would breach the budget instead of letting the meter run. A $18,000 month-end surprise becomes a daily line you watch and a limit you set — and the usage analytics tell you which feature, and which team, is spending it.
 
 **Where you still own the call.** Whether the feature is *worth* its monthly cost — the value side of the trade — is yours. Operations gives you the cost number and the cap; it does not decide the feature earns it.
 

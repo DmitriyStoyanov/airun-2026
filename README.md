@@ -1,4 +1,7 @@
-# AI/RUN Mission 2026: Build Your AI Factory — Learner Modules
+# AI-Native SDLC Bootcamp — Learner Modules
+
+NOTES:
+* IH: Write to conserve tokens; do not use Opus or expensive models.
 
 This repository holds the learner-facing modules of the AI-Native SDLC Bootcamp.
 It is a **read-only mirror** — content is authored upstream and published here;

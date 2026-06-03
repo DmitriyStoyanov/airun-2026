@@ -1,8 +1,15 @@
-# Station 300 — Design  (placeholder)
+---
+name: ai-run-300-design
+description: Produces `runs/<feature-slug>/300-design.md` from `runs/<feature-slug>/200-spec.md` for the Module 1111 hand-wired factory. NOT for architecture, implementation, QA, security, data, or delivery decisions.
+tools: Read, Write
+---
 
-Replace this file with your **Design** role-agent spec — the Skill or sub-agent you produced as your Final Kata for that role, grounded to your running case.
+# INVALID PLACEHOLDER -- DO NOT RUN
 
+Replace this file with your adapted Design station spec before the required run.
+
+- **Use first:** `station-slots/300-design.md`
+- **Adapter guide:** `STATION_ADAPTER.md`
+- **Fallback:** `fallback-specs/300-design.md`
 - **Reads:** `runs/<feature-slug>/200-spec.md`
 - **Writes:** `runs/<feature-slug>/300-design.md`
-
-Until you do, this station is **missing**: the line stops here and hands back to you, and you record station 300 as the first row of your seam findings.

@@ -26,7 +26,7 @@ tags: [consulting, sme-vertical, sme-horizontal, continuous-discovery, opportuni
 
 **Focus:** Set the SDLC's entry-point quality bar — turn ambiguous business intent into an opportunity brief that downstream PROD/BA, Design, Architecture, and Delivery can act on without re-doing discovery.
 **Deep for:** Consultants and SMEs (vertical/horizontal), plus principal consultants and solution architects in client-facing strategy or discovery roles.
-**Total time:**
+**Total time per learner:**
 - Wide path: 45 min Theory + 120 min Katas (8 × 15) + 60 min Final Kata ≈ 3.75h
 - Deep path (own role): + 180 min Theory + 240 min Katas (8 × 30) ≈ +7h (Final Kata is universal — done once)
 
@@ -99,7 +99,7 @@ Interfaces during the engagement: executive sponsors, regulatory/compliance coun
 
 Three shifts, at high level:
 
-- **Collapsed:** the bottom-of-pyramid work — deck production, framework population, market-scan synthesis, research-only deliverables. LLMs and AI agents are competent at exactly the work the entry-level consultant used to do. Consulting deliverables without unique body of knowledge and data are now a commodity; the work that survives is judgment, calibration, and reusable artefacts.
+- **Collapsed:** the bottom-of-pyramid work — deck production, framework population, market-scan synthesis, research-only deliverables. LLMs and AI agents are competent at exactly the work the entry-level consultant used to do. Consulting deliverables without a unique body of knowledge and data are now a commodity; the work that survives is judgment, calibration, and reusable artefacts.
 - **Amplified:** depth, parallelism, source coverage. A consultant in 2026 can run three parallel research passes on different angles, surface contradictions a single pass smooths over, draft and stress-test five strategic framings in the time it used to take to populate one. Discovery throughput is higher than it has ever been.
 - **Disappeared:** the slide deck as the deliverable. What survived is *discovery-as-asset* — opportunity briefs, context packs, prototypes-on-real-data — and the **Forward Deployed Engineering** posture that the asset is the artefact, not a slide about one.
 
@@ -127,9 +127,9 @@ Stays human at L2 (the lines that do not move):
 
 At L3 the work is restructured around agents and reusable assets. The role doesn't disappear; it gains reach. The concrete shifts:
 
-- **SME-as-platform.** The vertical or horizontal SME stops being *"the person who knows"* and starts being *"the source of an artefact, context every downstream agent consumes."* Their domain knowledge is codified into a queryable, version-controlled industry context pack and data.
+- **SME-as-platform.** The vertical or horizontal SME stops being *"the person who knows"* and starts being *"the source of an artefact, context every downstream agent consumes."* Their domain knowledge is codified into a queryable, version-controlled industry context pack and dataset.
 - **Discovery agents in the loop.** Continuous-discovery agents monitor production signal (usage patterns and statistics, data and metrics, agent traces, NPS) between engagements and surface candidate opportunities for human review — the consultant validates and frames, the agent does the watch.
-- **Agentic Capabilities for Business.** The Agentic Transformation Framework by EPAM (ATX) that you will learn in Deep katas for this role apply to *client* functions also applies to the discovery function. Tasks classify as agent-led (multi-source aggregation, deduplication, draft synthesis), agent-assisted (canvas drafting, ROI sketching, narrative drafting), or human-only (problem selection, ethical go/no-go, stakeholder commitments).
+- **Agentic Capabilities for Business.** The Agentic Transformation Framework by EPAM (ATX) — which you'll learn in this role's Deep katas, and which applies to *client* functions — also applies to the discovery function itself. Tasks classify as agent-led (multi-source aggregation, deduplication, draft synthesis), agent-assisted (canvas drafting, ROI sketching, narrative drafting), or human-only (problem selection, ethical go/no-go, stakeholder commitments).
 - **New artefacts the role produces:**
   - A native-format role-agent (a Claude Skill or sub-agent) — the L3 cut on *"the SME's approach, written down and runnable."* When the SME is unavailable, the agent runs the discovery loop in their style.
   - A version-controlled context pack with named owner, refresh cadence, and retirement criteria.
@@ -170,11 +170,11 @@ Two distinct artefacts leave this module.
 - **Artefact name:** Opportunity Brief.
 - **Source:** assembled from Wide katas K 1.W.1 → K 1.W.8 (exec-ready opportunity pack) for non-specialists; extended by Deep katas K 1.D.1 → K 1.D.8 (ATX transformation pack) for specialists.
 - **Consuming stage(s):**
-  - **Module 200 (PROD/BA)** — the brief becomes the input to spec co-creation; the value hypothesis seeds acceptance criteria; the ROI hypothesis seeds the eval criteria.
-  - **Module 300 (Design)** — grounds intent in the value hypothesis; personas reference the target customer segment; the binding-gate verdict shapes journey priorities.
-  - **Module 400 (Architecture)** — evaluates technical alternatives against the brief; commodity-vs-novel framing and the no-AI baseline shape build-vs-buy.
-  - **Module 1000 (Delivery & Management)** — rolls up opportunity-level decisions into portfolio view; Decision Memory connects to Module 1000's portfolio-scope Decision Memory. The brief's ROI hypothesis is *decision-grade* (pursue / don't); ongoing commercial and portfolio finance is owned by Module 1000 §10.7, not duplicated here (see §1.2 Deep Theory A5).
-  - **Module 1111 (Final Assembly Line)** — the brief is station 1 of the end-to-end agentic delivery scenario.
+  - **PROD/BA (Module 200)** — the brief becomes the input to spec co-creation; the value hypothesis seeds acceptance criteria; the ROI hypothesis seeds the eval criteria.
+  - **Design (Module 300)** — grounds intent in the value hypothesis; personas reference the target customer segment; the binding-gate verdict shapes journey priorities.
+  - **Architecture (Module 400)** — evaluates technical alternatives against the brief; commodity-vs-novel framing and the no-AI baseline shape build-vs-buy.
+  - **Delivery & Management (Module 1000)** — rolls up opportunity-level decisions into portfolio view; Decision Memory connects to Module 1000's portfolio-scope Decision Memory. The brief's ROI hypothesis is *decision-grade* (pursue / don't); ongoing commercial and portfolio finance is owned by Module 1000 §10.7, not duplicated here (see §1.2 Deep Theory A5).
+  - **Final Assembly Line (Module 1111)** — the brief is station 1 of the end-to-end agentic delivery scenario.
 - **Format:** Markdown at `/discovery/opportunity-brief.md` in the engagement repo. 14 fields (see §1.2 Intermediate). Supporting artefacts (discovery prompt/agent, opportunity map, industry context pack, Decision Memory log, prototype brief (`04-prototype-brief.md`, Deep kata K 1.D.5), ATX transformation pack) live in the same repo and are linked from the brief.
 
 ### 4.2 — Role-agent (native-format Skill or sub-agent)
@@ -183,16 +183,12 @@ Two distinct artefacts leave this module.
 - **Source:** Final Kata K 1.3 (all learners). Deep learners extend the Wide-required seven fields with the four depth-add items nested in (Reserved Decisions, Escalation Triggers, Eval Rubric, bundled context pack).
 - **Consuming stage(s):**
   - **Modules 200–1000** — each loads the agent from `.claude/skills/` or `.claude/agents/` when no consultant is on the team. It is consumed in place — read by other role-agents when they need consulting context, not transformed.
-  - **Module 1111 (Final Assembly Line)** — the agent roster is part of the portfolio handoff: a teammate joining the project reads `.claude/skills/` and `.claude/agents/` to see what role-agents already exist and what each is grounded to.
+  - **Final Assembly Line (Module 1111)** — the agent roster is part of the portfolio handoff: a teammate joining the project reads `.claude/skills/` and `.claude/agents/` to see what role-agents already exist and what each is grounded to.
 - **Format:** A single runnable agent file — `.claude/skills/consulting-sme/SKILL.md` (Skill) or `.claude/agents/consulting-sme.md` (sub-agent). Version-controlled, body ≤ 2 pages, with the minimal YAML frontmatter and the seven discoverable fields defined in Kata K 1.3, the guardrails (human-owned decisions) inline.
 - **Engine guide target:** `.ai-run/guides/project.md`, under header `## Business context + scope guardrails (from Module 100 — Consulting/SME)`. This is the authoritative chain mapping; the spec's `<!-- chain:rules:start guide=… topic=… -->` delimiter attributes mirror it, and on any disagreement this line wins.
 - **Optional stand-in override (Deep only):** none (no stand-in for this role).
 
 > The `.claude/skills/` and `.claude/agents/` paths are the Claude Code convention. Other coding agents use different directories — for example, GitHub Copilot uses `.github/skills/` and `.github/agents/`. Adapt the path to whichever agent harness your team runs.
-
-### 4.3 — Forward reference: AI-factory / team-mode layer
-
-After this module (and the equivalent Wide series in other discipline modules), the artefacts above are applied collaboratively in **Module 1111 (Final Assembly Line)** — the cross-discipline AI-factory / team-mode layer that orchestrates role-agents and carry-forward artefacts across the full SDLC. Module 100 produces the artefacts; Module 1111 wires them together.
 
 ---
 

@@ -1,8 +1,15 @@
-# Station 800 — Infrastructure  (placeholder)
+---
+name: ai-run-800-infrastructure
+description: Produces `runs/<feature-slug>/800-infra.md` from architecture, implementation, and data design inputs for the Module 1111 hand-wired factory. NOT for product scope, architecture ownership, security acceptance, QA, or release approval decisions.
+tools: Read, Write
+---
 
-Replace this file with your **Infrastructure** role-agent spec — the Skill or sub-agent you produced as your Final Kata for that role, grounded to your running case.
+# INVALID PLACEHOLDER -- DO NOT RUN
 
-- **Reads:** `runs/<feature-slug>/500-implementation.md`
+Replace this file with your adapted Infra/Ops station spec before the required run.
+
+- **Use first:** `station-slots/800-infrastructure.md`
+- **Adapter guide:** `STATION_ADAPTER.md`
+- **Fallback:** `fallback-specs/800-infrastructure.md`
+- **Reads:** `runs/<feature-slug>/400-architecture.md`, `runs/<feature-slug>/500-implementation.md`, `runs/<feature-slug>/700-data-design.md`
 - **Writes:** `runs/<feature-slug>/800-infra.md`
-
-Until you do, this station is **missing**: the line stops here and hands back to you, and you record station 800 as the first row of your seam findings.

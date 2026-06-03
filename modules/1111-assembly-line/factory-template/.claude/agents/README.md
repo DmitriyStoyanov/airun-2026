@@ -1,7 +1,12 @@
-# Station slots
+# Claude station adapter
 
-One file per station. Replace each placeholder with your **role-agent spec** — the Skill or
-sub-agent you produced as that module's Final Kata, grounded to your running case.
+This folder is the Claude Code adapter for the visible station contract in `../../station-slots/`.
+Edit `station-slots/` first, then copy the adapted file here when you run in Claude Code.
+
+Use [`../../STATION_ADAPTER.md`](../../STATION_ADAPTER.md) to convert a Skill, sub-agent, or plain
+chat prompt into the station wrapper. If you did not complete a role module, copy the matching
+fallback spec from `../../fallback-specs/` into `../../station-slots/`, then copy the adapted slot
+here when you run Claude Code. Record `fallback` in `factory-passport.md` and the run record.
 
 | Station | File | Writes |
 |---------|------|--------|
@@ -10,11 +15,12 @@ sub-agent you produced as that module's Final Kata, grounded to your running cas
 | 300 Design | `300-design.md` | `runs/<feature-slug>/300-design.md` |
 | 400 Architecture | `400-architecture.md` | `runs/<feature-slug>/400-architecture.md` |
 | 500 Engineering | `500-engineering.md` | `runs/<feature-slug>/500-implementation.md` |
-| 600 Quality | `600-quality.md` | `runs/<feature-slug>/600-test-plan.md` |
 | 700 Data | `700-data.md` | `runs/<feature-slug>/700-data-design.md` |
-| 800 Infrastructure | `800-infrastructure.md` | `runs/<feature-slug>/800-infra.md` |
+| 800 Infra/Ops | `800-infrastructure.md` | `runs/<feature-slug>/800-infra.md` |
 | 900 Security | `900-security.md` | `runs/<feature-slug>/900-security-review.md` |
-| 1000 Delivery / PM | `1000-delivery.md` | `runs/<feature-slug>/1000-release-plan.md` |
+| 600 QA | `600-qa.md` | `runs/<feature-slug>/600-test-plan.md` |
+| 1000 Management / Delivery | `1000-delivery.md` | `runs/<feature-slug>/1000-release-plan.md` |
 
-A station that still holds only its placeholder is **missing** — the line stops there and you
-record it as a finding. Delete the slots you did not build, or leave them as placeholders.
+A station that still holds only its placeholder is **invalid** — the line stops there and you record
+it as a registry finding. For the required run, all ten station slots must be present through either
+your own spec, `own+overlay`, `fallback`, or `fallback-after-gap`.

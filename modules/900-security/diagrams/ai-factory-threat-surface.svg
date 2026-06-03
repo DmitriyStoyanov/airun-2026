@@ -1,0 +1,65 @@
+<svg viewBox="0 0 800 478" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="800" height="478" fill="#f8f9fa" rx="10"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="800" height="46" rx="10" fill="#1a1a2e"/>
+  <rect x="0" y="34" width="800" height="12" fill="#1a1a2e"/>
+  <text x="400" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">The AI Factory Threat Surface — seven layers, each a trust boundary</text>
+
+  <!-- Sub-header -->
+  <text x="101" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a2e">Layer</text>
+  <text x="198" y="66" font-size="11" font-weight="700" fill="#1a1a2e">Primary threats at this layer</text>
+  <line x1="16" y1="72" x2="784" y2="72" stroke="#ccc" stroke-width="1"/>
+
+  <!-- Row 1 — Model -->
+  <rect x="16" y="76" width="768" height="50" rx="4" fill="#f0f0f0"/>
+  <rect x="16" y="76" width="170" height="50" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1"/>
+  <text x="101" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d5f8a">Model</text>
+  <text x="101" y="113" text-anchor="middle" font-size="8.5" fill="#5b9ec9">foundation / fine-tuned</text>
+  <text x="198" y="106" font-size="10.5" fill="#444">Model poisoning · weight theft · jailbreak · adversarial inputs</text>
+
+  <!-- Row 2 — Prompt -->
+  <rect x="16" y="130" width="768" height="50" rx="4" fill="#ffffff"/>
+  <rect x="16" y="130" width="170" height="50" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1"/>
+  <text x="101" y="152" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d5f8a">Prompt</text>
+  <text x="101" y="167" text-anchor="middle" font-size="8.5" fill="#5b9ec9">system prompt + few-shot</text>
+  <text x="198" y="160" font-size="10.5" fill="#444">Prompt injection (direct) · prompt leakage · template tampering</text>
+
+  <!-- Row 3 — Context -->
+  <rect x="16" y="184" width="768" height="50" rx="4" fill="#f0f0f0"/>
+  <rect x="16" y="184" width="170" height="50" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1"/>
+  <text x="101" y="206" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d5f8a">Context</text>
+  <text x="101" y="221" text-anchor="middle" font-size="8.5" fill="#5b9ec9">retrieved docs + history</text>
+  <text x="198" y="214" font-size="10.5" fill="#444">Indirect prompt injection · data leakage via context · PII exposure</text>
+
+  <!-- Row 4 — Agent -->
+  <rect x="16" y="238" width="768" height="50" rx="4" fill="#ffffff"/>
+  <rect x="16" y="238" width="170" height="50" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1"/>
+  <text x="101" y="260" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d5f8a">Agent</text>
+  <text x="101" y="275" text-anchor="middle" font-size="8.5" fill="#5b9ec9">tool-calling orchestrator</text>
+  <text x="198" y="268" font-size="10.5" fill="#444">Goal hijacking · escalation beyond scope · infinite loops</text>
+
+  <!-- Row 5 — Tools -->
+  <rect x="16" y="292" width="768" height="50" rx="4" fill="#f0f0f0"/>
+  <rect x="16" y="292" width="170" height="50" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1"/>
+  <text x="101" y="314" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d5f8a">Tools</text>
+  <text x="101" y="329" text-anchor="middle" font-size="8.5" fill="#5b9ec9">APIs · MCP · code executors</text>
+  <text x="198" y="322" font-size="10.5" fill="#444">Confused deputy · over-permissioned calls · supply-chain compromise</text>
+
+  <!-- Row 6 — Data -->
+  <rect x="16" y="346" width="768" height="50" rx="4" fill="#ffffff"/>
+  <rect x="16" y="346" width="170" height="50" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1"/>
+  <text x="101" y="368" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d5f8a">Data</text>
+  <text x="101" y="383" text-anchor="middle" font-size="8.5" fill="#5b9ec9">training / RAG corpus</text>
+  <text x="198" y="376" font-size="10.5" fill="#444">Data poisoning · membership inference · training-data extraction</text>
+
+  <!-- Row 7 — HITL -->
+  <rect x="16" y="400" width="768" height="50" rx="4" fill="#f0f0f0"/>
+  <rect x="16" y="400" width="170" height="50" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1"/>
+  <text x="101" y="422" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d5f8a">HITL</text>
+  <text x="101" y="437" text-anchor="middle" font-size="8.5" fill="#5b9ec9">human approval gates</text>
+  <text x="198" y="430" font-size="10.5" fill="#444">Approval fatigue · social engineering · gate bypass under pressure</text>
+
+  <!-- Footer -->
+  <text x="400" y="466" text-anchor="middle" font-size="10" fill="#888">Each layer is its own trust boundary — the control that works at one layer does not protect another.</text>
+</svg>

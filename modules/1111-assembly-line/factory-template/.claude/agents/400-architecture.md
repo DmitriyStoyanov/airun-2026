@@ -1,8 +1,15 @@
-# Station 400 — Architecture  (placeholder)
+---
+name: ai-run-400-architecture
+description: Produces `runs/<feature-slug>/400-architecture.md` from `runs/<feature-slug>/300-design.md` for the Module 1111 hand-wired factory. NOT for implementation, QA, security, data ownership, or delivery approval decisions.
+tools: Read, Write
+---
 
-Replace this file with your **Architecture** role-agent spec — the Skill or sub-agent you produced as your Final Kata for that role, grounded to your running case.
+# INVALID PLACEHOLDER -- DO NOT RUN
 
+Replace this file with your adapted Architecture station spec before the required run.
+
+- **Use first:** `station-slots/400-architecture.md`
+- **Adapter guide:** `STATION_ADAPTER.md`
+- **Fallback:** `fallback-specs/400-architecture.md`
 - **Reads:** `runs/<feature-slug>/300-design.md`
 - **Writes:** `runs/<feature-slug>/400-architecture.md`
-
-Until you do, this station is **missing**: the line stops here and hands back to you, and you record station 400 as the first row of your seam findings.

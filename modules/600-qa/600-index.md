@@ -23,7 +23,7 @@ tags: [quality, qa, evaluation, llm-as-judge, red-team, drift, bias]
 
 # Module 600 — Quality
 
-**Focus:** Quality at L3 is not a final gate before release. It is a continuous system — rubric, golden set, LLM-as-judge calibrated against a human anchor, drift monitor, red-team posture, traceability spine — that runs on every code change, every prompt change, every model upgrade, and every production signal. The headline shift: AI now does the QA work that scales poorly with human hours (drafting cases, generating data, clustering defects, scoring rubrics, generating attack variants); the human owns the calibration, the thresholds, and the release call.
+**Focus:** Quality at L3 is not a final gate before release. It is a continuous system — [rubric](../000-glossary.md#rubric), golden set, [LLM-as-judge](../000-glossary.md#llm-as-judge) calibrated against a human anchor, [drift](../000-glossary.md#drift) monitor, [red-team](../000-glossary.md#red-teaming) posture, [traceability](../000-glossary.md#traceability-matrix) spine — that runs on every code change, every prompt change, every model upgrade, and every production signal. The headline shift: AI now does the QA work that scales poorly with human hours (drafting cases, generating data, clustering defects, scoring rubrics, generating attack variants); the human owns the calibration, the thresholds, and the release call.
 
 **Deep for:** Functional QA, Test Automation Engineer. Specialists in Performance, Security, and Data Quality testing read this module for the patterns and substitute their own checks.
 
@@ -76,7 +76,7 @@ Larger teams also include specialists who own a slice of quality and read this m
 ### 0.2 — Role description and core duties
 
 **Functional QA owns:**
-- Authoring acceptance criteria as testable behaviours (not exact strings) and rubric rules with explicit anchor descriptions.
+- Authoring [acceptance criteria](../000-glossary.md#acceptance-criteria) as testable behaviours (not exact strings) and rubric rules with explicit anchor descriptions.
 - Designing test cases by risk; categorising into smoke, regression, critical-path, and edge buckets.
 - Curating the golden set — picking real example inputs, growing the set per production signal.
 - Triaging defects: severity vs priority calls, root-cause analysis, problematic-area identification.
@@ -160,9 +160,9 @@ Quality becomes a continuous system: every code change, every prompt change, eve
 
 ## 1 — Theory
 
-See `600-wide-theory.md` for Wide Theory (45 min, all learners).
+See [Wide Theory](600-wide-theory.md) (45 min, all learners).
 
-See `600-deep-theory.md` for Deep Theory (180 min, role specialists).
+See [Deep Theory](600-deep-theory.md) (180 min, role specialists).
 
 ---
 
@@ -174,11 +174,27 @@ Templates the module uses (test plan, test cases, defect, RCA + guard test, test
 
 ## 3 — Practice
 
-See `600-wide-katas.md` for the Wide kata series (6 katas × 15 min, all learners).
+> **Practice rule for every kata and the Final Kata in this module:** the Wide series runs on your
+> chosen reference case — **Case A — Meridian** unless you have a live engagement (Case B — Kepler is
+> the secondary). Stay on one case across all six Wide katas; switching mid-series breaks the
+> carry-forward chain into the test report and Eval Pack that Modules 700, 800, and 1000 inherit.
 
-See `600-deep-katas.md` for the Deep kata series (6 katas × 30 min, role specialists).
+### 3.1 — [Wide Katas](600-wide-katas.md)
 
-See `600-final-kata.md` for the Final Kata: author a project-grounded QA role-agent (60 min, all learners who completed the Wide path).
+K 6.W.1 → K 6.W.6 (~90 min, 15-min cap each). Superpower: *take a feature spec and ship a risk-ranked
+test plan, ~20 categorised cases, realistic PII-safe data, an executed defect log, an RCA + guard test,
+and a one-page report.* Chains into the Wide test report + improvement backlog.
+
+### 3.2 — [Deep Katas](600-deep-katas.md)
+
+K 6.D.1 → K 6.D.6 (~180 min, 30-min cap each). Specialist outcome: *an eval pack for an AI feature* —
+rubric + golden set + LLM-as-judge config + red-team log + drift-monitor plan + bias spot-check.
+
+### 3.3 — [Final Kata](600-final-kata.md)
+
+K 6.3 — specify a runnable QA role-agent / Skill in a native format another teammate can load when no
+QA specialist is on the team, with the human-owned decisions (scope, severity, the release call) inline
+as guardrails.
 
 ---
 
@@ -189,6 +205,7 @@ Two artefacts leave this module.
 ### 4.1 — Eval Pack
 
 - **Artefact name:** Eval Pack (plus the Wide test report).
+- **Source:** Wide kata series K 6.W.1–6 (test report + improvement backlog); Deep kata series K 6.D.1–6 (eval pack).
 - **Artefact (Wide):** test report + improvement backlog — a 1-page rollup of coverage, pass rate, top problematic areas, and a 5-item ranked improvement backlog. Format: Markdown (`05-report.md`).
 - **Artefact (Deep):** eval pack — rubric (`00-rubric.md`) + golden set (`01-golden-set.jsonl`) + LLM-as-judge configuration (`02-judge-run.md`) + red-team log (`03-red-team.md`) + drift monitor plan (`04-drift-plan.md`) + bias spot-check (`05-bias.md`). Format: a folder per AI feature, with each artefact saved as the named file.
 - **Consuming stage(s):** Module 700 (Data) consumes the Wide test report when designing data-pipeline quality checks. Module 800 (Infrastructure & Operations) consumes the eval pack's drift-monitor plan and the production-signal wiring when standing up live monitoring. Module 1000 (Delivery & Management) consumes both artefacts as inputs to the release governance pack.
@@ -206,15 +223,15 @@ Two artefacts leave this module.
 
 ## 5 — Assessment
 
-### Knowledge Check
+### Knowledge Check (3 retrieval-practice questions; one Wide Theory, one Deep Theory, one kata/Final-Kata)
 
-1. **(Wide Theory)** Explain why an exact-match assertion (`assert output == "expected text"`) fails as a check on an LLM chatbot reply. Then name the three pieces an eval needs instead, and say in one sentence what each one contributes. *(Source: Wide Theory 6.10 — "Model evaluation, red-teaming, and bias.")*
+1. **(Wide Theory)** A teammate logs a defect's root cause as *"the payment service is sometimes slow."* Explain why that is a symptom, not a root cause, and what a complete RCA must name instead. Then say what a guard test adds that re-running the original failing input does not. *(Source: Wide Theory Block 7 — "Root cause vs symptom; guard tests.")*
 
 2. **(Deep Theory)** Name the three layers of the eval stack in the order they run, and explain why running them in that order — rather than in parallel or reversed — saves cost without losing coverage. Then explain what a calibration set containing at least one known-bad output prevents, and what goes wrong without it. *(Source: Deep Theory, Expert layer, "The eval architecture" and "Eval-of-evals — calibration.")*
 
 3. **(Katas / Final Kata)** Walk the Wide kata chain from test plan to test report: name the artefact each of the six katas produces and how each one feeds the next. Then name two decisions in assembling the Deep eval pack that stay human-owned no matter how good the AI's draft is — and explain why each cannot be delegated. *(Source: Wide kata series K 6.W.1–6; Deep kata series "Where you still own the call.")*
 
-### Self-Reflection
+### Self-Reflection (2–3 comparison prompts against the L3 standard)
 
 Open-ended. Write a few sentences for each, grounded in your own project or team.
 

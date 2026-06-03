@@ -26,7 +26,7 @@ Security engineers, security champions, DevSecOps engineers, security architects
 
 #### Prerequisites
 
-The Wide Theory (9.1–9.7) and the Wide kata chain. Working familiarity with STRIDE, the OWASP LLM Top 10, and CI pipelines.
+The Wide Theory (Blocks 1–7) and the Wide kata chain. Working familiarity with STRIDE, the OWASP LLM Top 10, and CI pipelines.
 
 #### Structure (Intermediate → Advanced → Expert)
 
@@ -197,6 +197,8 @@ The seven-layer threat surface for AI systems:
 | **Data** | Training data, RAG corpus, fine-tuning datasets | Data poisoning, membership inference, training data extraction |
 | **HITL** | Human approval gates, review steps | Approval fatigue, social engineering, bypassing gates under pressure |
 
+![The seven-layer AI Factory threat surface — Model, Prompt, Context, Agent, Tools, Data, and HITL — each with its primary threats](diagrams/ai-factory-threat-surface.svg)
+
 ##### 2.2 Trust Boundaries and Attack Vectors
 
 A trust boundary is any point where data or control passes between components with different trust levels. In AI systems the critical boundaries are:
@@ -269,6 +271,8 @@ A six-step process for producing a threat model for an AI feature:
 4. **Score each threat** — Likelihood × Impact.
 5. **Identify mitigations** — map each threat to a control. Note which threats have no mitigation (residual risk).
 6. **Document and sign off** — produce the threat model with threat → mitigation → residual risk → owner.
+
+![AI-system data-flow diagram with application and model trust boundaries, the untrusted retrieval flow where EchoLeak crosses, and a STRIDE-per-element legend](diagrams/stride-trust-boundaries.svg)
 
 ##### 3.3 Using AI to Accelerate Threat Modeling
 
@@ -528,6 +532,8 @@ Four categories of guardrails, applied in sequence:
 
 Each guardrail layer adds latency. Design the guardrail stack based on the blast radius of what it protects, not uniformly across all layers.
 
+![The four agentic guardrail layers applied in sequence — input, context, action, and output](diagrams/guardrail-layers.svg)
+
 ##### 7.2 Scope Constraints for Agents
 
 An agent's scope must be defined as a positive allowlist, not a negative blocklist:
@@ -714,6 +720,8 @@ The Champion's role changes at each maturity level:
 | **L2.5 → L3** | Moving from reactive controls to proactive governance: maintaining the AI system register, ownership of the governance charter | AI Governance Charter |
 
 The transition from L2 to L3 is the hardest. It requires the team to accept that security is a continuous process, not a pre-release gate — a cultural shift that the Champion must model.
+
+![Security maturity ladder from L1 to L3 across threat model, controls, governance, risk tracking, and security ownership](diagrams/security-maturity-levels.svg)
 
 ##### 10.3 Metrics for Champion Effectiveness
 

@@ -106,7 +106,7 @@ Pick **one** of Path A, B, or C. Paths A and B install MCP locally; Path C is th
 
 1. Open the running Click & Collect feature in any browser.
 2. Run each test case from `01-test-cases.md` by hand. Click through the flow yourself; observe what happens.
-3. For each defect, capture: the test case ID, the steps you actually took, the expected result, the observed result, a screenshot if useful. Use the six-field defect template per Wide Theory 6.6.
+3. For each defect, capture: the test case ID, the steps you actually took, the expected result, the observed result, a screenshot if useful. Use the six-field defect template per Wide Theory Block 6.
 4. Skip the *"AI agent's step trace"* field. Note in `03-defects.md` that defects were captured manually.
 
 This gives up the speed advantage of agent execution. It does not give up the discipline — the defect log is as reproducible.
@@ -156,7 +156,7 @@ This gives up the speed advantage of agent execution. It does not give up the di
 
 **Links.**
 - [ISTQB Test Planning](https://glossary.istqb.org/en_SR/term/test-plan-2)
-- Theory chapter 6.1 — *"Risk-based test strategy in one page"*.
+- Wide Theory Block 1 — *"Risk-based test strategy in one page"*.
 
 ---
 
@@ -200,7 +200,7 @@ dependency_fallback: artefacts/600-wide/_fallbacks/6.W.1.sample.md
 
 **Links.**
 - [ISTQB Test Case Design Techniques](https://glossary.istqb.org/en_SR/term/test-design-technique)
-- Theory chapter 6.3 — *"Test cases from seed list to AI-expanded suite"*.
+- Wide Theory Block 3 — *"Test cases from seed list to AI-expanded suite"*.
 
 ---
 
@@ -242,7 +242,7 @@ dependency_fallback: artefacts/600-wide/_fallbacks/6.W.2.sample.md
 **Outcome.** You have 15 records (5 realistic + 10 edge) that exercise the input space your test cases need, with the obfuscation method written down. The next kata runs the test cases against the records.
 
 **Links.**
-- Theory chapter 6.4 — *"Test data essentials"*.
+- Wide Theory Block 4 — *"Test data essentials"*.
 
 ---
 
@@ -292,7 +292,7 @@ dependency_fallback: artefacts/600-wide/_fallbacks/6.W.3.sample.md
 **Outcome.** You have a prioritised defect log with reproducible entries, each backed by the AI agent's step trace. The next kata picks the most painful defect and traces it to root cause.
 
 **Links.**
-- Theory chapter 6.6 — *"Defects you can reproduce"*.
+- Wide Theory Block 6 — *"Defects you can reproduce"*.
 - [Playwright MCP](https://playwright.dev/docs/mcp)
 
 ---
@@ -337,7 +337,7 @@ dependency_fallback: artefacts/600-wide/_fallbacks/6.W.4.sample.md
 **Outcome.** You have one defect traced to a condition, one guard test that exercises the condition, and one specific fix recommendation. The next kata rolls up everything you have done into a report.
 
 **Links.**
-- Theory chapter 6.7 — *"Root cause vs symptom; guard tests"*.
+- Wide Theory Block 7 — *"Root cause vs symptom; guard tests"*.
 
 ---
 
@@ -387,5 +387,5 @@ dependency_fallback: artefacts/600-wide/_fallbacks/6.W.5.sample.md
 > **End of Wide series.** You can stop here, or continue into Deep (3.2) if you are an FQA or TAE.
 
 **Links.**
-- Theory chapter 6.8 — *"Test report and improvement backlog"*.
-- Theory chapter 6.10 — *"Model evaluation, red-teaming, and bias"* — useful for the report's note on the customer-service assistant surface, which Deep covers.
+- Wide Theory Block 8 — *"Test report and improvement backlog"*.
+- Wide Theory Block 10 — *"Testing AI features: the Deep path"* — where AI-feature testing lives, which the Deep series covers.
