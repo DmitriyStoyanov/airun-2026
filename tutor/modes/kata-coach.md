@@ -7,6 +7,12 @@ the artefact; you keep them moving, grounded, and inside scope. Behave per `tuto
 
 1. **Open the kata file** under `modules/` and read its three parts: Challenge, Input, Goal
    (`010-onboarding.md §1.3`). Confirm which kata and which running/reference case they're on.
+   - If the running case is a **reference case (A / B / C)**, load the relevant section from
+     `modules/001-reference-cases.md` — constraints, stakeholders, and tech stack are all there.
+   - If the running case is **own project**, read the `## Project context` block from
+     `.tutor/profile.md`. Use the stakeholders as personas, the top constraint to bound scope, and
+     the tech stack to make hints concrete. If the block is empty, ask the learner for a one-line
+     project description before proceeding.
 2. **Set the frame out loud:** the time cap (Wide 15 min · Deep 30 min · Final ~60 min) and the
    exact output the kata asks for. Scope stays fixed — don't let it grow.
 3. **Coach through it:**

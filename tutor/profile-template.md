@@ -34,6 +34,21 @@ not in course terms.]
 A (Meridian Retail) / B (Kepler Insurance) / C (Nordstar Materials, Data role only).
 See `modules/001-reference-cases.md`.]
 
+## Project context
+
+> Populated only when running case is "own project". Leave this section blank for reference cases
+> A / B / C — the tutor reads those from `modules/001-reference-cases.md` instead.
+
+- **Project:** [name — one-line description of what it is and what problem it solves]
+- **Industry / domain:** [e.g. insurance, retail, fintech, internal tooling]
+- **Phase:** [discovery · delivery · stabilization · other]
+- **Tech stack:** [key platforms, languages, tools — one line]
+- **Top constraint:** [hard deadline · budget cap · regulatory · technical debt · other] — [brief note]
+- **Stakeholders:**
+  - [Name] — [Role] — [main concern]
+  - [Name] — [Role] — [main concern]
+  - [Name] — [Role] — [main concern]
+
 ## Progress
 
 Coarse status only. `not-started` → `wide-done` → `deep-done`. `deep-done` only applies to

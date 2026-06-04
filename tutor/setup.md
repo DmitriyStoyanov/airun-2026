@@ -41,8 +41,22 @@ Tags: **[choice]** = fixed options, present as a pick-list where supported · **
 8. **Goal** [text] — what does success look like, in terms of how their work changes?
 9. **Running case** [choice] — the scenario they carry through every module: their own project, or
    reference case A / B / C (`modules/001-reference-cases.md`). Default to A (Meridian Retail) if
-   unsure; C is for the Data deep role only. If they pick "own project", follow up [text] for a
-   one-line scope.
+   unsure; C is for the Data deep role only.
+
+   **If they pick "own project"**, ask the following six follow-up questions (keep it conversational;
+   this branch adds ~2 minutes):
+
+   9a. **Project name and one-line description** [text] — what is it, and what problem does it solve?
+   9b. **Industry / domain** [text] — e.g. insurance, retail, fintech, internal tooling.
+   9c. **Current phase** [choice] — discovery / delivery / stabilization / other.
+   9d. **Tech stack** [text] — key platforms, languages, or tools (one line; no need to be exhaustive).
+   9e. **Top constraint** [choice] — hard deadline / budget cap / regulatory / technical debt / other
+       — then [text] for a one-line note explaining it.
+   9f. **Key stakeholders** [text] — up to three people: name, role, and main concern, one per line.
+       These become the personas the tutor uses when grounding kata hints and examples.
+
+   Write all six answers into the `## Project context` block in the profile (see `profile-template.md`).
+   If they pick a reference case, leave `## Project context` blank.
 
 ## After setup
 
