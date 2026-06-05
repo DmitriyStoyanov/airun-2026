@@ -60,6 +60,6 @@ Tags: **[choice]** = fixed options, present as a pick-list where supported · **
 
 ## After setup
 
-- Don't start teaching unless they want to. Offer: a tour of how the course is structured, jumping
-  into Module 010, or a specific question.
+- Don't start teaching unless they want to. Tell them their profile is saved, then say:
+  **"Run `/tutor` to start your first session — it will pick up from Module 010 automatically."**
 - From here on, treat the profile as loaded for the rest of the session.

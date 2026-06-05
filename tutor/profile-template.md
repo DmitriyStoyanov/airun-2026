@@ -51,11 +51,12 @@ See `modules/001-reference-cases.md`.]
 
 ## Progress
 
-Coarse status only. `not-started` → `wide-done` → `deep-done`. `deep-done` only applies to
-your chosen deep role; foundation modules are simply `done` when complete.
+Coarse status only. `not-started` → `in-progress` → `wide-done` → `deep-done`. `deep-done` only
+applies to your chosen deep role; foundation modules are simply `done` when complete. The Note
+column tracks which sections have been covered so the tutor knows where to resume.
 
-| Module | Track | Status | Last touched | Note |
-|--------|-------|--------|--------------|------|
+| Module | Track | Status | Last touched | Sections covered |
+|--------|-------|--------|--------------|-----------------|
 | 010 — Onboarding | foundation | not-started | | |
 | 020 — Fundamentals | foundation | not-started | | |
 | 030 — AI Factories & EPAM | foundation | not-started | | |
