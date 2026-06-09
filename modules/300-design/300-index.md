@@ -3,7 +3,7 @@ type: role-module
 module_id: 300
 title: Design & Experience
 created: 2026-05-27
-last_reviewed: 2026-06-01
+last_reviewed: 2026-06-08
 status: review
 role_focus: [ux-designer, visual-designer, service-designer, content-designer]
 audience_wide: all

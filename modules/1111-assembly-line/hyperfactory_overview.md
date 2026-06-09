@@ -17,6 +17,8 @@ The Hyperfactory is tool-agnostic: it describes how an AI-native team delivers w
 
 AI-native delivery is organised as five interdependent domains. Each answers one question; together they describe a team that produces software *and* the reusable artefacts that compound across engagements — the [AI Factory](../000-glossary.md#ai-factory) standard.
 
+![The five Hyperfactory pillars: Factory Pipeline (the delivery line the capstone models) on top, with Security First, Agentic Environment, AI-Native People, and Team Jump-Start beneath it, each answering one question.](diagrams/hyperfactory-pillars.svg)
+
 ### 1 — Factory Pipeline
 
 **How features are designed and shipped.** The pipeline is the delivery line itself: one feature travelling from Discovery to Delivery across Product, Dev, and QA, each role handing its output to the next. This is the pillar your capstone models — wire the stations, run a feature, read the handoffs. The other four pillars exist to keep this line running.
@@ -81,6 +83,8 @@ Your capstone factory uses these directly: the orchestrator you wire is a **Rule
 `.claude/agents/` as **[Subagents](../000-glossary.md#subagent)**. The optional ⭐ engine,
 [sdlc-factory](../000-glossary.md#sdlc-factory), adds **Context Files** under `.ai-run/guides/` —
 the guides you copy each role-agent's rules into.
+
+![The six factory primitives that make up the shared vocabulary — Skill, Subagent, Hook, Command, Context File/Guide, and Rule — each with what it is and where it is declared.](diagrams/factory-primitives.svg)
 
 ---
 

@@ -13,6 +13,16 @@
 - **AI-native delivery section** — Target L1–L3 [maturity](../000-glossary.md#ai-sdlc-maturity-framework) per SDLC phase (intake, plan, build, validate, handoff, learn) · Per-phase adoption metric · Tooling baseline · Risks · How measured. *(K 10.W.7 · skeleton below.)*
 - **Proposal pack** — Executive summary · RFP response matrix · Solution · Staffing · Estimate · Plan · AI-native section · Open items log. One reconciled, internally consistent artefact. *(K 10.W.8 · skeleton below.)*
 
+**Deep-path templates (specialists only).** The seven Deep katas (K 10.D.1–7) each build one artefact of the 90-day adoption plan. Their copy-paste skeletons are in the [Deep Prompt Library](#deep-prompt-library-specialists) below, in the same fill-and-carry-forward form as the Wide templates above:
+
+- **Maturity baseline rubric** → `00-baseline.md` *(K 10.D.1 · skeleton below.)*
+- **Operating model** → `01-operating-model.md` *(K 10.D.2 · skeleton below.)*
+- **Asset-governance policy** → `02-asset-governance.md` *(K 10.D.3 · skeleton below.)*
+- **Quality & risk gates** → `03-gates.md` *(K 10.D.4 · skeleton below.)*
+- **Telemetry spec** → `04-telemetry.md` *(K 10.D.5 · skeleton below.)*
+- **Champion network** → `05-champions.md` *(K 10.D.6 · skeleton below.)*
+- **90-day adoption plan** → `06-90day-plan.md` *(K 10.D.7 · skeleton below.)*
+
 **Tools for AI-native delivery & PM work** — pick one per row. EPAM teams confirm allow-list status against the internal Data Classification Matrix before pasting non-public material; external learners pick whichever vendor in each row they can access.
 
 > ⚠️ **Mandatory before you paste anything.** On EPAM engagements, confirm a tool's allow-list status against the EPAM GenAI policy and the internal Data Classification Matrix **before** any non-public client material goes into it. [DIAL](https://chat.lab.epam.com/), GitHub Copilot, Office 365 Copilot and CodeMie are among the EPAM pre-approved tools; other tools take the approval path. This gate applies to every kata in the module.
@@ -33,7 +43,7 @@
 
 > 🎓 EPAM Learn: everything in this block is EPAM-internal knowledge. The LEAP **SDLC Maturity Programme** and the **Delivery Manager** playbook (linked below) are the courseware behind the module's maturity and metrics material.
 
-- LEAP — SDLC Maturity Programme deep links (the L0–L3 rubric the AI-native section sets targets against, plus the metrics vocabulary):
+- LEAP — SDLC Maturity Programme deep links (the L1–L3 rubric the AI-native section sets targets against, plus the metrics vocabulary):
   - [SDLC Maturity Program — Framework](https://leap.epam.com/sp/ai-maturity-program/framework)
   - [Delivery Manager Playbook](https://leap.epam.com/ai-maturity-program/delivery-manager-playbook)
   - [AI Adoption Journey — Phase 0 / Essential Learning](https://leap.epam.com/ai-maturity-program/delivery-manager-playbook/ai-adoption-phase0)
@@ -105,6 +115,22 @@ When a kata says *"use a real, recurring task,"* pick from this menu — tasks t
 - Staffing: fast variant only (founder wants speed); lean lead pod + a senior prompt engineer + a safety reviewer who has veto.
 - Estimate: capped MVP (fixed) + T&M for the roadmap; AI inference cost per active user as a line; contingency on the safety-eval failing the first pass.
 - AI-native section: L3 for build (the prototype is the proof) + L2 for the rest at MVP; adoption metric = % of features behind a measured safety threshold before launch.
+
+#### Deep-path task menu (specialists only)
+
+The Deep path does not run against the RFP scenarios above. It runs against the learner's **own real team** (or the supplied sample team — the 14-person blended ERP-modernisation team in [`artefacts/1000-deep/_fallbacks/`](artefacts/1000-deep/_fallbacks/)). You score and plan a team you can name, not a prospect you are bidding for.
+
+**Stay on one team across all seven Deep katas** — the seven artefacts only assemble into the 90-day plan if the team stays fixed. **D.1 (baseline) and D.2 (operating model) are the mandatory Monday-doable on-ramp; D.4 (gates) and D.5 (telemetry) come once you have telemetry / eval sources to gate on.** Run them in order:
+
+1. **Baseline (K 10.D.1)** *(on-ramp)* — score the team L1–L3 across the six SDLC phases with an evidence statement per score; name the two weakest phases and force at least one honest L1 (or L0 for a phase using no AI).
+2. **Operating model (K 10.D.2)** *(on-ramp)* — per phase, name the ritual, cadence, AI checkpoint and its gate, inputs, outputs, and the single accountable owner.
+3. **Asset governance (K 10.D.3)** — per asset class (Skills / prompts / rule files / playbooks), set the owner, the review cadence, and the deprecation kill-switch.
+4. **Quality & risk gates (K 10.D.4)** *(once you have eval / check sources)* — per phase, name the required check, the numeric threshold, the enforcement mechanism, the escalation path, and the IP / data-leakage rules.
+5. **Telemetry (K 10.D.5)** *(once you have telemetry sources)* — per phase, define an adoption metric (with a denominator) and an outcome metric (with a baseline), each with a collection method, reviewer, and cadence.
+6. **Champion network (K 10.D.6)** — set identification criteria, an enablement plan, a demo-and-collect cadence, recognition, and a budgeted protected-time percentage per champion.
+7. **90-day plan (K 10.D.7)** — set target maturity per phase by day-90, a falsifiable evidence statement per target, a review cadence (biweekly + 30/60/90 milestones), and a one-page exec readout.
+
+There is no 8th kata: rollout sequencing folds into K 10.D.2 (name each AI checkpoint's rollout stage and exit gate), and the new-joiner onboarding artefact folds into K 10.D.7 (a day-90 durability target).
 
 ---
 
@@ -268,7 +294,144 @@ Reconcile before submitting: estimate matches the chosen staffing variant · pla
 ## Top 3 risks
 ## Top 3 decisions needed (this week)
 ## AI adoption progress
-Per-phase L0–L3, evidence reference, biggest gap.
+Per-phase L1–L3, evidence reference, biggest gap.
 ## AI costs
 Spend this week · cost per feature · YTD vs. budget · alert if a threshold tripped.
 ```
+
+### Deep Prompt Library (specialists)
+
+Copy-paste and adapt; mark placeholders with `{{ }}`. These are the seven skeletons the [Deep kata series](1000-deep-katas.md) builds against — one per kata, in the order they chain into the 90-day plan. Score and plan against **one** team and stay on it across all seven. Levels are L1 (At Risk) / L2 (Baseline) / L3 (Frontier); the five dimensions are AI Capabilities · Reusability · AI Champions · Performance Tracking · Daily Active Usage (DAU).
+
+**Maturity baseline rubric** *(K 10.D.1 · skeleton below)*
+```
+# {{TEAM / ENGAGEMENT}} — AI-SDLC maturity baseline
+Levels: L1 (At Risk) · L2 (Baseline) · L3 (Frontier); a phase using no AI at all is L0. At L3 two more dimensions apply — Novel Tools and AI Costs. DAU floor: >70% at L2; >80% at L3 **and** cross-checked against artefact-creation and cross-team-consumption rates (not logins alone).
+Score each dimension against the L1–L3 ladder in the wide-theory "How the team is graded" table and the maturity-ladder diagram (both in this module's §1 Theory, not only on LEAP).
+
+| SDLC phase | Score (L1–L3; L0 if no AI) | Five-dimension read — one short level + label per dimension (AI Capabilities / Reusability / AI Champions / Performance Tracking / DAU) | Evidence (artefact / repo path / telemetry line) |
+| --- | --- | --- | --- |
+| Build (example) | L2 | AI Capabilities: Augmented — >50% PRs AI-assisted; Reusability: L2 shared; AI Champions: L2; Performance Tracking: L1; DAU: L2 >70% | the rule-file repo |
+| Intake   | L{{n}} | {{one short level + label per dimension}} | {{the artefact / repo path / telemetry line behind the score}} |
+| Plan     | L{{n}} | ... | ... |
+| Build    | L{{n}} | ... | ... |
+| Validate | L{{n}} | ... | ... |
+| Handoff  | L{{n}} | ... | ... |
+| Learn    | L{{n}} | ... | ... |
+
+Two weakest phases (first targets): {{phase}} and {{phase}}.
+At least one phase scored L1 with evidence: {{phase}} = L1 — evidence: {{e.g. "decisions still live in chat; no rule file in the repo"}}.
+```
+No evidence statement, no score. Every phase scored L2 means the baseline was assumed, not measured — force at least one honest L1.
+
+**Operating model** *(K 10.D.2 · skeleton below)*
+```
+# {{TEAM}} — per-phase operating model
+| SDLC phase | Ritual | Cadence | AI checkpoint (+ gate it passes) | Inputs | Outputs | Single accountable owner (role) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Intake   | {{e.g. triage}} | {{weekly}} | {{the AI step + the gate}} | {{...}} | {{...}} | {{one role}} |
+| Plan     | ... | ... | ... | ... | ... | ... |
+| Build    | {{sprint}} | {{biweekly}} | ... | ... | ... | ... |
+| Validate | ... | ... | ... | ... | ... | ... |
+| Handoff  | ... | ... | ... | ... | ... | ... |
+| Learn    | {{retro}} | {{biweekly}} | ... | ... | ... | ... |
+
+For each AI checkpoint, name its rollout stage (pilot / expand / standardise) and the exit gate that lets it move to the next stage.
+```
+One accountable role per checkpoint — never "the team", never two names. Then render the phase flow as a visual (Whimsical / Miro / FigJam / Mermaid / Lucidchart) with each owner named, and embed or link it.
+
+**Asset-governance policy** *(K 10.D.3 · skeleton below)*
+```
+# {{TEAM}} — asset-governance policy
+| Asset class | Owner (role) | Review cadence | Version-control location | Deprecation kill-switch (trigger · who decides · where the retirement record lives) |
+| --- | --- | --- | --- | --- |
+| Skills     | {{role}} | {{e.g. quarterly}} | {{repo path}} | {{trigger e.g. unused 60 days / superseded / failed review · decider · retirement-record location}} |
+| Prompts    | ... | ... | ... | ... |
+| Rule files | {{role}} | {{monthly}} | {{repo path}} | ... |
+| Playbooks  | {{role}} | {{quarterly}} | {{repo path}} | ... |
+
+Worked deprecation example: {{a superseded prompt retired, with a pointer to its replacement and the retirement record}}.
+```
+The location must be the repo, not a shared drive — a shared drive is L2 by definition. A review cadence with no retirement trigger only lets clutter build up.
+
+**Quality & risk gates** *(K 10.D.4 · skeleton below)*
+```
+# {{TEAM}} — quality and risk gates
+| Per-phase gate | Required check | Numeric threshold | Enforcement mechanism (CI / review / signoff) | Escalation path (who decides to override or block) |
+| --- | --- | --- | --- | --- |
+| {{phase}} | {{check}} | {{e.g. eval pass-rate ≥ X% · lint = 0 errors · coverage ≥ Y%}} | {{CI / review / signoff}} | {{named decider}} |
+| ... | ... | ... | ... | ... |
+
+## IP / data-leakage rules (tool tier × data class)
+| Data class | Permitted tool tier | Source rule |
+| --- | --- | --- |
+| {{class}} | {{tier}} | EPAM GenAI policy + Data Classification Matrix |
+
+The DM/PM does not author the evals (an eval is an automated quality test for AI output) — the DM/PM gates the release on them.
+```
+No mechanism, no gate. A threshold is a number, not an adjective. Every AI gate carries a data-class-to-tool-tier rule.
+
+**Telemetry spec** *(K 10.D.5 · skeleton below)*
+```
+# {{TEAM}} — adoption and outcome telemetry
+## Adoption metrics (is the team using AI?) — each names its denominator
+| Per-phase metric | Denominator (what the % is of) | Collection method (tool telemetry / manual) | Reviewer | Cadence |
+| --- | --- | --- | --- | --- |
+| {{e.g. AI-assisted PRs}} | {{e.g. all PRs this sprint}} | {{tool telemetry / manual}} | {{role}} | {{e.g. weekly}} |
+| ... | ... | ... | ... | ... |
+
+## Outcome metrics (is it paying off?) — each names a baseline
+| Per-phase metric | Baseline (the before-number) | Collection method | Reviewer | Cadence |
+| --- | --- | --- | --- | --- |
+| {{e.g. cycle time}} | {{baseline value}} | {{...}} | {{role}} | {{...}} |
+| ... | ... | ... | ... | ... |
+
+AI cost per feature: {{value}} — sourced from the Module 800 gateway logs at team / feature / model granularity (not a finance estimate).
+```
+An adoption % with no denominator can be faked; an outcome metric with no baseline can't show movement; an unread metric is a number nobody acts on.
+
+**Champion network** *(K 10.D.6 · skeleton below)*
+```
+# {{TEAM}} — champion network
+## Identification criteria (not "volunteers")
+High DAU + builds reusable assets + teaches. {{any team-specific addition}}.
+## Enablement plan
+{{how champions are equipped — training, access, the asset repo, time}}.
+## Network (one champion per core role)
+| Champion (role) | Budgeted protected time (%) | What they own |
+| --- | --- | --- |
+| {{role}} | {{%}} | {{...}} |
+| ... | ... | ... |
+## Demo-and-collect cadence
+Champions demo and surface reusable assets {{cadence}}; the programme harvests them into the shared repo per the asset-governance policy.
+## Recognition
+{{how champions are recognised — the mechanism, not a thank-you}}.
+```
+A champion with no budgeted time dies on the first busy sprint — fund a percentage, or the network is a decorative list of names.
+
+**90-day adoption plan** *(K 10.D.7 · skeleton below)*
+```
+# {{TEAM}} — 90-day AI-native adoption plan
+## Target maturity per phase by day-90
+A falsifiable evidence statement is one a reviewer could check and prove wrong.
+
+| SDLC phase | Current (from baseline) | Target by day-90 | Falsifiable evidence statement (what would prove the target) | Owner | Gate (from D.4) + telemetry (from D.5) that prove it |
+| --- | --- | --- | --- | --- | --- |
+| Build (example) | L2 | L3 | the build phase reaches L3 when ≥X% of PRs carry an AI-assisted review and the rule file is version-controlled and reviewed in the last 30 days | tech lead | rule-file lint (CI) · AI-assisted-PR rate |
+| Intake   | L{{n}} | L{{n}} | {{the artefact + the telemetry threshold + the gate that, together, prove the target}} | {{role}} | {{gate · metric}} |
+| Plan     | ... | ... | ... | ... | ... |
+| Build    | ... | ... | ... | ... | ... |
+| Validate | ... | ... | ... | ... | ... |
+| Handoff  | ... | ... | ... | ... | ... |
+| Learn    | ... | ... | ... | ... | ... |
+
+## Review cadence
+Biweekly working reviews · milestone checkpoints at day 30 / 60 / 90.
+
+## New-joiner onboarding artefact + durability target
+Name the maintained, version-controlled onboarding artefact (operating model + asset library + gate set) and the day-90 durability target: a new joiner reaches the team's DAU floor and clears a first gated artefact within {{N}} working days.
+
+## Exec readout (one page, for the Executive Sponsor)
+Targets · owners · the one biggest risk · the ask of the sponsor.
+```
+Every target carries a falsifiable evidence statement, or it's a slogan. Stretch within real capacity — a fantasy target fails the programme. The exec readout is one page, not the full plan.

@@ -3,7 +3,7 @@ type: role-module
 module_id: 500
 title: Engineering
 created: 2026-05-27
-last_reviewed: 2026-06-01
+last_reviewed: 2026-06-08
 status: review
 role_focus: [software-engineer, frontend-developer, backend-developer, full-stack-developer]
 audience_wide: all

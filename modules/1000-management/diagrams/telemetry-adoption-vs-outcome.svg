@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="320" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="360" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Two telemetry families — adoption answers "are they using it?", outcome answers "does it pay?"</text>
+
+  <!-- Left: Adoption metrics (blue) -->
+  <rect x="20" y="46" width="330" height="186" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5" rx="6"/>
+  <text x="185" y="72" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5f8a">Adoption metrics</text>
+  <text x="185" y="92" text-anchor="middle" font-size="11" fill="#1d5f8a">Is the team using AI?</text>
+  <text x="36" y="120" font-size="10" fill="#333">▸ sessions</text>
+  <text x="36" y="138" font-size="10" fill="#333">▸ AI-assisted PRs</text>
+  <text x="36" y="156" font-size="10" fill="#333">▸ stories with AI-drafted</text>
+  <text x="36" y="170" font-size="10" fill="#333">  acceptance criteria</text>
+  <line x1="32" y1="186" x2="338" y2="186" stroke="#5b9ec9" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="185" y="204" text-anchor="middle" font-size="10" font-weight="600" fill="#1d5f8a">Required: a denominator</text>
+  <text x="185" y="220" text-anchor="middle" font-size="9" fill="#666">what the % is of</text>
+
+  <!-- Right: Outcome metrics (green) -->
+  <rect x="370" y="46" width="330" height="186" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.5" rx="6"/>
+  <text x="535" y="72" text-anchor="middle" font-size="13" font-weight="600" fill="#1e6b2a">Outcome metrics</text>
+  <text x="535" y="92" text-anchor="middle" font-size="11" fill="#1e6b2a">Is it paying off?</text>
+  <text x="386" y="120" font-size="10" fill="#333">▸ cycle time</text>
+  <text x="386" y="138" font-size="10" fill="#333">▸ defect-escape rate</text>
+  <text x="386" y="156" font-size="10" fill="#333">▸ cost per feature</text>
+  <line x1="382" y1="186" x2="688" y2="186" stroke="#4a9e58" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="535" y="204" text-anchor="middle" font-size="10" font-weight="600" fill="#1e6b2a">Required: a baseline</text>
+  <text x="535" y="220" text-anchor="middle" font-size="9" fill="#666">or you can't show movement</text>
+
+  <!-- Shared footer band -->
+  <rect x="20" y="248" width="680" height="52" fill="#f0f0f0" stroke="#ccc" rx="6"/>
+  <text x="360" y="270" text-anchor="middle" font-size="11" font-weight="600" fill="#555">Both families: every metric also names —</text>
+  <text x="360" y="290" text-anchor="middle" font-size="10" fill="#666">a collection method (tool telemetry vs manual) · a reviewer · a cadence</text>
+</svg>

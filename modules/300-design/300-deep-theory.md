@@ -30,7 +30,7 @@ bootcamp modules 010 / 020 (Wide foundation) + section [1.1 Wide Theory](300-wid
 
 Bookmark these before reading further:
 
-- [CodeMie](https://auth.codemie.lab.epam.com/) — EPAM's agent-based dev environment (analogue of Visual Studio with agents inside, e.g. **CodeMie Claude**).
+- [CodeMie](https://github.com/codemie-ai/codemie-code) — EPAM's agent-based dev environment (analogue of Visual Studio with agents inside, e.g. **CodeMie Claude**).
 - [DIAL](https://chat.lab.epam.com/) — multi-LLM platform; access to Claude / GPT / proprietary models from one interface.
 - [LEAP](https://leap.epam.com/) — AI/Run framework portal; SDLC tooling + methodology hub for generative AI delivery.
 - [EPAM Prompts Library](https://prompt.lab.epam.com/explore-prompts) — reusable prompts approved for EPAM use.

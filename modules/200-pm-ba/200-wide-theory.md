@@ -6,7 +6,7 @@
 
 Two questions sit under everything a PROD/BA does: a Product Manager asks *are we building the right thing?* and a Business Analyst asks *are we building it completely and correctly?* You may never hold either title, but you live downstream of both answers — so the first job here is to make those two questions yours.
 
-The role is shifting on two fronts at once — AI accelerates the requirements work itself, and the spec takes on new dimensions when the system being specified *contains* AI. Index §0.5 covers both shifts; what matters here is the consequence for you. When the spec is ambiguous, engineers build the wrong thing, QA tests behaviours nobody wanted, and Design prototypes the wrong problem. At L3 the spec is the **contract between humans and agents**, and AI amplifies whatever clarity or noise you ship — so a bad spec produces fast garbage, confidently and at scale. That is the one mental model to carry out of this module.
+The role is shifting on two fronts at once — AI accelerates the requirements work itself, and the spec takes on new dimensions when the system being specified *contains* AI. Index §0.5 covers both shifts; what matters here is the consequence for you. When the spec is ambiguous, engineers build the wrong thing, QA tests behaviours nobody wanted, and Design prototypes the wrong problem. So here is the one mental model to carry out of this module: at L3 the spec is the **contract between humans and agents**. AI amplifies whatever clarity or noise you ship — so a bad spec produces fast garbage, confidently and at scale.
 
 Forty-five minutes here gives you the vocabulary to read a spec critically, name the four risks every spec must clear before delivery starts, push back when a handoff is thin, direct AI to draft the role's artefacts, and recognise when a feature is past what you should cover alone.
 
@@ -72,6 +72,9 @@ Inputs aren't requirements yet. PROD/BA is **where opportunity becomes executabl
 - **Product vs solution framing** — Consulting/SME owns *problem* framing; the PM picks what kind of product this is (e.g. assistant, agent, automation, decision-support) and the shape of the solution.
 - **Name the user before the vision** — a **persona** is a one-paragraph sketch of one user (goal, friction, current workaround — not demographics); a **journey map** traces that user's path through the task with the pain points marked; **[JTBD](../000-glossary.md#jobs-to-be-done)** frames the underlying job in one sentence — *"When [situation], I want to [action], so I can [outcome]."* When a story says "users can X," ask *which persona, in what moment, getting which job done?* (How to build these is the Deep path.)
 - **Vision sits above the spec** — the Product / Solution Vision survives across iterations while the spec changes underneath it. It pairs with a **strategy** (where you compete and what you will *not* build) and a **roadmap** that lists outcomes (NOW / NEXT / LATER), not features.
+
+![Vision sits above the spec: Product/Solution Vision, strategy, and a NOW/NEXT/LATER roadmap stay stable across iterations while the executable spec changes underneath them](diagrams/vision-above-spec.svg)
+
 - **AI capabilities of the product** — the PM *proposes* which capabilities the product offers (chat, classification, retrieval, generation, agentic action) and at what autonomy; **Architecture confirms** feasibility, cost, and runtime guarantees.
 - **Outcome-driven, not feature-driven** — the L3 PM measures outcome lift, not feature count.
 
@@ -83,7 +86,7 @@ A framed product is still only intent until it's written down as something build
 
 ![How a spec propagates downstream: a clear AC produces one design, test, and eval; an ambiguous one produces three divergent guesses](diagrams/spec-downstream-amplification.svg)
 
-- **The spec is context, not only commands** — agents work better with the *reasoning* behind the ask, so the executable spec carries the why and an agent can act on it without re-asking you.
+- **The spec is context, not only commands** — agents work better with the *reasoning* behind the ask. The executable spec carries the why, so an agent can act on it without re-asking you.
 - **Acceptance criteria name behaviour, not output** — for a deterministic feature an AC reads in **[Gherkin](../000-glossary.md#gherkin)** / Given–When–Then form; for a non-deterministic one there is no exact string to match, so the AC names *behaviour* (refuse, retry, delegate, complete) plus a threshold. *(How to author one is the Deep path.)*
 - **Quality thresholds are acceptance criteria** — the AC also names the **[non-functional requirements](../000-glossary.md#nfr)**: latency (`p95 < 2s`), output quality (`factuality ≥ 85%`) by [LLM-as-judge](../000-glossary.md#llm-as-judge). For AI features these are acceptance criteria, not QA afterthoughts.
 - **Evals are part of the requirements** — every AI feature ships with the evals that define "working." The eval *is* the acceptance criterion for a probabilistic system.
@@ -107,6 +110,9 @@ A spec is only as good as the risks it clears and the people who act on it.
 
 - **[SVPG Four Risks](../000-glossary.md#risk-gates)** — every spec must address **Value** (is the problem real and worth solving?), **Usability** (will users adopt it?), **Feasibility** (can this team and tech build it?), and **Viability** (does it work for the business — revenue, compliance, support cost?). Most "shipped but failed" features skipped one — usually viability ("legal will figure it out") or feasibility ("engineering will say if it's too hard").
 - **Who owns the role** — every project runs in one of four configurations, each with a named risk: PM only (edge cases under-specified), BA only (the team builds what the client *asked for*, not what they *need*), both (coordination breaks), or neither (no one owns the right problem). At L3, AI compresses discovery and drafting enough that one person can cover both jobs — know which you're in before the project starts.
+
+![Four role-ownership configurations and the risk each carries: PM only (edge cases under-specified), BA only (builds what was asked, not what is needed), both (coordination breaks), neither (no one owns the right problem)](diagrams/ownership-configurations.svg)
+
 - **The Product Trio** — PM/BA + Designer + Engineer collaborate from the problem statement forward, not sequentially. The classic failure is waterfall in disguise: the constraints that would have changed the hypothesis surface only at the end, when change is most expensive.
 - **PM ↔ Commercial** — the PM sends the value proposition, target segment, and "do-not-promise" boundaries, and receives win/loss patterns and market signal. Red flag — **spec-by-demo**: sales promises a feature before the PM has seen the request.
 - **The audience contract** — what each role sends PROD/BA and expects back is the §0.4 interfaces table. If a PM hands you a feature *list* instead of a problem *statement*, discovery wasn't done.
@@ -120,6 +126,8 @@ PROD/BA work doesn't stop at the spec — you sit on the other side of every bui
 - **UAT-script review** — PROD/BA checks the User Acceptance Tests cover every AC, error path, and NFR, not only the happy path.
 - **Defect triage** — defects are scored by business impact (severity × reach × strategic fit) and called release-blocker / ship-with-known-issue / defer; QA owns the fix, PROD/BA owns the priority.
 - **Release readiness & communication** — a numeric go/no-go, plus a comms pack: delivery leads get scope + open risks, business stakeholders get the behaviour change + benefit + dates, and every line of the release note traces back to a story that actually shipped.
+
+![The build-and-validate interface: after the spec, PROD/BA runs four gates — Definition of Ready, UAT-script review, defect triage (QA owns the fix, PROD/BA owns the priority), and release readiness and communication](diagrams/build-validate-interface.svg)
 
 ##### Block 6 — How to ask AI to do PROD/BA work
 
@@ -175,3 +183,5 @@ By the end of Wide Theory, the non-specialist can:
 - Tell a falsifiable acceptance criterion from an aspirational one.
 - Direct AI to draft a PROD/BA artefact, then validate the draft rather than ship it.
 - Name when to pull in a real PM/BA instead of covering the role solo.
+
+![Wide Theory recap — the spec is the contract between humans and agents (a bad spec produces fast garbage at scale), plus the seven key messages: discovery transforms inherited context, vision sits above the spec, the spec is the human–agent contract, every spec clears the four SVPG risks, the work continues past the spec, AI drafts and you validate, and covering the role has a boundary](diagrams/wide-recap.svg)

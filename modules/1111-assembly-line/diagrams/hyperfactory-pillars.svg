@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="900" height="300" fill="#fafafa" rx="8"/>
+  <text x="450" y="26" font-size="14" font-weight="600" fill="#333" text-anchor="middle">The AI/Run Hyperfactory — five pillars</text>
+
+  <!-- Pillar 1 — emphasized full-width top box -->
+  <rect x="20" y="48" width="860" height="68" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="2"/>
+  <text x="34" y="71" font-size="13" font-weight="600" fill="#1d5f8a">1 — Factory Pipeline</text>
+  <text x="34" y="90" font-size="11" fill="#1d5f8a">How features are designed and shipped — the delivery line itself.</text>
+  <text x="34" y="106" font-size="11" fill="#1d5f8a">The pillar your capstone models; the other four keep this line running.</text>
+
+  <!-- Bottom row — four pillars -->
+  <!-- Pillar 2 -->
+  <rect x="20" y="148" width="200" height="115" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1"/>
+  <text x="34" y="173" font-size="12" font-weight="600" fill="#333">2 — Security First</text>
+  <text x="34" y="196" font-size="10" fill="#333">How security is woven</text>
+  <text x="34" y="211" font-size="10" fill="#333">into every gate</text>
+
+  <!-- Pillar 3 -->
+  <rect x="240" y="148" width="200" height="115" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1"/>
+  <text x="254" y="173" font-size="12" font-weight="600" fill="#333">3 — Agentic Environment</text>
+  <text x="254" y="196" font-size="10" fill="#333">Where the factory runs</text>
+
+  <!-- Pillar 4 -->
+  <rect x="460" y="148" width="200" height="115" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1"/>
+  <text x="474" y="173" font-size="12" font-weight="600" fill="#333">4 — AI-Native People</text>
+  <text x="474" y="196" font-size="10" fill="#333">Who does what, and at</text>
+  <text x="474" y="211" font-size="10" fill="#333">which level</text>
+
+  <!-- Pillar 5 -->
+  <rect x="680" y="148" width="200" height="115" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1"/>
+  <text x="694" y="173" font-size="12" font-weight="600" fill="#333">5 — Team Jump-Start</text>
+  <text x="694" y="196" font-size="10" fill="#333">How a team ramps up</text>
+
+  <text x="450" y="288" font-size="10" fill="#888" text-anchor="middle">Pillar 1 is the delivery line; pillars 2–5 keep it running.</text>
+</svg>

@@ -1,0 +1,57 @@
+<svg viewBox="0 0 960 362" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif">
+  <rect width="960" height="362" fill="#f8f9fa" rx="10"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="960" height="46" rx="10" fill="#1a1a2e"/>
+  <rect x="0" y="34" width="960" height="12" fill="#1a1a2e"/>
+  <text x="480" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" letter-spacing="0.3">Operations in one screen — the recap</text>
+
+  <!-- Mental-model strip -->
+  <rect x="24" y="56" width="912" height="56" rx="6" fill="#ede0f5" stroke="#8b5db8"/>
+  <text x="480" y="80" text-anchor="middle" font-size="12.5" font-weight="700" fill="#55237d">An application isn't finished when it ships — that's when its cost, risk &amp; support begin.</text>
+  <text x="480" y="100" text-anchor="middle" font-size="10.5" fill="#6c3a93">The one question: where does it run · what does it cost · what stops it when it breaks · who supports it?</text>
+
+  <!-- Chip 1 -->
+  <rect x="24" y="128" width="452" height="66" rx="6" fill="#f4f6f7" stroke="#cdd5d8"/>
+  <circle cx="54" cy="161" r="14" fill="#2980b9"/>
+  <text x="54" y="165" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
+  <text x="78" y="155" font-size="9.7" font-weight="600" fill="#333">Shipping starts the clock on cost, risk &amp; support.</text>
+  <text x="78" y="174" font-size="9.5" fill="#555">Ops puts it on the cloud, keeps it cheap &amp; recoverable, supports it.</text>
+
+  <!-- Chip 2 -->
+  <rect x="24" y="204" width="452" height="66" rx="6" fill="#f4f6f7" stroke="#cdd5d8"/>
+  <circle cx="54" cy="237" r="14" fill="#2980b9"/>
+  <text x="54" y="241" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
+  <text x="78" y="231" font-size="9.7" font-weight="600" fill="#333">"Works on my machine" ≠ "deployed, monitored, rollback-able."</text>
+  <text x="78" y="250" font-size="9.5" fill="#555">The pipeline + one-click rollback make a release safe and reversible.</text>
+
+  <!-- Chip 3 -->
+  <rect x="24" y="280" width="452" height="66" rx="6" fill="#f4f6f7" stroke="#cdd5d8"/>
+  <circle cx="54" cy="313" r="14" fill="#2980b9"/>
+  <text x="54" y="317" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
+  <text x="78" y="307" font-size="9.7" font-weight="600" fill="#333">Cloud cost = flat rent + a metered AI bill.</text>
+  <text x="78" y="326" font-size="9.5" fill="#555">One gateway makes AI spend a per-request signal you cap &amp; attribute.</text>
+
+  <!-- Chip 4 -->
+  <rect x="484" y="128" width="452" height="66" rx="6" fill="#f4f6f7" stroke="#cdd5d8"/>
+  <circle cx="514" cy="161" r="14" fill="#2980b9"/>
+  <text x="514" y="165" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">4</text>
+  <text x="538" y="155" font-size="9.7" font-weight="600" fill="#333">A green "is it up?" dashboard misses cost runaway &amp; silent wrongness.</text>
+  <text x="538" y="174" font-size="9.5" fill="#555">The gateway adds the cost &amp; response signals the classic three lack.</text>
+
+  <!-- Chip 5 -->
+  <rect x="484" y="204" width="452" height="66" rx="6" fill="#f4f6f7" stroke="#cdd5d8"/>
+  <circle cx="514" cy="237" r="14" fill="#2980b9"/>
+  <text x="514" y="241" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">5</text>
+  <text x="538" y="231" font-size="9.7" font-weight="600" fill="#333">Post-release support runs in tiers (L1–L3).</text>
+  <text x="538" y="250" font-size="9.5" fill="#555">Catch early, feed the improvement loop, let agents handle known cases.</text>
+
+  <!-- Chip 6 -->
+  <rect x="484" y="280" width="452" height="66" rx="6" fill="#f4f6f7" stroke="#cdd5d8"/>
+  <circle cx="514" cy="313" r="14" fill="#2980b9"/>
+  <text x="514" y="317" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">6</text>
+  <text x="538" y="307" font-size="9.7" font-weight="600" fill="#333">The ladder rewards governed cost-tracking, agentic ops, codified runbooks —</text>
+  <text x="538" y="326" font-size="9.5" fill="#555">not the ability to deploy a container.</text>
+
+  <text x="480" y="358" text-anchor="middle" font-size="10" fill="#888">Six messages · one floor · the questions you take to any app you run.</text>
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 414" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="920" height="414" fill="#fafafa" rx="8"/>
+
+  <text x="460" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Wide Theory — the eleven takeaways</text>
+
+  <!-- mental-model strip -->
+  <rect x="30" y="40" width="860" height="40" fill="#ede0f5" stroke="#8b5db8" rx="6"/>
+  <text x="460" y="65" text-anchor="middle" font-size="12.5" font-weight="600" fill="#55237d">AI is the fast first-drafter; you are the editor with domain context.</text>
+
+  <!-- left column chips 1-6 -->
+  <rect x="30" y="98" width="420" height="44" fill="#eef4f8" stroke="#cdddea" rx="6"/>
+  <circle cx="52" cy="120" r="12" fill="#5b9ec9"/>
+  <text x="52" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">1</text>
+  <text x="74" y="116" font-size="10.5" fill="#333">AI proposes plan, cases, data, defects, clusters, report;</text>
+  <text x="74" y="131" font-size="10.5" fill="#333">you own scope, severity, the release call.</text>
+
+  <rect x="30" y="148" width="420" height="44" fill="#eef4f8" stroke="#cdddea" rx="6"/>
+  <circle cx="52" cy="170" r="12" fill="#5b9ec9"/>
+  <text x="52" y="174" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">2</text>
+  <text x="74" y="166" font-size="10.5" fill="#333">A plan that lists "everything" tests nothing — the four</text>
+  <text x="74" y="181" font-size="10.5" fill="#333">questions (in / out / risks / entry-exit) are the plan.</text>
+
+  <rect x="30" y="198" width="420" height="44" fill="#eef4f8" stroke="#cdddea" rx="6"/>
+  <circle cx="52" cy="220" r="12" fill="#5b9ec9"/>
+  <text x="52" y="224" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">3</text>
+  <text x="74" y="216" font-size="10.5" fill="#333">Acceptance criteria name observable behaviour and</text>
+  <text x="74" y="231" font-size="10.5" fill="#333">outcome — never a vibe, never only an exact string.</text>
+
+  <rect x="30" y="248" width="420" height="44" fill="#eef4f8" stroke="#cdddea" rx="6"/>
+  <circle cx="52" cy="270" r="12" fill="#5b9ec9"/>
+  <text x="52" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">4</text>
+  <text x="74" y="266" font-size="10.5" fill="#333">Five human seeds beat fifty AI cases — then force at</text>
+  <text x="74" y="281" font-size="10.5" fill="#333">least five negatives.</text>
+
+  <rect x="30" y="298" width="420" height="44" fill="#eef4f8" stroke="#cdddea" rx="6"/>
+  <circle cx="52" cy="320" r="12" fill="#5b9ec9"/>
+  <text x="52" y="324" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">5</text>
+  <text x="74" y="316" font-size="10.5" fill="#333">Vary test data on every axis — locale, persona, order</text>
+  <text x="74" y="331" font-size="10.5" fill="#333">shape — not only the ID.</text>
+
+  <rect x="30" y="348" width="420" height="44" fill="#eef4f8" stroke="#cdddea" rx="6"/>
+  <circle cx="52" cy="370" r="12" fill="#5b9ec9"/>
+  <text x="52" y="374" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">6</text>
+  <text x="74" y="366" font-size="10.5" fill="#333">A defect you cannot reproduce in three steps is a</text>
+  <text x="74" y="381" font-size="10.5" fill="#333">story, not a defect.</text>
+
+  <!-- right column chips 7-11 -->
+  <rect x="470" y="98" width="420" height="44" fill="#eef4f8" stroke="#cdddea" rx="6"/>
+  <circle cx="492" cy="120" r="12" fill="#5b9ec9"/>
+  <text x="492" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">7</text>
+  <text x="514" y="116" font-size="10.5" fill="#333">Root cause names the condition, not the symptom —</text>
+  <text x="514" y="131" font-size="10.5" fill="#333">the guard test built from it stops the bug returning.</text>
+
+  <rect x="470" y="148" width="420" height="44" fill="#eef4f8" stroke="#cdddea" rx="6"/>
+  <circle cx="492" cy="170" r="12" fill="#5b9ec9"/>
+  <text x="492" y="174" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">8</text>
+  <text x="514" y="166" font-size="10.5" fill="#333">"More testing" is not a backlog item — name the test</text>
+  <text x="514" y="181" font-size="10.5" fill="#333">and the input that would have caught the defect.</text>
+
+  <rect x="470" y="198" width="420" height="44" fill="#eef4f8" stroke="#cdddea" rx="6"/>
+  <circle cx="492" cy="220" r="12" fill="#5b9ec9"/>
+  <text x="492" y="224" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">9</text>
+  <text x="514" y="216" font-size="10.5" fill="#333">A report supports a decision — too thin if a leader</text>
+  <text x="514" y="231" font-size="10.5" fill="#333">cannot decide whether to ship from your one page.</text>
+
+  <rect x="470" y="248" width="420" height="44" fill="#eef4f8" stroke="#cdddea" rx="6"/>
+  <circle cx="492" cy="270" r="12" fill="#5b9ec9"/>
+  <text x="492" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">10</text>
+  <text x="514" y="266" font-size="10.5" fill="#333">Testing stops at release; monitoring takes over —</text>
+  <text x="514" y="281" font-size="10.5" fill="#333">every alert names a number and a duration.</text>
+
+  <rect x="470" y="298" width="420" height="44" fill="#eef4f8" stroke="#cdddea" rx="6"/>
+  <circle cx="492" cy="320" r="12" fill="#5b9ec9"/>
+  <text x="492" y="324" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">11</text>
+  <text x="514" y="316" font-size="10.5" fill="#333">Engineers own the most — the CI gate, the automated</text>
+  <text x="514" y="331" font-size="10.5" fill="#333">suite, and the guard test in the same PR as the fix.</text>
+
+  <text x="680" y="374" text-anchor="middle" font-size="10" fill="#888">When the feature is itself an AI feature, the Deep path adds rubric, eval,</text>
+  <text x="680" y="388" text-anchor="middle" font-size="10" fill="#888">red-team, drift, and bias on top of all of the above.</text>
+</svg>

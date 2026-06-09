@@ -1,0 +1,62 @@
+<svg viewBox="0 0 720 440" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="440" fill="#f8f9fa" rx="10"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="720" height="46" rx="10" fill="#1a1a2e"/>
+  <rect x="0" y="34" width="720" height="12" fill="#1a1a2e"/>
+  <text x="360" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Wide Security — Key Takeaways</text>
+
+  <!-- Mental model strip -->
+  <text x="24" y="62" font-size="8.5" font-weight="600" fill="#888" letter-spacing="0.5">THE MENTAL MODEL</text>
+  <rect x="20" y="68" width="680" height="46" rx="6" fill="#ede0f5" stroke="#8b5db8" stroke-width="1.5"/>
+  <text x="360" y="90" text-anchor="middle" font-size="11.5" font-weight="700" fill="#55237d">Security gets decided at design time, or discovered in an incident —</text>
+  <text x="360" y="106" text-anchor="middle" font-size="11.5" font-weight="700" fill="#55237d">on every solution your team ships, with or without a model in it.</text>
+
+  <!-- Takeaways -->
+  <text x="24" y="134" font-size="8.5" font-weight="600" fill="#888" letter-spacing="0.5">SEVEN TAKEAWAYS</text>
+
+  <!-- Chip 1 -->
+  <rect x="20" y="140" width="680" height="34" rx="4" fill="#eef4fb"/>
+  <circle cx="44" cy="157" r="12" fill="#1a1a2e"/>
+  <text x="44" y="161" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">1</text>
+  <text x="66" y="161" font-size="10" fill="#333">Every solution ships three artefacts: a threat model, a scored risk register, and an evidence pack.</text>
+
+  <!-- Chip 2 -->
+  <rect x="20" y="180" width="680" height="34" rx="4" fill="#f6f6f6"/>
+  <circle cx="44" cy="197" r="12" fill="#1a1a2e"/>
+  <text x="44" y="201" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">2</text>
+  <text x="66" y="201" font-size="10" fill="#333">Threats split into classical and AI-specific — the OWASP LLM Top 10 checks the AI ones, each mapped to CIA + asset.</text>
+
+  <!-- Chip 3 -->
+  <rect x="20" y="220" width="680" height="34" rx="4" fill="#eef4fb"/>
+  <circle cx="44" cy="237" r="12" fill="#1a1a2e"/>
+  <text x="44" y="241" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">3</text>
+  <text x="66" y="241" font-size="10" fill="#333">Blast radius is a count, not an adjective — size the exposure before the mitigation.</text>
+
+  <!-- Chip 4 -->
+  <rect x="20" y="260" width="680" height="34" rx="4" fill="#f6f6f6"/>
+  <circle cx="44" cy="277" r="12" fill="#1a1a2e"/>
+  <text x="44" y="281" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">4</text>
+  <text x="66" y="281" font-size="10" fill="#333">A control for one CIA property does not protect the others — match the control class to the threat class.</text>
+
+  <!-- Chip 5 -->
+  <rect x="20" y="300" width="680" height="34" rx="4" fill="#eef4fb"/>
+  <circle cx="44" cy="317" r="12" fill="#1a1a2e"/>
+  <text x="44" y="321" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">5</text>
+  <text x="66" y="321" font-size="10" fill="#333">"Tested manually" is not evidence; named test artifacts are.</text>
+
+  <!-- Chip 6 -->
+  <rect x="20" y="340" width="680" height="34" rx="4" fill="#f6f6f6"/>
+  <circle cx="44" cy="357" r="12" fill="#1a1a2e"/>
+  <text x="44" y="361" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">6</text>
+  <text x="66" y="361" font-size="10" fill="#333">Anything leaving your boundary routes through an approved gateway and intake review — not a consumer endpoint.</text>
+
+  <!-- Chip 7 -->
+  <rect x="20" y="380" width="680" height="34" rx="4" fill="#eef4fb"/>
+  <circle cx="44" cy="397" r="12" fill="#1a1a2e"/>
+  <text x="44" y="401" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">7</text>
+  <text x="66" y="401" font-size="10" fill="#333">Every irreversible action needs a named, out-of-band, tested kill switch — untested is just a hypothesis.</text>
+
+  <!-- Footer -->
+  <text x="360" y="430" text-anchor="middle" font-size="9.5" fill="#888">Draw it · score it · evidence one fix · know when to escalate to a specialist.</text>
+</svg>

@@ -8,7 +8,7 @@ Two teams ship the same application to the cloud in the same week — a customer
 
 Thirty days later they are in very different rooms.
 
-Team A treated "it deploys" as done. There was no on-call rotation, so the first production incident was found by a customer on Twitter, not an alert. There was no runbook, so the one engineer who knew the deploy steps spent a Saturday rebuilding them from memory. There was no rollback path, so a bad release stayed live for three hours while someone hot-fixed forward. And nobody had capped the AI call, so a loop in a new feature quietly ran the model bill to **$18,000** before the monthly invoice revealed it. Every dashboard was green the whole time — they were answering "is the server up?", and it was.
+Team A treated "it deploys" as done. With no on-call rotation, the first production incident surfaced on Twitter, from a customer, not an alert. With no runbook, the one engineer who knew the deploy steps spent a Saturday rebuilding them from memory. With no rollback path, a bad release stayed live for three hours while someone hot-fixed forward. And with no cap on the AI call, a loop in a new feature quietly ran the model bill to **$18,000** before the monthly invoice revealed it. Every dashboard stayed green the whole time — they were answering "is the server up?", and it was.
 
 Team B treated launch as the *start* of the work. They shipped through a pipeline that could roll back in one click. They put the service on-call with a runbook for the top five failures, and a support flow that took a customer ticket from a first-line agent to an engineer only when it actually needed code. They routed the AI call through the company gateway with a hard cost cap, so spend was a number they chose, not one they discovered. When a dependency slowed down on day two, the alert fired before the customer did, the first-line agent followed the playbook, and the issue closed without paging anyone at 2 a.m.
 
@@ -79,11 +79,13 @@ A non-specialist meets these words the moment they talk to a platform or support
 
 The six topics below build the read in order — what the role owns, how an app gets deployed, what it costs, what stops it failing, how it is supported after release, and where the team stands on the maturity ladder.
 
-###### 1 — What Infrastructure & Operations owns
+##### Block 1 — What Infrastructure & Operations owns
 
 **Mental model: the cloud floor, and who keeps it open.** Every other role in this course produces something — a spec, a design, code, a dataset. Operations owns the *floor* it all runs on: the cloud machines, the assembly line that ships changes, the front door for AI calls, the instruments on the wall — and the support desk that answers when the running app misbehaves. When a BA's user story becomes running software a customer touches, it is running on this floor, and someone is on call for it.
 
-Across the SDLC the role sits at deploy-and-after: it receives built artefacts from Engineering, puts them somewhere they can serve traffic, watches them run, pays the bill, supports them when customers hit problems, and is first on the phone when they break. In plain terms the recurring work is: **provision** the floor (cloud compute, the cluster, the gateway), **ship** changes through the pipeline, **operate** what is running (capacity, scaling, on-call), **support** the released app across the tiers, **attribute and cap cost**, and **keep the instruments honest** so a failure is seen before a customer sees it.
+Across the SDLC the role sits at deploy-and-after: it receives built artefacts from Engineering and owns everything after — running them, paying for them, and answering the phone when they break. The recurring work: **provision** the floor (cloud compute, the cluster, the gateway), **ship** changes through the pipeline, **operate** what is running (capacity, scaling, on-call), **support** the released app across the tiers, **attribute and cap cost**, and **keep the instruments honest** so a failure is seen before a customer sees it.
+
+![The cloud floor Operations owns — artefacts from other roles (spec, design, code, dataset) land on a floor holding five components (cloud machines, CI/CD pipeline, the AI gateway, observability instruments, the support desk), with the six recurring ops duties beneath; what the app is for stays with Product](diagrams/cloud-floor-ownership.svg)
 
 **Why you care.** When you promise a stakeholder an app "ships next sprint," the floor is what decides whether that promise survives contact with production — and the running cost, the failure surface, and the support load that promise creates are owned here, not in your spec.
 
@@ -93,7 +95,7 @@ Across the SDLC the role sits at deploy-and-after: it receives built artefacts f
 
 > 🔍 **Check your thinking.** For an app your team ships, name one thing on the floor you depend on but do not own. (If you can't, that is the gap to close this week.)
 
-###### 2 — Getting a released app onto the floor
+##### Block 2 — Getting a released app onto the floor
 
 **Mental model: an assembly line, not a hand-carry.** At L0 someone copies files onto a server and restarts it by hand. Every step that an operations team adds turns that hand-carry into a repeatable assembly line — so the same change ships the same way every time, and an unsafe one is caught before it reaches a customer.
 
@@ -112,11 +114,11 @@ A non-specialist does not author the manifest. You need to recognise that "it wo
 
 > 🔍 **Check your thinking.** For the last thing your team shipped: could it be rolled back in one step, or would a bad release have to be fixed forward? (If you don't know, that is the readiness question to ask.)
 
-###### 3 — What it costs to run
+##### Block 3 — What it costs to run
 
 **Mental model: rent plus a taxi meter.** Cloud cost has two shapes. Most of it is **rent** — compute, storage, and network you pay for by the hour whether busy or idle, roughly flat. The AI part is a **meter** — you pay per **token** in and per token out, on every single call, so it scales with usage. A non-specialist who can separate these two reads a cost surprise correctly: a flat overspend is usually rightsizing; a spiking one is usually the meter.
 
-You can estimate a running cost on the back of an envelope from a few numbers:
+You can roughly estimate a running cost from a few numbers:
 
 - **Cloud rent** — the count and size of always-on resources (compute instances or pods, the database, storage, the load balancer) times their hourly price. This is the steady-state floor.
 - **AI calls per month** — driven by traffic and how often the feature fires — times the **tokens per call** (system prompt + user input + anything retrieved + the answer) times the **price per million tokens** from the provider's published list. Retrieval is the sneaky multiplier: four documents stuffed into a prompt can dwarf the user's actual question.
@@ -126,11 +128,13 @@ Worked example: a service on a small cluster might cost ~$1,500/month in cloud r
 
 **The gateway turns AI cost from a surprise into a signal.** When every model call routes through one gateway (i.e. DIAL), spend is attributed to a team and a feature *as it happens*, and a cap can refuse a call that would breach the budget instead of letting the meter run. A $18,000 month-end surprise becomes a daily line you watch and a limit you set — and the usage analytics tell you which feature, and which team, is spending it.
 
+![Cloud cost has two shapes — flat cloud rent (~$1,500/month, compute/storage/network by the hour) versus the AI meter (~1,200 tokens/call × 3,000,000 calls/month × $2.50/million ≈ $9,000, scaling with usage); routing every call through the gateway turns an $18,000 month-end surprise into a daily, capped line](diagrams/cost-rent-vs-meter.svg)
+
 **Where you still own the call.** Whether the feature is *worth* its monthly cost — the value side of the trade — is yours. Operations gives you the cost number and the cap; it does not decide the feature earns it.
 
 > 🔍 **Check your thinking.** If your app's traffic doubled tomorrow, which part of the bill would double and which would stay roughly flat? (Cloud rent is sticky; the AI meter tracks usage — and retries make a struggling feature *more* than double.)
 
-###### 4 — What stops it when it fails
+##### Block 4 — What stops it when it fails
 
 **Mental model: a circuit breaker in your house.** You do not prevent every electrical fault; you install a breaker that trips before a fault burns the house down. A running service — and any agent or AI call inside it — needs the same bounded, automatic safety, because an unbounded retry against a slow dependency will hammer it forever and spend real money doing it.
 
@@ -156,7 +160,7 @@ The kill-switch is the one every non-specialist should ask about by name. "Someo
 
 > 🔍 **Check your thinking.** Of the seven guardrails, which one ends a "retrying a slow dependency forever" incident fastest? (The circuit breaker stops the hammering; the retry cap and time budget bound a single run.)
 
-###### 5 — Supporting it after release
+##### Block 5 — Supporting it after release
 
 **Mental model: a triage desk, not a fire brigade.** A released app generates a steady stream of incidents (something broke) and requests (someone needs something). Handling each one by paging an engineer does not scale and burns out the team. Post-release support is the discipline of catching that stream at the right tier and only escalating what genuinely needs code.
 
@@ -180,7 +184,7 @@ This is exactly where AI agents earn their place at L3: an agent drafts the supp
 
 > 🔍 **Check your thinking.** For your app's most common support ticket, which tier should resolve it — and which tier resolves it today? (The gap between those two is your support-cost problem.)
 
-###### 6 — Where your team stands: the maturity ladder
+##### Block 6 — Where your team stands: the maturity ladder
 
 The EPAM AI SDLC Maturity framework scores a team on five dimensions, each from L1 to L3. Operations is the role that makes the top of two of them real:
 
@@ -225,3 +229,5 @@ After this Wide Theory you can:
 - Estimate an app's monthly running cost — cloud rent plus metered AI calls — and explain where a cap belongs.
 - Name how an app is supported after release across the L1–L3 tiers, and what the operational-improvement loop is for.
 - Score a team against the five dimensions of the EPAM AI SDLC Maturity framework and name the operations gap.
+
+![Recap — the one operations question (where does it run, what does it cost, what stops it when it breaks, who supports it) over the six key messages of the module](diagrams/wide-recap-card.svg)

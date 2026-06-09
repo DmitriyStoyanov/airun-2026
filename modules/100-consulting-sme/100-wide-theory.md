@@ -2,13 +2,13 @@
 
 #### Why This Matters for You
 
-Most teams don't have a consultant or subject-matter expert (SME) sitting with them for the whole project. **When the role is missing, someone still has to produce what it produces** — and AI agents now put that within reach of any role on the team. That is why this block matters even if you never hold the title:
+Consulting and SME work is the discovery at the front of the SDLC — the work that frames what's worth building before there's a backlog. Most teams have no consultant or subject-matter expert (SME) doing that for a whole project, yet **someone still has to produce what the role produces**, and AI agents now put that within reach of any role. So this block pays off even if you never hold the title:
 
-- On a team with **no consultant** — whether you are a delivery manager, BA, engineer, designer, architect, QA, data, infra, or security specialist — you should be able to run an AI-assisted discovery pass yourself: an opportunity brief, a thin industry context pack, a value hypothesis with its risk gates spelled out. These outputs used to be the consultant's private currency. Now they are a context pack the whole team shares.
-- Doing it once **changes how you read the work that lands in your inbox**. You stop treating the brief as a fixed input and start treating it as something you can pressure-test, extend, or rewrite when it's wrong.
-- It also lets you **push back upstream**. When the brief you get is thin, you have the words for it — four risk gates, commodity vs novel, value hypothesis, falsifiability — so you can object to the specific gap instead of only saying it feels off.
+- On a team with **no consultant** — delivery manager, BA, engineer, designer, architect, QA, data, infra, or security — you can run an AI-assisted discovery pass yourself: an opportunity brief, a thin industry context pack, a value hypothesis with its risk gates spelled out. These outputs were once the consultant's private currency; now they are a context pack the whole team shares.
+- Doing it once **changes how you read the work that lands in your inbox**. The brief stops being a fixed input and becomes something you can pressure-test, extend, or rewrite when it's wrong.
+- It also lets you **push back upstream**. When a brief is thin, you have the words for the gap — four risk gates, commodity vs novel, value hypothesis, falsifiability — so you object to the specific hole instead of only saying it feels off.
 
-If your team does have a consultant or SME, the same 45 minutes still pays off. You learn what a *good* brief looks like on the way in, you recognise an *"AI told us this is a great opportunity"* pitch for what it is, and you know which decisions stay human-owned no matter who runs the prompt.
+If your team *does* have a consultant or SME, the same 45 minutes still pays. You learn what a *good* brief looks like on the way in, you recognise an *"AI told us this is a great opportunity"* pitch for what it is, and you know which decisions stay human-owned no matter who runs the prompt.
 
 > 🎓 **Before you start — managerial on-ramp.** In a managerial role with beginner-level AI experience? [The EPAM AI RUN — Gen AI Introduction for AMs & BDMs course](https://kb.epam.com/pages/viewpage.action?pageId=2812808369&spaceKey=EPMGPT&title=Curriculum%2BAI%2BRUN%2BGen%2BAI%2BIntroduction%2Bfor%2BAMs%2BBDMs) is the recommended on-ramp: practical GenAI katas for non-technical specialists, a short overview of EPAM GenAI services, and an introduction to vibe coding with Lovable and Claude Code. You could take this learn course as additional study.
 
@@ -34,22 +34,20 @@ The [Onboarding](../010-onboarding/010-onboarding.md) and [Fundamentals](../020-
 
 **The Big Picture**
 
-Consulting and SME work is the front door of the SDLC: it turns vague business intent into a decision about what is worth building, for whom, and on what evidence — before a backlog exists. Every downstream stage inherits that decision, or inherits the gap where it should have been.
+Consulting and SME work is the front door of the SDLC: it turns vague business intent into a decision — what's worth building, for whom, on what evidence — before a backlog exists. Every downstream stage inherits that decision, or inherits the gap where it should have been.
 
-The deliverable is not a slide deck. It is an **opportunity brief** — a one-page, version-controlled artefact carrying a value hypothesis, an ROI hypothesis, and a risk read that PROD/BA, Design, and Architecture act on without re-running discovery. At L3 that brief, the industry context behind it, and the decisions that shaped it are assets that compound across engagements rather than decay with each deck.
+The deliverable is not a slide deck. It is an **opportunity brief** — a one-page, version-controlled artefact carrying a value hypothesis, an ROI hypothesis, and a risk read that PROD/BA, Design, and Architecture act on without re-running discovery. At L3 that brief, the industry context behind it, and the decisions that shaped it compound across engagements rather than decay with each deck.
 
-What makes it non-trivial: AI now produces fluent discovery output cheaply, and fluent is not the same as accurate. The skill that survives is knowing which judgments stay human, which risk actually kills the bet, and how to keep the breadth pass AI runs honest.
+What makes it non-trivial: AI now produces fluent discovery output cheaply, and fluent is not accurate. The skill that survives is knowing which judgments stay human, which risk actually kills the bet, and how to keep the breadth pass AI runs honest.
 
 This section covers six topics, in the order you run them:
 
 - **Where Consulting/SME creates value** — discovery is the SDLC gateway; keep it always-on, ground it in a vertical *and* a horizontal SME, and let AI run the breadth passes while humans keep problem selection.
 - **Strategy lenses** — a real opportunity is named with two lenses (business: where to play; technology: reachable this year, and at what cost); one lens alone is the most common shallow brief.
-- **The collaboration model** — what discovery takes in, the repo artefacts it produces, and the named downstream stage that consumes each slice — with a named failure when that slice is thin.
+- **The collaboration model** — what discovery takes in, the repo artefacts it produces, and the downstream stage that consumes each slice — with the named failure when that slice is thin.
 - **Delivery boundaries & Responsible AI** — the external constraints the opportunity inherits, plus the Responsible-AI limits decided *here* at discovery, not patched at the security stage.
-- **Ways of working** — discovery as a six-step procedure run in order, then right-sized to the engagement.
+- **Ways of working** — discovery as a six-step procedure, run in order, then right-sized to the engagement.
 - **Anti-patterns other roles can spot** — the tells of a weak brief, each paired with the push-back question that names the gap.
-
-If your team has no consultant or SME, this gives you enough to run an AI-assisted discovery pass yourself — and to pressure-test the brief when someone hands you one.
 
 #### Key Messages / Ideas
 
@@ -63,6 +61,7 @@ If your team has no consultant or SME, this gives you enough to run an AI-assist
 - **Eval-shaped metrics measure value; adoption-shaped metrics measure usage. Both go up; only the first justifies investment.**
 - **Vertical and horizontal SMEs see different failure modes. A brief with only one consulted has a known blind spot.**
 - **Responsible AI is a discovery-stage concern, not a security-stage cleanup.**
+- **A real opportunity is named with two lenses — business (where to play) and technology (reachable this year, and at what cost). One lens alone is the most common shallow brief.**
 - **Commodity vs novel is the strategic positioning question of 2026. Build what's novel, consume what's commodity, re-evaluate quarterly.**
 - **A weak brief has tells any role can spot. Match the pattern, trace it to the principle it breaks, and ask the specific push-back question — not a vague "this doesn't feel right."**
 
@@ -73,11 +72,11 @@ Each block elaborates one topic from the list above — mental model first, then
 ##### Block 1 — Role context and where Consulting/SME creates value in L3
 *The thread — discovery is the gateway → so it must be always-on → which works only if grounded in the right expertise (vertical + horizontal) → which is scarce, forcing triage → so the role shifts from knower to platform → and converges with engineering (FDE).*
 
-This block is one argument, not a list of facts. Discovery is the gateway to the SDLC. Everything after it follows from protecting that gateway — keeping it always-on, grounding it in the right expertise, working around how scarce that expertise is, and drawing the line between what AI can carry and what it can't.
+This block is one argument, not a list of facts. Discovery is the gateway to the SDLC, and everything after follows from protecting it — keeping it always-on, grounding it in the right expertise, working around how scarce that expertise is, and drawing the line between what AI can carry and what it can't.
 
-*1. The discovery stage as the gateway to the SDLC.* Discovery is the first stage where ambiguity turns into commitments — what problem is worth solving, for whom, on what value hypothesis, against what risks. A team can nail the architecture and still ship the wrong product, because discovery never pressure-tested the value hypothesis. It can have a solid eval suite and still move no business outcome, because the ROI hypothesis was a wish, not a claim you could prove wrong. **A problem that enters badly here corrupts every stage downstream** — and no amount of AI excellence further down the line makes up for it.
+*1. The discovery stage as the gateway to the SDLC.* Discovery is the first stage where ambiguity turns into commitments — what problem is worth solving, for whom, on what value hypothesis, against what risks. A team can nail the architecture and still ship the wrong product, because discovery never pressure-tested the value hypothesis. It can have a solid eval suite and still move no business outcome, because the ROI hypothesis was a wish, not a claim you could prove wrong. **Enter badly here and every downstream stage inherits the damage** — no amount of later AI excellence buys it back.
 
-*2. → Continuous Discovery as an L3 marker.* Because a bad frame spreads, you can't check the gateway once at kickoff and move on. The system never stops changing, so discovery can't stop either. That is what separates the maturity levels:
+*2. → Continuous Discovery as an L3 marker.* Because a bad frame spreads, you can't check the gateway once at kickoff and move on. The system never stops changing, so discovery can't either. That is what separates the maturity levels:
 
 - **L1 — Ad hoc.** Research happens occasionally, usually to validate a decision someone already made.
 - **L2 — Project-based.** A dedicated research phase at the start of each initiative. Outputs go stale the moment the project starts building.
@@ -88,7 +87,7 @@ This block is one argument, not a list of facts. Discovery is the gateway to the
 *3. → Vertical vs horizontal SMEs.* Always-on discovery only stays accurate if it sits on the right expertise — and that expertise comes in two forms that don't substitute for each other, so a strong brief usually consults both:
 
 - **Vertical SMEs** know an industry — banking, pharma, retail, telco. They ground the opportunity in industry value drivers, regulatory context, and operating reality. They are the people who tell you the model's 97% accuracy is meaningless because the 3% it misses are the cases that trigger a regulator visit.
-- **Horizontal SMEs** know a discipline that recurs across industries — HR, legal, finance, supply chain, etc. They ground the opportunity in patterns that repeat across verticals.
+- **Horizontal SMEs** know a discipline that recurs across industries — HR, legal, finance, supply chain. They ground the opportunity in patterns that repeat across verticals.
 
 Consult only vertical SMEs and you ship solutions that are domain-accurate but technically unsafe. Consult only horizontal SMEs and you ship technically clean solutions to the wrong problem. **When a brief names only one type consulted, that is the missing input.**
 
@@ -100,15 +99,15 @@ Consult only vertical SMEs and you ship solutions that are domain-accurate but t
 - Lower-risk briefs may proceed with *one* type — but the brief names which is missing and treats the absence as a known blind spot on the corresponding gate.
 - The triage call is itself captured in Decision Memory.
 
-*5. → The SME's evolving role.* That scarcity is what reshapes the role. The 2026 shift is from *"the person who knows things"* to *"the person whose knowledge feeds the agents"* — because a bottleneck you can only clear in person doesn't scale, and written-down knowledge does. The L1–L2 SME is a bottleneck. The L3 SME has written the load-bearing knowledge down: an industry context pack the team and its agents can query, annotated examples that calibrate model output, decision rules for recurring edge cases, and a role-agent spec that runs the discovery loop in their style. The SME keeps the same authority; what changes is that the knowledge now works without them in the room.
+*5. → The SME's evolving role.* That scarcity reshapes the role. The 2026 shift is from *"the person who knows things"* to *"the person whose knowledge feeds the agents"* — a bottleneck you can only clear in person doesn't scale, and written-down knowledge does. The L1–L2 SME is a bottleneck. The L3 SME has written the load-bearing knowledge down: an industry context pack the team and its agents can query, annotated examples that calibrate model output, decision rules for recurring edge cases, and a role-agent spec that runs the discovery loop in their style. The SME keeps the same authority; what changes is that the knowledge now works without them in the room.
 
-*6. → Forward Deployed Engineering (FDE).* The same pressure that turns the SME into a context-provider also closes the gap between knowing the business and shipping against it. The pattern started at Palantir and has since gone mainstream — Anthropic, OpenAI, and the big consulting firms have all adopted it for enterprise work. A **Forward Deployed Engineer (FDE)** is an engineer embedded at the client site who builds, deploys, and iterates on software right alongside the customer — blurring the line between product, consulting, and engineering.
+*6. → Forward Deployed Engineering (FDE).* The same pressure that turns the SME into a context-provider also closes the gap between knowing the business and shipping against it. The pattern started at Palantir and has gone mainstream — Anthropic, OpenAI, and the big consulting firms have all adopted it for enterprise work. A **Forward Deployed Engineer (FDE)** is an engineer embedded at the client site who builds, deploys, and iterates on software right alongside the customer — blurring the line between product, consulting, and engineering.
 
-*7. → Where AI adds value in discovery.* Put those shifts together and the split of work in discovery gets concrete. AI earns its place wherever breadth, aggregation, and first-pass synthesis dominate. The pattern across all three insight activities below is the same: **AI runs the breadth pass; the SME calibrates what matters.**
+*7. → Where AI adds value in discovery.* Put those shifts together and the split of work gets concrete. AI earns its place wherever breadth, aggregation, and first-pass synthesis dominate. The pattern across all three insight activities below is the same: **AI runs the breadth pass; the SME calibrates what matters.**
 
 - **User Insights Analysis** — clustering and synthesis of qualitative and quantitative user data (interviews, support tickets, NPS verbatims, product-usage signal) to surface needs, behaviours, pain points, and opportunities. AI accelerates the clustering; the SME calibrates relevance. *(Practised in Kata K 1.W.3.)*
 - **Competitor Analysis** — evaluation of competing products and solutions (features, positioning, pricing, strengths and weaknesses relative to the target opportunity). AI runs the breadth pass; the SME calibrates which threats are credible. *(Practised in Kata K 1.W.3.)*
-- **Reference Analysis** — structured review of analogous solutions, industry examples, and best-practice patterns the team should learn from *before* committing — what worked, what failed, what was learned. AI accelerates the lookup; the SME calibrates which precedents actually transfer. *(Practised within the market scan in Kata K 1.W.2, and maintained as a named field in the industry context pack — see §1.2 Deep Theory A1.)*
+- **Reference Analysis** — structured review of analogous solutions, industry examples, and best-practice patterns to learn from *before* committing — what worked, what failed, what was learned. AI accelerates the lookup; the SME calibrates which precedents actually transfer. *(Practised within the market scan in Kata K 1.W.2, and maintained as a named field in the industry context pack — see §1.2 Deep Theory A1.)*
 
 The same breadth-then-calibrate split covers the supporting moves: multi-source aggregation, research synthesis with verbatim source quotes, opportunity mapping, prior-art lookup, framing assistance, ROI-hypothesis drafting, and stakeholder pre-read drafting.
 
@@ -128,16 +127,18 @@ Knowing where AI helps doesn't tell you what to point it at. Choosing what's wor
 - **Jobs to be Done (JTBD) / Outcome-Driven Innovation (Ulwick).** Reframes *"users want X"* into *"users are trying to get a job done, and they'll fire whatever solution doesn't do it."* For AI specifically, segment by **the decision the AI replaces, who currently owns it, and the cost of errors** — three categories with different oversight implications (standardised logic / contested logic / exploratory synthesis).
 - **Working Backwards / PR-FAQ (Amazon).** A forcing function for value-hypothesis clarity *before* any build. The antidote to *"AI told us this is a great opportunity"*.
 - **Playing to Win (Lafley & Martin).** Five-question cascade: aspiration / where to play / how to win / capabilities / management systems. Run the cascade against the use case, not the technology.
-- **Blue Ocean Strategy (Kim & Mauborgne).** Useful when AI changes the cost of an attribute and reshuffles the competitive landscape — translation, summarisation, generation have all collapsed in unit cost.
+- **Blue Ocean Strategy (Kim & Mauborgne).** Useful when AI changes the cost of an attribute and reshuffles the competitive landscape — translation, summarisation, and generation have all collapsed in unit cost.
 
-*2. → Technology-strategy frames.* The business lens decides where the win is; the technology lens decides whether the win is reachable this year and at what cost:
+*2. → Technology-strategy frames.* The business lens decides where the win is; the technology lens decides whether it's reachable this year and at what cost:
 
 - **Technology range** — no-AI baseline → classical ML → predictive ML → generative AI → agentic AI → multi-agent. A brief that proposes the most advanced option without naming the no-AI baseline is dodging the comparison.
 - **Build vs buy vs consume** — build only what's differentiating, consume what's commodity, buy what's productised in between.
-- **Wardley Mapping** is the spine for this lens. Plot solution components by visibility (top: user-facing → bottom: infrastructure) and evolution (left: Genesis → Custom-Built → Product → Commodity). **Build novel components, consume commodities, watch for evolution-driven disruption.** In 2026 specifically: frontier LLM APIs are approaching full commodity; context engineering and evals sit in the Custom-Built/Product transition; agent orchestration is moving from Genesis into Custom-Built.
+- **Wardley Mapping** is the spine for this lens. Plot solution components by visibility (top: user-facing → bottom: infrastructure) and evolution (left: Genesis → Custom-Built → Product → Commodity). **Build novel components, consume commodities, watch for evolution-driven disruption.** In 2026: frontier LLM APIs are approaching full commodity; context engineering and evals sit in the Custom-Built/Product transition; agent orchestration is moving from Genesis into Custom-Built.
 - **Cost trajectory** — inference cost per token has fallen ~10× per year on frontier models since 2023; build-vs-buy math that assumed last year's prices is already wrong.
 
-*3. → Choosing the lens.* This is why the two SME types matter again: vertical SMEs lean toward the business lens; horizontal SMEs lean toward the technology lens. A strong L3 brief consults both before naming the opportunity, and says out loud which is missing when only one is available. A named, two-lens opportunity is the first thing other roles can act on — which makes *what comes in and what goes out* the next question.
+*3. → Choosing the lens.* This is why the two SME types matter again: vertical SMEs lean toward the business lens, horizontal SMEs toward the technology lens. A strong L3 brief consults both before naming the opportunity, and says out loud which is missing when only one is available. A named, two-lens opportunity is the first thing other roles can act on — which makes *what comes in and what goes out* the next question.
+
+![The two discovery lenses side by side — a business lens (JTBD, Working Backwards, Playing to Win, Blue Ocean) for where to play and how to win, and a technology lens (technology range, build/buy/consume, Wardley mapping, cost trajectory) for whether the win is reachable this year and at what cost; a strong brief uses both and names the missing one](diagrams/strategy-lenses-business-tech.svg)
 
 **The point:** A real opportunity is named with two lenses — where the win is (business) and whether it's reachable this year and at what cost (technology). One lens alone is the most common shallow brief, so name which one is missing.
 
@@ -146,9 +147,9 @@ Knowing where AI helps doesn't tell you what to point it at. Choosing what's wor
 
 A framed opportunity is worth nothing until it moves. The collaboration model is the chain that moves it: what you take in, what you turn that into, and who downstream consumes the result — with a named failure at each interface.
 
-*1. Inputs Consulting/SME expects.* Client/business context · business goals · market signals · prior delivery learnings · production signal from live systems (telemetry, eval results, support volume, NPS, churn cohorts, agent traces). The last one is the L3 input most often missing in L2 teams: discovery without production signal is discovery against an idealised customer who doesn't exist.
+*1. Inputs Consulting/SME expects.* Client/business context · business goals · market signals · prior delivery learnings · production signal from live systems (telemetry, eval results, support volume, NPS, churn cohorts, agent traces). The last is the L3 input most often missing in L2 teams: discovery without production signal is discovery against an idealised customer who doesn't exist.
 
-*2. → Outputs Consulting/SME produces.* Those inputs turn into a fixed set of outputs — and each is a project artefact in the repo, not a slide in a deck:
+*2. → Outputs Consulting/SME produces.* Those inputs turn into a fixed set of outputs — each a project artefact in the repo, not a slide in a deck:
 
 - **Opportunity brief** — one page; problem, segment, value hypothesis, ROI hypothesis with named business outcome, four-gate risk evaluation, Responsible-AI section, commodity-vs-novel positioning. The canonical artefact.
 - **Problem framing** — what's being solved, in customer language, with what's explicitly out of scope.
@@ -162,12 +163,12 @@ A framed opportunity is worth nothing until it moves. The collaboration model is
 
 *4. → How discovery connects to downstream stages.* Artefacts in the repo matter only because specific stages consume them — and each consumes a specific slice of the brief, with a specific failure when that slice is thin:
 
-1. **PROD/BA (Module 200)** — consumes the value hypothesis and ROI hypothesis to seed acceptance criteria and eval criteria. Breaks when the value hypothesis can't be proved wrong: PROD/BA falls back to *"does what the brief says"* and the team ships the spec, not the outcome.
+1. **PROD/BA (Module 200)** — consumes the value hypothesis and ROI hypothesis to seed acceptance criteria and eval criteria. Breaks when the value hypothesis can't be proved wrong: PROD/BA falls back to *"does what the brief says,"* and the team ships the spec, not the outcome.
 2. **Design (Module 300)** — consumes the target segment and the binding-gate verdict. Breaks when the usability gate was graded green by reflex: Design inherits an unexamined assumption and finds the gap in usability testing, too late and too expensive.
 3. **Architecture (Module 400)** — consumes the commodity-vs-novel framing and the no-AI baseline. Breaks when the brief skips the no-AI baseline: Architecture can't defend its options against *"why not do this without AI."*
 4. **Delivery & Management (Module 1000)** — consumes Decision Memory and the opportunity backlog. Breaks when Decision Memory is a meeting summary, not an artefact: portfolio decisions get made on the loudest voice rather than the recorded rationale.
 
-The handoff that breaks most often is *"we did discovery"* → throws a slide deck over the wall → PM has to rediscover. The L3 fix is that the deck is a *view* on the underlying artefacts, and the artefacts are what PROD/BA actually consumes.
+The handoff that breaks most often is *"we did discovery"* → throws a slide deck over the wall → PM has to rediscover. The L3 fix: the deck is a *view* on the underlying artefacts, and the artefacts are what PROD/BA actually consumes.
 
 ![How the opportunity brief feeds four downstream stages — PROD/BA, Design, Architecture, and Delivery — each consuming a specific slice with a named failure when that slice is thin](diagrams/downstream-consumers.svg)
 
@@ -181,7 +182,7 @@ The brief that moves downstream carries more than an opportunity — it carries 
 *1. Constraints to name in the brief.* Every opportunity inherits a constraint envelope. For EU and AI-related projects, for example, it includes:
 
 - **Client confidentiality and IP boundaries** — what training data, prompts, outputs, and traces can leave which environments.
-- **Regulatory context** — GDPR, EU AI Act, sectoral overlays, etc.
+- **Regulatory context** — GDPR, EU AI Act, sectoral overlays, and the like.
 - **Risk-tier classification under the EU AI Act** — prohibited / high-risk / limited-risk / minimal-risk. A brief that doesn't name the risk tier is missing a load-bearing constraint.
 
 *2. → Responsible AI in discovery — not a security-stage cleanup.* Those constraints are imposed from outside; Responsible AI is the constraint discovery puts on itself. In 2026, the load-bearing Responsible-AI decisions happen at discovery, not at deployment. By the time security reviews the system, the design choices that produced the risks are already made and expensive to unwind. The Responsible-AI section names, for *this* opportunity: bias amplification · contestability · traceability of training data · environmental cost · displacement risk. **A generic compliance paragraph does not pass the section; opportunity-specific named risks with named mitigations do.**
@@ -210,25 +211,27 @@ This block is the discovery procedure itself, written in the order you run it. A
 - **Deduplicate** — every new idea is checked against the existing backlog with an AI-led dedup pass. Near-duplicates are consolidated with a link to the surviving entry; partial overlaps are flagged for the SME, not auto-merged. **The dedup pass is a discrete activity, not an afterthought** — the failure mode is the same opportunity surfacing three times under different names, getting evaluated three times, and burning calendar.
 - **Triage** — at the end of each intake cycle, ideas split into *evaluate now* / *queue with trigger* / *drop with rationale*. Drops are recorded in Decision Memory, not deleted — the next surge of the same idea finds the prior reasoning instead of re-litigating it.
 
-**Gathering the evidence — separate streams, not blended.** An idea that survives triage needs evidence before it can be framed, and that evidence arrives in distinct streams: customer conversations · industry analyst material · regulatory updates · product-usage signal. Blend them and you lose the disagreement between sources, which is where the strategic insight usually lives. **Ingest separately, surface conflicts explicitly, require the synthesis to resolve or name each conflict.**
+**Gathering the evidence — separate streams, not blended.** An idea that survives triage needs evidence before it can be framed, and that evidence arrives in distinct streams: customer conversations · industry analyst material · regulatory updates · product-usage signal. Blend them and you lose the disagreement between sources, which is where the strategic insight usually lives. **Ingest separately, surface conflicts explicitly, and require the synthesis to resolve or name each conflict.**
 
-*2. → Synthesise the evidence into findings — then frame it into an opportunity.* Never trust one source: separate streams are raw material; synthesis is what turns them into findings. The 2026 pattern: aggregate raw sources into one accessible repository with provenance preserved → three-pass synthesis (themes with verbatim quotes / tensions and contradictions / what is missing or unrepresented) → source-anchored output where every claim links to a specific source quote → human validation (a domain expert reviews the synthesis, not the raw inputs; their disagreement is the signal).
+*2. → Synthesise the evidence into findings — then frame it into an opportunity.* Never trust one source: separate streams are raw material; synthesis turns them into findings. The 2026 pattern: aggregate raw sources into one accessible repository with provenance preserved → three-pass synthesis (themes with verbatim quotes / tensions and contradictions / what is missing or unrepresented) → source-anchored output where every claim links to a specific source quote → human validation (a domain expert reviews the synthesis, not the raw inputs; their disagreement is the signal).
 
-**Framing the opportunity — problem framing → value hypothesis → ROI, in that order.** Findings are not yet an opportunity. Framing turns them into one — and the sequence is load-bearing. Skip to ROI without a value hypothesis and you get numbers without mechanism. Skip to value hypothesis without problem framing and you get solutions to undefined problems. Without an ROI hypothesis tied to a named business outcome, **the brief is a wish list**.
+**Framing the opportunity — problem framing → value hypothesis → ROI, in that order.** Findings are not yet an opportunity; framing turns them into one, and the sequence is load-bearing. Skip to ROI without a value hypothesis and you get numbers without mechanism. Skip to a value hypothesis without problem framing and you get solutions to undefined problems. Without an ROI hypothesis tied to a named business outcome, **the brief is a wish list**.
 
 *3. → Measure the claim credibly — then pressure-test it at the gates.* Eval-shaped vs adoption-shaped metrics is the L3 cut on ROI rigour: the ROI claim that framing produces is only as good as how you measure it.
 
 - **Eval-shaped metrics:** versioned ground truth · treatment-and-control comparison · sampled human review. These measure whether the system is making the *right* decisions, and whether those decisions move the business outcome named in the ROI hypothesis. They answer the CFO's question: *"what does this number actually mean for the business?"*
 - **Adoption-shaped metrics:** tokens consumed · queries answered · daily active users · satisfaction surveys. These measure whether the team uses the tool. Useful as a sanity check; dangerous as a value claim.
 
-Three adoption metrics are now *systematically biased toward the wrong answer* in AI contexts: adoption goes up because the feature is ambient (not because it works); token consumption rises because the system is verbose (not because it creates value); satisfaction surveys rise because the AI is novel (not because outputs are better). **Both adoption-shaped and eval-shaped metrics go up; only the first is value.** Define the eval-shaped metric at discovery, not at launch.
+Three adoption metrics are now *systematically biased toward the wrong answer* in AI contexts: adoption goes up because the feature is ambient (not because it works); token consumption rises because the system is verbose (not because it creates value); satisfaction surveys rise because the AI is novel (not because outputs are better). **Both adoption-shaped and eval-shaped metrics go up; only the eval-shaped one is value.** Define the eval-shaped metric at discovery, not at launch.
+
+![Eval-shaped metrics (versioned ground truth, treatment-and-control, sampled human review) measure whether the system makes the right decisions and moves the business outcome — value; adoption-shaped metrics (tokens, queries, daily active users, satisfaction) measure usage and are systematically biased upward in AI contexts; both rise, only the eval-shaped side justifies investment](diagrams/eval-vs-adoption-metrics.svg)
 
 **Pressure-testing it — the four risk gates, concrete dimensions, not binary verdicts.** A measured opportunity still has to survive pressure-testing. The Cagan / SVPG taxonomy gives four gates, each carrying operational depth:
 
-1. **Value risk** — will the target segment want / use / pay; will it move the named outcome. **L3 discipline:** name what was validated, what was assumed, which user groups were not consulted, what blind spots remain, what evidence would invalidate the opportunity later. Most discovery can't fully validate adoption; a green value verdict that doesn't surface its own blind spots is overstating confidence.
-2. **Usability risk** — can the user figure out how to use it; for AI specifically, can they calibrate trust and recover from errors. **Usability is more than interface design.** The gate carries the **change-management dimension**: who must change behaviour, what training is required, whether change management is funded, who owns adoption after delivery. *Usable* is not the same as *adopted*.
-3. **Feasibility risk** — can engineering build this with available time, skills, technology, data. For AI specifically, distinguish three tiers: **demo feasible** (controlled example) · **POC feasible** (limited sample data) · **operationally feasible** (real data, real access, real users, real integrations). **The L3 cut: the gate is graded at the operational tier or it isn't graded at all.**
-4. **Viability risk** — does this work for legal, finance, sales, marketing, brand, partner contracts, unit economics. **Viability also carries operational timeline dependencies** — legal review, contracting, data-sharing approvals, procurement constraints, budget approval path, and whether the fixed delivery date is realistic. The common failure: legal or procurement delays eat project time, but the delivery end date doesn't move.
+1. **Value risk** — will the target segment want, use, and pay, and will it move the named outcome? **L3 discipline:** name what was validated, what was assumed, which user groups went unconsulted, what blind spots remain, and what evidence would later invalidate the opportunity. Most discovery can't fully validate adoption, so a green value verdict that hides its own blind spots overstates confidence.
+2. **Usability risk** — can the user figure out how to use it, and for AI specifically, can they calibrate trust and recover from errors? **Usability is more than interface design:** the gate carries a **change-management dimension** — who must change behaviour, what training is required, whether change management is funded, who owns adoption after delivery. *Usable* is not the same as *adopted*.
+3. **Feasibility risk** — can engineering build this with the available time, skills, technology, and data? For AI specifically, distinguish three tiers: **demo feasible** (controlled example) · **POC feasible** (limited sample data) · **operationally feasible** (real data, real access, real users, real integrations). **The L3 cut: the gate is graded at the operational tier or it isn't graded at all.**
+4. **Viability risk** — does this work for legal, finance, sales, marketing, brand, partner contracts, and unit economics? **Viability also carries operational timeline dependencies** — legal review, contracting, data-sharing approvals, procurement constraints, the budget-approval path, and whether the fixed delivery date is realistic. The common failure: legal or procurement delays eat project time, but the delivery end date doesn't move.
 
 For AI-native opportunities, Deep Theory extends this taxonomy to **six gates** by adding **Model Risk** and **Data / Ethical Risk**. The Wide-level discipline is to know the four and grade with operational dimensions; the L3 specialist runs all six.
 
@@ -245,6 +248,8 @@ For each opportunity, name the *dominant unresolved risk* — the one that, if i
 
 The L2 cut is recognising the categories; the L3 cut is **acting on them** — refusing to fund a custom build for a commodity component, refusing to consume a vendor offering for a differentiating component, re-evaluating quarterly.
 
+![The four Wardley evolution stages for commodity-vs-novel positioning — Novel/Genesis (build, accept risk), Custom Built (build where differentiating), Product (buy or configure), Commodity (consume, don't build) — each with its 2026 examples; the L3 move is acting on the category, re-evaluating quarterly](diagrams/commodity-novel-stages.svg)
+
 **Right-sizing it — the floor scales differently from the ceiling.** Everything above is the full shape, and not every engagement can carry it — so you right-size on purpose. The full L3 shape is right for strategic, high-risk, AI-heavy, regulated, or long-running engagements. **It is too heavy for short fixed-scope projects unless deliberately lightened.** *The floor is non-negotiable; the ceiling scales with project size, risk, and resources.*
 
 | Tier | Typical duration | Mandatory floor | What scales up |
@@ -258,11 +263,11 @@ What you lighten gets **named in a Decision Memory entry** — never silently sk
 
 *5. → Tell the story — then turn the room into a recorded decision.* A right-sized, gated, positioned opportunity still has to *land* with sponsors before anyone commits to it. AI fluency makes this both easier and more dangerous — polish gets mistaken for substance. Minimum communication payload: one-line vision · single value hypothesis · one before/after narrative. Storytelling is increasingly cited as a top leadership skill for 2026, precisely because AI has commoditised the surrounding artefacts; conviction, clarity, and the human voice are what's left to differentiate on.
 
-**Recording the decision.** The story landing is not the same as the room agreeing. **Consensus is a Decision Memory entry, not a feeling.** The room going quiet is not agreement. The L3 move on a contested opportunity: frame the disagreement against the four risk gates (most disagreements collapse once the question becomes *"are we disagreeing about value, usability, feasibility, or viability?"*) → surface the binding constraint (what evidence would change the answer?) → capture the agreement (a Decision Memory entry naming who agreed, what was deferred, what triggers reopening, named downstream consumers).
+**Recording the decision.** The story landing is not the same as the room agreeing. **Consensus is a Decision Memory entry, not a feeling** — the room going quiet is not agreement. The L3 move on a contested opportunity: frame the disagreement against the four risk gates (most disagreements collapse once the question becomes *"are we disagreeing about value, usability, feasibility, or viability?"*) → surface the binding constraint (what evidence would change the answer?) → capture the agreement (a Decision Memory entry naming who agreed, what was deferred, what triggers reopening, named downstream consumers).
 
 *6. → Advise through delivery — the consultant's role after handoff.* A locked decision and the handoff to PROD/BA are not the end of the Consulting/SME engagement on long programmes. The L3 cut is that Consulting/SME stays *named, scheduled, and lightweight* through delivery, with three recurring duties:
 
-- **Production-signal monitoring** — eval drift, hallucination rate, support-volume spikes, agent-trace anomalies surface candidate re-opens of the brief; the consultant frames whether the signal warrants a refresh or a no-op.
+- **Production-signal monitoring** — eval drift, hallucination rate, support-volume spikes, and agent-trace anomalies surface candidate re-opens of the brief; the consultant frames whether the signal warrants a refresh or a no-op.
 - **Scope-drift detection** — when delivery learns that one part of the brief is wrong (the ROI sensitivity doesn't hold; the binding gate moved), the consultant updates the brief and writes the superseding Decision Memory entry — not the delivery lead, not the PM.
 - **Stage-gate advisory** — at funding / promotion / decommission decisions, the consultant re-reads the brief against current evidence and recommends pursue / pivot / drop in writing. The recommendation is itself a Decision Memory entry.
 
@@ -312,5 +317,7 @@ By the end of Wide Theory, the non-specialist can:
 - Pressure-test an opportunity through the four risk gates — naming the load-bearing one — tell eval-shaped from adoption-shaped metrics, and grade feasibility at the *demo / POC / operational* tier rather than the wrong one.
 - Position an opportunity commodity-versus-novel with the right build / buy / consume move, right-size the discovery weight to the engagement, and move a contested call to a Decision Memory entry using the gates as shared vocabulary.
 - Recognise the weak-brief anti-patterns in a real team and call them out with the specific push-back question.
+
+![Recap of Module 100 Wide Theory — the mental model (discovery is the gateway of the SDLC; frame it as a reusable asset of brief, context pack, and Decision Memory, not a slide deck) plus the twelve key messages of the module](diagrams/wide-theory-recap.svg)
 
 ---

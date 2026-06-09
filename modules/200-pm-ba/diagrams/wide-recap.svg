@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 376" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="780" height="376" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="390" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Wide Theory recap — the seven things to carry forward</text>
+
+  <!-- Mental-model band (meta / purple) -->
+  <rect x="20" y="40" width="740" height="46" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="390" y="61" text-anchor="middle" font-size="12.5" font-weight="600" fill="#55237d">The mental model: the spec is the contract between humans and agents.</text>
+  <text x="390" y="78" text-anchor="middle" font-size="12.5" font-weight="600" fill="#55237d">A bad spec produces fast garbage — confidently, and at scale.</text>
+
+  <!-- Chip 1 -->
+  <rect x="20" y="96" width="740" height="30" fill="#fff" stroke="#ddd" rx="4"/>
+  <circle cx="44" cy="111" r="11" fill="#5b9ec9"/>
+  <text x="44" y="115" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">1</text>
+  <text x="66" y="115" font-size="10.5" fill="#333">Discovery transforms inherited context — a three-stage filter, not one "talk to users" event</text>
+
+  <!-- Chip 2 -->
+  <rect x="20" y="132" width="740" height="30" fill="#fff" stroke="#ddd" rx="4"/>
+  <circle cx="44" cy="147" r="11" fill="#5b9ec9"/>
+  <text x="44" y="151" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">2</text>
+  <text x="66" y="151" font-size="10.5" fill="#333">Vision &amp; framing sit above the spec — they survive while the spec changes underneath</text>
+
+  <!-- Chip 3 -->
+  <rect x="20" y="168" width="740" height="30" fill="#fff" stroke="#ddd" rx="4"/>
+  <circle cx="44" cy="183" r="11" fill="#5b9ec9"/>
+  <text x="44" y="187" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">3</text>
+  <text x="66" y="187" font-size="10.5" fill="#333">The spec is the human–agent contract — acceptance criteria are the highest-impact artefact</text>
+
+  <!-- Chip 4 -->
+  <rect x="20" y="204" width="740" height="30" fill="#fff" stroke="#ddd" rx="4"/>
+  <circle cx="44" cy="219" r="11" fill="#5b9ec9"/>
+  <text x="44" y="223" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">4</text>
+  <text x="66" y="223" font-size="10.5" fill="#333">Every spec must clear all four SVPG risks — viability and feasibility are the most-skipped</text>
+
+  <!-- Chip 5 -->
+  <rect x="20" y="240" width="740" height="30" fill="#fff" stroke="#ddd" rx="4"/>
+  <circle cx="44" cy="255" r="11" fill="#5b9ec9"/>
+  <text x="44" y="259" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">5</text>
+  <text x="66" y="259" font-size="10.5" fill="#333">PROD/BA work doesn't stop at the spec — DoR, UAT review, defect triage, release readiness</text>
+
+  <!-- Chip 6 -->
+  <rect x="20" y="276" width="740" height="30" fill="#fff" stroke="#ddd" rx="4"/>
+  <circle cx="44" cy="291" r="11" fill="#5b9ec9"/>
+  <text x="44" y="295" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">6</text>
+  <text x="66" y="295" font-size="10.5" fill="#333">AI drafts, you validate — fluent output is not correct output</text>
+
+  <!-- Chip 7 -->
+  <rect x="20" y="312" width="740" height="30" fill="#fff" stroke="#ddd" rx="4"/>
+  <circle cx="44" cy="327" r="11" fill="#5b9ec9"/>
+  <text x="44" y="331" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">7</text>
+  <text x="66" y="331" font-size="10.5" fill="#333">Covering the role with AI has a boundary — escalate on 1-way doors, conflict, regulated domains, safety contracts</text>
+
+  <!-- Footer -->
+  <text x="390" y="362" text-anchor="middle" font-size="10" fill="#888">Product Management &amp; BA · Wide Theory synthesis</text>
+</svg>

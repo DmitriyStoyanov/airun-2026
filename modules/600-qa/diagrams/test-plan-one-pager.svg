@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="760" height="380" fill="#fafafa" rx="8"/>
+
+  <text x="380" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The one-page test plan answers four questions</text>
+
+  <!-- artifact panel -->
+  <rect x="250" y="56" width="260" height="252" fill="#f0f0f0" stroke="#ccc" rx="6"/>
+  <rect x="250" y="56" width="260" height="28" fill="#2c3e50" rx="6"/>
+  <text x="380" y="75" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">TEST PLAN — one page</text>
+
+  <!-- four rows, each with a colored left tab -->
+  <rect x="266" y="100" width="6" height="40" fill="#5b9ec9"/>
+  <text x="282" y="118" font-size="11" font-weight="600" fill="#333">In scope</text>
+  <text x="282" y="133" font-size="9.5" fill="#666">cart · payment · order write</text>
+
+  <rect x="266" y="148" width="6" height="40" fill="#c9956a"/>
+  <text x="282" y="166" font-size="11" font-weight="600" fill="#333">Out of scope — and why</text>
+  <text x="282" y="181" font-size="9.5" fill="#666">payments provider · email</text>
+
+  <rect x="266" y="196" width="6" height="40" fill="#c94a4a"/>
+  <text x="282" y="214" font-size="11" font-weight="600" fill="#333">Top three risks</text>
+  <text x="282" y="229" font-size="9.5" fill="#666">charge w/o order · oversell …</text>
+
+  <rect x="266" y="244" width="6" height="48" fill="#4a9e58"/>
+  <text x="282" y="262" font-size="11" font-weight="600" fill="#333">Entry &amp; exit criteria</text>
+  <text x="282" y="277" font-size="9.5" fill="#666">pass ≥95% · zero open sev-1</text>
+
+  <!-- callouts left -->
+  <rect x="20" y="100" width="200" height="40" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="32" y="117" font-size="9.5" fill="#1d5f8a">What you will exercise</text>
+  <text x="32" y="131" font-size="9.5" fill="#1d5f8a">end-to-end</text>
+  <line x1="220" y1="120" x2="264" y2="120" stroke="#999" stroke-width="1"/>
+  <circle cx="264" cy="120" r="2" fill="#999"/>
+
+  <rect x="20" y="196" width="200" height="40" fill="#fde8e8" stroke="#c94a4a" rx="4"/>
+  <text x="32" y="213" font-size="9.5" fill="#8a1d1d">What hurts if the in-scope</text>
+  <text x="32" y="227" font-size="9.5" fill="#8a1d1d">work goes wrong</text>
+  <line x1="220" y1="216" x2="264" y2="216" stroke="#999" stroke-width="1"/>
+  <circle cx="264" cy="216" r="2" fill="#999"/>
+
+  <!-- callouts right -->
+  <rect x="540" y="148" width="200" height="40" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="552" y="165" font-size="9.5" fill="#7a4a1e">Name what you skip — there</text>
+  <text x="552" y="179" font-size="9.5" fill="#7a4a1e">is always a downstream system</text>
+  <line x1="496" y1="168" x2="538" y2="168" stroke="#999" stroke-width="1"/>
+  <circle cx="496" cy="168" r="2" fill="#999"/>
+
+  <rect x="540" y="248" width="200" height="40" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="552" y="265" font-size="9.5" fill="#1e6b2a">When testing starts &amp; stops</text>
+  <text x="552" y="279" font-size="9.5" fill="#1e6b2a">(the numbers, the sign-off)</text>
+  <line x1="496" y1="268" x2="538" y2="268" stroke="#999" stroke-width="1"/>
+  <circle cx="496" cy="268" r="2" fill="#999"/>
+
+  <text x="380" y="340" text-anchor="middle" font-size="10.5" fill="#888">Not on it: every test case · a Gantt chart · every stakeholder's name — none of those decides whether to ship.</text>
+</svg>

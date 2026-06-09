@@ -4,7 +4,9 @@
 
 Two delivery teams both call themselves "AI-native." The first manager says so in a steering meeting: usage is high, the team likes the tools, things feel faster. The second hands over a one-page maturity profile — which SDLC phase sits at which level, the artefact behind each score, the named owner closing each gap, and what the AI tooling cost per feature last quarter. Same words, two different worlds: the first claim is an opinion, the second is something a buyer can grade in six months.
 
-Every role on a delivery team works inside the system the second manager runs. When that system is healthy the work barely shows — risks are handled before they become crises, stakeholders stay aligned, blockers clear, the sprint rhythm holds. When it breaks, the damage lands on everyone: unclear scope, unresolved dependencies, commitments no one can trace. The Delivery Manager or Project Manager (DM/PM) owns that system. The next forty-five minutes describe what the role actually does, so anyone on the team can recognise a well-run delivery system, name what it needs from their own work, and read the warning signs when it is failing — without taking the manager's word for it.
+![Two delivery teams contrasted — an asserted "AI-native" claim (an opinion voiced in a steering meeting, no evidence behind it, a claim a buyer cannot grade) versus a measured one (a one-page maturity profile naming the SDLC phase, level, artefact, owner, and AI cost per feature, which a buyer can grade in six months)](diagrams/asserted-vs-measured.svg)
+
+Every role works inside the system that second manager runs. When it is healthy the work barely shows — risks are handled before they become crises, stakeholders stay aligned, blockers clear, the sprint rhythm holds. When it breaks, the damage lands on everyone: unclear scope, unresolved dependencies, commitments no one can trace. The Delivery Manager or Project Manager (DM/PM) owns that system. The next forty-five minutes show what the role actually does — so that, whatever your role, you can recognise a well-run delivery system, name what it needs from your own work, and read the warning signs when it is failing, without taking the manager's word for it.
 
 > 🎓 **Before you start — managerial on-ramp.** In a managerial role with beginner-level AI experience? [The EPAM AI RUN — Gen AI Introduction for AMs & BDMs course](https://kb.epam.com/pages/viewpage.action?pageId=2812808369&spaceKey=EPMGPT&title=Curriculum%2BAI%2BRUN%2BGen%2BAI%2BIntroduction%2Bfor%2BAMs%2BBDMs) is the recommended on-ramp: practical GenAI katas for non-technical specialists, a short overview of EPAM GenAI services, and an introduction to vibe coding with Lovable and Claude Code. You could take this learn course as additional study.
 
@@ -33,7 +35,7 @@ This section covers:
 - The three levers — Direction, Economics, Conditions — and the evidence each one needs
 - Reading the stakeholder field — interest × influence, not the org chart
 - Where AI helps, and where the human owns the call
-- How the team is graded — the four maturity dimensions, and the three change-management roles
+- How the team is graded — the five maturity dimensions, and the three change-management roles
 - What the delivery system needs from every role — the two-way contract
 
 #### Key Messages / Ideas
@@ -59,6 +61,8 @@ The DM/PM owns the surface between *"the team should do this work"* and *"the wo
 
 The three are not separate: a scope change arrives as a stakeholder problem that blocks a sprint, and the manager works all three at once.
 
+![The three delivery activities a DM/PM runs every sprint — scope/risk/issue management, customer/stakeholder relations, and delivery execution — each with its cadence and its characteristic failure signal, and all three interlocking](diagrams/recurring-delivery-activities.svg)
+
 ##### Block 2 — The three levers
 
 A DM/PM operates three levers, and the L3 distinction is that all three are *measured*, not merely claimed.
@@ -67,7 +71,7 @@ A DM/PM operates three levers, and the L3 distinction is that all three are *mea
 
 *Source: EPAM AI Run program team*
 
-- **Direction** — the team knows where it is going and whether it is on track, with evidence rather than the manager's assurance. The roadmap names artefacts and owners, not only phases and dates; the status report carries a go-to-green action per red item, not a RAG colour alone; the maturity roadmap names which SDLC phase sits at which level, cites the artefact behind the score, and assigns a named owner to each gap. The characteristic failure is the commitment nobody can grade — a risk register with no treatment owner, a maturity claim with no artefact behind it.
+- **Direction** — the team knows where it is going and whether it is on track, on evidence rather than the manager's assurance. Three artefacts supply that evidence: the roadmap names artefacts and owners, not only phases and dates; the status report carries a go-to-green action per red item, not a RAG colour alone; the maturity roadmap names which SDLC phase sits at which level, cites the artefact behind the score, and assigns a named owner to each gap. The characteristic failure is the commitment nobody can grade — a risk register with no treatment owner, a maturity claim with no artefact behind it.
 - **Economics** — the manager knows what delivery costs, what it produces, and whether the trade-offs are defensible. [AI costs](../000-glossary.md#ai-costs) are read as a delivery metric in the dashboard, beside throughput and quality — what a maturity jump cost per team, per feature, per model — not buried in a finance sheet. The characteristic failure is [contingency disguised as margin](../000-glossary.md#contingency-reserve): conflate the two and the risk reserve becomes invisible while the profit line flatters.
 - **Conditions** — the environment that makes the other two possible: context-engineering standards (rule files, prompt libraries, reusable templates), artefact standards (what is version-controlled, who reviews it, when it is deprecated), the named [AI Champion](../000-glossary.md#ai-champion) network, and an onboarding path that reaches productive AI use in days, not weeks. The characteristic failure is mistaking access for adoption — a team where everyone holds a licence but prompts live in private chat histories is at L1, not L2, whatever the invoice says.
 
@@ -75,7 +79,13 @@ All three depend on inputs the manager does not produce alone. Direction needs p
 
 ##### Block 3 — Reading the stakeholder field
 
-Stakeholder work is a core daily activity, not a soft skill the manager happens to have. Three habits keep it honest at L3. First, map stakeholders by *interest × influence*, not by org chart — a high-influence, low-interest VP needs a different cadence than a high-interest, low-influence product owner, the same title in two different quadrants. The grid implies four postures: manage the high-interest, high-influence quadrant closely; keep the high-influence, low-interest quadrant satisfied; keep the high-interest, low-influence quadrant informed; and monitor the rest. Second, name a *key concern* per stakeholder — the specific thing that would make this person block or escalate ("a regulator audit in Q3 with no evidence of test coverage", not "quality"). Third, name an *engagement signal* per stakeholder — the observable behaviour that says the relationship is healthy or drifting: response time on reviews, attendance at the steering call, a tone shift in written feedback. Two missed signals in a row is the early warning; waiting for the escalation is too late.
+Stakeholder work is a core daily activity, not a soft skill the manager happens to have. Three habits keep it honest at L3.
+
+First, **map stakeholders by *interest × influence*, not by org chart**. A high-influence, low-interest VP needs a different cadence than a high-interest, low-influence product owner — the same title can sit in two different quadrants. The grid implies four postures: manage the high-interest, high-influence quadrant closely; keep the high-influence, low-interest quadrant satisfied; keep the high-interest, low-influence quadrant informed; and monitor the rest.
+
+Second, **name a *key concern* per stakeholder** — the specific thing that would make this person block or escalate ("a regulator audit in Q3 with no evidence of test coverage", not "quality").
+
+Third, **name an *engagement signal* per stakeholder** — the observable behaviour that says the relationship is healthy or drifting: response time on reviews, attendance at the steering call, a tone shift in written feedback. Two missed signals in a row is the early warning; waiting for the escalation is too late.
 
 The communication plan is the output of that map — one weekly email to everyone means the map was skipped. Stakeholder failure usually starts upstream: when a stakeholder hears about a scope change from someone other than the manager, the trust cracks. Information that belongs in the stakeholder loop has to reach the manager early enough to manage it.
 
@@ -98,23 +108,28 @@ AI now assists every recurring delivery deliverable that has a template. What it
 | RFP drafting, proposal-section writing                         | Hiring, team composition, [AI Champion](../000-glossary.md#ai-champion) designation |
 | Anomaly detection in delivery and product metrics              | What a metric anomaly means for the client relationship                             |
 
-The right-hand column is not where AI is blocked — it is where the manager owns the outcome and signs the call. AI drafts options, surfaces precedent, and summarises context on every item there; the decision still travels through the human, because the failure mode of getting one wrong is real harm to a person, a client, or a regulatory obligation. *"The agent recommended it"* is not a defence that survives a review. And as agents take on more of the left-column sub-tasks, the fuel they run on is the rest of the team's specifications, acceptance criteria, and context documents: vague inputs produce unreliable output that needs human rework; clear, version-controlled context produces output the next agent can build on instead of redo.
+The right-hand column is not where AI is blocked — it is where the manager owns the outcome and signs the call. AI drafts options, surfaces precedent, and summarises context on every item there; the decision still travels through the human, because the failure mode of getting one wrong is real harm to a person, a client, or a regulatory obligation. *"The agent recommended it"* is not a defence that survives a review. And as agents take on more of the left-column sub-tasks, they run on the rest of the team's specifications, acceptance criteria, and context documents. Vague inputs produce unreliable output that needs human rework; clear, version-controlled context produces output the next agent can build on instead of redo.
 
 ##### Block 5 — How the team is graded
 
-Two models sit behind every maturity claim. The first is *what* gets scored: the four dimensions of the [AI-SDLC Maturity Framework](https://leap.epam.com/sp/ai-maturity-program/framework), each rated L1–L3. The L1→L3 bands below — including the >80% daily-active-usage threshold — are the framework's, not numbers invented here. A maturity score is a *profile* across the four, scored at team level — not one number — and it is only honest when the artefacts behind each dimension exist.
+Two models sit behind every maturity claim. The first is *what* gets scored: the five dimensions of the [AI-SDLC Maturity Framework](https://leap.epam.com/sp/ai-maturity-program/framework), each rated L1–L3. The scale runs **L1 (At Risk) → L2 (Baseline) → L3 (Frontier)**; a phase or team not using AI at all sits at **L0**, below the ladder. The bands in the table below — including the >70% daily-active-usage threshold at L2 and >80% at L3 — are the framework's, not numbers invented here. A maturity score is a *profile* across the five dimensions, scored at team level, not a single number — and it is only honest when the artefacts behind each dimension exist. At L3 the framework adds two more dimensions, Novel Tools and AI Costs, so an L3 profile spans seven.
 
-| Dimension | What it measures | L1 → L3 |
-| --- | --- | --- |
-| **AI Capabilities** | how far AI runs the work | assisted → augmented → agentic |
-| **Reusability** | whether assets compound | siloed → shared → codified (version-controlled) |
-| **Performance Tracking** | whether adoption is measured | none → defined metrics → metrics read in combination |
-| **Daily Active Usage (DAU)** | how routine AI use is | occasional → most days → >80% and cross-checked |
+| Dimension | What it measures | L1 (At Risk) | L2 (Baseline) | L3 (Frontier) |
+| --- | --- | --- | --- | --- |
+| **AI Capabilities** | how far AI runs the work | assisted (deliverables made with AI help, results vary) | augmented (>50% of core-role deliverables made and verified with AI) | agentic (agents handle sub-tasks; new ways of working) |
+| **Reusability** | whether assets compound | siloed (local prompts and scripts used by individuals) | shared (prompts, rules, context, custom agents reused; onboarding materials updated) | codified (rules and custom agents maintained as code; automated improvement loops) |
+| **AI Champions** | who drives adoption on the team | sporadic (enthusiasts acting without a mandate) | designated (at least one champion per team) | embedded (all core roles represented; a champions network) |
+| **Performance Tracking** | whether adoption is measured | partial (anecdotal evidence, no standard metrics) | tracked (productivity metrics defined and measured consistently) | governed (AI cost tracked; reviews drive optimisations to output per total cost) |
+| **Daily Active Usage (DAU)** | how routine AI use is | low (occasional use) | majority (>70% DAU) | prevalent (>80% DAU) |
+
+Most projects should aim for L2. An assessment is not required at L1, but is required at L2 and L3 — the level a team claims has to be scored against the rubric with the artefacts behind it.
 
 The second model is *who* drives the change. Adoption needs three named roles, and it stalls when any one is missing:
 - **Enthusiast** — the [AI Champion](../000-glossary.md#ai-champion) who pilots tools and builds reusable assets; missing, and good practice never spreads past the person who found it.
 - **Manager** — the DM/PM who runs adoption as measured delivery; missing, and adoption is a side project no one is accountable for.
 - **Executive Sponsor** — the executive or client sponsor with written authority to unblock policy or budget; missing, and the first policy question stalls the team because no one can change the rule.
+
+![AI adoption as a hub needing three named roles, stalling if any one is missing — the Enthusiast/AI Champion who pilots tools and builds reusable assets, the Manager/DM-PM who runs adoption as measured delivery, and the Executive Sponsor with written authority to unblock policy or budget](diagrams/three-change-roles.svg)
 
 ##### Block 6 — The two-way contract
 
@@ -125,6 +140,8 @@ L3 delivery runs both ways. The manager owes the team a maturity roadmap with na
 - **Documented decisions** — a [Decision Memory](../000-glossary.md#decision-memory) entry with alternatives and rationale, not "we agreed in a chat"; a scope choice cannot be defended to a sceptical stakeholder from a private conversation.
 - **Honest maturity self-reports with evidence** — the framework's dimensions can only be scored if the artefacts exist; the work is the evidence.
 - **Retros that produce artefacts** — a retro that ends with no written output does not compound; a bi-weekly cadence × ≥1 artefact is 26 reusable artefacts a year.
+
+![The two-way L3 delivery contract — what the manager owes the team (a maturity roadmap with named owners, adoption metrics with defined denominators, AI cost in the dashboard, clear escalation paths, a named executive sponsor) and what every role gives back each sprint (version-controlled carry-forwards, clear acceptance criteria, documented decisions, honest maturity evidence, artefact-producing retros)](diagrams/two-way-contract.svg)
 
 A manager cannot honestly claim L2 if no artefacts exist; a team that produces them makes the claim defensible. The contract is concrete per role:
 
@@ -156,3 +173,5 @@ By the end of Wide Theory you can:
 2. Describe the DM/PM's recurring activities and why they run every sprint rather than at project milestones.
 3. Identify the five things every role's work owes the delivery system (carry-forwards, clear acceptance criteria, documented decisions, honest maturity evidence, artefact-producing retros).
 4. Tell a measured L3 commitment from an asserted one, and name what a sceptical reviewer would attack first.
+
+![Wide Theory recap card — the mental model that a delivery commitment is only as strong as its evidence, with Direction, Economics, and Conditions measured not asserted at L3, above the six Key Messages of the section](diagrams/wide-theory-recap.svg)

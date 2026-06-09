@@ -2,7 +2,7 @@
   <rect width="960" height="250" fill="#fafafa" rx="8"/>
 
   <!-- Title -->
-  <text x="480" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The classic EPAM delivery project — seven phases</text>
+  <text x="480" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The seven delivery phases</text>
 
   <!-- Scope brackets -->
   <text x="346" y="52" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Taught at L3 — discovery → handoff (Phases 1–5)</text>

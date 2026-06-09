@@ -1,10 +1,10 @@
 ### 1.1 — Wide Theory
 
-AI now does the *drafting* in QA, and work that took a team a week takes an afternoon: from a spec you got Monday morning, by Wednesday you can have a risk-ranked plan, ~20 categorised test cases, 15 records of realistic data, an executed defect log, a root-cause analysis with a guard test, and a one-page report.
+This section is QA literacy for every role — what to ask, and what to own, now that AI does the drafting. AI has turned a week of quality work into an afternoon: hand it a spec on Monday and by Wednesday you can have a risk-ranked plan, ~20 categorised test cases, 15 records of realistic data, an executed defect log, a root-cause analysis with a guard test, and a one-page report.
 
-What AI does **not** do is make the three calls that decide quality: **what is in scope, how bad a defect is, and whether it ships.** Those stay with a human. That is what makes this *editing* work, not typing work.
+What AI does **not** do is make the three calls that decide quality: **what is in scope, how bad a defect is, and whether it ships.** Those stay with a human — which is what makes this *editing* work, not typing work.
 
-You may never run a test yourself. But your team ships features you have to spec, build, deploy, sell, or defend in an incident review. This module gives every role the vocabulary and the questions to do that without taking QA's word for everything.
+You may never run a test yourself. But your team ships features you have to spec, build, deploy, sell, or defend in an incident review, and this section gives every role the vocabulary and the questions to do that without taking QA's word for everything.
 
 One question runs through all of it:
 
@@ -24,7 +24,7 @@ There are two ways a team ships a feature.
 
 The difference is not talent. It is whether anyone on the team can say what "good" looks like and show that the feature met it.
 
-What **L3** changes is *speed*; the *judgement* still belongs to a human. (When the feature under test is *itself* an AI feature — a chatbot, a "summarise this" button — testing it needs disciplines beyond this chapter: the Deep path, Block 10.)
+**L3** changes the *speed*, not the *judgement* — that still belongs to a human. (When the feature under test is *itself* an AI feature — a chatbot, a "summarise this" button — testing it needs disciplines beyond this chapter: the Deep path, Block 10.)
 
 ---
 
@@ -40,7 +40,7 @@ Each term is defined in full in the course [glossary](../000-glossary.md).
 | **Smoke / regression / critical-path / edge** | Four test buckets. Smoke = "does it load?"; regression = "did anything we shipped before break?"; critical-path = "do the flows we can't ship broken still work?"; edge = "uncommon but consequential cases." |
 | **Severity vs priority** | Severity = how bad the bug is when it hits. Priority = how soon you fix it. Not the same — a homepage typo is low severity, sometimes top priority. |
 | **RCA** (root cause analysis) | Tracing a defect back to the *condition* that triggered it, not the symptom the user saw. |
-| **Guard test** | A test written from the root-cause *condition* (not only the failing input) so the bug can't return through a neighbouring case. |
+| **Guard test** (a.k.a. regression test for a defect, bug-driven test) | A test written from the root-cause *condition* (not only the failing input) and parameterised over its variations, so the bug can't return through a neighbouring case. |
 | **Traceability** | A bi-directional link from a requirement → the test cases that prove it → the defects they surfaced → the production signals that followed. |
 | **Anomaly detection** | Alerting when a metric crosses a numeric threshold or strays far from its historical baseline — error rate, latency, conversion. |
 | **Test data** | The records a test runs against — realistic, varied across the dimensions that matter, and PII-safe. |
@@ -51,7 +51,7 @@ Each term is defined in full in the course [glossary](../000-glossary.md).
 
 Build cross-role literacy in AI-assisted quality work. By the end you can read a one-page test plan and challenge what it leaves out, log a defect a QA partner can reproduce without ten Slack messages, tell a root cause from a symptom, and read a test report well enough to weigh it against your own release decision.
 
-**The superpower this chapter sets up.** After Wide, you can take a feature spec on Monday morning and have a risk-ranked test plan, ~20 categorised cases, 15 records of realistic data, an executed defect log, an RCA plus guard test, and a one-page report by Wednesday — work that used to take a team-week. The point is not to turn you into a tester. The point is how AI rewrites what QA looks like on a Tuesday — and what stays with you (scope, severity, the release call) because no model can decide it for you.
+**The superpower this chapter sets up.** After Wide, you can take a feature spec on Monday morning and produce that full Monday-to-Wednesday quality package — the six artefacts laid out at the top of this section — work that used to take a team-week. The point is not to turn you into a tester. The point is how AI rewrites what QA looks like on a Tuesday, and what stays with you — scope, severity, the release call — because no model can decide it for you.
 
 #### Time
 
@@ -71,15 +71,15 @@ Modules 010, 020, 100, 200, 300, 400, and 500 completed. Useful upstream artefac
 
 > **AI is the fast first-drafter; you are the editor with domain context. A team that cannot say what "good" looks like ships on a vibe — fast, and at scale.**
 
-AI now drafts the plan, the cases, the data, the defect, the clusters, and the report — in minutes, not days. What it cannot do is make the three calls that decide quality: what is in scope, how bad a defect is, and whether it ships. Those stay with a human, which is what makes this editing work, not typing work.
+AI now drafts the plan, the cases, the data, the defect, the clusters, and the report in minutes, not days. The three calls it cannot make — what is in scope, how bad a defect is, and whether it ships — stay with a human. That is what makes this editing work, not typing.
 
 > **EPAM anchor.** Run the drafting work in this section on the approved GenAI stack — **EPAM DIAL** (the EPAM-provisioned multi-model gateway, with Claude, GPT, and Gemini behind one endpoint) or **CodeMie** (`codemie-claude`). The test plan, the cases, and the report are shared delivery artefacts the EPAM GenAI policy expects to be versioned with the work — not private notes in someone's inbox.
 
-The ten topics walk one feature through the test cycle and past release. The first eight take it from plan to report; the ninth is what happens after you ship; the tenth points to where testing goes further when the feature is itself an AI feature.
+The ten topics walk one feature through the test cycle and past release. The first eight take it from plan to report; the ninth is what happens after you ship; the tenth covers what changes when the feature is itself an AI feature.
 
 - **Risk-based test strategy** — the one-page plan: in scope, out of scope, top-three risks, entry/exit criteria.
 - **Requirements validation and acceptance criteria** — ACs that name observable behaviour, not a wish; the Definition of Ready.
-- **Test cases** — five human seeds, AI-expanded into a categorised, tagged suite with a hard floor of five negatives.
+- **Test cases** — five human seeds (base test scenarios), AI-expanded into a categorised, tagged suite with a hard floor of five negatives.
 - **Test data** — realistic, varied, PII-safe records that change on every axis, not only the ID.
 - **Execution** — AI-browser-driven runs, and the five families every "it's all green" claim hides.
 - **Defects you can reproduce** — the six-field report and the three-step reproduction that turns a story into a defect.
@@ -100,6 +100,7 @@ The ten topics walk one feature through the test cycle and past release. The fir
 - Acceptance criteria name observable behaviour and outcome, never a vibe and never only an exact string. *"Checkout works"* cannot be tested; *"the order is created with the paid total and inventory decrements once"* can.
 - Five human seeds beat fifty AI cases. You write the seeds; AI expands them to ~20 categorised cases in fifteen minutes; then you force at least five negatives — or the suite only proves the feature works on the inputs that were never going to break it.
 - Test data that is realistic in one dimension and identical in every other passes the tests the real world fails. Vary locale, persona, and order shape, not only the ID.
+- An AI browser agent runs the suite and hands back a step trace — but read the *trace*, not the "passed" summary, and remember that "all green" hides which of the five test families (UI, API, Data, Integration, non-functional) actually ran.
 - A defect you cannot reproduce in three steps is a story — and no engineer can write the failing test from it. AI turns the two-paragraph rant into the six-field entry in seconds; severity and priority stay your call.
 - Root cause names the *condition*, not the symptom. *"It is sometimes slow"* is an excuse; *"the payment call carried no idempotency key"* is a cause — and the guard test built from the condition stops the bug returning through a neighbour.
 - "More testing" is not a backlog item. It is an admission that no one has named which test, against which input, would have caught the defect.
@@ -122,9 +123,11 @@ You do not need to memorise these. Each block reintroduces the one it leans on. 
 
 ##### Block 1 — Risk-based test strategy in one page
 
-Hand the spec, the risk register, and last release's defect log to an AI chat and you have a draft one-page test plan in two minutes. Your job is to challenge the scope it picked — which risks it missed, which downstream system it forgot to name as out-of-scope, which entry/exit numbers are too soft — not to author from a blank page. The plan is yours; the typing is not.
+Hand the spec, the risk register, and last release's defect log to an AI chat and you have a draft one-page test plan in two minutes. Your job is to challenge the scope it picked — which risks it missed, which downstream system it forgot to mark out-of-scope, which entry/exit numbers are too soft — not to author from a blank page. The plan is yours; the typing is not.
 
 A useful test plan fits on one page and answers four questions. **What is in scope. What is out of scope** — and why. **The top three risks** if the in-scope work goes wrong. **Entry and exit criteria** — the conditions under which testing starts and ends.
+
+![An annotated anatomy of the one-page test plan: four labelled rows — In scope, Out of scope and why, Top three risks, and Entry and exit criteria — with a callout for what each answers, and a footer noting what does not belong on it (every test case, a Gantt chart, every stakeholder's name).](diagrams/test-plan-one-pager.svg)
 
 For FreshCart's checkout, a one-page plan looks like this:
 
@@ -148,7 +151,7 @@ Notice what the plan does not contain: a list of every test case, a Gantt chart,
 
 ##### Block 2 — Requirements validation and acceptance criteria
 
-Paste thirty user stories into a chat. Ask the model to flag every AC that doesn't name an observable behaviour, and rank them by how much rework they will cause in test. You get a ranked list in under a minute — work that previously meant a forty-minute solo read-through by the QA lead. The list is a starting hypothesis; you read into the top five and confirm.
+Paste thirty user stories into a chat and ask the model to flag every AC that doesn't name an observable behaviour, ranked by how much rework each will cause in test. You get a ranked list in under a minute — work that used to mean a forty-minute solo read-through by the QA lead. The list is a starting hypothesis; you read into the top five and confirm.
 
 A test that runs against an unclear requirement produces an unclear result. Good acceptance criteria name **behaviour and outcome**, not vibes. Compare:
 
@@ -168,9 +171,9 @@ Hand a feature to QA without those three and you get back tests that score the w
 
 ##### Block 3 — Test cases: from seed list to AI-expanded suite
 
-You write five seeds. AI expands each into a happy / edge / negative trio. You ship **~20 categorised, tagged test cases in fifteen minutes — work that took a half-day before.** This is the single biggest day-to-day change in what QA looks like at L3, and it is the centre of gravity for the rest of this section.
+You write five **seeds** — base test scenarios (high-level business flows) you write by hand. AI expands each into a happy / edge / negative trio of full test cases. You ship **~20 categorised, tagged test cases in fifteen minutes — work that took a half-day before.** This is the single biggest day-to-day change in what QA looks like at L3, and it is the centre of gravity for the rest of this section.
 
-The mental model: **AI is the fast first-drafter; you are the editor with domain context.** The model has read more software and more test suites than you ever will. It will produce permutations you would not have written. But it does not know which permutations matter for *this* feature on *this* release with *this* risk profile — that part lives with you.
+The mental model: **AI is the fast first-drafter; you are the editor with domain context.** The model has read more software and more test suites than you ever will, so it produces permutations you would not have written. But it does not know which permutations matter for *this* feature on *this* release with *this* risk profile — that part lives with you.
 
 **The workflow:**
 
@@ -181,6 +184,8 @@ The mental model: **AI is the fast first-drafter; you are the editor with domain
 5. Save the file. Move on.
 
 Around twenty cases, fifteen minutes, one human pass. The same suite written from scratch is a half-day for a senior QA and a day for a junior.
+
+![A two-lane swimlane of the seed-to-suite workflow: the human writes five seeds (two happy, two failures, one edge); the AI expands each into a happy/edge/negative trio tagged by category and priority; the human deletes wrong cases, dedupes, re-tags, forces at least five negatives, and saves — about twenty categorised cases in fifteen minutes.](diagrams/seed-to-suite-flow.svg)
 
 **The failure modes have not gone away — they have moved:**
 
@@ -217,13 +222,15 @@ An AI browser agent drives your test cases through the running app — opening p
 
 **Read the trace; do not trust the summary.** The agent's summary says "passed"; the step output shows the page returned a redirect and the agent stopped before the assertion ran. The trace is the evidence; the summary is a claim. Reading the steps is the new version of watching the screen.
 
-**The five families** (none changed by AI; "everything is green" hides which of them actually ran):
+**The five families** — a memory aid, not a formal taxonomy; in ISTQB terms they mix test *layers* (UI, API, Data), a *level* (Integration), and a *type* (Non-functional). None changed by AI, and "everything is green" hides which of them actually ran:
 
 - **UI** — clicks, layouts, screens; the customer's direct experience.
 - **API** — service contracts, request/response, database side effects.
 - **Data** — the records the system reads and writes.
 - **Integration** — the seams between services.
 - **Non-functional** — performance, accessibility, security.
+
+![The five test families as five cards — UI, API, Data, Integration, and Non-functional — each with its scope, noting that none changed with AI and that "200 UI tests pass" says nothing about whether the API contract changed underneath.](diagrams/five-test-families.svg)
 
 A *"200 UI tests pass"* report tells you nothing about whether the API contract changed underneath.
 
@@ -262,7 +269,9 @@ A bug is the symptom. The root cause is the condition that made the bug possible
 
 When FreshCart double-charges on a retry, the *symptom* is "two charges, one order." The *root cause* is that the payment call carried no idempotency key, so a network retry submitted the charge twice while the order-write deduplicated on order ID and created only one order. The fix is not "add a loading spinner so the customer does not click twice." The fix is an idempotency key on the payment call and a reject on any duplicate key.
 
-The test that proves the fix worked is a **guard test.** It uses the original failing input *plus* three or four variations on the same condition — a different payment method, a slow network, a double-click, a retry after a timeout. If only the original input is in the test suite, the bug will return through one of the variations next sprint. Generate them from the condition: *"Generate 3 guard-test variations that exercise this condition without reusing the original failing input."* Keep the two that actually exercise the condition; discard the two that drift back to the symptom.
+The test that proves the fix worked is a **guard test** (often called a regression test for a defect in standard QA practice). It uses the original failing input *plus* three or four variations on the same condition — a different payment method, a slow network, a double-click, a retry after a timeout. If only the original input is in the test suite, the bug will return through one of the variations next sprint. Generate them from the condition: *"Generate 3 guard-test variations that exercise this condition without reusing the original failing input."* Keep the two that actually exercise the condition; discard the two that drift back to the symptom.
+
+![A vertical flow from symptom to guard test on the FreshCart double-charge: the symptom (two charges, one order) traces to the root cause (no idempotency key on the payment call, so a retry double-submits) — not a loading spinner — then to a guard test of the original input plus three to four variations on the condition, landed in the same PR as the fix.](diagrams/root-cause-to-guard-test.svg)
 
 When a teammate writes a defect's root cause as *"a payment bug"* or *"the network was flaky,"* the RCA is not done. Ask for the *condition* in one sentence: what state of the world made this bug possible? If the answer is "the system is sometimes slow," that is not a condition — that is an excuse. The condition is always more specific.
 
@@ -360,3 +369,5 @@ By the end of this chapter you can:
 - **Name** the three production signal classes — user-reported, system-observed, business-metric — and the two parts of an enforceable alert rule.
 - **Locate** where each role has the most impact in quality work — and why engineers own the CI gate, the automated suite, and the guard test in the codebase.
 - **Recognise** when a feature is an AI feature, and name the five Deep-path disciplines its testing needs beyond the ordinary suite.
+
+![A recap card: a mental-model strip — AI is the fast first-drafter, you are the editor — over eleven numbered takeaway chips (the four-question plan, observable ACs, five seeds plus a negatives floor, varied data, reproducible defects, root-cause guard tests, no "more testing" backlog item, decision-supporting reports, numeric alert rules, engineers owning the CI gate and guard test), noting that AI features add the Deep-path disciplines.](diagrams/qa-wide-recap.svg)

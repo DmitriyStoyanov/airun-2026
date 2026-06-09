@@ -1188,13 +1188,48 @@ The agent can reverse-engineer, refactor, migrate, and produce delta-specs. The 
 
 ---
 
-##### 5.6 — Engineering Testing (~12 min, short)
+##### 5.6 — Engineering Testing (~17 min)
 
-*Two disciplines that distinguish L3 testing from L2 mechanics: generating test data that actually exercises the invariants the system enforces, and generating tests that are genuinely independent of the implementation they verify. Unit, integration, and end-to-end test generation mechanics are covered in Wide Theory — this sub-section is about the two test-quality disciplines that AI-assisted teams most commonly get wrong.*
+*Three disciplines that distinguish L3 testing from L2 mechanics: the test-driven workflow that makes tests a design instrument rather than a retrospective check, generating test data that actually exercises the invariants the system enforces, and generating tests that are genuinely independent of the implementation they verify. Unit, integration, and end-to-end test generation mechanics are covered in Wide Theory — this sub-section is about the three test-quality disciplines that AI-assisted teams most commonly get wrong.*
 
 ---
 
 ###### Intermediate
+
+**Test-Driven Development (TDD).**
+
+Two engineers are given the same spec for a new discount-calculation function. The first engineer opens an agent session, describes the feature, and asks the agent to implement it. The agent produces working code and, in the same session, generates tests that assert the values the implementation returns. Every test passes. The function ships. Three weeks later, an accountant flags that discount stacking is wrong for certain currency locales — a case the spec named but the implementation ignored. The tests never caught it because they were written against the implementation, not against the spec.
+
+The second engineer starts from the spec acceptance criteria. They ask the agent to write failing tests for those criteria before any implementation exists. The agent produces a test file that exercises the discount-stacking case. The tests fail — they are supposed to fail, because there is no implementation yet. The engineer then asks the agent to write the minimum code to make those tests pass. The discount-stacking case fails on the first run, which surfaces the locale issue before it ships.
+
+The difference is the red-green-refactor loop. A test that was never red has never been a genuine claim about behavior — it has only confirmed that the implementation does what the implementation does.
+
+**How AI changes each phase of the loop.**
+
+The three phases of TDD — red, green, refactor — each change character when an agent is involved.
+
+- **Red phase (write the failing test).** The agent can generate a failing test suite from the spec's acceptance criteria faster than a human can type it. Prompt: "You have the spec but no implementation. Write tests for each acceptance criterion. Each test must fail when run against an empty function stub." The engineer reviews the generated tests against the spec before committing them. This review step is the engineer's work — the agent generates fast but it can miss edge cases or interpret ambiguous criteria optimistically.
+- **Green phase (write minimum code to pass).** The agent writes implementation to make the committed tests pass. The constraint is "minimum code" — the agent should not add behavior the tests do not require. Keeping the two steps separated (tests committed first, implementation generated second) enforces this constraint structurally: the agent cannot optimise for a test it has not yet seen.
+- **Refactor phase (clean up, keep green).** The refactor step stays human-directed. The engineer reviews the implementation, identifies structural improvements, and uses the agent to apply them. The test suite is the safety net: if a refactor breaks a test, the loop has caught a regression.
+
+**The discipline in practice.**
+
+1. **Generate tests from the spec in a separate step from implementation.** Do not ask the agent to "write tests and implementation" in one prompt. That collapses the loop.
+2. **Commit the failing tests before starting implementation.** The git history shows that the tests existed before the code — this is verifiable evidence that the red phase happened.
+3. **Check that each test actually fails against an empty stub** before treating it as a valid red test. A test that passes against nothing is asserting nothing.
+4. **Keep the refactor step human-reviewed.** The agent can apply refactoring edits; the engineer approves them against the committed test suite.
+
+**AI failure example — the collapsed loop.**
+
+An engineer asks the agent: "Write tests and implementation for the discount-calculation function." The agent produces both in one response. Every test is green on the first run. The engineer interprets the green suite as validation. It is not — the tests were calibrated to the implementation the agent already had in its context when it wrote them. The red phase never existed. The discount-stacking locale bug is present in the implementation and absent in the tests, because both were generated from the same reasoning context.
+
+The fix is sequencing, not prompting skill. Run test generation and implementation generation as two commands, in order, with a commit between them. The commit is the checkpoint that makes the loop real.
+
+**Bridge to the next two disciplines.**
+
+TDD defines *when* tests get written. Test Data Synthesis (below) defines *what data* those tests should use — the data that actually exercises the invariants rather than just resembling realistic input. Independent Test Generation (Advanced) formalises the context-isolation requirement that TDD implies: the agent that writes the tests must not have access to the implementation.
+
+---
 
 **Test Data Synthesis.**
 

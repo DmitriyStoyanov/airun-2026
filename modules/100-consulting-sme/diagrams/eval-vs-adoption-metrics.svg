@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="760" height="320" fill="#fafafa" rx="8"/>
+  <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Eval-shaped measures value; adoption-shaped measures usage</text>
+
+  <!-- Eval header -->
+  <rect x="20" y="42" width="350" height="34" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="195" y="64" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5f8a">Eval-shaped → value</text>
+
+  <!-- Adoption header -->
+  <rect x="390" y="42" width="350" height="34" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="565" y="64" text-anchor="middle" font-size="13" font-weight="600" fill="#7a4a1e">Adoption-shaped → usage</text>
+
+  <!-- divider -->
+  <line x1="380" y1="42" x2="380" y2="268" stroke="#ccc" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- Eval items -->
+  <text x="36" y="100" font-size="10" fill="#333">▸ Versioned ground truth</text>
+  <text x="36" y="126" font-size="10" fill="#333">▸ Treatment-and-control comparison</text>
+  <text x="36" y="152" font-size="10" fill="#333">▸ Sampled human review</text>
+  <text x="36" y="190" font-size="9" fill="#666">Answers the CFO's: "what does this number mean</text>
+  <text x="36" y="204" font-size="9" fill="#666">for the business?" — the right decisions, the named outcome</text>
+
+  <!-- Adoption items -->
+  <text x="406" y="100" font-size="10" fill="#333">▸ Tokens consumed <tspan fill="#8a1d1d" font-size="9">↑ verbose, not value</tspan></text>
+  <text x="406" y="126" font-size="10" fill="#333">▸ Queries answered</text>
+  <text x="406" y="152" font-size="10" fill="#333">▸ Daily active users <tspan fill="#8a1d1d" font-size="9">↑ ambient, not value</tspan></text>
+  <text x="406" y="178" font-size="10" fill="#333">▸ Satisfaction surveys <tspan fill="#8a1d1d" font-size="9">↑ novelty, not value</tspan></text>
+  <text x="406" y="210" font-size="9" fill="#666">Sanity check — dangerous as a value claim</text>
+
+  <!-- bottom strip -->
+  <rect x="20" y="280" width="720" height="28" fill="#f0f0f0" rx="3"/>
+  <text x="380" y="298" text-anchor="middle" font-size="10" fill="#666">Both go up; only the eval-shaped side justifies investment — define it at discovery, not at launch</text>
+</svg>

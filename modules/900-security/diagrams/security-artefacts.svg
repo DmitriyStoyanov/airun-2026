@@ -1,0 +1,48 @@
+<svg viewBox="0 0 720 306" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="306" fill="#f8f9fa" rx="10"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="720" height="46" rx="10" fill="#1a1a2e"/>
+  <rect x="0" y="34" width="720" height="12" fill="#1a1a2e"/>
+  <text x="360" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">The Three Security Artefacts Every Solution Ships With</text>
+  <text x="360" y="62" text-anchor="middle" font-size="10" fill="#555">Your team produces them; the security team reviews them.</text>
+
+  <!-- Column 1 — Threat Model (blue) -->
+  <rect x="20" y="76" width="220" height="32" rx="5" fill="#1d5f8a"/>
+  <text x="130" y="97" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">1 · Threat Model</text>
+  <rect x="20" y="112" width="220" height="158" rx="5" fill="#eaf4fb" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="34" y="136" font-size="10" fill="#444">A map of the system and the</text>
+  <text x="34" y="150" font-size="10" fill="#444">ways it can be attacked,</text>
+  <text x="34" y="164" font-size="10" fill="#444">drawn early in design.</text>
+  <line x1="34" y1="186" x2="226" y2="186" stroke="#cbe0ef" stroke-width="1"/>
+  <text x="34" y="208" font-size="8.5" font-weight="600" fill="#888" letter-spacing="0.5">ANSWERS</text>
+  <text x="34" y="230" font-size="12" font-weight="700" fill="#1d5f8a">Sets the SCOPE</text>
+  <text x="34" y="248" font-size="9" fill="#888">which data, tools and actions</text>
+
+  <!-- Column 2 — Risk Register (orange) -->
+  <rect x="250" y="76" width="220" height="32" rx="5" fill="#7a4a1e"/>
+  <text x="360" y="97" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">2 · Risk Register</text>
+  <rect x="250" y="112" width="220" height="158" rx="5" fill="#fdf0e8" stroke="#c9956a" stroke-width="1.5"/>
+  <text x="264" y="136" font-size="10" fill="#444">The threats ranked by</text>
+  <text x="264" y="150" font-size="10" fill="#444">likelihood and impact, so you</text>
+  <text x="264" y="164" font-size="10" fill="#444">know which to fix first.</text>
+  <line x1="264" y1="186" x2="456" y2="186" stroke="#f0dcc8" stroke-width="1"/>
+  <text x="264" y="208" font-size="8.5" font-weight="600" fill="#888" letter-spacing="0.5">ANSWERS</text>
+  <text x="264" y="230" font-size="12" font-weight="700" fill="#7a4a1e">Ranks the WORK</text>
+  <text x="264" y="248" font-size="9" fill="#888">requirements to priority order</text>
+
+  <!-- Column 3 — Evidence Pack (green) -->
+  <rect x="480" y="76" width="220" height="32" rx="5" fill="#1e6b2a"/>
+  <text x="590" y="97" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">3 · Evidence Pack</text>
+  <rect x="480" y="112" width="220" height="158" rx="5" fill="#e6f4e9" stroke="#4a9e58" stroke-width="1.5"/>
+  <text x="494" y="136" font-size="10" fill="#444">Proof the top risk has a</text>
+  <text x="494" y="150" font-size="10" fill="#444">control, a named owner, and</text>
+  <text x="494" y="164" font-size="10" fill="#444">a test that confirms it works.</text>
+  <line x1="494" y1="186" x2="686" y2="186" stroke="#cfe8d5" stroke-width="1"/>
+  <text x="494" y="208" font-size="8.5" font-weight="600" fill="#888" letter-spacing="0.5">ANSWERS</text>
+  <text x="494" y="230" font-size="12" font-weight="700" fill="#1e6b2a">Meets ACCEPTANCE</text>
+  <text x="494" y="248" font-size="9" fill="#888">the pass/fail bar before ship</text>
+
+  <!-- Footer -->
+  <text x="360" y="294" text-anchor="middle" font-size="9.5" fill="#888">Produced at design time — not discovered in an incident.</text>
+</svg>

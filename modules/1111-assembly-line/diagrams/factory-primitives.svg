@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="900" height="300" fill="#fafafa" rx="8"/>
+  <text x="450" y="26" font-size="14" font-weight="600" fill="#333" text-anchor="middle">Factory primitives — the shared vocabulary</text>
+
+  <!-- Row 1, Col 1: Skill -->
+  <rect x="20" y="55" width="270" height="110" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="34" y="80" font-size="13" font-weight="600" fill="#1d5f8a">Skill</text>
+  <text x="34" y="102" font-size="11" fill="#333">A reusable playbook that teaches an</text>
+  <text x="34" y="119" font-size="11" fill="#333">agent one workflow, pulled in on demand.</text>
+  <text x="34" y="152" font-size="10" fill="#666">where: .claude/skills/</text>
+
+  <!-- Row 1, Col 2: Subagent -->
+  <rect x="315" y="55" width="270" height="110" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="329" y="80" font-size="13" font-weight="600" fill="#1d5f8a">Subagent</text>
+  <rect x="487" y="69" width="84" height="18" rx="4" fill="#d4edd8" stroke="#1e6b2a"/>
+  <text x="529" y="82" font-size="10" fill="#1e6b2a" text-anchor="middle">your stations</text>
+  <text x="329" y="102" font-size="11" fill="#333">A focused worker dispatched to finish</text>
+  <text x="329" y="119" font-size="11" fill="#333">one task on its own.</text>
+  <text x="329" y="152" font-size="10" fill="#666">where: .claude/agents/</text>
+
+  <!-- Row 1, Col 3: Hook -->
+  <rect x="610" y="55" width="270" height="110" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="624" y="80" font-size="13" font-weight="600" fill="#1d5f8a">Hook</text>
+  <text x="624" y="102" font-size="11" fill="#333">An automatic trigger that fires a shell</text>
+  <text x="624" y="119" font-size="11" fill="#333">command at a lifecycle event.</text>
+  <text x="624" y="152" font-size="10" fill="#666">where: settings.json</text>
+
+  <!-- Row 2, Col 1: Command -->
+  <rect x="20" y="180" width="270" height="110" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="34" y="205" font-size="13" font-weight="600" fill="#1d5f8a">Command</text>
+  <text x="34" y="227" font-size="11" fill="#333">A slash-command shortcut that loads</text>
+  <text x="34" y="244" font-size="11" fill="#333">a pre-written instruction.</text>
+  <text x="34" y="277" font-size="10" fill="#666">where: .claude/commands/</text>
+
+  <!-- Row 2, Col 2: Context File / Guide -->
+  <rect x="315" y="180" width="270" height="110" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="329" y="205" font-size="13" font-weight="600" fill="#1d5f8a">Context File / Guide</text>
+  <text x="329" y="227" font-size="11" fill="#333">A markdown knowledge file the agent</text>
+  <text x="329" y="244" font-size="11" fill="#333">reads before it touches code.</text>
+  <text x="329" y="277" font-size="10" fill="#666">where: .ai-run/guides/</text>
+
+  <!-- Row 2, Col 3: Rule -->
+  <rect x="610" y="180" width="270" height="110" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="624" y="205" font-size="13" font-weight="600" fill="#1d5f8a">Rule</text>
+  <rect x="765" y="194" width="103" height="18" rx="4" fill="#d4edd8" stroke="#1e6b2a"/>
+  <text x="816" y="207" font-size="10" fill="#1e6b2a" text-anchor="middle">your orchestrator</text>
+  <text x="624" y="225" font-size="11" fill="#333">The project file the agent reads first;</text>
+  <text x="624" y="242" font-size="11" fill="#333">routes each task to the right</text>
+  <text x="624" y="259" font-size="11" fill="#333">agent or skill.</text>
+  <text x="624" y="280" font-size="10" fill="#666">where: CLAUDE.md, AGENTS.md</text>
+</svg>

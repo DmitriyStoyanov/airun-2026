@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 432" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="820" height="432" fill="#fafafa" rx="8"/>
+  <text x="410" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Module 100 Wide Theory — recap</text>
+
+  <!-- mental-model strip -->
+  <rect x="20" y="38" width="780" height="48" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="410" y="58" text-anchor="middle" font-size="11" font-weight="600" fill="#55237d">Mental model — discovery is the gateway of the SDLC:</text>
+  <text x="410" y="76" text-anchor="middle" font-size="11" font-weight="600" fill="#55237d">frame it as a reusable asset (brief · context pack · Decision Memory), not a slide deck</text>
+
+  <!-- Row 1 -->
+  <rect x="20" y="98" width="385" height="44" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <circle cx="42" cy="120" r="11" fill="#5b9ec9"/><text x="42" y="124" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">1</text>
+  <text x="62" y="124" font-size="9" fill="#1d5f8a">Bad discovery entry → no downstream AI excellence saves it</text>
+  <rect x="415" y="98" width="385" height="44" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <circle cx="437" cy="120" r="11" fill="#5b9ec9"/><text x="437" y="124" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">2</text>
+  <text x="457" y="124" font-size="9" fill="#1d5f8a">Humans choose problems; AI helps explore them</text>
+
+  <!-- Row 2 -->
+  <rect x="20" y="150" width="385" height="44" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <circle cx="42" cy="172" r="11" fill="#5b9ec9"/><text x="42" y="176" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">3</text>
+  <text x="62" y="176" font-size="9" fill="#1d5f8a">Codify domain knowledge into reusable context, don't gatekeep</text>
+  <rect x="415" y="150" width="385" height="44" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <circle cx="437" cy="172" r="11" fill="#5b9ec9"/><text x="437" y="176" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">4</text>
+  <text x="457" y="176" font-size="9" fill="#1d5f8a">Continuous Discovery — backlog kept alive by production signal</text>
+
+  <!-- Row 3 -->
+  <rect x="20" y="202" width="385" height="44" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <circle cx="42" cy="224" r="11" fill="#5b9ec9"/><text x="42" y="228" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">5</text>
+  <text x="62" y="228" font-size="9" fill="#1d5f8a">Four risk gates separate a real opportunity from a mirage</text>
+  <rect x="415" y="202" width="385" height="44" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <circle cx="437" cy="224" r="11" fill="#5b9ec9"/><text x="437" y="228" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">6</text>
+  <text x="457" y="228" font-size="9" fill="#1d5f8a">Consensus is a Decision Memory entry, not a meeting summary</text>
+
+  <!-- Row 4 -->
+  <rect x="20" y="254" width="385" height="44" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <circle cx="42" cy="276" r="11" fill="#5b9ec9"/><text x="42" y="280" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">7</text>
+  <text x="62" y="280" font-size="9" fill="#1d5f8a">Worth nothing until a repo artefact a named stage consumes</text>
+  <rect x="415" y="254" width="385" height="44" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <circle cx="437" cy="276" r="11" fill="#5b9ec9"/><text x="437" y="280" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">8</text>
+  <text x="457" y="280" font-size="9" fill="#1d5f8a">Eval-shaped = value; adoption-shaped = usage. Both rise</text>
+
+  <!-- Row 5 -->
+  <rect x="20" y="306" width="385" height="44" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <circle cx="42" cy="328" r="11" fill="#5b9ec9"/><text x="42" y="332" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">9</text>
+  <text x="62" y="332" font-size="9" fill="#1d5f8a">Vertical + horizontal SMEs see different failure modes</text>
+  <rect x="415" y="306" width="385" height="44" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <circle cx="437" cy="328" r="11" fill="#5b9ec9"/><text x="437" y="332" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">10</text>
+  <text x="459" y="332" font-size="9" fill="#1d5f8a">Responsible AI is a discovery-stage concern, not a cleanup</text>
+
+  <!-- Row 6 -->
+  <rect x="20" y="358" width="385" height="44" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <circle cx="42" cy="380" r="11" fill="#5b9ec9"/><text x="42" y="384" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">11</text>
+  <text x="62" y="384" font-size="9" fill="#1d5f8a">Commodity vs novel — build novel, consume commodity</text>
+  <rect x="415" y="358" width="385" height="44" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <circle cx="437" cy="380" r="11" fill="#5b9ec9"/><text x="437" y="384" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">12</text>
+  <text x="459" y="384" font-size="9" fill="#1d5f8a">A weak brief has tells any role can spot — then push back</text>
+
+  <text x="410" y="422" text-anchor="middle" font-size="10" fill="#888">Wide path, all roles — name the contribution, tell good discovery from bad, work with consultants and SMEs</text>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="system-ui,sans-serif" font-size="12">
+  <defs>
+    <marker id="agent-skills-mcp--arrow" viewBox="0 0 8 6" refX="8" refY="3"
+            markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+
+  <rect width="760" height="380" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="380" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Skills and MCP: what each gives a coding agent</text>
+
+  <!-- Left panel — Skill (what to do) -->
+  <rect x="40" y="46" width="326" height="120" rx="4" fill="#ede0f5" stroke="#8b5db8" stroke-width="1.5"/>
+  <text x="203" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="#55237d">A SKILL — what to do</text>
+  <text x="58" y="98" font-size="11" fill="#333">A packaged procedure the agent</text>
+  <text x="58" y="115" font-size="11" fill="#333">follows on demand.</text>
+  <text x="58" y="140" font-size="11" fill="#333">Define once, invoke by name</text>
+  <text x="58" y="157" font-size="10" fill="#666">(slash / custom command, workflow)</text>
+
+  <!-- Right panel — MCP server (something live to act on) -->
+  <rect x="394" y="46" width="326" height="120" rx="4" fill="#f5e6d3" stroke="#c9956a" stroke-width="1.5"/>
+  <text x="557" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#7a4a1e">AN MCP SERVER — something live to act on</text>
+  <text x="412" y="98" font-size="11" fill="#333">Connects the agent to a real system,</text>
+  <text x="412" y="115" font-size="11" fill="#333">so it reads current data, not a paste.</text>
+  <rect x="408" y="132" width="96" height="26" rx="4" fill="#ffffff" stroke="#c9956a" stroke-width="1"/>
+  <text x="456" y="149" text-anchor="middle" font-size="9.5" fill="#7a4a1e">codebase</text>
+  <rect x="510" y="132" width="96" height="26" rx="4" fill="#ffffff" stroke="#c9956a" stroke-width="1"/>
+  <text x="558" y="149" text-anchor="middle" font-size="9.5" fill="#7a4a1e">dev database</text>
+  <rect x="612" y="132" width="96" height="26" rx="4" fill="#ffffff" stroke="#c9956a" stroke-width="1"/>
+  <text x="660" y="149" text-anchor="middle" font-size="9.5" fill="#7a4a1e">ticket tracker</text>
+
+  <!-- Converging arrows into the agent -->
+  <line x1="203" y1="166" x2="345" y2="198" stroke="#999" stroke-width="1.5" marker-end="url(#agent-skills-mcp--arrow)"/>
+  <line x1="557" y1="166" x2="415" y2="198" stroke="#999" stroke-width="1.5" marker-end="url(#agent-skills-mcp--arrow)"/>
+
+  <!-- Agent -->
+  <rect x="300" y="200" width="160" height="56" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="380" y="226" text-anchor="middle" font-size="13" font-weight="700" fill="#1d5f8a">Coding agent</text>
+  <text x="380" y="245" text-anchor="middle" font-size="9.5" fill="#555">reads both · proposes a fix</text>
+
+  <!-- Arrow agent -> output -->
+  <line x1="380" y1="256" x2="380" y2="286" stroke="#999" stroke-width="1.5" marker-end="url(#agent-skills-mcp--arrow)"/>
+
+  <!-- Output -->
+  <rect x="240" y="288" width="280" height="50" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="380" y="310" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">A fix grounded in current sources</text>
+  <text x="380" y="328" text-anchor="middle" font-size="9.5" fill="#555">no copy-paste · every source current</text>
+
+  <!-- Footer -->
+  <text x="380" y="362" text-anchor="middle" font-size="10.5" fill="#888">Worked example: reads a Jira ticket (tracker MCP) + the code (codebase MCP) → a fix grounded in both.</text>
+</svg>

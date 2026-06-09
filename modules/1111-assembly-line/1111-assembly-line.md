@@ -3,7 +3,7 @@ type: assembly-module
 module_id: 1111
 title: Final Assembly Line
 created: 2026-05-29
-last_reviewed: 2026-06-02
+last_reviewed: 2026-06-08
 status: review
 prerequisites: [010, 020, 030, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000]
 consumes_from: [010, 020, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000]
@@ -31,6 +31,8 @@ The learner journey has three lanes:
 1. **Lane 0 — Golden Reference Run.** Before you build, inspect the complete worked reference run at [`factory-template/examples/meridian-cart-lookup/`](factory-template/examples/meridian-cart-lookup/). It shows all ten stations — Consulting, Product, Design, Architecture, Engineering, Data, Infra/Ops, Security, QA, Management/Delivery — and the evidence pack a reviewer should see.
 2. **Lane 1 — Hand-Wired Factory Run.** Build your local factory from your own specs. Use [`factory-template/STATION_ADAPTER.md`](factory-template/STATION_ADAPTER.md) to adapt a Skill, sub-agent, or plain prompt into the station contract. If you are missing a role spec, copy the matching fallback from [`factory-template/fallback-specs/`](factory-template/fallback-specs/) so all ten station slots exist. Run one feature, one pass per station, no background swarm, no parallel agent army, no enterprise transformation.
 3. **Lane 2 — Existing Factory Evaluation (optional).** After Lane 1, evaluate an existing EPAM factory implementation such as [sdlc-factory](../000-glossary.md#sdlc-factory). Do not migrate the course into it. Map the implementation, adapt one station, compare against the hand-wired run, name risks, and recommend adopt / pilot / defer.
+
+![Timeline of the three learner lanes: Lane 0 inspect the golden reference run, Lane 1 build and run the hand-wired factory (the required core), and the optional Lane 2 evaluate an existing EPAM factory.](diagrams/three-lanes.svg)
 
 **Three ways to run a factory.** Lanes 1 and 2 give you three concrete run paths — the first two are the same custom factory in [`factory-template/`](factory-template/); the third is a ready-made EPAM product you evaluate:
 
@@ -73,6 +75,8 @@ A delivery system is what you get when one feature travels through all of them i
 
 This is the shift the rest of the course has been building toward. Ten faster specialists do not move team velocity — a running line does.
 
+![The ten factory stations in run order — Consulting, Product, Design, Architecture, Engineering, Data, Infra/Ops, Security, QA, Delivery — chained left to right, each arrow a handoff seam.](diagrams/assembly-line-stations.svg)
+
 ### 2 — A System of Agency has seven visible parts
 
 A working line needs more than role prompts. In this module, a **System of Agency** means the layer
@@ -92,6 +96,8 @@ The handoff files are the learning object. You are not building an autonomous de
 are making the work inspectable enough that a team can see which station, handoff, or human gate
 needs hardening next.
 
+![Hub-and-spoke of the System of Agency: a central hub surrounded by its seven visible parts — station registry, handoff graph, context substrate, run protocol, human gates, verification layer, and telemetry/run record — each labelled with the file you can inspect.](diagrams/system-of-agency-parts.svg)
+
 ### 3 — Seams and the honest run
 
 When a line breaks, it rarely breaks inside a station. The consulting agent does not suddenly forget how to write a brief. It breaks at the **seam** — the handoff where one station's output becomes the next station's input.
@@ -100,7 +106,11 @@ A seam is a file moving between two stations. The spec the product agent wrote l
 
 This is why the run you do not stage is the one worth doing. A clean demo — where you quietly hand each station the context the previous one should have carried — proves nothing and hides every seam. A run that stalls because the design agent cannot start without the acceptance criteria the spec never carried tells you exactly which handoff your team hardens first. The honest run is the deliverable. A stall is a finding, not a failure.
 
+![Before-and-after contrast of a staged demo versus an honest run: the staged demo hand-feeds context and reports every seam clean, while the honest run uses saved artefacts only, stalls on missing context, and names the handoff to harden first.](diagrams/honest-vs-staged-run.svg)
+
 You mark each seam as you read it — **clean**, **under-supply** (the upstream file missed something the downstream needed), **over-supply** (it dumped more than the downstream could use), **missing** (no station owns the handoff), or **routing** (the work went to the wrong station).
+
+![The five seam marks used to grade each handoff — clean (good) versus the four break types under-supply, over-supply, missing, and routing — each with its one-line meaning.](diagrams/seam-marks.svg)
 
 ### 4 — Human gates
 
@@ -110,12 +120,16 @@ A **human gate** is a point where the line pauses and you decide — cut this fr
 
 AI does not decide everything. The line carries the work and surfaces the decision; you make the call, and you notice when the line forgot to ask.
 
+![Split showing what the line does versus what the human decides at the gates: the line carries work and surfaces decisions, while the human cuts scope, accepts risk, and clarifies ambiguity; a gate that should fire but doesn't is itself a finding.](diagrams/human-gates-split.svg)
+
 **📌 Recap.**
 
 - **The line is the product** — ten role-agents become a delivery system only when one feature runs through all of them end to end.
 - **The system has seven inspectable parts** — registry, graph, context, protocol, gates, verification, telemetry.
 - **Seams break first** — the value of a run is the handoffs it exposes, not the artefacts it produces; the honest run beats the clean demo.
 - **Human gates stay yours** — name where the line should have paused for a decision and didn't.
+
+![Recap card for the Theory: the mental model that an AI Factory is the delivery line, not the toolbox, with the four key takeaways — the line is the product, seven inspectable parts, seams break first, and human gates stay yours.](diagrams/assembly-line-recap.svg)
 
 ---
 

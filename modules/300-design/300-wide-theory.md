@@ -1,11 +1,11 @@
 ### 1.1 — Wide Theory (~45 min)
 
-> 🎓 **Before you start — managerial on-ramp.*** In a managerial role with beginner-level AI experience? [The EPAM AI RUN — Gen AI Introduction for AMs & BDMs course](https://kb.epam.com/pages/viewpage.action?pageId=2812808369&spaceKey=EPMGPT&title=Curriculum%2BAI%2BRUN%2BGen%2BAI%2BIntroduction%2Bfor%2BAMs%2BBDMs) is the recommended on-ramp: practical GenAI katas for non-technical specialists, a short overview of EPAM GenAI services, and an introduction to vibe coding with Lovable and Claude Code. You could take this learn course as additional study.
+> 🎓 **Before you start — managerial on-ramp.** In a managerial role with beginner-level AI experience? [The EPAM AI RUN — Gen AI Introduction for AMs & BDMs course](https://kb.epam.com/pages/viewpage.action?pageId=2812808369&spaceKey=EPMGPT&title=Curriculum%2BAI%2BRUN%2BGen%2BAI%2BIntroduction%2Bfor%2BAMs%2BBDMs) is the recommended on-ramp: practical GenAI katas for non-technical specialists, a short overview of EPAM GenAI services, and an introduction to vibe coding with Lovable and Claude Code. You could take this learn course as additional study.
 ---
 
 #### Why This Matters for You
 
-On an AI-native team, the **designer** owns the experience surface: the user's journey, the screens, the words on them, and — when no designer is in the room — the machine-readable brief an AI coding agent builds from. This section is for everyone who works *with* a designer (engineering, product, QA, delivery), or who stands in when there isn't one.
+This section gives every non-designer a working picture of the designer's job and where AI changes it in 2026 — so you can brief one well, read their handoff, and estimate the build. On an AI-native team the **designer** owns the experience surface: the user's journey, the screens, the words on them, and — when no designer is in the room — the machine-readable brief an AI coding agent builds from. It's written for anyone who works *with* a designer (engineering, product, QA, delivery), or who stands in when there isn't one.
 
 **The one idea to keep:** *the designer architects intent; the AI executes it.* What ships is only as good as the context handed in — not the tool used.
 
@@ -30,7 +30,7 @@ All non-designers on an AI-native project team.
 
 #### Prerequisites
 
-Modules 010, 020, 100, 200. Have on hand: the framed product and requirements artefacts from PROD/BA (Module 200). No design craft required.
+The Onboarding, AI-Native SDLC Fundamentals, Consulting & SME, and Product Management & BA modules. Have on hand: the framed product and requirements artefacts from Product Management & BA. No design craft required.
 
 ---
 
@@ -40,7 +40,7 @@ Modules 010, 020, 100, 200. Have on hand: the framed product and requirements ar
 
 The concepts a non-specialist needs to cover a design gap with AI, defined in the next section:
 
-- **Jobs-To-Be-Done (JTBD)** — the real job a user hires the product to do.
+- [**Jobs-To-Be-Done (JTBD)**](../000-glossary.md#jobs-to-be-done) — the real job a user hires the product to do.
 - **Journey map** — the user's steps, each tagged with an emotion, to find the worst moment.
 - **Heuristic evaluation** — a structured UI check against Nielsen's 10 usability heuristics.
 - **Workshop facilitation** — a session that closes one named decision.
@@ -107,6 +107,8 @@ Before any AI feature is designed, two independent gates must pass: (1) *AI in t
 
 At L3 the handoff is machine-readable: a [`CONTEXT.md`](../000-glossary.md#contextmd) (feature in one sentence, audience, technical environment, hard constraints, out-of-scope) and a [`SPEC.md`](../000-glossary.md#specmd) (components, states, design tokens, acceptance criteria) that an AI coding agent (Cursor, Claude Code) reads without follow-up questions. **Your part:** supply the inputs (business goal, regulatory constraints, brand boundaries, data availability) and read the outputs well enough to estimate the build.
 
+![Agent-ready handoff pack — CONTEXT.md plus SPEC.md plus tokens an AI agent builds from](diagrams/handoff-pack-anatomy.svg)
+
 ##### Block 9 — When to escalate to a designer
 
 Brand judgment, accessibility from lived experience, ethical trade-offs, controversial UX patterns, strategic information architecture, sensitive copy, and saying no to an AI feature stay human-owned. Anything touching visual language, design-system governance, or the production SPEC.md should involve a specialist before shipping.
@@ -117,7 +119,7 @@ Brand judgment, accessibility from lived experience, ethical trade-offs, controv
 
 Before the tables, four things to keep in mind:
 
-- **L3 here = AI accelerating the design *process*.** It speeds the designer's work; it isn't necessarily part of the product. (When AI ships *inside* the product, that's the trust / human-in-the-loop surface the Deep path covers.)
+- **L3 here = AI accelerating the design *process*.** It speeds the designer's work; it isn't necessarily part of the product. (When AI ships *inside* the product, that's the trust / [human-in-the-loop](../000-glossary.md#human-in-the-loop-hitl) surface the Deep path covers.)
 - **AI moves augment the full design craft, they don't replace it.** User research, interaction, visual, content and service design, accessibility, and design systems remain the foundation. The tables show only the AI-accelerated slice.
 - **Phases 1–5 are taught at L3 (discovery → handoff). Phases 6–7 are recognition-only** — you should spot the work, not perform it. The Wide kata series ([§3.1](300-wide-katas.md)) practises the full discovery→delivery arc; these tables show where the AI-specific moves slot in.
 - **Maturity levels.** L1 = before bootcamp; L3 = after. In between, **L2 → L3 is the key shift:** at L2, *AI drafts and the human polishes* (shared prompt templates, AI-generated first drafts). At L3, *AI proposes and the human approves* (an agent opens the artefact as a pull request with automated checks; the designer reviews the reasoning and merges). Every phase runs this same shift.
@@ -142,9 +144,11 @@ AI-specific moves a designer adds on top of core craft. Each is defined once her
 | **Agent-Ready Handoff** | Hand off a machine-readable CONTEXT.md + SPEC.md + tokens an agent builds from without follow-up — not a Figma link. | DESIGN & DEVELOP |
 | **Agent-Driven Design** | Direct an agent against your Figma library and Storybook to produce production-connected code ("Day 2"). | DESIGN & DEVELOP |
 
-The biggest shift across the arc is **Day 1 → Day 2**: Day 1 is fast greenfield generation (Figma Make / Lovable / v0); Day 2 is the production-connected loop where an agent composes from the real design system. Phases 6–7 mostly reuse earlier moves.
+The biggest shift across the arc is **Day 1 → Day 2**: [Day 1](../000-glossary.md#day-1-design) is fast greenfield generation (Figma Make / Lovable / v0); [Day 2](../000-glossary.md#day-2-design) is the production-connected loop where an agent composes from the real design system. Phases 6–7 mostly reuse earlier moves.
 
 **Directional speed-up by phase** (only if the audit step is enforced — skip it and the gains return as rework): FRAME ≈ 50% · INVESTIGATE ≈ 60% · ENVISION ≈ 70% (highest, but Day-1 output audits slowly) · ANALYZE & DEFINE ≈ 50% · DESIGN & DEVELOP ≈ 60% · LAUNCH & SCALE ≈ 40% · OPERATE & OPTIMISE ≈ 60%. Use these to sanity-check effort, not as a contract.
+
+![Directional AI speed-up by delivery phase — only if the audit step is enforced](diagrams/phase-speedup-bars.svg)
 
 ###### Cross-cutting (all phases)
 
@@ -304,3 +308,5 @@ After this section you can:
 - **Spot** at least three design anti-patterns from your seat — e.g. a Figma-only handoff, hallucinated component names, an AI feature with no error states.
 - **Brief** a designer with what they need before work starts: business goal + metric, regulatory frame, brand boundaries, data availability.
 - **Read** a handoff pack (CONTEXT.md + SPEC.md + tokens) well enough to judge whether it's complete and estimate the build to first order.
+
+![Wide theory recap — the one mental model plus eight key messages](diagrams/key-messages-recap.svg)

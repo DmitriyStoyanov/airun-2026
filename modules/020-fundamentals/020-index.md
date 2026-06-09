@@ -3,7 +3,7 @@ type: foundation-module
 module_id: "020"
 title: AI-Native SDLC Fundamentals
 created: 2026-06-01
-last_reviewed: 2026-06-01
+last_reviewed: 2026-06-05
 status: draft
 prerequisites: ["010"]
 consumes_from: ["010"]

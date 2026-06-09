@@ -3,7 +3,7 @@ type: role-module
 module_id: 600
 title: Quality
 created: 2026-05-27
-last_reviewed: 2026-06-01
+last_reviewed: 2026-06-08
 status: review
 role_focus: [functional-qa, test-automation-engineer]
 audience_wide: all

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="760" height="300" fill="#fafafa" rx="8"/>
+  <text x="380" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">What the role runs every sprint — three activities that interlock</text>
+
+  <!-- Col 1: Scope, risk & issue (blue) -->
+  <rect x="20" y="46" width="230" height="190" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5" rx="6"/>
+  <text x="135" y="72" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5f8a">Scope, risk &amp; issue</text>
+  <text x="135" y="91" text-anchor="middle" font-size="10" fill="#1d5f8a">a live risk register</text>
+  <text x="36" y="120" font-size="10" fill="#333">▸ scored probability × impact</text>
+  <text x="36" y="144" font-size="10" fill="#333">▸ updated on a cadence, not</text>
+  <text x="48" y="158" font-size="10" fill="#333">set at kick-off and forgotten</text>
+  <line x1="32" y1="198" x2="238" y2="198" stroke="#5b9ec9" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="135" y="218" text-anchor="middle" font-size="9" fill="#8a1d1d">a wk-8 risk reaching a stakeholder wk 11</text>
+
+  <!-- Col 2: Stakeholder relations (green) -->
+  <rect x="265" y="46" width="230" height="190" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.5" rx="6"/>
+  <text x="380" y="72" text-anchor="middle" font-size="13" font-weight="600" fill="#1e6b2a">Stakeholder relations</text>
+  <text x="380" y="91" text-anchor="middle" font-size="10" fill="#1e6b2a">a communication plan</text>
+  <text x="281" y="120" font-size="10" fill="#333">▸ named cadences, run weekly</text>
+  <text x="281" y="144" font-size="10" fill="#333">▸ not one status email</text>
+  <text x="293" y="158" font-size="10" fill="#333">to everyone</text>
+  <line x1="277" y1="198" x2="483" y2="198" stroke="#4a9e58" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="380" y="218" text-anchor="middle" font-size="9" fill="#8a1d1d">silence read as a healthy relationship</text>
+
+  <!-- Col 3: Delivery execution (purple) -->
+  <rect x="510" y="46" width="230" height="190" fill="#ede0f5" stroke="#8b5db8" stroke-width="1.5" rx="6"/>
+  <text x="625" y="72" text-anchor="middle" font-size="13" font-weight="600" fill="#55237d">Delivery execution</text>
+  <text x="625" y="91" text-anchor="middle" font-size="10" fill="#55237d">the delivery cadence</text>
+  <text x="526" y="122" font-size="10" fill="#333">▸ sprint mgmt, blocker removal</text>
+  <text x="526" y="150" font-size="10" fill="#333">▸ summaries with tracked actions</text>
+  <line x1="522" y1="198" x2="728" y2="198" stroke="#8b5db8" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="625" y="218" text-anchor="middle" font-size="9" fill="#8a1d1d">a blocker idle three days, unworked</text>
+
+  <!-- Interlock footer -->
+  <rect x="20" y="252" width="720" height="32" fill="#f0f0f0" stroke="#ccc" rx="4"/>
+  <text x="380" y="272" text-anchor="middle" font-size="10" fill="#555">All three interlock — a scope change arrives as a stakeholder problem that blocks a sprint; the manager works all three at once.</text>
+</svg>

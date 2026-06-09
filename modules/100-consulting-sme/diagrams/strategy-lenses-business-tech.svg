@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="760" height="340" fill="#fafafa" rx="8"/>
+  <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Two lenses name a real opportunity — use both, flag the missing one</text>
+
+  <!-- Business header -->
+  <rect x="20" y="42" width="350" height="34" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="195" y="64" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5f8a">Business lens — where to play, how to win</text>
+
+  <!-- Technology header -->
+  <rect x="390" y="42" width="350" height="34" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="565" y="64" text-anchor="middle" font-size="13" font-weight="600" fill="#7a4a1e">Technology lens — reachable now, at what cost</text>
+
+  <!-- divider -->
+  <line x1="380" y1="42" x2="380" y2="288" stroke="#ccc" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- Business frames -->
+  <text x="36" y="100" font-size="11" font-weight="600" fill="#1d5f8a">▸ Jobs to be Done (Ulwick)</text>
+  <text x="48" y="116" font-size="9" fill="#666">users fire whatever doesn't do the job</text>
+  <text x="36" y="148" font-size="11" font-weight="600" fill="#1d5f8a">▸ Working Backwards / PR-FAQ (Amazon)</text>
+  <text x="48" y="164" font-size="9" fill="#666">value-hypothesis clarity before any build</text>
+  <text x="36" y="196" font-size="11" font-weight="600" fill="#1d5f8a">▸ Playing to Win (Lafley &amp; Martin)</text>
+  <text x="48" y="212" font-size="9" fill="#666">five-question cascade, run on the use case</text>
+  <text x="36" y="244" font-size="11" font-weight="600" fill="#1d5f8a">▸ Blue Ocean (Kim &amp; Mauborgne)</text>
+  <text x="48" y="260" font-size="9" fill="#666">when AI collapses an attribute's cost</text>
+
+  <!-- Technology frames -->
+  <text x="406" y="100" font-size="11" font-weight="600" fill="#7a4a1e">▸ Technology range</text>
+  <text x="418" y="116" font-size="9" fill="#666">no-AI baseline → … → multi-agent</text>
+  <text x="406" y="148" font-size="11" font-weight="600" fill="#7a4a1e">▸ Build vs buy vs consume</text>
+  <text x="418" y="164" font-size="9" fill="#666">build differentiating, consume commodity</text>
+  <text x="406" y="196" font-size="11" font-weight="600" fill="#7a4a1e">▸ Wardley Mapping — the spine</text>
+  <text x="418" y="212" font-size="9" fill="#666">visibility × evolution of each component</text>
+  <text x="406" y="244" font-size="11" font-weight="600" fill="#7a4a1e">▸ Cost trajectory</text>
+  <text x="418" y="260" font-size="9" fill="#666">inference ~10×/yr cheaper since 2023</text>
+
+  <!-- bottom strip -->
+  <rect x="20" y="300" width="720" height="28" fill="#f0f0f0" rx="3"/>
+  <text x="380" y="318" text-anchor="middle" font-size="10" fill="#666">One lens alone is the most common shallow brief — vertical SMEs lean business, horizontal lean technology</text>
+</svg>

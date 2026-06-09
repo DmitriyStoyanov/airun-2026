@@ -3,7 +3,7 @@ type: role-module
 module_id: 1000
 title: Delivery & Project Management
 created: 2026-05-28
-last_reviewed: 2026-06-01
+last_reviewed: 2026-06-08
 status: review
 role_focus: [delivery-manager, project-manager]
 audience_wide: all
@@ -14,10 +14,10 @@ carries_forward_to: [1111]
 wide_theory_minutes: 45
 wide_katas_minutes: 120
 final_kata_minutes: 60
-deep_theory_minutes: 180
+deep_theory_minutes: 105
 deep_katas_minutes: 210
 total_minutes_wide_only: 225
-total_minutes_with_deep: 615
+total_minutes_with_deep: 540
 tags: [delivery-management, project-management, presales, rfp, proposal, estimation, staffing, governance, risk, rollout, change-management, ai-native-delivery, carry-forward]
 ---
 
@@ -31,7 +31,7 @@ tags: [delivery-management, project-management, presales, rfp, proposal, estimat
 
 **Total time per learner:**
 - *Wide path (all learners):* 45 min Theory + 120 min Katas (8 × 15) + 60 min Final Kata ≈ 3.75h
-- *Deep path (DM/PM specialists):* + ~180 min Theory + ~210 min Katas (7 × 30) ≈ +6.5h (the Final Kata is universal — done once)
+- *Deep path (DM/PM specialists):* + ~105 min Theory + ~210 min Katas (7 × 30) ≈ +5.25h (the Final Kata is universal — done once)
 
 In a real engagement, Delivery & PM bookends the lifecycle: the manager shapes and wins the bid before any other role starts, then carries the commitment and cadence through to rollout. That is why this module sits at the end of the course — it owns the frame the whole team delivers inside. You work the front of that arc: turn the carried-forward artefacts into an RFP, then assemble the proposal pack that wins it.
 
@@ -51,7 +51,7 @@ The L2 distinction is "AI drafts the status memo and the estimate"; the **L3 dis
 - [0 — Role Context](#0--role-context)
 - [1 — Theory](#1--theory)
   - [1.1 — Wide Theory](1000-wide-theory.md) (for everyone, ~45 min)
-  - [1.2 — Deep Theory](1000-deep-theory.md) (DM/PM specialists, ~180 min)
+  - [1.2 — Deep Theory](1000-deep-theory.md) (DM/PM specialists, ~105 min)
 - [2 — Materials and Links](1000-materials-links.md)
 - [3 — Practice](#3--practice)
   - [3.1 — Wide Katas](1000-wide-katas.md) — K 10.W.1–8 (~120 min)
@@ -144,11 +144,11 @@ The manager's job restructures from *doing the work* to **specifying the work, r
 
 ### 1.1 — [Wide Theory](1000-wide-theory.md) (~45 min, all learners)
 
-What the DM/PM role does · the three delivery levers (Direction, Economics, Conditions) and the evidence each needs · reading the stakeholder field · where AI helps vs. where humans stay in charge · how the team is graded (the four maturity dimensions and the three change-management roles) · the two-way contract with every role. Opens with a "before you start" recommendation for managers with beginner-level AI experience.
+What the DM/PM role does · the three delivery levers (Direction, Economics, Conditions) and the evidence each needs · reading the stakeholder field · where AI helps vs. where humans stay in charge · how the team is graded (the five maturity dimensions and the three change-management roles) · the two-way contract with every role. Opens with a "before you start" recommendation for managers with beginner-level AI experience.
 
-### 1.2 — [Deep Theory](1000-deep-theory.md) (~180 min, DM/PM specialists)
+### 1.2 — [Deep Theory](1000-deep-theory.md) (~105 min, DM/PM specialists)
 
-For the role-holder who runs the adoption programme the Wide proposal commits to: baselining maturity with evidence · the per-phase operating model with one named owner per AI checkpoint · asset governance with a deprecation kill-switch · enforced quality & risk gates · adoption and outcome telemetry · the Champion network · the 90-day adoption plan at portfolio scale. Layered Intermediate → Advanced → Expert.
+For the role-holder who runs the adoption programme the Wide proposal commits to: baselining maturity with evidence · the per-phase operating model with one named owner per AI checkpoint · asset governance with a deprecation kill-switch · enforced quality & risk gates · adoption and outcome telemetry · tool rollout and new-joiner onboarding that survive team change · the Champion network · the 90-day adoption plan at portfolio scale. Layered Intermediate → Advanced → Expert.
 
 ---
 
@@ -166,7 +166,7 @@ Eight katas, each ~15 min, that chain into one synchronised proposal pack, assem
 
 ### 3.2 — [Deep kata series](1000-deep-katas.md) — K 10.D.1–7 (~210 min, DM/PM specialists)
 
-Seven katas, each ~30 min, that chain into the **90-day adoption plan**: maturity baseline → operating model → asset governance → quality & risk gates → telemetry → Champion network → 90-day plan. *Specialist outcome:* the adoption plan a delivery lead uses to move a team up the L0–L3 ladder.
+Seven katas, each ~30 min, that chain into the **90-day adoption plan**: maturity baseline → operating model → asset governance → quality & risk gates → telemetry → Champion network → 90-day plan. *Specialist outcome:* the adoption plan a delivery lead uses to move a team up the L1–L3 ladder.
 
 ### 3.3 — [Final Kata](1000-final-kata.md) — K 10.3 (~60 min)
 
@@ -178,9 +178,9 @@ Specify the **Delivery PM agent** — a runnable Claude Skill or Claude Code sub
 
 After completing this module you'll hold the artefacts below — the ones the assembly line (Module 1111) and your own delivery work consume downstream.
 
-- **Artefact names:**
+- **Artefact name:**
   - **Proposal Pack** — `07-proposal-pack.md` plus `03-staffing.xlsx` and `04-estimate.xlsx`, all assembled into one synchronised directory, built on the carried-forward artefacts of Modules 100–900.
-  - **90-day Adoption Plan** (Deep path) — `06-90day-plan.md` with its `00-baseline.md` → `05-champions.md` chain (maturity baseline · operating model · asset governance · quality & risk gates · telemetry · Champion network), in `artefacts/1000-deep/`. The artefact a delivery lead uses to move a team up the L0–L3 ladder.
+  - **90-day Adoption Plan** (Deep path) — `06-90day-plan.md` with its `00-baseline.md` → `05-champions.md` chain (maturity baseline · operating model · asset governance · quality & risk gates · telemetry · Champion network), in `artefacts/1000-deep/`. The artefact a delivery lead uses to move a team up the L1–L3 ladder.
   - **Final Kata:** Delivery PM agent spec — a runnable Claude Skill at `.claude/skills/delivery-pm-status/SKILL.md` or a Claude Code sub-agent at `.claude/agents/delivery-pm.md`.
 - **Source:** the **Proposal Pack** is assembled by the Wide kata series (K 10.W.1–8, reconciled in K 10.W.8); the **90-day Adoption Plan** by the Deep kata series (K 10.D.1–7, assembled in K 10.D.7); the **Delivery PM agent spec** in the Final Kata (K 10.3).
 - **Consuming stage(s):** [Module 1111 — Assembly Line](../1111-assembly-line/) station 10. The agent reads the upstream artefacts and produces the weekly delivery-health + AI-adoption memo; the proposal pack is the contract frame.
@@ -199,5 +199,5 @@ After completing this module you'll hold the artefacts below — the ones the as
 
 ### Self-Reflection (2 prompts)
 
-1. Score your team L0–L3 across the six SDLC phases (intake, plan, build, validate, handoff, learn) and write one artefact-level evidence statement per score. Which evidence is weakest — and what would a sceptical programme lead attack first?
+1. Score your team L1–L3 across the six SDLC phases (intake, plan, build, validate, handoff, learn) and write one artefact-level evidence statement per score. Which evidence is weakest — and what would a sceptical programme lead attack first?
 2. Look at the proposal pack you assembled. Which assumption would a sceptical bid-review director attack first, and what data would you need to close it? If you can't name the data source, that's the next thing to fix.

@@ -4,7 +4,7 @@ series_id: 10.W
 module_id: 1000
 title: Wide kata series — generate an RFP and assemble a defensible proposal pack
 created: 2026-05-28
-last_reviewed: 2026-06-01
+last_reviewed: 2026-06-08
 status: review
 persona: non-role-learner
 reference_case: learner-project
@@ -116,7 +116,7 @@ dependency_fallback: artefacts/1000-wide/_fallbacks/10.W.1.sample.md
 ```
 > If you skipped K 10.W.1, paste this fallback: *A €600M EU industrial-machinery manufacturer is RFPing replacement of a 14-year-old ERP-integration layer plus a customer portal plus a sales-ops AI assistant. Fixed-price preferred, 12-month timeline, GDPR scope. Evaluation: solution fit 35, price 25, team & refs 20, AI governance 10, delivery risk 10.* (Dependency-fallback rule.)
 
-**Goal.** A `01-qualification.md` (one page) with: fit scores 1–5 on four dimensions (capability, delivery, commercial, strategic) each with a one-sentence rationale; three win themes; at least one deal-breaker; the top three risks with likelihood × impact; a recommendation (bid / no-bid / bid-with-conditions).
+**Goal.** A `01-qualification.md` (one page) with: fit scores 1–5 on four fit dimensions (capability, delivery, commercial, strategic) each with a one-sentence rationale; three win themes; at least one deal-breaker; the top three risks with likelihood × impact; a recommendation (bid / no-bid / bid-with-conditions).
 
 **Superpower moment.** You can say "no-bid" — in writing, with reasons — before the team burns a week on a deal it was always going to lose.
 
@@ -129,7 +129,7 @@ dependency_fallback: artefacts/1000-wide/_fallbacks/10.W.1.sample.md
    (likelihood × impact). End with a one-paragraph bid / no-bid /
    bid-with-conditions recommendation. Be terse; this is a one-page memo.
    ```
-2. Score fit (1–5) on four dimensions — capability, delivery, commercial, strategic — each with a one-sentence rationale.
+2. Score fit (1–5) on four fit dimensions — capability, delivery, commercial, strategic — each with a one-sentence rationale.
 3. Name three **win themes** (the things your shop does better than competitors *for this buyer*).
 4. Name at least one **deal-breaker** (the thing that would make you no-bid if not resolved).
 5. Build a top-three **risk table**: risk · likelihood · impact · mitigation.
@@ -395,7 +395,7 @@ dependency_fallback: artefacts/1000-wide/_fallbacks/10.W.3.sample.md
 
 > 📎 EPAM anchor: set the per-phase maturity targets against the EPAM AI-SDLC Maturity Framework rubric, and confirm each tooling baseline against the EPAM GenAI allow-list ([Materials → Internal Knowledge](1000-materials-links.md#internal-knowledge-epam-specific)) before the section commits to a number.
 
-**Input.** `01-qualification.md` (the win themes), `02-solution.md` (the phases), and the four maturity dimensions from Wide Theory §1.1 (*How the team is graded*). *Built on (carry-forward):* the **engineering evidence chain (M500)**, the **QA eval pack and test report (M600)**, and the **platform telemetry / gateway logs (M800)** are the artefact-level evidence behind any maturity target — they let you set per-phase targets the team can actually hit and metrics with real denominators, not aspirations.
+**Input.** `01-qualification.md` (the win themes), `02-solution.md` (the phases), and the five maturity dimensions from Wide Theory §1.1 (*How the team is graded*). *Built on (carry-forward):* the **engineering evidence chain (M500)**, the **QA eval pack and test report (M600)**, and the **platform telemetry / gateway logs (M800)** are the artefact-level evidence behind any maturity target — they let you set per-phase targets the team can actually hit and metrics with real denominators, not aspirations.
 ```yaml
 kata_id: 10.W.7
 consumes_from: 10.W.2, 10.W.3

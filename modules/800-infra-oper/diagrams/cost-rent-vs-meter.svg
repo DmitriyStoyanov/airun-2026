@@ -1,0 +1,40 @@
+<svg viewBox="0 0 960 362" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif">
+  <rect width="960" height="362" fill="#f8f9fa" rx="10"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="960" height="46" rx="10" fill="#1a1a2e"/>
+  <rect x="0" y="34" width="960" height="12" fill="#1a1a2e"/>
+  <text x="480" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" letter-spacing="0.3">Cloud cost has two shapes — flat rent, metered AI</text>
+
+  <!-- Left panel: RENT -->
+  <rect x="24" y="64" width="444" height="210" rx="8" fill="#eef2ff" stroke="#4361ee"/>
+  <text x="246" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#283593">CLOUD RENT</text>
+  <text x="246" y="106" text-anchor="middle" font-size="9.5" fill="#3f51b5">you pay whether busy or idle — roughly flat</text>
+  <text x="48" y="134" font-size="10.5" fill="#283593">▸ compute · storage · network</text>
+  <text x="48" y="154" font-size="10.5" fill="#283593">▸ billed by the hour</text>
+  <text x="48" y="174" font-size="10.5" fill="#283593">▸ the steady-state floor</text>
+  <text x="246" y="220" text-anchor="middle" font-size="24" font-weight="700" fill="#283593">~$1,500 / month</text>
+  <line x1="60" y1="244" x2="432" y2="244" stroke="#c5cbe8" stroke-width="1" stroke-dasharray="3,3"/>
+  <polyline points="60,242 150,243 250,242 350,243 432,242" fill="none" stroke="#4361ee" stroke-width="2"/>
+  <text x="246" y="262" text-anchor="middle" font-size="9.5" fill="#3f51b5">flat as traffic grows</text>
+
+  <!-- Right panel: METER -->
+  <rect x="492" y="64" width="444" height="210" rx="8" fill="#fff8e1" stroke="#f39c12"/>
+  <text x="714" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#b9770e">AI METER</text>
+  <text x="714" y="106" text-anchor="middle" font-size="9.5" fill="#b9770e">per token in + out, on every call — scales with usage</text>
+  <text x="516" y="134" font-size="10.5" fill="#9c640c">▸ ~1,200 tokens per call</text>
+  <text x="516" y="154" font-size="10.5" fill="#9c640c">▸ × 3,000,000 calls / month</text>
+  <text x="516" y="174" font-size="10.5" fill="#9c640c">▸ × $2.50 / million tokens</text>
+  <text x="516" y="194" font-size="10.5" fill="#9c640c">▸ retrieval = the sneaky multiplier</text>
+  <text x="714" y="224" text-anchor="middle" font-size="24" font-weight="700" fill="#b9770e">≈ $9,000 / month</text>
+  <line x1="528" y1="256" x2="900" y2="256" stroke="#f0d8a0" stroke-width="1" stroke-dasharray="3,3"/>
+  <polyline points="528,254 620,249 700,242 800,233 900,226" fill="none" stroke="#e67e22" stroke-width="2"/>
+  <text x="714" y="262" text-anchor="middle" font-size="9.5" fill="#b9770e">doubles when traffic doubles</text>
+
+  <!-- Gateway resolution band -->
+  <rect x="24" y="288" width="912" height="46" rx="6" fill="#e8f5e9" stroke="#2e7d32"/>
+  <text x="480" y="308" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b5e20">The gateway (DIAL) turns the surprise into a signal</text>
+  <text x="480" y="326" text-anchor="middle" font-size="10" fill="#2e7d32">route every call through one gateway → an $18,000 month-end surprise becomes a daily line you cap and attribute</text>
+
+  <text x="480" y="352" text-anchor="middle" font-size="10.5" fill="#555">A flat overspend is usually rightsizing; a spiking one is usually the meter.</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 360" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="700" height="360" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="350" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Who owns the role — four configurations, four risks</text>
+
+  <!-- Column headers -->
+  <text x="270" y="60" text-anchor="middle" font-size="12" font-weight="600" fill="#333">PM present</text>
+  <text x="530" y="60" text-anchor="middle" font-size="12" font-weight="600" fill="#333">No PM</text>
+
+  <!-- Row headers (rotated) -->
+  <text x="128" y="137" text-anchor="middle" font-size="12" font-weight="600" fill="#333" transform="rotate(-90 128 137)">BA present</text>
+  <text x="128" y="259" text-anchor="middle" font-size="12" font-weight="600" fill="#333" transform="rotate(-90 128 259)">No BA</text>
+
+  <!-- TL: PM + BA = Both (green) -->
+  <rect x="144" y="78" width="252" height="112" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="270" y="118" text-anchor="middle" font-size="14" font-weight="600" fill="#1e6b2a">Both (PM + BA)</text>
+  <text x="270" y="146" text-anchor="middle" font-size="11" fill="#333">Risk: coordination breaks</text>
+  <text x="270" y="166" text-anchor="middle" font-size="10" fill="#666">the two roles fall out of sync</text>
+
+  <!-- TR: No PM, BA = BA only (orange) -->
+  <rect x="404" y="78" width="252" height="112" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="530" y="118" text-anchor="middle" font-size="14" font-weight="600" fill="#7a4a1e">BA only</text>
+  <text x="530" y="146" text-anchor="middle" font-size="11" fill="#333">Risk: builds what the client</text>
+  <text x="530" y="164" text-anchor="middle" font-size="11" fill="#333">asked for, not what they need</text>
+
+  <!-- BL: PM, No BA = PM only (orange) -->
+  <rect x="144" y="202" width="252" height="112" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="270" y="242" text-anchor="middle" font-size="14" font-weight="600" fill="#7a4a1e">PM only</text>
+  <text x="270" y="270" text-anchor="middle" font-size="11" fill="#333">Risk: edge cases</text>
+  <text x="270" y="288" text-anchor="middle" font-size="11" fill="#333">under-specified</text>
+
+  <!-- BR: No PM, No BA = Neither (red) -->
+  <rect x="404" y="202" width="252" height="112" fill="#fde8e8" stroke="#c94a4a" rx="4"/>
+  <text x="530" y="242" text-anchor="middle" font-size="14" font-weight="600" fill="#8a1d1d">Neither</text>
+  <text x="530" y="270" text-anchor="middle" font-size="11" fill="#333">Risk: no one owns</text>
+  <text x="530" y="288" text-anchor="middle" font-size="11" fill="#333">the right problem</text>
+
+  <!-- Footer -->
+  <text x="350" y="344" text-anchor="middle" font-size="10" fill="#888">At L3, AI lets one person cover both jobs — know which configuration you're in before the project starts.</text>
+</svg>

@@ -3,7 +3,7 @@ type: role-module
 module_id: 200
 title: Product Management & BA
 created: 2026-05-26
-last_reviewed: 2026-06-01
+last_reviewed: 2026-06-08
 status: review
 role_focus: [product-manager, product-owner, business-analyst]
 audience_wide: all

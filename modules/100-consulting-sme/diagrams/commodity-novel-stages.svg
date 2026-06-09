@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 252" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="940" height="252" fill="#fafafa" rx="8"/>
+  <text x="470" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Commodity-vs-novel positioning — Wardley evolution stages</text>
+
+  <!-- Stage 1: Novel / Genesis (build) -->
+  <rect x="20" y="44" width="210" height="150" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="125" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#1d5f8a">Novel · Genesis</text>
+  <text x="125" y="96" text-anchor="middle" font-size="10" font-weight="600" fill="#1d5f8a">BUILD — accept risk</text>
+  <text x="36" y="124" font-size="9" fill="#888">2026 examples:</text>
+  <text x="36" y="142" font-size="9" fill="#333">autonomous multi-agent ops,</text>
+  <text x="36" y="158" font-size="9" fill="#333">AI-native operating models</text>
+
+  <!-- Stage 2: Custom Built (build) -->
+  <rect x="250" y="44" width="210" height="150" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="355" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#1d5f8a">Custom Built</text>
+  <text x="355" y="96" text-anchor="middle" font-size="10" font-weight="600" fill="#1d5f8a">BUILD where differentiating</text>
+  <text x="266" y="124" font-size="9" fill="#888">2026 examples:</text>
+  <text x="266" y="142" font-size="9" fill="#333">domain RAG, eval infra,</text>
+  <text x="266" y="158" font-size="9" fill="#333">novel-workflow orchestration</text>
+
+  <!-- Stage 3: Product (buy) -->
+  <rect x="480" y="44" width="210" height="150" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="585" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#7a4a1e">Product</text>
+  <text x="585" y="96" text-anchor="middle" font-size="10" font-weight="600" fill="#7a4a1e">BUY / configure — fit</text>
+  <text x="496" y="124" font-size="9" fill="#888">2026 examples:</text>
+  <text x="496" y="142" font-size="9" fill="#333">agent frameworks, vector DBs,</text>
+  <text x="496" y="158" font-size="9" fill="#333">eval platforms</text>
+
+  <!-- Stage 4: Commodity (consume) -->
+  <rect x="710" y="44" width="210" height="150" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="815" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#1e6b2a">Commodity</text>
+  <text x="815" y="96" text-anchor="middle" font-size="10" font-weight="600" fill="#1e6b2a">CONSUME — don't build</text>
+  <text x="726" y="124" font-size="9" fill="#888">2026 examples:</text>
+  <text x="726" y="142" font-size="9" fill="#333">frontier inference, embeddings,</text>
+  <text x="726" y="158" font-size="9" fill="#333">basic transcription</text>
+
+  <!-- evolution axis -->
+  <line x1="30" y1="208" x2="910" y2="208" stroke="#999" stroke-width="1.5" marker-end="url(#cnArrow)"/>
+  <text x="30" y="224" font-size="9" fill="#888">Genesis (novel)</text>
+  <text x="470" y="224" text-anchor="middle" font-size="9" fill="#888">evolution →</text>
+  <text x="900" y="224" text-anchor="end" font-size="9" fill="#888">Commodity</text>
+
+  <text x="470" y="244" text-anchor="middle" font-size="10" fill="#888">L3 cut: act on the category — never custom-build a commodity or consume a differentiator; re-evaluate quarterly</text>
+
+  <defs>
+    <marker id="cnArrow" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#999"/></marker>
+  </defs>
+</svg>

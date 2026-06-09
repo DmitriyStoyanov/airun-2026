@@ -22,7 +22,7 @@ A maturity score that lives in someone's head changes nothing. This Kata convert
 
 ### Task
 
-1. **Open the AI Maturity Matrix** (reproduced below). Read the L1, L2, and L3 descriptors for **AI Capabilities** and **Reusability** carefully before scoring anything.
+1. **Open the AI Maturity Matrix** (reproduced below) and the Maturity Self-Read table from your `onboarding.md` (Module 010). You already gave each dimension a quick level there — this kata checks those levels against the full matrix and backs each one with evidence. Read the L1, L2, and L3 descriptors for **AI Capabilities** and **Reusability** carefully before scoring anything.
 
 2. **Score AI Capabilities.** Assign your project a level: L1, L2, or L3. Then write 2–3 sentences of evidence — specific, observable facts from your project. Not what you plan to do. Not what one person does. What the team does consistently today.
 

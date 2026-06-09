@@ -3,7 +3,7 @@ type: role-module
 module_id: 900
 title: Security
 created: 2026-05-29
-last_reviewed: 2026-06-01
+last_reviewed: 2026-06-08
 status: review
 role_focus: [security-engineer, security-champion, tech-lead]
 audience_wide: all
@@ -33,13 +33,13 @@ tags: [security, threat-modeling, STRIDE, risk-register, secure-design-review, e
 
 *(Per-role times are firm; the program-wide ~40h total is under recomputation.)*
 
-Security decisions are made in every sprint, by every role, on every solution — not only the ones with AI in them. Which data crosses which boundary. Which service can call which API. Whether a control actually closes the gap or only describes closing it. This module gives you the vocabulary and the practice chain to make those decisions deliberately on any solution your team builds — from a [Level-1 Data Flow Diagram (DFD)](../000-glossary.md#data-flow-diagram) through a [STRIDE](../000-glossary.md#stride) pass, a scored risk register, a mitigation design, and the evidence pack an auditor reads two minutes before deciding whether to issue a finding. The superpower you walk away with: *"I built a risk-based plan, mitigated one critical risk end-to-end, and specified the assistant that does the first half of this work for the next solution."* AI features carry an extra threat class on top of this baseline; the Deep track covers it — naming the threat class itself (D1) and building the specialist governance pack.
+Security decisions are made in every sprint, by every role, on every solution — not only the ones with AI in them. Which data crosses which boundary. Which service can call which API. Whether a control actually closes the gap or only describes closing it. This module gives you the vocabulary and the practice chain to make those decisions deliberately on any solution your team builds — from telling an AI-specific threat from a classical one and running the [OWASP LLM Top 10](../000-glossary.md#owasp-llm-top-10) checklist, through a scored risk register, a mitigation design, and the evidence pack an auditor reads two minutes before deciding whether to issue a finding. The superpower you walk away with: *"I built a risk-based plan, mitigated one critical risk end-to-end, and specified the assistant that does the first half of this work for the next solution."* AI features carry an extra threat class on top of this baseline; the Deep track covers it — naming the threat class itself (D1) and building the specialist governance pack.
 
 **Objectives**
 - **Learn to do:** Build and deliver a complete threat model → risk register → mitigation → evidence pack for any solution or feature your team ships.
-- **Skills (role):** Draw Level-1 DFDs with trust boundaries; run STRIDE-per-Element; score, mitigate, and accept one critical risk with a residual-risk contract; compile a SOC-2-ready evidence pack.
-- **Skills (tooling):** Mermaid Live Editor; STRIDE and OWASP risk-rating references; static/secret scanners (Semgrep, gitleaks); control implementation + verification; OWASP LLM Top 10 for the AI-feature block.
-- **Outcome:** Six chained artifacts (`00-dfd.mmd` through `04-evidence.md`) plus a project-grounded threat-modeling role-agent (a Claude Skill or sub-agent under `.claude/`). Deep adds a production-grade AI-security / governance pack (`00-decomposition.md` → `08-charter.md`) and an agentic vulnerability-analysis report.
+- **Skills (role):** Tell AI-specific threats from classical ones and run the OWASP LLM Top 10 checklist; score, mitigate, and accept one critical risk with a residual-risk contract; compile a SOC-2-ready evidence pack.
+- **Skills (tooling):** OWASP LLM Top 10 and risk-rating references; static/secret scanners (Semgrep, gitleaks); control implementation + verification.
+- **Outcome:** Five chained artifacts (`00-assets.md` through `04-evidence.md`) plus a project-grounded threat-modeling role-agent (a Claude Skill or sub-agent under `.claude/`). Deep adds a production-grade AI-security / governance pack (`00-decomposition.md` → `08-charter.md`) and an agentic vulnerability-analysis report.
 - **Tested by:** The K 9.W.1 → K 9.W.5 chain and the Final Kata (K 9.3); Deep is tested by the K 9.D.1 → K 9.D.7 governance + vuln-analysis pack.
 
 No security background is required for the Wide path. The Wide katas run on a solution you pick — your own project, a [Reference Case](../001-reference-cases.md), or one of the generic solution archetypes in the Wide menu — so nobody stalls on choosing a system.
@@ -119,9 +119,9 @@ As the work becomes more automated, it is restructured around agents and policy-
 | Section | Learning Outcome | What it covers |
 |---|---|---|
 | **Block 1 — Security Planning** | Score a threat on Likelihood × Impact; name which CIA property a design decision violates | CIA Triad; Least Privilege; Defense in Depth; the three artifacts any secure solution ships with |
-| **Block 2 — Threat Modeling & Risk** | Draw a Level-1 DFD with trust boundaries; run STRIDE-per-Element; score on Likelihood × Impact | DFD shapes and trust boundaries (perimeter, service-to-service, data-store); STRIDE six categories; L/M/H risk scoring |
-| **Block 3 — Secure Architecture Review** | Review trust-boundary placement and access scope; quantify blast radius as a count | Trust-boundary and access-scope review; blast radius as a count; the AI/human decision split (what AI drafts, what a human must decide) |
-| **Block 4 — Secure Engineering Support** | Design a preventive/detective/responsive control triple; write a residual-risk contract | STRIDE-class → control-class mapping; three control classes and the control stack; five-field residual-risk acceptance contract |
+| **Block 2 — Threats & Risk** | Tell AI-specific threats from classical ones; run the OWASP LLM Top 10 checklist; map each to a CIA property and asset; score on Likelihood × Impact (1–5) | Classical vs AI-specific threats; the OWASP LLM Top 10; CIA + asset mapping; 1–5 / 1–25 risk scoring |
+| **Block 3 — Reviewing the Design** | Bring the access-scope and blast-radius lens to the architect's design; quantify blast radius as a count | Reading the architect's trust boundaries; access-scope review; blast radius as a count; the AI/human decision split (what AI drafts, what a human must decide) |
+| **Block 4 — Secure Engineering Support** | Design a preventive/detective/responsive control triple; write a residual-risk contract | Threat-class (CIA / OWASP) → control-class mapping; three control classes and the control stack; five-field residual-risk acceptance contract |
 | **Block 5 — Security Testing** | Name one test tool per threat category; write a bypass-case verification log | Bypass-case testing; SAST/DAST and dependency/secret scanners (Semgrep, Snyk, gitleaks); AI red-team tools (Garak/Promptfoo) for features with a model; verification log requirements |
 | **Block 6 — Governance & Compliance** | Classify a feature against EU AI Act tiers; name an approved-gateway control for data-leakage risk | Data-leakage and usage policy; approved-gateway routing for model calls; license scanning; EU AI Act four tiers |
 | **Block 7 — Security Operations** | State the three requirements for a production-ready kill switch; walk the four-step incident loop and map it to the NIST CSF 2.0 Respond/Recover functions | Kill-switch design for any irreversible-action component; the operational incident loop; NIST SP 800-61 Rev.3 (organized around the CSF 2.0 functions); monitoring thresholds |
@@ -153,8 +153,8 @@ All five katas run on one solution chosen at K 9.W.1 — your own project, a Ref
 
 | Kata | Time | What you produce |
 |---|---|---|
-| **K 9.W.1** — Model the system | ~15 min | `00-dfd.mmd` (Level-1 DFD with trust boundaries) + `00-assets.md` (asset inventory) |
-| **K 9.W.2** — Run STRIDE on the DFD | ~15 min | `01-threats.md` (STRIDE-per-Element threat list, 8–15 threats) |
+| **K 9.W.1** — Map the system's surface | ~15 min | `00-assets.md` (asset inventory ranked by sensitivity + AI-surface tag) |
+| **K 9.W.2** — Run the OWASP LLM Top 10 checklist | ~15 min | `01-threats.md` (OWASP + classical threat list, 8–15 threats, each mapped to a CIA property and asset) |
 | **K 9.W.3** — Score the risks | ~15 min | `02-risks.xlsx` (Likelihood × Impact register; trifecta markers; top critical risk) |
 | **K 9.W.4** — Design a mitigation | ~15 min | `03-mitigation.md` (three-class control design + residual-risk contract) |
 | **K 9.W.5** — Implement one control + document it | ~15 min | Working control (code/config) + `04-evidence.md` (verification + auditor-readable evidence pack) |
@@ -209,7 +209,7 @@ This module **consumes from** the Product Management & BA, Engineering, and Infr
 | `04-evidence.md` — working control + auditor-readable **evidence pack** | K 9.W.5 (Wide) | **Delivery & Project Management** (risk register, status reporting); **Assembly Line** (portfolio) |
 | Deep governance pack (`00-decomposition.md` → `08-charter.md`) | K 9.D.1–6 (Deep) | **Delivery & Project Management** (AI-readiness gate); **Assembly Line** (Security station) |
 
-The Wide kata chain (`00-dfd.mmd` → `00-assets.md` → `01-threats.md` → `02-risks.xlsx` → `03-mitigation.md` → `04-evidence.md`) is internal to this module; only `04-evidence.md` leaves the Wide path.
+The Wide kata chain (`00-assets.md` → `01-threats.md` → `02-risks.xlsx` → `03-mitigation.md` → `04-evidence.md`) is internal to this module; only `04-evidence.md` leaves the Wide path.
 
 ### 4.2 — Threat-Modeling Assistant Role-Agent Spec
 
@@ -228,7 +228,7 @@ The Wide kata chain (`00-dfd.mmd` → `00-assets.md` → `01-threats.md` → `02
 
 *Answer from memory. Then verify against the theory section cited.*
 
-1. A web app forwards a user-supplied search string from its public API straight into a query the backend service builds against the customer database, with no validation at the boundary. Which STRIDE category applies to the data flow carrying the search string, and which trust boundary failed? *(Wide Theory — Block 2)*
+1. A web app forwards a user-supplied search string from its public API straight into a query the backend service builds against the customer database, with no validation at the boundary. Is this an AI-specific threat or a classical one, which OWASP LLM Top 10 category does it fall under (if any), and which CIA property does it put at risk? *(Wide Theory — Block 2)*
 
 2. Name the three legs of the lethal trifecta, and explain why removing any one leg contains the blast radius of a successful prompt injection. Which kind of system has all three legs live almost by definition? *(Deep Theory — D1)*
 
@@ -238,7 +238,7 @@ The Wide kata chain (`00-dfd.mmd` → `00-assets.md` → `01-threats.md` → `02
 
 *Compare your current practice against the L3 standard below. Be concrete: name a specific feature or sprint.*
 
-1. For a solution your team shipped in the last 90 days: does a DFD with internal trust boundaries exist in the repo? Does the risk register have at least one Critical-scored threat with a named owner and an expiry date? If either is absent, which Theory Anti-Pattern (Theory intro) is operating?
+1. For a solution your team shipped in the last 90 days: is its AI surface tagged (which of the three AI-specific properties are live) and its assets inventoried by sensitivity? Does the risk register have at least one Critical-scored threat with a named owner and an expiry date? If either is absent, which Theory Anti-Pattern (Theory intro) is operating?
 
 2. For the same solution: is every external input treated as untrusted, and does each component hold only the access its job needs? Name one component with more access than its job requires, and what you would scope it down to. If it takes irreversible real-world actions, is a kill-switch documented with a named owner? *(Block 3, Block 7)*
 

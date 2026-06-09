@@ -1,0 +1,47 @@
+<svg viewBox="0 0 800 396" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="800" height="396" fill="#f8f9fa" rx="10"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="800" height="46" rx="10" fill="#1a1a2e"/>
+  <rect x="0" y="34" width="800" height="12" fill="#1a1a2e"/>
+  <text x="400" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">EU AI Act — Four Risk Tiers</text>
+  <text x="400" y="62" text-anchor="middle" font-size="10" fill="#555">Classify by the highest-risk use case in the feature, not the average.</text>
+
+  <!-- Risk axis label -->
+  <text x="14" y="80" font-size="9" fill="#888">more risk, more restriction ↑</text>
+
+  <!-- Tier 1 — Unacceptable (red) -->
+  <rect x="20" y="86" width="130" height="66" rx="6" fill="#c0392b"/>
+  <text x="85" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">UNACCEPTABLE</text>
+  <text x="85" y="132" text-anchor="middle" font-size="9" fill="#fadbd8">tier 1</text>
+  <rect x="156" y="86" width="624" height="66" rx="6" fill="#fdeceb" stroke="#c0392b" stroke-width="1.5"/>
+  <text x="170" y="112" font-size="11.5" font-weight="700" fill="#8a1d1d">Prohibited entirely</text>
+  <text x="170" y="134" font-size="10" fill="#555">Social scoring by public authorities · real-time biometric surveillance in public</text>
+
+  <!-- Tier 2 — High (orange) -->
+  <rect x="20" y="160" width="130" height="66" rx="6" fill="#b5722e"/>
+  <text x="85" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">HIGH</text>
+  <text x="85" y="206" text-anchor="middle" font-size="9" fill="#f5e6d3">tier 2</text>
+  <rect x="156" y="160" width="624" height="66" rx="6" fill="#fdf0e8" stroke="#c9956a" stroke-width="1.5"/>
+  <text x="170" y="186" font-size="11.5" font-weight="700" fill="#7a4a1e">Conformity assessment, registration and technical documentation before deployment</text>
+  <text x="170" y="208" font-size="10" fill="#555">AI in recruitment · credit scoring · critical-infrastructure control</text>
+
+  <!-- Tier 3 — Limited (blue) -->
+  <rect x="20" y="234" width="130" height="66" rx="6" fill="#1d5f8a"/>
+  <text x="85" y="264" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">LIMITED</text>
+  <text x="85" y="280" text-anchor="middle" font-size="9" fill="#d8eaf6">tier 3</text>
+  <rect x="156" y="234" width="624" height="66" rx="6" fill="#eaf4fb" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="170" y="260" font-size="11.5" font-weight="700" fill="#1d5f8a">Transparency obligations</text>
+  <text x="170" y="282" font-size="10" fill="#555">Chatbots must disclose they are AI · deepfakes must be labeled</text>
+
+  <!-- Tier 4 — Minimal (green) -->
+  <rect x="20" y="308" width="130" height="66" rx="6" fill="#1e6b2a"/>
+  <text x="85" y="338" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">MINIMAL</text>
+  <text x="85" y="354" text-anchor="middle" font-size="9" fill="#d4edd8">tier 4</text>
+  <rect x="156" y="308" width="624" height="66" rx="6" fill="#e6f4e9" stroke="#4a9e58" stroke-width="1.5"/>
+  <text x="170" y="334" font-size="11.5" font-weight="700" fill="#1e6b2a">No specific obligations — everything else</text>
+  <text x="170" y="356" font-size="10" fill="#555">Spam filters · content recommendations · most internal productivity tools</text>
+
+  <!-- Footer -->
+  <text x="468" y="390" text-anchor="middle" font-size="9.5" fill="#888">Most enterprise AI features sit in Limited or Minimal risk.</text>
+</svg>

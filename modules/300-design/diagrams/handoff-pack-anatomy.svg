@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="820" height="360" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="410" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Agent-ready handoff pack — what a complete handoff contains</text>
+  <text x="410" y="42" text-anchor="middle" font-size="10" fill="#888">Machine-readable CONTEXT.md + SPEC.md + design tokens — not a Figma link</text>
+
+  <!-- CONTEXT.md panel -->
+  <rect x="20" y="54" width="380" height="176" fill="#eef5fc" stroke="#5b9ec9" rx="4"/>
+  <rect x="20" y="54" width="380" height="26" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="210" y="72" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">CONTEXT.md</text>
+  <text x="36" y="104" font-size="11" fill="#333">▸ Feature in one sentence</text>
+  <text x="36" y="128" font-size="11" fill="#333">▸ Audience</text>
+  <text x="36" y="152" font-size="11" fill="#333">▸ Technical environment</text>
+  <text x="36" y="176" font-size="11" fill="#333">▸ Hard constraints</text>
+  <text x="36" y="200" font-size="11" fill="#333">▸ Out-of-scope</text>
+
+  <!-- SPEC.md panel -->
+  <rect x="420" y="54" width="380" height="176" fill="#fff8f0" stroke="#c9956a" rx="4"/>
+  <rect x="420" y="54" width="380" height="26" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="610" y="72" text-anchor="middle" font-size="12" font-weight="600" fill="#7a4a1e">SPEC.md</text>
+  <text x="436" y="104" font-size="11" fill="#333">▸ Components — exact design-system IDs</text>
+  <text x="436" y="128" font-size="11" fill="#333">▸ States: loading / empty / low-confidence / error</text>
+  <text x="436" y="152" font-size="11" fill="#333">▸ Design tokens by name (not colour value)</text>
+  <text x="436" y="176" font-size="11" fill="#333">▸ Acceptance criteria</text>
+  <text x="436" y="200" font-size="11" fill="#333">▸ Negative AC — &#8220;must NOT&#8230;&#8221; carried verbatim</text>
+
+  <!-- Design tokens strip (neutral) -->
+  <rect x="20" y="244" width="780" height="26" fill="#f0f0f0" stroke="#ccc" rx="4"/>
+  <text x="410" y="261" text-anchor="middle" font-size="11" fill="#555">+ design tokens — colour, spacing, and type scale referenced by name</text>
+
+  <!-- Outcome banner (positive) -->
+  <rect x="20" y="282" width="780" height="30" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="410" y="301" text-anchor="middle" font-size="11" fill="#1e6b2a">Definition of Handoff Done → an AI coding agent (Cursor, Claude Code) builds from this with no follow-up.</text>
+
+  <!-- Cost-of-skipping note (neutral) -->
+  <rect x="20" y="320" width="780" height="26" fill="#f0f0f0" rx="4"/>
+  <text x="410" y="337" text-anchor="middle" font-size="10" fill="#888">A Figma link alone: engineering spends 3–5 hrs interpreting · 15 follow-ups · the AI agent can't read the file at all.</text>
+</svg>

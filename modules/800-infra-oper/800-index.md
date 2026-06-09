@@ -3,8 +3,8 @@ type: role-module
 module_id: 800
 title: Infrastructure & Operations
 created: 2026-05-18
-last_reviewed: 2026-06-01
-status: draft
+last_reviewed: 2026-06-08
+status: review
 role_focus: [devops, sre, platform-engineer, build-release-engineer, support-engineer]
 audience_wide: all
 audience_deep: role_focus

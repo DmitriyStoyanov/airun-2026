@@ -3,7 +3,7 @@ type: foundation-module
 module_id: "010"
 title: Onboarding
 created: 2026-05-25
-last_reviewed: 2026-06-03
+last_reviewed: 2026-06-05
 status: review
 prerequisites: []
 carries_forward_to: ["020", "1111"]
@@ -15,9 +15,18 @@ tags: [onboarding, running-case, t-shape, carry-forward, tooling]
 
 **Focus:** Understand the program goal, how the course is built (Theory and Practice), set up your tools, and choose the running case you use in every module.
 
-**Total time:** ~65 min (~40 min Theory + ~20 min Practice + ~5 min Assessment). First-time tool setup may add 10–15 min.
+**Total time:** ~65 min (~40 min Theory + ~20 min Practice + ~5 min Assessment). First-time tool setup adds 15–60 min of hands-on work, plus a possible wait for access grants — see §1.6 for what to request first.
 
 **Audience:** All delivery roles, any starting maturity.
+
+**On this page:**
+
+| § | What's inside | Time |
+|---|---------------|------|
+| 1 | Theory: 1.1 the program and course structure · 1.2 what "agent" means · 1.3 how a module is built · 1.4 the kata habit · 1.5 carry-forward and the running case · 1.6 tooling and client-data care · 1.7 baseline and cadence | ~40 min |
+| 2 | Materials: EPAM links, reference cases A / B / C, glossary | look-up |
+| 3 | Practice: tool setup + your `onboarding.md` | ~20 min |
+| 4 | Assessment: 3 questions + 2 reflections | ~5 min |
 
 ## About this course
 
@@ -172,7 +181,7 @@ Every artefact in this course is produced the same way: the AI drafts the file, 
 
 **All course materials are in the course repository.** Every module, theory file, kata, and template is at the repository link shared with your cohort. You can read them there, and you can point your own agents at them to work through the course faster.
 
-**Set up your tools.** Before Module 020, get four things working. Which products you use depends on what your project and EPAM approve — start by asking on your project which AI tools you are allowed to use (see §3). The EPAM-standard options:
+**Set up your tools.** Before Module 020, get four things working. These four are the only mandatory setup — every other tool named in this section appears in later katas and needs nothing from you now. Which products you use depends on what your project and EPAM approve — start by asking on your project which AI tools you are allowed to use (see §3). File the DIAL API key request first: the grant can take a few days, and you can read on while it processes. CodeMie needs no request — every EPAM employee has access by default. The EPAM-standard options:
 
 | # | Tool | Option | Why you need it |
 |---|------|--------|-----------------|
@@ -183,16 +192,20 @@ Every artefact in this course is produced the same way: the AI drafts the file, 
 
 Version control is GitLab. You do not need to set up a repository for this module; keep your artefacts as local `.md` files for now.
 
-**Tools used in the katas.** Across the program, katas draw on a wider set than the four above:
+**Tools used in the katas.** Across the program, katas draw on a wider set than the four above. You meet each category where the table says — nothing here needs setup now:
 
-| Category | Examples |
-|----------|----------|
-| General AI chat | EPAM DIAL, MS 365 Copilot, ChatGPT, Claude, Gemini |
-| EPAM Gen AI | DIAL, CodeMie, ELITEA |
-| Coding agents | GitHub Copilot, Claude Code (CodeMie Claude), Cursor, Codex, Gemini CLI |
-| Prototyping | Lovable, Bolt.new, Google AI Studio, Figma |
-| Diagrams & ideation | Miro, draw.io, Mermaid |
-| Deep research | Perplexity, ChatGPT / Gemini / Claude deep research |
+| Category | Examples | What you use it for in this course |
+|----------|----------|-------------------------------------|
+| General AI chat | EPAM DIAL, MS 365 Copilot, ChatGPT, Claude, Gemini | Drafting, critique, and comparing models — the workhorse of katas in every module |
+| Diagrams & ideation | Miro, draw.io, Mermaid | Turning kata outputs into diagrams — journeys, architectures, pipelines; every module |
+| Deep research | Perplexity, ChatGPT / Gemini / Claude deep research | Market, domain, and technology scans that feed kata inputs; every module |
+| Coding agents | GitHub Copilot, Claude Code (CodeMie Claude), Cursor, Codex, Gemini CLI | Building, refactoring, and testing on your running case (7 of 10 role modules); your Final Kata agent spec targets one |
+| EPAM Gen AI | DIAL, CodeMie, ELITEA | EPAM-approved by default — use them for EPAM-internal material; client material additionally needs your project's AI policy to allow it (see the tiers below). Katas in Consulting, PM/BA, Architecture, Engineering, Infra & Ops |
+| Evaluation & observability | LangSmith, Braintrust, Arize Phoenix | Scoring agent output against criteria; katas in PM/BA, Quality, Infra & Ops, Security, Management |
+| MCP servers | Model Context Protocol servers — e.g. Playwright MCP, EPAM Digital Platform MCP | Giving agents access to files, repos, and systems; Architecture, Engineering, Quality katas |
+| Prototyping | Lovable, Bolt.new, Google AI Studio, Figma | Clickable prototypes; Design and Data modules |
+
+Some examples in the table are commercial. Use a licensed tool only when your project or EPAM provides the licence — otherwise take the EPAM-provided or free option in the same row (DIAL instead of ChatGPT, Mermaid instead of Miro, CodeMie Claude instead of Cursor). No kata requires a personal purchase.
 
 External and personal tools are for **training only — never client or customer data**. Use them on a reference case or a non-confidential version of your own project. (The data-tier rule below is the canonical version.)
 
@@ -220,14 +233,16 @@ If your running case is a real client project, it runs at Tier 2 under that clie
 
 ### Internal Knowledge (EPAM)
 
+📌 Required = you verify it in §3 before Module 020. 🔎 Optional = reference material; the course never blocks on it.
+
 | # | Resource | Link | Type |
 |---|----------|------|------|
 | 1 | EPAM AI Run LEAP - consolidates EPAM's generative AI expertise, processes, tools, and methodologies  | [leap.epam.com](https://leap.epam.com/) | 📌 Required |
 | 2 | EPAM AI Maturity Program Framework (the AI Maturity Matrix: L1/L2/L3 × 5 dimensions) | [framework](https://leap.epam.com/sp/ai-maturity-program/framework) | 📌 Required |
 | 3 | EPAM DIAL — multi-model chat platform | [chat.lab.epam.com](https://chat.lab.epam.com/) | 📌 Required |
 | 4 | EPAM CodeMie — coding-assistant platform | [codemie.lab.epam.com](https://codemie.lab.epam.com/) | 📌 Required |
-| 5 | DIAL API Key — request via EPAM Support Portal (personal or project usage pattern) | [support.epam.com — "Request DIAL API Key"](https://support.epam.com/ess?id=sc_cat_item&table=sc_cat_item&sys_id=910603f1c3789e907509583bb001310c) | 🔎 Optional |
-| 6 | CodeMie and Claude Desktop — recorded walkthrough of connecting Claude Desktop via the CodeMie proxy | [videoportal.epam.com/video/M7kKp3L7](https://videoportal.epam.com/video/M7kKp3L7) | 🔎 Optional |
+| 5 | DIAL API Key — request via EPAM Support Portal (personal or project usage pattern); setup steps are on the DIAL knowledge-base page | [support.epam.com — "Request DIAL API Key"](https://support.epam.com/ess?id=sc_cat_item&table=sc_cat_item&sys_id=910603f1c3789e907509583bb001310c) · [kb.epam.com — Setting up access to DIAL's API](https://kb.epam.com/spaces/EPMPBI/pages/2577574158/DIAL#DIAL-SettingUpAccesstoDIAL'sAPI) | 📌 Required |
+| 6 | CodeMie proxy + Claude Desktop — written setup guide (the steps you follow in §3) and a recorded walkthrough | [github.com — Connect Claude Desktop via CodeMie Proxy](https://github.com/codemie-ai/codemie-code#connect-claude-desktop-via-codemie-proxy) · [videoportal.epam.com/video/M7kKp3L7](https://videoportal.epam.com/video/M7kKp3L7) | 📌 Required |
 | 7 | AI RUN — Gen AI Introduction for AMs/BDMs — useful for non-technical roles and those in EPAM service sales | [kb.epam.com — AMs/BDMs intro](https://kb.epam.com/spaces/EPMGPT/pages/2812808369/Curriculum+AI+RUN+Gen+AI+Introduction+for+AMs+BDMs) | 🔎 Optional |
 
 ### Reference cases
@@ -236,9 +251,9 @@ In most cases, take the scenario from your own production project — a real cod
 
 | Case | Scenario | Best when your work is… |
 |------|----------|--------------------------|
-| **A — Meridian Retail** | An omnichannel commerce platform for a global retailer — unified identity, cart, and loyalty across 1,400 stores | Greenfield-heavy, customer-facing, design-rich. **Default if unsure** |
-| **B — Kepler Insurance** | A cloud-to-cloud migration of 50 legacy insurance applications under tight compliance | Brownfield-heavy, internal-facing, governance- and risk-rich |
-| **C — Nordstar Materials** | A Customer 360 data product on Databricks across 38 countries | **Data role only** — use it as your Data deep-dive, with Case A or B as the spine for your Wide work |
+| [**A — Meridian Retail**](https://eu.git.epam.com/airun-mission-26-ai-factory/curriculum-public/-/blob/main/modules/001-reference-cases.md#case-a--omnichannel-commerce-platform-for-a-global-retailer) | An omnichannel commerce platform for a global retailer — unified identity, cart, and loyalty across 1,400 stores | Greenfield-heavy, customer-facing, design-rich. **Default if unsure** |
+| [**B — Kepler Insurance**](https://eu.git.epam.com/airun-mission-26-ai-factory/curriculum-public/-/blob/main/modules/001-reference-cases.md#case-b--cloud-to-cloud-migration-of-50-legacy-applications) | A cloud-to-cloud migration of 50 legacy insurance applications under tight compliance | Brownfield-heavy, internal-facing, governance- and risk-rich |
+| [**C — Nordstar Materials**](https://eu.git.epam.com/airun-mission-26-ai-factory/curriculum-public/-/blob/main/modules/001-reference-cases.md#case-c--customer-360-on-databricks-for-a-global-building-materials-manufacturer) | A Customer 360 data product on Databricks across 38 countries | **Data role only** — use it as your Data deep-dive, with Case A or B as the spine for your Wide work |
 
 Full details: [`001-reference-cases.md` in the public repository](https://eu.git.epam.com/airun-mission-26-ai-factory/curriculum-public/-/blob/main/modules/001-reference-cases.md).
 
@@ -272,7 +287,7 @@ Full details: [`001-reference-cases.md` in the public repository](https://eu.git
 
 An `onboarding.md` file with the sections below. This is your first run of the loop from §1.5: let the AI draft it, hand-edit the `.md`, then keep the edited file — not a pasted chat reply. Keep it as a local file for now.
 
-1. **Identity.** Your name, your role, and the primary skill (one of the 10 roles) you will take Deep.
+1. **Identity.** Your name, your role, and the primary skill (one of the 10 roles) you will take Deep. "Role" is the job you do on your project today; "primary skill" is the one course track (out of 10) you choose for the Deep path. For most people it is the same thing — pick the track closest to your daily work: Business Analyst → Product Management / BA, Software Engineer → Engineering, QA / AQA → Quality, DevOps / SRE → Infrastructure & Operations, Delivery / Project Manager → Delivery & PM. If your job sits between two tracks — say, a Tech Lead between Engineering and Architecture — pick the one where you make most of your decisions.
 2. **Maturity self-read.** An honest L1 / L2 / L3 reading on each of the five dimensions, scoring the team or project you work on — not yourself — with one sentence of evidence each. Use **Score where your team is today** below.
 3. **What I expect.** One paragraph: what success looks like for you, in terms of how your work will be different — not in course terms.
 4. **Tool setup.** Set up and verify your tools using the **Tool setup sequence** below. A "requested" tool is not a verified tool.
@@ -298,6 +313,8 @@ For each of the five dimensions, mark your team or project at L1, L2, or L3 and 
 | 4 | Performance Tracking | Whether the team measures AI's impact on delivery |
 | 5 | DAU (Daily Active Use) | How many people actually use AI tools day to day |
 
+A filled row looks like this: *Reusability — L2 — "Prompts are shared in a team channel, but nothing is versioned or has an owner."*
+
 If you do not have evidence for a dimension yet (for example, no one tracks Daily Active Use), score it L1 and say so in the evidence column. That is itself an honest reading.
 
 ### Tool setup sequence
@@ -307,7 +324,7 @@ Work through these in order; verify each before moving on.
 1. **Check what's approved.** Ask on your project which AI tools you are allowed to use. Request anything you don't already have through your engagement's catalog or the EPAM Support Portal. File requests early — some take a few days.
 2. **Chat assistant (DIAL).** Sign in to EPAM DIAL. *Verify:* run one prompt and compare two models.
 3. **IDE with a coding agent.** Set up your approved IDE and coding agent (e.g. VS Code + GitHub Copilot, or Cursor) and sign in. *Verify:* open a file and accept one AI completion.
-4. **Claude via CodeMie.** Install the CodeMie CLI, configure your CodeMie SSO profile, and connect Claude Desktop through the CodeMie proxy. *Verify:* send one message and confirm it routes through CodeMie.
+4. **Claude via CodeMie.** Install the CodeMie CLI, configure your CodeMie SSO profile, and connect Claude Desktop through the CodeMie proxy — follow the step-by-step guide [Connect Claude Desktop via CodeMie Proxy](https://github.com/codemie-ai/codemie-code#connect-claude-desktop-via-codemie-proxy). *Verify:* send one message and confirm it routes through CodeMie.
 5. **DIAL API key.** Request a DIAL API key through the EPAM Support Portal (personal or project usage pattern). *Verify:* call any DIAL-routed model with the key (one-line script or `curl`).
 
 If you are not on an EPAM engagement, treat this as the shape of the sequence and substitute the equivalents from §1.6.
@@ -322,7 +339,7 @@ Pick one scenario and confirm it can carry the whole course. A workable running 
 - some data behind it, and
 - a real team context.
 
-If your scenario is missing most of these, widen it or pick a reference case (A / B / C) instead — the summary table is in §2, the full write-ups are in [`001-reference-cases.md` in the public repository](https://eu.git.epam.com/airun-mission-26-ai-factory/curriculum-public/-/blob/main/modules/001-reference-cases.md). You do not need to map it to every role now — Module 020 onward revisits fit as you go.
+If your scenario is missing most of these, widen it or pick a reference case (A / B / C) instead — the summary table is in §2, the full write-ups are in [`001-reference-cases.md` in the public repository](https://eu.git.epam.com/airun-mission-26-ai-factory/curriculum-public/-/blob/main/modules/001-reference-cases.md). You do not need to map it to every role now — Module 020 onward revisits fit as you go. The reference cases are built for this course: each role module names the case its katas accept, and Case A or B works in all of them except the Data module, which runs on its own Case C. If you are not sure your own project will stretch across all 10 role modules, take Case A now — switching cases mid-course breaks your chain of artefacts.
 
 > **If your Deep role is Data:** Case C (Customer 360 on Databricks) is data-centric and won't cover everything — a UI surface, for instance. Use Case A or B, or your own project, as the spine, and treat Case C as your Data deep-dive.
 
@@ -367,8 +384,24 @@ Save this as `onboarding.md`. Fill in every section; do not delete any header.
 
 **One-paragraph scope:** [Your scenario — one paragraph: value hypothesis, a user-facing surface, a codebase, data, and a team context.]
 
-**Gut-check:** [Value hypothesis, a user-facing surface, a codebase, data, a team context — note any gaps.]
+**Gut-check** — answer each question in one short line:
+
+- Why build it? …
+- Who uses it, and where? …
+- Is there code? …
+- Is there data? …
+- Is there a team? …
+- Anything missing? …
 ```
+
+A filled gut-check looks like this:
+
+- *Why build it?* Support agents will close claims 2× faster.
+- *Who uses it, and where?* Support agents, in a web dashboard.
+- *Is there code?* Yes — the team's `claims-api` repository.
+- *Is there data?* Yes — five years of past claims.
+- *Is there a team?* Yes — 6 developers and 1 QA.
+- *Anything missing?* No design files yet. A gap, not a blocker.
 
 **Done when:** your tools are set up and verified · you have a running case that passes the gut-check · `onboarding.md` is filled in and saved.
 

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 256" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="760" height="256" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="twoway--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+  <text x="380" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The two-way L3 contract — delivery runs both ways</text>
+
+  <!-- Left: the manager owes (blue) -->
+  <rect x="20" y="46" width="312" height="190" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5" rx="6"/>
+  <text x="176" y="72" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5f8a">The manager owes the team</text>
+  <text x="36" y="104" font-size="10" fill="#333">▸ a maturity roadmap with named owners</text>
+  <text x="36" y="130" font-size="10" fill="#333">▸ adoption metrics with defined denominators</text>
+  <text x="36" y="156" font-size="10" fill="#333">▸ AI cost visible in the dashboard</text>
+  <text x="36" y="182" font-size="10" fill="#333">▸ clear escalation paths</text>
+  <text x="36" y="208" font-size="10" fill="#333">▸ a named executive sponsor</text>
+
+  <!-- Right: every role gives back (green) -->
+  <rect x="428" y="46" width="312" height="190" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.5" rx="6"/>
+  <text x="584" y="72" text-anchor="middle" font-size="13" font-weight="600" fill="#1e6b2a">Every role gives back, each sprint</text>
+  <text x="444" y="104" font-size="10" fill="#333">▸ carry-forwards in version control</text>
+  <text x="444" y="130" font-size="10" fill="#333">▸ clear, testable acceptance criteria</text>
+  <text x="444" y="156" font-size="10" fill="#333">▸ documented decisions (Decision Memory)</text>
+  <text x="444" y="182" font-size="10" fill="#333">▸ honest maturity evidence</text>
+  <text x="444" y="208" font-size="10" fill="#333">▸ retros that produce artefacts</text>
+
+  <!-- reciprocal arrows -->
+  <line x1="340" y1="116" x2="420" y2="116" stroke="#999" stroke-width="1.5" marker-end="url(#twoway--arrow)"/>
+  <line x1="420" y1="206" x2="340" y2="206" stroke="#999" stroke-width="1.5" marker-end="url(#twoway--arrow)"/>
+  <text x="380" y="156" text-anchor="middle" font-size="9" fill="#888">both</text>
+  <text x="380" y="168" text-anchor="middle" font-size="9" fill="#888">ways</text>
+</svg>

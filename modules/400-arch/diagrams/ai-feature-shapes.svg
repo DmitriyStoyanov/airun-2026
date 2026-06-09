@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 366" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="760" height="366" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="shape-up" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+
+  <text x="380" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Choosing the shape of an AI feature — pick the simplest that fits</text>
+
+  <!-- escalation arrow + rotated scale label -->
+  <line x1="52" y1="330" x2="52" y2="52" stroke="#999" stroke-width="1.5" marker-end="url(#shape-up)"/>
+  <text x="32" y="191" transform="rotate(-90 32 191)" text-anchor="middle" font-size="10" fill="#888">default ↓     climb only when forced ↑</text>
+
+  <!-- Agent (top — most to justify) -->
+  <rect x="80" y="46" width="660" height="54" fill="#f5e6d3" stroke="#c9956a" rx="6"/>
+  <text x="96" y="79" font-size="13" font-weight="600" fill="#7a4a1e">Agent</text>
+  <line x1="220" y1="54" x2="220" y2="92" stroke="#e3cdb3" stroke-width="1"/>
+  <text x="232" y="70" font-size="10" fill="#555">the model chooses the steps at run time</text>
+  <text x="232" y="88" font-size="10" fill="#333">use when: the path genuinely can't be known in advance</text>
+
+  <!-- Workflow -->
+  <rect x="80" y="124" width="660" height="54" fill="#d8eaf6" stroke="#5b9ec9" rx="6"/>
+  <text x="96" y="157" font-size="13" font-weight="600" fill="#1d5f8a">Workflow</text>
+  <line x1="220" y1="132" x2="220" y2="170" stroke="#bcd7ea" stroke-width="1"/>
+  <text x="232" y="148" font-size="10" fill="#555">LLM steps chained in a fixed, named order</text>
+  <text x="232" y="166" font-size="10" fill="#333">use when: the path is known but several steps need judgement</text>
+
+  <!-- Automation -->
+  <rect x="80" y="202" width="660" height="54" fill="#d8eaf6" stroke="#5b9ec9" rx="6"/>
+  <text x="96" y="235" font-size="13" font-weight="600" fill="#1d5f8a">Automation</text>
+  <line x1="220" y1="210" x2="220" y2="248" stroke="#bcd7ea" stroke-width="1"/>
+  <text x="232" y="226" font-size="10" fill="#555">one scripted LLM call in a fixed place</text>
+  <text x="232" y="244" font-size="10" fill="#333">use when: a single step needs language understanding</text>
+
+  <!-- Standard service (bottom — the default) -->
+  <rect x="80" y="280" width="660" height="54" fill="#d4edd8" stroke="#4a9e58" rx="6"/>
+  <text x="96" y="313" font-size="13" font-weight="600" fill="#1e6b2a">Standard service</text>
+  <line x1="220" y1="288" x2="220" y2="326" stroke="#bfe0c6" stroke-width="1"/>
+  <text x="232" y="304" font-size="10" fill="#555">plain deterministic code, no LLM</text>
+  <text x="232" y="322" font-size="10" fill="#333">use when: the rules are known and fixed — most of the system</text>
+
+  <!-- Footer -->
+  <text x="380" y="354" text-anchor="middle" font-size="11" fill="#555">Pick the simplest shape that fits — an agent, and especially multi-agent, is a choice to justify, not a default.</text>
+</svg>

@@ -3,7 +3,7 @@ type: role-module
 module_id: 400
 title: Architecture
 created: 2026-05-30
-last_reviewed: 2026-06-01
+last_reviewed: 2026-06-08
 status: review
 role_focus: [solution-architect, software-architect, technical-architect, enterprise-architect]
 audience_wide: all

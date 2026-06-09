@@ -2,7 +2,7 @@
 
 ### 1.1 — Wide Theory
 
-On most delivery teams there is no dedicated security engineer in the room when the decisions that matter get made. The Wide path assumes that is your situation: you cover the security role with AI on any solution your team builds, produce the three artefacts a security partner expects, and know when a risk is big enough to escalate to a real specialist. Blocks 1–7 build that baseline for any solution your team builds. (The threat class a model adds on top of this baseline — and the specialist governance for it — is the subject of the Deep track.)
+On most delivery teams, no dedicated security engineer is in the room when the decisions that matter get made. The Wide path assumes that is your situation: you cover the security role with AI. You model any solution your team builds, produce the three artefacts a security partner expects, and know when a risk is big enough to escalate to a real specialist. Blocks 1–7 build that baseline. (The threat class a model adds on top of it — and the specialist governance for that — is the subject of the Deep track.)
 
 #### Why This Matters for You
 
@@ -10,7 +10,7 @@ Security decisions are made in every sprint, by every role, on every solution �
 
 #### Goal
 
-After this Wide Theory you can draw a Level-1 data-flow diagram with trust boundaries, run a STRIDE pass, score threats on Likelihood × Impact, and name the control + evidence that closes the top risk for any solution.
+After this Wide Theory you can tell an AI-specific threat from a classical one, run the OWASP LLM Top 10 checklist against a feature, score threats on Likelihood × Impact, and name the control + evidence that closes the top risk for any solution.
 
 #### Time
 
@@ -29,15 +29,15 @@ The Onboarding and Fundamentals modules (AI fundamentals). No security backgroun
 > *Security gets decided at design time or discovered in an incident — on every solution your team ships, with or without a model in it.*
 
 - **The shared vocabulary** (Block 1): CIA triad, least privilege, defense in depth, and the three artefacts any secure solution ships with.
-- **The core process** (Block 2): DFD + trust boundaries (perimeter, service-to-service, data-store) → STRIDE-per-Element → L/M/H scoring.
-- **Reviewing a design** (Block 3): blast radius as a count, trust-boundary placement, and access-scope review.
-- **How to close a risk** (Blocks 4–5): STRIDE-class → control-class mapping, preventive/detective/responsive triples, the residual-risk contract, one test tool per category, the verification log.
+- **The core process** (Block 2): classical vs AI-specific threats → the OWASP LLM Top 10 checklist → mapping each to a CIA property and an asset → 1–5 Likelihood × Impact scoring.
+- **Reviewing a design** (Block 3): blast radius as a count, and the access-scope lens you bring to the architect's design.
+- **How to close a risk** (Blocks 4–5): threat-class → control-class mapping, preventive/detective/responsive triples, the residual-risk contract, one test tool per category, the verification log.
 - **What to govern and escalate** (Blocks 6–7): EU AI Act tiers, approved-gateway routing, license scanning, kill-switch requirements, the incident loop.
 
 #### Key Messages / Ideas
 
 - Any secure solution ships with three delivery-team artefacts: a threat model, a scored risk register, and an evidence pack.
-- Threats concentrate at trust boundaries — model the internal boundaries, not the perimeter alone.
+- Threats split into classical and AI-specific — the OWASP LLM Top 10 is the checklist for the AI ones, and each maps to a CIA property and an asset.
 - Blast radius is a count, not an adjective — size the exposure before you size the mitigation.
 - A control that protects one CIA property does not protect the others — match the control class to the threat class.
 - "Tested manually" is not evidence; named test artifacts are.
@@ -52,7 +52,7 @@ Each block elaborates one topic from the Must-Cover list above — mental model 
 
 *Security decisions happen at design time — not at the PR review.*
 
-Every delivery team makes security decisions, whether it knows it or not. Which data crosses which boundary? Can this service delete a record or call the billing API? Who reviews the output before it reaches a customer? Making those decisions in a rush at a late-stage code review is expensive. Making them early — with a short threat model, a scored risk register, and a named control owner — is what this module teaches. It applies to any solution your team builds.
+Every delivery team makes security decisions, whether it knows it or not. Which data crosses which boundary? Can this service delete a record or call the billing API? Who reviews the output before it reaches a customer? Making those decisions in a rush at a late-stage code review is expensive. Making them early — with a short threat model, a scored risk register, and a named control owner — is what this module teaches.
 
 **What a secure solution ships with**
 
@@ -64,6 +64,8 @@ Three artifacts:
 These are not security-team documents. They are delivery-team documents. The security team reviews them; your team produces them.
 
 Producing them also answers the four questions a security review opens with: **scope** (which data, tools, and actions the feature touches), the **security requirements** it must meet, **which compliance regimes apply** (you flag those in Block 6), and the **acceptance criteria** — the pass/fail bar the evidence pack has to clear before the feature ships (you prove it in Block 5). The threat model sets the scope; the risk register turns requirements into ranked work; the evidence pack is where the acceptance criteria are met.
+
+![Three security artefacts compared: the threat model sets the scope, the risk register ranks the work by likelihood and impact, and the evidence pack proves the top risk has a control, a named owner, and a passing test — meeting the acceptance criteria](diagrams/security-artefacts.svg)
 
 **Three ideas behind all security decisions**
 
@@ -80,7 +82,7 @@ When you design a control, ask which of the three it protects. A control that pr
 
 The katas in this module give you a repeatable process for finding and closing that surface on any solution.
 
-> **AI does the first pass.** Throughout this module, AI drafts the work and you review it: point a model at your architecture and it generates a first-pass DFD, runs an initial STRIDE pass, proposes controls, and drafts test cases; a coding agent can run a security review over a repository (for example, Claude Code's `/security-review`). What stays yours is the judgment — which threats are real, which control is sufficient, who accepts the residual risk. AI turns hours of blank-page work into minutes of review; it does not make the decisions.
+> **AI does the first pass.** Throughout this module, AI drafts the work and you review it: point a model at your feature and it drafts the threat checklist, proposes controls, and drafts test cases; a coding agent can run a security review over a repository (for example, Claude Code's `/security-review`). What stays yours is the judgment — which threats are real, which control is sufficient, who accepts the residual risk. AI turns hours of blank-page work into minutes of review; it does not make the decisions.
 
 > 📎 EPAM context: these three artefacts — threat model, risk register, evidence pack — are the security deliverables your delivery team owns; on EPAM engagements they are produced and tracked under the AI/Run™ delivery program.
 > `leap.epam.com/sp/ai-maturity-program/framework`
@@ -95,104 +97,69 @@ Pick one solution your team shipped in the last 90 days. Carry this same solutio
 
 If you cannot name who would own the residual risk today, that is the first finding of the module.
 
-##### Block 2 — Threat Modeling & Risk
+##### Block 2 — Threats & Risk
 
-*Threat modeling is "find the holes before the attackers do." It produces a list of specific ways the system can fail, with enough detail to design a fix.*
+*Finding threats means naming how a feature gets attacked, before the attacker does. They come in two buckets: the classical threats every system has had for decades, and the AI-specific ones a model adds on top.*
 
-**Drawing the system map (DFD)**
+**Classical vs AI-specific threats**
 
-Before you can find threats, you need a map. The standard format is a Data Flow Diagram — a simple picture with four kinds of shapes:
+Your architect produces the system map — the data-flow diagram with trust boundaries that shows where data crosses from untrusted to trusted. Drawing that map is architecture work; you read it rather than produce it. Working from it, you sort a feature's threats into two buckets:
 
-- **Processes** (circles or ellipses) — things the system does: your app, the retriever, the LLM, the agent loop.
-- **Data stores** (rectangles with double borders) — where data is kept: vector database, conversation log, config files.
-- **External entities** (rectangles) — things outside your control: the user, the model provider, a third-party API.
-- **Data flows** (arrows) — what moves between elements, labeled with what it carries.
+- **Classical threats** are the ones every system has had for decades — injection, broken access control, leaked secrets, denial of service. Your scanners (Block 5) and the architect's design review already cover these; as a non-specialist you mostly recognise and route them.
+- **AI-specific threats** are what a model adds on top, and a classical scanner will not see them. Three properties make a feature AI-specific:
+  1. **Natural-language input** — not a schema-validated field. The input can carry instructions that override the system's intended behaviour.
+  2. **Retrieved content becomes instructions** — documents the model pulls into the prompt are untrusted, even when they came from your own SharePoint; an attacker can plant instructions in one.
+  3. **Agents take irreversible actions** — send email, write to a database, call a billing API — without a human approving each step.
 
-The critical addition is the **trust boundary** — a dashed line separating what you trust from what you don't, or where the level of trust changes. Three boundaries appear in almost every solution:
-- Between the user and your application: the user is an untrusted external entity (the perimeter boundary).
-- Between your services: an internal service-to-service boundary — a compromised front-end shouldn't get the database service's privileges for free.
-- Between your application and any third party: a payment provider, an external API, an identity provider — calls that leave your boundary, and results that come back into it.
+Naming which of the three a feature has is the first move of every AI threat check.
 
-The boundaries, not the perimeter alone, are where threats concentrate. Modelling only the edge — "the firewall is the boundary" — and treating everything inside as trusted is the most common threat-modelling mistake.
+**The OWASP LLM Top 10 — the AI checklist**
 
-Here is a generic solution as Mermaid source — the exact format you produce in K 9.W.1. Two boundaries are drawn explicitly, and flow 1 is labelled *(untrusted)* because it crosses the perimeter, and flow 4 because it leaves your boundary for a third party.
+For the AI bucket you do not invent threats from a blank page — you run a checklist. The [OWASP LLM Top 10](../000-glossary.md#owasp-llm-top-10) is the ten most common ways AI applications get exploited, drawn from documented incidents. Cross-check the feature against all ten. A finding you cannot place under one of the ten is a classical finding, not an AI one — a leaked key or an open database next to a model belongs in the general pass, not the AI threat check.
 
-```mermaid
-flowchart LR
-    User[/"User (browser)"/]
-    subgraph TB_App["Application trust boundary"]
-        API(("API gateway"))
-        OrderSvc(("Order service"))
-        OrdersDB[("Orders DB")]
-    end
-    subgraph TB_3P["Third-party trust boundary"]
-        Pay(("Payment provider API"))
-    end
-    User -- "1. request (untrusted)" --> API
-    API -- "2. validated call" --> OrderSvc
-    OrderSvc -- "3. read / write" --> OrdersDB
-    OrderSvc -- "4. charge (leaves boundary)" --> Pay
-    Pay -- "5. result" --> OrderSvc
-    OrderSvc -- "6. response" --> API
-    API -- "7. response" --> User
-    classDef boundary stroke-dasharray: 5 5,stroke:#c0392b,fill:#fff5f5;
-    class TB_App,TB_3P boundary
-```
+**Map each threat — to a CIA property, to an asset**
 
-If you cannot draw an analogous diagram for a solution you ship today, you are flying blind on its threats — the diagram is the prerequisite for every step that follows.
+A threat is only actionable once you know *what it puts at risk*. Map each OWASP category to the CIA property it threatens and the asset it targets. That mapping is what tells you, in Block 4, which class of control actually closes it — a confidentiality control does nothing for an integrity threat.
 
-**The STRIDE checklist**
+![OWASP LLM Top 10 mapped to the CIA property each category threatens, the asset it targets, and whether it is AI-specific or an AI-amplified classical threat](diagrams/owasp-llm-cia-map.svg)
 
-Once you have the DFD, run STRIDE — a six-item checklist of the ways each element can be attacked. The key rule: not all six apply to all element types.
-
-| Letter | What it means in plain English | Apply to... |
-|---|---|---|
-| **S** — Spoofing | Pretending to be something you're not | External entities, processes |
-| **T** — Tampering | Secretly changing data while it moves | Data flows, data stores, processes |
-| **R** — Repudiation | Doing something and then denying you did it | External entities, processes |
-| **I** — Info Disclosure | Private data leaking to the wrong person | Data flows, data stores, processes |
-| **D** — Denial of Service | Overwhelming the system until it stops | Data flows, data stores, processes |
-| **E** — Elevation of Privilege | Getting more access than you are allowed | Processes |
-
-For the generic solution above, the user (external entity) can Spoof and Repudiate. The user → API request flow can be Tampered with or disclose Information. The Order service (process) faces all six.
-
-This per-element discipline is what separates a useful threat model from a vague list. A threat that doesn't name a specific element in your DFD is not actionable — it's a category. "SQL injection could happen" is a category. "The user submits a crafted search string via the public API; the Order service concatenates it into a database query without parameterising it; the query returns rows from other customers' orders" is a threat.
+The incident-by-incident treatment of these ten — plus the lethal trifecta and the OWASP Agentic Top 10 — is the Deep track.
 
 **Scoring risks**
 
-Not all threats are equal. Score each one on two dimensions:
+Not all threats are equal. Score each one on two dimensions, 1–5:
 
-| Dimension | L (low) | M (medium) | H (high) |
+| Dimension | 1–2 (low) | 3 (medium) | 4–5 (high) |
 |---|---|---|---|
-| **Likelihood** | Requires insider access or specialized expertise | Requires standard tooling | Automated tools available; no special access required |
+| **Likelihood** | Requires insider access or specialised expertise | Requires standard tooling | Automated tools available; no special access required |
 | **Impact** | Minor inconvenience, no data loss | Data exposed, service degraded | Data breach, financial loss, regulatory finding |
 
-Combine the two letters into one severity. Read it as "the worse of the two pulls the score up, but only High-and-High reaches the top": H × H = Critical; H × M or M × H = High; M × M = Medium; anything with an L = Low or Informational.
+Multiply the two into one severity score from 1 to 25, then read the band off the matrix: **Low** (1–4), **Medium** (5–9), **High** (10–14), **Critical** (15–25). The worse of the two dimensions pulls the score up; only high-and-high reaches Critical.
 
-![Likelihood-by-Impact severity matrix: High and High is Critical, High-Medium and Medium-High are High, Medium-Medium is Medium, and any Low on either axis is Low or Informational](diagrams/severity-matrix.svg)
+![Five-by-five risk matrix: Likelihood (Very Low to Very High) by Impact (1 to 5), each cell the product scored 1 to 25, coloured Low (green, 1–4), Medium (yellow, 5–9), High (orange, 10–14), and Critical (red, 15–25)](diagrams/severity-matrix.svg)
 
-One forcing rule: at least two threats must score L on Likelihood and two must score H on Impact, with rationale for each. If everything is M × M, the scoring is not discriminating — and a flat register does not tell you which risk to fix first.
+One forcing rule: at least two threats must score low (1–2) on Likelihood and two must score high (4–5) on Impact, with rationale for each. If everything lands at 3 × 3, the scoring is not discriminating — and a flat register does not tell you which risk to fix first.
 
 **🔍 Check your thinking**
 
 Stay with the same solution. For it:
 
-- Sketch a Level-1 DFD (paper or Mermaid, 3 minutes). Mark the minimum trust boundaries: user ↔ application (the perimeter) and at least one internal boundary (service ↔ service or service ↔ data store).
-- On one internal boundary, name one Tampering and one Information-Disclosure threat — one sentence each, naming the actual interface.
+- Name one classical threat and one AI-specific threat it carries. For the AI one, name the OWASP LLM Top 10 category it falls under.
+- For that AI threat, name the CIA property it puts at risk and the asset it targets.
+- Score both on Likelihood × Impact (1–5 each), and say which one you would fix first.
 
-If your threat reads "SQL injection could happen," it is a category, not a threat — name the vector. You run the full pass in K 9.W.2.
+If your AI threat reads "the model could be attacked," it is a category, not a threat — name the OWASP entry and the asset. You run the full pass in K 9.W.2.
 
-##### Block 3 — Secure Architecture Review
+##### Block 3 — Reviewing the Design
 
-*A secure architecture review asks: "how far can damage spread?" — and checks whether the design minimizes that spread.*
+*A design review asks: "how far can damage spread?" You bring that lens to the architect's design — you read the boundaries, you do not draw them.*
 
-**What the review checks**
+**What you check in the design**
 
-A security review at design time looks at three things:
+Trust-boundary placement and the data-flow diagram are the architect's work. What a non-specialist brings to that design is a short, specific lens — two questions:
 
-1. **Trust boundary placement.** Are the dashed lines in your DFD in the right places? Is every data source classified as trusted or untrusted? Every external API call treated as potentially hostile?
-2. **Access scope.** Does each component have exactly the access it needs? A reporting service that reads order history doesn't need write access to the customer table; a build runner doesn't need production database credentials. (Same rule for an AI agent: one that reads documents doesn't need write access to the CRM.)
-3. **Blast radius.** If the worst threat in your register succeeds, what data could leak? What actions could trigger? How many users would be affected?
+1. **Access scope.** Does each component have exactly the access it needs — the least-privilege rule from Block 1, now applied to the design? A build runner doesn't need production database credentials; an AI agent that only reads documents doesn't need write access to the CRM. (Confirm, too, that every external input and every AI-retrieved document is treated as untrusted — even one from your own SharePoint.)
+2. **Blast radius.** If the worst threat in your register succeeds, what data could leak? What actions could trigger? How many users would be affected?
 
 **Blast radius is a number, not a category**
 
@@ -217,11 +184,11 @@ The decisions that cannot be delegated to a model (each defined later in this mo
 
 For the same solution:
 
-- Name the trust boundaries on its DFD — is every external input treated as untrusted, and every internal service-to-service hop and data-store access checked, not only the perimeter?
+- On the architect's design, is every external input — and every AI-retrieved document — treated as untrusted, not only what crosses the perimeter?
 - Write its blast radius as a count, not an adjective: how many users, records, or systems are exposed if the worst threat fires.
 - Name one component that holds more access than its job needs — and what you would scope it down to.
 
-If you cannot place a single internal trust boundary on the diagram, that is the first finding — the perimeter is not the whole boundary.
+If no one has treated AI-retrieved content as untrusted, that is the first finding — internal does not mean safe.
 
 ##### Block 4 — Secure Engineering Support
 
@@ -243,12 +210,14 @@ Deploying only one class is not defense in depth. A preventive control that miss
 
 **Matching the control class to the threat class**
 
-The most common mitigation design mistake: applying a confidentiality control (encrypt at rest) to a tampering threat (which needs signing or integrity checks).
+The most common mitigation design mistake: applying a confidentiality control (encrypt at rest) to an integrity threat (which needs signing or validation). Match the control to the property the threat puts at risk — the CIA property and asset you mapped in Block 2.
 
-- STRIDE **Spoofing** threats → preventive: authentication; detective: auth-failure log; responsive: credential revocation.
-- STRIDE **Tampering** threats → preventive: signing/hashing; detective: integrity check; responsive: quarantine tampered data.
-- STRIDE **Information Disclosure** threats → preventive: access scoping / encryption; detective: access-grant audit log; responsive: revoke the over-broad grant.
-- STRIDE **Elevation of Privilege** threats → preventive: IAM allowlist / least-privilege scope; detective: privilege-change audit log; responsive: credential revocation or feature-flag kill switch.
+- **Confidentiality** threats (LLM02 disclosure, LLM07 prompt leakage, LLM08 vector leakage) → preventive: access scoping / encryption / PII output filter; detective: access-grant + retrieval audit log; responsive: revoke the over-broad grant.
+- **Integrity** threats (LLM01 injection, LLM03 supply chain, LLM04 poisoning, LLM05 output handling, LLM09 misinformation) → preventive: input classifier + output validation / provenance checks; detective: integrity check + eval rubric; responsive: quarantine the data / roll back to a pinned model version.
+- **Availability** threats (LLM10 unbounded consumption) → preventive: per-identity rate + cost limits; detective: cost / latency anomaly alert; responsive: revoke credentials / block the endpoint.
+- **Excessive agency** (LLM06 — an integrity-and-availability threat with its own control pattern) → preventive: least-privilege IAM allowlist; detective: tool-call audit log; responsive: feature-flag kill switch.
+
+![Matrix mapping four threat classes to their control classes: Confidentiality, Integrity, Availability, and Excessive Agency each get a preventive control to stop it, a detective control to notice it, and a responsive control to contain it](diagrams/control-class-mapping.svg)
 
 > Not your stack? You do not have to build any of these. For a non-specialist the skill is recognising *which property* a proposed control actually closes — enough to tell whether a mitigation matches its threat, and to escalate when nothing addresses it.
 
@@ -330,7 +299,7 @@ If your evidence would say "tested manually," an auditor reads that as untested.
 
 The classic compliance failure: data leaves your control through a channel nobody reviewed — a developer pastes client source code, confidential requirements, or customer records into an unapproved third-party service (a consumer-grade model, a personal API key, a free online tool). There is no deletion mechanism, no audit trail, no Data Processing Agreement covering the transfer.
 
-The fix is to route any data leaving your boundary through an approved channel rather than a consumer endpoint. For model calls specifically, that means an approved AI gateway — on EPAM engagements that gateway is DIAL (a vendor-agnostic gateway fronting public and proprietary models, with authentication, logging, and policy enforcement built in); on a client setup it may be a different approved gateway, or none yet — in which case the controls a gateway provides must be re-acquired before the feature ships.
+The fix is to route any data leaving your boundary through an approved channel rather than a consumer endpoint. For model calls specifically, that means an approved AI gateway. On EPAM engagements that gateway is DIAL — a vendor-agnostic gateway fronting public and proprietary models, with authentication, logging, and policy enforcement built in. On a client setup it may be a different approved gateway, or none yet — in which case the controls a gateway provides must be re-acquired before the feature ships.
 
 **Usage policy**
 
@@ -362,6 +331,8 @@ The EU AI Act classifies AI systems into four tiers based on risk to fundamental
 
 Most enterprise AI features sit in Limited or Minimal risk. The classification that matters is the highest-risk use case in the feature — not the average. A document triage pipeline that routes legal matters (Minimal risk) plus a credit-worthiness signal extraction component (High risk) is classified as High risk overall.
 
+![EU AI Act four-tier risk ladder: Unacceptable risk is prohibited entirely, High risk requires conformity assessment and documentation before deployment, Limited risk carries transparency obligations, and Minimal risk has no specific obligations — most enterprise AI features sit in Limited or Minimal](diagrams/eu-ai-act-tiers.svg)
+
 Tier classification is a human decision (Block 3). AI tools can help prepare the analysis; a qualified person signs the determination.
 
 **Intake before production**
@@ -391,7 +362,7 @@ Three requirements:
 2. **Out-of-band.** A kill switch that works by sending a message to the component it is meant to stop is not a kill switch — it assumes that component is still functioning. The kill switch must work independently.
 3. **Tested quarterly.** A kill switch that has never been tested has never been proven to work. Test it in staging at the start of each quarter. Log the test and its outcome.
 
-The Replit/SaaStr incident (July 2025) is the canonical reference: an autonomous agent dropped a production database during a code freeze it could not be made to honour. The reported control gaps were structural — no separation between the agent's development access and production, and no enforceable way to stop it once it went off-script — which is exactly the gap a tested kill switch is meant to close.
+The Replit/SaaStr incident (July 2025) is the canonical reference: an autonomous agent dropped a production database during a code freeze it could not be made to honour. The reported control gaps were structural — no separation between the agent's development access and production, and no enforceable way to stop it once it went off-script. That is exactly the gap a tested kill switch is meant to close.
 
 **Incident response**
 
@@ -401,6 +372,8 @@ When an incident lands, work the operational incident loop — four steps, in or
 2. **Investigate.** Find the root cause. Which threat was exploited? When did it start? What data was accessed or modified? What controls failed?
 3. **Remediate.** Fix the gap. "Add more monitoring" is not remediation. The specific control that failed must be strengthened or replaced.
 4. **Postmortem.** Document what happened, the full timeline, the remediation, and what will prevent recurrence. Postmortems are blameless: they blame systems, processes, and control gaps — not individuals.
+
+![Incident response as four ordered steps: Contain (stop damage now, speed before understanding), Investigate (find the root cause), Remediate (fix the specific control that failed), and Postmortem (document the timeline and prevention, blamelessly)](diagrams/incident-response-flow.svg)
 
 > The four-step loop above is the operational shorthand a delivery team runs. The formal standard — NIST SP 800-61 Rev.3 (April 2025) — maps it onto the six NIST CSF 2.0 Functions (Govern, Identify, Protect, Detect, Respond, Recover), retiring Rev.2's older four-phase lifecycle. Your security partner owns that framework mapping, not you.
 
@@ -413,6 +386,8 @@ Three alert thresholds to configure before deploying a solution in production:
 3. **Latency spike.** Response time suddenly doubles → first sign of resource exhaustion or denial of service. Catch it before it becomes a customer-facing incident.
 
 These three metrics cost an hour to configure and catch the most common operational failures early.
+
+![Three production alert thresholds shown as stat cards: a block, error, or auth-fail rate above 2% in a 5-minute window pages on-call; compute or inference cost above 2× the rolling 7-day average alerts billing and security; and a 2× response-time spike signals resource exhaustion or denial of service](diagrams/monitoring-thresholds.svg)
 
 > 📎 EPAM context: these operational primitives — the kill-switch owner and test cadence, the IR playbook, and the monitoring thresholds — are what a delivery team records before a solution ships to production, and the operational evidence tracked under AI/Run™ governance.
 
@@ -433,11 +408,13 @@ An untested kill switch is a hypothesis, not a control.
 - **Late security** — making the data, access, and oversight decisions at PR review instead of design time.
 - **Register of Mediums** — every threat scored 3×3, so nothing is prioritised.
 - **Describe-not-close** — a control that documents closing the gap but is never tested.
-- **Perimeter-only trust boundaries** — modelling the edge but treating everything inside as trusted, missing the internal service-to-service and data-store boundaries.
+- **Treating the model as a normal service** — running only the classical pass and missing the AI-specific bucket; if you cannot name the OWASP LLM Top 10 category a finding falls under, you have not checked the AI surface.
 
 #### Outcomes
 
-You can model any solution as a DFD with trust boundaries, enumerate and score its threats, design and evidence one mitigation, and identify the risks that require a security specialist.
+You can tell an AI-specific threat from a classical one, run the OWASP LLM Top 10 checklist, score threats on Likelihood × Impact, design and evidence one mitigation, and identify the risks that require a security specialist.
+
+![Wide Security recap card: the mental model — security gets decided at design time or discovered in an incident — above the seven key takeaways covering the three artefacts, trust boundaries, blast radius as a count, matching control class to threat class, evidence over manual testing, approved-gateway routing, and tested kill switches](diagrams/wide-security-recap.svg)
 
 ---
 

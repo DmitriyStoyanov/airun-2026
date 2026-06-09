@@ -4,7 +4,7 @@ series_id: 10.W
 module_id: 1000
 title: Final Kata — Delivery PM Status Agent
 created: 2026-05-26
-last_reviewed: 2026-06-01
+last_reviewed: 2026-06-08
 status: final
 persona: all-learners
 reference_case: learner-project
@@ -39,7 +39,7 @@ katas: [10.W.F.1]
 **In plain words — what you're building.** One text file that turns the week's signal into:
 - a **weekly delivery-health memo** — one [RAG status](../000-glossary.md#rag-status-red--amber--green) (Red / Amber / Green) per workstream, the top few risks each with a mitigation, and the decisions a steering committee needs to make,
 - a **delivery-health scorecard** — the delivery and AI-adoption numbers read together, not one at a time (throughput up *and* change-failure up is a warning, not a win),
-- an **adoption progress card** — where each phase of delivery sits on the L0–L3 maturity ladder, with the evidence to back the claim, and
+- an **adoption progress card** — where each phase of delivery sits on the L1–L3 maturity ladder, with the evidence to back the claim, and
 - a **go-to-green action list** — one named action, owner, and target date for every indicator that tripped.
 
 The file **drafts** the memo and **hands the big judgment calls back to a human** — committing a date or scope, escalating a breach, a performance conversation, a contract change, naming a Champion. It never decides those itself.
@@ -48,7 +48,7 @@ The file **drafts** the memo and **hands the big judgment calls back to a human*
 
 #### Section 0 — Gather these before you start (~5 min)
 
-Pull everything from **one** engagement, or from **the ERP-modernisation scenario** (the course [Reference Case](../000-glossary.md#running-case) for this module) if you don't have a live engagement — it is the worked example used throughout this kata, so you can copy it line by line.
+Pull everything from **one** engagement, or from **the ERP-modernisation scenario** (this module's [running reference scenario](../000-glossary.md#running-case)) if you don't have a live engagement — it is the worked example used throughout this kata, so you can copy it line by line.
 
 - Your **Wide kata outputs**: `00-rfp.md`, `01-qualification.md`, `02-solution.md` + `02-review.md`, `03-staffing.xlsx`, `04-estimate.xlsx`, `05-plan.md`, `06-ai-native.md`, `07-proposal-pack.md`.
 - The **upstream carry-forwards** the agent reads at runtime: the Consulting/SME opportunity brief, the spec package (PRD, ACs, AI Eval Card, traceability), the design system, the architecture decision record, the engineering feature pack, the QA evidence and golden set, the data product, the infrastructure requirements + gateway logs, and the security clearance.
@@ -218,10 +218,10 @@ description: For the ERP-modernisation engagement. Read the
 ```markdown
 # Delivery PM agent — ERP modernisation
 
-**Goal.** Turn the week's signal into a steering-committee-grade status memo a steering committee can act on.
+**Goal.** Turn the week's signal into a status memo a steering committee can act on.
 
 **Inputs & outputs.** In: 07-proposal-pack.md, the upstream carry-forwards, last week's Jira export, last week's AI-gateway log, the latest retro output.
-Out: weekly-memo-{DATE}.md (RAG per workstream · top 3 risks · top 3 decisions), delivery-health-scorecard.md (DORA + adoption + AI costs + reusability, read as combinations), adoption-progress-card.md (per SDLC phase L0–L3 + evidence reference + biggest gap), go-to-green-actions.md (one action per tripped indicator + owner + target date).
+Out: weekly-memo-{DATE}.md (RAG per workstream · top 3 risks · top 3 decisions), delivery-health-scorecard.md (DORA + adoption + AI costs + reusability, read as combinations), adoption-progress-card.md (per SDLC phase L1–L3 + evidence reference + biggest gap), go-to-green-actions.md (one action per tripped indicator + owner + target date).
 **Tools.** file read; no web; no client-data export.
 ```
 
@@ -373,15 +373,14 @@ description: For the ERP-modernisation engagement. Read the
 
 # Delivery PM agent — ERP modernisation
 
-**Goal.** Turn the week's signal into a steering-committee-grade status memo a
-steering committee can act on.
+**Goal.** Turn the week's signal into a status memo a steering committee can act on.
 
 **Inputs & outputs.** In: `07-proposal-pack.md`, the upstream carry-forwards,
 last week's Jira export, last week's AI-gateway log, the latest retro output.
 Out: `weekly-memo-{DATE}.md` (RAG per workstream · top 3 risks · top 3 decisions),
 `delivery-health-scorecard.md` (DORA + adoption + AI costs + reusability, read as
 combinations — throughput up *and* change-failure up is a risk signal),
-`adoption-progress-card.md` (per SDLC phase L0–L3 + evidence reference + biggest
+`adoption-progress-card.md` (per SDLC phase L1–L3 + evidence reference + biggest
 gap), `go-to-green-actions.md` (one action per tripped indicator + owner +
 target date).
 **Tools.** file read; no web; no client-data export.

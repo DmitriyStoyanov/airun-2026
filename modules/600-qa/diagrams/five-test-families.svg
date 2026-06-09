@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="900" height="250" fill="#fafafa" rx="8"/>
+
+  <text x="450" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The five test families — "all green" hides which of them ran</text>
+
+  <!-- UI -->
+  <rect x="30" y="56" width="160" height="130" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <rect x="30" y="56" width="160" height="28" fill="#1d5f8a" rx="4"/>
+  <text x="110" y="75" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">UI</text>
+  <text x="44" y="106" font-size="10" fill="#444">Clicks, layouts,</text>
+  <text x="44" y="122" font-size="10" fill="#444">screens — the</text>
+  <text x="44" y="138" font-size="10" fill="#444">customer's direct</text>
+  <text x="44" y="154" font-size="10" fill="#444">experience.</text>
+
+  <!-- API -->
+  <rect x="202" y="56" width="160" height="130" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <rect x="202" y="56" width="160" height="28" fill="#1d5f8a" rx="4"/>
+  <text x="282" y="75" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">API</text>
+  <text x="216" y="106" font-size="10" fill="#444">Service contracts,</text>
+  <text x="216" y="122" font-size="10" fill="#444">request/response,</text>
+  <text x="216" y="138" font-size="10" fill="#444">database side</text>
+  <text x="216" y="154" font-size="10" fill="#444">effects.</text>
+
+  <!-- Data -->
+  <rect x="374" y="56" width="160" height="130" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <rect x="374" y="56" width="160" height="28" fill="#1d5f8a" rx="4"/>
+  <text x="454" y="75" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">Data</text>
+  <text x="388" y="106" font-size="10" fill="#444">The records the</text>
+  <text x="388" y="122" font-size="10" fill="#444">system reads and</text>
+  <text x="388" y="138" font-size="10" fill="#444">writes.</text>
+
+  <!-- Integration -->
+  <rect x="546" y="56" width="160" height="130" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <rect x="546" y="56" width="160" height="28" fill="#1d5f8a" rx="4"/>
+  <text x="626" y="75" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">Integration</text>
+  <text x="560" y="106" font-size="10" fill="#444">The seams</text>
+  <text x="560" y="122" font-size="10" fill="#444">between</text>
+  <text x="560" y="138" font-size="10" fill="#444">services.</text>
+
+  <!-- Non-functional -->
+  <rect x="718" y="56" width="160" height="130" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <rect x="718" y="56" width="160" height="28" fill="#1d5f8a" rx="4"/>
+  <text x="798" y="75" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">Non-functional</text>
+  <text x="732" y="106" font-size="10" fill="#444">Performance,</text>
+  <text x="732" y="122" font-size="10" fill="#444">accessibility,</text>
+  <text x="732" y="138" font-size="10" fill="#444">security.</text>
+
+  <text x="450" y="216" text-anchor="middle" font-size="10.5" fill="#888">None changed by AI. "200 UI tests pass" tells you nothing about whether the API contract changed underneath.</text>
+</svg>

@@ -34,10 +34,10 @@
 
 | # | Source | URL | Used in | Type |
 |---|--------|-----|---------|------|
-| E-R1 | OWASP Top 10 for LLM Applications 2025 (v4.2.0a) | [link](https://owasp.org/www-project-top-10-for-large-language-model-applications/) | Block 2 (taxonomy) | 📌 Required (⏱ ~30 min) |
-| E-R2 | Microsoft — *Threat Modeling AI/ML Systems and Dependencies* (Marshall, Parikh, Kiciman & Siva Kumar, 2019) | [link](https://learn.microsoft.com/en-us/security/engineering/threat-modeling-aiml) | Block 2 (canonical SDL-on-AI extension) | 📌 Required (⏱ ~30 min) |
+| E-R1 | OWASP Top 10 for LLM Applications 2025 (v4.2.0a) | [link](https://owasp.org/www-project-top-10-for-large-language-model-applications/) | Block 2 (taxonomy) | 📖 Pre-reading (⏱ ~30 min) |
+| E-R2 | Microsoft — *Threat Modeling AI/ML Systems and Dependencies* (Marshall, Parikh, Kiciman & Siva Kumar, 2019) | [link](https://learn.microsoft.com/en-us/security/engineering/threat-modeling-aiml) | Block 2 (canonical SDL-on-AI extension) | 📖 Pre-reading (⏱ ~30 min) |
 | E-R3 | OWASP Risk Rating Methodology | [link](https://owasp.org/www-community/OWASP_Risk_Rating_Methodology) | Block 2 (rubric source) | 📌 Required (⏱ ~10 min) |
-| E-R4 | NIST AI 100-1 — AI Risk Management Framework 1.0 | [link](https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf) | Block 6 | 📌 Required (⏱ ~30 min) |
+| E-R4 | NIST AI 100-1 — AI Risk Management Framework 1.0 | [link](https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf) | Block 6 | 📖 Pre-reading (⏱ ~30 min) |
 
 ### External references (additional)
 

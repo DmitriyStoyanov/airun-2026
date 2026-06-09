@@ -3,7 +3,7 @@ type: role-module
 module_id: 100
 title: Consulting & SME
 created: 2026-05-25
-last_reviewed: 2026-06-01
+last_reviewed: 2026-06-08
 status: review
 role_focus: [consultant, sme-vertical, sme-horizontal, principal-consultant, solution-architect-discovery]
 audience_wide: all
@@ -11,13 +11,13 @@ audience_deep: role_focus
 prerequisites: [10, 20]
 carries_forward_to: [200, 300, 400, 1000, 1111]
 consumes_from: []
-wide_theory_minutes: 45
+wide_theory_minutes: 50
 wide_katas_minutes: 120
 deep_theory_minutes: 180
 deep_katas_minutes: 240
 final_kata_minutes: 60
-total_minutes_wide_only: 225
-total_minutes_with_deep: 645
+total_minutes_wide_only: 230
+total_minutes_with_deep: 650
 tags: [consulting, sme-vertical, sme-horizontal, continuous-discovery, opportunity-brief, decision-memory, forward-deployed, responsible-ai, jtbd, wardley-mapping, nist-ai-rmf, eu-ai-act, atx, reference-cases]
 ---
 
@@ -27,7 +27,7 @@ tags: [consulting, sme-vertical, sme-horizontal, continuous-discovery, opportuni
 **Focus:** Set the SDLC's entry-point quality bar — turn ambiguous business intent into an opportunity brief that downstream PROD/BA, Design, Architecture, and Delivery can act on without re-doing discovery.
 **Deep for:** Consultants and SMEs (vertical/horizontal), plus principal consultants and solution architects in client-facing strategy or discovery roles.
 **Total time per learner:**
-- Wide path: 45 min Theory + 120 min Katas (8 × 15) + 60 min Final Kata ≈ 3.75h
+- Wide path: 50 min Theory + 120 min Katas (8 × 15) + 60 min Final Kata ≈ 3.8h
 - Deep path (own role): + 180 min Theory + 240 min Katas (8 × 30) ≈ +7h (Final Kata is universal — done once)
 
 Consulting and SME work sits at the gateway of the SDLC. Every downstream stage — PROD/BA, Design, Architecture, Engineering, QA, Data, Infra, Security, Management — inherits whatever decisions strategy, discovery made or skipped. The L3 distinction for this role is **discovery-as-asset** or **analysis-as-asset**: opportunity briefs, context packs, and **Decision Memory** entries are version-controlled artefacts that compound across engagements rather than slide decks that decay. This module trains you to produce that asset — and to consume it well when someone else hands one to you.

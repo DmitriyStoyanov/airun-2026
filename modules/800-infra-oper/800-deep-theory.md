@@ -2,11 +2,15 @@
 
 #### Why This Matters for You
 
-The platform you build decides whether your organisation's L3 ambition is real or aspirational. Every other role can ship beautiful artefacts — but if your cloud environment drifts from its IaC, your autoscaler reacts on the wrong signal, your CI/CD pipeline gates fail open, your incident runbook sends every ticket to L3, your post-release support has no playbook, your changelog hallucinates commits, or your AI gateway leaks secrets and lets cost run away, the L2 → L3 transition stalls. The hours below teach the disciplines that distinguish *"we deploy to the cloud"* from *"we operate and support cloud-hosted applications — with AI governed as one workload among them, and agents doing the routine ops and support work."*
+Let's be clear: the platform you build is what decides whether your organization's L3 ambition remains a slide-deck dream or becomes a working reality. Other roles can design beautiful artefacts, but if your cloud environment drifts from its infrastructure-as-code, if your autoscaler reacts to the wrong signals, if your CI/CD gates fail open, or if your AI gateway leaks secrets, the L2-to-L3 transition will stall. 
+
+This module teaches you the concrete engineering disciplines required to operate and support cloud-hosted applications—treating AI as a governed workload, and deploying agents to handle routine operations and support tasks.
 
 #### Goal
 
-Master the specifics of L3 platform operations and the AI/Agents/Skills automation patterns that make them tractable, organised by seven topics: Runtime Reliability, Cost & Resource Management, Incident-Request-Support, Post-Release Support, Operational Improvement, Model Serving (lightly), and Release / Metadata / Lifecycle Management. The Wide Theory is the prerequisite — this file assumes you already know what the operations role owns, how a released app reaches the cloud floor, what it costs, and how it is supported after launch.
+To master the details of L3 platform operations and the automation patterns (using AI, agents, and skills) that make them manageable. We organize this into seven core areas: Runtime Reliability, Cost & Resource Management, Incident-Request-Support, Post-Release Support, Operational Improvement, Model Serving (kept lightweight), and Release/Metadata/Lifecycle Management. 
+
+*Prerequisite:* You should already be familiar with the Wide Theory. We assume you understand the general SRE and DevOps responsibilities, how applications reach the cloud, and how post-launch support operates.
 
 #### Time
 
@@ -14,37 +18,40 @@ Master the specifics of L3 platform operations and the AI/Agents/Skills automati
 
 #### Audience
 
-DevOps engineers, SREs, platform engineers, build/release engineers.
+DevOps engineers, SREs, platform engineers, and build/release engineers.
 
 #### Prerequisites
 
-Wide Theory completed. Working familiarity with at least one CI/CD system, one IaC tool, and one observability platform (metrics, logs, traces).
+Completion of Wide Theory and a working familiarity with at least one CI/CD system, one Infrastructure-as-Code (IaC) tool, and one observability platform (metrics, logs, and traces).
 
 #### Must Cover
 
-> **At L3 you operate and support cloud-hosted applications with agents — while humans write the specs, evals, and guardrails that keep them honest.** AI is one governed workload behind the gateway, not a separate discipline that reorganises the platform.
+> **Core Principle:** At L3, you operate and support cloud-hosted applications using agents—while humans write the specifications, evaluations, and guardrails that keep those agents honest. AI is simply another governed workload behind the gateway, not a separate discipline that requires reorganizing the entire platform.
 
-This Deep Theory covers, at depth:
-- **Runtime reliability** — the AI gateway (EPAM DIAL), harness/sandbox bounds, SLOs and the burn-rate ladder, autoscaling on the signals that matter, the observability contract, and the cloud-substrate disciplines that keep the environment itself reliable (IaC drift, cluster resilience, network, state-store, chaos).
-- **Cost & resource management** — classical cloud levers plus AI cost attributed and capped at the gateway.
-- **Incident, request & post-release support** — the L1–L3 tiers, runbooks, hypercare, and the operational-improvement loop.
-- **Release & lifecycle** — the four-artefact bundle, progressive delivery, and gateway-mediated model releases.
-- **Model serving (lightly)** — self-host vs hosted-via-gateway, the two-number latency budget, and cold start.
+This Deep Theory covers:
+- **Runtime reliability:** The AI gateway (EPAM DIAL), harness/sandbox boundaries, SLOs and the burn-rate ladder, KV-cache-aware autoscaling, the observability contract, and core cluster reliability (IaC drift, network, and state-store chaos).
+- **Cost & resource management:** Cloud cost attribution, and gateway-level token capping.
+- **Incident, request & post-release support:** Support tiers (L1–L3), runbooks, hypercare, and the operational-improvement loop.
+- **Release & lifecycle:** The four-artefact bundle, progressive delivery, and gateway-mediated model releases.
+- **Model serving (lightly):** Self-hosting vs. gateway endpoints, the two-number latency budget (TTFT and ITL), and cold starts.
 
 #### Key Messages / Ideas
 
-- Runtime reliability is the gateway + bounded agents + SLOs + the observability contract + the DevOps disciplines that keep the substrate itself reliable. Drop any one and reliability is fictional.
-- Cost is per-team, per-feature attribution across cloud rent and AI tokens — the AI part capped and analysed at the DIAL gateway.
-- Post-release support runs in tiers; the operational-improvement loop is what stops the same incident being paid for twice.
-- AI compresses the ops and support work; humans still own the writes, the rollbacks, the SLO thresholds, and the kill-switch.
+* **No shortcuts to reliability:** Runtime reliability requires a gateway, sandboxed agents, SLOs, a strict telemetry contract, and a robust environment. Drop any one of these, and reliability becomes fictional.
+* **Granular cost attribution:** You must attribute costs per-team and per-feature across both cloud resource rent and model token usage.
+* **Support loop prevents recurrence:** Post-release support operates in structured tiers. The operational-improvement loop is what ensures you don't pay for the same incident twice.
+* **Human-owned checks:** AI compresses the operational effort, but humans still own the write actions, rollbacks, SLO thresholds, and the emergency kill-switch.
 
 #### Structure (Intermediate → Advanced → Expert)
 
-Seven topics, each addressing one activity area at depth. Each topic answers two questions:
-1. **What is specific** about this area that does not collapse to general SRE / DevOps theory?
-2. **How is AI / Agents / Skills automation** applied here, and where does it stop?
+This module is split into seven topics, each answering two questions:
+1. What is specific to this area that doesn't collapse into general SRE or DevOps theory?
+2. How do we apply AI, agents, or skills automation here, and where do we draw the line?
 
-Topics 1–5 cover the operational loop (reliability, cost, incidents, post-release support, operational improvement) — the weight of the role. Topics 6–7 cover the two AI-adjacent surfaces a platform team still has to handle: serving a model (kept deliberately light) and the release lifecycle of a model-plus-prompt change. The seven topics map onto three depth tiers — Intermediate = Topics 1–3 (Runtime Reliability, Cost & Resource Management, Incident/Request/Support); Advanced = Topics 4–5 (Post-Release Support, Operational Improvement); Expert = Topics 6–7 (Model Serving, Release/Metadata/Lifecycle).
+These topics map onto three depth tiers:
+- **Intermediate (Topics 1–3):** Runtime Reliability, Cost & Resource Management, and Incident/Request/Support.
+- **Advanced (Topics 4–5):** Post-Release Support and Operational Improvement.
+- **Expert (Topics 6–7):** Model Serving and Release/Metadata/Lifecycle.
 
 ---
 
@@ -995,7 +1002,7 @@ Every AI-drafted release artifact carries the ground-truth identifier the agent 
 | Artifact | Grounding payload attached to the draft | Verification step |
 |---|---|---|
 | Changelog entry | `since_sha`, `until_sha`, list of merge commit SHAs, JIRA keys | CI re-runs `git log since..until` and checks every bullet maps to a SHA in the range |
-| Architecture diagram | `terraform plan` digest + `kubectl get -o yaml` snapshot hash | CI re-exports the diagram from current state and diffs against the published one |
+| Architecture diagram | `terraform show -json` state hash + `kubectl get -o yaml` snapshot hash | CI re-exports the diagram from current state and diffs against the published one |
 | Runbook step | Alert spec ID + diagram version + linked incident postmortem IDs | SME review confirms the cited postmortem actually describes the failure mode |
 
 If the agent cannot cite a SHA, a plan, or a snapshot for a claim, that claim does not go into the doc. The pre-tool hook's job is to refuse a draft that has un-cited claims.

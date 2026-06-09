@@ -4,11 +4,11 @@ series_id: 10.D
 module_id: 1000
 title: Deep kata series — a 90-day AI-native adoption plan with maturity targets and an evidence framework
 created: 2026-06-01
-last_reviewed: 2026-06-01
+last_reviewed: 2026-06-08
 status: review
 persona: role-specialist
 reference_case: learner-project
-superpower_moment: In seven 30-minute katas you build the 90-day adoption plan a delivery lead uses to move a team up the L0–L3 ladder — an evidenced maturity baseline, an operating model with one named owner per AI checkpoint, asset governance with a deprecation kill-switch, enforced quality and risk gates, adoption and outcome telemetry with real denominators, a funded champion network, and target maturity per phase where every target carries a falsifiable evidence statement.
+superpower_moment: In seven 30-minute katas you build the 90-day adoption plan a delivery lead uses to move a team up the L1–L3 ladder — an evidenced maturity baseline, an operating model with one named owner per AI checkpoint, asset governance with a deprecation kill-switch, enforced quality and risk gates, adoption and outcome telemetry with real denominators, a funded champion network, and target maturity per phase where every target carries a falsifiable evidence statement.
 end_to_end_artefact_folder: artefacts/1000-deep/
 tool_surface: [1, 7, 13]
 mechanic_surface: [markdown, eval-table, diagram, runbook]
@@ -19,11 +19,11 @@ katas: [10.D.1, 10.D.2, 10.D.3, 10.D.4, 10.D.5, 10.D.6, 10.D.7]
 
 ### 3.2 — Deep kata series (role specialists only)
 
-*Goal:* Build a 90-day AI-native adoption plan with maturity targets and an evidence framework — an evidenced L0–L3 baseline, a per-phase operating model, asset governance, enforced quality and risk gates, adoption-and-outcome telemetry, a funded champion network, and target maturity per phase — the artefact a delivery lead uses to move a team up the ladder.
+*Goal:* Build a 90-day AI-native adoption plan with maturity targets and an evidence framework — an evidenced L1–L3 baseline, a per-phase operating model, asset governance, enforced quality and risk gates, adoption-and-outcome telemetry, a funded champion network, and target maturity per phase — the artefact a delivery lead uses to move a team up the ladder.
 
 *Persona:* role-specialist. A practising Delivery Manager or Project Manager who owns one or more teams' delivery commitment and is accountable for the adoption of AI-native working practices.
 
-*Superpower moment:* By the end of the Deep series you hold the 90-day adoption plan a delivery lead runs to move a team up the L0–L3 ladder — maturity targets per phase where every target carries a falsifiable evidence statement, so a programme lead can grade the team in 90 days instead of taking your word for it. Each kata is hard-capped at ~30 minutes.
+*Superpower moment:* By the end of the Deep series you hold the 90-day adoption plan a delivery lead runs to move a team up the L1–L3 ladder — maturity targets per phase where every target carries a falsifiable evidence statement, so a programme lead can grade the team in 90 days instead of taking your word for it. Each kata is hard-capped at ~30 minutes.
 
 *Reference case:* learner-project — score and plan for your **own** team or engagement. No live team? Use the **ERP-modernisation engagement** (the 14-person blended team on the manufacturing scenario from the Wide series Materials), supplied in [`artefacts/1000-deep/_fallbacks/`](artefacts/1000-deep/_fallbacks/). Stay on one team across all seven katas so the plan assembles cleanly.
 
@@ -43,39 +43,39 @@ katas: [10.D.1, 10.D.2, 10.D.3, 10.D.4, 10.D.5, 10.D.6, 10.D.7]
 
 **Time:** ~30 min | **Difficulty:** Intermediate
 **Audience:** Delivery Manager / Project Manager specialists
-**Micro-skill:** scoring a team L0–L3 across the six SDLC phases with a concrete evidence statement per phase.
+**Micro-skill:** scoring a team L1–L3 across the six SDLC phases with a concrete evidence statement per phase.
 
 **Tools, cost, and access**
 - Primary tool: [EPAM DIAL](https://chat.lab.epam.com/) (or Claude / ChatGPT, free tier) + a Markdown editor — DIAL drafts the rubric fill; you set the score
 - Alternatives: the [AI-SDLC Maturity Framework](https://leap.epam.com/sp/ai-maturity-program/framework) rubric page as a structure reference; a spreadsheet for the table
-- If you don't have access: pull the L0–L3 bands from the framework page and score by hand — the judgement is the artefact
+- If you don't have access: pull the L1–L3 bands from the framework page and score by hand — the judgement is the artefact
 
-**Challenge.** Every downstream target is only as honest as the baseline under it. A baseline scored from memory drifts to a comfortable all-L2, the two phases that actually need work stay hidden, and the first programme-lead review exposes a maturity claim with nothing behind it. The discipline is forcing an evidence statement per score and at least one honest L0/L1.
+**Challenge.** Every downstream target is only as honest as the baseline under it. A baseline scored from memory drifts to a comfortable all-L2, the two phases that actually need work stay hidden, and the first programme-lead review exposes a maturity claim with nothing behind it. The discipline is forcing an evidence statement per score and at least one honest L1 (At Risk).
 
 **Input.** Your team / engagement and its artefacts — the rule-file repo, prompt library, retro outputs, and gateway-log access.
 > If you have no live team, use the ERP-modernisation team context: [`artefacts/1000-deep/_fallbacks/team-context.md`](artefacts/1000-deep/_fallbacks/team-context.md) (the 14-person blended team from the Wide series). (Dependency-fallback rule.)
 
-**Goal.** A `00-baseline.md` containing a rubric table: rows = the six SDLC phases (intake / plan / build / validate / handoff / learn); columns = L0–L3 score · the four-dimension read (AI Capabilities / Reusability / Performance Tracking / Daily Active Usage (DAU)) · a concrete evidence statement (the artefact, repo path, or telemetry line behind the score). It names the **two weakest phases** as the programme's first targets and includes **at least one phase scored L0 or L1** with evidence.
+**Goal.** A `00-baseline.md` containing a rubric table: rows = the six SDLC phases (intake / plan / build / validate / handoff / learn); columns = L1–L3 score (L0 for a phase using no AI) · the five-dimension read (AI Capabilities / Reusability / AI Champions / Performance Tracking / Daily Active Usage (DAU)) · a concrete evidence statement (the artefact, repo path, or telemetry line behind the score). It names the **two weakest phases** as the programme's first targets and includes **at least one phase scored L1 (or L0)** with evidence.
 
 **Superpower moment.** Anyone reads your baseline and sees exactly where the team sits on the ladder and *why* — the evidenced starting line a 90-day plan can be graded against.
 
 **Steps.**
-1. List the six SDLC phases as rows; pull the four-dimension L0–L3 bands from the AI-SDLC Maturity Framework as the column rubric.
+1. List the six SDLC phases as rows; pull the five-dimension L1–L3 bands from the AI-SDLC Maturity Framework as the column rubric.
 2. For each phase, draft a candidate score with AI as a first-pass reader of your evidence, then *you* set the score against the rubric.
 3. For each score, write a one-line evidence statement naming the artefact / repo path / telemetry line — no statement, no score.
-4. Force at least one honest L0/L1: find the phase where the evidence is "decisions still live in chat" or "prompts in private history" and score it down.
+4. Force at least one honest L1: find the phase where the evidence is "decisions still live in chat" or "prompts in private history" and score it down.
 5. Name the two weakest phases as the first targets. Save.
 
 **Tips: failure modes I've actually seen.**
-- Every phase scored L2 → the baseline was never measured; force ≥1 evidenced L0/L1.
+- Every phase scored L2 → the baseline was never measured; force ≥1 evidenced L1.
 - A score with no evidence statement → it's an opinion; name the artefact or delete the score.
 - DAU read as licence count → DAU is daily *active* use cross-checked against artefact-creation, not seats sold.
-- One number scored for the team → maturity is a profile across four dimensions per phase, not a single grade.
+- One number scored for the team → maturity is a profile across five dimensions per phase, not a single grade.
 
-**Outcome.** You can score a team L0–L3 across the six SDLC phases with a concrete evidence statement per score and name the two weakest phases — the evidenced starting line the rest of the plan builds on.
+**Outcome.** You can score a team L1–L3 across the six SDLC phases with a concrete evidence statement per score and name the two weakest phases — the evidenced starting line the rest of the plan builds on.
 
 **Links.**
-- [AI-SDLC Maturity Framework — the L0–L3 rubric](https://leap.epam.com/sp/ai-maturity-program/framework)
+- [AI-SDLC Maturity Framework — the L1–L3 rubric](https://leap.epam.com/sp/ai-maturity-program/framework)
 - [Delivery Manager Playbook](https://leap.epam.com/ai-maturity-program/delivery-manager-playbook)
 
 ---
@@ -100,7 +100,7 @@ dependency_fallback: artefacts/1000-deep/_fallbacks/00-baseline.md
 **Challenge.** A maturity gain that isn't wired into how a phase actually runs decays by the next sprint. The operating model is what makes "build is L2" durable: a named ritual, a named AI checkpoint, and one accountable owner per checkpoint. The failure that hollows it out is "the team owns it" — diffuse accountability that means no one runs the checkpoint.
 
 **Input.** `00-baseline.md` (the two weak phases are the priority).
-> If you skipped K 10.D.1, use the ERP-team baseline sample (build L2, handoff L0, validate L1): [`artefacts/1000-deep/_fallbacks/00-baseline.md`](artefacts/1000-deep/_fallbacks/00-baseline.md). (Dependency-fallback rule.)
+> If you skipped K 10.D.1, use the ERP-team baseline sample (build L2, handoff L1, validate L1): [`artefacts/1000-deep/_fallbacks/00-baseline.md`](artefacts/1000-deep/_fallbacks/00-baseline.md). (Dependency-fallback rule.)
 
 **Goal.** A `01-operating-model.md` with a per-phase table (rows = the six phases; columns = **ritual** · **cadence** · **AI checkpoint** and the gate it passes · **inputs** · **outputs** · **single accountable owner role**) plus a **rendered visual** (Mermaid / draw.io / Miro) showing the phase flow with each owner named. Every checkpoint names exactly one accountable role.
 
@@ -122,7 +122,7 @@ dependency_fallback: artefacts/1000-deep/_fallbacks/00-baseline.md
 **Outcome.** You can design a per-phase operating model that names the ritual, cadence, AI checkpoint, and single accountable owner — the spine the rest of the governance hangs off.
 
 **Links.**
-- [Delivery Manager Playbook — operating model and adoption execution](https://leap.epam.com/ai-maturity-program/delivery-manager-playbook)
+- [Delivery Manager Playbook](https://leap.epam.com/ai-maturity-program/delivery-manager-playbook)
 - [Mermaid Live — render the phase flow](https://mermaid.live/)
 
 ---
@@ -169,7 +169,7 @@ dependency_fallback: artefacts/1000-deep/_fallbacks/01-operating-model.md
 **Outcome.** You can write an asset-governance policy with ownership, a review cadence, and a deprecation kill-switch for Skills / prompts / rule files / playbooks — the rule that moves Reusability from L2 to L3.
 
 **Links.**
-- [AI Champion Playbook — asset and reuse governance](https://leap.epam.com/ai-maturity-program/ai-champion-playbook)
+- [AI Champion Playbook](https://leap.epam.com/ai-maturity-program/ai-champion-playbook)
 - [AI-SDLC Maturity Framework — Reusability dimension](https://leap.epam.com/sp/ai-maturity-program/framework)
 
 ---
@@ -217,7 +217,7 @@ dependency_fallback: artefacts/1000-deep/_fallbacks/01-operating-model.md
 
 **Links.**
 - [EPAM GenAI policy and Data Classification Matrix](https://policy.epam.com/pages/policies/epam-acceptable-use-of-ai)
-- [AI-SDLC Maturity Framework — gates and thresholds](https://leap.epam.com/sp/ai-maturity-program/framework)
+- [AI-SDLC Maturity Framework](https://leap.epam.com/sp/ai-maturity-program/framework)
 
 ---
 
@@ -278,7 +278,7 @@ dependency_fallback: artefacts/1000-deep/_fallbacks/00-baseline.md
 
 **Time:** ~30 min | **Difficulty:** Advanced
 **Audience:** Delivery Manager / Project Manager specialists
-**Micro-skill:** defining champion identification criteria + an enablement plan + a demo/harvest cadence + recognition, with budgeted protected time.
+**Micro-skill:** defining champion identification criteria + an enablement plan + a demo-and-collect cadence + recognition, with budgeted protected time.
 
 **Tools, cost, and access**
 - Primary tool: a Markdown editor + EPAM DIAL to draft the criteria and the network table — free
@@ -287,30 +287,30 @@ dependency_fallback: artefacts/1000-deep/_fallbacks/00-baseline.md
 
 **Challenge.** Good practice that lives in one person's head never spreads — the [AI Champion](../000-glossary.md#ai-champion) (the Enthusiast lever from Wide), missing in fact. A champion network spreads it, but only if the time is funded: a champion with no budgeted time dies on the first busy sprint, and the network becomes a decorative list of names.
 
-**Input.** `00-baseline.md` (where the team is weak) and `02-asset-governance.md` (the assets champions harvest into).
+**Input.** `00-baseline.md` (where the team is weak) and `02-asset-governance.md` (the assets champions collect into).
 > If you skipped the earlier katas, use the ERP-team baseline: [`artefacts/1000-deep/_fallbacks/00-baseline.md`](artefacts/1000-deep/_fallbacks/00-baseline.md). (Dependency-fallback rule.)
 
-**Goal.** A `05-champions.md` naming: **identification criteria** (high DAU + builds reusable assets + teaches), the **enablement plan**, a **demo/harvest cadence** (champions surface assets; the programme harvests them into the shared repo per the asset-governance policy), **recognition**, and a **budgeted protected-time percentage** per champion. One champion per core role.
+**Goal.** A `05-champions.md` naming: **identification criteria** (high DAU + builds reusable assets + teaches), the **enablement plan**, a **demo-and-collect cadence** (champions surface assets; the programme collects them into the shared repo per the asset-governance policy), **recognition**, and a **budgeted protected-time percentage** per champion. One champion per core role.
 
-**Superpower moment.** Good practice stops living in one person's head — a funded network with criteria, a harvest cadence, and recognition spreads it across the team.
+**Superpower moment.** Good practice stops living in one person's head — a funded network with criteria, a demo-and-collect cadence, and recognition spreads it across the team.
 
 **Steps.**
 1. Write the identification criteria — what makes someone a champion (not "volunteers").
 2. Name one champion per core role on the team.
 3. Set the budgeted protected-time percentage per champion — the non-negotiable line.
-4. Define the demo/harvest cadence: champions demo; the programme harvests assets into the shared repo.
+4. Define the demo-and-collect cadence: champions demo; the programme collects assets into the shared repo.
 5. Name the recognition mechanism. Save.
 
 **Tips: failure modes I've actually seen.**
 - Champions with no budgeted time → the network dies on the first busy sprint; fund a percentage.
 - "Anyone enthusiastic" → set criteria (DAU + builds assets + teaches), or you select for noise.
-- No harvest cadence → champions build assets nobody reuses; route them into the shared repo.
+- No demo-and-collect cadence → champions build assets nobody reuses; route them into the shared repo.
 - No recognition → unrewarded extra work stops; name how champions are recognised.
 
-**Outcome.** You can build a champion network with identification criteria, budgeted protected time, and a harvest cadence — the funded mechanism that spreads good practice past the person who found it.
+**Outcome.** You can build a champion network with identification criteria, budgeted protected time, and a demo-and-collect cadence — the funded mechanism that spreads good practice past the person who found it.
 
 **Links.**
-- [AI Champion Playbook — identification, enablement, recognition](https://leap.epam.com/ai-maturity-program/ai-champion-playbook)
+- [AI Champion Playbook](https://leap.epam.com/ai-maturity-program/ai-champion-playbook)
 - [Delivery Manager Playbook](https://leap.epam.com/ai-maturity-program/delivery-manager-playbook)
 
 ---
@@ -355,8 +355,8 @@ dependency_fallback: artefacts/1000-deep/_fallbacks/05-champions.md
 - No 30/60/90 milestones → a 90-day plan with one checkpoint at day 90 can't be corrected; add the milestones.
 - An exec readout that's the full plan → the sponsor reads one page; trim to targets, risk, and the ask.
 
-**Outcome.** You can assemble a 90-day adoption plan with target maturity per phase, a falsifiable evidence statement per target, a review cadence with 30/60/90 milestones, and an exec readout — the plan a delivery lead runs to move a team up the L0–L3 ladder.
+**Outcome.** You can assemble a 90-day adoption plan with target maturity per phase, a falsifiable evidence statement per target, a review cadence with 30/60/90 milestones, and an exec readout — the plan a delivery lead runs to move a team up the L1–L3 ladder.
 
 **Links.**
-- [AI-SDLC Maturity Framework — target maturity per phase](https://leap.epam.com/sp/ai-maturity-program/framework)
-- [Delivery Manager Playbook — milestones and exec readout](https://leap.epam.com/ai-maturity-program/delivery-manager-playbook)
+- [AI-SDLC Maturity Framework](https://leap.epam.com/sp/ai-maturity-program/framework)
+- [Delivery Manager Playbook](https://leap.epam.com/ai-maturity-program/delivery-manager-playbook)

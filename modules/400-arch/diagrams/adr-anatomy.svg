@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 462" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="960" height="462" fill="#fafafa" rx="8"/>
+
+  <text x="480" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Anatomy of an agent-readable ADR — four standard sections + one critical addition</text>
+
+  <!-- Artifact panel -->
+  <rect x="24" y="50" width="440" height="394" fill="#f0f0f0" stroke="#ccc" rx="6"/>
+  <text x="40" y="76" font-size="11" font-weight="600" fill="#333">ADR-007: Use Kafka for all event streaming</text>
+  <line x1="36" y1="86" x2="452" y2="86" stroke="#ddd" stroke-width="1"/>
+
+  <text x="40" y="110" font-size="11" font-weight="600" fill="#1d5f8a">Status</text>
+  <text x="40" y="126" font-size="10" fill="#555">Accepted — proposed → accepted | rejected | revoked</text>
+
+  <text x="40" y="158" font-size="11" font-weight="600" fill="#1d5f8a">Decision</text>
+  <text x="40" y="174" font-size="10" fill="#555">Use Apache Kafka for all event publishing.</text>
+
+  <text x="40" y="206" font-size="11" font-weight="600" fill="#1d5f8a">Alternatives Considered</text>
+  <text x="40" y="222" font-size="10" fill="#555">RabbitMQ — rejected: throughput &lt; 50K msg/s</text>
+  <text x="40" y="236" font-size="10" fill="#555">AWS SQS — rejected: vendor lock-in</text>
+
+  <text x="40" y="268" font-size="11" font-weight="600" fill="#1d5f8a">Consequences</text>
+  <text x="40" y="284" font-size="10" fill="#555">+ proven at scale     − operational complexity</text>
+
+  <!-- Agent-Readable Summary highlight (inside panel) -->
+  <rect x="34" y="300" width="420" height="132" fill="#e6f4e9" stroke="#4a9e58" rx="4"/>
+  <text x="46" y="322" font-size="11" font-weight="600" fill="#1e6b2a">Agent-Readable Summary</text>
+  <text x="46" y="342" font-size="10" fill="#333">All event publishing uses Kafka. Do not introduce</text>
+  <text x="46" y="358" font-size="10" fill="#333">alternative message brokers. Any new event-driven</text>
+  <text x="46" y="374" font-size="10" fill="#333">feature uses the shared cluster kafka.internal:9092.</text>
+  <text x="46" y="412" font-size="9" fill="#4a9e58">↑ written so an AI tool can parse and apply it</text>
+
+  <!-- Right: four standard sections -->
+  <text x="512" y="92" font-size="10.5" font-weight="600" fill="#555">The four standard ADR sections</text>
+
+  <circle cx="464" cy="106" r="2" fill="#999"/>
+  <line x1="464" y1="106" x2="508" y2="110" stroke="#999" stroke-width="1"/>
+  <text x="512" y="114" font-size="11" fill="#1d5f8a">Status — the lifecycle field</text>
+
+  <circle cx="464" cy="154" r="2" fill="#999"/>
+  <line x1="464" y1="154" x2="508" y2="158" stroke="#999" stroke-width="1"/>
+  <text x="512" y="162" font-size="11" fill="#1d5f8a">Decision — what was decided</text>
+
+  <circle cx="464" cy="202" r="2" fill="#999"/>
+  <line x1="464" y1="202" x2="508" y2="210" stroke="#999" stroke-width="1"/>
+  <text x="512" y="214" font-size="11" fill="#1d5f8a">Alternatives — what was rejected, and why</text>
+
+  <circle cx="464" cy="264" r="2" fill="#999"/>
+  <line x1="464" y1="264" x2="508" y2="272" stroke="#999" stroke-width="1"/>
+  <text x="512" y="276" font-size="11" fill="#1d5f8a">Consequences — the trade-off accepted</text>
+
+  <!-- Right: the one critical addition -->
+  <circle cx="454" cy="366" r="2" fill="#4a9e58"/>
+  <line x1="454" y1="366" x2="508" y2="366" stroke="#4a9e58" stroke-width="1"/>
+  <rect x="508" y="318" width="428" height="120" fill="#e6f4e9" stroke="#4a9e58" rx="4"/>
+  <text x="522" y="342" font-size="11" font-weight="600" fill="#1e6b2a">+ The one critical addition</text>
+  <text x="522" y="364" font-size="10.5" fill="#333">The Agent-Readable Summary turns a "document for</text>
+  <text x="522" y="380" font-size="10.5" fill="#333">humans" into a constraint an AI tool parses and applies</text>
+  <text x="522" y="396" font-size="10.5" fill="#333">— so a coding agent stops re-proposing options the</text>
+  <text x="522" y="412" font-size="10.5" fill="#333">team already rejected.</text>
+</svg>
