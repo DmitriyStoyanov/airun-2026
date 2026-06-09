@@ -336,9 +336,3 @@ Every series binds to one or two **personas** — concrete people inside the cas
 - **Victor Chen** (Analytics Engineering Lead) — wants data contracts, testable transformations, lineage. Will not ship pipelines on ambiguous business definitions.
 
 ---
-
-## Starter artefacts
-
-Each case has a stub artefact pack at [`../resources/reference-case-artefacts/`](../resources/reference-case-artefacts/) covering the inputs a kata might ask the learner to consume (transcripts, screenshots, sample CSVs, sample emails). The packs are AI-synthesised seeds; upgrade them with real recordings once Illia signs off on the seed quality.
-
----
