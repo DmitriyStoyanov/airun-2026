@@ -3,7 +3,7 @@ type: role-module
 module_id: 400
 title: Architecture
 created: 2026-05-30
-last_reviewed: 2026-06-08
+last_reviewed: 2026-06-11
 status: review
 role_focus: [solution-architect, software-architect, technical-architect, enterprise-architect]
 audience_wide: all
@@ -46,22 +46,6 @@ The architect produces the materials the rest of the team — and its AI tools �
 | --------- | ----- | ---- |
 | Architect | **Deep** | ~9.25h (Wide foundation + Deep on your role) |
 | Anyone else | **Wide** | ~3.75h |
-
----
-
-## Table of Contents
-
-- [0 — Role Context](#0--role-context)
-- [1 — Theory](#1--theory)
-  - [1.1 — Wide Theory](400-wide-theory.md) (for everyone, ~45 min)
-  - [1.2 — Deep Theory](400-deep-theory.md) (for architects, ~180 min)
-- [2 — Materials and Links](400-materials-links.md)
-- [3 — Practice](#3--practice)
-  - [3.1 — Wide Katas](400-wide-katas.md) — K 4.W.1–8 (~120 min)
-  - [3.2 — Deep Katas](400-deep-katas.md) — K 4.D.1–5 (~150 min)
-  - [3.3 — Final Kata](400-final-kata.md) — K 4.3 (~60 min)
-- [4 — Carry-Forward](#4--carry-forward)
-- [5 — Assessment](#5--assessment)
 
 ---
 

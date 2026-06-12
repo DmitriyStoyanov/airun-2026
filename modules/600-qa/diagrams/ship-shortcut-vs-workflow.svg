@@ -38,11 +38,12 @@
 
   <!-- RIGHT: workflow (6 steps) -->
   <rect x="390" y="84" width="290" height="54" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
-  <text x="404" y="106" font-size="11" fill="#1e6b2a">Write 3–5 rules a good answer</text>
+  <text x="404" y="106" font-size="11" fill="#1e6b2a">Write the rules a good answer</text>
   <text x="404" y="123" font-size="11" fill="#1e6b2a">must follow</text>
 
   <rect x="390" y="148" width="290" height="54" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
-  <text x="404" y="179" font-size="11" fill="#1e6b2a">Collect 10 real example questions</text>
+  <text x="404" y="171" font-size="11" fill="#1e6b2a">Collect real example questions —</text>
+  <text x="404" y="188" font-size="11" fill="#1e6b2a">the start of the golden set</text>
 
   <rect x="390" y="212" width="290" height="54" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
   <text x="404" y="234" font-size="11" fill="#1e6b2a">Run the feature, score each output</text>

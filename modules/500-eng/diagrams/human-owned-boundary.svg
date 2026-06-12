@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="820" height="360" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="410" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The human-owned decision boundary — the line is set by accountability, not tool capability</text>
+
+  <!-- Left header -->
+  <rect x="24" y="48" width="372" height="36" rx="4" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.5"/>
+  <text x="210" y="71" text-anchor="middle" font-size="12" font-weight="600" fill="#1e6b2a">Agent takes — engineer approves in seconds</text>
+
+  <!-- Right header -->
+  <rect x="424" y="48" width="372" height="36" rx="4" fill="#fde8e8" stroke="#c94a4a" stroke-width="1.5"/>
+  <text x="610" y="71" text-anchor="middle" font-size="12" font-weight="600" fill="#8a1d1d">Engineer owns — name attached</text>
+
+  <!-- Left items -->
+  <text x="40" y="110" font-size="10.5" fill="#333">▸ Draft a spec, propose a plan</text>
+  <text x="40" y="138" font-size="10.5" fill="#333">▸ Decompose into tasks</text>
+  <text x="40" y="166" font-size="10.5" fill="#333">▸ Generate implementations</text>
+  <text x="40" y="194" font-size="10.5" fill="#333">▸ Run tests, linters, CI checks</text>
+  <text x="40" y="222" font-size="10.5" fill="#333">▸ Draft a migration and its rollback</text>
+  <text x="40" y="250" font-size="10.5" fill="#333">▸ Apply refactor edits</text>
+  <text x="40" y="278" font-size="10.5" fill="#333">▸ Fill in the provenance block</text>
+
+  <!-- Right items (the seven categories) -->
+  <text x="440" y="110" font-size="10.5" fill="#333">▸ Architecture &amp; design approvals</text>
+  <text x="440" y="138" font-size="10.5" fill="#333">▸ Algorithm &amp; complexity choices</text>
+  <text x="440" y="166" font-size="10.5" fill="#333">▸ Security-sensitive code paths</text>
+  <text x="440" y="194" font-size="10.5" fill="#333">▸ Irreversible migrations &amp; schema drops</text>
+  <text x="440" y="222" font-size="10.5" fill="#333">▸ Verification-gate overrides</text>
+  <text x="440" y="250" font-size="10.5" fill="#333">▸ Merge &amp; final acceptance of agent PRs</text>
+  <text x="440" y="278" font-size="10.5" fill="#333">▸ Irreversible / org-wide blast radius</text>
+
+  <!-- The boundary line -->
+  <line x1="410" y1="48" x2="410" y2="296" stroke="#333" stroke-width="2"/>
+
+  <!-- Footer -->
+  <text x="410" y="326" text-anchor="middle" font-size="11" fill="#888">The catalog is dated and reviewed as capability changes; when it does not answer, the conservative default is: the engineer owns it.</text>
+  <text x="410" y="346" text-anchor="middle" font-size="10" fill="#888">The provenance block's "human decisions" field is where this boundary becomes visible to the reviewer.</text>
+</svg>

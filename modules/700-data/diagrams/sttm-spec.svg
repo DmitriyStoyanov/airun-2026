@@ -46,7 +46,7 @@
   <!-- Metric Spec -->
   <text x="590" y="45" text-anchor="middle" font-weight="700" fill="#1e6b2a" font-size="13">KPI Specification</text>
 
-  <rect x="432" y="52" width="312" height="200" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.5" rx="5"/>
+  <rect x="432" y="52" width="312" height="210" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.5" rx="5"/>
 
   <text x="448" y="72" fill="#1e6b2a" font-size="11" font-weight="600">Metric: Net Revenue</text>
 

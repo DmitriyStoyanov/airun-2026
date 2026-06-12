@@ -4,7 +4,7 @@ series_id: 1.W
 module_id: 100
 title: Final Kata — Author a project-grounded Consulting/SME role-agent
 created: 2026-05-25
-last_reviewed: 2026-06-01
+last_reviewed: 2026-06-11
 status: review
 persona: all-learners
 reference_case: Meridian
@@ -25,7 +25,7 @@ katas: [1.W.F.1]
 >
 > **Who it's for.** Everyone who finished the path, including people who have never written one of these and don't think of themselves as technical. If you can copy text and edit a few lines, you can do this. Budget about **60 minutes** — roughly 25 to write the file and 35 to prove it works.
 >
-> **Works with any AI tool.** We use Claude as the main example, but the same file works in Cursor, OpenAI Codex, GitHub Copilot, and even a plain AI chat. You write the content **once** — only the filename and where you save it change. The cross-tool table in Section 2 shows exactly where.
+> **Works with any AI tool.** Claude is the main example here, but the same file works in Cursor, OpenAI Codex, GitHub Copilot, and even a plain AI chat. You write the content **once** — only the filename and where you save it change. The cross-tool table in Section 2 shows exactly where.
 
 **Fastest path (the whole thing in one breath):** copy the template (Part 1) → fill the seven fields (Steps 1–5) → in a fresh chat, check it gets picked for the right task (Step 6) → run it once on a real input (Step 7) → paste the run-log (Step 9). Everything below explains each step in plain language.
 
@@ -81,8 +81,6 @@ That's the whole thing. A name, a "use me when…" line, and a set of rules.
 #### Section 2 — Where the file goes (and how it's invoked) in each tool
 
 You write the content **once** (Parts 1–2 below). The only things that change per tool are the **filename**, the **folder**, and how you call it. Find your row:
-
-<!-- Maintainer note: this table is identical for every role module. In the full rollout it moves to one shared "deploy your skill" reference that all ten modules link to, so a vendor path change is fixed in one place, not ten. It is inline here so this pilot reads end-to-end on its own. -->
 
 | Your tool | What you create | Save it as | How to invoke |
 |-----------|-----------------|------------|---------------|
@@ -147,8 +145,6 @@ Stop-and-ask when: {{3–5 conditions, each with a number or a clear test}}.
 #### Part 2 — Fill it in, one step at a time
 
 Steps 1–5 fill the template (about 25 minutes). Steps 6–9 prove it works (about 35 minutes). **Each step shows the Meridian version you can copy.**
-
-<!-- Curriculum-continuity note: these nine steps are the S0–S4 build loop in smaller pieces — Step 1 = scope (S0); Steps 2–5 = author the fields (S1); Step 6 = routing test (S2); Step 7 = real run (S3); Step 8 = the one fix (S4); Step 9 = run-log. -->
 
 ---
 

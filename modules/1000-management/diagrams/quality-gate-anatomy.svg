@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 372" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="820" height="372" fill="#fafafa" rx="8"/>
+  <text x="410" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Anatomy of a real quality/risk gate — name every part, or it's a wishlist</text>
+
+  <!-- panel -->
+  <rect x="40" y="58" width="470" height="248" fill="#f0f0f0" stroke="#ccc" rx="4"/>
+  <rect x="40" y="58" width="470" height="28" fill="#1a1a2e"/>
+  <text x="275" y="77" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">A real gate names five things</text>
+
+  <!-- row 1 -->
+  <rect x="52" y="94" width="446" height="34" fill="#fafafa" stroke="#ddd" rx="3"/>
+  <text x="64" y="115" font-size="11" font-weight="600" fill="#1d5f8a">Required check</text>
+  <text x="220" y="115" font-size="10" fill="#555">the check that must pass before release</text>
+
+  <!-- row 2 -->
+  <rect x="52" y="132" width="446" height="34" fill="#f4f4f4" stroke="#ddd" rx="3"/>
+  <text x="64" y="153" font-size="11" font-weight="600" fill="#1d5f8a">Numeric threshold</text>
+  <text x="220" y="153" font-size="10" fill="#555">eval pass-rate ≥ X% · lint = 0 · coverage ≥ Y%</text>
+
+  <!-- row 3 (highlight) -->
+  <rect x="52" y="170" width="446" height="34" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.5" rx="3"/>
+  <text x="64" y="191" font-size="11" font-weight="600" fill="#1e6b2a">Enforcement mechanism</text>
+  <text x="240" y="191" font-size="10" fill="#1e6b2a">CI · review · signoff</text>
+
+  <!-- row 4 -->
+  <rect x="52" y="208" width="446" height="34" fill="#f4f4f4" stroke="#ddd" rx="3"/>
+  <text x="64" y="229" font-size="11" font-weight="600" fill="#1d5f8a">Escalation path</text>
+  <text x="220" y="229" font-size="10" fill="#555">named decider when the gate fails</text>
+
+  <!-- row 5 -->
+  <rect x="52" y="246" width="446" height="34" fill="#fafafa" stroke="#ddd" rx="3"/>
+  <text x="64" y="267" font-size="11" font-weight="600" fill="#7a4a1e">IP / data-leakage rule</text>
+  <text x="220" y="267" font-size="10" fill="#555">data class → permitted tool tier</text>
+
+  <!-- RIGHT callouts -->
+  <rect x="528" y="150" width="276" height="72" fill="#fff" stroke="#4a9e58" rx="4"/>
+  <text x="540" y="170" font-size="10" font-weight="600" fill="#1e6b2a">The part teams skip</text>
+  <text x="540" y="186" font-size="9" fill="#555">a gate no system enforces is a hope,</text>
+  <text x="540" y="198" font-size="9" fill="#555">not a gate — name CI, review, or signoff</text>
+  <line x1="528" y1="186" x2="498" y2="187" stroke="#999" stroke-width="1"/>
+  <circle cx="498" cy="187" r="2" fill="#999"/>
+
+  <rect x="528" y="240" width="276" height="58" fill="#fff" stroke="#c9956a" rx="4"/>
+  <text x="540" y="260" font-size="10" font-weight="600" fill="#7a4a1e">AI work adds a data rule</text>
+  <text x="540" y="276" font-size="9" fill="#555">data-class → tool-tier, per the EPAM GenAI</text>
+  <text x="540" y="288" font-size="9" fill="#555">policy + Data Classification Matrix</text>
+  <line x1="528" y1="263" x2="498" y2="263" stroke="#999" stroke-width="1"/>
+  <circle cx="498" cy="263" r="2" fill="#999"/>
+
+  <!-- wishlist footer chip -->
+  <rect x="40" y="318" width="470" height="42" fill="#fde8e8" stroke="#c94a4a" rx="4"/>
+  <text x="275" y="338" text-anchor="middle" font-size="11" font-weight="600" fill="#8a1d1d">Wishlist gate: "we'll ensure quality"</text>
+  <text x="275" y="353" text-anchor="middle" font-size="9" fill="#555">no threshold, no mechanism → bad AI work ships because nothing blocked it</text>
+</svg>

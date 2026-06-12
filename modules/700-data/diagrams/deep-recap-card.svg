@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="760" height="500" fill="#fafafa" rx="8"/>
+  <text x="380" y="26" text-anchor="middle" font-weight="600" fill="#333" font-size="14">Deep Theory — Recap</text>
+
+  <!-- Mental-model band -->
+  <rect x="20" y="40" width="720" height="80" fill="#ede0f5" stroke="#8b5db8" stroke-width="1.5" rx="6"/>
+  <text x="36" y="58" fill="#55237d" font-size="9" font-weight="600">THE MENTAL MODEL</text>
+  <text x="36" y="76" fill="#55237d" font-size="11" font-weight="600">A data product is governed when any consumer can trace any number back to its source, and a</text>
+  <text x="36" y="92" fill="#55237d" font-size="11" font-weight="600">breaking change reaches them before it lands — not after. AI drafts every artefact; the human</text>
+  <text x="36" y="108" fill="#55237d" font-size="11" font-weight="600">still owns the business rule, the data classification, and the source-of-truth call.</text>
+
+  <!-- 1 -->
+  <rect x="20" y="128" width="720" height="40" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.2" rx="6"/>
+  <circle cx="46" cy="148" r="11" fill="#1d5f8a"/>
+  <text x="46" y="152" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">1</text>
+  <text x="70" y="152" fill="#1d5f8a" font-size="11">Profile before you design — a committed design inherits every anomaly you never saw.</text>
+
+  <!-- 2 -->
+  <rect x="20" y="172" width="720" height="40" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.2" rx="6"/>
+  <circle cx="46" cy="192" r="11" fill="#1d5f8a"/>
+  <text x="46" y="196" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">2</text>
+  <text x="70" y="196" fill="#1d5f8a" font-size="11">A metric is a formula, grain, cadence, and owner — not a name; written once in the spec.</text>
+
+  <!-- 3 -->
+  <rect x="20" y="216" width="720" height="40" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.2" rx="6"/>
+  <circle cx="46" cy="236" r="11" fill="#1d5f8a"/>
+  <text x="46" y="240" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">3</text>
+  <text x="70" y="240" fill="#1d5f8a" font-size="11">A contract holds across org boundaries; a schema describes one table. The break call is human.</text>
+
+  <!-- 4 -->
+  <rect x="20" y="260" width="720" height="40" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.2" rx="6"/>
+  <circle cx="46" cy="280" r="11" fill="#1d5f8a"/>
+  <text x="46" y="284" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">4</text>
+  <text x="70" y="284" fill="#1d5f8a" font-size="11">Ingestion and transformation fail loudly — zero-row loads are broken; idempotent re-runs are safe.</text>
+
+  <!-- 5 -->
+  <rect x="20" y="304" width="720" height="40" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.2" rx="6"/>
+  <circle cx="46" cy="324" r="11" fill="#1d5f8a"/>
+  <text x="46" y="328" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">5</text>
+  <text x="70" y="328" fill="#1d5f8a" font-size="11">Verify AI SQL against the business rule, not the compiler — 3–5 traced rows catch formula errors.</text>
+
+  <!-- 6 -->
+  <rect x="20" y="348" width="720" height="40" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.2" rx="6"/>
+  <circle cx="46" cy="368" r="11" fill="#1d5f8a"/>
+  <text x="46" y="372" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">6</text>
+  <text x="70" y="372" fill="#1d5f8a" font-size="11">Structural DQ checks create false confidence — a second pass with the owner encodes the rule.</text>
+
+  <!-- 7 -->
+  <rect x="20" y="392" width="720" height="40" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.2" rx="6"/>
+  <circle cx="46" cy="412" r="11" fill="#1d5f8a"/>
+  <text x="46" y="416" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">7</text>
+  <text x="70" y="416" fill="#1d5f8a" font-size="11">Lineage is an enforced system, not a diagram — auto-generate it; the change runbook reads it.</text>
+
+  <!-- 8 -->
+  <rect x="20" y="436" width="720" height="40" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.2" rx="6"/>
+  <circle cx="46" cy="456" r="11" fill="#1d5f8a"/>
+  <text x="46" y="460" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">8</text>
+  <text x="70" y="460" fill="#1d5f8a" font-size="11">Adoption and discovery are part of the product — instrument a 90-day threshold; then market it.</text>
+</svg>

@@ -369,7 +369,7 @@ Before the mechanics, the safety frame. Two of these rules you already met in Bl
 3. **Ask for sources.** Request `file:line` references for every claim. Without sources, the tool is working from inference, and you cannot tell which parts to trust.
 4. **Ask for honesty.** Request a "what I could not verify" or "where the evidence is weak" section, so the answer tells you its own limits.
 
-![The four-part prompt shape for grounded repo questions: scope the files, ask specifically, request sources, and ask for gaps — producing an auditable answer.](diagrams/prompt-shape-repo-questions.svg)
+![The four-part prompt shape for grounded repo questions: scope the files, ask specifically, request sources, and ask for honesty about what's unverified — producing an auditable answer.](diagrams/prompt-shape-repo-questions.svg)
 
 Done this way, the answer becomes auditable: you can see which parts are well-grounded and which are guesses.
 

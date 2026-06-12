@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 246" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="900" height="246" fill="#fafafa" rx="8"/>
+
+  <text x="450" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Testing an AI feature adds five disciplines — the Deep path</text>
+
+  <!-- Rubric + golden set -->
+  <rect x="26" y="56" width="160" height="150" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <rect x="26" y="56" width="160" height="28" fill="#55237d" rx="4"/>
+  <text x="106" y="75" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff">Rubric + golden set</text>
+  <text x="38" y="106" font-size="10" fill="#444">Pass/fail behaviour</text>
+  <text x="38" y="121" font-size="10" fill="#444">rules, run against a</text>
+  <text x="38" y="136" font-size="10" fill="#444">fixed set of real</text>
+  <text x="38" y="151" font-size="10" fill="#444">example inputs.</text>
+
+  <!-- LLM-as-judge -->
+  <rect x="198" y="56" width="160" height="150" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <rect x="198" y="56" width="160" height="28" fill="#55237d" rx="4"/>
+  <text x="278" y="75" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff">LLM-as-judge</text>
+  <text x="210" y="106" font-size="10" fill="#444">One model scores</text>
+  <text x="210" y="121" font-size="10" fill="#444">another's outputs vs</text>
+  <text x="210" y="136" font-size="10" fill="#444">the rubric — grade</text>
+  <text x="210" y="151" font-size="10" fill="#444">hundreds without a</text>
+  <text x="210" y="166" font-size="10" fill="#444">human per output.</text>
+
+  <!-- Red-team -->
+  <rect x="370" y="56" width="160" height="150" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <rect x="370" y="56" width="160" height="28" fill="#55237d" rx="4"/>
+  <text x="450" y="75" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff">Red-team</text>
+  <text x="382" y="106" font-size="10" fill="#444">Deliberately make it</text>
+  <text x="382" y="121" font-size="10" fill="#444">misbehave (injection,</text>
+  <text x="382" y="136" font-size="10" fill="#444">data extraction); log</text>
+  <text x="382" y="151" font-size="10" fill="#444">the exact prompt and</text>
+  <text x="382" y="166" font-size="10" fill="#444">response.</text>
+
+  <!-- Drift monitoring -->
+  <rect x="542" y="56" width="160" height="150" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <rect x="542" y="56" width="160" height="28" fill="#55237d" rx="4"/>
+  <text x="622" y="75" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff">Drift monitoring</text>
+  <text x="554" y="106" font-size="10" fill="#444">Run the eval on</text>
+  <text x="554" y="121" font-size="10" fill="#444">sampled live traffic —</text>
+  <text x="554" y="136" font-size="10" fill="#444">a vendor model</text>
+  <text x="554" y="151" font-size="10" fill="#444">upgrade shifts</text>
+  <text x="554" y="166" font-size="10" fill="#444">behaviour, no code.</text>
+
+  <!-- Bias spot-check -->
+  <rect x="714" y="56" width="160" height="150" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <rect x="714" y="56" width="160" height="28" fill="#55237d" rx="4"/>
+  <text x="794" y="75" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff">Bias spot-check</text>
+  <text x="726" y="106" font-size="10" fill="#444">Hold the question</text>
+  <text x="726" y="121" font-size="10" fill="#444">constant, vary one</text>
+  <text x="726" y="136" font-size="10" fill="#444">protected attribute —</text>
+  <text x="726" y="151" font-size="10" fill="#444">treat comparable</text>
+  <text x="726" y="166" font-size="10" fill="#444">users consistently.</text>
+
+  <text x="450" y="228" text-anchor="middle" font-size="10" fill="#888">These sit on top of everything in this chapter — a model can answer the same input differently twice. Taught in the Deep path.</text>
+</svg>

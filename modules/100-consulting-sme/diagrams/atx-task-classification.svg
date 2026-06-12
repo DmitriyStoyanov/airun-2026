@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 372" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="840" height="372" fill="#fafafa" rx="8"/>
+  <text x="420" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">ATX task classification — score the dimensions, then assign the archetype</text>
+
+  <!-- Left panel: Cognitive Load Map -->
+  <rect x="20" y="46" width="300" height="306" fill="#ffffff" stroke="#ccc" rx="4"/>
+  <rect x="20" y="46" width="300" height="30" fill="#2c3e50" rx="4"/>
+  <rect x="20" y="62" width="300" height="14" fill="#2c3e50"/>
+  <text x="170" y="65" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">Cognitive Load Map · score each H / M / L</text>
+  <text x="38" y="100" font-size="10" fill="#333">▸ Cognitive Load</text>
+  <text x="38" y="126" font-size="10" fill="#333">▸ Input Structure</text>
+  <text x="38" y="152" font-size="10" fill="#333">▸ Decision Determinism</text>
+  <text x="38" y="178" font-size="10" fill="#333">▸ Exception Frequency</text>
+  <text x="38" y="204" font-size="10" fill="#333">▸ Turn-Taking Degree</text>
+  <text x="38" y="230" font-size="10" fill="#333">▸ Latency Constraint</text>
+  <text x="38" y="256" font-size="10" fill="#333">▸ Compliance / Risk Sensitivity</text>
+  <text x="38" y="282" font-size="10" fill="#333">▸ Tool / API Availability</text>
+  <text x="38" y="322" font-size="9" fill="#888">The pre-classification artefact, built</text>
+  <text x="38" y="336" font-size="9" fill="#888">before any archetype is assigned</text>
+
+  <!-- arrow -->
+  <text x="360" y="190" text-anchor="middle" font-size="9" fill="#888">classify</text>
+  <line x1="324" y1="199" x2="396" y2="199" stroke="#999" stroke-width="2" marker-end="url(#taskclass--arrow)"/>
+
+  <!-- Right panel: 5 archetypes -->
+  <rect x="400" y="46" width="420" height="306" fill="#ffffff" stroke="#ccc" rx="4"/>
+  <rect x="400" y="46" width="420" height="30" fill="#2c3e50" rx="4"/>
+  <rect x="400" y="62" width="420" height="14" fill="#2c3e50"/>
+  <text x="610" y="65" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">Assign 1 of 5 delegation archetypes</text>
+  <text x="610" y="92" text-anchor="middle" font-size="9" fill="#888">design choices, not maturity levels</text>
+
+  <rect x="416" y="104" width="388" height="38" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="430" y="128" font-size="11" font-weight="600" fill="#1d5f8a">1 · Human Only</text>
+  <rect x="416" y="148" width="388" height="38" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="430" y="172" font-size="11" font-weight="600" fill="#1d5f8a">2 · Human-led + Automation Support</text>
+  <rect x="416" y="192" width="388" height="38" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="430" y="216" font-size="11" font-weight="600" fill="#1d5f8a">3 · Human-led + Agent Support</text>
+  <rect x="416" y="236" width="388" height="38" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="430" y="260" font-size="11" font-weight="600" fill="#55237d">4 · Agent-led + Human Oversight</text>
+  <rect x="416" y="280" width="388" height="38" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="430" y="304" font-size="11" font-weight="600" fill="#55237d">5 · Fully Agentic</text>
+
+  <text x="430" y="338" font-size="9" fill="#888">blue = human-led   ·   purple = agent-led (supervision still mandatory until fully agentic)</text>
+
+  <defs>
+    <marker id="taskclass--arrow" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#999"/></marker>
+  </defs>
+</svg>

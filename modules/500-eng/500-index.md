@@ -3,7 +3,7 @@ type: role-module
 module_id: 500
 title: Engineering
 created: 2026-05-27
-last_reviewed: 2026-06-08
+last_reviewed: 2026-06-11
 status: review
 role_focus: [software-engineer, frontend-developer, backend-developer, full-stack-developer]
 audience_wide: all
@@ -41,22 +41,6 @@ For the engineer, the shift goes deeper. The engineer is where the spec becomes 
 - **Skills (tooling):** Claude Code CLI, Cursor, CLAUDE.md / AGENTS.md rule files, `/model` tier switching, subagent dispatch, Skill authoring and packaging, GitHub PRs & branch protection, GitHub Actions CI, pytest and ruff (Wide)
 - **Outcome:** CLAUDE.md + layered context bundle + working CLI + independent tests + CI workflow + refactor notes + repo Q&A + by-hand-vs-agent comparison (Wide); feature spec or delta + context bundle + session log + independent tests + seven-lens review + adversarial findings + CI gate + PR provenance block (Deep); engineering role-agent spec (Final Kata)
 - **Tested by:** K 5.W.1–9 (Wide kata series) + K 5.3 (Final Kata); the Deep path adds K 5.D.1–13
-
----
-
-## Table of Contents
-
-- [0 — Role Context](#0--role-context)
-- [1 — Theory](#1--theory)
-  - [1.1 — Wide Theory](500-wide-theory.md) (for everyone, ~60 min)
-  - [1.2 — Deep Theory](500-deep-theory.md) (for engineers, ~180 min)
-- [2 — Materials and Links](500-materials-links.md)
-- [3 — Practice](#3--practice)
-  - [3.1 — Wide Katas](500-wide-katas.md) — K 5.W.1–9 (~135 min, 9 × 15 min)
-  - [3.2 — Deep Katas](500-deep-katas.md) — K 5.D.1–13 (~300 min core path)
-  - [3.3 — Final Kata](500-final-kata.md) — K 5.3 (~60 min)
-- [4 — Carry-Forward](#4--carry-forward)
-- [5 — Assessment](#5--assessment)
 
 ---
 
@@ -172,6 +156,8 @@ Tool references (Claude Code CLI, AGENTS.md spec, GitHub Actions, pytest, ruff),
 ---
 
 ## 3 — Practice
+
+> **How this connects to what you built.** In the Consulting, Product, Design, and Architecture modules you took one subject — your own project, or a reference case (Meridian or Kepler) — from an opportunity through a spec, a clickable prototype, and an architecture pack. Engineering is where those become running code: the Wide series builds a small, runnable tool you can tie back to that platform, and the Deep series implements a real feature on your own stack, seeded by the Architecture Context Pack you carried forward. Keep the same subject you carried upstream; the connection is an overlay on the practice, never a hard dependency.
 
 > **Practice rule for every kata and the Final Kata in this module:** the Wide series runs on the log-summariser CLI sandbox — all context, data, and code is AI-generated on your laptop; synthetic logs only, no real customer data, no production deployments. If you have a real backlog item that fits in ~15 min of AI-assisted work, use that instead. The Deep series runs on a real repo from your own work — or on the sandbox the Wide series produces, if you have nothing else. Stay on one repo for the full Deep series; switching mid-series breaks the carry-forward chain.
 

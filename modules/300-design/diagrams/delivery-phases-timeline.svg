@@ -1,91 +1,121 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" font-family="system-ui,sans-serif" font-size="12">
-  <rect width="960" height="250" fill="#fafafa" rx="8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1133 336" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="1133" height="336" fill="#fafafa" rx="8"/>
 
   <!-- Title -->
-  <text x="480" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The seven delivery phases</text>
+  <text x="566" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The delivery phases — strategic direction, delivery at speed, and the AI layer the designer adds</text>
 
-  <!-- Scope brackets -->
-  <text x="346" y="52" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Taught at L3 — discovery → handoff (Phases 1–5)</text>
-  <line x1="19" y1="62" x2="673" y2="62" stroke="#5b9ec9" stroke-width="1.5"/>
-  <line x1="19" y1="62" x2="19" y2="70" stroke="#5b9ec9" stroke-width="1.5"/>
-  <line x1="673" y1="62" x2="673" y2="70" stroke="#5b9ec9" stroke-width="1.5"/>
+  <!-- Band headers -->
+  <rect x="16" y="36" width="545" height="24" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="288" y="52" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">DEFINING THE STRATEGIC DIRECTION</text>
+  <rect x="572" y="36" width="545" height="24" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="844" y="52" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">DELIVERING AT SPEED &amp; SCALE</text>
 
-  <text x="815" y="52" text-anchor="middle" font-size="11" font-weight="600" fill="#888">Recognition only (6–7)</text>
-  <line x1="689" y1="62" x2="941" y2="62" stroke="#bbb" stroke-width="1.5"/>
-  <line x1="689" y1="62" x2="689" y2="70" stroke="#bbb" stroke-width="1.5"/>
-  <line x1="941" y1="62" x2="941" y2="70" stroke="#bbb" stroke-width="1.5"/>
+  <!-- Phase boxes -->
+  <!-- 1 FRAME (taught) -->
+  <rect x="16" y="72" width="128" height="92" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="80" y="90" text-anchor="middle" font-size="9" font-weight="600" fill="#1d5f8a">PHASE 1</text>
+  <text x="80" y="126" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5f8a">FRAME</text>
 
-  <!-- Phase 1 — FRAME -->
-  <rect x="19" y="78" width="118" height="110" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
-  <text x="78" y="98" text-anchor="middle" font-size="9" font-weight="600" fill="#1d5f8a">PHASE 1</text>
-  <text x="78" y="122" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">FRAME</text>
-  <text x="78" y="148" text-anchor="middle" font-size="9" fill="#4a6a7a">Kickoff &amp; Setup</text>
-  <line x1="31" y1="157" x2="125" y2="157" stroke="#aacbe0" stroke-width="1"/>
-  <text x="78" y="176" text-anchor="middle" font-size="9" fill="#333">Feasibility gate</text>
+  <!-- 2 INVESTIGATE (taught) -->
+  <rect x="155" y="72" width="128" height="92" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="219" y="90" text-anchor="middle" font-size="9" font-weight="600" fill="#1d5f8a">PHASE 2</text>
+  <text x="219" y="126" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">INVESTIGATE</text>
 
-  <!-- Phase 2 — INVESTIGATE -->
-  <rect x="153" y="78" width="118" height="110" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
-  <text x="212" y="98" text-anchor="middle" font-size="9" font-weight="600" fill="#1d5f8a">PHASE 2</text>
-  <text x="212" y="122" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">INVESTIGATE</text>
-  <text x="212" y="148" text-anchor="middle" font-size="9" fill="#4a6a7a">Research</text>
-  <line x1="165" y1="157" x2="259" y2="157" stroke="#aacbe0" stroke-width="1"/>
-  <text x="212" y="176" text-anchor="middle" font-size="9" fill="#333">Personas · Blueprint</text>
+  <!-- 3 DEFINE & VALIDATE (taught) -->
+  <rect x="294" y="72" width="128" height="92" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="358" y="90" text-anchor="middle" font-size="9" font-weight="600" fill="#1d5f8a">PHASE 3</text>
+  <text x="358" y="120" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">DEFINE &amp;</text>
+  <text x="358" y="136" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">VALIDATE</text>
 
-  <!-- Phase 3 — ENVISION -->
-  <rect x="287" y="78" width="118" height="110" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
-  <text x="346" y="98" text-anchor="middle" font-size="9" font-weight="600" fill="#1d5f8a">PHASE 3</text>
-  <text x="346" y="122" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">ENVISION</text>
-  <text x="346" y="148" text-anchor="middle" font-size="9" fill="#4a6a7a">Concept &amp; Prototype</text>
-  <line x1="299" y1="157" x2="393" y2="157" stroke="#aacbe0" stroke-width="1"/>
-  <text x="346" y="176" text-anchor="middle" font-size="9" fill="#333">Assets · UI (Day 1)</text>
+  <!-- 4 PRIORITISE & PLAN (taught) -->
+  <rect x="433" y="72" width="128" height="92" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="497" y="90" text-anchor="middle" font-size="9" font-weight="600" fill="#1d5f8a">PHASE 4</text>
+  <text x="497" y="120" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">PRIORITISE</text>
+  <text x="497" y="136" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">&amp; PLAN</text>
 
-  <!-- Phase 4 — ANALYZE & DEFINE -->
-  <rect x="421" y="78" width="118" height="110" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
-  <text x="480" y="98" text-anchor="middle" font-size="9" font-weight="600" fill="#1d5f8a">PHASE 4</text>
-  <text x="480" y="116" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">ANALYZE &amp;</text>
-  <text x="480" y="130" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">DEFINE</text>
-  <text x="480" y="148" text-anchor="middle" font-size="9" fill="#4a6a7a">Synthesis</text>
-  <line x1="433" y1="157" x2="527" y2="157" stroke="#aacbe0" stroke-width="1"/>
-  <text x="480" y="176" text-anchor="middle" font-size="9" fill="#333">UX eval · AI-AC</text>
+  <!-- 5 DESIGN (taught) -->
+  <rect x="572" y="72" width="128" height="92" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="636" y="90" text-anchor="middle" font-size="9" font-weight="600" fill="#1d5f8a">PHASE 5</text>
+  <text x="636" y="126" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5f8a">DESIGN</text>
 
-  <!-- Phase 5 — DESIGN & DEVELOP -->
-  <rect x="555" y="78" width="118" height="110" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
-  <text x="614" y="98" text-anchor="middle" font-size="9" font-weight="600" fill="#1d5f8a">PHASE 5</text>
-  <text x="614" y="116" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">DESIGN &amp;</text>
-  <text x="614" y="130" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">DEVELOP</text>
-  <text x="614" y="148" text-anchor="middle" font-size="9" fill="#4a6a7a">Detail &amp; Handoff</text>
-  <line x1="567" y1="157" x2="661" y2="157" stroke="#aacbe0" stroke-width="1"/>
-  <text x="614" y="176" text-anchor="middle" font-size="9" fill="#333">Handoff · Agent (Day 2)</text>
+  <!-- 6 DEVELOP (taught) -->
+  <rect x="711" y="72" width="128" height="92" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="775" y="90" text-anchor="middle" font-size="9" font-weight="600" fill="#1d5f8a">PHASE 6</text>
+  <text x="775" y="126" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5f8a">DEVELOP</text>
 
-  <!-- Phase 6 — LAUNCH & SCALE (recognition) -->
-  <rect x="689" y="78" width="118" height="110" fill="#f0f0f0" stroke="#ccc" rx="4"/>
-  <text x="748" y="98" text-anchor="middle" font-size="9" font-weight="600" fill="#999">PHASE 6</text>
-  <text x="748" y="116" text-anchor="middle" font-size="11" font-weight="600" fill="#888">LAUNCH &amp;</text>
-  <text x="748" y="130" text-anchor="middle" font-size="11" font-weight="600" fill="#888">SCALE</text>
-  <text x="748" y="148" text-anchor="middle" font-size="9" fill="#aaa">Go-to-Market</text>
-  <line x1="701" y1="157" x2="795" y2="157" stroke="#ddd" stroke-width="1"/>
-  <text x="748" y="176" text-anchor="middle" font-size="9" fill="#999">recognition only</text>
+  <!-- 7 LAUNCH & SCALE (recognition) -->
+  <rect x="850" y="72" width="128" height="92" fill="#f0f0f0" stroke="#ccc" rx="4"/>
+  <text x="914" y="90" text-anchor="middle" font-size="9" font-weight="600" fill="#999">PHASE 7</text>
+  <text x="914" y="120" text-anchor="middle" font-size="11" font-weight="600" fill="#888">LAUNCH &amp;</text>
+  <text x="914" y="136" text-anchor="middle" font-size="11" font-weight="600" fill="#888">SCALE</text>
 
-  <!-- Phase 7 — OPERATE & OPTIMISE (recognition) -->
-  <rect x="823" y="78" width="118" height="110" fill="#f0f0f0" stroke="#ccc" rx="4"/>
-  <text x="882" y="98" text-anchor="middle" font-size="9" font-weight="600" fill="#999">PHASE 7</text>
-  <text x="882" y="116" text-anchor="middle" font-size="11" font-weight="600" fill="#888">OPERATE &amp;</text>
-  <text x="882" y="130" text-anchor="middle" font-size="11" font-weight="600" fill="#888">OPTIMISE</text>
-  <text x="882" y="148" text-anchor="middle" font-size="9" fill="#aaa">Post-launch</text>
-  <line x1="835" y1="157" x2="929" y2="157" stroke="#ddd" stroke-width="1"/>
-  <text x="882" y="176" text-anchor="middle" font-size="9" fill="#999">recognition only</text>
+  <!-- 8 OPERATE & OPTIMISE (recognition) -->
+  <rect x="989" y="72" width="128" height="92" fill="#f0f0f0" stroke="#ccc" rx="4"/>
+  <text x="1053" y="90" text-anchor="middle" font-size="9" font-weight="600" fill="#999">PHASE 8</text>
+  <text x="1053" y="120" text-anchor="middle" font-size="11" font-weight="600" fill="#888">OPERATE &amp;</text>
+  <text x="1053" y="136" text-anchor="middle" font-size="11" font-weight="600" fill="#888">OPTIMISE</text>
 
   <!-- Phase arrows -->
-  <line x1="137" y1="133" x2="153" y2="133" stroke="#999" stroke-width="1.5" marker-end="url(#phaseArrow)"/>
-  <line x1="271" y1="133" x2="287" y2="133" stroke="#999" stroke-width="1.5" marker-end="url(#phaseArrow)"/>
-  <line x1="405" y1="133" x2="421" y2="133" stroke="#999" stroke-width="1.5" marker-end="url(#phaseArrow)"/>
-  <line x1="539" y1="133" x2="555" y2="133" stroke="#999" stroke-width="1.5" marker-end="url(#phaseArrow)"/>
-  <line x1="673" y1="133" x2="689" y2="133" stroke="#bbb" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#phaseArrow)"/>
-  <line x1="807" y1="133" x2="823" y2="133" stroke="#bbb" stroke-width="1.5" marker-end="url(#phaseArrow)"/>
+  <line x1="144" y1="118" x2="155" y2="118" stroke="#999" stroke-width="1.5" marker-end="url(#phaseArrow)"/>
+  <line x1="283" y1="118" x2="294" y2="118" stroke="#999" stroke-width="1.5" marker-end="url(#phaseArrow)"/>
+  <line x1="422" y1="118" x2="433" y2="118" stroke="#999" stroke-width="1.5" marker-end="url(#phaseArrow)"/>
+  <line x1="561" y1="118" x2="572" y2="118" stroke="#999" stroke-width="1.5" marker-end="url(#phaseArrow)"/>
+  <line x1="700" y1="118" x2="711" y2="118" stroke="#999" stroke-width="1.5" marker-end="url(#phaseArrow)"/>
+  <line x1="839" y1="118" x2="850" y2="118" stroke="#bbb" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#phaseArrow)"/>
+  <line x1="978" y1="118" x2="989" y2="118" stroke="#bbb" stroke-width="1.5" marker-end="url(#phaseArrow)"/>
 
-  <!-- Footer note -->
-  <rect x="16" y="204" width="928" height="30" fill="#f0f0f0" rx="4"/>
-  <text x="480" y="223" text-anchor="middle" font-size="10.5" fill="#666">Phases 1–5 produce L3 design outcomes (discovery → handoff); Phases 6–7 are recognised here, not taught at L3 depth.</text>
+  <!-- Continuous evaluation over the delivery band -->
+  <line x1="572" y1="172" x2="1117" y2="172" stroke="#c9956a" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="844" y="187" text-anchor="middle" font-size="9" font-style="italic" fill="#7a4a1e">↻ Continuous evaluation</text>
+
+  <!-- AI layer header -->
+  <rect x="16" y="196" width="1101" height="22" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="28" y="211" font-size="11" font-weight="600" fill="#55237d">+ AI layer — what the designer now also does (on top of core craft)</text>
+
+  <!-- AI layer text per phase -->
+  <!-- 1 FRAME -->
+  <text x="80" y="236" text-anchor="middle" font-size="9" font-weight="600" fill="#333">AI trend scanning &amp;</text>
+  <text x="80" y="248" text-anchor="middle" font-size="9" font-weight="600" fill="#333">feasibility assessment</text>
+  <!-- 2 INVESTIGATE -->
+  <text x="219" y="236" text-anchor="middle" font-size="9" font-weight="600" fill="#333">Research synthesis</text>
+  <text x="219" y="248" text-anchor="middle" font-size="9" font-weight="600" fill="#333">with AI</text>
+  <text x="219" y="262" text-anchor="middle" font-size="8" font-style="italic" fill="#888">synthesis at scale ·</text>
+  <text x="219" y="273" text-anchor="middle" font-size="8" font-style="italic" fill="#888">human-verified</text>
+  <!-- 3 DEFINE & VALIDATE -->
+  <text x="358" y="236" text-anchor="middle" font-size="9" font-weight="600" fill="#333">AI-generated</text>
+  <text x="358" y="248" text-anchor="middle" font-size="9" font-weight="600" fill="#333">TO-BE concept</text>
+  <text x="358" y="262" text-anchor="middle" font-size="8" font-style="italic" fill="#888">concept variants ·</text>
+  <text x="358" y="273" text-anchor="middle" font-size="8" font-style="italic" fill="#888">pre-validation</text>
+  <!-- 4 PRIORITISE & PLAN -->
+  <text x="497" y="236" text-anchor="middle" font-size="9" font-weight="600" fill="#333">Predictive modelling</text>
+  <text x="497" y="248" text-anchor="middle" font-size="9" font-weight="600" fill="#333">&amp; synthetic personas</text>
+  <text x="497" y="262" text-anchor="middle" font-size="8" font-style="italic" fill="#888">business-case modelling ·</text>
+  <text x="497" y="273" text-anchor="middle" font-size="8" font-style="italic" fill="#888">AI-aware AC</text>
+  <!-- 5 DESIGN -->
+  <text x="636" y="236" text-anchor="middle" font-size="9" font-weight="600" fill="#333">AI-assisted crafting</text>
+  <text x="636" y="248" text-anchor="middle" font-size="9" font-weight="600" fill="#333">&amp; UI design</text>
+  <text x="636" y="262" text-anchor="middle" font-size="8" font-style="italic" fill="#888">UI / assets / content ·</text>
+  <text x="636" y="273" text-anchor="middle" font-size="8" font-style="italic" fill="#888">agent-ready spec</text>
+  <!-- 6 DEVELOP -->
+  <text x="775" y="236" text-anchor="middle" font-size="9" font-weight="600" fill="#333">Agent-driven</text>
+  <text x="775" y="248" text-anchor="middle" font-size="9" font-weight="600" fill="#333">design &amp; QA</text>
+  <text x="775" y="262" text-anchor="middle" font-size="8" font-style="italic" fill="#888">build from spec ·</text>
+  <text x="775" y="273" text-anchor="middle" font-size="8" font-style="italic" fill="#888">AI-driven QA</text>
+  <!-- 7 LAUNCH & SCALE -->
+  <text x="914" y="236" text-anchor="middle" font-size="9" font-weight="600" fill="#555">AI scaling &amp;</text>
+  <text x="914" y="248" text-anchor="middle" font-size="9" font-weight="600" fill="#555">localisation</text>
+  <text x="914" y="262" text-anchor="middle" font-size="8" font-style="italic" fill="#888">multi-market variants ·</text>
+  <text x="914" y="273" text-anchor="middle" font-size="8" font-style="italic" fill="#888">content scaling</text>
+  <!-- 8 OPERATE & OPTIMISE -->
+  <text x="1053" y="236" text-anchor="middle" font-size="9" font-weight="600" fill="#555">AI optimisation &amp;</text>
+  <text x="1053" y="248" text-anchor="middle" font-size="9" font-weight="600" fill="#555">personalisation</text>
+  <text x="1053" y="262" text-anchor="middle" font-size="8" font-style="italic" fill="#888">telemetry · dashboards ·</text>
+  <text x="1053" y="273" text-anchor="middle" font-size="8" font-style="italic" fill="#888">next-best-action</text>
+
+  <!-- Footer legend + caveat -->
+  <rect x="16" y="286" width="1101" height="42" fill="#f0f0f0" rx="4"/>
+  <text x="566" y="303" text-anchor="middle" font-size="10" fill="#666">Blue = taught at L3 (discovery → handoff). Grey = recognition only. Bands group the arc; the AI layer is what the designer adds on top of core craft.</text>
+  <text x="566" y="318" text-anchor="middle" font-size="9.5" fill="#888">The AI layer accelerates the design process — it does not replace user, interaction, visual, content, and service design, accessibility, or design systems.</text>
 
   <!-- Arrow marker -->
   <defs>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 344" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="800" height="344" fill="#fafafa" rx="8"/>
+  <text x="400" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Responsible-AI frames — NIST as method, ISO as structure, EU AI Act as ceiling</text>
+
+  <!-- EU AI Act — ceiling -->
+  <rect x="20" y="44" width="560" height="60" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="36" y="66" font-size="12" font-weight="600" fill="#7a4a1e">EU AI Act (Regulation 2024/1689) — the compliance ceiling</text>
+  <text x="36" y="88" font-size="10" fill="#333">classify into one of four risk tiers: prohibited · high-risk · limited-risk · minimal-risk</text>
+
+  <!-- NIST — method -->
+  <rect x="20" y="116" width="560" height="96" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="36" y="138" font-size="12" font-weight="600" fill="#1d5f8a">NIST AI RMF 1.0 + GenAI Profile — the operational method</text>
+  <rect x="32" y="150" width="128" height="48" fill="#ffffff" stroke="#5b9ec9" rx="4"/><text x="96" y="179" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Govern</text>
+  <rect x="172" y="150" width="128" height="48" fill="#ffffff" stroke="#5b9ec9" rx="4"/><text x="236" y="179" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Map</text>
+  <rect x="312" y="150" width="128" height="48" fill="#ffffff" stroke="#5b9ec9" rx="4"/><text x="376" y="179" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Measure</text>
+  <rect x="452" y="150" width="116" height="48" fill="#ffffff" stroke="#5b9ec9" rx="4"/><text x="510" y="179" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Manage</text>
+
+  <!-- ISO — structure -->
+  <rect x="20" y="224" width="560" height="60" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="36" y="246" font-size="12" font-weight="600" fill="#1e6b2a">ISO/IEC 42001:2023 — the organisational structure</text>
+  <text x="36" y="268" font-size="10" fill="#333">the AI management system that holds the controls and survives team changes</text>
+
+  <!-- Right column: supporting frames -->
+  <rect x="600" y="44" width="180" height="110" fill="#ffffff" stroke="#ccc" rx="4"/>
+  <text x="614" y="64" font-size="10.5" font-weight="600" fill="#555">IMDA · Singapore (Jan 2026)</text>
+  <text x="614" y="84" font-size="9" fill="#333">▸ risk assessment &amp; bounding</text>
+  <text x="614" y="100" font-size="9" fill="#333">▸ human accountability</text>
+  <text x="614" y="116" font-size="9" fill="#333">▸ safeguards</text>
+  <text x="614" y="132" font-size="9" fill="#333">▸ end-user responsibility</text>
+  <text x="614" y="148" font-size="8.5" fill="#888">every agent → accountable human</text>
+
+  <rect x="600" y="166" width="180" height="90" fill="#ffffff" stroke="#ccc" rx="4"/>
+  <text x="614" y="186" font-size="10.5" font-weight="600" fill="#555">Sectoral overlays</text>
+  <text x="614" y="206" font-size="9" fill="#333">▸ SR 11-7 (US banking)</text>
+  <text x="614" y="222" font-size="9" fill="#333">▸ FDA (medical devices)</text>
+  <text x="614" y="238" font-size="9" fill="#333">▸ DORA (EU finance)</text>
+
+  <text x="400" y="312" text-anchor="middle" font-size="10" fill="#888">Woven into the Model-Risk and Data/Ethical gates of the brief — not bolted on at the end</text>
+</svg>

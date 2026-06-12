@@ -4,7 +4,7 @@ series_id: 1.W
 module_id: 100
 title: Wide kata series — ambiguous intent to an exec-ready opportunity pack
 created: 2026-05-25
-last_reviewed: 2026-06-01
+last_reviewed: 2026-06-11
 status: review
 persona: non-role-learner
 reference_case: A
@@ -25,7 +25,7 @@ katas: [1.W.1, 1.W.2, 1.W.3, 1.W.4, 1.W.5, 1.W.6, 1.W.7, 1.W.8]
 
 *Superpower moment:* By the end of the eight Wide katas you have run a consulting engagement end-to-end with AI in the loop, ending with an opportunity pack anyone on the team can read — what the opportunity is, who it is for, what it is worth, and the risk most likely to kill it. Each kata is hard-capped at ~15 minutes.
 
-*Reference case:* Use a real engagement from your current project if you have one; otherwise pick **[Case A — Meridian](../001-reference-cases.md)** (omnichannel retail) or **[Case B — Kepler](../001-reference-cases.md)** (cloud-to-cloud migration) and **stay on one case across all eight katas** so your artefacts compound into the carry-forward Opportunity Brief (§4) that PROD/BA (Module 200) picks up.
+*Reference case:* Use a real engagement from your current project if you have one; otherwise pick **[Case A — Meridian](../001-reference-cases.md)** (omnichannel retail) or **[Case B — Kepler](../001-reference-cases.md)** (cloud-to-cloud migration) and **stay on one case across all eight katas** so your artefacts compound into the carry-forward Opportunity Brief (§4) that PROD/BA picks up.
 
 *Artefact folder:* `artefacts/100-wide/` — every kata writes here. Each kata after the first declares a `consumes_from:` block; if you join mid-series, every kata names an inline fallback input.
 

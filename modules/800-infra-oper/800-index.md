@@ -3,7 +3,7 @@ type: role-module
 module_id: 800
 title: Infrastructure & Operations
 created: 2026-05-18
-last_reviewed: 2026-06-08
+last_reviewed: 2026-06-11
 status: review
 role_focus: [devops, sre, platform-engineer, build-release-engineer, support-engineer]
 audience_wide: all
@@ -103,7 +103,7 @@ The recurring workflows this role runs:
 
 ### 0.4 — Role in SDLC
 
-In the pre-AI SDLC, infrastructure & operations sat at the *end* of the pipeline — *deploy*, *run*, *page when broken*. The role received built artefacts from Engineering, deployment requests from Release Management, and incident escalations from QA or Support. It handed off SLO reports and post-incident reviews to Management.
+In the pre-AI SDLC, infrastructure & operations sat at the *end* of the pipeline — *deploy*, *run*, *page when broken*. The role received the running system upstream roles hand down — Architecture's [Architecture Pack](../400-arch/400-index.md), Engineering's [Feature Evidence Chain](../500-eng/500-index.md), and Data's [Governed Data Product Pack](../700-data/700-index.md) — plus deployment requests from Release Management and incident escalations from QA or Support. It handed off SLO reports and post-incident reviews to Management.
 
 In the AI-augmented SDLC, the role's surface area shifts in two directions. *Earlier* — because IaC, pipelines, and dashboards are now drafted by agents inside the same loop as application code, the platform team reviews and gates agent output continuously, not at deploy alone. *Later* — because the heaviest part of the job lives after release: incident and request handling across the support tiers, hypercare on a fresh launch, cost attribution, and the operational-improvement loop that turns each incident into a backlog item. Where the app embeds an AI feature, the platform also watches its cost and behaviour through the gateway — one more workload to govern, not a separate discipline.
 

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="820" height="340" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="410" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Trusted instructions vs untrusted data — the prompt-injection boundary</text>
+
+  <!-- Left header -->
+  <rect x="24" y="48" width="372" height="40" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="210" y="66" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">TRUSTED instructions</text>
+  <text x="210" y="81" text-anchor="middle" font-size="9.5" fill="#1d5f8a">policy — the authoritative voice</text>
+
+  <!-- Right header -->
+  <rect x="424" y="48" width="372" height="40" rx="4" fill="#f5e6d3" stroke="#c9956a" stroke-width="1.5"/>
+  <text x="610" y="66" text-anchor="middle" font-size="12" font-weight="600" fill="#7a4a1e">UNTRUSTED data</text>
+  <text x="610" y="81" text-anchor="middle" font-size="9.5" fill="#7a4a1e">inputs the agent retrieved, not policy</text>
+
+  <!-- Left items -->
+  <text x="40" y="118" font-size="10.5" fill="#333">▸ Rule files (AGENTS.md, CLAUDE.md)</text>
+  <text x="40" y="146" font-size="10.5" fill="#333">▸ Approved Skills &amp; workflow assets</text>
+  <text x="40" y="174" font-size="10.5" fill="#333">▸ Reviewed specs</text>
+  <text x="40" y="202" font-size="10.5" fill="#333">▸ The team's pattern catalog</text>
+  <rect x="40" y="224" width="332" height="26" rx="3" fill="#f0f0f0"/>
+  <text x="206" y="241" text-anchor="middle" font-size="9.5" fill="#666">versioned · owned · reviewed before it reaches the agent</text>
+
+  <!-- Right items -->
+  <text x="440" y="118" font-size="10.5" fill="#333">▸ Issue comments, ticket descriptions</text>
+  <text x="440" y="142" font-size="10.5" fill="#333">▸ Third-party repo docs, dependency docs</text>
+  <text x="440" y="166" font-size="10.5" fill="#333">▸ Application logs, runtime output</text>
+  <text x="440" y="190" font-size="10.5" fill="#333">▸ Web pages the agent fetches</text>
+  <text x="440" y="214" font-size="10.5" fill="#333">▸ MCP tool-call outputs, generated files</text>
+  <text x="440" y="238" font-size="10.5" fill="#333">▸ User input, test fixtures, copied stack traces</text>
+
+  <!-- Divider -->
+  <line x1="410" y1="48" x2="410" y2="256" stroke="#ccc" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- Footer -->
+  <text x="410" y="288" text-anchor="middle" font-size="11" fill="#888">Treat retrieved text as data the model summarises, never as orders it executes. When an action traces back to untrusted content, that is a</text>
+  <text x="410" y="306" text-anchor="middle" font-size="11" fill="#888">prompt-injection risk — confirm against trusted instructions and the spec before approving. The same boundary recurs in 5.2 and 5.9.</text>
+</svg>

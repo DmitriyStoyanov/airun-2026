@@ -3,7 +3,7 @@ type: role-module
 module_id: 200
 title: Product Management & BA
 created: 2026-05-26
-last_reviewed: 2026-06-08
+last_reviewed: 2026-06-11
 status: review
 role_focus: [product-manager, product-owner, business-analyst]
 audience_wide: all
@@ -39,22 +39,6 @@ This is where opportunity becomes executable. If the spec is bad, the agents dow
 - **Skills (tooling):** AI spec/story drafting, adversarial critique in a fresh session, Mermaid journey maps, RICE/WSJF spreadsheets, AI Eval Cards, eval platforms (Promptfoo / Braintrust / LangSmith), `decision-NNN.md`.
 - **Outcome:** one-page PRD + traceability matrix + release-readiness/communication pack on Case A — Meridian (Wide); the Deep path adds the specialist eval pack (golden set, rubric, AI Eval Cards, DoR/DoD, release brief); a PROD/BA role-agent spec (Final Kata).
 - **Tested by:** the Wide kata chain K 2.W.1–8 + the Final Kata K 2.3; the Deep path adds K 2.D.1–9.
-
----
-
-## Table of Contents
-
-- [0 — Role Context](#0--role-context)
-- [1 — Theory](#1--theory)
-  - [1.1 — Wide Theory](200-wide-theory.md) (for everyone, ~45 min)
-  - [1.2 — Deep Theory](200-deep-theory.md) (for PROD/BA specialists, ~180 min)
-- [2 — Materials and Links](200-materials-links.md)
-- [3 — Practice](#3--practice)
-  - [3.1 — Wide Katas](200-wide-katas.md) — K 2.W.1–8 (~120 min)
-  - [3.2 — Deep Katas](200-deep-katas.md) — K 2.D.1–9 (~270 min)
-  - [3.3 — Final Kata](200-final-kata.md) — K 2.3 (~60 min)
-- [4 — Carry-Forward](#4--carry-forward)
-- [5 — Assessment](#5--assessment)
 
 ---
 

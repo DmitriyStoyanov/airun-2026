@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 264" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="700" height="264" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="350" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Gates vs monitors — two kinds of AI metric</text>
+
+  <!-- Column background tints -->
+  <rect x="140" y="80" width="270" height="148" fill="#f3faf4" rx="4"/>
+  <rect x="418" y="80" width="266" height="148" fill="#f5f9fc" rx="4"/>
+
+  <!-- Header: GATE -->
+  <rect x="140" y="40" width="270" height="40" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="275" y="58" text-anchor="middle" font-size="12" font-weight="600" fill="#1e6b2a">GATE</text>
+  <text x="275" y="73" text-anchor="middle" font-size="9.5" fill="#1e6b2a">must pass to release</text>
+
+  <!-- Header: MONITOR -->
+  <rect x="418" y="40" width="266" height="40" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="551" y="58" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">MONITOR</text>
+  <text x="551" y="73" text-anchor="middle" font-size="9.5" fill="#1d5f8a">tracked — never blocks release</text>
+
+  <!-- Row labels -->
+  <text x="20" y="106" font-size="10" font-weight="600" fill="#555">Blocks release?</text>
+  <text x="20" y="142" font-size="10" font-weight="600" fill="#555">Covers</text>
+  <text x="20" y="178" font-size="10" font-weight="600" fill="#555">Examples</text>
+  <text x="20" y="214" font-size="10" font-weight="600" fill="#555">How many</text>
+
+  <!-- Row dividers -->
+  <line x1="140" y1="116" x2="684" y2="116" stroke="#e3e3e3" stroke-width="1"/>
+  <line x1="140" y1="152" x2="684" y2="152" stroke="#e3e3e3" stroke-width="1"/>
+  <line x1="140" y1="188" x2="684" y2="188" stroke="#e3e3e3" stroke-width="1"/>
+
+  <!-- GATE values -->
+  <text x="154" y="106" font-size="10.5" fill="#333">Yes</text>
+  <text x="154" y="142" font-size="10.5" fill="#333">safety / core capability</text>
+  <text x="154" y="178" font-size="10.5" fill="#333">factuality ≥ 85%; refusal ≤ 5%</text>
+  <text x="154" y="214" font-size="10.5" fill="#333">few (2–3)</text>
+
+  <!-- MONITOR values -->
+  <text x="432" y="106" font-size="10.5" fill="#333">No</text>
+  <text x="432" y="142" font-size="10.5" fill="#333">performance / cost</text>
+  <text x="432" y="178" font-size="10.5" fill="#333">p95 latency; cost-per-call</text>
+  <text x="432" y="214" font-size="10.5" fill="#333">many</text>
+
+  <!-- Footer -->
+  <text x="350" y="250" text-anchor="middle" font-size="10" fill="#888">Too many gates block every release; no monitors and you ship blind.</text>
+</svg>

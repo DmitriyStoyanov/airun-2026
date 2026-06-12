@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="900" height="320" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="plan-arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+  <text x="450" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The 90-day adoption plan — gradeable at day 90, not taken on faith</text>
+
+  <!-- milestone labels above -->
+  <text x="323" y="64" text-anchor="middle" font-size="9" fill="#555">Day 30 — checkpoint</text>
+  <text x="577" y="64" text-anchor="middle" font-size="9" fill="#555">Day 60 — correction</text>
+  <text x="830" y="64" text-anchor="end" font-size="9" font-weight="600" fill="#1e6b2a">Day 90 — targets graded</text>
+
+  <!-- axis -->
+  <line x1="70" y1="100" x2="848" y2="100" stroke="#999" stroke-width="1.5" marker-end="url(#plan-arrow)"/>
+
+  <!-- biweekly ticks -->
+  <line x1="133" y1="93" x2="133" y2="107" stroke="#ccc"/>
+  <line x1="197" y1="93" x2="197" y2="107" stroke="#ccc"/>
+  <line x1="260" y1="93" x2="260" y2="107" stroke="#ccc"/>
+  <line x1="387" y1="93" x2="387" y2="107" stroke="#ccc"/>
+  <line x1="450" y1="93" x2="450" y2="107" stroke="#ccc"/>
+  <line x1="513" y1="93" x2="513" y2="107" stroke="#ccc"/>
+  <line x1="640" y1="93" x2="640" y2="107" stroke="#ccc"/>
+  <line x1="703" y1="93" x2="703" y2="107" stroke="#ccc"/>
+  <line x1="767" y1="93" x2="767" y2="107" stroke="#ccc"/>
+
+  <!-- Day 0 -->
+  <line x1="70" y1="88" x2="70" y2="112" stroke="#5b9ec9" stroke-width="2"/>
+  <text x="70" y="130" text-anchor="middle" font-size="10" font-weight="600" fill="#1d5f8a">Day 0</text>
+  <text x="70" y="143" text-anchor="middle" font-size="9" fill="#555">baseline (D.1)</text>
+
+  <!-- milestone circles -->
+  <circle cx="323" cy="100" r="18" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="323" y="104" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">30</text>
+  <circle cx="577" cy="100" r="18" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="577" y="104" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">60</text>
+  <circle cx="830" cy="100" r="18" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.5"/>
+  <text x="830" y="104" text-anchor="middle" font-size="12" font-weight="600" fill="#1e6b2a">90</text>
+
+  <text x="240" y="166" text-anchor="middle" font-size="9" fill="#888">biweekly working reviews</text>
+
+  <!-- left panel: what each target carries -->
+  <rect x="70" y="182" width="470" height="118" fill="#f0f0f0" stroke="#ccc" rx="4"/>
+  <text x="84" y="202" font-size="11" font-weight="600" fill="#333">Every day-90 target carries:</text>
+  <text x="84" y="222" font-size="10" fill="#555">▸ target maturity per phase</text>
+  <text x="84" y="240" font-size="10" fill="#555">▸ a falsifiable evidence statement</text>
+  <text x="84" y="258" font-size="10" fill="#555">▸ owner · gate (D.4) · telemetry (D.5) that prove it</text>
+  <text x="84" y="282" font-size="9" font-style="italic" fill="#55237d">"Build → L3 when ≥X% of PRs carry an AI-assisted review</text>
+  <text x="84" y="294" font-size="9" font-style="italic" fill="#55237d">and the rule file was reviewed in the last 30 days."</text>
+
+  <!-- right panel: exec readout -->
+  <rect x="560" y="182" width="310" height="118" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.5" rx="4"/>
+  <text x="715" y="206" text-anchor="middle" font-size="12" font-weight="600" fill="#1e6b2a">Exec readout — one page</text>
+  <text x="715" y="232" text-anchor="middle" font-size="10" fill="#555">targets · owners · the one biggest risk</text>
+  <text x="715" y="250" text-anchor="middle" font-size="10" fill="#555">· the ask of the sponsor</text>
+  <text x="715" y="280" text-anchor="middle" font-size="11" font-weight="600" fill="#1e6b2a">→ for the Executive Sponsor</text>
+</svg>

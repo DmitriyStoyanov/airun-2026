@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="820" height="340" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="pf-arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#555"/>
+    </marker>
+  </defs>
+  <text x="410" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Scaling adoption from one team to a portfolio</text>
+
+  <!-- left: one team -->
+  <rect x="24" y="64" width="200" height="210" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5" rx="6"/>
+  <text x="124" y="90" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">One team</text>
+  <text x="124" y="107" text-anchor="middle" font-size="9" fill="#555">the adoption workstream</text>
+  <text x="44" y="136" font-size="10" fill="#555">▸ baseline</text>
+  <text x="44" y="158" font-size="10" fill="#555">▸ operating model</text>
+  <text x="44" y="180" font-size="10" fill="#555">▸ gates</text>
+  <text x="44" y="202" font-size="10" fill="#555">▸ telemetry</text>
+  <text x="44" y="224" font-size="10" fill="#555">▸ champions</text>
+
+  <!-- transform arrow -->
+  <line x1="232" y1="170" x2="292" y2="170" stroke="#555" stroke-width="2.5" marker-end="url(#pf-arrow)"/>
+  <text x="262" y="160" text-anchor="middle" font-size="9" fill="#555">scale</text>
+
+  <!-- right: portfolio -->
+  <rect x="300" y="64" width="496" height="210" fill="#fafafa" stroke="#4a9e58" stroke-width="1.5" rx="6"/>
+  <text x="548" y="88" text-anchor="middle" font-size="12" font-weight="600" fill="#1e6b2a">Portfolio (N teams) adds three mechanisms</text>
+
+  <rect x="314" y="100" width="468" height="44" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="326" y="120" font-size="11" font-weight="600" fill="#1e6b2a">Comparable maturity rubric</text>
+  <text x="326" y="136" font-size="9" fill="#555">same evidence bar — "L3 on build" means the same thing everywhere</text>
+
+  <rect x="314" y="150" width="468" height="44" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="326" y="170" font-size="11" font-weight="600" fill="#1e6b2a">Shared asset libraries</text>
+  <text x="326" y="186" font-size="9" fill="#555">measured by cross-team-consumption rate, not library size</text>
+
+  <rect x="314" y="200" width="468" height="44" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="326" y="220" font-size="11" font-weight="600" fill="#1e6b2a">AI-cost attribution with a denominator</text>
+  <text x="326" y="236" font-size="9" fill="#555">cost per delivered feature / per active engineer-month — never a raw total</text>
+
+  <!-- footer -->
+  <rect x="24" y="286" width="772" height="46" fill="#f0f0f0" stroke="#ccc" rx="4"/>
+  <text x="410" y="304" text-anchor="middle" font-size="9" fill="#555"><tspan font-weight="600" fill="#7a4a1e">Executive Sponsor</tspan> = final authority when a policy or budget gate blocks more than one team — the one escalation a single DM/PM can't clear.</text>
+  <text x="410" y="322" text-anchor="middle" font-size="9" fill="#555">The three change roles (Enthusiast · Manager · Executive Sponsor) now operate at portfolio scale.</text>
+</svg>

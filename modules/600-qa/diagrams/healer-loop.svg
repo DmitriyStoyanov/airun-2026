@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 288" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="840" height="288" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="hl--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+
+  <text x="420" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The healer loop — Chain #3 automation</text>
+
+  <!-- trigger -->
+  <rect x="40" y="44" width="175" height="24" fill="#fde8e8" stroke="#c94a4a" rx="4"/>
+  <text x="127" y="60" text-anchor="middle" font-size="10.5" font-weight="600" fill="#8a1d1d">a CI test fails</text>
+  <line x1="127" y1="68" x2="127" y2="118" stroke="#999" stroke-width="1.5" marker-end="url(#hl--arrow)"/>
+
+  <!-- loop-back arc -->
+  <path d="M 712 120 C 712 90, 160 90, 160 118" fill="none" stroke="#999" stroke-width="1.5" marker-end="url(#hl--arrow)"/>
+  <text x="436" y="84" text-anchor="middle" font-size="9.5" fill="#7a4a1e">still failing &amp; retry budget remaining</text>
+
+  <!-- step 1 -->
+  <rect x="40" y="120" width="175" height="74" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="52" y="142" font-size="10.5" font-weight="600" fill="#1d5f8a">1 · Read the failure trace</text>
+  <text x="52" y="160" font-size="9" fill="#444">stack · DOM (UI) · response</text>
+  <text x="52" y="173" font-size="9" fill="#444">body (API) · rubric scores (AI)</text>
+
+  <!-- step 2 -->
+  <rect x="235" y="120" width="175" height="74" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="247" y="142" font-size="10.5" font-weight="600" fill="#1d5f8a">2 · Identify the cause</text>
+  <text x="247" y="160" font-size="9" fill="#444">selector drift / schema / prompt</text>
+  <text x="247" y="173" font-size="9" fill="#444">shift / data drift / timing</text>
+
+  <!-- step 3 -->
+  <rect x="430" y="120" width="175" height="74" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="442" y="142" font-size="10.5" font-weight="600" fill="#1d5f8a">3 · Propose a script fix</text>
+  <text x="442" y="160" font-size="9" fill="#444">new selector · updated schema ·</text>
+  <text x="442" y="173" font-size="9" fill="#444">adjusted assertion · longer wait</text>
+
+  <!-- step 4 -->
+  <rect x="625" y="120" width="175" height="74" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="637" y="142" font-size="10.5" font-weight="600" fill="#1d5f8a">4 · Re-run the test</text>
+  <text x="637" y="162" font-size="9" fill="#444">pass → exit the loop;</text>
+  <text x="637" y="175" font-size="9" fill="#444">still failing → loop back</text>
+
+  <!-- step arrows -->
+  <line x1="215" y1="157" x2="235" y2="157" stroke="#999" stroke-width="1.5" marker-end="url(#hl--arrow)"/>
+  <line x1="410" y1="157" x2="430" y2="157" stroke="#999" stroke-width="1.5" marker-end="url(#hl--arrow)"/>
+  <line x1="605" y1="157" x2="625" y2="157" stroke="#999" stroke-width="1.5" marker-end="url(#hl--arrow)"/>
+
+  <!-- footer band -->
+  <rect x="40" y="214" width="760" height="52" fill="#f0f0f0" stroke="#ccc" rx="4"/>
+  <text x="420" y="237" text-anchor="middle" font-size="10" fill="#444">Retry budgets (human-owned, non-negotiable): selector-stability 3 · schema-validation 2 · eval-policy 2.</text>
+  <text x="420" y="255" text-anchor="middle" font-size="10" fill="#888">The loop exits when the test passes; when the budget is exhausted, the failure is filed as a defect.</text>
+</svg>

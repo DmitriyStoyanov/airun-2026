@@ -4,7 +4,7 @@ series_id: 5.W
 module_id: 500
 title: Wide kata series - set up an AI coding workspace and ship a feature with tests
 created: 2026-05-27
-last_reviewed: 2026-06-01
+last_reviewed: 2026-06-11
 status: review
 persona: non-role-learner
 reference_case: learner-project
@@ -25,7 +25,7 @@ katas: [5.W.1, 5.W.2, 5.W.3, 5.W.4, 5.W.5, 5.W.6, 5.W.7, 5.W.8, 5.W.9]
 
 *Superpower moment:* You shipped a small program end-to-end without writing code by hand - first as a supervised loop, then as an agent replay - and you hold `by-hand-vs-agent.md`, a concrete comparison that says where the agent saved time, where it missed context, and which evidence a reviewer should ask for.
 
-*Reference case:* learner-project. The default case is a private sandbox repo called `logsum-sandbox`. It contains a tiny command-line interface (CLI) that reads synthetic `events.csv` logs with `timestamp`, `level`, `service`, and `message` columns, then writes a counted summary. Use a real backlog item only if it fits a 15-minute kata and contains no production or customer data. Stay on one repo across all nine katas.
+*Reference case:* learner-project. The default is a private sandbox repo, `logsum-sandbox` — a tiny command-line interface (CLI) that reads synthetic `events.csv` logs (`timestamp`, `level`, `service`, `message`) and writes a counted summary. You can tie it back to whatever subject you carried through the upstream modules — your own project, Meridian (Case A), or Kepler (Case B): name the `service` column after that system's services (Meridian's `checkout-service` / `cart-api`, Kepler's Claims API, or your own) so the tool reads as part of the platform you specced, designed, and architected. The CLI is identical either way; the connection is an optional overlay. Use a real backlog item instead only if it fits a 15-minute kata and holds no production or customer data. Stay on one repo across all nine katas.
 
 *Artefact folder:* `artefacts/500-wide/` — every kata writes or points to a durable file in the repo. Each kata after the first declares `consumes_from:` and has a fallback under `artefacts/500-wide/_fallbacks/`.
 

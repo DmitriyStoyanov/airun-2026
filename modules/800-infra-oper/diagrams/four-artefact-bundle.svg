@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 364" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="364" fill="#f8f9fa" rx="8"/>
+  <rect x="0" y="0" width="720" height="44" rx="8" fill="#1a1a2e"/>
+  <rect x="0" y="32" width="720" height="12" fill="#1a1a2e"/>
+  <text x="360" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">The four-artefact release bundle — they move together</text>
+
+  <!-- connectors (drawn first, under boxes) -->
+  <line x1="360" y1="202" x2="200" y2="124" stroke="#888" stroke-width="1.5"/>
+  <line x1="360" y1="202" x2="520" y2="124" stroke="#888" stroke-width="1.5"/>
+  <line x1="360" y1="222" x2="200" y2="300" stroke="#888" stroke-width="1.5"/>
+  <line x1="360" y1="222" x2="520" y2="300" stroke="#888" stroke-width="1.5"/>
+
+  <!-- hub -->
+  <rect x="288" y="186" width="144" height="54" rx="5" fill="#1a1a2e"/>
+  <text x="360" y="210" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">RELEASE BUNDLE</text>
+  <text x="360" y="227" text-anchor="middle" font-size="9.5" fill="#bcd9ec">all four pinned together</text>
+
+  <!-- Model (top-left) -->
+  <rect x="40" y="64" width="300" height="60" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="54" y="86" font-size="11.5" font-weight="700" fill="#1d5f8a">Model</text>
+  <text x="54" y="103" font-size="9.5" fill="#555">provider weights + decoding config</text>
+  <text x="54" y="117" font-size="9.5" fill="#555">pinned snapshot ID — never <tspan font-style="italic">latest</tspan></text>
+
+  <!-- Prompt (top-right) -->
+  <rect x="380" y="64" width="300" height="60" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="394" y="86" font-size="11.5" font-weight="700" fill="#1d5f8a">Prompt</text>
+  <text x="394" y="103" font-size="9.5" fill="#555">system prompt, tool descriptions, format</text>
+  <text x="394" y="117" font-size="9.5" fill="#555">git-tracked or registry version</text>
+
+  <!-- Retrieval index (bottom-left) -->
+  <rect x="40" y="300" width="300" height="60" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="54" y="322" font-size="11.5" font-weight="700" fill="#1d5f8a">Retrieval index</text>
+  <text x="54" y="339" font-size="9.5" fill="#555">embeddings, ranker, chunking config</text>
+  <text x="54" y="353" font-size="9.5" fill="#555">index version + embedding-model version</text>
+
+  <!-- Eval suite (bottom-right) -->
+  <rect x="380" y="300" width="300" height="60" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="394" y="322" font-size="11.5" font-weight="700" fill="#1d5f8a">Eval suite</text>
+  <text x="394" y="339" font-size="9.5" fill="#555">test prompts + scoring rules + thresholds</text>
+  <text x="394" y="353" font-size="9.5" fill="#555">eval-set version pinned to the release</text>
+
+  <!-- caution strip -->
+  <rect x="170" y="250" width="380" height="26" rx="5" fill="#fde8e8" stroke="#c94a4a"/>
+  <text x="360" y="267" text-anchor="middle" font-size="10" font-weight="600" fill="#8a1d1d">Pin one and float the other three → you cannot reproduce, debug, or audit the release.</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="760" height="400" fill="#fafafa" rx="8"/>
+  <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">A Decision Memory entry — ADR-shaped, append-only</text>
+
+  <!-- Document panel -->
+  <rect x="20" y="44" width="440" height="336" fill="#ffffff" stroke="#ccc" rx="4"/>
+  <rect x="20" y="44" width="440" height="30" fill="#2c3e50" rx="4"/>
+  <rect x="20" y="60" width="440" height="14" fill="#2c3e50"/>
+  <text x="240" y="63" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">decision-NNN.md · context → decision → consequences</text>
+
+  <text x="36" y="96" font-size="10" fill="#1d5f8a"><tspan font-weight="600">Title</tspan> <tspan fill="#555">— one line, present tense</tspan></text>
+  <text x="36" y="124" font-size="10" fill="#1d5f8a"><tspan font-weight="600">Status</tspan> <tspan fill="#555">— Proposed / Accepted / Superseded / Deferred / Withdrawn</tspan></text>
+  <text x="36" y="152" font-size="10" fill="#1d5f8a"><tspan font-weight="600">Context</tspan> <tspan fill="#555">— what is true at the moment of the decision</tspan></text>
+  <text x="36" y="180" font-size="10" fill="#1d5f8a"><tspan font-weight="600">Decision</tspan> <tspan fill="#555">— what was decided</tspan></text>
+  <text x="36" y="208" font-size="10" fill="#1d5f8a"><tspan font-weight="600">Alternatives</tspan> <tspan fill="#555">— ≥2, each with why it was rejected</tspan></text>
+  <text x="36" y="236" font-size="10" fill="#1d5f8a"><tspan font-weight="600">Consequences</tspan> <tspan fill="#555">— if it works, if it fails; harder / easier</tspan></text>
+  <text x="36" y="264" font-size="10" fill="#1d5f8a"><tspan font-weight="600">Confidence</tspan> <tspan fill="#555">— low / medium / high, with reasoning</tspan></text>
+  <text x="36" y="292" font-size="10" fill="#1d5f8a"><tspan font-weight="600">Reopening triggers</tspan> <tspan fill="#555">— what would make us revisit</tspan></text>
+  <text x="36" y="320" font-size="10" fill="#1d5f8a"><tspan font-weight="600">Downstream consumers</tspan> <tspan fill="#555">— who needs to know, by when</tspan></text>
+  <text x="36" y="348" font-size="10" fill="#1d5f8a"><tspan font-weight="600">Sources</tspan> <tspan fill="#555">— the evidence, with links</tspan></text>
+
+  <!-- Append-only explainer -->
+  <text x="490" y="96" font-size="11" font-weight="600" fill="#555">APPEND-ONLY DISCIPLINE</text>
+  <rect x="490" y="108" width="250" height="44" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="615" y="134" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5f8a">Entry #12 — Accepted</text>
+  <line x1="615" y1="152" x2="615" y2="188" stroke="#999" stroke-width="1.5" marker-end="url(#dmanat--arrow)"/>
+  <text x="625" y="174" font-size="9" fill="#888">superseded by (linked)</text>
+  <rect x="490" y="190" width="250" height="44" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="615" y="216" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e6b2a">Entry #19 — supersedes #12</text>
+
+  <text x="490" y="272" font-size="10" fill="#333">Never edit an accepted entry. When a</text>
+  <text x="490" y="288" font-size="10" fill="#333">decision changes, write a new entry that</text>
+  <text x="490" y="304" font-size="10" fill="#333">supersedes the original and link them.</text>
+  <text x="490" y="332" font-size="9" fill="#888">When AI drafts the entry, the draft must</text>
+  <text x="490" y="346" font-size="9" fill="#888">carry the rationale and the rejected</text>
+  <text x="490" y="360" font-size="9" fill="#888">alternative — not only the decision.</text>
+
+  <defs>
+    <marker id="dmanat--arrow" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#999"/></marker>
+  </defs>
+</svg>

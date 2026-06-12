@@ -4,7 +4,7 @@ series_id: 2.D
 module_id: 200
 title: Deep kata series — release-quality eval pack for a non-deterministic feature
 created: 2026-05-26
-last_reviewed: 2026-06-01
+last_reviewed: 2026-06-11
 status: review
 persona: role-specialist
 reference_case: learner-project
@@ -29,7 +29,7 @@ katas: [2.D.1, 2.D.2, 2.D.3, 2.D.4, 2.D.5, 2.D.6, 2.D.7, 2.D.8, 2.D.9]
 
 *Artefact folder:* `artefacts/200-deep/` — every kata writes here. Each kata after the first declares a `consumes_from:` block; fallback inputs live under [`../../resources/reference-case-artefacts/200-pm-ba/deep/`](../../resources/reference-case-artefacts/200-pm-ba/deep/).
 
-> *This series fills outline §2.9 (AI Success Metrics & Eval Rubrics) and the §2.6 pre-release review work (UAT coverage, defect triage, readiness call).* It is the BA/PM half of the eval contract: PROD/BA defines what "working" means and gates the release on it; QA inherits and runs the harness in CI and as [Eval-as-monitor](../000-glossary.md#eval-as-monitor) in production. Where a kata runs live model calls (D.5), a **free tier or a local model is a valid fallback** — cap any spend at $2.
+> *This series covers AI Success Metrics and Eval Rubrics, plus the pre-release review work — UAT coverage, defect triage, and the readiness call.* It is the BA/PM half of the eval contract: PROD/BA defines what "working" means and gates the release on it; QA inherits and runs the harness in CI and as [Eval-as-monitor](../000-glossary.md#eval-as-monitor) in production. Where a kata runs live model calls (D.5), a **free tier or a local model is a valid fallback** — cap any spend at $2.
 >
 > *What this series is, and isn't.* This is the L3 skill all three roles share: making "working" measurable for a non-deterministic feature and gating the release on it. It is **not** a full PM, PO, or BA specialist track — your role's own craft (BA elicitation and process/rule modelling, PM vision/strategy/discovery, PO sprint-readiness) is in Deep Theory §1.2 and in Kata K 2.D.9, the role-specific depth pass that closes this series.
 

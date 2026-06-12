@@ -3,7 +3,7 @@ type: role-module
 module_id: 900
 title: Security
 created: 2026-05-29
-last_reviewed: 2026-06-08
+last_reviewed: 2026-06-11
 status: review
 role_focus: [security-engineer, security-champion, tech-lead]
 audience_wide: all
@@ -187,14 +187,13 @@ All seven katas use the StarAssist v2 running case (L3 agentic JIRA assistant wi
 
 AI drafts in this module. Humans decide:
 
-- **Risk acceptance** — a named individual accepts residual risk with an expiry date. Generic ownership is the single most-cited audit failure pattern in 2025–2026 SOC 2 reports.
+- **Residual-risk acceptance** — a named individual accepts residual risk with an expiry date and documented re-evaluation triggers; AI cannot sign off. Generic ownership is the single most-cited audit failure pattern in 2025–2026 SOC 2 reports.
 - **Kill-switch decisions** — the human who can stop an agent at 03:00 must be named before the agent ships. An untested kill-switch is a hypothesis.
 - **Autonomy tier classification** — classifying a Tier 3 system as Tier 2 to avoid governance overhead is a governance failure, not a design decision.
-- **Residual risk sign-off** — risk acceptance requires a human owner with a named expiry date and documented re-evaluation triggers. AI cannot sign off on residual risk.
 - **Governance charter approval** — a charter signed only by Security is incomplete. The requesting-side owner must also sign, accepting the autonomy tier and residual risks.
 - **EU AI Act classification** — every production AI system must be classified against Article 6 / Annex III with documented reasoning. This is a legal determination that AI can assist but cannot make.
 
-See `900-deep-theory.md` §D8 and §D9 for the full accountability discussion.
+See `900-deep-theory.md` — Autonomous Security Agents (D8) and AI Governance Building Blocks (D9) — for the full accountability discussion.
 
 ---
 

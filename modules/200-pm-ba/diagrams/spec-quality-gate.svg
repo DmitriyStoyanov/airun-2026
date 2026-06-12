@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 268" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="760" height="268" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="380" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Spec quality as a gated pipeline</text>
+
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="sqg--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+    <marker id="sqg--arrow-green" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#4a9e58"/>
+    </marker>
+    <marker id="sqg--arrow-red" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#c94a4a"/>
+    </marker>
+  </defs>
+
+  <!-- Draft spec -->
+  <rect x="30" y="84" width="140" height="52" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="100" y="106" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Draft spec</text>
+  <text x="100" y="122" text-anchor="middle" font-size="9" fill="#444">stories + ACs + evals</text>
+
+  <!-- arrow to gate -->
+  <line x1="170" y1="110" x2="206" y2="110" stroke="#999" stroke-width="1.5" marker-end="url(#sqg--arrow)"/>
+
+  <!-- Gate (neutral dark) -->
+  <rect x="210" y="78" width="210" height="64" fill="#1a1a2e" rx="4"/>
+  <text x="315" y="103" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">Spec-quality gate</text>
+  <text x="315" y="121" text-anchor="middle" font-size="9.5" fill="#cfd3e0">LLM-as-judge rubric grades the spec</text>
+
+  <!-- PASS arrow to Engineering -->
+  <line x1="420" y1="100" x2="466" y2="100" stroke="#4a9e58" stroke-width="1.5" marker-end="url(#sqg--arrow-green)"/>
+  <text x="443" y="92" text-anchor="middle" font-size="9" font-weight="600" fill="#1e6b2a">pass</text>
+  <rect x="470" y="74" width="160" height="52" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="550" y="96" text-anchor="middle" font-size="11" font-weight="600" fill="#1e6b2a">Engineering</text>
+  <text x="550" y="112" text-anchor="middle" font-size="9" fill="#444">build starts</text>
+
+  <!-- FAIL arrow down to refinement -->
+  <line x1="315" y1="142" x2="315" y2="176" stroke="#c94a4a" stroke-width="1.5" marker-end="url(#sqg--arrow-red)"/>
+  <text x="333" y="162" font-size="9" font-weight="600" fill="#8a1d1d">fail</text>
+  <rect x="210" y="178" width="210" height="44" fill="#fde8e8" stroke="#c94a4a" rx="4"/>
+  <text x="315" y="205" text-anchor="middle" font-size="11" font-weight="600" fill="#8a1d1d">Back to refinement</text>
+
+  <!-- Loop arrow refinement -> draft spec -->
+  <path d="M210,200 C120,200 100,180 100,138" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#sqg--arrow)"/>
+
+  <!-- Caption -->
+  <text x="380" y="244" text-anchor="middle" font-size="9.5" fill="#666">Gate checks: spec-quality evals · versioning &amp; drift detection · non-deterministic AC patterns · compliance &amp; audit traceability</text>
+
+  <!-- Footer -->
+  <text x="380" y="258" text-anchor="middle" font-size="10" fill="#888">A spec that fails the rubric goes back, not forward — the gate is delivery infrastructure, not team hygiene.</text>
+</svg>

@@ -8,7 +8,7 @@
 
 The L2 data specialist can ask an AI tool to draft SQL, a schema, or a data-quality check. That produces individual velocity, but it does not produce a data product the business can rely on. The L3 data specialist treats the whole data-delivery lifecycle as a system: exploratory analysis that establishes ground truth before any design, specifications that name the source-to-target mapping and the metric definition exactly once, schemas and contracts that hold across organisational boundaries, ingestion and transformation that fail loudly rather than silently, orchestration that makes failure propagation visible, and lineage and governance that let a consuming team trace any number back to its source.
 
-Every sub-section in this Deep Theory exists because something breaks when its discipline is absent. Analysis breaks when the design is committed before the data is profiled. Specifications break when "revenue" ships as a metric name with no formula, grain, or owner. Schemas break when a breaking change deploys without a deprecation window. Ingestion breaks when a zero-row load is persisted as valid data. Transformations break when AI infers a plausible business rule that does not match the real one. Orchestration breaks when gold runs on stale silver and the dashboard serves wrong numbers. Reports break when the formula is reverse-engineered from a chart instead of derived from a spec. Data quality breaks when the checks test structure but not business meaning. Lineage breaks when the diagram is written once and never updated. This entire Deep Theory maps to the EPAM ADLC (Analytics Development Life Cycle) — the data-delivery lifecycle framework — and each discipline below is the L3 method of work for one of its phases.
+Every discipline in this theory block exists because something breaks when it is absent. Analysis breaks when the design is committed before the data is profiled. Specifications break when "revenue" ships as a metric name with no formula, grain, or owner. Schemas break when a breaking change deploys without a deprecation window. Ingestion breaks when a zero-row load is persisted as valid data. Transformations break when AI infers a plausible business rule that does not match the real one. Orchestration breaks when gold runs on stale silver and the dashboard serves wrong numbers. Reports break when the formula is reverse-engineered from a chart instead of derived from a spec. Data quality breaks when the checks test structure but not business meaning. Lineage breaks when the diagram is written once and never updated. This entire Deep Theory maps to the EPAM ADLC (Analytics Development Life Cycle) — the data-delivery lifecycle framework — and each discipline below is the L3 method of work for one of its phases.
 
 > 📎 The disciplines in this section are organised against the EPAM ADLC phases and the EPAM playbook. See [`700-materials-links.md`](700-materials-links.md) for both references.
 
@@ -18,7 +18,7 @@ You will build each of these from a small synthetic dataset that runs on any lap
 
 #### Goal
 
-Master the ten data-delivery disciplines that make AI-assisted data work reliable at product scale: data analysis and modeling (7.1), data product and report specification (7.2), ingestion and acquisition (7.5), schema, naming, and contracts (7.4), transformation and engineering (7.6), scheduling and orchestration (7.7), adoption and exploration (7.3), report and conversational BI (7.8), data quality and validation (7.9), and lineage and governance (7.10). Each discipline produces a named artefact — an EDA report, an STTM, an ODCS contract, an SCD2 dimension, an orchestrated DAG, a six-dimension DQ suite, a lineage diagram, a schema-change runbook — that carries forward into the kata series and into the reference case.
+Build a governed data product from scratch — a full bronze → silver → gold pipeline with a published ODCS contract, a six-dimension DQ suite, auto-generated lineage, and a schema-change runbook — by working through ten data-delivery disciplines in ADLC phase order. Each discipline produces a named artefact (EDA report, STTM, contract YAML, SCD2 dimension, DQ suite, lineage diagram, change runbook) that feeds directly into the kata series and the reference case.
 
 ---
 
@@ -62,6 +62,8 @@ Each discipline maps to a named ADLC phase, and EPAM maintains the shared templa
 #### Structure (Intermediate → Advanced → Expert)
 
 Each layer opens with what is new at that level, then works through the ADLC phases that live there — preserving the prose, the diagrams, and the L2/L3 method-of-work pairs that define how the work changes as a team matures.
+
+![The ten data-delivery disciplines grouped into three depth layers — Intermediate, Advanced, Expert — each mapped to its EPAM ADLC phases](diagrams/depth-ladder.svg)
 
 On a real engagement these patterns apply to the course's designated data reference case — **Case C: Customer 360 on Databricks (Nordstar Materials)** in [`reference-cases.md`](../001-reference-cases.md). Once you have worked the deep katas, re-run them against Case C (or your own project data): the STTM, contract, SCD2 dimension, DQ rules, lineage, and change runbook you produce are exactly the artefacts Nordstar's governed Customer 360 product needs.
 
@@ -151,6 +153,8 @@ What is new at this level: the work stops being a single dataset and becomes a c
 ![Schema, naming standards, and ODCS contracts](diagrams/schema-naming-contracts.svg)
 
 **Physical schema design patterns.** Choose between star schema (fact table + dimension tables) for analytical workloads and wide flat tables for reporting convenience. Star schemas optimize for query flexibility; wide tables optimize for read performance on a known set of queries. For most OLAP workloads, start with a star schema and denormalize selectively based on query patterns. A worked shape for the gold layer: a `fact_sales` table at the grain of one row per order line, carrying the measures (`amount`, `quantity`) and the foreign keys `region_id`, `product_id`, `date_id`, joined to `dim_region`, `dim_product`, and `dim_date`. Partition the fact by `date_id` (or a derived `month` column) so a single-month query scans one partition, and cluster on the highest-cardinality filter column (`region_id`) so regional queries prune efficiently. This is the physical artefact 7.1's conceptual → logical → physical pass ends at — and the DDL the ODCS contract below then freezes.
+
+![The gold star schema: a central fact_sales table joined to dim_region, dim_product, and dim_date, partitioned by date and clustered by region](diagrams/star-schema.svg)
 
 **Naming conventions.** Enforce: `snake_case` for all identifiers, `_id` suffix for surrogate keys, `_at` suffix for timestamps, `_date` suffix for date columns, `is_` prefix for boolean columns, layer prefix for table names (`bronze_`, `silver_`, `gold_`). AI drafts consistent naming; enforce a linter (dbt's built-in checks or SQLFluff) to catch violations automatically.
 
@@ -359,6 +363,8 @@ What is new at this level: the product is live, business users act on it, and th
 
 These are the failure modes that appear consistently on real engagements once teams start integrating AI into data work. Each pattern is distinct from generic bad practice — it is specifically enabled or amplified by AI assistance. Name them when you see them; the cost column is what you are avoiding. The EPAM ADLC's human-gate checkpoints exist to catch exactly these patterns before they ship.
 
+![The cost of the deep anti-patterns: under-reported revenue, inflated churn, RCA time, production-failure multiplier, and prompt rework](diagrams/antipattern-cost-panel.svg)
+
 ---
 
 **1. Accepting AI SQL without verification against business rules.**
@@ -545,3 +551,5 @@ At the end of the Deep Theory section, you can do the following:
 9. **Deploy** a six-dimension DQ suite that encodes business rules as a separate, independently testable layer, with rule → check → monitor → alert and a blast-radius RCA runbook. *(7.9)*
 
 10. **Produce** an auto-generated lineage diagram and a schema-change runbook that identifies affected consumers and routes a breaking change through a deprecation window. *(7.10)*
+
+![Deep Theory recap: the governed-data-product mental model and the eight specialist key messages](diagrams/deep-recap-card.svg)

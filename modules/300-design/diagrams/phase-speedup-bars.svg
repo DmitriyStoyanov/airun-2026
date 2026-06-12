@@ -1,53 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 348" font-family="system-ui,sans-serif" font-size="12">
-  <rect width="820" height="348" fill="#fafafa" rx="8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 348" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="920" height="348" fill="#fafafa" rx="8"/>
 
   <!-- Title -->
-  <text x="410" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Directional AI speed-up by delivery phase</text>
+  <text x="460" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Directional AI speed-up by delivery phase</text>
 
   <!-- Gridlines + axis labels -->
-  <line x1="50" y1="70"  x2="736" y2="70"  stroke="#e2e2e2" stroke-width="1" stroke-dasharray="4,3"/>
-  <line x1="50" y1="115" x2="736" y2="115" stroke="#e2e2e2" stroke-width="1" stroke-dasharray="4,3"/>
-  <line x1="50" y1="160" x2="736" y2="160" stroke="#e2e2e2" stroke-width="1" stroke-dasharray="4,3"/>
-  <line x1="50" y1="205" x2="736" y2="205" stroke="#e2e2e2" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="50" y1="70"  x2="864" y2="70"  stroke="#e2e2e2" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="50" y1="115" x2="864" y2="115" stroke="#e2e2e2" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="50" y1="160" x2="864" y2="160" stroke="#e2e2e2" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="50" y1="205" x2="864" y2="205" stroke="#e2e2e2" stroke-width="1" stroke-dasharray="4,3"/>
   <text x="42" y="74"  text-anchor="end" font-size="9" fill="#888">80%</text>
   <text x="42" y="119" text-anchor="end" font-size="9" fill="#888">60%</text>
   <text x="42" y="164" text-anchor="end" font-size="9" fill="#888">40%</text>
   <text x="42" y="209" text-anchor="end" font-size="9" fill="#888">20%</text>
 
   <!-- Baseline -->
-  <line x1="50" y1="250" x2="736" y2="250" stroke="#ccc" stroke-width="1"/>
+  <line x1="50" y1="250" x2="864" y2="250" stroke="#ccc" stroke-width="1"/>
 
-  <!-- Bars: phases 1-5 (taught at L3) blue, phases 6-7 (recognition-only) grey -->
+  <!-- Bars: phases 1-6 (taught at L3) blue, phases 7-8 (recognition-only) grey -->
   <rect x="56"  y="137" width="72" height="113" fill="#d8eaf6" stroke="#5b9ec9" rx="3"/>
   <text x="92"  y="129" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">50%</text>
-  <rect x="156" y="115" width="72" height="135" fill="#d8eaf6" stroke="#5b9ec9" rx="3"/>
-  <text x="192" y="107" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">60%</text>
-  <rect x="256" y="92"  width="72" height="158" fill="#d8eaf6" stroke="#5b9ec9" rx="3"/>
-  <text x="292" y="84"  text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">70%</text>
-  <rect x="356" y="137" width="72" height="113" fill="#d8eaf6" stroke="#5b9ec9" rx="3"/>
-  <text x="392" y="129" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">50%</text>
-  <rect x="456" y="115" width="72" height="135" fill="#d8eaf6" stroke="#5b9ec9" rx="3"/>
-  <text x="492" y="107" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">60%</text>
-  <rect x="556" y="160" width="72" height="90"  fill="#f0f0f0" stroke="#ccc" rx="3"/>
-  <text x="592" y="152" text-anchor="middle" font-size="11" font-weight="600" fill="#888">40%</text>
-  <rect x="656" y="115" width="72" height="135" fill="#f0f0f0" stroke="#ccc" rx="3"/>
-  <text x="692" y="107" text-anchor="middle" font-size="11" font-weight="600" fill="#888">60%</text>
+  <rect x="158" y="115" width="72" height="135" fill="#d8eaf6" stroke="#5b9ec9" rx="3"/>
+  <text x="194" y="107" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">60%</text>
+  <rect x="260" y="92"  width="72" height="158" fill="#d8eaf6" stroke="#5b9ec9" rx="3"/>
+  <text x="296" y="84"  text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">70%</text>
+  <rect x="362" y="137" width="72" height="113" fill="#d8eaf6" stroke="#5b9ec9" rx="3"/>
+  <text x="398" y="129" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">50%</text>
+  <rect x="464" y="115" width="72" height="135" fill="#d8eaf6" stroke="#5b9ec9" rx="3"/>
+  <text x="500" y="107" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">60%</text>
+  <rect x="566" y="115" width="72" height="135" fill="#d8eaf6" stroke="#5b9ec9" rx="3"/>
+  <text x="602" y="107" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">60%</text>
+  <rect x="668" y="160" width="72" height="90"  fill="#f0f0f0" stroke="#ccc" rx="3"/>
+  <text x="704" y="152" text-anchor="middle" font-size="11" font-weight="600" fill="#888">40%</text>
+  <rect x="770" y="115" width="72" height="135" fill="#f0f0f0" stroke="#ccc" rx="3"/>
+  <text x="806" y="107" text-anchor="middle" font-size="11" font-weight="600" fill="#888">60%</text>
 
   <!-- Phase labels -->
   <text x="92"  y="266" text-anchor="middle" font-size="9" fill="#333">FRAME</text>
-  <text x="192" y="266" text-anchor="middle" font-size="9" fill="#333">INVESTIGATE</text>
-  <text x="292" y="266" text-anchor="middle" font-size="9" fill="#333">ENVISION</text>
-  <text x="392" y="266" text-anchor="middle" font-size="9" fill="#333">ANALYZE &amp;</text>
-  <text x="392" y="278" text-anchor="middle" font-size="9" fill="#333">DEFINE</text>
-  <text x="492" y="266" text-anchor="middle" font-size="9" fill="#333">DESIGN &amp;</text>
-  <text x="492" y="278" text-anchor="middle" font-size="9" fill="#333">DEVELOP</text>
-  <text x="592" y="266" text-anchor="middle" font-size="9" fill="#999">LAUNCH &amp;</text>
-  <text x="592" y="278" text-anchor="middle" font-size="9" fill="#999">SCALE</text>
-  <text x="692" y="266" text-anchor="middle" font-size="9" fill="#999">OPERATE &amp;</text>
-  <text x="692" y="278" text-anchor="middle" font-size="9" fill="#999">OPTIMISE</text>
+  <text x="194" y="266" text-anchor="middle" font-size="9" fill="#333">INVESTIGATE</text>
+  <text x="296" y="266" text-anchor="middle" font-size="9" fill="#333">DEFINE &amp;</text>
+  <text x="296" y="278" text-anchor="middle" font-size="9" fill="#333">VALIDATE</text>
+  <text x="398" y="266" text-anchor="middle" font-size="9" fill="#333">PRIORITISE</text>
+  <text x="398" y="278" text-anchor="middle" font-size="9" fill="#333">&amp; PLAN</text>
+  <text x="500" y="266" text-anchor="middle" font-size="9" fill="#333">DESIGN</text>
+  <text x="602" y="266" text-anchor="middle" font-size="9" fill="#333">DEVELOP</text>
+  <text x="704" y="266" text-anchor="middle" font-size="9" fill="#999">LAUNCH &amp;</text>
+  <text x="704" y="278" text-anchor="middle" font-size="9" fill="#999">SCALE</text>
+  <text x="806" y="266" text-anchor="middle" font-size="9" fill="#999">OPERATE &amp;</text>
+  <text x="806" y="278" text-anchor="middle" font-size="9" fill="#999">OPTIMISE</text>
 
   <!-- Footer caveat -->
-  <rect x="16" y="292" width="788" height="46" fill="#f0f0f0" rx="4"/>
-  <text x="410" y="310" text-anchor="middle" font-size="10" fill="#666">Directional only, and only if the audit step is enforced — skip it and the gains return as rework. ENVISION is highest, but Day-1 output audits slowly.</text>
-  <text x="410" y="326" text-anchor="middle" font-size="10" fill="#666">Grey = recognition-only phases (6–7). Use these to sanity-check effort, not as a contract.</text>
+  <rect x="16" y="292" width="888" height="46" fill="#f0f0f0" rx="4"/>
+  <text x="460" y="310" text-anchor="middle" font-size="10" fill="#666">Directional only, and only if the audit step is enforced — skip it and the gains return as rework. DEFINE &amp; VALIDATE is highest, but Day-1 output audits slowly.</text>
+  <text x="460" y="326" text-anchor="middle" font-size="10" fill="#666">Grey = recognition-only phases (7–8). Use these to sanity-check effort, not as a contract.</text>
 </svg>

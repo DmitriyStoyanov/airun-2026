@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="800" height="360" fill="#fafafa" rx="8"/>
+  <text x="400" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The 14-field opportunity brief — the canonical discovery artefact</text>
+
+  <!-- Left column -->
+  <text x="24" y="52" font-size="11" font-weight="600" fill="#555">FRAME THE PROBLEM</text>
+  <rect x="24" y="58" width="360" height="22" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/><text x="34" y="73" font-size="10" fill="#1d5f8a">1 · One-line vision</text>
+  <rect x="24" y="84" width="360" height="22" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/><text x="34" y="99" font-size="10" fill="#1d5f8a">2 · Problem framing (segment, out-of-scope)</text>
+
+  <text x="24" y="126" font-size="11" font-weight="600" fill="#555">QUANTIFY THE VALUE</text>
+  <rect x="24" y="132" width="360" height="22" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/><text x="34" y="147" font-size="10" fill="#1d5f8a">3 · Value hypothesis (falsifiable)</text>
+  <rect x="24" y="158" width="360" height="22" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/><text x="34" y="173" font-size="10" fill="#1d5f8a">4 · Value-hypothesis blind spots</text>
+  <rect x="24" y="184" width="360" height="22" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/><text x="34" y="199" font-size="10" fill="#1d5f8a">5 · ROI hypothesis (named outcome)</text>
+  <rect x="24" y="210" width="360" height="22" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/><text x="34" y="225" font-size="10" fill="#1d5f8a">6 · Change-management dependencies</text>
+
+  <text x="24" y="252" font-size="11" font-weight="600" fill="#555">PRESSURE-TEST THE RISK</text>
+  <rect x="24" y="258" width="360" height="22" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/><text x="34" y="273" font-size="10" fill="#1d5f8a">7 · Six-gate risk evaluation</text>
+  <rect x="24" y="284" width="360" height="22" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/><text x="34" y="299" font-size="10" fill="#1d5f8a">8 · Feasibility tier — demo / POC / operational</text>
+  <rect x="24" y="310" width="360" height="22" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/><text x="34" y="325" font-size="10" fill="#1d5f8a">9 · Legal &amp; procurement timeline</text>
+
+  <!-- Right column -->
+  <text x="416" y="52" font-size="11" font-weight="600" fill="#555">POSITION &amp; BOUND</text>
+  <rect x="416" y="58" width="360" height="22" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/><text x="426" y="73" font-size="10" fill="#1d5f8a">10 · Commodity-vs-novel positioning</text>
+  <rect x="416" y="84" width="360" height="22" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/><text x="426" y="99" font-size="10" fill="#1d5f8a">11 · Responsible-AI section (opportunity-specific)</text>
+  <rect x="416" y="110" width="360" height="22" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/><text x="426" y="125" font-size="10" fill="#1d5f8a">12 · No-AI baseline</text>
+
+  <text x="416" y="152" font-size="11" font-weight="600" fill="#555">MAKE IT TRACEABLE</text>
+  <rect x="416" y="158" width="360" height="22" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/><text x="426" y="173" font-size="10" fill="#1d5f8a">13 · Source trail (AI-synth vs human-validated)</text>
+  <rect x="416" y="184" width="360" height="22" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/><text x="426" y="199" font-size="10" fill="#1d5f8a">14 · Decision Memory link</text>
+
+  <rect x="416" y="228" width="360" height="104" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="430" y="250" font-size="11" font-weight="600" fill="#55237d">Eval bar for the brief itself</text>
+  <text x="430" y="270" font-size="10" fill="#55237d">Could a PROD/BA write acceptance criteria</text>
+  <text x="430" y="286" font-size="10" fill="#55237d">from this without re-doing discovery? Could</text>
+  <text x="430" y="302" font-size="10" fill="#55237d">Architecture defend build-vs-buy against the</text>
+  <text x="430" y="318" font-size="10" fill="#55237d">no-AI baseline? If any answer is no, not done.</text>
+</svg>

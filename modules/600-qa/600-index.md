@@ -3,7 +3,7 @@ type: role-module
 module_id: 600
 title: Quality
 created: 2026-05-27
-last_reviewed: 2026-06-08
+last_reviewed: 2026-06-11
 status: review
 role_focus: [functional-qa, test-automation-engineer]
 audience_wide: all
@@ -31,7 +31,7 @@ tags: [quality, qa, evaluation, llm-as-judge, red-team, drift, bias]
 - Wide path: 45 min Theory + ~90 min kata series + 60 min Final Kata ≈ 3.25h
 - Deep path (own role): + 180 min Theory + ~180 min kata series ≈ +6h
 
-At L2, an AI-assistant QA writes test cases with AI in the loop and runs an ad-hoc eval to convince herself a feature works. At L3 the eval is infrastructure: the rubric is versioned with the prompt that produced it, the golden set grows on a documented cadence as production complaints arrive, the LLM-as-judge is calibrated against a hand-graded anchor set, and the release recommendation is a structured artefact a PM signs against. This module is the design of that system for an AI-enabled SDLC — built on the universal QA disciplines you already practice (ISTQB test design, IEEE 829 / ISO/IEC/IEEE 29119-3 test documentation, the ISO/IEC 25010 product-quality and quality-in-use models) and extended for non-deterministic outputs, model drift, and the failure modes that exist for AI features only.
+At L2, an AI-assistant QA writes test cases with AI in the loop and runs an ad-hoc eval to convince herself a feature works. At L3 the eval is infrastructure: the rubric is versioned with the prompt that produced it, the golden set grows on a documented cadence as production complaints arrive, the LLM-as-judge is calibrated against a hand-graded anchor set, and the release recommendation is a structured artefact a PM signs against. This module is the design of that system for an AI-enabled SDLC — built on the universal QA disciplines you already practice (ISTQB test design, IEEE 829 / ISO/IEC/IEEE 29119-3 test documentation, the ISO/IEC 25010 product-quality model and the ISO/IEC 25019:2023 quality-in-use model) and extended for non-deterministic outputs, model drift, and the failure modes that exist for AI features only.
 
 **Objectives**
 - **Learn to do:** build a risk-based test strategy and ship a test report + improvement backlog on a real app; specialists ship an eval harness + red-team + drift-monitor suite for an AI feature.
@@ -39,22 +39,6 @@ At L2, an AI-assistant QA writes test cases with AI in the loop and runs an ad-h
 - **Skills (tooling):** AI case expansion, Faker/Mockaroo test data, Playwright execution, LLM-as-judge calibration, OWASP LLM Top-10 red-team taxonomy.
 - **Outcome:** test report + improvement backlog (Wide); eval pack (rubric + golden set + judge config + red-team log + drift plan + bias spot-check) plus a runnable QA agent/skill spec (Deep + Final Kata).
 - **Tested by:** the Wide artefact chain + the Deep eval/red-team suite + the Final Kata.
-
----
-
-## Table of Contents
-
-- [0 — Role Context](#0--role-context)
-- [1 — Theory](#1--theory)
-  - [1.1 — Wide Theory](600-wide-theory.md) (for everyone, ~45 min)
-  - [1.2 — Deep Theory](600-deep-theory.md) (for QA specialists, ~180 min)
-- [2 — Materials and Links](600-materials-links.md)
-- [3 — Practice](#3--practice)
-  - [3.1 — Wide Katas](600-wide-katas.md) — K 6.W.1–6 (~90 min)
-  - [3.2 — Deep Katas](600-deep-katas.md) — K 6.D.1–6 (~180 min)
-  - [3.3 — Final Kata](600-final-kata.md) — K 6.3 (~60 min)
-- [4 — Carry-Forward](#4--carry-forward)
-- [5 — Assessment](#5--assessment)
 
 ---
 

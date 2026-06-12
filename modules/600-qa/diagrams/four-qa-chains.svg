@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 256" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="940" height="256" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="fqc--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+
+  <text x="470" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The four agentic QA chains — the L3 spine (read in chain order)</text>
+
+  <!-- Chain #1 -->
+  <rect x="30" y="66" width="196" height="148" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <rect x="30" y="66" width="196" height="26" fill="#1d5f8a" rx="4"/>
+  <text x="128" y="84" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">Chain #1 — Test design</text>
+  <text x="42" y="110" font-size="8.5" font-weight="600" fill="#1d5f8a">TRIGGER</text>
+  <text x="42" y="123" font-size="9.5" fill="#444">story → "Ready for QA"</text>
+  <text x="42" y="153" font-size="8.5" font-weight="600" fill="#1d5f8a">OWNER</text>
+  <text x="42" y="166" font-size="9.5" fill="#444">Functional QA</text>
+  <text x="42" y="190" font-size="8.5" font-weight="600" fill="#1d5f8a">OUTPUT</text>
+  <text x="42" y="203" font-size="9.5" fill="#444">approved checklist + deltas</text>
+
+  <!-- Chain #3 -->
+  <rect x="258" y="66" width="196" height="148" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <rect x="258" y="66" width="196" height="26" fill="#1d5f8a" rx="4"/>
+  <text x="356" y="84" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">Chain #3 — Automation</text>
+  <text x="270" y="110" font-size="8.5" font-weight="600" fill="#1d5f8a">TRIGGER</text>
+  <text x="270" y="123" font-size="9.5" fill="#444">cases stable to automate</text>
+  <text x="270" y="153" font-size="8.5" font-weight="600" fill="#1d5f8a">OWNER</text>
+  <text x="270" y="166" font-size="9.5" fill="#444">Test Automation Eng</text>
+  <text x="270" y="190" font-size="8.5" font-weight="600" fill="#1d5f8a">OUTPUT</text>
+  <text x="270" y="203" font-size="9.5" fill="#444">automation script + CI</text>
+
+  <!-- Chain #2 -->
+  <rect x="486" y="66" width="196" height="148" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <rect x="486" y="66" width="196" height="26" fill="#1d5f8a" rx="4"/>
+  <text x="584" y="84" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">Chain #2 — Regression</text>
+  <text x="498" y="110" font-size="8.5" font-weight="600" fill="#1d5f8a">TRIGGER</text>
+  <text x="498" y="123" font-size="9.5" fill="#444">code / prompt / model</text>
+  <text x="498" y="134" font-size="9.5" fill="#444">change</text>
+  <text x="498" y="153" font-size="8.5" font-weight="600" fill="#1d5f8a">OWNER</text>
+  <text x="498" y="166" font-size="9.5" fill="#444">FQA + TAE</text>
+  <text x="498" y="190" font-size="8.5" font-weight="600" fill="#1d5f8a">OUTPUT</text>
+  <text x="498" y="203" font-size="9.5" fill="#444">triage report — defects</text>
+
+  <!-- Chain #4 -->
+  <rect x="714" y="66" width="196" height="148" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <rect x="714" y="66" width="196" height="26" fill="#1d5f8a" rx="4"/>
+  <text x="812" y="84" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">Chain #4 — Production feedback</text>
+  <text x="726" y="110" font-size="8.5" font-weight="600" fill="#1d5f8a">TRIGGER</text>
+  <text x="726" y="123" font-size="9.5" fill="#444">a production signal</text>
+  <text x="726" y="153" font-size="8.5" font-weight="600" fill="#1d5f8a">OWNER</text>
+  <text x="726" y="166" font-size="9.5" fill="#444">FQA + Ops / Eng</text>
+  <text x="726" y="190" font-size="8.5" font-weight="600" fill="#1d5f8a">OUTPUT</text>
+  <text x="726" y="203" font-size="9.5" fill="#444">release recommendation</text>
+
+  <!-- dependency arrows -->
+  <line x1="226" y1="140" x2="258" y2="140" stroke="#999" stroke-width="1.5" marker-end="url(#fqc--arrow)"/>
+  <line x1="454" y1="140" x2="486" y2="140" stroke="#999" stroke-width="1.5" marker-end="url(#fqc--arrow)"/>
+  <line x1="682" y1="140" x2="714" y2="140" stroke="#999" stroke-width="1.5" marker-end="url(#fqc--arrow)"/>
+
+  <text x="470" y="234" text-anchor="middle" font-size="10" fill="#555">#1 produces the cases #3 automates · #3 builds the suite #2 runs · #2's regression report feeds #4</text>
+  <text x="470" y="248" text-anchor="middle" font-size="10" fill="#888">Chain #4's targeted regression is a scoped Chain #2 applied to a live incident.</text>
+</svg>

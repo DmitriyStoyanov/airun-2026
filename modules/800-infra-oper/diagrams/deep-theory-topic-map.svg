@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 350" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="840" height="350" fill="#f8f9fa" rx="8"/>
+  <rect x="0" y="0" width="840" height="44" rx="8" fill="#1a1a2e"/>
+  <rect x="0" y="32" width="840" height="12" fill="#1a1a2e"/>
+  <text x="420" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">Deep Theory — seven topics across three depth tiers</text>
+
+  <!-- INTERMEDIATE band -->
+  <rect x="16" y="58" width="808" height="84" rx="6" fill="#eef5fb" stroke="#bcd9ec"/>
+  <text x="28" y="96" font-size="12" font-weight="700" fill="#1d5f8a">INTERMEDIATE</text>
+  <text x="28" y="112" font-size="9.5" fill="#5b9ec9">Topics 1–3</text>
+  <rect x="148" y="68" width="217" height="64" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="160" y="90" font-size="11.5" font-weight="700" fill="#1d5f8a">1 · Runtime Reliability</text>
+  <text x="160" y="107" font-size="9" fill="#555">gateway · harness/sandbox bounds</text>
+  <text x="160" y="121" font-size="9" fill="#555">SLOs · autoscaling · telemetry</text>
+  <rect x="377" y="68" width="217" height="64" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="389" y="90" font-size="11.5" font-weight="700" fill="#1d5f8a">2 · Cost &amp; Resource Mgmt</text>
+  <text x="389" y="107" font-size="9" fill="#555">token economics · attribution</text>
+  <text x="389" y="121" font-size="9" fill="#555">cost guardrails at the gateway</text>
+  <rect x="606" y="68" width="217" height="64" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="618" y="90" font-size="11.5" font-weight="700" fill="#1d5f8a">3 · Incident, Request &amp; Support</text>
+  <text x="618" y="107" font-size="9" fill="#555">root-cause taxonomy · runbooks</text>
+  <text x="618" y="121" font-size="9" fill="#555">AI first-responder · ticket pipeline</text>
+
+  <!-- ADVANCED band -->
+  <rect x="16" y="150" width="808" height="84" rx="6" fill="#fbf2e7" stroke="#e3c39e"/>
+  <text x="28" y="188" font-size="12" font-weight="700" fill="#7a4a1e">ADVANCED</text>
+  <text x="28" y="204" font-size="9.5" fill="#c9956a">Topics 4–5</text>
+  <rect x="148" y="160" width="332" height="64" rx="4" fill="#f5e6d3" stroke="#c9956a"/>
+  <text x="160" y="182" font-size="11.5" font-weight="700" fill="#7a4a1e">4 · Post-Release Support</text>
+  <text x="160" y="199" font-size="9" fill="#555">grounded release artefacts</text>
+  <text x="160" y="213" font-size="9" fill="#555">draft → SME-reviewed → published gate</text>
+  <rect x="492" y="160" width="332" height="64" rx="4" fill="#f5e6d3" stroke="#c9956a"/>
+  <text x="504" y="182" font-size="11.5" font-weight="700" fill="#7a4a1e">5 · Operational Improvement</text>
+  <text x="504" y="199" font-size="9" fill="#555">postmortem · migration · CVE agent loops</text>
+  <text x="504" y="213" font-size="9" fill="#555">the agent drafts, the human signs</text>
+
+  <!-- EXPERT band -->
+  <rect x="16" y="242" width="808" height="84" rx="6" fill="#f3ebfa" stroke="#cdb3e3"/>
+  <text x="28" y="280" font-size="12" font-weight="700" fill="#55237d">EXPERT</text>
+  <text x="28" y="296" font-size="9.5" fill="#8b5db8">Topics 6–7</text>
+  <rect x="148" y="252" width="332" height="64" rx="4" fill="#ede0f5" stroke="#8b5db8"/>
+  <text x="160" y="274" font-size="11.5" font-weight="700" fill="#55237d">6 · Model Serving (lightly)</text>
+  <text x="160" y="291" font-size="9" fill="#555">self-host vs hosted gateway endpoint</text>
+  <text x="160" y="305" font-size="9" fill="#555">TTFT / ITL latency · cold start</text>
+  <rect x="492" y="252" width="332" height="64" rx="4" fill="#ede0f5" stroke="#8b5db8"/>
+  <text x="504" y="274" font-size="11.5" font-weight="700" fill="#55237d">7 · Release, Metadata &amp; Lifecycle</text>
+  <text x="504" y="291" font-size="9" fill="#555">four-artefact bundle · GitOps</text>
+  <text x="504" y="305" font-size="9" fill="#555">progressive delivery · model cards</text>
+
+  <text x="420" y="343" text-anchor="middle" font-size="10" fill="#888">Depth grows top → bottom; the Final Kata role-agent draws on all seven.</text>
+</svg>

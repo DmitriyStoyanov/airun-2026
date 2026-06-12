@@ -4,7 +4,7 @@ series_id: 1.D
 module_id: 100
 title: Deep kata series — ATX transformation pack for one bounded function
 created: 2026-05-25
-last_reviewed: 2026-06-01
+last_reviewed: 2026-06-11
 status: review
 persona: role-specialist
 reference_case: learner-project
@@ -223,7 +223,7 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.4.sample.md
 - Markdown editor
 - *(Optional stretch only)* an AI coding agent — Claude Code, Cursor, Replit, or v0 — plus a sample or real dataset
 
-**Challenge.** Viability tells you which factor blocks the case; it doesn't de-risk it. The canonical move is a thin Forward-Deployed prototype that tests the binding factor on real data against a pre-set falsification criterion. But the consultant's deliverable is the *brief*, not the build — **Consulting/SME owns the framing** (which risk, what data, what falsifies it, in what timebox, under what guardrails); **Design (Module 300) and Engineering (Module 500) own the keyboard.** A brief that says *"build a prototype"* with no falsification criterion isn't a brief; it's a wish.
+**Challenge.** Viability tells you which factor blocks the case; it doesn't de-risk it. The canonical move is a thin Forward-Deployed prototype that tests the binding factor on real data against a pre-set falsification criterion. But the consultant's deliverable is the *brief*, not the build — **Consulting/SME owns the framing** (which risk, what data, what falsifies it, in what timebox, under what guardrails); **Design and Engineering own the keyboard.** A brief that says *"build a prototype"* with no falsification criterion isn't a brief; it's a wish.
 
 **Input.** `03-viability.md` from Kata K 1.D.4 (the 1–2 blocking factors and the verdict). Fallback: take the lowest-scoring viability factor and treat it as the dominant residual risk.
 

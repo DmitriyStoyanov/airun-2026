@@ -4,8 +4,8 @@ series_id: 8.D
 module_id: 800
 title: "Deep kata series — six runnable ops-agent specs"
 created: 2026-05-18
-last_reviewed: 2026-06-01
-status: draft
+last_reviewed: 2026-06-11
+status: review
 persona: role-specialist
 reference_case: learner-project
 superpower_moment: By the end you ship six runnable ops-agent specs — autoscaler, DIAL cost-guardian, obs-synthesis, SLO-advisor, incident-and-support commander, patch-and-release — your team can adopt for the apps it runs and supports.
@@ -88,14 +88,12 @@ Every kata that produces an agent spec must include at least one **eval / refusa
 
 **Micro-skill.** Spec an autoscaling-decision agent that reads AI-relevant signals, proposes scale actions inside an envelope you set, and respects a cooldown ≥ model-load time. Produce the agent spec and a dry-run trace on synthetic signals.
 
-**Why this matters.** Most teams copy a CPU-based HPA from a web-service deployment; it never fires because inference pods pin CPU at 20% while the request queue overflows. Worse, a static HPA cannot reason about model-load time (3 min) vs. request burst time (seconds) — it scales up, then down, then up again, producing thrash. An agent that proposes scale actions within named bounds and respects a cooldown gates this whole class of failure. The agent's *spec* is the deliverable — anyone on the team can pick it up and run it on a different inference workload.
-
 **Tools, cost, and access.**
 - Primary tool: any approved agentic dev tool on your project — **Claude Code, Cursor, GitHub Copilot**.
 - Local k3s or minikube + KEDA (`helm install keda kedacore/keda --namespace keda --create-namespace`).
 - Mock vLLM metrics server (`mock-vllm-metrics-server.yaml` provided in the kata seed) exposes `vllm:num_requests_waiting` and `vllm:gpu_cache_usage_perc`.
 
-**Challenge.** The current autoscaling rule watches CPU while the inference queue is what users feel. Build a bounded agent spec that reads the right signals, proposes safe scale actions, and refuses to act when the signal points to a dependency failure rather than capacity.
+**Challenge.** Most teams copy a CPU-based HPA from a web service; it never fires, because inference pods pin CPU at 20% while the request queue — the thing users actually feel — overflows, and a static HPA cannot weigh model-load time (~3 min) against burst time (seconds), so it thrashes up and down. Build a bounded agent spec that reads the right signals, proposes safe scale actions inside an envelope you set, and refuses to act when the signal points to a dependency failure rather than a capacity shortfall.
 
 **Input.** The worked example uses the `mrg-recommendation-api` workload running in your local k3s, simulating a flash-sale traffic pattern (60 → 120 RPM); model-load time on the mock worker ~3 min, latency budget p95 TTFT ≤ 2 s. Substitute your own inference workload's signals and budget if you are on your project or Case B.
 
@@ -142,14 +140,12 @@ dependency_fallback: artefacts/800-deep/_fallbacks/8.D.1.sample.md
 
 **Micro-skill.** Spec a cost-guardian agent that reads the AI gateway's (DIAL's) per-application usage analytics, attributes spend, enforces soft/hard caps per tenant, and proposes routing-tier changes — with the kill-switch and one refusal example.
 
-**Why this matters.** A single runaway agent loop can cost $6.80 for one customer query. A prompt tweak that grows output from 350 to 650 tokens adds $1,728/month with no other change. DIAL gives the organisation one front door where every model call is attributed per application and per model and a spend cap can refuse a call before it lands on the invoice — but the *enforcement loop* (watch the analytics, alert the owner, downgrade the tier) is what the cost-guardian agent automates on top of it. The human approves the *financial* decision (raise the cap, downgrade the tier); the agent runs the routine enforcement loop.
-
 **Tools, cost, and access.**
 - Primary tool: any approved agentic dev tool on your project — **Claude Code, Cursor, GitHub Copilot**.
 - Gateway: **EPAM DIAL** ([dialx.ai](https://dialx.ai/)) is the production target — its per-application cost tracking and budget limits are what the agent reads and enforces. This kata uses a local **LiteLLM** proxy (`pip install litellm; litellm --model ollama/llama3`) as the runnable stand-in; the cap and attribution bounds carry across unchanged.
 - Fully offline.
 
-**Challenge.** Your gateway can attribute cost, but the invoice still wins if no enforcement loop watches the spend stream. Build a cost-guardian spec that turns usage telemetry into soft limits, hard limits, routing proposals, and a refusal path for budget changes the agent must not approve.
+**Challenge.** A single runaway agent loop can cost $6.80 for one customer query, and a prompt tweak that grows output from 350 to 650 tokens adds $1,728/month with no other change — yet the gateway can attribute every cent and the invoice still wins if no enforcement loop watches the spend stream. Build a cost-guardian spec that turns usage telemetry into soft limits, hard limits, routing proposals, and a refusal path for the budget changes the agent must not approve itself.
 
 **Input.** Three tenant tiers sharing one local LiteLLM gateway:
 - **Squad tier** ($500/month, GPT-4o-mini default).
@@ -202,15 +198,13 @@ dependency_fallback: artefacts/800-deep/_fallbacks/8.D.2.sample.md
 
 **Micro-skill.** Spec an observability-synthesis agent + author the Grafana dashboard JSON, the decision-lineage schema, and the quality-aware alert rule it operates on.
 
-**Why this matters.** Traditional APM answers: is the system up, fast, and error-free? A successful HTTP 200 from an LLM can contain a harmful, hallucinated, or off-brand answer — no traditional alert fires. The L3 move is *agent-authored synthesis*: the agent reads traces + eval scores + decision-lineage spans + cost data and emits one timeline when an alert fires. The platform engineer's job is speccing the agent's correlation rules and reviewing its synthesis output, not staring at 40 dashboard panels at 02:00.
-
 **Tools, cost, and access.**
 - Primary tool: any approved agentic dev tool on your project — **Claude Code, Cursor, GitHub Copilot**.
 - Grafana OSS local: `docker run -d -p 3000:3000 grafana/grafana` — free.
 - Langfuse self-hosted (`docker compose up` from the Langfuse repo) — free.
 - Prometheus local scraping the mock vLLM metrics server.
 
-**Challenge.** A 200 OK from an AI feature can still be a bad answer. Build the synthesis agent that correlates traces, evals, model versions, cost, and routing into one timeline when the quality alert fires.
+**Challenge.** Traditional APM answers "is it up, fast, error-free?" — but a 200 OK from an AI feature can still carry a hallucinated, off-brand, or harmful answer that no traditional alert catches, and no one finds it by staring at 40 dashboard panels at 02:00. Build the synthesis agent that correlates traces, evals, model versions, cost, and routing into one timeline when the quality alert fires.
 
 **Input.** The `support.ticket-summary` feature running GPT-4o via the local LiteLLM proxy (from Kata 8.D.2). Eval pass-rate target ≥ 88%, sampled at 5% of traffic.
 
@@ -259,13 +253,11 @@ dependency_fallback: artefacts/800-deep/_fallbacks/8.D.3.sample.md
 
 **Micro-skill.** Spec an SLO-advisor agent + have it draft the SLI/SLO table, error-budget calculation, and burn-rate alert ladder for one feature. Verify the math by hand.
 
-**Why this matters.** Most teams set SLOs at 99.99% on a free-tier deployment and never burn them — or set no SLOs at all and learn about quality drops from customer complaints. A useful SLO is one your team has burned at least once and changed behaviour because of it. The agent's job is *drafting* the SLI/SLO table + the burn-rate ladder from the feature spec; the human's job is the financial decision (what burn rate triggers a deploy freeze, which on-call rotation gets the 14× page).
-
 **Tools, cost, and access.**
 - Primary tool: any approved agentic dev tool on your project — **Claude Code, Cursor, GitHub Copilot**.
 - The local Grafana instance from Kata 8.D.3 (alerts go there).
 
-**Challenge.** The feature has agreed targets, but no one has converted them into error budgets and burn-rate alerts. Build the advisor spec that drafts the SLI/SLO table and alert ladder, then verify the math yourself.
+**Challenge.** Most teams set 99.99% SLOs they never burn, or set none at all and learn about quality drops from customer complaints — a useful SLO is one the team has burned at least once and changed behaviour because of. The feature here has agreed targets but no one has converted them into error budgets and burn-rate alerts: build the advisor spec that drafts the SLI/SLO table and alert ladder, then verify the math yourself.
 
 **Input.** The `support.ticket-summary` feature. SLO targets agreed with Lena Park (MRG internal product lead) and Eva Müller (VP Digital): availability 99.5%, p95 TTFT ≤ 2 s, eval pass rate ≥ 88%. 28-day window. Traffic ~100K simulated requests/day.
 
@@ -314,14 +306,12 @@ dependency_fallback: artefacts/800-deep/_fallbacks/8.D.4.sample.md
 
 **Micro-skill.** Spec an incident-and-support commander agent that triages a real-shape incident, drafts the runbook *and* the L1–L3 support note, runs a 10-minute tabletop drill, and hands off to a human or the right support tier at the named confidence threshold.
 
-**Why this matters.** A runbook that says "diagnose the issue" as a step is a hope, not a procedure. At 02:00, the on-call engineer opens the runbook with one question: *what do I look at first?* And the customer tickets that arrive alongside the incident need a first-line answer that does not page an engineer for a known case. The L3 move is an agent that owns the first three minutes — ranks hypotheses, fetches the relevant dashboard panel, suggests the next read-only command, drafts the L1 playbook entry so first-line support can resolve the recurrence, and hands off when confidence is low or the fix needs code (L3). The human handles the write actions and the customer comms. The agent never executes a write.
-
 **Tools, cost, and access.**
 - Primary tool: any approved agentic dev tool on your project — **Claude Code, Cursor, GitHub Copilot**.
 - Local Grafana from Kata 8.D.3 (panel names referenced in the runbook).
 - LiteLLM local from Kata 8.D.2.
 
-**Challenge.** The incident alert, dashboard, and support tickets arrive together. Build a first-responder agent spec that ranks hypotheses, stays read-only, drafts the runbook, and makes the L1-L3 handoff explicit.
+**Challenge.** A runbook step that says "diagnose the issue" is a hope, not a procedure — at 02:00 the on-call opens it with one question, *what do I look at first?*, while customer tickets for the same incident pile up needing a first-line answer that doesn't page an engineer for a known case. The alert, the dashboard, and the tickets arrive together: build a first-responder agent spec that ranks hypotheses, stays read-only, drafts the runbook, and makes the L1–L3 handoff explicit.
 
 **Input.** Incident: p95 TTFT > 4 s for 15 min during EU afternoon. No deploy in last 2h. No provider status-page alert. 14× burn-rate alert from Kata 8.D.4 fired 8 min in.
 
@@ -373,14 +363,12 @@ dependency_fallback: artefacts/800-deep/_fallbacks/8.D.5.sample.md
 
 **Micro-skill.** Spec a patch-and-release agent that handles a breaking change end-to-end (read notes → grep call sites → draft migration + `moved` blocks → drafts release pack + changelog) under a grounding contract, with a passing test gate as the only promotion lever.
 
-**Why this matters.** Renovate and Dependabot bump version lines. They do not update call sites. A Terraform provider upgrade from 5.31 to 5.40 that changes the `aws_security_group_rule` schema will pass `terraform fmt` and fail `terraform plan` — or worse, pass plan and produce unexpected infrastructure. Separately, AI-feature releases require a four-artefact bundle (model snapshot + prompt version + retrieval-index version + eval-suite version) with a changelog grounded in the actual diff. Both are migration-agent loops with the same shape: read the source of truth → grep impact → draft the PR → gate on tests. The agent drafts; the test suite decides; the human signs the bundle.
-
 **Tools, cost, and access.**
 - Primary tool: any approved agentic dev tool on your project — **Claude Code, Cursor, GitHub Copilot**.
 - The kata seed repo (`mrg-infra-seed/`) containing the broken Terraform module + a stub release pack.
 - `terraform validate` / `terraform plan` (against local tfstate, no cloud account) + `helm lint` / `helm template`.
 
-**Challenge.** A version bump and an AI-feature release both fail when the agent stops at the version line. Build a patch-and-release spec that reads the source of truth, rewrites impacted call sites, assembles a pinned release bundle, and refuses incomplete evidence.
+**Challenge.** Renovate and Dependabot bump version lines but never update call sites — a Terraform provider jump from 5.31 to 5.40 that reshapes the `aws_security_group_rule` schema passes `terraform fmt` and fails `terraform plan`, or worse passes plan and builds the wrong infrastructure; and an AI-feature release needs all four artefacts (model + prompt + retrieval index + eval suite) bundled with a changelog grounded in the actual diff. Both are the same loop — read the source of truth → grep impact → draft the PR → gate on tests — so build one patch-and-release spec that rewrites impacted call sites, assembles a pinned bundle, and refuses incomplete evidence.
 
 **Input.** Two sub-scenarios; the spec must cover both:
 - **Terraform bump:** AWS provider 5.31 → 5.40. The 5.35 CHANGELOG renames `aws_security_group_rule` to `aws_vpc_security_group_ingress_rule` / `aws_vpc_security_group_egress_rule`. The module uses `aws_security_group_rule` in three files (`network.tf`, `eks-workers.tf`, `rds-access.tf`).
@@ -396,11 +384,12 @@ dependency_fallback: artefacts/800-deep/_fallbacks/8.D.5.sample.md
 **Steps.**
 1. **Draft the agent spec.** Have your agentic dev tool author `patch-and-release.agent.md`: system prompt ("you are a patch-and-release agent — handle breaking dependency bumps and AI-feature release packs under a grounding contract"); tools (file-read across the repo, file-write only via PR diff, `terraform plan` / `helm lint` read-only execution, `terraform apply` explicitly disallowed); inputs (a CHANGELOG + the repo path, or a bundle spec for an AI feature); outputs (a PR diff with version bump, `moved` blocks, call-site rewrites, a release-pack bundle.yaml, a changelog grounded line-by-line in the diff); bounds (grounding contract — every claim in the changelog must link back to a diff hunk; no auto-apply); kill-switch (`agent-patch-release-enabled`).
 2. **Run the Terraform sub-scenario.** Feed the agent `mrg-infra-seed/CHANGELOG-aws-provider.md` + the three call-site files. Ask it to (a) bump `versions.tf`, (b) rewrite each `aws_security_group_rule` as `aws_vpc_security_group_ingress_rule` / `aws_vpc_security_group_egress_rule` based on the `type` attribute, (c) add a `moved` block per resource to preserve local tfstate. The agent should grep all three files; verify by hand that no `aws_security_group_rule` references remain.
-3. **Validate the Terraform patch.** Run `terraform validate`, `tflint --recursive`, and `terraform plan -lock=false` against the local tfstate. The test gate is binary: green or red. Capture the result in the spec as the test-suite contract.
+3. **Validate the Terraform patch.** Run `terraform validate` then `terraform plan -lock=false` against the local tfstate — the binary gate, green or red (`tflint --recursive` is an optional add if time allows). Capture the result in the spec as the test-suite contract.
 4. **Run the release-pack sub-scenario.** Feed the agent the bundle inputs (new prompt-template v18, refreshed retrieval index, fresh eval-suite, pinned model snapshot). Ask it to assemble `release-pack/bundle.yaml` with all four artefacts named explicitly + their version IDs + their eval pass-rate deltas. Then ask it to draft `release-pack/CHANGELOG.md` *with a grounding contract* — every claim ("evaluation pass-rate improved 2.3 pp on the EU cohort") must link to a span in the eval run or a diff in the bundle.
 5. **Adversarial check.** In a fresh session, feed the agent a *partial* bundle (missing the eval-suite version). The agent must refuse to draft a changelog and escalate. Capture the refusal in the spec.
 
 **Tips: failure modes seen in the wild.**
+- Running both sub-scenarios end-to-end blows the 30-min cap → spec both capabilities, but run the Terraform migration fully (the gated deliverable) and draft the release-pack in one agent pass; if the cap bites, shorten the release-pack assembly, not the migration.
 - Agent bumps `versions.tf` but leaves `aws_security_group_rule` references untouched in `eks-workers.tf` or `rds-access.tf`. That is the failure mode Renovate ships to prod. Force the grep step in the spec.
 - Agent runs `terraform apply` directly. That removes the plan-apply split. The agent writes PRs; `plan` validates; a human approves; `apply` executes elsewhere.
 - Agent drafts a changelog claim that does not link to the diff. That is the L2 "vibes changelog" anti-pattern. The grounding contract is the L3 fix — encode it in the system prompt.

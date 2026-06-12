@@ -4,7 +4,7 @@ series_id: 10.D
 module_id: 1000
 title: Deep kata series — a 90-day AI-native adoption plan with maturity targets and an evidence framework
 created: 2026-06-01
-last_reviewed: 2026-06-08
+last_reviewed: 2026-06-11
 status: review
 persona: role-specialist
 reference_case: learner-project
@@ -234,7 +234,7 @@ dependency_fallback: artefacts/1000-deep/_fallbacks/gateway-log-sample.md
 **Micro-skill:** defining per-phase adoption and outcome metrics, each with a denominator, a collection method, a reviewer, and a cadence.
 
 **Tools, cost, and access**
-- Primary tool: a spreadsheet or Markdown editor + the Module 800 gateway logs (the usage / cost export) — free
+- Primary tool: a spreadsheet (Google Sheets / Excel — the adoption and outcome metric families are separate tabs) + the Module 800 gateway logs (the usage / cost export) — free
 - Alternatives: an evaluation/observability tool — [LangSmith](https://www.langchain.com/langsmith), Arize Phoenix, or W&B Weave — to ground the "tool telemetry vs manual" collection-method choice; EPAM DIAL to draft the metric tables
 - If you don't have access to gateway logs: use the sample export below and set denominators against it
 
@@ -243,7 +243,7 @@ dependency_fallback: artefacts/1000-deep/_fallbacks/gateway-log-sample.md
 **Input.** `01-operating-model.md` (the phases to instrument) and the **Module 800 gateway logs / tool-usage export** (the log input for real denominators).
 > If you skipped K 10.D.2 or have no gateway access, use the sample usage / cost export: [`artefacts/1000-deep/_fallbacks/gateway-log-sample.md`](artefacts/1000-deep/_fallbacks/gateway-log-sample.md). (Dependency-fallback rule.)
 
-**Goal.** A `04-telemetry.md` with two metric tables (adoption and outcome): rows = per-phase metrics; columns = **metric** · **denominator** · **collection method** (tool telemetry / manual) · **reviewer** · **cadence**. Adoption metrics define what the percentage is *of* (sessions / PRs / stories); outcome metrics name a baseline. It includes the AI-cost-per-feature line sourced from the gateway logs.
+**Goal.** A `04-telemetry.xlsx` with two tabs (adoption and outcome): rows = per-phase metrics; columns = **metric** · **denominator** · **collection method** (tool telemetry / manual) · **reviewer** · **cadence**. Adoption metrics define what the percentage is *of* (sessions / PRs / stories); outcome metrics name a baseline. It includes the AI-cost-per-feature line sourced from the gateway logs.
 
 **Superpower moment.** The programme reads off real numbers, not assertions — every metric has a denominator, a source, a reviewer, and a clock — so the maturity claim is defensible.
 
@@ -252,7 +252,7 @@ dependency_fallback: artefacts/1000-deep/_fallbacks/gateway-log-sample.md
 2. Define the denominator for each — the thing the percentage is computed against — and the collection method (tool telemetry vs manual).
 3. For each phase, name one outcome metric (cycle time, defect-escape rate, cost per feature) with a baseline.
 4. Add the AI-cost-per-feature line sourced from the Module 800 gateway logs at team / feature / model granularity.
-5. Name a reviewer and a cadence per metric. Save.
+5. Name a reviewer and a cadence per metric. Keep adoption and outcome on separate tabs; save the workbook.
 
 **Tips: failure modes I've actually seen.**
 - "Adoption %" with no denominator → define it (sessions / PRs / stories) or it games itself.
@@ -334,7 +334,7 @@ dependency_fallback: artefacts/1000-deep/_fallbacks/05-champions.md
 
 **Challenge.** This is the payload the whole series builds toward — the plan a delivery lead runs and a programme lead grades. An ambitious target with no evidence is a slogan: "build reaches L3" means nothing without the statement that would prove it. The discipline is a falsifiable evidence statement on every target, plus a review cadence and an exec readout the [Executive Sponsor](../000-glossary.md#executive-sponsor) acts on.
 
-**Input.** Everything: `00-baseline.md` · `01-operating-model.md` · `02-asset-governance.md` · `03-gates.md` · `04-telemetry.md` · `05-champions.md`.
+**Input.** Everything: `00-baseline.md` · `01-operating-model.md` · `02-asset-governance.md` · `03-gates.md` · `04-telemetry.xlsx` · `05-champions.md`.
 > If any prior kata was skipped, paste a one-line placeholder for the missing input and proceed — the evidence-statement check still catches the gap. Fallback for the most recent input: [`artefacts/1000-deep/_fallbacks/05-champions.md`](artefacts/1000-deep/_fallbacks/05-champions.md). (Dependency-fallback rule.)
 
 **Goal.** A `06-90day-plan.md` with: a per-phase table of **target maturity by day-90** · **the falsifiable evidence statement** required for each target · the **owner** · the gate and telemetry that prove it (from D.4/D.5); a **review cadence** (biweekly working reviews + **30/60/90 milestones**); and a one-page **exec readout** for the Executive Sponsor. Every target carries a falsifiable evidence statement.

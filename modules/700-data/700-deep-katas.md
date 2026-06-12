@@ -4,7 +4,7 @@ series_id: 7.D
 module_id: 700
 title: Deep kata series — ship a governed data product pack
 created: 2026-05-26
-last_reviewed: 2026-05-31
+last_reviewed: 2026-06-11
 status: review
 persona: role-specialist
 reference_case: C
@@ -31,7 +31,7 @@ katas: [7.D.1, 7.D.2, 7.D.3, 7.D.4, 7.D.5, 7.D.6, 7.D.7]
 
 *Artefact folder:* `artefacts/700-deep/` — fallbacks live under [`artefacts/700-deep/_fallbacks/`](artefacts/700-deep/_fallbacks/).
 
-These seven katas are for data specialists. Each kata runs ~30 minutes, including reading. All assume you have completed the Wide kata series — the Deep katas build on the retail pipeline and the course-completion pipeline established there. AI is in the loop throughout, not as a shortcut but as a force multiplier for production-grade artefacts. Each kata maps to a phase of the EPAM ADLC (Analytics Development Life Cycle), the data-delivery lifecycle framework in this module's Materials and Links.
+These seven katas are for data specialists. Each kata runs ~30 minutes, including reading. All assume you have completed the Wide kata series — the Deep katas build on the retail pipeline and the course-completion pipeline established there. AI is in the loop throughout: it drafts each artefact, and you verify the business rules and sign off before it ships. Each kata maps to a phase of the EPAM ADLC (Analytics Development Life Cycle), the data-delivery lifecycle framework in this module's Materials and Links.
 
 **Tools across all katas:**
 - AI: EPAM DIAL (the EPAM-owned general-AI gateway); Claude or ChatGPT (free tier minimum) as alternatives.
@@ -120,94 +120,10 @@ These seven katas are for data specialists. Each kata runs ~30 minutes, includin
 
 ---
 
-##### Kata K 7.D.2 — Design a schema and write its ODCS contract
+##### Kata K 7.D.2 — Build an ingestion pipeline with error handling
 
 ```yaml
 kata_id: 7.D.2
-consumes_from: 7.D.1
-dependency_fallback: artefacts/700-deep/_fallbacks/7.D.1.sample.md
-```
-
-**Time:** ~30 min | **Difficulty:** Intermediate | **Audience:** Data engineers, analytics engineers
-**Micro-skill:** use AI to draft a physical schema with naming conventions, a schema-versioning policy, a breaking-change definition, and an ODCS contract YAML — then enforce naming standards and verify the contract is machine-readable.
-
-**Tools, cost, and access**
-- Primary tool: EPAM DIAL (the EPAM-owned general-AI gateway). This kata sits in the **Plan + Validate** phase of the EPAM ADLC.
-- Alternatives: Claude / ChatGPT (free tier).
-- DuckDB (for DDL validation); the Data Contract CLI (`pip install datacontract-cli`) for YAML validation.
-- If you don't have access: paste the YAML into any available AI and ask it to check ODCS v3 compliance against the [Open Data Contract Standard](https://bitol-io.github.io/open-data-contract-standard/); run the DDL in any DuckDB you can reach.
-- Reads: `00-data-prd.md` from K 7.D.1.
-
-**Challenge.** A schema without a contract is a promise with no enforcement mechanism. A schema without naming standards is a source of ambiguity that compounds across every downstream tool. AI generates schemas quickly — but it mixes naming conventions, omits constraints, and produces ODCS YAML that fails validation. This kata makes the schema and the contract machine-enforceable, not merely documented.
-
-**Input.** The `00-data-prd.md` PRD from K 7.D.1 as the basis for the schema. If you skipped K 7.D.1, paste this sample: `artefacts/700-deep/_fallbacks/7.D.1.sample.md`.
-
-**Goal.** DuckDB DDL for three tables at 100% naming-standard compliance, a schema-versioning policy with breaking/additive examples, and an ODCS YAML contract that passes `datacontract lint` (or AI review), versioned at `1.0.0` with an approved-by comment.
-
-**Superpower moment.** Anyone consuming your data product gets a written, machine-checkable promise of what each column means and when the data is fresh — not a verbal agreement that breaks silently.
-
-**Steps.**
-1. Draft the schema, versioning policy, and contract with this prompt:
-   ```
-   I have a Data Product PRD (pasted below). Based on it, generate:
-
-   [PASTE CONTENT OF 00-data-prd.md HERE]
-
-   1. DuckDB DDL for three tables:
-      - gold_daily_sales (for the daily_sales_by_category gold table)
-      - gold_returns_rate (for the returns_rate gold table)
-      - dim_region (dimension table for region-based access control)
-
-      Naming standards to enforce:
-      - All table names: snake_case, prefixed with layer (gold_)
-      - All column names: snake_case
-      - Primary key columns: end with _id
-      - Timestamp columns: end with _at
-      - Date columns: end with _date
-      - Boolean columns: start with is_
-      - Float amounts: use DOUBLE not FLOAT
-
-   2. A schema versioning policy section (Markdown):
-      - What constitutes an additive change (examples)
-      - What constitutes a breaking change (examples)
-      - Semantic version format: MAJOR.MINOR.PATCH
-      - Approval process for breaking changes (who approves, notice period)
-
-   3. An ODCS (Open Data Contract Standard) v3 YAML contract for gold_daily_sales:
-      - apiVersion: v3.1.0 and kind: DataContract
-      - id, name, version (1.0.0), status (active)
-      - description: purpose and usage
-      - team: a named human owner (a member with role Owner)
-      - servers: type duckdb pointing at the gold parquet path
-      - schema: gold_daily_sales as one object with its properties (name, logicalType, physicalType, required, description) for every column; order_date and product_category are the grain, so both carry required: true
-      - quality: at least 3 rules (no nulls in order_date, order_count > 0, grain uniqueness on order_date + product_category)
-      - slaProperties: freshness (latency 24 hours), availability (99%)
-
-   Return all three as separate code blocks.
-   ```
-2. Review the DDL column names against the naming standard. Common AI violations: `date` instead of `order_date`, `rev` instead of `total_revenue`, `cat` instead of `product_category`. Fix all violations before proceeding.
-3. Run the DDL in DuckDB to verify it is syntactically valid: `CREATE TABLE gold_daily_sales AS SELECT ...`. Fix any DuckDB-specific syntax errors (DuckDB does not support all PostgreSQL DDL features).
-4. Define breaking vs. additive changes using the AI-generated examples. Write your own example for each: one case that is clearly additive, one that is clearly breaking, one edge case (adding a `NOT NULL` column — breaking if existing rows have nulls, additive if backfilled).
-5. Version the schema as `1.0.0`. Add a comment at the top of the DDL: `-- Schema version: 1.0.0 | Created: [date] | Approved by: [name]`.
-6. Validate the ODCS YAML: run `datacontract lint contract.yaml` using the Data Contract CLI. Fix any validation errors. If the CLI is not available, paste the YAML into your AI and ask it to check ODCS v3 compliance.
-
-**Tips:**
-- *AI uses inconsistent naming conventions across tables.* It may use `order_date` in one table and `date` in another. Run a naming audit — list all column names across all DDL and check for naming-standard violations before the DDL ships.
-- *ODCS YAML uses a deprecated spec version.* ODCS v3 keys the version on `apiVersion` (e.g. `v3.1.0`), not the older `dataContractSpecification` field. The datacontract.com *Data Contract Specification* (`dataContractSpecification`) is deprecated in favour of ODCS as of ODCS v3.1.0. Set `apiVersion` to a current ODCS v3 value and `kind: DataContract`; `datacontract-cli` still validates ODCS v3, so run `datacontract lint contract.yaml` and fix any version errors it reports.
-- *Breaking-change definition is too broad.* If "any type change" is breaking, renaming a FLOAT column to DOUBLE (which is lossless) would force a major version bump. Define breaking changes at the level of consumer impact: a change is breaking if a consumer who does not modify their query gets different results or a query error.
-
-**Outcome.** You can turn a PRD into a physical schema with enforced naming standards, a versioning policy with worked breaking/additive examples, and an ODCS contract that passes validation — a machine-enforceable promise, not a document.
-
-**L2 method of work:** The team has a versioned naming-standard doc and an AI schema-generation prompt that embeds the standard. Contracts are stored in `contracts/` in the repo and reviewed on every schema-change PR — not in Confluence. The team's CI runs a linter against naming conventions on every PR. New engineers use the shared prompt and the linter from their first week; schema quality is consistent across the team.
-
-**L3 method of work:** A schema agent generates DDL and the ODCS contract from the approved PRD automatically. Schema linting and contract validation are CI gates — PRs with naming violations or invalid contract YAML are blocked at merge. Breaking vs. additive changes are classified by the agent and routed to the appropriate approval workflows: additive changes auto-merge after CI; breaking changes require sign-off from the data product owner and at least one consumer owner.
-
----
-
-##### Kata K 7.D.3 — Build an ingestion pipeline with error handling
-
-```yaml
-kata_id: 7.D.3
 consumes_from: 7.D.1
 dependency_fallback: artefacts/700-deep/_fallbacks/7.D.1.sample.md
 ```
@@ -288,6 +204,90 @@ dependency_fallback: artefacts/700-deep/_fallbacks/7.D.1.sample.md
 
 ---
 
+##### Kata K 7.D.3 — Design a schema and write its ODCS contract
+
+```yaml
+kata_id: 7.D.3
+consumes_from: 7.D.1
+dependency_fallback: artefacts/700-deep/_fallbacks/7.D.1.sample.md
+```
+
+**Time:** ~30 min | **Difficulty:** Intermediate | **Audience:** Data engineers, analytics engineers
+**Micro-skill:** use AI to draft a physical schema with naming conventions, a schema-versioning policy, a breaking-change definition, and an ODCS contract YAML — then enforce naming standards and verify the contract is machine-readable.
+
+**Tools, cost, and access**
+- Primary tool: EPAM DIAL (the EPAM-owned general-AI gateway). This kata sits in the **Plan + Validate** phase of the EPAM ADLC.
+- Alternatives: Claude / ChatGPT (free tier).
+- DuckDB (for DDL validation); the Data Contract CLI (`pip install datacontract-cli`) for YAML validation.
+- If you don't have access: paste the YAML into any available AI and ask it to check ODCS v3 compliance against the [Open Data Contract Standard](https://bitol-io.github.io/open-data-contract-standard/); run the DDL in any DuckDB you can reach.
+- Reads: `00-data-prd.md` from K 7.D.1.
+
+**Challenge.** A schema without a contract is a promise with no enforcement mechanism. A schema without naming standards is a source of ambiguity that compounds across every downstream tool. AI generates schemas quickly — but it mixes naming conventions, omits constraints, and produces ODCS YAML that fails validation. This kata makes the schema and the contract machine-enforceable, not merely documented.
+
+**Input.** The `00-data-prd.md` PRD from K 7.D.1 as the basis for the schema. If you skipped K 7.D.1, paste this sample: `artefacts/700-deep/_fallbacks/7.D.1.sample.md`.
+
+**Goal.** DuckDB DDL for three tables at 100% naming-standard compliance, a schema-versioning policy with breaking/additive examples, and an ODCS YAML contract that passes `datacontract lint` (or AI review), versioned at `1.0.0` with an approved-by comment.
+
+**Superpower moment.** Anyone consuming your data product gets a written, machine-checkable promise of what each column means and when the data is fresh — not a verbal agreement that breaks silently.
+
+**Steps.**
+1. Draft the schema, versioning policy, and contract with this prompt:
+   ```
+   I have a Data Product PRD (pasted below). Based on it, generate:
+
+   [PASTE CONTENT OF 00-data-prd.md HERE]
+
+   1. DuckDB DDL for three tables:
+      - gold_daily_sales (for the daily_sales_by_category gold table)
+      - gold_returns_rate (for the returns_rate gold table)
+      - dim_region (dimension table for region-based access control)
+
+      Naming standards to enforce:
+      - All table names: snake_case, prefixed with layer (gold_)
+      - All column names: snake_case
+      - Primary key columns: end with _id
+      - Timestamp columns: end with _at
+      - Date columns: end with _date
+      - Boolean columns: start with is_
+      - Float amounts: use DOUBLE not FLOAT
+
+   2. A schema versioning policy section (Markdown):
+      - What constitutes an additive change (examples)
+      - What constitutes a breaking change (examples)
+      - Semantic version format: MAJOR.MINOR.PATCH
+      - Approval process for breaking changes (who approves, notice period)
+
+   3. An ODCS (Open Data Contract Standard) v3 YAML contract for gold_daily_sales:
+      - apiVersion: v3.1.0 and kind: DataContract
+      - id, name, version (1.0.0), status (active)
+      - description: purpose and usage
+      - team: a named human owner (a member with role Owner)
+      - servers: type duckdb pointing at the gold parquet path
+      - schema: gold_daily_sales as one object with its properties (name, logicalType, physicalType, required, description) for every column; order_date and product_category are the grain, so both carry required: true
+      - quality: at least 3 rules (no nulls in order_date, order_count > 0, grain uniqueness on order_date + product_category)
+      - slaProperties: freshness (latency 24 hours), availability (99%)
+
+   Return all three as separate code blocks.
+   ```
+2. Review the DDL column names against the naming standard. Common AI violations: `date` instead of `order_date`, `rev` instead of `total_revenue`, `cat` instead of `product_category`. Fix all violations before proceeding.
+3. Run the DDL in DuckDB to verify it is syntactically valid: `CREATE TABLE gold_daily_sales AS SELECT ...`. Fix any DuckDB-specific syntax errors (DuckDB does not support all PostgreSQL DDL features).
+4. Define breaking vs. additive changes using the AI-generated examples. Write your own example for each: one case that is clearly additive, one that is clearly breaking, one edge case (adding a `NOT NULL` column — breaking if existing rows have nulls, additive if backfilled).
+5. Version the schema as `1.0.0`. Add a comment at the top of the DDL: `-- Schema version: 1.0.0 | Created: [date] | Approved by: [name]`.
+6. Validate the ODCS YAML: run `datacontract lint contract.yaml` using the Data Contract CLI. Fix any validation errors. If the CLI is not available, paste the YAML into your AI and ask it to check ODCS v3 compliance.
+
+**Tips:**
+- *AI uses inconsistent naming conventions across tables.* It may use `order_date` in one table and `date` in another. Run a naming audit — list all column names across all DDL and check for naming-standard violations before the DDL ships.
+- *ODCS YAML uses a deprecated spec version.* ODCS v3 keys the version on `apiVersion` (e.g. `v3.1.0`), not the older `dataContractSpecification` field. The datacontract.com *Data Contract Specification* (`dataContractSpecification`) is deprecated in favour of ODCS as of ODCS v3.1.0. Set `apiVersion` to a current ODCS v3 value and `kind: DataContract`; `datacontract-cli` still validates ODCS v3, so run `datacontract lint contract.yaml` and fix any version errors it reports.
+- *Breaking-change definition is too broad.* If "any type change" is breaking, renaming a FLOAT column to DOUBLE (which is lossless) would force a major version bump. Define breaking changes at the level of consumer impact: a change is breaking if a consumer who does not modify their query gets different results or a query error.
+
+**Outcome.** You can turn a PRD into a physical schema with enforced naming standards, a versioning policy with worked breaking/additive examples, and an ODCS contract that passes validation — a machine-enforceable promise, not a document.
+
+**L2 method of work:** The team has a versioned naming-standard doc and an AI schema-generation prompt that embeds the standard. Contracts are stored in `contracts/` in the repo and reviewed on every schema-change PR — not in Confluence. The team's CI runs a linter against naming conventions on every PR. New engineers use the shared prompt and the linter from their first week; schema quality is consistent across the team.
+
+**L3 method of work:** A schema agent generates DDL and the ODCS contract from the approved PRD automatically. Schema linting and contract validation are CI gates — PRs with naming violations or invalid contract YAML are blocked at merge. Breaking vs. additive changes are classified by the agent and routed to the appropriate approval workflows: additive changes auto-merge after CI; breaking changes require sign-off from the data product owner and at least one consumer owner.
+
+---
+
 ##### Kata K 7.D.4 — Implement an SCD Type 2 dimension with idempotency
 
 ```yaml
@@ -304,11 +304,11 @@ dependency_fallback: artefacts/700-deep/_fallbacks/7.D.3.sample.md
 - Alternatives: Claude / ChatGPT (free tier).
 - DuckDB + Python.
 - If you don't have access: implement the SCD2 SQL and Python by hand against the spec below in any DuckDB environment, then run the verification queries yourself.
-- Reads: the schema and DDL from K 7.D.2; the loaded bronze data from K 7.D.3.
+- Reads: the ingested bronze data from K 7.D.2; the schema and DDL from K 7.D.3.
 
 **Challenge.** When a product's category changes (Electronics reclassified as Home Tech), you have a choice: overwrite the old category (losing history) or preserve the old record and add a new one (SCD Type 2). Every historical fact-table join on that product will give the wrong answer if you do not implement SCD2 correctly. And if your SCD2 logic is not idempotent, running it twice creates duplicate active rows — a silent data corruption that shows up as doubled revenue figures.
 
-**Input.** The product dimension definition from your K 7.D.2 schema and the ingested data from K 7.D.3. If you skipped K 7.D.3, paste this sample: `artefacts/700-deep/_fallbacks/7.D.3.sample.md`.
+**Input.** The ingested bronze data from K 7.D.2 and the product dimension definition from K 7.D.3 schema. If you skipped K 7.D.2, use: `artefacts/700-deep/_fallbacks/7.D.2.sample.md`. If you skipped K 7.D.3, use: `artefacts/700-deep/_fallbacks/7.D.3.sample.md`.
 
 **Goal.** A `dim_products` table with 23 rows after one round of changes, 3 historical rows with `is_current = FALSE`, verified idempotency (running twice does not change the row count), and the SCD2 module saved as `scd2_loader.py`.
 
@@ -393,7 +393,7 @@ dependency_fallback: artefacts/700-deep/_fallbacks/7.D.4.sample.md
 - Alternatives: Claude / ChatGPT (free tier).
 - DuckDB + Python; a GitHub account + Personal Access Token (stored as the environment variable `GITHUB_TOKEN`).
 - If you don't have access: if you have no GitHub token, write the failure record to a local `dq_issues.md` file instead of calling the API, and keep the same issue-body fields.
-- Reads: the gold tables and contract expectations from K 7.D.2; the SCD2 dimension from K 7.D.4.
+- Reads: the gold tables and contract expectations from K 7.D.3; the SCD2 dimension from K 7.D.4.
 
 **Challenge.** A DQ check that runs silently and logs to a file nobody reads is not a DQ check — it is a false sense of security. The last mile of data quality is the alert that reaches the right person with enough context to act. This kata wires detection to action: when a check fails, a GitHub Issue appears automatically with the rule name, expected value, actual value, affected row count, and blast radius (which consumers are affected).
 

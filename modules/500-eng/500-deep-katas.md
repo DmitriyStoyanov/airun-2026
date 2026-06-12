@@ -4,7 +4,7 @@ series_id: 5.D
 module_id: 500
 title: Deep kata series — agent harness, spec-driven delivery, and independent review
 created: 2026-05-27
-last_reviewed: 2026-06-01
+last_reviewed: 2026-06-11
 status: review
 persona: role-specialist
 reference_case: learner-project
@@ -25,11 +25,13 @@ katas: [5.D.1, 5.D.2, 5.D.3, 5.D.4, 5.D.5, 5.D.6, 5.D.7, 5.D.8, 5.D.9, 5.D.10, 5
 
 *Superpower moment:* A merge-ready pull request carrying the full ten-artefact evidence chain — context bundle, Skill, CI gate, spec or delta, plan and tasks, session log, independent tests, seven-lens review, adversarial pass, provenance block — that any downstream role can audit cold.
 
-*Reference case:* learner-project. Use one real repo and one real feature across the whole series. If you have no real repo, the K 5.W.1–5 sandbox is an acceptable substitute; record the substitution in `sessions/<task-id>/session-log.md` so the chain reads honestly. Switching repos mid-series breaks the carry-forward and forces a context reload every kata.
+*Reference case:* learner-project. Use one real repo and one real feature across the whole series. If you have no real repo, the K 5.W.1–5 sandbox is an acceptable substitute; record the substitution in `sessions/<task-id>/session-log.md` so the chain reads honestly. Switching repos mid-series breaks the carry-forward and forces a context reload every kata. Whatever subject you carried through the upstream modules — your own project, Meridian (Case A), or Kepler (Case B) — implement the feature you architected there, and let the Architecture Context Pack (ADRs + NFR budgets) seed your context bundle in K 5.D.1. On the Meridian case, a ready-made fit is the Phase-3 LLM-personalization panel whose architecture impact you analyzed in the Architecture module's flagship kata — that analysis becomes the spec or delta you implement here.
 
 *Artefact folder:* `artefacts/500-deep/` — fallback inputs live under [`artefacts/500-deep/_fallbacks/`](artefacts/500-deep/_fallbacks/); each kata also writes to its canonical repo path in the table below.
 
 Thirteen katas, thirty minutes each, including reading. All assume a working agentic coding setup (Claude Code, Cursor, GitHub Copilot, Codex, Goose, Junie, Kiro, or equivalent) and at least one application stack you can edit.
+
+> *Default tool.* Use CodeMie Claude (the EPAM-provisioned Claude Code) on EPAM engagements, or any equivalent agentic client (Claude Code, Cursor, GitHub Copilot, Codex) with repo-read and file-write access.
 
 The katas group into five core phases plus an advanced extension, composing into a single arc: **ship one AI-assisted feature from blank context to merged PR, where every downstream consumer can audit the full decision chain without asking the author a single question**. Each kata produces an artefact the next kata consumes.
 
@@ -97,7 +99,7 @@ When a kata requires isolation, record the method used (A / B / C) in the kata's
 **Tools, cost, and access**
 - Primary tool: any agentic coding client that can read a repo (Claude Code, Cursor, Copilot, Junie, Goose). Free tier acceptable.
 - Required input: one sandbox or team repo with ≥ 10 source files and one non-trivial dependency. A freshly scaffolded `hello-world` is too shallow — the trimming step has no signal.
-- Optional input: the Architecture Context Pack from the Architecture module, if your team has one.
+- Carried-forward input: the Architecture Context Pack from the Architecture module — its ADRs and NFR budgets are the ideal seed for your warm-context layer, so the agent works inside the boundaries you set upstream. (Optional: any architecture notes your team already has.)
 - If your client can't read the repo automatically: clone locally and paste `tree -L 2` plus the top-level README into a chat session.
 
 **Challenge.** Every L3 AI workflow sits on a layered context bundle. The hot layer is what the agent reads on every task; the warm layer is reference loaded on demand; the cold layer is archived history. The default failure is the hot file ballooning to six screens within a week — every session pays the cost and the engineer's actual rules disappear into noise. The L3 move is to keep the hot file under one screen and push everything else into warm or cold.
@@ -152,6 +154,12 @@ When a kata requires isolation, record the method used (A / B / C) in the kata's
 
 ##### Kata K 5.D.2 — Convert an ad-hoc prompt into a portable Skill
 
+```yaml
+kata_id: 5.D.2
+consumes_from: 5.D.1
+dependency_fallback: artefacts/500-deep/_fallbacks/5.D.1.sample.md
+```
+
 **Time:** ~30 min | **Difficulty:** Intermediate
 **Audience:** Engineering specialists
 **Micro-skill:** splitting one re-used personal prompt into a portable Skill (`SKILL.md`) and a repo-specific rule fragment, then load-testing the Skill to confirm zero repo-fact leakage.
@@ -164,11 +172,7 @@ When a kata requires isolation, record the method used (A / B / C) in the kata's
 **Challenge.** The single highest-impact move in personal AI workflow is to take a prompt you've re-typed three times and turn it into a Skill. The single most common failure is leakage: the engineer pastes the prompt into `SKILL.md`, ships it, and discovers months later that the Skill quietly assumed *"our repo uses pytest"*. The Skill no longer travels — it's tied to one repo, and applying it elsewhere produces confidently wrong output. The boundary between Skill and repo context is the same as between portable workflow and local convention.
 
 **Input.** An ad-hoc prompt you've used ≥ 3 times in the last month (half a page to two pages). The starter Skill at `skills/pre-mortem/SKILL.md` as a structural reference. A scratch file with two columns: *Workflow (Skill)* and *Repo facts (rule fragment)*.
-```yaml
-kata_id: 5.D.2
-consumes_from: 5.D.1
-dependency_fallback: artefacts/500-deep/_fallbacks/5.D.1.sample.md
-```
+
 > If you skipped K 5.D.1, use the context bundle sample as the hot file you append the repo-fact paragraph to. (Dependency-fallback rule.)
 
 **Goal.** A new folder `skills/<your-skill-name>/SKILL.md` with YAML frontmatter (`name`, `description`) and instructions containing zero repo-specific facts, plus a paragraph in the hot rule file (or warm context bundle) capturing the repo facts the original prompt embedded, plus a compatibility note naming which clients load natively, the manual-load fallback, and one known limit — verified by one end-to-end run (native or manual paste-in).
@@ -225,6 +229,12 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.1.sample.md
 
 ##### Kata K 5.D.3 — Ship one server-side CI required check
 
+```yaml
+kata_id: 5.D.3
+consumes_from: 5.D.1
+dependency_fallback: artefacts/500-deep/_fallbacks/5.D.1.sample.md
+```
+
 **Time:** ~30 min | **Difficulty:** Intermediate
 **Audience:** Engineering specialists
 **Micro-skill:** writing one server-side CI check that enforces a property no hook can guarantee, testing it against one failing diff and one passing diff, and documenting the admin step to make it required.
@@ -242,11 +252,7 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.1.sample.md
 - Secret scan — diff must not contain anything matching a secret pattern (`gitleaks`, `trufflehog`, or custom regex).
 - Changed-file path check — PRs touching `migrations/` must include a matching entry under `changelogs/`.
 - Lint / typecheck — diff must pass `eslint` / `ruff` / `mypy` for the repo's stack.
-```yaml
-kata_id: 5.D.3
-consumes_from: 5.D.1
-dependency_fallback: artefacts/500-deep/_fallbacks/5.D.1.sample.md
-```
+
 > If undecided, pick the test-file deletion guard — small, demonstrates the point, the agent won't fight you. If you skipped K 5.D.1, any repo you can push a workflow to works. (Dependency-fallback rule.)
 
 **Goal.** One workflow at `.github/workflows/<gate>.yml` (or platform equivalent), check logic extracted to `scripts/ci/<check>.sh`, verified locally against one failing diff (script must exit non-zero) and one passing diff (must exit zero), with the admin step to make the check required documented in `docs/ci.md`.
@@ -300,6 +306,12 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.1.sample.md
 
 ##### Kata K 5.D.4 — Write a feature spec that survives a fresh-session audit
 
+```yaml
+kata_id: 5.D.4
+consumes_from: 5.D.1
+dependency_fallback: artefacts/500-deep/_fallbacks/5.D.1.sample.md
+```
+
 **Time:** ~30 min | **Difficulty:** Intermediate
 **Audience:** Engineering specialists (greenfield)
 **Micro-skill:** writing a feature spec that covers concurrency, error states, boundary inputs, and integration assumptions — then stress-testing it with a fresh agent session that has never seen the feature.
@@ -313,11 +325,7 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.1.sample.md
 **Challenge.** Specs fail at the same place every time — the section the author already understands gets written in detail; the sections the author hasn't thought about get one vague line each. The classic gaps are concurrency (*"single-threaded for now"*), error states (*"return 400 on bad input"* — what counts as bad?), boundary inputs (empty list, giant list, malformed token), and integration assumptions (*"the auth service is fine"*). The kata's trick is to write the spec, open a fresh session, paste *only* the spec, and instruct the agent to find three requirements the spec silently omits. The fresh session has no context-pollution.
 
 **Input.** A non-trivial greenfield feature on your stack. A clean session or separate client profile for the audit step (per the Context isolation standard above).
-```yaml
-kata_id: 5.D.4
-consumes_from: 5.D.1
-dependency_fallback: artefacts/500-deep/_fallbacks/5.D.1.sample.md
-```
+
 > Fallback if you have no greenfield candidate: use the K 5.W.1–5 sandbox feature (log-summariser CLI) and pretend you're scaling it to a multi-tenant service. The audit move transfers. (Dependency-fallback rule.)
 
 **Goal.** A spec at `specs/<feature-id>/spec.md` containing six sections (behaviour · concurrency · errors · boundaries · integrations · NFR budget with numbers), 2–4 acceptance criteria in *Given / When / Then* shape (no compounds), plus three audit findings captured in `specs/<feature-id>/audit.md` from an isolated session — each finding incorporated, rejected with one-line rationale, or deferred with a ticket reference. Isolation tier (A / B / C) recorded in the audit file.
@@ -381,6 +389,12 @@ NFR budget:
 
 ##### Kata K 5.D.5 — Produce a brownfield delta with honest REMOVED accounting
 
+```yaml
+kata_id: 5.D.5
+consumes_from: 5.D.1
+dependency_fallback: artefacts/500-deep/_fallbacks/5.D.1.sample.md
+```
+
 **Time:** ~30 min | **Difficulty:** Intermediate
 **Audience:** Engineering specialists (brownfield)
 **Micro-skill:** producing an explicit ADDED / MODIFIED / REMOVED delta for a change to existing code, spending disproportionate time on REMOVED, and writing a risk note for the highest-risk preserved behaviour.
@@ -393,11 +407,7 @@ NFR budget:
 **Challenge.** Brownfield change is where SDD discipline pays off. ADDED and MODIFIED are straightforward — the engineer can feel what's being added. REMOVED is where teams lose behaviour: the change quietly drops an edge case, a backward-compatibility guarantee, or a deprecated-but-still-used field. Six months later the missing behaviour surfaces as a bug that *"nobody changed"*, and the original PR has no record. Automated generators (OpenSpec, agent-drafted deltas) do a reasonable job on ADDED and MODIFIED — they're systematically weak on REMOVED.
 
 **Input.** A real or representative brownfield change that drops, tightens, renames, or restricts something visible to a caller. The existing module's current behaviour fresh in your head — if you don't know what it currently guarantees, spend the first three minutes reading its code and tests, then restart the kata timer.
-```yaml
-kata_id: 5.D.5
-consumes_from: 5.D.1
-dependency_fallback: artefacts/500-deep/_fallbacks/5.D.1.sample.md
-```
+
 > Fallback if you have no brownfield candidate: pick any small open-source repo and propose tightening one permission check — the REMOVED-audit move transfers. (Dependency-fallback rule.)
 
 **Goal.** A delta at `changes/<change-id>/delta.md` with the preserved-behaviour sentence up front, ADDED / MODIFIED / REMOVED sections filled, ≥ 1 missed REMOVED entry surfaced by audit (or a `REMOVED audit` note explaining why the list is genuinely complete), and a risk note naming the highest-risk preserved behaviour with one proof-test idea.
@@ -478,6 +488,12 @@ After this change, X must still be true.
 
 ##### Kata K 5.D.6 — Decompose a spec into independently reviewable tasks
 
+```yaml
+kata_id: 5.D.6
+consumes_from: 5.D.4
+dependency_fallback: artefacts/500-deep/_fallbacks/5.D.4.sample.md
+```
+
 **Time:** ~30 min | **Difficulty:** Intermediate
 **Audience:** Engineering specialists
 **Micro-skill:** breaking a spec or delta into 4–8 tasks, each producing a diff under 100 lines, each with explicit input / output / done-signal, seams between tasks named, and the smallest task marked *implement first*.
@@ -490,11 +506,7 @@ After this change, X must still be true.
 **Challenge.** The default failure mode of agent-generated plans is the single fat task: *"Implement the service"*, *"Build the endpoint"*, *"Add the feature"*. That's not a task — it's the whole feature restated. A reviewable task is one afternoon's work with a clear *done* signal. If you can't describe *done* in one sentence, the task is too big. The discipline this kata trains is decomposition with explicit seams — every task names input, output, *how I know it's done*, and the interfaces it shares with adjacent tasks. The seams are where integration goes wrong; naming them upfront is what makes the seven-lens review possible later.
 
 **Input.** The spec or delta from the prior kata. Knowledge of the repo's reviewable-diff-size convention — if the team has none, use 100 lines as the ceiling.
-```yaml
-kata_id: 5.D.6
-consumes_from: 5.D.4
-dependency_fallback: artefacts/500-deep/_fallbacks/5.D.4.sample.md
-```
+
 > Fallback if you skipped K 5.D.4/D.5: use the spec sample, or any small feature spec from your team's tracker — the decomposition pattern transfers. (Dependency-fallback rule.)
 
 **Goal.** A plan at `specs/<feature-id>/plan.md` (or `changes/<change-id>/plan.md`) with one component per section and interfaces named, plus a task list (`tasks.md`) with 4–8 tasks each carrying a stable `<task-id>` (e.g. `T1`, `T2`, …) and three lines (Input · Output · Done), with seams between tasks written as one-sentence interface contracts, the highest-risk task named with a one-line reason, and the smallest task marked *"first slice — one AC end-to-end, < 100 lines."*
@@ -548,6 +560,12 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.4.sample.md
 
 ##### Kata K 5.D.7 — Run a supervised implementation with 15-minute checkpoints
 
+```yaml
+kata_id: 5.D.7
+consumes_from: 5.D.6
+dependency_fallback: artefacts/500-deep/_fallbacks/5.D.6.sample.md
+```
+
 **Time:** ~30 min | **Difficulty:** Intermediate
 **Audience:** Engineering specialists
 **Micro-skill:** running a supervised agent session on the smallest task, writing checkpoint notes at 15 minutes capturing rejected alternatives and discovered constraints, then composing a session log that records the verification gates run.
@@ -560,11 +578,7 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.4.sample.md
 **Challenge.** Supervised implementation is the default mode for any task where the engineer remains responsible for the merged code. The supervisor is the engineer; the agent is the tool. The default failure mode is *invisible approval*: the engineer hits Enter on every proposal without reading, and at the end has no record of which alternatives were considered or rejected. Without rejected-alternative notes, the session log is propaganda. With them, the session log is evidence.
 
 **Input.** The *"implement first"* task from K 5.D.6 with its `<task-id>`. Spec/delta, plan, context bundle, and any Skills relevant to the task. A session-log file at `sessions/<task-id>/session-log.md`.
-```yaml
-kata_id: 5.D.7
-consumes_from: 5.D.6
-dependency_fallback: artefacts/500-deep/_fallbacks/5.D.6.sample.md
-```
+
 > Fallback if you skipped K 5.D.6: use the plan/tasks sample, or pick any small backlog item with a written acceptance criterion — the 15-min-checkpoint discipline transfers. (Dependency-fallback rule.)
 
 **Goal.** Code on a branch implementing the *"implement first"* task (partial is fine if the task is genuinely larger than 30 min — name the stopping point), one checkpoint note at the 15-minute mark capturing *Done / Stuck / Discovered / Rejected*, and `sessions/<task-id>/session-log.md` filled with task spec, context loaded, ordered action log, ≥ 1 rejected alternative with reason, verification gates run, and outcome.
@@ -648,6 +662,12 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.6.sample.md
 
 ##### Kata K 5.D.8 — Generate independent tests from the spec alone
 
+```yaml
+kata_id: 5.D.8
+consumes_from: 5.D.7
+dependency_fallback: artefacts/500-deep/_fallbacks/5.D.7.sample.md
+```
+
 **Time:** ~30 min | **Difficulty:** Intermediate
 **Audience:** Engineering specialists
 **Micro-skill:** generating tests in a session that has access to the spec and public interface signatures but not the implementation, then running them and adjudicating each failure as *bug / test bug / spec ambiguity*.
@@ -661,11 +681,7 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.6.sample.md
 **Challenge.** The systematic failure mode of AI-generated code is hidden assumption sharing. When one session produces the spec, the code, and the tests, all three share the same starting context — and the same blind spots. Independent verification breaks the loop. The test session sees the spec, the public interface contract, and the harness conventions — but not the implementation. If the tests pass, the convergence is real evidence. If they fail, you have a real bug, a real test bug, or a real spec ambiguity — all three are valuable.
 
 **Input.** The spec/delta artefact. The public interface signatures (paste only signatures, not function bodies). The test-harness conventions: test file naming, runner command, fixture patterns.
-```yaml
-kata_id: 5.D.8
-consumes_from: 5.D.7
-dependency_fallback: artefacts/500-deep/_fallbacks/5.D.7.sample.md
-```
+
 > Fallback if you skipped K 5.D.7: use the session-log sample's interface signatures, or any function in your repo with a written acceptance criterion; the isolation pattern transfers. (Dependency-fallback rule.)
 
 **Goal.** A test file at the repo's conventional path (Python: `tests/...`, Node: `__tests__/...` or `<src>/<name>.test.ts`, Java: `src/test/java/...`, Go: `<pkg>/<name>_test.go`) produced in an isolated session, run against the implementation with each failure adjudicated (*bug in code / bug in test / ambiguity in spec*), with the isolation tier (A / B / C) recorded in `sessions/<task-id>/session-log.md` along with one honest confirmation that the test session did not see the implementation.
@@ -723,6 +739,12 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.7.sample.md
 
 ##### Kata K 5.D.9 — Apply the seven review lenses to an AI diff
 
+```yaml
+kata_id: 5.D.9
+consumes_from: 5.D.8
+dependency_fallback: artefacts/500-deep/_fallbacks/5.D.8.sample.md
+```
+
 **Time:** ~30 min | **Difficulty:** Intermediate
 **Audience:** Engineering specialists
 **Micro-skill:** running seven review lenses sequentially against an AI-generated diff — one prompt per lens — with findings ranked by severity, diff-line references, and a merge verdict driven by findings, not gut feeling.
@@ -744,11 +766,7 @@ The seven lenses, in order:
 7. **Over-engineering** — what abstraction or extension point in the diff has no current consumer?
 
 **Input.** The diff (branch from K 5.D.7). The spec/delta. The independent tests and their pass/fail record. An isolated review session.
-```yaml
-kata_id: 5.D.9
-consumes_from: 5.D.8
-dependency_fallback: artefacts/500-deep/_fallbacks/5.D.8.sample.md
-```
+
 > Fallback if you skipped K 5.D.7/D.8: use the independent-tests sample, or any AI-generated diff from a recent PR paired with whatever spec or ticket it satisfies. (Dependency-fallback rule.)
 
 **Goal.** `reviews/<pr-or-task-id>/review.md` with one section per lens (seven total), each carrying ≥ 1 finding or an explicit *"no finding for this lens — diff did not exercise this concern"*, every finding with a `file:line` reference and a severity (`blocker / major / minor / nit`), and a verdict at the top (*approve / request changes / hold*) that follows from the findings.
@@ -816,6 +834,12 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.8.sample.md
 
 ##### Kata K 5.D.10 — Attack the implementation with pre-mortem and edge-case-hunter
 
+```yaml
+kata_id: 5.D.10
+consumes_from: 5.D.9
+dependency_fallback: artefacts/500-deep/_fallbacks/5.D.9.sample.md
+```
+
 **Time:** ~30 min | **Difficulty:** Intermediate
 **Audience:** Engineering specialists
 **Micro-skill:** running pre-mortem and edge-case-hunter adversarial moves on the implementation, picking the strongest non-obvious finding from each, and recording a resolution decision (*fix-now / accept-with-risk / defer-with-ticket*) per finding.
@@ -828,11 +852,7 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.8.sample.md
 **Challenge.** The seven-lens review catches what the lenses know to look for. The adversarial pass catches what the lenses miss. The pre-mortem asks *"this code causes a production incident in 30 days — name five plausible root causes"*; the trick is the first cause is always obvious — the one the implementation already mitigates — and the real risk lives in causes 2 or 3. Edge-case-hunter asks *"list input combinations this code doesn't handle, **excluding** cases the independent test suite already covers"* — the exclusion clause forces a new edge case, not a re-list. Both moves are best run in a session that didn't produce the implementation, ideally with a different model family.
 
 **Input.** The diff, spec/delta, independent tests, and `reviews/<pr-or-task-id>/review.md`. An isolated session — tier A with a different model family preferred.
-```yaml
-kata_id: 5.D.10
-consumes_from: 5.D.9
-dependency_fallback: artefacts/500-deep/_fallbacks/5.D.9.sample.md
-```
+
 > Fallback if you skipped K 5.D.9: use the seven-lens-review sample, or any AI-generated diff with a written spec; the pre-mortem/edge-case-hunter moves transfer. (Dependency-fallback rule.)
 
 **Goal.** A `## Adversarial pass` section appended to `reviews/<pr-or-task-id>/review.md` containing one pre-mortem finding (trigger · blast radius · mitigation) and one edge-case-hunter finding (input shape · observable failure · mitigation), each with a resolution decision (*fix now · accept with documented risk · defer with ticket*), plus the model used for this pass and any update to the verdict at the top of the file.
@@ -891,6 +911,12 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.9.sample.md
 
 ##### Kata K 5.D.11 — Assemble a PR provenance block with linked evidence
 
+```yaml
+kata_id: 5.D.11
+consumes_from: 5.D.10
+dependency_fallback: artefacts/500-deep/_fallbacks/5.D.10.sample.md
+```
+
 **Time:** ~30 min | **Difficulty:** Intermediate
 **Audience:** Engineering specialists
 **Micro-skill:** assembling the PR evidence package — provenance block answering seven canonical questions, linked spec, linked review, linked tests, linked session log — and self-testing the PR by reading it as a stranger.
@@ -913,11 +939,7 @@ The L3 provenance block answers seven canonical questions:
 7. **SDD approach** — which spec/delta drove the work.
 
 **Input.** The PR (open or about to open). Every prior-kata artefact, ready to link. The redaction checklist: secrets, credentials, customer data, internal URLs, employee names, proprietary domain terms.
-```yaml
-kata_id: 5.D.11
-consumes_from: 5.D.10
-dependency_fallback: artefacts/500-deep/_fallbacks/5.D.10.sample.md
-```
+
 > Fallback if you skipped earlier katas: use the review+adversarial sample, or any recent PR you opened with AI assistance — backfill the provenance block on it; the read-as-a-stranger test transfers. (Dependency-fallback rule.)
 
 **Goal.** A PR opened (or PR description updated) with the seven-field provenance block filled — no `N/A` placeholders on real fields — every linked artefact reachable from the PR, a completed redaction pass, and a *read-as-a-stranger* self-test where a reviewer without prior context could merge with confidence from the evidence alone.
@@ -1002,6 +1024,12 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.10.sample.md
 
 ##### Kata K 5.D.12 — Run a defender/attacker debate on an architectural fork (Advanced)
 
+```yaml
+kata_id: 5.D.12
+consumes_from: 5.D.4
+dependency_fallback: artefacts/500-deep/_fallbacks/5.D.4.sample.md
+```
+
 **Time:** ~30 min | **Difficulty:** Advanced
 **Audience:** Engineering specialists (advanced extension)
 **Micro-skill:** running a structured defender/attacker debate on a real architectural fork in your own stack, marking each claim as *evidence-backed / assumption / unknown*, and writing a falsifiable decision with reversal-evidence criteria.
@@ -1015,11 +1043,7 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.10.sample.md
 **Challenge.** Architectural decisions made by a single agent or a single engineer converge on the path of least cognitive friction. If you lean toward async, the agent will produce a confident case for async. The agreement is not evidence of correctness; it's evidence of shared blind spots. Structured debate forces the disagreement to surface. Two role-separated perspectives — one advocating each side — attack each other's case. The engineer's job is not to pick the winner; it's to extract the strongest dissent each side raises and use both to shape the decision. The decision still belongs to a human. The debate's job is to make the rejected alternative legible.
 
 **Input.** One real architectural fork. 3–5 decision criteria written up front (latency, complexity, operational cost, team familiarity, reversibility). **Without explicit criteria, the debate degenerates into preference exchange.** Two sessions meeting the Context isolation standard.
-```yaml
-kata_id: 5.D.12
-consumes_from: 5.D.4
-dependency_fallback: artefacts/500-deep/_fallbacks/5.D.4.sample.md
-```
+
 > Fallback if you have no real fork: use the spec sample's architecture, or pick a fork from a recent ADR archive; the debate move transfers even if the decision is already made — useful as a counter-factual exercise. (Dependency-fallback rule.)
 
 **Goal.** A debate summary at `docs/decisions/<feature-id>-debate.md` (one to two pages) containing: the fork stated as one question, 3–5 decision criteria up front, each side's strongest case, the strongest dissent each side raises against the other after cross-pollination, each claim marked *evidence-backed / assumption / unknown*, a decision (*one option, one-sentence why, naming a driving criterion* — or *"defer pending evidence"* if unknowns dominate), and reversal-evidence criteria (*"revisit if [signal] is observed within [timeframe]"*).
@@ -1076,6 +1100,12 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.4.sample.md
 
 ##### Kata K 5.D.13 — Draft a replay packet for a failing agent run (Advanced)
 
+```yaml
+kata_id: 5.D.13
+consumes_from: 5.D.7
+dependency_fallback: artefacts/500-deep/_fallbacks/5.D.7.sample.md
+```
+
 **Time:** ~30 min | **Difficulty:** Advanced
 **Audience:** Engineering specialists (advanced extension)
 **Micro-skill:** drafting a redaction-ready replay packet for one failing or risky agent run using the canonical template — sensitivity header, task/prompt, context snapshot, model and client metadata, ordered action log, output, triage note — with honest gaps where the client does not expose evidence.
@@ -1089,11 +1119,7 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.4.sample.md
 **Challenge.** The discipline that separates L3 engineering from L2 is whether you can hand a failing agent run to someone else and they can reconstruct what happened. L2 engineers say *"the agent went off the rails"* and the conversation ends because there's no shared evidence. L3 engineers attach a replay packet to the PR or the postmortem, and the next engineer reads it and arrives at the same diagnosis without asking. The hard part: replay packets can't be reconstructed reliably after the fact. **Capture during the run, not after.**
 
 **Input.** One real failing or risky agent run from the last week. If you can't find one, use the provided scenario: *"Agent generated a migration that drops a column the application still reads."* The original task you gave the agent. The session log, transcript, or whatever evidence you have.
-```yaml
-kata_id: 5.D.13
-consumes_from: 5.D.7
-dependency_fallback: artefacts/500-deep/_fallbacks/5.D.7.sample.md
-```
+
 > If the session is closed and you can't recover it, use the session-log sample as the run under triage, or pick a different real run — the packet cannot be invented. (Dependency-fallback rule.)
 
 **Goal.** A replay packet at `docs/replay/<run-id>-packet.md` using the canonical template with every section either filled or marked as a known gap, enough observable evidence (prompt, model metadata, action log, output) for someone else to follow the failure trajectory, a triage note (failure mode · trigger · how caught · correction / mitigation), and a sensitivity header with a redactions-applied list (even if empty).

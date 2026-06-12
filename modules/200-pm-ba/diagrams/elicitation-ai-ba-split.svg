@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 308" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="856" height="308" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="428" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Elicitation — the AI / BA split across three phases</text>
+
+  <!-- Phase headers -->
+  <text x="227" y="58" text-anchor="middle" font-size="12" font-weight="600" fill="#333">Prepare</text>
+  <text x="473" y="58" text-anchor="middle" font-size="12" font-weight="600" fill="#333">Conduct</text>
+  <text x="719" y="58" text-anchor="middle" font-size="12" font-weight="600" fill="#333">Confirm</text>
+  <text x="350" y="58" text-anchor="middle" font-size="12" fill="#999">→</text>
+  <text x="596" y="58" text-anchor="middle" font-size="12" fill="#999">→</text>
+
+  <!-- Lane gutters -->
+  <rect x="16" y="70" width="86" height="98" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="59" y="124" text-anchor="middle" font-size="13" font-weight="600" fill="#55237d">AI</text>
+  <rect x="16" y="176" width="86" height="98" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="59" y="230" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5f8a">BA</text>
+
+  <!-- AI row cells -->
+  <rect x="106" y="70" width="242" height="98" fill="#f3ecf9" stroke="#c9a9e0" rx="4"/>
+  <text x="118" y="92" font-size="9.5" fill="#333">▸ stakeholder research</text>
+  <text x="118" y="108" font-size="9.5" fill="#333">▸ technique recommendation</text>
+  <text x="118" y="124" font-size="9.5" fill="#333">▸ question generation</text>
+  <text x="118" y="140" font-size="9.5" fill="#333">▸ draft comms plan</text>
+
+  <rect x="352" y="70" width="242" height="98" fill="#f3ecf9" stroke="#c9a9e0" rx="4"/>
+  <text x="364" y="92" font-size="9.5" fill="#333">▸ transcription</text>
+  <text x="364" y="108" font-size="9.5" fill="#333">▸ follow-up suggestion</text>
+  <text x="364" y="124" font-size="9.5" fill="#333">▸ document mining</text>
+
+  <rect x="598" y="70" width="242" height="98" fill="#f3ecf9" stroke="#c9a9e0" rx="4"/>
+  <text x="610" y="92" font-size="9.5" fill="#333">▸ synthesis</text>
+  <text x="610" y="108" font-size="9.5" fill="#333">▸ conflict detection</text>
+  <text x="610" y="124" font-size="9.5" fill="#333">▸ assumption extraction</text>
+
+  <!-- BA row cells -->
+  <rect x="106" y="176" width="242" height="98" fill="#eaf2fa" stroke="#9cc4e0" rx="4"/>
+  <text x="118" y="198" font-size="9.5" fill="#333">▸ final stakeholder pick (politics)</text>
+  <text x="118" y="214" font-size="9.5" fill="#333">▸ the technique call</text>
+
+  <rect x="352" y="176" width="242" height="98" fill="#eaf2fa" stroke="#9cc4e0" rx="4"/>
+  <text x="364" y="198" font-size="9.5" fill="#333">▸ active facilitation</text>
+  <text x="364" y="214" font-size="9.5" fill="#333">▸ in-room conflict management</text>
+  <text x="364" y="230" font-size="9.5" fill="#333">▸ ethical handling of sensitive info</text>
+
+  <rect x="598" y="176" width="242" height="98" fill="#eaf2fa" stroke="#9cc4e0" rx="4"/>
+  <text x="610" y="198" font-size="9.5" fill="#333">▸ validation conversation</text>
+  <text x="610" y="214" font-size="9.5" fill="#333">▸ priority negotiation</text>
+  <text x="610" y="230" font-size="9.5" fill="#333">▸ the proceed call</text>
+
+  <!-- Footer -->
+  <text x="428" y="296" text-anchor="middle" font-size="10" fill="#888">A validation gate runs before any session — peer, SME, and legal/compliance review of the materials.</text>
+</svg>

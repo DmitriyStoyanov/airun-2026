@@ -8,7 +8,6 @@ status: review
 prerequisites: [010, 020, 030, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000]
 consumes_from: [010, 020, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000]
 carries_forward_to: []
-total_minutes: 150
 tags: [assembly-line, ai-factory, capstone, role-agents, seams]
 ---
 
@@ -16,11 +15,11 @@ tags: [assembly-line, ai-factory, capstone, role-agents, seams]
 
 > *From the EPAM AI Run program team:*
 >
-> *This is the integration capstone of the AI Run 2026 bootcamp. You arrive with a role-agent spec from each role module you completed. You wire them into one factory, run a single feature from your running case through the whole line end to end, and write a short run record for the team bootcamp. The honest run that exposes where the line breaks is worth more than a clean demo that proves nothing.*
+> *This is the integration capstone of the AI Run 2026 bootcamp. You arrive with a role-agent spec from each role module you completed. You wire them into one factory, run a single feature from your running case through the whole line end to end, and write a short run record.*
 
 > **Total time:** ~150 minutes core (15 min Theory + 125 min Practical + 10 min Assessment) + optional 30 min Lane 2 evaluation
 >
-> **Audience:** Everyone who completed the role modules. No role split. This is the capstone.
+> **Audience:** Everyone who completed the role modules. 
 
 **How to use this section.** Read the short Theory, then complete the Build-and-Launch practical. You arrive with the **role-agent specs you produced as each role module's Final Kata** — a [Skill](../000-glossary.md#skill) or [sub-agent](../000-glossary.md#subagent) per role, grounded to your [running case](../000-glossary.md#running-case). You wire them into a factory contract, drop in one feature, and run the line end to end. No additional orchestration framework is required. You may run the line in Claude Code, Cursor, Codex, or manually in an approved chat. The starter repo is the orchestration contract. It ships with this module at [`factory-template/`](factory-template/); its 5-step launch guide is [`factory-template/START-HERE.md`](factory-template/START-HERE.md), with a non-developer path in [`factory-template/QUICKSTART.md`](factory-template/QUICKSTART.md).
 

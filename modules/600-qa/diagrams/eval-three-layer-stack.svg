@@ -23,24 +23,25 @@
   <!-- Layer 1 -->
   <rect x="40" y="104" width="680" height="66" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
   <text x="58" y="130" font-size="13" font-weight="600" fill="#1e6b2a">Layer 1 — Code checks</text>
-  <text x="58" y="152" font-size="10.5" fill="#444">Deterministic assertions: schema-valid JSON, no PII, length limit, no banned tokens</text>
+  <text x="58" y="152" font-size="10.5" fill="#444">Deterministic assertions: required field present, refund amount absent, escalation phrase literal-matched, JSON schema valid</text>
   <text x="702" y="130" text-anchor="end" font-size="10" fill="#1e6b2a">Free · milliseconds</text>
 
   <line x1="120" y1="170" x2="120" y2="192" stroke="#999" stroke-width="1.5" marker-end="url(#e3l--arrow)"/>
-  <text x="132" y="186" font-size="9.5" fill="#888">reaches the judge</text>
+  <text x="132" y="186" font-size="9.5" fill="#888">pass → judge · fail → retry / escalate per policy</text>
 
   <!-- Layer 2 -->
   <rect x="40" y="192" width="680" height="66" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
   <text x="58" y="218" font-size="13" font-weight="600" fill="#1d5f8a">Layer 2 — LLM-as-judge</text>
-  <text x="58" y="240" font-size="10.5" fill="#444">Scores each output against the rubric — the bulk of the work happens here</text>
+  <text x="58" y="240" font-size="10.5" fill="#444">Scores each output per rubric rule (1–5) with brief reasoning</text>
   <text x="702" y="218" text-anchor="end" font-size="10" fill="#1d5f8a">Cents/input · seconds</text>
+  <text x="702" y="240" text-anchor="end" font-size="9.5" fill="#777">pass → accept</text>
 
   <line x1="120" y1="258" x2="120" y2="280" stroke="#999" stroke-width="1.5" marker-end="url(#e3l--arrow)"/>
-  <text x="132" y="274" font-size="9.5" fill="#888">borderlines only</text>
+  <text x="132" y="274" font-size="9.5" fill="#888">three defined triggers — not a fallback</text>
 
   <!-- Layer 3 -->
   <rect x="40" y="280" width="680" height="66" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
   <text x="58" y="306" font-size="13" font-weight="600" fill="#55237d">Layer 3 — Human review</text>
-  <text x="58" y="328" font-size="10.5" fill="#444">Borderline scores, new input categories, periodic judge calibration</text>
-  <text x="702" y="306" text-anchor="end" font-size="10" fill="#55237d">Senior QA judgment</text>
+  <text x="58" y="328" font-size="10.5" fill="#444">Borderline scores, new input types no rule covers, judge–human agreement below threshold</text>
+  <text x="702" y="306" text-anchor="end" font-size="10" fill="#55237d">FQA judgment</text>
 </svg>

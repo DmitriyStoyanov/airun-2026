@@ -9,28 +9,28 @@
 
   <!-- TL: PROD/BA -->
   <rect x="20" y="56" width="210" height="96" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
-  <text x="32" y="78" font-size="12" font-weight="600" fill="#1d5f8a">PROD / BA · Module 200</text>
+  <text x="32" y="78" font-size="12" font-weight="600" fill="#1d5f8a">PROD / BA</text>
   <text x="32" y="98" font-size="10" fill="#333">Consumes value + ROI hypothesis</text>
   <text x="32" y="114" font-size="10" fill="#333">→ seeds acceptance &amp; eval criteria</text>
   <text x="32" y="138" font-size="10" fill="#c94a4a">Thin → ships the spec, not the outcome</text>
 
   <!-- TR: Design -->
   <rect x="530" y="56" width="210" height="96" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
-  <text x="542" y="78" font-size="12" font-weight="600" fill="#1d5f8a">Design · Module 300</text>
+  <text x="542" y="78" font-size="12" font-weight="600" fill="#1d5f8a">Design</text>
   <text x="542" y="98" font-size="10" fill="#333">Consumes target segment +</text>
   <text x="542" y="114" font-size="10" fill="#333">binding-gate verdict</text>
   <text x="542" y="138" font-size="10" fill="#c94a4a">Thin → usability gap found too late</text>
 
   <!-- BL: Architecture -->
   <rect x="20" y="300" width="210" height="96" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
-  <text x="32" y="322" font-size="12" font-weight="600" fill="#1d5f8a">Architecture · Module 400</text>
+  <text x="32" y="322" font-size="12" font-weight="600" fill="#1d5f8a">Architecture</text>
   <text x="32" y="342" font-size="10" fill="#333">Consumes commodity-vs-novel +</text>
   <text x="32" y="358" font-size="10" fill="#333">the no-AI baseline</text>
   <text x="32" y="382" font-size="10" fill="#c94a4a">Thin → no defence vs no-AI baseline</text>
 
   <!-- BR: Delivery -->
   <rect x="530" y="300" width="210" height="96" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
-  <text x="542" y="322" font-size="12" font-weight="600" fill="#1d5f8a">Delivery &amp; Mgmt · Module 1000</text>
+  <text x="542" y="322" font-size="12" font-weight="600" fill="#1d5f8a">Delivery &amp; Mgmt</text>
   <text x="542" y="342" font-size="10" fill="#333">Consumes Decision Memory +</text>
   <text x="542" y="358" font-size="10" fill="#333">the opportunity backlog</text>
   <text x="542" y="382" font-size="10" fill="#c94a4a">Thin → decisions on the loudest voice</text>

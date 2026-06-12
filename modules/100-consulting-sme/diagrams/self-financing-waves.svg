@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 270" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="880" height="270" fill="#fafafa" rx="8"/>
+  <text x="440" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The self-financing roadmap — each wave funds the next</text>
+
+  <!-- Wave 1 -->
+  <rect x="20" y="50" width="260" height="176" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="36" y="72" font-size="11" font-weight="600" fill="#1e6b2a">Wave 1 · self-funding foundation</text>
+  <text x="36" y="88" font-size="9" fill="#888">months 0–6</text>
+  <text x="36" y="116" font-size="9.5" fill="#333">▸ highest ROI, lowest integration complexity</text>
+  <text x="36" y="138" font-size="9.5" fill="#333">▸ builds 2–3 reusable foundational integrations</text>
+  <text x="36" y="160" font-size="9.5" fill="#333">▸ target payback ≤ 12 months</text>
+  <text x="36" y="182" font-size="9.5" fill="#333">▸ establishes governance, testing, monitoring</text>
+
+  <!-- Wave 2 -->
+  <rect x="310" y="50" width="260" height="176" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="326" y="72" font-size="11" font-weight="600" fill="#1d5f8a">Wave 2 · compounding</text>
+  <text x="326" y="88" font-size="9" fill="#888">months 6–12</text>
+  <text x="326" y="116" font-size="9.5" fill="#333">▸ inherits Wave 1 integrations &amp; platform assets</text>
+  <text x="326" y="138" font-size="9.5" fill="#333">▸ higher complexity, wider cross-system scope</text>
+  <text x="326" y="160" font-size="9.5" fill="#333">▸ lower marginal build cost from reuse</text>
+  <text x="326" y="182" font-size="9.5" fill="#333">▸ funded by Wave 1 savings + cost reduction</text>
+
+  <!-- Wave 3+ -->
+  <rect x="600" y="50" width="260" height="176" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="616" y="72" font-size="11" font-weight="600" fill="#55237d">Wave 3+ · AI-native operations</text>
+  <text x="616" y="88" font-size="9" fill="#888">ongoing</text>
+  <text x="616" y="116" font-size="9.5" fill="#333">▸ multi-agent workflows; agents coordinate</text>
+  <text x="616" y="138" font-size="9.5" fill="#333">▸ platform-level optimisation</text>
+  <text x="616" y="160" font-size="9.5" fill="#333">▸ model routing · cost management</text>
+
+  <text x="295" y="132" text-anchor="middle" font-size="9" fill="#888">funds</text>
+  <line x1="280" y1="138" x2="310" y2="138" stroke="#999" stroke-width="2" marker-end="url(#waves--arrow)"/>
+  <text x="585" y="132" text-anchor="middle" font-size="9" fill="#888">funds</text>
+  <line x1="570" y1="138" x2="600" y2="138" stroke="#999" stroke-width="2" marker-end="url(#waves--arrow)"/>
+
+  <text x="440" y="252" text-anchor="middle" font-size="10" fill="#888">The client never bets a large budget on a single outcome — early ROI pays for the next wave</text>
+
+  <defs>
+    <marker id="waves--arrow" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#999"/></marker>
+  </defs>
+</svg>

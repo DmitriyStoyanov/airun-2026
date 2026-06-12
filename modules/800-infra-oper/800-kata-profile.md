@@ -3,8 +3,8 @@ type: module-kata-profile
 module_id: 800
 title: Infrastructure & Operations kata profile
 created: 2026-06-01
-last_reviewed: 2026-06-01
-status: draft
+last_reviewed: 2026-06-11
+status: review
 source_files: [800-wide-katas.md, 800-deep-katas.md, 800-final-kata.md]
 ---
 

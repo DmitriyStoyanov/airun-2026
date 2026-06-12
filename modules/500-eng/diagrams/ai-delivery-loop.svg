@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 200" font-family="system-ui,sans-serif" font-size="12">
+  <defs>
+    <marker id="ai-delivery-loop--arrow" viewBox="0 0 8 6" refX="8" refY="3"
+            markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+  <rect width="880" height="200" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="440" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The L3 AI-assisted delivery loop — the workflow as a system, not a tool</text>
+
+  <!-- Stage 1 -->
+  <rect x="26" y="62" width="128" height="60" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="90" y="86" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Layered context</text>
+  <text x="90" y="102" text-anchor="middle" font-size="9" fill="#555">hot · warm · cold</text>
+  <text x="90" y="115" text-anchor="middle" font-size="8.5" fill="#888">5.1</text>
+
+  <!-- Stage 2 -->
+  <rect x="166" y="62" width="128" height="60" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="230" y="86" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Spec / delta</text>
+  <text x="230" y="102" text-anchor="middle" font-size="9" fill="#555">the contract</text>
+  <text x="230" y="115" text-anchor="middle" font-size="8.5" fill="#888">5.3 · 5.5</text>
+
+  <!-- Stage 3 -->
+  <rect x="306" y="62" width="128" height="60" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="370" y="86" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Implement</text>
+  <text x="370" y="102" text-anchor="middle" font-size="9" fill="#555">supervised / async</text>
+  <text x="370" y="115" text-anchor="middle" font-size="8.5" fill="#888">5.10</text>
+
+  <!-- Stage 4 -->
+  <rect x="446" y="62" width="128" height="60" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="510" y="86" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Independent tests</text>
+  <text x="510" y="102" text-anchor="middle" font-size="9" fill="#555">separate context</text>
+  <text x="510" y="115" text-anchor="middle" font-size="8.5" fill="#888">5.6</text>
+
+  <!-- Stage 5 -->
+  <rect x="586" y="62" width="128" height="60" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="650" y="86" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Review</text>
+  <text x="650" y="102" text-anchor="middle" font-size="9" fill="#555">7 lenses + adversarial</text>
+  <text x="650" y="115" text-anchor="middle" font-size="8.5" fill="#888">5.4</text>
+
+  <!-- Stage 6 -->
+  <rect x="726" y="62" width="128" height="60" rx="4" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.5"/>
+  <text x="790" y="86" text-anchor="middle" font-size="11" font-weight="600" fill="#1e6b2a">Evidence</text>
+  <text x="790" y="102" text-anchor="middle" font-size="9" fill="#555">PR provenance</text>
+  <text x="790" y="115" text-anchor="middle" font-size="8.5" fill="#888">5.10</text>
+
+  <!-- Forward arrows -->
+  <line x1="154" y1="92" x2="166" y2="92" stroke="#999" stroke-width="1.5" marker-end="url(#ai-delivery-loop--arrow)"/>
+  <line x1="294" y1="92" x2="306" y2="92" stroke="#999" stroke-width="1.5" marker-end="url(#ai-delivery-loop--arrow)"/>
+  <line x1="434" y1="92" x2="446" y2="92" stroke="#999" stroke-width="1.5" marker-end="url(#ai-delivery-loop--arrow)"/>
+  <line x1="574" y1="92" x2="586" y2="92" stroke="#999" stroke-width="1.5" marker-end="url(#ai-delivery-loop--arrow)"/>
+  <line x1="714" y1="92" x2="726" y2="92" stroke="#999" stroke-width="1.5" marker-end="url(#ai-delivery-loop--arrow)"/>
+
+  <!-- Return arrow: evidence loops back to context -->
+  <path d="M790,124 L790,150 L90,150 L90,124" fill="none" stroke="#999" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ai-delivery-loop--arrow)"/>
+
+  <!-- Loop label -->
+  <text x="440" y="146" text-anchor="middle" font-size="10" fill="#666">a merged change updates the context — the loop closes (5.1 drift-coupling)</text>
+
+  <!-- Footer -->
+  <text x="440" y="180" text-anchor="middle" font-size="11" fill="#888">Every stage exists because something breaks when its discipline is absent — and the evidence is the deliverable, not the code alone.</text>
+</svg>

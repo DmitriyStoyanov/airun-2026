@@ -71,7 +71,9 @@ The concepts a non-specialist needs to cover a design gap with AI, defined in th
 
 ##### Block 1 — Jobs-To-Be-Done (JTBD)
 
-Users want outcomes, not features. Format: **"When [situation], I want [motivation], so I can [outcome]."** A feature list without a JTBD builds the wrong thing faster. **Watch:** "I want a fast app" is a solution, not a job — the outcome clause must name a real-world result, not a UI property.
+Users want outcomes, not features. Format: **"When {condition_of_case}[context], As a {type_of_user}[who], I want {goal_or_action}[what], so that {benefit_i_gain}[why]."** A feature list without a JTBD builds the wrong thing faster. **Watch:** "I want a fast app" is a solution, not a job — the outcome clause must name a real-world result, not a UI property.
+
+![JTBD — the real job a user hires the product to do](diagrams/jtbd_forces_of_progress_v2.svg)
 
 ##### Block 2 — Journey map
 
@@ -121,10 +123,11 @@ Before the tables, four things to keep in mind:
 
 - **L3 here = AI accelerating the design *process*.** It speeds the designer's work; it isn't necessarily part of the product. (When AI ships *inside* the product, that's the trust / [human-in-the-loop](../000-glossary.md#human-in-the-loop-hitl) surface the Deep path covers.)
 - **AI moves augment the full design craft, they don't replace it.** User research, interaction, visual, content and service design, accessibility, and design systems remain the foundation. The tables show only the AI-accelerated slice.
-- **Phases 1–5 are taught at L3 (discovery → handoff). Phases 6–7 are recognition-only** — you should spot the work, not perform it. The Wide kata series ([§3.1](300-wide-katas.md)) practises the full discovery→delivery arc; these tables show where the AI-specific moves slot in.
+- **The eight phases fall in two bands — *defining the strategic direction* (Frame → Prioritise & Plan) and *delivering at speed & scale* (Design → Operate & Optimise). Phases 1–6 are taught at L3 (discovery → handoff); Phases 7–8 are recognition-only** — you should spot the work, not perform it. The Wide kata series ([§3.1](300-wide-katas.md)) practises the full discovery→delivery arc; these tables show where the AI-specific moves slot in.
 - **Maturity levels.** L1 = before bootcamp; L3 = after. In between, **L2 → L3 is the key shift:** at L2, *AI drafts and the human polishes* (shared prompt templates, AI-generated first drafts). At L3, *AI proposes and the human approves* (an agent opens the artefact as a pull request with automated checks; the designer reviews the reasoning and merges). Every phase runs this same shift.
 
-![The seven delivery phases — 1–5 taught at L3, 6–7 recognition-only](diagrams/delivery-phases-timeline.svg)
+
+![Delivery phases on two bands — strategic direction then delivery at speed — with taught-vs-recognition shading and the AI layer the designer adds at each phase](diagrams/delivery-phases-timeline.svg)
 
 ###### The eleven AI moves
 
@@ -135,18 +138,18 @@ AI-specific moves a designer adds on top of core craft. Each is defined once her
 | **AI Prompt Engineering** | Write structured, reusable prompts (fixed slots for role, context, style, constraints) so any teammate gets a similar-quality result. | All phases |
 | **Prompt Library Governance** | Keep proven prompts in one versioned library so new joiners start from what works. | All phases |
 | **AI Feasibility Assessment** | Run the two-branch gate — *can* the team use AI, *should* AI be in the product — to a Yes / Conditional / No verdict. | FRAME |
-| **Synthetic Persona Testing** | Prompt an AI to role-play a user segment and walk your prototype, catching obvious friction in ~30 min. A filter before real users, never a replacement. | INVESTIGATE (reused in ENVISION) |
-| **AI Service Blueprinting** | Draft a four-lane blueprint (user actions / frontstage / backstage / support) from a one-paragraph description, then audit it. | INVESTIGATE (reused in ENVISION) |
-| **AI-Generated Assets** | Generate icons, illustrations, mood-boards, placeholder copy — and audit each for brand fit, accessibility, and IP risk before it enters a file. | ENVISION (reused at LAUNCH) |
-| **AI-Generated UI Design** | Generate whole screens/flows in Figma Make or Lovable ("Day 1" greenfield), then audit against the real design system. | ENVISION (reused in DESIGN & DEVELOP) |
-| **AI UX Evaluation Methods** | Run AI-assisted heuristic reviews and usability analysis (incl. synthetic-user passes) in days, not weeks, then audit the findings. | ANALYZE & DEFINE (reused in OPERATE) |
-| **AI User Stories & Acceptance Criteria** | Add the six AI-specific AC clauses — confidence, refusal/fallback, latency, disclosure, feedback, negative — each testable. | ANALYZE & DEFINE (reused in DESIGN & DEVELOP) |
-| **Agent-Ready Handoff** | Hand off a machine-readable CONTEXT.md + SPEC.md + tokens an agent builds from without follow-up — not a Figma link. | DESIGN & DEVELOP |
-| **Agent-Driven Design** | Direct an agent against your Figma library and Storybook to produce production-connected code ("Day 2"). | DESIGN & DEVELOP |
+| **Synthetic Persona Testing** | Prompt an AI to role-play a user segment and walk your prototype, catching obvious friction in ~30 min. A filter before real users, never a replacement. | INVESTIGATE (reused in DEFINE & VALIDATE) |
+| **AI Service Blueprinting** | Draft a four-lane blueprint (user actions / frontstage / backstage / support) from a one-paragraph description, then audit it. | INVESTIGATE (reused in DEFINE & VALIDATE) |
+| **AI-Generated Assets** | Generate icons, illustrations, mood-boards, placeholder copy — and audit each for brand fit, accessibility, and IP risk before it enters a file. | DEFINE & VALIDATE (reused at LAUNCH) |
+| **AI-Generated UI Design** | Generate whole screens/flows in Figma Make or Lovable ("Day 1" greenfield), then audit against the real design system. | DEFINE & VALIDATE (reused in DESIGN) |
+| **AI UX Evaluation Methods** | Run AI-assisted heuristic reviews and usability analysis (incl. synthetic-user passes) in days, not weeks, then audit the findings. | PRIORITISE & PLAN (reused in OPERATE) |
+| **AI User Stories & Acceptance Criteria** | Add the six AI-specific AC clauses — confidence, refusal/fallback, latency, disclosure, feedback, negative — each testable. | PRIORITISE & PLAN (reused in DESIGN) |
+| **Agent-Ready Handoff** | Hand off a machine-readable CONTEXT.md + SPEC.md + tokens an agent builds from without follow-up — not a Figma link. | DESIGN |
+| **Agent-Driven Design** | Direct an agent against your Figma library and Storybook to produce production-connected code ("Day 2"). | DEVELOP |
 
-The biggest shift across the arc is **Day 1 → Day 2**: [Day 1](../000-glossary.md#day-1-design) is fast greenfield generation (Figma Make / Lovable / v0); [Day 2](../000-glossary.md#day-2-design) is the production-connected loop where an agent composes from the real design system. Phases 6–7 mostly reuse earlier moves.
+The biggest shift across the arc is **Day 1 → Day 2**: [Day 1](../000-glossary.md#day-1-design) is fast greenfield generation (Figma Make / Lovable / v0); [Day 2](../000-glossary.md#day-2-design) is the production-connected loop where an agent composes from the real design system. Phases 7–8 mostly reuse earlier moves.
 
-**Directional speed-up by phase** (only if the audit step is enforced — skip it and the gains return as rework): FRAME ≈ 50% · INVESTIGATE ≈ 60% · ENVISION ≈ 70% (highest, but Day-1 output audits slowly) · ANALYZE & DEFINE ≈ 50% · DESIGN & DEVELOP ≈ 60% · LAUNCH & SCALE ≈ 40% · OPERATE & OPTIMISE ≈ 60%. Use these to sanity-check effort, not as a contract.
+**Directional speed-up by phase** (only if the audit step is enforced — skip it and the gains return as rework): FRAME ≈ 50% · INVESTIGATE ≈ 60% · DEFINE & VALIDATE ≈ 70% (highest, but Day-1 output audits slowly) · PRIORITISE & PLAN ≈ 50% · DESIGN ≈ 60% · DEVELOP ≈ 60% · LAUNCH & SCALE ≈ 40% · OPERATE & OPTIMISE ≈ 60%. Use these to sanity-check effort, not as a contract.
 
 ![Directional AI speed-up by delivery phase — only if the audit step is enforced](diagrams/phase-speedup-bars.svg)
 
@@ -178,9 +181,9 @@ The biggest shift across the arc is **Day 1 → Day 2**: [Day 1](../000-glossary
 | **Synthetic Persona Testing** | Proto-personas from the designer's hypotheses; thin and quickly outdated. | Detailed personas from large datasets; used to validate decisions and surface non-obvious insights; kept current automatically. |
 | **AI Service Blueprinting** | Blueprint built manually or missing. | Generated by prompt and kept current as functionality changes, accounting for connections and consequences. |
 
-###### Phase 3 — ENVISION (concept & prototype)
+###### Phase 3 — DEFINE & VALIDATE (concept & validation)
 
-**Goal:** envision the future experience and support strategy; validate via prototypes, testing, iteration.
+**Goal:** envision the future experience and support strategy; validate it via prototypes, testing, and iteration.
 
 **Designer does:** envision workshop (playback + prioritisation of needs) · co-creation / ideation workshop · wireframes for key journeys · clickable prototypes · UX / usability testing.
 
@@ -189,33 +192,42 @@ The biggest shift across the arc is **Day 1 → Day 2**: [Day 1](../000-glossary
 | **AI-Generated Assets** | Generates assets ad-hoc; ships the first acceptable output unaudited. | Generates *and* audits for brand fit, accessibility, IP risk; catches sub-par output before production. |
 | **AI-Generated UI Design** | Not used, or used ad-hoc without a system. | Generates full screens in Figma Make / Builder.io / Lovable (Day 1 / greenfield) and checks compliance. |
 
-> **Carryover from Phase 2:** Synthetic Persona Testing pre-validates generated variants without a recruitment cycle; AI Service Blueprinting is taken to a full blueprint including the AI swim-lane.
+> **Carryover from Phase 2:** Synthetic Persona Testing pre-validates generated variants without a recruitment cycle; AI Service Blueprinting is taken to a full, kept-current blueprint. (The AI-as-participant swim-lane is Scenario B — Practitioner scope.)
 
-###### Phase 4 — ANALYZE & DEFINE (synthesis)
+###### Phase 4 — PRIORITISE & PLAN (synthesis & planning)
 
-**Goal:** crystallise the target vision; build the case for change; deliver the final report.
+**Goal:** crystallise the target vision; prioritise by impact; build the case for change; deliver the final report.
 
-**Designer does:** further design iterations from testing insights · packaged wrap-up (final report with journey, findings, plan).
+**Designer does:** further design iterations from testing insights · prioritisation (impact × effort) · packaged wrap-up (final report with journey, findings, plan).
 
 | AI move | L1 — before | L3 — after |
 | --- | --- | --- |
 | **AI UX Evaluation Methods** | Manual heuristic eval; analysis takes days; new screens need recruiting. | AI-assisted heuristic scoring, automated usability analysis, eval on AI-generated UI with synthetic users — no recruitment cycle. |
 | **AI User Stories & Acceptance Criteria** | Designer doesn't write AC; requirements passed verbally or via Figma. | Designer adds design-specific AC — component names, states, token references, visual gates — in a format an AI coding agent (Cursor / Claude Code) can interpret and validate. |
 
-###### Phase 5 — DESIGN & DEVELOP (detailed design & handoff)
+###### Phase 5 — DESIGN (detailed design)
 
-**Goal:** turn the plan into a working product; detailed design → functional elements → testing.
+**Goal:** turn the validated concept into detailed, buildable design and the agent-ready spec.
 
-**Designer does:** detailed and micro-interaction design · component variants and design-system extension · accessibility audit · design QA (built-vs-spec) · NFR negotiation with architecture · build support · handoff annotation.
+**Designer does:** detailed and micro-interaction design · component variants and design-system extension · accessibility audit · handoff annotation.
 
 | AI move | L1 — before | L3 — after |
 | --- | --- | --- |
 | **Agent-Ready Handoff** | Figma file + verbal explanation; dev spends hours interpreting. | SPEC.md + CONTEXT.md + tokens; the agent consumes them without follow-up. |
+
+###### Phase 6 — DEVELOP (build & handoff)
+
+**Goal:** turn the spec into a working product; build support → functional elements → testing.
+
+**Designer does:** design QA (built-vs-spec) · NFR negotiation with architecture · build support.
+
+| AI move | L1 — before | L3 — after |
+| --- | --- | --- |
 | **Agent-Driven Design** | Designs only in Figma; no link to the codebase. | Connects an agent / Claude Code to the Figma library (via MCP) and Storybook; iterates via CLI/IDE — the Day-2 production-connected loop. |
 
 > **Carryover:** Day-1 greenfield UI (Phase 3) bridges into the Day-2 loop — the designer hands the bridgeable parts in instead of starting over. User stories & AC (Phase 4) travel into the handoff with SPEC.md.
 
-###### Phase 6 — LAUNCH & SCALE (go-to-market) — *recognition only*
+###### Phase 7 — LAUNCH & SCALE (go-to-market) — *recognition only*
 
 **Goal:** market introduction · user acquisition · scaling to a wider audience.
 
@@ -223,7 +235,7 @@ The biggest shift across the arc is **Day 1 → Day 2**: [Day 1](../000-glossary
 
 **In scope:** AI-Generated Assets for launch variants / localisation, AI Prompt Engineering for copy. Deeper work (A/B variant generation, launch-comms automation) is out of L3 scope.
 
-###### Phase 7 — OPERATE & OPTIMISE (post-launch) — *recognition only*
+###### Phase 8 — OPERATE & OPTIMISE (post-launch) — *recognition only*
 
 **Goal:** smooth operation · continuous improvement from feedback and performance data.
 
@@ -303,7 +315,7 @@ Failure modes you'll meet covering this role or working alongside a designer. Ea
 
 After this section you can:
 
-- **Name** the seven delivery phases and say which consume designer effort and which don't.
+- **Name** the eight delivery phases and say which consume designer effort and which don't.
 - **Identify** which standard designer activities AI accelerates and which stay manual or human-owned.
 - **Spot** at least three design anti-patterns from your seat — e.g. a Figma-only handoff, hallucinated component names, an AI feature with no error states.
 - **Brief** a designer with what they need before work starts: business goal + metric, regulatory frame, brand boundaries, data availability.

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 376" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="800" height="376" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="400" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Deep Theory recap — the specialist takeaways</text>
+
+  <!-- Mental-model band (meta / purple) -->
+  <rect x="20" y="40" width="760" height="46" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="400" y="61" text-anchor="middle" font-size="12.5" font-weight="600" fill="#55237d">The spec is the human–agent contract — a bad one produces fast garbage.</text>
+  <text x="400" y="78" text-anchor="middle" font-size="12.5" font-weight="600" fill="#55237d">At L3: make "working" measurable, and gate the release on the eval.</text>
+
+  <!-- Chip 1 -->
+  <rect x="20" y="96" width="760" height="30" fill="#fff" stroke="#ddd" rx="4"/>
+  <circle cx="44" cy="111" r="11" fill="#5b9ec9"/>
+  <text x="44" y="115" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">1</text>
+  <text x="66" y="115" font-size="10.5" fill="#333">A bad spec produces fast garbage — AI amplifies clarity and ambiguity alike</text>
+
+  <!-- Chip 2 -->
+  <rect x="20" y="132" width="760" height="30" fill="#fff" stroke="#ddd" rx="4"/>
+  <circle cx="44" cy="147" r="11" fill="#5b9ec9"/>
+  <text x="44" y="151" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">2</text>
+  <text x="66" y="151" font-size="10.5" fill="#333">Spec quality compounds downstream — ambiguity propagates through design, implementation, and tests</text>
+
+  <!-- Chip 3 -->
+  <rect x="20" y="168" width="760" height="30" fill="#fff" stroke="#ddd" rx="4"/>
+  <circle cx="44" cy="183" r="11" fill="#5b9ec9"/>
+  <text x="44" y="187" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">3</text>
+  <text x="66" y="187" font-size="10.5" fill="#333">Evaluator-driven requirement definition is the L3 hinge — define the eval before the feature, not after</text>
+
+  <!-- Chip 4 -->
+  <rect x="20" y="204" width="760" height="30" fill="#fff" stroke="#ddd" rx="4"/>
+  <circle cx="44" cy="219" r="11" fill="#5b9ec9"/>
+  <text x="44" y="223" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">4</text>
+  <text x="66" y="223" font-size="10.5" fill="#333">Decision Memory is how a team's reasoning compounds across quarters instead of evaporating</text>
+
+  <!-- Chip 5 -->
+  <rect x="20" y="240" width="760" height="30" fill="#fff" stroke="#ddd" rx="4"/>
+  <circle cx="44" cy="255" r="11" fill="#5b9ec9"/>
+  <text x="44" y="259" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">5</text>
+  <text x="66" y="259" font-size="10.5" fill="#333">Spec libraries are to PROD/BA what rule files are to engineers — they turn individual skill into team capability</text>
+
+  <!-- Chip 6 -->
+  <rect x="20" y="276" width="760" height="30" fill="#fff" stroke="#ddd" rx="4"/>
+  <circle cx="44" cy="291" r="11" fill="#5b9ec9"/>
+  <text x="44" y="295" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">6</text>
+  <text x="66" y="295" font-size="10.5" fill="#333">Reverse-engineering legacy code into requirements is one of the highest-ROI L3 workflows most teams overlook</text>
+
+  <!-- Chip 7 -->
+  <rect x="20" y="312" width="760" height="30" fill="#fff" stroke="#ddd" rx="4"/>
+  <circle cx="44" cy="327" r="11" fill="#5b9ec9"/>
+  <text x="44" y="331" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">7</text>
+  <text x="66" y="331" font-size="10.5" fill="#333">The Expert move: from doing PROD/BA work well to designing the system that does it</text>
+
+  <!-- Footer -->
+  <text x="400" y="362" text-anchor="middle" font-size="10" fill="#888">Product Management &amp; BA · Deep Theory synthesis</text>
+</svg>

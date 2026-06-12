@@ -1,0 +1,47 @@
+<svg viewBox="0 0 820 360" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="820" height="360" fill="#f8f9fa" rx="10"/>
+
+  <rect x="0" y="0" width="820" height="46" rx="10" fill="#1a1a2e"/>
+  <rect x="0" y="34" width="820" height="12" fill="#1a1a2e"/>
+  <text x="410" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" letter-spacing="0.3">Responsible AI — Four Dimensions</text>
+
+  <!-- framing band -->
+  <rect x="24" y="58" width="772" height="44" rx="6" fill="#f0f0f0" stroke="#ccc"/>
+  <line x1="410" y1="64" x2="410" y2="96" stroke="#ccc" stroke-width="1"/>
+  <text x="40" y="78" font-size="9" font-weight="700" fill="#555">SECURITY</text>
+  <text x="40" y="93" font-size="10" fill="#555">what attackers do to your system</text>
+  <text x="426" y="78" font-size="9" font-weight="700" fill="#55237d">RESPONSIBLE AI</text>
+  <text x="426" y="93" font-size="10" fill="#55237d">what your system does to the world</text>
+
+  <!-- Fairness -->
+  <rect x="24" y="118" width="368" height="108" rx="6" fill="#eef3f8" stroke="#9cc4e0"/>
+  <rect x="24" y="118" width="368" height="26" rx="6" fill="#2980b9"/>
+  <text x="38" y="136" font-size="11" font-weight="600" fill="#fff">Fairness</text>
+  <text x="38" y="164" font-size="10" fill="#333">Does the output treat all groups consistently?</text>
+  <text x="38" y="180" font-size="10" fill="#333">Differential treatment in recruitment, credit, and</text>
+  <text x="38" y="196" font-size="10" fill="#333">healthcare carries legal consequences.</text>
+
+  <!-- Transparency -->
+  <rect x="420" y="118" width="368" height="108" rx="6" fill="#eaf5ec" stroke="#9ccaa6"/>
+  <rect x="420" y="118" width="368" height="26" rx="6" fill="#4a9e58"/>
+  <text x="434" y="136" font-size="11" font-weight="600" fill="#fff">Transparency</text>
+  <text x="434" y="164" font-size="10" fill="#333">Can users tell they are interacting with AI?</text>
+  <text x="434" y="180" font-size="10" fill="#333">Can an auditor trace a decision back to the</text>
+  <text x="434" y="196" font-size="10" fill="#333">model's reasoning?</text>
+
+  <!-- Accountability -->
+  <rect x="24" y="242" width="368" height="108" rx="6" fill="#f7efe4" stroke="#d9b48a"/>
+  <rect x="24" y="242" width="368" height="26" rx="6" fill="#c9956a"/>
+  <text x="38" y="260" font-size="11" font-weight="600" fill="#fff">Accountability</text>
+  <text x="38" y="288" font-size="10" fill="#333">When AI causes harm, who is responsible? The</text>
+  <text x="38" y="304" font-size="10" fill="#333">EU AI Act assigns deployers their own obligations</text>
+  <text x="38" y="320" font-size="10" fill="#333">— you cannot shift accountability onto the</text>
+  <text x="38" y="336" font-size="10" fill="#333">model provider.</text>
+
+  <!-- Privacy -->
+  <rect x="420" y="242" width="368" height="108" rx="6" fill="#f0e8f7" stroke="#bfa0d8"/>
+  <rect x="420" y="242" width="368" height="26" rx="6" fill="#8b5db8"/>
+  <text x="434" y="260" font-size="11" font-weight="600" fill="#fff">Privacy</text>
+  <text x="434" y="288" font-size="10" fill="#333">Is personal data processed only for the declared</text>
+  <text x="434" y="304" font-size="10" fill="#333">purpose, for the minimum necessary duration?</text>
+</svg>

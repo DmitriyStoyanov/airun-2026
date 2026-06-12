@@ -3,7 +3,7 @@ type: module-kata-profile
 module_id: 1000
 title: Delivery & Project Management kata profile
 created: 2026-06-01
-last_reviewed: 2026-06-01
+last_reviewed: 2026-06-11
 status: review
 source_files: [1000-wide-katas.md, 1000-deep-katas.md, 1000-final-kata.md]
 ---
@@ -24,7 +24,7 @@ source_files: [1000-wide-katas.md, 1000-deep-katas.md, 1000-final-kata.md]
 | Property | Wide profile | Deep profile |
 |---|---|---|
 | Real trigger | Presales needs a proposal that a delivery lead can defend. | Delivery lead must shift team practices from ad hoc AI use to AI-native operating model. |
-| Bounded AI move | Generate, qualify, draft, vary, estimate, plan, or assemble one proposal artefact. | Score, design, govern, gate, instrument, organize, or package one adoption artefact. |
+| Bounded AI move | Generate, qualify, draft, vary, estimate, plan, or assemble one proposal artefact. | Score, design, govern, gate, instrument, organise, or package one adoption artefact. |
 | Kept artefact | Proposal pack with AI-native delivery section. | 90-day adoption plan. |
 | Verification move | Fresh-session proposal review and risk / assumptions pass. | Gate-enforcement review and telemetry validation. |
 | Fallback | Sample files under `artefacts/1000-*/_fallbacks/`. | Sample files under `artefacts/1000-*/_fallbacks/`. |

@@ -1,0 +1,62 @@
+<svg viewBox="0 0 960 360" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="960" height="360" fill="#f8f9fa" rx="10"/>
+  <defs>
+    <marker id="evalci--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+    <marker id="evalci--arrowG" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#4a9e58"/>
+    </marker>
+    <marker id="evalci--arrowR" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#c94a4a"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="46" rx="10" fill="#1a1a2e"/>
+  <rect x="0" y="34" width="960" height="12" fill="#1a1a2e"/>
+  <text x="480" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" letter-spacing="0.3">Security Eval Pipeline in CI</text>
+  <text x="480" y="64" text-anchor="middle" font-size="10" fill="#666">Runs on every PR touching model config, system prompts, guardrail prompts, or tool definitions</text>
+
+  <rect x="20" y="152" width="92" height="40" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="66" y="176" text-anchor="middle" font-size="10" fill="#1d5f8a">Code change</text>
+
+  <rect x="128" y="152" width="68" height="40" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="162" y="176" text-anchor="middle" font-size="10.5" fill="#1d5f8a">Build</text>
+
+  <rect x="212" y="152" width="148" height="40" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="286" y="168" text-anchor="middle" font-size="10.5" fill="#1d5f8a">Policy check</text>
+  <text x="286" y="182" text-anchor="middle" font-size="9" fill="#555">OPA / config validation</text>
+
+  <rect x="376" y="152" width="148" height="40" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="450" y="168" text-anchor="middle" font-size="10.5" fill="#1d5f8a">Eval suite</text>
+  <text x="450" y="182" text-anchor="middle" font-size="9" fill="#555">adversarial test cases</text>
+
+  <rect x="540" y="152" width="120" height="40" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="600" y="168" text-anchor="middle" font-size="10.5" fill="#1d5f8a">Score</text>
+  <text x="600" y="182" text-anchor="middle" font-size="10.5" fill="#1d5f8a">aggregation</text>
+
+  <path d="M724,138 L758,172 L724,206 L690,172 Z" fill="#fff3d6" stroke="#d4a017" stroke-width="1.5"/>
+  <text x="724" y="169" text-anchor="middle" font-size="9" fill="#7a5c00">Pass /</text>
+  <text x="724" y="181" text-anchor="middle" font-size="9" fill="#7a5c00">Fail gate</text>
+
+  <rect x="782" y="96" width="96" height="40" rx="4" fill="#d4edd8" stroke="#4a9e58"/>
+  <text x="830" y="120" text-anchor="middle" font-size="11" font-weight="600" fill="#1e6b2a">Deploy</text>
+
+  <rect x="782" y="204" width="156" height="40" rx="4" fill="#fde8e8" stroke="#c94a4a"/>
+  <text x="860" y="220" text-anchor="middle" font-size="10.5" fill="#8a1d1d">Block + notify</text>
+  <text x="860" y="234" text-anchor="middle" font-size="10.5" fill="#8a1d1d">Security</text>
+
+  <line x1="112" y1="172" x2="126" y2="172" stroke="#999" stroke-width="1.5" marker-end="url(#evalci--arrow)"/>
+  <line x1="196" y1="172" x2="210" y2="172" stroke="#999" stroke-width="1.5" marker-end="url(#evalci--arrow)"/>
+  <line x1="360" y1="172" x2="374" y2="172" stroke="#999" stroke-width="1.5" marker-end="url(#evalci--arrow)"/>
+  <line x1="524" y1="172" x2="538" y2="172" stroke="#999" stroke-width="1.5" marker-end="url(#evalci--arrow)"/>
+  <line x1="660" y1="172" x2="688" y2="172" stroke="#999" stroke-width="1.5" marker-end="url(#evalci--arrow)"/>
+  <line x1="758" y1="172" x2="782" y2="118" stroke="#4a9e58" stroke-width="1.5" marker-end="url(#evalci--arrowG)"/>
+  <line x1="758" y1="172" x2="782" y2="224" stroke="#c94a4a" stroke-width="1.5" marker-end="url(#evalci--arrowR)"/>
+  <text x="768" y="138" font-size="9" font-weight="600" fill="#1e6b2a">pass</text>
+  <text x="768" y="212" font-size="9" font-weight="600" fill="#8a1d1d">fail</text>
+
+  <rect x="420" y="296" width="420" height="46" rx="6" fill="#fdf2f2" stroke="#c94a4a" stroke-dasharray="4,3"/>
+  <text x="436" y="315" font-size="9.5" fill="#8a1d1d"><tspan font-weight="700">Fail closed</tspan> — if the eval pipeline itself errors (model API down or</text>
+  <text x="436" y="331" font-size="9.5" fill="#8a1d1d">infra error), the deploy is blocked by default, never passed through.</text>
+</svg>

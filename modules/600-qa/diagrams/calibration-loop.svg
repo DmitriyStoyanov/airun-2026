@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 290" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="880" height="290" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="cal--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+
+  <text x="440" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The judge calibration loop — keeping the LLM-as-judge honest</text>
+
+  <!-- cadence pill -->
+  <rect x="290" y="38" width="300" height="20" fill="#ede0f5" stroke="#8b5db8" rx="10"/>
+  <text x="440" y="52" text-anchor="middle" font-size="10" fill="#55237d">Weekly (high-risk) · Monthly (low-risk)</text>
+
+  <!-- row A: the periodic check -->
+  <rect x="50" y="76" width="240" height="52" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="62" y="98" font-size="10.5" font-weight="600" fill="#1d5f8a">1 · Sample 30 outputs</text>
+  <text x="62" y="114" font-size="9.5" fill="#444">the judge has scored</text>
+
+  <rect x="320" y="76" width="240" height="52" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="332" y="98" font-size="10.5" font-weight="600" fill="#1d5f8a">2 · A human re-scores</text>
+  <text x="332" y="114" font-size="9.5" fill="#444">by hand, against the same rubric</text>
+
+  <rect x="590" y="76" width="240" height="52" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="602" y="98" font-size="10.5" font-weight="600" fill="#1d5f8a">3 · Agreement per rule</text>
+  <text x="602" y="114" font-size="9.5" fill="#444">healthy ≥ 85%</text>
+
+  <line x1="290" y1="102" x2="320" y2="102" stroke="#999" stroke-width="1.5" marker-end="url(#cal--arrow)"/>
+  <line x1="560" y1="102" x2="590" y2="102" stroke="#999" stroke-width="1.5" marker-end="url(#cal--arrow)"/>
+
+  <!-- down branch (the fix path) -->
+  <line x1="710" y1="128" x2="710" y2="176" stroke="#999" stroke-width="1.5" marker-end="url(#cal--arrow)"/>
+  <text x="722" y="148" font-size="9" fill="#7a4a1e">agreement &lt; 85%, or</text>
+  <text x="722" y="160" font-size="9" fill="#7a4a1e">falling &gt; 5pp / 2 cals</text>
+
+  <!-- row B: the rewrite path (right to left) -->
+  <rect x="590" y="176" width="240" height="52" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="602" y="198" font-size="10.5" font-weight="600" fill="#7a4a1e">4 · Rewrite the</text>
+  <text x="602" y="214" font-size="9.5" fill="#444">judge prompt</text>
+
+  <rect x="320" y="176" width="240" height="52" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="332" y="198" font-size="10.5" font-weight="600" fill="#7a4a1e">5 · Recalibrate</text>
+  <text x="332" y="214" font-size="9.5" fill="#444">against the same set</text>
+
+  <rect x="50" y="176" width="240" height="52" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="62" y="198" font-size="10.5" font-weight="600" fill="#7a4a1e">6 · Ship the judge back</text>
+  <text x="62" y="214" font-size="9.5" fill="#444">to production</text>
+
+  <line x1="590" y1="202" x2="560" y2="202" stroke="#999" stroke-width="1.5" marker-end="url(#cal--arrow)"/>
+  <line x1="320" y1="202" x2="290" y2="202" stroke="#999" stroke-width="1.5" marker-end="url(#cal--arrow)"/>
+
+  <!-- up feedback -->
+  <line x1="170" y1="176" x2="170" y2="130" stroke="#999" stroke-width="1.5" marker-end="url(#cal--arrow)"/>
+  <text x="180" y="156" font-size="9" fill="#555">next period</text>
+
+  <text x="440" y="256" text-anchor="middle" font-size="10" fill="#1e6b2a">≥ 85% on every rule → healthy; the rewrite path runs only on a drift.</text>
+  <text x="440" y="272" text-anchor="middle" font-size="10" fill="#888">The calibration set always includes ≥ 1 known-bad output per rule — the lower anchor.</text>
+</svg>

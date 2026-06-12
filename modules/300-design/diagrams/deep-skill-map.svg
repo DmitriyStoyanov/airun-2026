@@ -13,12 +13,12 @@
   <rect x="238" y="42" width="204" height="48" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
   <text x="340" y="60" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">ADVANCED</text>
   <text x="340" y="76" text-anchor="middle" font-size="9" fill="#1d5f8a">generate · evaluate · AI-AC</text>
-  <text x="340" y="87" text-anchor="middle" font-size="9" fill="#1d5f8a">INVESTIGATE → DEFINE</text>
+  <text x="340" y="87" text-anchor="middle" font-size="9" fill="#1d5f8a">INVESTIGATE → PRIORITISE &amp; PLAN</text>
 
   <rect x="460" y="42" width="204" height="48" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
   <text x="562" y="60" text-anchor="middle" font-size="12" font-weight="600" fill="#7a4a1e">EXPERT</text>
   <text x="562" y="76" text-anchor="middle" font-size="9" fill="#7a4a1e">handoff · pipeline · trust</text>
-  <text x="562" y="87" text-anchor="middle" font-size="9" fill="#7a4a1e">DESIGN &amp; DEVELOP</text>
+  <text x="562" y="87" text-anchor="middle" font-size="9" fill="#7a4a1e">DESIGN → DEVELOP</text>
 
   <!-- Progression arrows -->
   <line x1="220" y1="66" x2="238" y2="66" stroke="#5b9ec9" stroke-width="1.5" marker-end="url(#arrowBlue)"/>

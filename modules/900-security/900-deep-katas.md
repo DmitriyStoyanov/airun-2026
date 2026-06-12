@@ -4,7 +4,7 @@ series_id: 9.D
 module_id: 900
 title: Deep kata series — build the governance pack that gates a Tier 3 AI system, then hunt its vulnerabilities with an agent
 created: 2026-05-29
-last_reviewed: 2026-06-01
+last_reviewed: 2026-06-10
 status: review
 persona: role-specialist
 reference_case: learner-project
@@ -423,4 +423,4 @@ By the end of K 9.D.7 you hold a complete governance pack for one L3 agentic sys
 09-agentic-vuln-report.md ← agent-run vulnerability scan, baseline-verified and human-triaged
 ```
 
-Together they are the artefact pack an organisation reads before letting an AI system act autonomously in production. The charter and guardrail pack carry forward to **Module 1000** (Delivery — governance reporting) and **Module 1111** (Assembly Line — portfolio); `09-agentic-vuln-report.md` stays internal to the Deep pack and feeds the Final Kata's specialist depth-add.
+Together they are the artefact pack an organisation reads before letting an AI system act autonomously in production. The charter and guardrail pack carry forward to **Delivery & Project Management** (governance reporting) and the **Assembly Line** capstone (portfolio); `09-agentic-vuln-report.md` stays internal to the Deep pack and feeds the Final Kata's specialist depth-add.

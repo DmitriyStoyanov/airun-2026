@@ -3,7 +3,7 @@ type: role-module
 module_id: 100
 title: Consulting & SME
 created: 2026-05-25
-last_reviewed: 2026-06-08
+last_reviewed: 2026-06-11
 status: review
 role_focus: [consultant, sme-vertical, sme-horizontal, principal-consultant, solution-architect-discovery]
 audience_wide: all
@@ -11,12 +11,12 @@ audience_deep: role_focus
 prerequisites: [10, 20]
 carries_forward_to: [200, 300, 400, 1000, 1111]
 consumes_from: []
-wide_theory_minutes: 50
+wide_theory_minutes: 45
 wide_katas_minutes: 120
 deep_theory_minutes: 180
 deep_katas_minutes: 240
 final_kata_minutes: 60
-total_minutes_wide_only: 230
+total_minutes_wide_only: 225
 total_minutes_with_deep: 650
 tags: [consulting, sme-vertical, sme-horizontal, continuous-discovery, opportunity-brief, decision-memory, forward-deployed, responsible-ai, jtbd, wardley-mapping, nist-ai-rmf, eu-ai-act, atx, reference-cases]
 ---
@@ -27,7 +27,7 @@ tags: [consulting, sme-vertical, sme-horizontal, continuous-discovery, opportuni
 **Focus:** Set the SDLC's entry-point quality bar — turn ambiguous business intent into an opportunity brief that downstream PROD/BA, Design, Architecture, and Delivery can act on without re-doing discovery.
 **Deep for:** Consultants and SMEs (vertical/horizontal), plus principal consultants and solution architects in client-facing strategy or discovery roles.
 **Total time per learner:**
-- Wide path: 50 min Theory + 120 min Katas (8 × 15) + 60 min Final Kata ≈ 3.8h
+- Wide path: 45 min Theory + 120 min Katas (8 × 15) + 60 min Final Kata ≈ 3.75h
 - Deep path (own role): + 180 min Theory + 240 min Katas (8 × 30) ≈ +7h (Final Kata is universal — done once)
 
 Consulting and SME work sits at the gateway of the SDLC. Every downstream stage — PROD/BA, Design, Architecture, Engineering, QA, Data, Infra, Security, Management — inherits whatever decisions strategy, discovery made or skipped. The L3 distinction for this role is **discovery-as-asset** or **analysis-as-asset**: opportunity briefs, context packs, and **Decision Memory** entries are version-controlled artefacts that compound across engagements rather than slide decks that decay. This module trains you to produce that asset — and to consume it well when someone else hands one to you.
@@ -88,10 +88,10 @@ The recurring workflows this role runs:
 
 The consultant/SME sits **upstream of PROD/BA** — at the engagement entry point in the SDLC. They receive from the client: business goals, regulatory context, prior delivery learnings, production signal from live systems. They hand off downstream:
 
-- **To PROD/BA (Module 200):** the opportunity brief (value hypothesis, ROI hypothesis, risk-gate evaluation), the context pack, and Decision Memory entries.
-- **To Design (Module 300):** the target customer segment and the binding-gate verdict that grounds personas and journeys.
-- **To Architecture (Module 400):** the commodity-vs-novel positioning and the no-AI baseline that grounds build-vs-buy.
-- **To Delivery & Management (Module 1000):** Decision Memory and the opportunity backlog for portfolio rollup.
+- **To PROD/BA:** the opportunity brief (value hypothesis, ROI hypothesis, risk-gate evaluation), the context pack, and Decision Memory entries.
+- **To Design:** the target customer segment and the binding-gate verdict that grounds personas and journeys.
+- **To Architecture:** the commodity-vs-novel positioning and the no-AI baseline that grounds build-vs-buy.
+- **To Delivery & Management:** Decision Memory and the opportunity backlog for portfolio rollup.
 
 Interfaces during the engagement: executive sponsors, regulatory/compliance counsel, finance, the client's internal product lead. The consultant/SME is also the role that says *"this isn't the right problem"* — the line nobody else in the SDLC is positioned to draw.
 
@@ -170,11 +170,11 @@ Two distinct artefacts leave this module.
 - **Artefact name:** Opportunity Brief.
 - **Source:** assembled from Wide katas K 1.W.1 → K 1.W.8 (exec-ready opportunity pack) for non-specialists; extended by Deep katas K 1.D.1 → K 1.D.8 (ATX transformation pack) for specialists.
 - **Consuming stage(s):**
-  - **PROD/BA (Module 200)** — the brief becomes the input to spec co-creation; the value hypothesis seeds acceptance criteria; the ROI hypothesis seeds the eval criteria.
-  - **Design (Module 300)** — grounds intent in the value hypothesis; personas reference the target customer segment; the binding-gate verdict shapes journey priorities.
-  - **Architecture (Module 400)** — evaluates technical alternatives against the brief; commodity-vs-novel framing and the no-AI baseline shape build-vs-buy.
-  - **Delivery & Management (Module 1000)** — rolls up opportunity-level decisions into portfolio view; Decision Memory connects to Module 1000's portfolio-scope Decision Memory. The brief's ROI hypothesis is *decision-grade* (pursue / don't); ongoing commercial and portfolio finance is owned by Module 1000 §10.7, not duplicated here (see §1.2 Deep Theory A5).
-  - **Final Assembly Line (Module 1111)** — the brief is station 1 of the end-to-end agentic delivery scenario.
+  - **PROD/BA** — the brief becomes the input to spec co-creation; the value hypothesis seeds acceptance criteria; the ROI hypothesis seeds the eval criteria.
+  - **Design** — grounds intent in the value hypothesis; personas reference the target customer segment; the binding-gate verdict shapes journey priorities.
+  - **Architecture** — evaluates technical alternatives against the brief; commodity-vs-novel framing and the no-AI baseline shape build-vs-buy.
+  - **Delivery & Management** — rolls up opportunity-level decisions into portfolio view; Decision Memory connects to that module's portfolio-scope Decision Memory. The brief's ROI hypothesis is *decision-grade* (pursue / don't); ongoing commercial and portfolio finance is owned by the Delivery & Management module's Financial & Commercial section, not duplicated here (see §1.2 Deep Theory A5).
+  - **Final Assembly Line** — the brief is station 1 of the end-to-end agentic delivery scenario.
 - **Format:** Markdown at `/discovery/opportunity-brief.md` in the engagement repo. 14 fields (see §1.2 Intermediate). Supporting artefacts (discovery prompt/agent, opportunity map, industry context pack, Decision Memory log, prototype brief (`04-prototype-brief.md`, Deep kata K 1.D.5), ATX transformation pack) live in the same repo and are linked from the brief.
 
 ### 4.2 — Role-agent (native-format Skill or sub-agent)
@@ -182,8 +182,8 @@ Two distinct artefacts leave this module.
 - **Artefact name:** Consulting/SME Role-Agent.
 - **Source:** Final Kata K 1.3 (all learners). Deep learners extend the Wide-required seven fields with the four depth-add items nested in (Reserved Decisions, Escalation Triggers, Eval Rubric, bundled context pack).
 - **Consuming stage(s):**
-  - **Modules 200–1000** — each loads the agent from `.claude/skills/` or `.claude/agents/` when no consultant is on the team. It is consumed in place — read by other role-agents when they need consulting context, not transformed.
-  - **Final Assembly Line (Module 1111)** — the agent roster is part of the portfolio handoff: a teammate joining the project reads `.claude/skills/` and `.claude/agents/` to see what role-agents already exist and what each is grounded to.
+  - **Every downstream role module (PROD/BA through Delivery & Management)** — each loads the agent from `.claude/skills/` or `.claude/agents/` when no consultant is on the team. It is consumed in place — read by other role-agents when they need consulting context, not transformed.
+  - **Final Assembly Line** — the agent roster is part of the portfolio handoff: a teammate joining the project reads `.claude/skills/` and `.claude/agents/` to see what role-agents already exist and what each is grounded to.
 - **Format:** A single runnable agent file — `.claude/skills/consulting-sme/SKILL.md` (Skill) or `.claude/agents/consulting-sme.md` (sub-agent). Version-controlled, body ≤ 2 pages, with the minimal YAML frontmatter and the seven discoverable fields defined in Kata K 1.3, the guardrails (human-owned decisions) inline.
 - **Engine guide target:** `.ai-run/guides/project.md`, under header `## Business context + scope guardrails (from Module 100 — Consulting/SME)`. This is the authoritative chain mapping; the spec's `<!-- chain:rules:start guide=… topic=… -->` delimiter attributes mirror it, and on any disagreement this line wins.
 - **Optional stand-in override (Deep only):** none (no stand-in for this role).

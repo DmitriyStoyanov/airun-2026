@@ -4,17 +4,20 @@
   <!-- Header -->
   <rect x="0" y="0" width="960" height="46" rx="10" fill="#1a1a2e"/>
   <rect x="0" y="34" width="960" height="12" fill="#1a1a2e"/>
-  <text x="480" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" letter-spacing="0.3">Security Maturity Ladder: L1 → L2 → L3</text>
+  <text x="480" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" letter-spacing="0.3">Security Maturity Ladder: L1 → L2 → L2.5 → L3</text>
 
   <!-- Column headers -->
-  <rect x="160" y="56" width="246" height="36" rx="6" fill="#d5d5d5" stroke="#aaa"/>
-  <text x="283" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#444">L1 — Assisted</text>
+  <rect x="160" y="56" width="212" height="36" rx="6" fill="#d5d5d5" stroke="#aaa"/>
+  <text x="266" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#444">L1</text>
 
-  <rect x="426" y="56" width="246" height="36" rx="6" fill="#2980b9"/>
-  <text x="549" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">L2 — Augmented</text>
+  <rect x="380" y="56" width="212" height="36" rx="6" fill="#2980b9"/>
+  <text x="486" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">L2</text>
 
-  <rect x="692" y="56" width="246" height="36" rx="6" fill="#1a5276"/>
-  <text x="815" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">L3 — Agentic</text>
+  <rect x="600" y="56" width="130" height="36" rx="6" fill="#3f6f96"/>
+  <text x="665" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">L2.5</text>
+
+  <rect x="738" y="56" width="210" height="36" rx="6" fill="#1a5276"/>
+  <text x="843" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">L3</text>
 
   <!-- Row backgrounds (alternating) -->
   <rect x="150" y="94" width="798" height="52" rx="3" fill="#f0f0f0"/>
@@ -31,71 +34,84 @@
   <text x="16" y="364" font-size="10" font-weight="700" fill="#333">Who owns Security</text>
 
   <!-- L1 cells -->
-  <text x="283" y="112" text-anchor="middle" font-size="10" fill="#555">Informal PR comments</text>
-  <text x="283" y="126" text-anchor="middle" font-size="10" fill="#555">Verbal threat sketches; no template</text>
-  <text x="283" y="140" text-anchor="middle" font-size="9.5" fill="#888">Coverage depends on reviewer</text>
+  <text x="266" y="112" text-anchor="middle" font-size="10" fill="#555">Informal PR comments</text>
+  <text x="266" y="126" text-anchor="middle" font-size="10" fill="#555">Verbal threat sketches; no template</text>
+  <text x="266" y="140" text-anchor="middle" font-size="9.5" fill="#888">Coverage depends on reviewer</text>
 
-  <text x="283" y="172" text-anchor="middle" font-size="10" fill="#555">Manual code review only</text>
-  <text x="283" y="186" text-anchor="middle" font-size="10" fill="#555">No AI-specific guardrails</text>
-  <text x="283" y="200" text-anchor="middle" font-size="9.5" fill="#888">Per-engineer; inconsistent</text>
+  <text x="266" y="172" text-anchor="middle" font-size="10" fill="#555">Manual code review only</text>
+  <text x="266" y="186" text-anchor="middle" font-size="10" fill="#555">No AI-specific guardrails</text>
+  <text x="266" y="200" text-anchor="middle" font-size="9.5" fill="#888">Per-engineer; inconsistent</text>
 
-  <text x="283" y="232" text-anchor="middle" font-size="10" fill="#555">No AI register; no charter</text>
-  <text x="283" y="246" text-anchor="middle" font-size="10" fill="#555">No approved-model list</text>
-  <text x="283" y="260" text-anchor="middle" font-size="9.5" fill="#888">Ad-hoc model usage</text>
+  <text x="266" y="232" text-anchor="middle" font-size="10" fill="#555">No AI register; no charter</text>
+  <text x="266" y="246" text-anchor="middle" font-size="10" fill="#555">No approved-model list</text>
+  <text x="266" y="260" text-anchor="middle" font-size="9.5" fill="#888">Ad-hoc model usage</text>
 
-  <text x="283" y="292" text-anchor="middle" font-size="10" fill="#555">Verbal risk discussions</text>
-  <text x="283" y="306" text-anchor="middle" font-size="10" fill="#555">No residual-risk contract</text>
-  <text x="283" y="320" text-anchor="middle" font-size="9.5" fill="#888">No named owner</text>
+  <text x="266" y="292" text-anchor="middle" font-size="10" fill="#555">Verbal risk discussions</text>
+  <text x="266" y="306" text-anchor="middle" font-size="10" fill="#555">No residual-risk contract</text>
+  <text x="266" y="320" text-anchor="middle" font-size="9.5" fill="#888">No named owner</text>
 
-  <text x="283" y="352" text-anchor="middle" font-size="10" fill="#555">Whoever noticed the issue</text>
-  <text x="283" y="366" text-anchor="middle" font-size="10" fill="#555">No defined escalation path</text>
-  <text x="283" y="380" text-anchor="middle" font-size="9.5" fill="#888">Luck-dependent coverage</text>
+  <text x="266" y="352" text-anchor="middle" font-size="10" fill="#555">Whoever noticed the issue</text>
+  <text x="266" y="366" text-anchor="middle" font-size="10" fill="#555">No defined escalation path</text>
+  <text x="266" y="380" text-anchor="middle" font-size="9.5" fill="#888">Luck-dependent coverage</text>
 
   <!-- L2 cells -->
-  <text x="549" y="112" text-anchor="middle" font-size="10" fill="#1a4e6e">Shared STRIDE-per-Element templates</text>
-  <text x="549" y="126" text-anchor="middle" font-size="10" fill="#1a4e6e">AI-generated first pass; human reviews</text>
-  <text x="549" y="140" text-anchor="middle" font-size="9.5" fill="#2980b9">Pre-filled intake forms per feature</text>
+  <text x="486" y="112" text-anchor="middle" font-size="10" fill="#1a4e6e">Shared STRIDE-per-Element templates</text>
+  <text x="486" y="126" text-anchor="middle" font-size="10" fill="#1a4e6e">AI-generated first pass; human reviews</text>
+  <text x="486" y="140" text-anchor="middle" font-size="9.5" fill="#2980b9">Pre-filled intake forms per feature</text>
 
-  <text x="549" y="172" text-anchor="middle" font-size="10" fill="#1a4e6e">Shared prompt-injection guard libraries</text>
-  <text x="549" y="186" text-anchor="middle" font-size="10" fill="#1a4e6e">Eval rubrics for AI output quality</text>
-  <text x="549" y="200" text-anchor="middle" font-size="9.5" fill="#2980b9">AI Champion per team</text>
+  <text x="486" y="172" text-anchor="middle" font-size="10" fill="#1a4e6e">Shared prompt-injection</text>
+  <text x="486" y="186" text-anchor="middle" font-size="10" fill="#1a4e6e">guard libraries</text>
+  <text x="486" y="200" text-anchor="middle" font-size="9.5" fill="#2980b9">AI Champion per team</text>
 
-  <text x="549" y="232" text-anchor="middle" font-size="10" fill="#1a4e6e">AI register (manually maintained)</text>
-  <text x="549" y="246" text-anchor="middle" font-size="10" fill="#1a4e6e">Security review at pre-release</text>
-  <text x="549" y="260" text-anchor="middle" font-size="9.5" fill="#2980b9">Champions across key roles</text>
+  <text x="486" y="232" text-anchor="middle" font-size="10" fill="#1a4e6e">AI register (manually maintained)</text>
+  <text x="486" y="246" text-anchor="middle" font-size="10" fill="#1a4e6e">Security review at pre-release</text>
+  <text x="486" y="260" text-anchor="middle" font-size="9.5" fill="#2980b9">Champions across key roles</text>
 
-  <text x="549" y="292" text-anchor="middle" font-size="10" fill="#1a4e6e">Risk register per feature</text>
-  <text x="549" y="306" text-anchor="middle" font-size="10" fill="#1a4e6e">Residual risk: named owner + expiry</text>
-  <text x="549" y="320" text-anchor="middle" font-size="9.5" fill="#2980b9">30-day expiry enforced</text>
+  <text x="486" y="292" text-anchor="middle" font-size="10" fill="#1a4e6e">Risk register per feature</text>
+  <text x="486" y="306" text-anchor="middle" font-size="10" fill="#1a4e6e">Residual risk: named owner + expiry</text>
+  <text x="486" y="320" text-anchor="middle" font-size="9.5" fill="#2980b9">30-day expiry on High-severity risks</text>
 
-  <text x="549" y="352" text-anchor="middle" font-size="10" fill="#1a4e6e">AI Champion per delivery team</text>
-  <text x="549" y="366" text-anchor="middle" font-size="10" fill="#1a4e6e">Clear escalation to Security function</text>
-  <text x="549" y="380" text-anchor="middle" font-size="9.5" fill="#2980b9">Security owns gate; team owns intake</text>
+  <text x="486" y="352" text-anchor="middle" font-size="10" fill="#1a4e6e">AI Champion per delivery team</text>
+  <text x="486" y="366" text-anchor="middle" font-size="10" fill="#1a4e6e">Clear escalation to Security function</text>
+  <text x="486" y="380" text-anchor="middle" font-size="9.5" fill="#2980b9">Security gate; team owns intake</text>
+
+  <!-- L2.5 bridge panel -->
+  <rect x="600" y="94" width="130" height="296" rx="6" fill="#eaf1f7" stroke="#3f6f96" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="665" y="150" text-anchor="middle" font-size="9.5" fill="#2c5878" font-weight="600">Eval rubrics +</text>
+  <text x="665" y="164" text-anchor="middle" font-size="9.5" fill="#2c5878" font-weight="600">guardrail prompts</text>
+  <text x="665" y="178" text-anchor="middle" font-size="9.5" fill="#2c5878" font-weight="600">become shared,</text>
+  <text x="665" y="192" text-anchor="middle" font-size="9.5" fill="#2c5878" font-weight="600">reusable assets</text>
+  <text x="665" y="220" text-anchor="middle" font-size="9.5" fill="#2c5878">Security review</text>
+  <text x="665" y="234" text-anchor="middle" font-size="9.5" fill="#2c5878">connected to CI</text>
+  <text x="665" y="262" text-anchor="middle" font-size="9" fill="#3f6f96" font-weight="700">Key artifact:</text>
+  <text x="665" y="276" text-anchor="middle" font-size="9" fill="#3f6f96">Eval Rubric +</text>
+  <text x="665" y="290" text-anchor="middle" font-size="9" fill="#3f6f96">Guardrail Context Pack</text>
 
   <!-- L3 cells -->
-  <text x="815" y="112" text-anchor="middle" font-size="10" fill="#1a5276">Agent auto-generates DFD + STRIDE</text>
-  <text x="815" y="126" text-anchor="middle" font-size="10" fill="#1a5276">from architecture spec on every PR</text>
-  <text x="815" y="140" text-anchor="middle" font-size="9.5" fill="#2471a3">CI gate blocks non-compliant PRs</text>
+  <text x="843" y="112" text-anchor="middle" font-size="10" fill="#1a5276">Agent auto-generates DFD + STRIDE</text>
+  <text x="843" y="126" text-anchor="middle" font-size="10" fill="#1a5276">from architecture spec on every PR</text>
+  <text x="843" y="140" text-anchor="middle" font-size="9.5" fill="#2471a3">CI gate blocks non-compliant PRs</text>
 
-  <text x="815" y="172" text-anchor="middle" font-size="10" fill="#1a5276">Guardrails as code, deployed in CI</text>
-  <text x="815" y="186" text-anchor="middle" font-size="10" fill="#1a5276">Red-team evals run on every change</text>
-  <text x="815" y="200" text-anchor="middle" font-size="9.5" fill="#2471a3">Kill-switch tested quarterly</text>
+  <text x="843" y="172" text-anchor="middle" font-size="10" fill="#1a5276">Guardrails as code, deployed in CI</text>
+  <text x="843" y="186" text-anchor="middle" font-size="10" fill="#1a5276">Red-team evals run on every change</text>
+  <text x="843" y="200" text-anchor="middle" font-size="9.5" fill="#2471a3">Kill-switch tested quarterly</text>
 
-  <text x="815" y="232" text-anchor="middle" font-size="10" fill="#1a5276">Register auto-updated on deploy</text>
-  <text x="815" y="246" text-anchor="middle" font-size="10" fill="#1a5276">Governance charter (Tier-3 system)</text>
-  <text x="815" y="260" text-anchor="middle" font-size="9.5" fill="#2471a3">Policy-as-code in repo</text>
+  <text x="843" y="232" text-anchor="middle" font-size="10" fill="#1a5276">Register auto-updated on deploy</text>
+  <text x="843" y="246" text-anchor="middle" font-size="10" fill="#1a5276">Governance charter (Tier-3 system)</text>
+  <text x="843" y="260" text-anchor="middle" font-size="9.5" fill="#2471a3">Policy-as-code in repo</text>
 
-  <text x="815" y="292" text-anchor="middle" font-size="10" fill="#1a5276">Continuous risk monitoring (SIEM)</text>
-  <text x="815" y="306" text-anchor="middle" font-size="10" fill="#1a5276">Auto-expiry alerts → owner paged</text>
-  <text x="815" y="320" text-anchor="middle" font-size="9.5" fill="#2471a3">Re-evaluation on model updates</text>
+  <text x="843" y="292" text-anchor="middle" font-size="10" fill="#1a5276">Continuous risk monitoring (SIEM)</text>
+  <text x="843" y="306" text-anchor="middle" font-size="10" fill="#1a5276">Auto-expiry alerts → owner paged</text>
+  <text x="843" y="320" text-anchor="middle" font-size="9.5" fill="#2471a3">Re-evaluation on model updates</text>
 
-  <text x="815" y="352" text-anchor="middle" font-size="10" fill="#1a5276">Champions network across all roles</text>
-  <text x="815" y="366" text-anchor="middle" font-size="10" fill="#1a5276">Security embedded from sprint 1</text>
-  <text x="815" y="380" text-anchor="middle" font-size="9.5" fill="#2471a3">Proactive governance, not gate</text>
+  <text x="843" y="352" text-anchor="middle" font-size="10" fill="#1a5276">Champions network across all roles</text>
+  <text x="843" y="366" text-anchor="middle" font-size="10" fill="#1a5276">Security embedded from sprint 1</text>
+  <text x="843" y="380" text-anchor="middle" font-size="9.5" fill="#2471a3">Proactive governance, not gate</text>
 
   <!-- Column dividers -->
-  <line x1="416" y1="94" x2="416" y2="390" stroke="#ddd" stroke-width="1"/>
-  <line x1="682" y1="94" x2="682" y2="390" stroke="#ddd" stroke-width="1"/>
+  <line x1="376" y1="94" x2="376" y2="390" stroke="#ddd" stroke-width="1"/>
+  <line x1="596" y1="94" x2="596" y2="390" stroke="#ddd" stroke-width="1"/>
+  <line x1="734" y1="94" x2="734" y2="390" stroke="#ddd" stroke-width="1"/>
 
   <!-- Warning box -->
   <rect x="150" y="398" width="798" height="32" rx="5" fill="#fdf2f2" stroke="#e74c3c" stroke-width="1"/>

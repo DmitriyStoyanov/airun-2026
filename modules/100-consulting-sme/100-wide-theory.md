@@ -163,10 +163,10 @@ A framed opportunity is worth nothing until it moves. The collaboration model is
 
 *4. → How discovery connects to downstream stages.* Artefacts in the repo matter only because specific stages consume them — and each consumes a specific slice of the brief, with a specific failure when that slice is thin:
 
-1. **PROD/BA (Module 200)** — consumes the value hypothesis and ROI hypothesis to seed acceptance criteria and eval criteria. Breaks when the value hypothesis can't be proved wrong: PROD/BA falls back to *"does what the brief says,"* and the team ships the spec, not the outcome.
-2. **Design (Module 300)** — consumes the target segment and the binding-gate verdict. Breaks when the usability gate was graded green by reflex: Design inherits an unexamined assumption and finds the gap in usability testing, too late and too expensive.
-3. **Architecture (Module 400)** — consumes the commodity-vs-novel framing and the no-AI baseline. Breaks when the brief skips the no-AI baseline: Architecture can't defend its options against *"why not do this without AI."*
-4. **Delivery & Management (Module 1000)** — consumes Decision Memory and the opportunity backlog. Breaks when Decision Memory is a meeting summary, not an artefact: portfolio decisions get made on the loudest voice rather than the recorded rationale.
+1. **PROD/BA** — consumes the value hypothesis and ROI hypothesis to seed acceptance criteria and eval criteria. Breaks when the value hypothesis can't be proved wrong: PROD/BA falls back to *"does what the brief says,"* and the team ships the spec, not the outcome.
+2. **Design** — consumes the target segment and the binding-gate verdict. Breaks when the usability gate was graded green by reflex: Design inherits an unexamined assumption and finds the gap in usability testing, too late and too expensive.
+3. **Architecture** — consumes the commodity-vs-novel framing and the no-AI baseline. Breaks when the brief skips the no-AI baseline: Architecture can't defend its options against *"why not do this without AI."*
+4. **Delivery & Management** — consumes Decision Memory and the opportunity backlog. Breaks when Decision Memory is a meeting summary, not an artefact: portfolio decisions get made on the loudest voice rather than the recorded rationale.
 
 The handoff that breaks most often is *"we did discovery"* → throws a slide deck over the wall → PM has to rediscover. The L3 fix: the deck is a *view* on the underlying artefacts, and the artefacts are what PROD/BA actually consumes.
 
@@ -318,6 +318,6 @@ By the end of Wide Theory, the non-specialist can:
 - Position an opportunity commodity-versus-novel with the right build / buy / consume move, right-size the discovery weight to the engagement, and move a contested call to a Decision Memory entry using the gates as shared vocabulary.
 - Recognise the weak-brief anti-patterns in a real team and call them out with the specific push-back question.
 
-![Recap of Module 100 Wide Theory — the mental model (discovery is the gateway of the SDLC; frame it as a reusable asset of brief, context pack, and Decision Memory, not a slide deck) plus the twelve key messages of the module](diagrams/wide-theory-recap.svg)
+![Recap of the Consulting/SME Wide Theory — the mental model (discovery is the gateway of the SDLC; frame it as a reusable asset of brief, context pack, and Decision Memory, not a slide deck) plus the module's key messages](diagrams/wide-theory-recap.svg)
 
 ---

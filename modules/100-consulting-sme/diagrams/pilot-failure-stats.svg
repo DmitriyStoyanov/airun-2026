@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 210" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="880" height="210" fill="#fafafa" rx="8"/>
+  <text x="440" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Why GenAI pilots fail — the numbers ATX is built to beat</text>
+
+  <rect x="20" y="44" width="186" height="124" fill="#fde8e8" stroke="#c94a4a" rx="4"/>
+  <text x="113" y="98" text-anchor="middle" font-size="30" font-weight="700" fill="#8a1d1d">~95%</text>
+  <text x="113" y="124" text-anchor="middle" font-size="10" fill="#555">of GenAI pilots show no</text>
+  <text x="113" y="138" text-anchor="middle" font-size="10" fill="#555">measurable P&amp;L impact</text>
+  <text x="113" y="158" text-anchor="middle" font-size="8.5" fill="#888">MIT, State of AI in Business 2025</text>
+
+  <rect x="238" y="44" width="186" height="124" fill="#fde8e8" stroke="#c94a4a" rx="4"/>
+  <text x="331" y="98" text-anchor="middle" font-size="30" font-weight="700" fill="#8a1d1d">46%</text>
+  <text x="331" y="124" text-anchor="middle" font-size="10" fill="#555">of PoCs abandoned</text>
+  <text x="331" y="138" text-anchor="middle" font-size="10" fill="#555">before production</text>
+
+  <rect x="456" y="44" width="186" height="124" fill="#fde8e8" stroke="#c94a4a" rx="4"/>
+  <text x="549" y="98" text-anchor="middle" font-size="30" font-weight="700" fill="#8a1d1d">80%+</text>
+  <text x="549" y="124" text-anchor="middle" font-size="10" fill="#555">of organisations see no</text>
+  <text x="549" y="138" text-anchor="middle" font-size="10" fill="#555">tangible EBIT impact</text>
+  <text x="549" y="158" text-anchor="middle" font-size="8.5" fill="#888">McKinsey 2025</text>
+
+  <rect x="674" y="44" width="186" height="124" fill="#fde8e8" stroke="#c94a4a" rx="4"/>
+  <text x="767" y="98" text-anchor="middle" font-size="30" font-weight="700" fill="#8a1d1d">88%</text>
+  <text x="767" y="124" text-anchor="middle" font-size="10" fill="#555">of pilots fail to reach</text>
+  <text x="767" y="138" text-anchor="middle" font-size="10" fill="#555">production</text>
+  <text x="767" y="158" text-anchor="middle" font-size="8.5" fill="#888">Capgemini</text>
+
+  <text x="440" y="194" text-anchor="middle" font-size="10" fill="#888">ATX answer: start from business rationale, not technology · ground every decision in economics · build a platform that compounds, not stacked pilots</text>
+</svg>

@@ -4,7 +4,7 @@ series_id: 6.W
 module_id: 600
 title: Final Kata — Author a project-grounded QA role-agent
 created: 2026-05-27
-last_reviewed: 2026-06-01
+last_reviewed: 2026-06-11
 status: final
 persona: all-learners
 reference_case: Meridian
@@ -368,7 +368,7 @@ You've written the file. The flow is the same everywhere:
 
 ---
 
-#### A complete finished example — Meridian (Skill, Wide path)
+#### A complete finished example — Meridian (sub-agent, Deep path)
 
 This is what your file looks like with every blank filled — the **LLM-as-judge runner** scope, abbreviated but complete. Every part is present, and the rules sit right inside the chain markers.
 
@@ -381,6 +381,7 @@ description: Score a batch of Meridian customer-service-assistant outputs agains
   00-rubric.md, 01-golden-set.jsonl. Outputs: 02-judge-run.md. NOT for deciding
   what "good enough" means, assigning risk scores, retiring rubric rules, or
   making the release call.
+tools: Read, Write
 ---
 
 # QA judge-runner agent — Meridian customer-service assistant

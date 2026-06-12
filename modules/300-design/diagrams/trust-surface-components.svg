@@ -9,7 +9,7 @@
   <text x="90" y="60" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">1. Confidence</text>
   <text x="90" y="75" text-anchor="middle" font-size="11" fill="#1d5f8a">indicator</text>
   <rect x="180" y="42" width="490" height="42" fill="#fff" stroke="#ddd" rx="4"/>
-  <text x="268" y="58" text-anchor="start" font-size="12" fill="#333">Likely in stock (87%)</text>
+  <text x="268" y="58" text-anchor="start" font-size="12" fill="#333">Likely in stock</text>
   <rect x="275" y="64" width="120" height="8" fill="#5b9ec9" rx="3"/>
   <rect x="395" y="64" width="40" height="8" fill="#ddd" rx="3"/>
   <text x="445" y="73" font-size="10" fill="#888">← confidence bar</text>
@@ -25,7 +25,7 @@
   <!-- Row 3: Refusal/fallback -->
   <rect x="10" y="146" width="160" height="42" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
   <text x="90" y="164" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">3. Refusal /</text>
-  <text x="90" y="178" text-anchor="middle" font-size="11" fill="#1d5f8a">fallback state</text>
+  <text x="90" y="178" text-anchor="middle" font-size="11" fill="#1d5f8a">"I'm not sure" state</text>
   <rect x="180" y="146" width="490" height="42" fill="#fff" stroke="#ddd" rx="4"/>
   <text x="200" y="164" font-size="12" fill="#555" font-style="italic">Can't confirm stock right now — call the store</text>
   <rect x="200" y="172" width="130" height="10" fill="#eee" rx="3"/>
@@ -49,13 +49,13 @@
   <rect x="180" y="250" width="490" height="42" fill="#fff8f0" stroke="#c9956a" rx="4"/>
   <rect x="190" y="256" width="102" height="28" fill="#f5e6d3" stroke="#c9956a" rx="3"/>
   <text x="241" y="269" text-anchor="middle" font-size="10" fill="#7a4a1e">model-wrong</text>
-  <text x="241" y="280" text-anchor="middle" font-size="9" fill="#7a4a1e">(false confident)</text>
+  <text x="241" y="280" text-anchor="middle" font-size="9" fill="#7a4a1e">(confidently wrong)</text>
   <rect x="302" y="256" width="92" height="28" fill="#f5e6d3" stroke="#c9956a" rx="3"/>
   <text x="348" y="269" text-anchor="middle" font-size="10" fill="#7a4a1e">model-slow</text>
   <text x="348" y="280" text-anchor="middle" font-size="9" fill="#7a4a1e">(sync lag)</text>
   <rect x="404" y="256" width="106" height="28" fill="#f5e6d3" stroke="#c9956a" rx="3"/>
   <text x="457" y="269" text-anchor="middle" font-size="10" fill="#7a4a1e">model-refusing</text>
-  <text x="457" y="280" text-anchor="middle" font-size="9" fill="#7a4a1e">(no signal)</text>
+  <text x="457" y="280" text-anchor="middle" font-size="9" fill="#7a4a1e">(can't confirm)</text>
   <rect x="520" y="256" width="110" height="28" fill="#f5e6d3" stroke="#c9956a" rx="3"/>
   <text x="575" y="269" text-anchor="middle" font-size="10" fill="#7a4a1e">model-gibberish</text>
   <text x="575" y="280" text-anchor="middle" font-size="9" fill="#7a4a1e">(bad data)</text>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 340" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="860" height="340" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="430" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Choosing the SDD approach — match the family to the situation, not the tool to the framework</text>
+
+  <!-- Column 1: Four-phase (greenfield) -->
+  <rect x="24" y="50" width="256" height="40" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="152" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">Four-phase flow</text>
+  <text x="152" y="83" text-anchor="middle" font-size="9.5" fill="#1d5f8a">Spec-Kit style</text>
+  <text x="40" y="116" font-size="10.5" font-weight="600" fill="#333">Best for: greenfield —</text>
+  <text x="40" y="131" font-size="10.5" fill="#333">new service / feature, bounded scope</text>
+  <text x="40" y="156" font-size="10" fill="#555">spec → plan → tasks → implementation</text>
+  <text x="40" y="186" font-size="10.5" font-weight="600" fill="#8a1d1d">Primary risk</text>
+  <text x="40" y="201" font-size="10" fill="#333">missing requirements — edge cases,</text>
+  <text x="40" y="215" font-size="10" fill="#333">integration assumptions</text>
+  <text x="40" y="240" font-size="9.5" fill="#888">5.3 Intermediate</text>
+
+  <!-- Column 2: Delta-spec (brownfield) -->
+  <rect x="298" y="50" width="256" height="40" rx="4" fill="#f5e6d3" stroke="#c9956a" stroke-width="1.5"/>
+  <text x="426" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#7a4a1e">Delta-spec flow</text>
+  <text x="426" y="83" text-anchor="middle" font-size="9.5" fill="#7a4a1e">OpenSpec style</text>
+  <text x="314" y="116" font-size="10.5" font-weight="600" fill="#333">Best for: brownfield —</text>
+  <text x="314" y="131" font-size="10.5" fill="#333">change to existing code</text>
+  <text x="314" y="156" font-size="10" fill="#555">ADDED / MODIFIED / REMOVED</text>
+  <text x="314" y="186" font-size="10.5" font-weight="600" fill="#8a1d1d">Primary risk</text>
+  <text x="314" y="201" font-size="10" fill="#333">REMOVED left empty when</text>
+  <text x="314" y="215" font-size="10" fill="#333">behaviours were actually removed</text>
+  <text x="314" y="240" font-size="9.5" fill="#888">5.5 Expert</text>
+
+  <!-- Column 3: Multi-agent (full cycle) -->
+  <rect x="572" y="50" width="256" height="40" rx="4" fill="#ede0f5" stroke="#8b5db8" stroke-width="1.5"/>
+  <text x="700" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#55237d">Multi-agent orchestration</text>
+  <text x="700" y="83" text-anchor="middle" font-size="9.5" fill="#55237d">BMAD style</text>
+  <text x="588" y="116" font-size="10.5" font-weight="600" fill="#333">Best for: full delivery cycle</text>
+  <text x="588" y="131" font-size="10.5" fill="#333">with role handoffs</text>
+  <text x="588" y="156" font-size="10" fill="#555">Analyst · Architect · Developer · QA</text>
+  <text x="588" y="186" font-size="10.5" font-weight="600" fill="#8a1d1d">Primary risk</text>
+  <text x="588" y="201" font-size="10" fill="#333">workflow overhead without spec</text>
+  <text x="588" y="215" font-size="10" fill="#333">discipline at each phase</text>
+  <text x="588" y="240" font-size="9.5" fill="#888">5.3 Expert</text>
+
+  <!-- Bottom band: living spec applies to all -->
+  <rect x="24" y="262" width="804" height="44" rx="4" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.5"/>
+  <text x="426" y="282" text-anchor="middle" font-size="11" font-weight="600" fill="#1e6b2a">Living spec discipline — applies to every family</text>
+  <text x="426" y="298" text-anchor="middle" font-size="10" fill="#333">A PR that changes behaviour must update the contract, or the spec goes static the moment it diverges (5.3 Advanced).</text>
+
+  <!-- Footer -->
+  <text x="430" y="328" text-anchor="middle" font-size="11" fill="#888">The families are not mutually exclusive — a team can run four-phase for greenfield and delta-spec for brownfield in the same week.</text>
+</svg>

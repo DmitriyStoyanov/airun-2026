@@ -7,7 +7,7 @@
 - **One-page test plan** — In scope (3–5) · Out of scope (≥1, with rationale) · Top-3 risks · Entry criteria · Exit criteria. (Used in K 6.W.1; produces `00-test-plan.md`.)
 - **Test-case suite** — each case tagged: category (smoke / regression / critical-path / edge) · priority (1–4) · the in-scope item it exercises. (K 6.W.2; `01-test-cases.md`.)
 - **Test-data set** — realistic + edge-case records, all PII-safe, plus a short data-method note naming the variety dimensions exercised. (K 6.W.3; `02-test-data.json` + `02-data-method.md`.)
-- **Six-field defect** — title (user impact, not symptom) · 3-step reproduction · expected · actual · severity (1–4) · priority (1–4); AI-surface defects also capture prompt, input record, model version. (K 6.W.4; `03-defects.md`.)
+- **Six-field defect** — title (user impact, not symptom) · minimal reproducible steps · expected · actual · severity (1–4) · priority (1–4); AI-surface defects also capture prompt, input record, model version. (K 6.W.4; `03-defects.md`.)
 - **Root-cause + guard test** — defect summary · root cause as a single condition sentence · the guard test as a new case. (K 6.W.5; `04-rca.md`.)
 - **Test report + improvement backlog** — coverage · pass rate · top problematic areas · 5-item ranked backlog. (K 6.W.6; `05-report.md`.)
 - **Eval rubric** — 5–7 dimensions, each with a one-sentence definition, a 1–5 scale, anchor descriptions at 1/3/5, and failure examples that score 1. (K 6.D.1; `00-rubric.md`.)
@@ -31,13 +31,13 @@
 
 \* EPAM-provisioned. DIAL is the multi-model gateway; CodeMie (`codemie-claude`) is the EPAM Claude surface.
 
-### Internal Knowledge (EPAM-specific)
+### Internal Knowledge
 
 - The EPAM GenAI policy — the data-class matrix (*"what can I paste where"*) and the test-data handling rules the kata series follows.
 - EPAM DIAL and CodeMie access for the engagement — the approved endpoints for the AI-chat and judge steps.
 - Internal QA accelerators and templates — test-plan, defect, and test-report skeletons where the engagement provides them; the EPAM eval-pack reference layout that the Deep series produces.
 
-### External References (Optional) — self-study shelf
+### External References (Optional)
 
 Organised by theme. Read at least one per cluster relevant to your work; pick depth, not breadth.
 

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 824 384" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="824" height="384" fill="#f8f9fa" rx="8"/>
+  <rect x="0" y="0" width="824" height="44" rx="8" fill="#1a1a2e"/>
+  <rect x="0" y="32" width="824" height="12" fill="#1a1a2e"/>
+  <text x="412" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">Deep Theory — recap</text>
+
+  <!-- mental model strip -->
+  <rect x="16" y="52" width="792" height="38" rx="5" fill="#ede0f5" stroke="#8b5db8"/>
+  <text x="412" y="69" text-anchor="middle" font-size="11" font-weight="600" fill="#55237d">AI is one more governed workload behind the gateway —</text>
+  <text x="412" y="83" text-anchor="middle" font-size="11" font-weight="600" fill="#55237d">agents run the routine; humans own the specs, evals, and guardrails.</text>
+
+  <!-- 8 takeaway chips, 2 columns -->
+  <g font-size="9" fill="#333">
+    <!-- row 1 -->
+    <rect x="16" y="100" width="392" height="56" rx="4" fill="#eef5fb" stroke="#bcd9ec"/>
+    <circle cx="34" cy="128" r="11" fill="#5b9ec9"/><text x="34" y="131" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">1</text>
+    <text x="52" y="123">Runtime reliability = gateway + bounds + SLOs + telemetry</text>
+    <text x="52" y="138">+ lineage + eval-as-monitor; drop one and it's fictional.</text>
+    <rect x="416" y="100" width="392" height="56" rx="4" fill="#eef5fb" stroke="#bcd9ec"/>
+    <circle cx="434" cy="128" r="11" fill="#5b9ec9"/><text x="434" y="131" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">2</text>
+    <text x="452" y="123">FinOps = per-team, per-feature attribution across</text>
+    <text x="452" y="138">both $/CPU-hour and $/token.</text>
+    <!-- row 2 -->
+    <rect x="16" y="162" width="392" height="56" rx="4" fill="#eef5fb" stroke="#bcd9ec"/>
+    <circle cx="34" cy="190" r="11" fill="#5b9ec9"/><text x="34" y="193" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">3</text>
+    <text x="52" y="185">AI incidents have more root causes — the first runbook</text>
+    <text x="52" y="200">page classifies model / data / prompt / infra.</text>
+    <rect x="416" y="162" width="392" height="56" rx="4" fill="#eef5fb" stroke="#bcd9ec"/>
+    <circle cx="434" cy="190" r="11" fill="#5b9ec9"/><text x="434" y="193" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">4</text>
+    <text x="452" y="185">AI-drafted release artefacts count only when grounded</text>
+    <text x="452" y="200">+ gated: draft → SME-reviewed → published.</text>
+    <!-- row 3 -->
+    <rect x="16" y="224" width="392" height="56" rx="4" fill="#eef5fb" stroke="#bcd9ec"/>
+    <circle cx="34" cy="252" r="11" fill="#5b9ec9"/><text x="34" y="255" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">5</text>
+    <text x="52" y="247">AI compresses operational improvement; humans still sign</text>
+    <text x="52" y="262">the postmortem, the migration, and the CVE patch.</text>
+    <rect x="416" y="224" width="392" height="56" rx="4" fill="#eef5fb" stroke="#bcd9ec"/>
+    <circle cx="434" cy="252" r="11" fill="#5b9ec9"/><text x="434" y="255" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">6</text>
+    <text x="452" y="247">Inference is hosting, not an API call — scale on queue</text>
+    <text x="452" y="262">depth, budget TTFT/ITL, plan cold start.</text>
+    <!-- row 4 -->
+    <rect x="16" y="286" width="392" height="56" rx="4" fill="#eef5fb" stroke="#bcd9ec"/>
+    <circle cx="34" cy="314" r="11" fill="#5b9ec9"/><text x="34" y="317" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">7</text>
+    <text x="52" y="309">Support runs in tiers; the improvement loop turns each</text>
+    <text x="52" y="324">incident into a playbook; L3 is for the genuinely new.</text>
+    <rect x="416" y="286" width="392" height="56" rx="4" fill="#eef5fb" stroke="#bcd9ec"/>
+    <circle cx="434" cy="314" r="11" fill="#5b9ec9"/><text x="434" y="317" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">8</text>
+    <text x="452" y="309">A model release is a four-artefact contract change —</text>
+    <text x="452" y="324">pin all four or you can't reproduce production.</text>
+  </g>
+
+  <text x="412" y="364" text-anchor="middle" font-size="10" fill="#888">At L3 the human specifies the agents, reviews what they draft, governs the fleet, and decides what they must not.</text>
+</svg>

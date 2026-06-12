@@ -4,7 +4,7 @@ series_id: 6.W
 module_id: 600
 title: Wide kata series — risk-based test strategy and a shippable test report
 created: 2026-05-27
-last_reviewed: 2026-06-01
+last_reviewed: 2026-06-11
 status: review
 persona: non-role-learner
 reference_case: A
@@ -20,6 +20,8 @@ katas: [6.W.1, 6.W.2, 6.W.3, 6.W.4, 6.W.5, 6.W.6]
 ### 3.1 — Wide kata series (all learners)
 
 > *Goal:* Build a risk-based test strategy and ship a test report + improvement backlog for Meridian Retail Group's **Click & Collect cross-channel flow** — the web-to-store pickup journey that Phase 1 of the omnichannel commerce platform replaces.
+>
+> *Persona:* non-role-learner. A reader with no QA in the seat — they have shipped software and used an AI tool, but have never owned a test plan, a defect log, or a release-readiness call.
 >
 > *Superpower moment:* By the end of the six katas you have an artefact chain — test plan → test cases → test data → defect log → root-cause + guard test → test report — that reads outside QA. You can hand the report to Eva Müller (VP Digital) and David Park (Head of Retail Ops) and they can decide whether to roll Click & Collect to the next two countries.
 >
@@ -121,7 +123,7 @@ This gives up the speed advantage of agent execution. It does not give up the di
 
 ---
 
-##### Kata K 6.W.1 — Pick the app and write the one-page test plan
+##### Kata K 6.W.1 — Write the one-page test plan
 
 **Time:** ~15 min | **Difficulty:** Beginner | **Audience:** all learners
 **Micro-skill:** writing a 1-page test plan with in-scope, out-of-scope, top-3 risks, and entry/exit criteria.
@@ -184,12 +186,12 @@ dependency_fallback: artefacts/600-wide/_fallbacks/6.W.1.sample.md
 
 **Steps.**
 1. Create `01-test-cases.md`. Paste the **In scope** list from `00-test-plan.md` at the top as a reference column.
-2. Write **5 seed cases by hand**, in plain language, one per in-scope surface. Each seed has: title, preconditions, steps (≤4), expected result. Examples to anchor on: a happy reservation+pickup in Milano; a cross-region reservation (Italian customer, German pickup store); identity stitch on first in-store pickup after web sign-up; loyalty-points credit for a partial pickup; SAP inventory freshness check at pickup confirmation.
-3. For each seed, ask the AI: *"Expand this Click & Collect test case into 3 variations: (a) a happy-path version with a different input shape (e.g., Italian customer instead of British), (b) an edge-case version (boundary value — pickup at 47h59 of the 48h window; partial pickup; multi-item order with one item out of stock at pickup), (c) a negative version where the system should reject (PSD2 SCA failed; SAP inventory shows zero between reservation and pickup; merged identity conflict). Output as a table."*
+2. Write **5 seeds by hand — one sentence each**, one per in-scope surface. This is the recipe from Wide Theory Block 3: five *one-sentence* seeds, not five fully-specified cases — the detail (variations, edge, negative) comes from the AI expansion in step 3, and that split is what keeps this kata inside 15 minutes. Examples to anchor on: a happy reservation+pickup in Milano; a cross-region reservation (Italian customer, German pickup store); identity stitch on first in-store pickup after web sign-up; loyalty-points credit for a partial pickup; SAP inventory freshness check at pickup confirmation.
+3. **Expand all five seeds in one prompt, and have the AI tag each row.** Ask the AI: *"Expand each of these five Click & Collect test cases into 3 variations: (a) a happy-path version with a different input shape (e.g., Italian customer instead of British), (b) an edge-case version (boundary value — pickup at 47h59 of the 48h window; partial pickup; multi-item order with one item out of stock at pickup), (c) a negative version where the system should reject (PSD2 SCA failed; SAP inventory shows zero between reservation and pickup; merged identity conflict). Output one table; for each row also propose a category (smoke / regression / critical-path / edge), a priority (1–4), and the in-scope item it exercises."* One batched prompt beats five separate ones, and the proposed tags turn steps 6–7 into a quick review pass instead of authoring twenty tags from scratch.
 4. Paste the 15 expansions into the file under each seed. **Force the negative count:** if fewer than 5 of the 15 are explicit negatives, ask the AI for two more pure negatives — *"Give me two more cases where the system must reject or escalate: e.g., a Klarna split-pay being cancelled mid-reservation, a customer attempting pickup with a different government ID than the reservation name, a loyalty number that resolves to two merged accounts with conflicting tiers."*
 5. Deduplicate by hand. AI often produces near-identical variations; merge them and keep the strongest phrasing.
-6. Categorise each survivor: smoke / regression / critical-path / edge. Smoke is "does Click & Collect load." Critical-path is "must work for the business" (reservation + SAP check + pickup confirmation + loyalty credit). Edge is "uncommon but consequential" (cross-region, multi-item partial, identity merge collision).
-7. Set priority 1–4 per case using the risk score from `00-test-plan.md`. Priority 1 = blocks the Italy pilot ship; priority 4 = nice to have.
+6. **Re-tag — review the AI's category proposals rather than assigning from scratch:** smoke / regression / critical-path / edge. Smoke is "does Click & Collect load." Critical-path is "must work for the business" (reservation + SAP check + pickup confirmation + loyalty credit). Edge is "uncommon but consequential" (cross-region, multi-item partial, identity merge collision). The AI over-marks cases as critical-path — correct the ones it got wrong.
+7. **Adjust the AI's proposed priority** (1–4) against the risk score from `00-test-plan.md` — correct its proposals, don't number all twenty from a blank slate. Priority 1 = blocks the Italy pilot ship; priority 4 = nice to have.
 
 **Tips: failure modes I've actually seen.**
 - All 20 cases pass when the feature has a real bug — the test asserts the response shape, not the user outcome. Check: does at least half the suite name a user-visible outcome (customer leaves with the item; loyalty points appear in the app within 30s; SCA challenge surfaces correctly to the EU customer)?
@@ -249,7 +251,7 @@ dependency_fallback: artefacts/600-wide/_fallbacks/6.W.2.sample.md
 ##### Kata K 6.W.4 — Execute the suite with an AI browser agent and log the defects
 
 **Time:** ~15 min | **Difficulty:** Beginner | **Audience:** all learners
-**Micro-skill:** driving an AI browser agent (Playwright MCP via Claude Desktop or Cursor) through your test cases and logging each defect with a three-step reproduction, severity, and priority.
+**Micro-skill:** driving an AI browser agent (Playwright MCP via Claude Desktop or Cursor) through your test cases and logging each defect with a minimal reproducible step sequence, severity, and priority.
 
 **Tools, cost, and access:**
 - The running Click & Collect feature in Meridian's QA environment, a stub harness, or any comparable web application you have access to — note the target in the report
@@ -261,25 +263,25 @@ dependency_fallback: artefacts/600-wide/_fallbacks/6.W.2.sample.md
 **Input.** `01-test-cases.md` (the suite) and `02-test-data.json` (the data) from the prior katas. **Fallback if you skipped either:** pick 3 critical-path Click & Collect cases (web reservation, SAP inventory check at pickup, loyalty-points credit) and 3 negative cases (PSD2 SCA failure, identity-merge collision, SAP timeout) plus 5 realistic input records before continuing.
 ```yaml
 kata_id: 6.W.4
-consumes_from: 6.W.3
+consumes_from: 6.W.2, 6.W.3
 dependency_fallback: artefacts/600-wide/_fallbacks/6.W.3.sample.md
 ```
 
-**Goal.** `03-defects.md` listing every observed defect with: title (names the user impact, not the symptom), 3-step reproduction, expected, actual, severity (1–4), priority (1–4). For any AI-assisted surface touched (e.g., a recommendation tile inside the cart, or the customer-service assistant the Deep series tests), also capture: the prompt used, the input record, and the model version.
+**Goal.** `03-defects.md` listing every observed defect with: title (names the user impact, not the symptom), minimal reproducible steps, expected, actual, severity (1–4), priority (1–4). For any AI-assisted surface touched (e.g., a recommendation tile inside the cart, or the customer-service assistant the Deep series tests), also capture: the prompt used, the input record, and the model version.
 
 **Superpower moment.** Every defect you log comes with a reproduction a teammate can follow start to finish without asking you a single question.
 
 **Steps.**
-1. Pick the 10 highest-priority cases from `01-test-cases.md`. (You will not run all 15–20 in 15 minutes — the priority ranking pays off here.)
+1. Pick the **4 highest-priority cases** from `01-test-cases.md` — the top three critical-path cases plus the single highest-priority negative. (You will not run the whole suite in 15 minutes; four agent-driven runs is the realistic budget, and the priority ranking is what makes four enough.)
 2. For each case, describe the scenario to the AI browser agent in plain language: *"Open `<url>`, sign in as `<customer from 02-test-data.json>`, navigate to the Click & Collect reservation for item `<order_id>` at store `<store_id>`, and complete the pickup flow. Report what happened at each step and whether it matched this expected outcome: `<paste expected from 01-test-cases.md>`."* The Playwright MCP agent navigates the browser, captures screenshots, and reports back. You observe and confirm whether the result matches the expected.
 3. For each failure, write a defect entry immediately — do not batch. The defect entry has these fields:
    - **Title** — names the user impact. *"POS terminal accepts pickup confirmation for an order whose inventory was cancelled 3 minutes earlier — customer leaves empty-handed."* Not *"weird behaviour."*
-   - **Steps to reproduce** — 3 steps max. Copy them from the AI agent's step trace; trim to the essential sequence that triggers the failure.
+   - **Steps to reproduce** — numbered, minimal. Copy from the AI agent's step trace; trim to the essential sequence that triggers the failure.
    - **Expected** and **Actual** — one sentence each.
    - **Severity** — 1 (blocker) to 4 (cosmetic). What is the impact when it hits?
    - **Priority** — 1 (now) to 4 (whenever). How soon do we fix?
    - For any AI-assisted surface: **prompt**, **input record**, **model version**.
-4. After the 10 cases run, sort the defect list by priority. Top of the file = priority 1.
+4. After the four cases run, sort the defect list by priority. Top of the file = priority 1.
 5. If you observe behaviour that is wrong but you cannot reproduce, do **not** file it as a defect. Add a "Stories" section at the bottom and note it there. Stories are leads for the next test session, not defects.
 
 **Tips: failure modes I've actually seen.**
@@ -355,7 +357,7 @@ dependency_fallback: artefacts/600-wide/_fallbacks/6.W.4.sample.md
 **Input.** All five prior artefacts: `00-test-plan.md`, `01-test-cases.md`, `02-test-data.json`, `03-defects.md`, `04-rca.md`. **Fallback if you skipped any:** use placeholder numbers for the missing inputs and flag them as `[ESTIMATED]` in the report — but only do this once; if you skipped more than one kata, restart the chain.
 ```yaml
 kata_id: 6.W.6
-consumes_from: 6.W.5
+consumes_from: 6.W.1, 6.W.2, 6.W.3, 6.W.4, 6.W.5
 dependency_fallback: artefacts/600-wide/_fallbacks/6.W.5.sample.md
 ```
 

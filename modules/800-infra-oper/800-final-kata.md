@@ -4,8 +4,8 @@ series_id: 8.W
 module_id: 800
 title: Final Kata — Author a project-grounded Ops role-agent
 created: 2026-05-27
-last_reviewed: 2026-06-01
-status: draft
+last_reviewed: 2026-06-11
+status: review
 persona: all-learners
 reference_case: learner-project
 superpower_moment: In a single run, you package your whole ops station — triage, IaC audit, change-costing, runtime bounds, and runbook drafting — as one read-only agent file a teammate loads and runs on a fresh incident or PR, and that escalates every write to live infrastructure instead of executing it.
@@ -340,7 +340,7 @@ You've written the file. The flow is the same everywhere:
 2. Open a session or chat **in that project**.
 3. Describe your task in plain words (*"triage this failing pod from the describe + logs"*) — or call the agent directly using the **How to invoke** column.
 
-**On EPAM engagements, the default runtime is Codemie Claude (Claude Code).** Everything else in the table is an alternative — none is required.
+**On EPAM engagements, the default runtime is CodeMie Claude (Claude Code).** Everything else in the table is an alternative — none is required.
 
 **No runtime?** Every step works by hand — the full by-hand procedure is in Step 7.
 

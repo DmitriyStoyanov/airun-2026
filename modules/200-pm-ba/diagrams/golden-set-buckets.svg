@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 296" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="680" height="296" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="340" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The golden set — 20 prompts that cover failure, not just success</text>
+
+  <!-- Happy path: 6 (green = success coverage) -->
+  <text x="20" y="82" font-size="10.5" fill="#333">Happy path</text>
+  <rect x="160" y="64" width="264" height="26" fill="#d4edd8" stroke="#4a9e58" rx="3"/>
+  <text x="434" y="82" font-size="11" font-weight="600" fill="#1e6b2a">6</text>
+
+  <!-- Edge cases: 6 -->
+  <text x="20" y="118" font-size="10.5" fill="#333">Edge cases</text>
+  <rect x="160" y="100" width="264" height="26" fill="#d8eaf6" stroke="#5b9ec9" rx="3"/>
+  <text x="434" y="118" font-size="11" font-weight="600" fill="#1d5f8a">6</text>
+
+  <!-- Adversarial: 4 -->
+  <text x="20" y="154" font-size="10.5" fill="#333">Adversarial</text>
+  <rect x="160" y="136" width="176" height="26" fill="#d8eaf6" stroke="#5b9ec9" rx="3"/>
+  <text x="346" y="154" font-size="11" font-weight="600" fill="#1d5f8a">4</text>
+
+  <!-- Multilingual: 2 -->
+  <text x="20" y="190" font-size="10.5" fill="#333">Multilingual</text>
+  <rect x="160" y="172" width="88" height="26" fill="#d8eaf6" stroke="#5b9ec9" rx="3"/>
+  <text x="258" y="190" font-size="11" font-weight="600" fill="#1d5f8a">2</text>
+
+  <!-- Sensitive: 2 -->
+  <text x="20" y="226" font-size="10.5" fill="#333">Sensitive</text>
+  <rect x="160" y="208" width="88" height="26" fill="#d8eaf6" stroke="#5b9ec9" rx="3"/>
+  <text x="258" y="226" font-size="11" font-weight="600" fill="#1d5f8a">2</text>
+
+  <!-- Legend + total -->
+  <rect x="160" y="250" width="12" height="12" fill="#d4edd8" stroke="#4a9e58"/>
+  <text x="178" y="260" font-size="9.5" fill="#555">success coverage</text>
+  <rect x="300" y="250" width="12" height="12" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="318" y="260" font-size="9.5" fill="#555">failure / edge / stress coverage</text>
+  <text x="664" y="260" text-anchor="end" font-size="10.5" font-weight="600" fill="#333">Total: 20 prompts</text>
+
+  <!-- Footer -->
+  <text x="340" y="284" text-anchor="middle" font-size="10" fill="#888">Store the expected behaviour per prompt (refuse / redirect / clarify / complete), not an exact output string.</text>
+</svg>

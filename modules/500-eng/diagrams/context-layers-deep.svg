@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 340" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="860" height="340" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="430" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Layered context — what loads, the concrete artefact, how it goes stale, and what refreshes it</text>
+
+  <!-- Column headers -->
+  <text x="250" y="56" text-anchor="middle" font-size="11" font-weight="600" fill="#555">Concrete artefact</text>
+  <text x="500" y="56" text-anchor="middle" font-size="11" font-weight="600" fill="#555">Staleness risk</text>
+  <text x="730" y="56" text-anchor="middle" font-size="11" font-weight="600" fill="#555">Refresh trigger</text>
+
+  <!-- HOT band -->
+  <rect x="20" y="66" width="820" height="74" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="36" y="98" font-size="15" font-weight="700" fill="#1d5f8a">HOT</text>
+  <text x="36" y="116" font-size="9" fill="#1d5f8a">every session,</text>
+  <text x="36" y="128" font-size="9" fill="#1d5f8a">automatic</text>
+  <text x="148" y="98" font-size="10.5" fill="#333">AGENTS.md, CLAUDE.md,</text>
+  <text x="148" y="114" font-size="10.5" fill="#333">.cursorrules,</text>
+  <text x="148" y="130" font-size="10.5" fill="#333">copilot-instructions.md</text>
+  <text x="396" y="106" font-size="10.5" fill="#333">Contradiction with</text>
+  <text x="396" y="122" font-size="10.5" fill="#333">repo reality</text>
+  <text x="622" y="106" font-size="10.5" fill="#333">Any major convention</text>
+  <text x="622" y="122" font-size="10.5" fill="#333">or architecture change</text>
+
+  <!-- WARM band -->
+  <rect x="20" y="150" width="820" height="74" rx="4" fill="#f5e6d3" stroke="#c9956a" stroke-width="1.5"/>
+  <text x="36" y="182" font-size="15" font-weight="700" fill="#7a4a1e">WARM</text>
+  <text x="36" y="200" font-size="9" fill="#7a4a1e">by task —</text>
+  <text x="36" y="212" font-size="9" fill="#7a4a1e">does most work</text>
+  <text x="148" y="182" font-size="10.5" fill="#333">docs/context/stack.md,</text>
+  <text x="148" y="198" font-size="10.5" fill="#333">architecture.md, Skills,</text>
+  <text x="148" y="214" font-size="10.5" fill="#333">pattern catalog</text>
+  <text x="396" y="190" font-size="10.5" fill="#333">Drift from the actual</text>
+  <text x="396" y="206" font-size="10.5" fill="#333">stack and architecture</text>
+  <text x="622" y="190" font-size="10.5" fill="#333">Stack change, library</text>
+  <text x="622" y="206" font-size="10.5" fill="#333">upgrade, pattern update</text>
+
+  <!-- COLD band -->
+  <rect x="20" y="234" width="820" height="74" rx="4" fill="#ede0f5" stroke="#8b5db8" stroke-width="1.5"/>
+  <text x="36" y="266" font-size="15" font-weight="700" fill="#55237d">COLD</text>
+  <text x="36" y="284" font-size="9" fill="#55237d">on demand,</text>
+  <text x="36" y="296" font-size="9" fill="#55237d">for history</text>
+  <text x="148" y="266" font-size="10.5" fill="#333">context/cold/adr-archive/,</text>
+  <text x="148" y="282" font-size="10.5" fill="#333">incident-notes/,</text>
+  <text x="148" y="298" font-size="10.5" fill="#333">gap-log.md</text>
+  <text x="396" y="274" font-size="10.5" fill="#333">Low-value growth</text>
+  <text x="396" y="290" font-size="10.5" fill="#333">obscures relevant records</text>
+  <text x="622" y="274" font-size="10.5" fill="#333">Adding meaningful records</text>
+  <text x="622" y="290" font-size="10.5" fill="#333">or pruning obsolete ones</text>
+
+  <!-- Footer note -->
+  <text x="430" y="328" text-anchor="middle" font-size="11" fill="#888">Warm does the most work; couple every refresh to the engineering event that changed repo reality — not to a periodic review.</text>
+</svg>

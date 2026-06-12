@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 392" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="800" height="392" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="400" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Deep Theory — recap</text>
+
+  <!-- Mental-model strip -->
+  <rect x="24" y="42" width="752" height="58" rx="4" fill="#ede0f5" stroke="#8b5db8" stroke-width="1.5"/>
+  <text x="400" y="59" text-anchor="middle" font-size="9" font-weight="700" fill="#8b5db8">THE ONE PRINCIPLE</text>
+  <text x="400" y="77" text-anchor="middle" font-size="11.5" font-weight="600" fill="#55237d">At L3 the AI workflow is a system, not a tool — versioned context, independent verification,</text>
+  <text x="400" y="93" text-anchor="middle" font-size="11.5" font-weight="600" fill="#55237d">and PRs that carry enough evidence for any downstream role to act without reconstructing the session.</text>
+
+  <!-- Chip 1 -->
+  <rect x="24" y="114" width="752" height="30" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1"/>
+  <circle cx="44" cy="129" r="10" fill="#5b9ec9"/>
+  <text x="44" y="133" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">1</text>
+  <text x="64" y="133" font-size="10.5" fill="#1d5f8a">The AI workflow is infrastructure you version, not a habit you keep — drift in it is drift in agent behaviour.</text>
+
+  <!-- Chip 2 -->
+  <rect x="24" y="148" width="752" height="30" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1"/>
+  <circle cx="44" cy="163" r="10" fill="#5b9ec9"/>
+  <text x="44" y="167" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">2</text>
+  <text x="64" y="167" font-size="10.5" fill="#1d5f8a">Separate the scopes that travel differently — a Skill, a rule file, an accelerator; conflating two breaks on transfer.</text>
+
+  <!-- Chip 3 -->
+  <rect x="24" y="182" width="752" height="30" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1"/>
+  <circle cx="44" cy="197" r="10" fill="#5b9ec9"/>
+  <text x="44" y="201" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">3</text>
+  <text x="64" y="201" font-size="10.5" fill="#1d5f8a">The spec is a living contract; the brownfield REMOVED section is where behaviour is silently lost.</text>
+
+  <!-- Chip 4 -->
+  <rect x="24" y="216" width="752" height="30" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1"/>
+  <circle cx="44" cy="231" r="10" fill="#5b9ec9"/>
+  <text x="44" y="235" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">4</text>
+  <text x="64" y="235" font-size="10.5" fill="#1d5f8a">Verification only counts when it is independent — a separate context, not a different framework.</text>
+
+  <!-- Chip 5 -->
+  <rect x="24" y="250" width="752" height="30" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1"/>
+  <circle cx="44" cy="265" r="10" fill="#5b9ec9"/>
+  <text x="44" y="269" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">5</text>
+  <text x="64" y="269" font-size="10.5" fill="#1d5f8a">Enforce server-side, not on the workstation — hooks help, CI required checks enforce.</text>
+
+  <!-- Chip 6 -->
+  <rect x="24" y="284" width="752" height="30" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1"/>
+  <circle cx="44" cy="299" r="10" fill="#5b9ec9"/>
+  <text x="44" y="303" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">6</text>
+  <text x="64" y="303" font-size="10.5" fill="#1d5f8a">Evidence is the deliverable, not the code alone — session logs, provenance blocks, replay packets.</text>
+
+  <!-- Chip 7 -->
+  <rect x="24" y="318" width="752" height="30" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1"/>
+  <circle cx="44" cy="333" r="10" fill="#5b9ec9"/>
+  <text x="44" y="337" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">7</text>
+  <text x="64" y="337" font-size="10.5" fill="#1d5f8a">The boundary stays human — merge, security paths, irreversible migrations, gate overrides.</text>
+
+  <!-- Footer -->
+  <text x="400" y="372" text-anchor="middle" font-size="11" fill="#888">Every discipline exists because something breaks when it is absent — and agent confidence is not accountability.</text>
+</svg>

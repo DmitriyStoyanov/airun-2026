@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" font-family="system-ui,sans-serif" font-size="12">
+  <defs>
+    <marker id="supervised-async-spectrum--arrow" viewBox="0 0 8 6" refX="8" refY="3"
+            markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+  <rect width="860" height="300" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="430" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Supervised ↔ async — a spectrum, chosen by risk; most real sessions sit in the middle</text>
+
+  <!-- Spectrum bar -->
+  <rect x="24" y="52" width="256" height="44" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="152" y="74" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">Supervised</text>
+  <text x="152" y="89" text-anchor="middle" font-size="9.5" fill="#555">present, approves each step</text>
+
+  <rect x="284" y="52" width="248" height="44" rx="4" fill="#ede0f5" stroke="#8b5db8" stroke-width="1.5"/>
+  <text x="408" y="74" text-anchor="middle" font-size="12" font-weight="600" fill="#55237d">Mixed-mode</text>
+  <text x="408" y="89" text-anchor="middle" font-size="9.5" fill="#555">risky steps supervised</text>
+
+  <rect x="536" y="52" width="256" height="44" rx="4" fill="#f5e6d3" stroke="#c9956a" stroke-width="1.5"/>
+  <text x="664" y="74" text-anchor="middle" font-size="12" font-weight="600" fill="#7a4a1e">Async</text>
+  <text x="664" y="89" text-anchor="middle" font-size="9.5" fill="#555">runs in background, delivers a PR</text>
+
+  <!-- Trade-off axis -->
+  <line x1="24" y1="112" x2="792" y2="112" stroke="#999" stroke-width="1.5"
+        marker-start="url(#supervised-async-spectrum--arrow)" marker-end="url(#supervised-async-spectrum--arrow)"/>
+  <text x="28" y="128" font-size="9.5" fill="#888">review per step · less PR evidence needed</text>
+  <text x="788" y="128" text-anchor="end" font-size="9.5" fill="#888">review per result · more PR evidence needed</text>
+
+  <!-- When to use: supervised -->
+  <text x="152" y="156" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Use supervised when</text>
+  <text x="28" y="178" font-size="10" fill="#333">▸ security-sensitive path</text>
+  <text x="28" y="196" font-size="10" fill="#333">▸ poorly-understood codebase</text>
+  <text x="28" y="214" font-size="10" fill="#333">▸ irreversible blast radius</text>
+  <text x="28" y="232" font-size="10" fill="#333">▸ novel domain</text>
+  <text x="28" y="250" font-size="10" fill="#333">▸ ambiguous / shifting goal</text>
+
+  <!-- Middle note -->
+  <text x="408" y="178" text-anchor="middle" font-size="10" fill="#55237d">supervise the spec &amp;</text>
+  <text x="408" y="194" text-anchor="middle" font-size="10" fill="#55237d">security-sensitive edits,</text>
+  <text x="408" y="210" text-anchor="middle" font-size="10" fill="#55237d">async the scaffolding</text>
+
+  <!-- When to use: async -->
+  <text x="664" y="156" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">Use async when</text>
+  <text x="540" y="178" font-size="10" fill="#333">▸ well-bounded, unambiguous task</text>
+  <text x="540" y="196" font-size="10" fill="#333">▸ low-risk, reversible change</text>
+  <text x="540" y="214" font-size="10" fill="#333">▸ strong review culture</text>
+  <text x="540" y="232" font-size="10" fill="#333">▸ independent parallel tasks</text>
+
+  <!-- Footer -->
+  <text x="430" y="284" text-anchor="middle" font-size="11" fill="#888">The less the engineer watched, the more the PR must carry. ~4–6 parallel async agents is the practical ceiling — review load is the bottleneck.</text>
+</svg>

@@ -1,0 +1,53 @@
+<svg viewBox="0 0 820 430" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="820" height="430" fill="#f8f9fa" rx="10"/>
+  <defs>
+    <marker id="autonomy--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="46" rx="10" fill="#1a1a2e"/>
+  <rect x="0" y="34" width="820" height="12" fill="#1a1a2e"/>
+  <text x="410" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" letter-spacing="0.3">AI Autonomy Tiers — escalating governance</text>
+  <text x="410" y="64" text-anchor="middle" font-size="10" fill="#666">A human classifies the tier · more autonomy → more governance required</text>
+
+  <line x1="272" y1="322" x2="292" y2="322" stroke="#999" stroke-width="1.5" marker-end="url(#autonomy--arrow)"/>
+  <line x1="526" y1="242" x2="546" y2="242" stroke="#999" stroke-width="1.5" marker-end="url(#autonomy--arrow)"/>
+
+  <rect x="40" y="268" width="232" height="120" rx="6" fill="#eef5fb" stroke="#9cc4e0"/>
+  <rect x="40" y="268" width="232" height="26" rx="6" fill="#5b9ec9"/>
+  <text x="156" y="285" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Tier 1 — Assisted</text>
+  <text x="52" y="312" font-size="9.5" fill="#333">Human reviews and executes</text>
+  <text x="52" y="326" font-size="9.5" fill="#333">every action.</text>
+  <text x="52" y="348" font-size="9.5" font-weight="700" fill="#1a5276">Required controls:</text>
+  <text x="52" y="362" font-size="9.5" fill="#333">▸ Standard secure-coding</text>
+  <text x="52" y="376" font-size="9.5" fill="#333">▸ No extra governance</text>
+
+  <rect x="294" y="188" width="232" height="200" rx="6" fill="#e3eef7" stroke="#7aaed1"/>
+  <rect x="294" y="188" width="232" height="26" rx="6" fill="#2980b9"/>
+  <text x="410" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Tier 2 — Augmented</text>
+  <text x="306" y="232" font-size="9.5" fill="#333">AI recommends; a human must</text>
+  <text x="306" y="246" font-size="9.5" fill="#333">approve consequential actions</text>
+  <text x="306" y="260" font-size="9.5" fill="#333">before execution.</text>
+  <text x="306" y="284" font-size="9.5" font-weight="700" fill="#1a5276">Required controls:</text>
+  <text x="306" y="300" font-size="9.5" fill="#333">▸ Threat model</text>
+  <text x="306" y="316" font-size="9.5" fill="#333">▸ Formal risk acceptance</text>
+  <text x="306" y="332" font-size="9.5" fill="#333">▸ Comprehensive audit logging</text>
+
+  <rect x="548" y="96" width="232" height="292" rx="6" fill="#dce8f2" stroke="#5b93bf"/>
+  <rect x="548" y="96" width="232" height="26" rx="6" fill="#1a5276"/>
+  <text x="664" y="113" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Tier 3 — Agentic</text>
+  <text x="560" y="140" font-size="9.5" fill="#333">AI takes actions autonomously</text>
+  <text x="560" y="154" font-size="9.5" fill="#333">within a defined scope.</text>
+  <text x="560" y="178" font-size="9.5" font-weight="700" fill="#1a5276">Required controls:</text>
+  <text x="560" y="194" font-size="9.5" fill="#333">▸ Threat model</text>
+  <text x="560" y="210" font-size="9.5" fill="#333">▸ Policy-as-code validation</text>
+  <text x="560" y="226" font-size="9.5" fill="#333">▸ Security eval rubrics</text>
+  <text x="560" y="242" font-size="9.5" fill="#333">▸ Formal governance charter</text>
+  <text x="560" y="258" font-size="9.5" fill="#333">▸ Tested, out-of-band kill-switch</text>
+  <rect x="560" y="270" width="208" height="22" rx="4" fill="#1a5276"/>
+  <text x="664" y="285" text-anchor="middle" font-size="9.5" font-weight="600" fill="#fff">Full governance suite</text>
+
+  <rect x="40" y="398" width="740" height="26" rx="5" fill="#fdf2f2" stroke="#e74c3c"/>
+  <text x="410" y="415" text-anchor="middle" font-size="10" font-weight="600" fill="#c0392b">⚠  Under-classifying a Tier 3 system as Tier 2 to dodge governance is a critical failure, not a design choice.</text>
+</svg>

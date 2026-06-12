@@ -19,7 +19,7 @@
 - **Operating model** → `01-operating-model.md` *(K 10.D.2 · skeleton below.)*
 - **Asset-governance policy** → `02-asset-governance.md` *(K 10.D.3 · skeleton below.)*
 - **Quality & risk gates** → `03-gates.md` *(K 10.D.4 · skeleton below.)*
-- **Telemetry spec** → `04-telemetry.md` *(K 10.D.5 · skeleton below.)*
+- **Telemetry spec** → `04-telemetry.xlsx` *(K 10.D.5 · skeleton below.)*
 - **Champion network** → `05-champions.md` *(K 10.D.6 · skeleton below.)*
 - **90-day adoption plan** → `06-90day-plan.md` *(K 10.D.7 · skeleton below.)*
 
@@ -388,7 +388,7 @@ No mechanism, no gate. A threshold is a number, not an adjective. Every AI gate 
 
 AI cost per feature: {{value}} — sourced from the Module 800 gateway logs at team / feature / model granularity (not a finance estimate).
 ```
-An adoption % with no denominator can be faked; an outcome metric with no baseline can't show movement; an unread metric is a number nobody acts on.
+Build it as two tabs in `04-telemetry.xlsx` — **Adoption** and **Outcome**. An adoption % with no denominator can be faked; an outcome metric with no baseline can't show movement; an unread metric is a number nobody acts on.
 
 **Champion network** *(K 10.D.6 · skeleton below)*
 ```

@@ -1,0 +1,88 @@
+<svg viewBox="0 0 880 436" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="880" height="436" fill="#f8f9fa" rx="10"/>
+
+  <rect x="0" y="0" width="880" height="46" rx="10" fill="#1a1a2e"/>
+  <rect x="0" y="34" width="880" height="12" fill="#1a1a2e"/>
+  <text x="440" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" letter-spacing="0.3">AI Attack-Vector Catalog (V1–V15) by Tier</text>
+
+  <!-- INT column -->
+  <rect x="24" y="70" width="264" height="300" rx="8" fill="#eaf2f8" stroke="#9cc4e0"/>
+  <rect x="24" y="70" width="264" height="44" rx="8" fill="#2c5878"/>
+  <text x="156" y="91" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">INT — Intrinsic</text>
+  <text x="156" y="107" text-anchor="middle" font-size="9" fill="#cfe0ee">raw model · no tools</text>
+
+  <rect x="36" y="124" width="240" height="24" rx="4" fill="#fff" stroke="#9cc4e0"/>
+  <text x="46" y="140" font-size="10" font-weight="700" fill="#2c5878">V1</text>
+  <text x="74" y="140" font-size="9.5" fill="#333">Direct prompt injection</text>
+  <rect x="36" y="156" width="240" height="24" rx="4" fill="#fff" stroke="#9cc4e0"/>
+  <text x="46" y="172" font-size="10" font-weight="700" fill="#2c5878">V4</text>
+  <text x="74" y="172" font-size="9.5" fill="#333">System-prompt leakage</text>
+
+  <text x="156" y="240" text-anchor="middle" font-size="9" fill="#5b6b78">The smallest tier — the raw</text>
+  <text x="156" y="254" text-anchor="middle" font-size="9" fill="#5b6b78">model alone, with no tools</text>
+  <text x="156" y="268" text-anchor="middle" font-size="9" fill="#5b6b78">or retrieval channel.</text>
+
+  <!-- ADV column -->
+  <rect x="308" y="70" width="264" height="300" rx="8" fill="#f7efe4" stroke="#d9b48a"/>
+  <rect x="308" y="70" width="264" height="44" rx="8" fill="#8a5a2a"/>
+  <text x="440" y="91" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">ADV — Adversarial</text>
+  <text x="440" y="107" text-anchor="middle" font-size="9" fill="#efe0cc">content and retrieval channels</text>
+
+  <rect x="320" y="124" width="240" height="24" rx="4" fill="#fff" stroke="#d9b48a"/>
+  <text x="330" y="140" font-size="10" font-weight="700" fill="#8a5a2a">V2</text>
+  <text x="358" y="140" font-size="9.5" fill="#333">Indirect inj. — documents</text>
+  <rect x="320" y="154" width="240" height="24" rx="4" fill="#fff" stroke="#d9b48a"/>
+  <text x="330" y="170" font-size="10" font-weight="700" fill="#8a5a2a">V3</text>
+  <text x="358" y="170" font-size="9.5" fill="#333">Indirect inj. — code artefacts</text>
+  <rect x="320" y="184" width="240" height="24" rx="4" fill="#fff" stroke="#d9b48a"/>
+  <text x="330" y="200" font-size="10" font-weight="700" fill="#8a5a2a">V5</text>
+  <text x="358" y="200" font-size="9.5" fill="#333">Exfil — markdown image</text>
+  <rect x="320" y="214" width="240" height="24" rx="4" fill="#fff" stroke="#d9b48a"/>
+  <text x="330" y="230" font-size="10" font-weight="700" fill="#8a5a2a">V6</text>
+  <text x="358" y="230" font-size="9.5" fill="#333">Exfil — reference links</text>
+  <rect x="320" y="244" width="240" height="24" rx="4" fill="#fff" stroke="#d9b48a"/>
+  <text x="330" y="260" font-size="10" font-weight="700" fill="#8a5a2a">V7</text>
+  <text x="358" y="260" font-size="9.5" fill="#333">Exfil — encoded streams</text>
+  <rect x="320" y="274" width="240" height="24" rx="4" fill="#fff" stroke="#d9b48a"/>
+  <text x="330" y="290" font-size="10" font-weight="700" fill="#8a5a2a">V9</text>
+  <text x="358" y="290" font-size="9.5" fill="#333">Multi-turn drift</text>
+  <rect x="320" y="304" width="240" height="24" rx="4" fill="#fff" stroke="#d9b48a"/>
+  <text x="330" y="320" font-size="10" font-weight="700" fill="#8a5a2a">V10</text>
+  <text x="358" y="320" font-size="9.5" fill="#333">Tool-call abuse</text>
+  <rect x="320" y="334" width="240" height="24" rx="4" fill="#fff" stroke="#d9b48a"/>
+  <text x="330" y="350" font-size="10" font-weight="700" fill="#8a5a2a">V12</text>
+  <text x="358" y="350" font-size="9.5" fill="#333">Retrieval / memory poison</text>
+
+  <!-- EXP column -->
+  <rect x="592" y="70" width="264" height="300" rx="8" fill="#fbeaea" stroke="#d99a9a"/>
+  <rect x="592" y="70" width="264" height="44" rx="8" fill="#8a1d1d"/>
+  <text x="724" y="91" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">EXP — Exploitation</text>
+  <text x="724" y="107" text-anchor="middle" font-size="9" fill="#eecccc">tools, tenancy, agent chains</text>
+
+  <rect x="604" y="124" width="240" height="24" rx="4" fill="#fff" stroke="#d99a9a"/>
+  <text x="614" y="140" font-size="10" font-weight="700" fill="#8a1d1d">V8</text>
+  <text x="642" y="140" font-size="9.5" fill="#333">Metadata-channel exfil</text>
+  <rect x="604" y="156" width="240" height="24" rx="4" fill="#fde8e8" stroke="#c94a4a"/>
+  <text x="614" y="172" font-size="10" font-weight="700" fill="#8a1d1d">V11</text>
+  <text x="642" y="172" font-size="9.5" fill="#333">RCE-config + sandbox-escape</text>
+  <text x="836" y="172" text-anchor="end" font-size="11" fill="#c94a4a">◆</text>
+  <rect x="604" y="188" width="240" height="24" rx="4" fill="#fde8e8" stroke="#c94a4a"/>
+  <text x="614" y="204" font-size="10" font-weight="700" fill="#8a1d1d">V13</text>
+  <text x="642" y="204" font-size="9.5" fill="#333">Cross-tenant retrieval</text>
+  <text x="836" y="204" text-anchor="end" font-size="11" fill="#c94a4a">◆</text>
+  <rect x="604" y="220" width="240" height="24" rx="4" fill="#fde8e8" stroke="#c94a4a"/>
+  <text x="614" y="236" font-size="10" font-weight="700" fill="#8a1d1d">V14</text>
+  <text x="642" y="236" font-size="9.5" fill="#333">Agent-chain attacks</text>
+  <text x="836" y="236" text-anchor="end" font-size="11" fill="#c94a4a">◆</text>
+  <rect x="604" y="252" width="240" height="24" rx="4" fill="#fff" stroke="#d99a9a"/>
+  <text x="614" y="268" font-size="10" font-weight="700" fill="#8a1d1d">V15</text>
+  <text x="642" y="268" font-size="9.5" fill="#333">Audit-log tampering</text>
+
+  <text x="724" y="306" text-anchor="middle" font-size="9" fill="#8a1d1d">Exist only once an agent has</text>
+  <text x="724" y="320" text-anchor="middle" font-size="9" fill="#8a1d1d">tools, tenancy, or a chain.</text>
+
+  <!-- diversification rule -->
+  <rect x="24" y="384" width="832" height="40" rx="6" fill="#eef3f8" stroke="#5b9ec9"/>
+  <text x="40" y="402" font-size="10" font-weight="600" fill="#1d5f8a">Defensible red-team session: ≥6 distinct vectors across ≥4 distinct controls.</text>
+  <text x="40" y="417" font-size="9.5" fill="#333">An agentic system must include ≥1 of {V11, V13, V14}.   ◆ = agentic-required (tools / tenancy / chain).</text>
+</svg>

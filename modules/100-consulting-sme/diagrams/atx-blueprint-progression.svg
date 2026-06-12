@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 590" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="660" height="590" fill="#fafafa" rx="8"/>
+  <text x="330" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The ATX Blueprint — the canonical agentic-transformation progression</text>
+
+  <rect x="120" y="46" width="420" height="38" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="330" y="62" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Cognitive Load Mapping</text>
+  <text x="330" y="77" text-anchor="middle" font-size="8.5" fill="#555">lived processes → JTBD → zones &amp; breakpoints → 8-dim micro-task map</text>
+
+  <rect x="120" y="92" width="420" height="38" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="330" y="108" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Delegation Suitability</text>
+  <text x="330" y="123" text-anchor="middle" font-size="8.5" fill="#555">score the 8 dimensions → assign 1 of 5 delegation archetypes</text>
+
+  <rect x="120" y="138" width="420" height="38" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="330" y="154" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Volume × Value analysis</text>
+  <text x="330" y="169" text-anchor="middle" font-size="8.5" fill="#555">high volume + non-deterministic decision effort = agentic value</text>
+
+  <rect x="120" y="184" width="420" height="38" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="330" y="200" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">TCO check — the hard economic gate</text>
+  <text x="330" y="215" text-anchor="middle" font-size="8.5" fill="#555">total cost of autonomy vs value realised; only proceed if economics closes</text>
+
+  <rect x="120" y="230" width="420" height="38" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="330" y="246" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Agent Mapping</text>
+  <text x="330" y="261" text-anchor="middle" font-size="8.5" fill="#555">six artefacts: Purpose · Activity · Autonomy · System · Context · Roadmap</text>
+
+  <rect x="120" y="276" width="420" height="38" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="330" y="292" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Control Plane Selection</text>
+  <text x="330" y="307" text-anchor="middle" font-size="8.5" fill="#555">SaaS ecosystem · hyperscaler platform · independent agentic platform</text>
+
+  <rect x="120" y="322" width="420" height="38" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="330" y="338" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Platform Strategy</text>
+  <text x="330" y="353" text-anchor="middle" font-size="8.5" fill="#555">shared integrations · tool registry · orchestration · eval harnesses</text>
+
+  <rect x="120" y="368" width="420" height="38" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="330" y="384" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Economics</text>
+  <text x="330" y="399" text-anchor="middle" font-size="8.5" fill="#555">token + tool + infra + HITL cost per case; ROI; self-financing waves</text>
+
+  <rect x="120" y="414" width="420" height="38" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="330" y="430" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Calibration (Sigma engineering)</text>
+  <text x="330" y="445" text-anchor="middle" font-size="8.5" fill="#555">mock env, tune accuracy vs cost; release only when economics survives reality</text>
+
+  <rect x="120" y="460" width="420" height="38" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="330" y="476" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Governed Operations</text>
+  <text x="330" y="491" text-anchor="middle" font-size="8.5" fill="#555">auditability · HITL where required · EU AI Act / GDPR readiness</text>
+
+  <rect x="120" y="506" width="420" height="38" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="330" y="522" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">AI-Native Operating Model</text>
+  <text x="330" y="537" text-anchor="middle" font-size="8.5" fill="#555">agents as portfolio assets with KPIs &amp; owners; new operating roles</text>
+
+  <line x1="330" y1="84" x2="330" y2="92" stroke="#999" stroke-width="1.5" marker-end="url(#blueprint--arrow)"/>
+  <line x1="330" y1="130" x2="330" y2="138" stroke="#999" stroke-width="1.5" marker-end="url(#blueprint--arrow)"/>
+  <line x1="330" y1="176" x2="330" y2="184" stroke="#999" stroke-width="1.5" marker-end="url(#blueprint--arrow)"/>
+  <line x1="330" y1="222" x2="330" y2="230" stroke="#999" stroke-width="1.5" marker-end="url(#blueprint--arrow)"/>
+  <line x1="330" y1="268" x2="330" y2="276" stroke="#999" stroke-width="1.5" marker-end="url(#blueprint--arrow)"/>
+  <line x1="330" y1="314" x2="330" y2="322" stroke="#999" stroke-width="1.5" marker-end="url(#blueprint--arrow)"/>
+  <line x1="330" y1="360" x2="330" y2="368" stroke="#999" stroke-width="1.5" marker-end="url(#blueprint--arrow)"/>
+  <line x1="330" y1="406" x2="330" y2="414" stroke="#999" stroke-width="1.5" marker-end="url(#blueprint--arrow)"/>
+  <line x1="330" y1="452" x2="330" y2="460" stroke="#999" stroke-width="1.5" marker-end="url(#blueprint--arrow)"/>
+  <line x1="330" y1="498" x2="330" y2="506" stroke="#999" stroke-width="1.5" marker-end="url(#blueprint--arrow)"/>
+
+  <text x="330" y="562" text-anchor="middle" font-size="10" fill="#888">This module's Deep katas walk the first half (through Calibration);</text>
+  <text x="330" y="576" text-anchor="middle" font-size="10" fill="#888">Platform Strategy and Governed Operations carry forward to downstream modules</text>
+
+  <defs>
+    <marker id="blueprint--arrow" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#999"/></marker>
+  </defs>
+</svg>

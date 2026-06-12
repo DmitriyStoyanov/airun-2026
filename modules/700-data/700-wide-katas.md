@@ -4,7 +4,7 @@ series_id: 7.W
 module_id: 700
 title: Wide kata series — build an AI-first bronze→silver→gold pipeline and hand it to an agent
 created: 2026-05-26
-last_reviewed: 2026-05-31
+last_reviewed: 2026-06-11
 status: review
 persona: non-role-learner
 reference_case: C
@@ -394,7 +394,7 @@ dependency_fallback: artefacts/700-wide/_fallbacks/7.W.5.sample.md
 **Steps.**
 
 1. Open AI and paste this dashboard prompt, then run the generated code as inline charts in your notebook first (replace `st.plotly_chart()` with `fig.show()` to verify data loads):
-   '''
+   ```
    I have two gold tables:
    gold/daily_sales_by_category.parquet: order_date DATE,
      region VARCHAR, product_category VARCHAR, total_revenue FLOAT, order_count INTEGER
@@ -411,17 +411,17 @@ dependency_fallback: artefacts/700-wide/_fallbacks/7.W.5.sample.md
    6. Two metric cards: Total Revenue (sum), Average Returns Rate (mean)
    7. "Data last updated: [max order_date]" at the bottom
    Read from local parquet via pd.read_parquet(), not hardcoded data.
-   '''
+   ```
 2. Confirm chart 1 (revenue by region) shows all 4 regions and the bar heights vary — flat bars mean the data is not aggregating correctly.
 3. Confirm chart 2 (returns rate over time) shows a line that fluctuates — a flat line at 0% means the query is not reading the returns data.
-4. Save the Streamlit version as `app.py` in `kata-workspace/` and run locally with 'streamlit run app.py' (outside the notebook). Copy `app.py` to `artefacts/700-wide/`.
+4. Save the Streamlit version as `app.py` in `kata-workspace/` and run locally with `streamlit run app.py` (outside the notebook). Copy `app.py` to `artefacts/700-wide/`.
 5. Take a screenshot of the dashboard. Note one thing you would change (label, color, grouping) as a comment in the notebook.
 
 **Tips:**
 
-- Charts appear but show no data (empty state) — the parquet path in the Streamlit app is relative to where you run 'streamlit run'. Run it from `kata-workspace/`, or use absolute paths in the `read_parquet()` calls.
-- 'streamlit run' command not found — run 'pip install streamlit' and use the full path: "python -m streamlit run app.py".
-- In Google Colab, 'streamlit run' fails because there is no browser — use inline matplotlib charts for the Colab environment. Generate both: the Streamlit `app.py` for local use and `plt.show()` versions for the notebook.
+- Charts appear but show no data (empty state) — the parquet path in the Streamlit app is relative to where you run `streamlit run`. Run it from `kata-workspace/`, or use absolute paths in the `read_parquet()` calls.
+- `streamlit run` command not found — run `pip install streamlit` and use the full path: `python -m streamlit run app.py`.
+- In Google Colab, `streamlit run` fails because there is no browser — use inline matplotlib charts for the Colab environment. Generate both: the Streamlit `app.py` for local use and `plt.show()` versions for the notebook.
 
 **Outcome.** You have working charts (inline in the notebook) showing daily revenue by category and returns rate over time, reading from your gold parquet files, a saved `app.py` that runs with `streamlit run app.py` locally, and a screenshot of the rendered charts.
 

@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 296" font-family="system-ui,sans-serif" font-size="12">
-  <rect width="760" height="296" fill="#fafafa" rx="8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 312" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="760" height="312" fill="#fafafa" rx="8"/>
   <text x="380" y="22" text-anchor="middle" font-weight="700" fill="#333" font-size="14">Data Analysis and Modeling — Three Levels of Abstraction</text>
 
   <!-- Conceptual -->
-  <rect x="16" y="36" width="220" height="196" fill="#f5e6d3" stroke="#c9956a" stroke-width="1.5" rx="6"/>
+  <rect x="16" y="36" width="220" height="212" fill="#f5e6d3" stroke="#c9956a" stroke-width="1.5" rx="6"/>
   <text x="126" y="58" text-anchor="middle" font-weight="700" fill="#7a4a1e" font-size="13">Conceptual</text>
   <text x="126" y="73" text-anchor="middle" fill="#888" font-size="10">business entities · no tech</text>
 
@@ -23,14 +23,14 @@
   <line x1="178" y1="118" x2="178" y2="152" stroke="#c9956a" stroke-width="1.5" stroke-dasharray="3,2"/>
   <text x="168" y="140" fill="#888" font-size="9">contains</text>
 
-  <text x="126" y="222" text-anchor="middle" fill="#7a4a1e" font-size="10">AI helps: ask "what entities</text>
-  <text x="126" y="236" text-anchor="middle" fill="#7a4a1e" font-size="10">does this domain have?"</text>
+  <text x="126" y="228" text-anchor="middle" fill="#7a4a1e" font-size="10">AI helps: ask "what entities</text>
+  <text x="126" y="241" text-anchor="middle" fill="#7a4a1e" font-size="10">does this domain have?"</text>
 
   <!-- Arrow -->
   <line x1="238" y1="134" x2="262" y2="134" stroke="#888" stroke-width="2" marker-end="url(#dm1)"/>
 
   <!-- Logical -->
-  <rect x="264" y="36" width="224" height="196" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5" rx="6"/>
+  <rect x="264" y="36" width="224" height="212" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5" rx="6"/>
   <text x="376" y="58" text-anchor="middle" font-weight="700" fill="#1d5f8a" font-size="13">Logical</text>
   <text x="376" y="73" text-anchor="middle" fill="#888" font-size="10">attributes · data types · cardinality</text>
 
@@ -45,14 +45,14 @@
   <text x="290" y="177" fill="#1d5f8a" font-size="10">is_active     BOOLEAN</text>
   <text x="290" y="197" fill="#888" font-size="9">1 customer : N orders</text>
 
-  <text x="376" y="222" text-anchor="middle" fill="#1d5f8a" font-size="10">AI drafts well from</text>
-  <text x="376" y="236" text-anchor="middle" fill="#1d5f8a" font-size="10">conceptual description</text>
+  <text x="376" y="228" text-anchor="middle" fill="#1d5f8a" font-size="10">AI drafts well from</text>
+  <text x="376" y="241" text-anchor="middle" fill="#1d5f8a" font-size="10">conceptual description</text>
 
   <!-- Arrow -->
   <line x1="490" y1="134" x2="514" y2="134" stroke="#888" stroke-width="2" marker-end="url(#dm1)"/>
 
   <!-- Physical -->
-  <rect x="516" y="36" width="228" height="196" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.5" rx="6"/>
+  <rect x="516" y="36" width="228" height="212" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.5" rx="6"/>
   <text x="630" y="58" text-anchor="middle" font-weight="700" fill="#1e6b2a" font-size="13">Physical</text>
   <text x="630" y="73" text-anchor="middle" fill="#888" font-size="10">DDL · partitions · storage format</text>
 
@@ -68,13 +68,13 @@
   <text x="536" y="197" fill="#6a9955" font-size="9" font-family="monospace">-- PARTITION BY region</text>
   <text x="536" y="210" fill="#6a9955" font-size="9" font-family="monospace">-- FORMAT: Parquet/Delta</text>
 
-  <text x="630" y="222" text-anchor="middle" fill="#1e6b2a" font-size="10">Review physical layer for</text>
-  <text x="630" y="236" text-anchor="middle" fill="#1e6b2a" font-size="10">platform-specific perf.</text>
+  <text x="630" y="228" text-anchor="middle" fill="#1e6b2a" font-size="10">Review physical layer for</text>
+  <text x="630" y="241" text-anchor="middle" fill="#1e6b2a" font-size="10">platform-specific perf.</text>
 
   <!-- EDA box at bottom -->
-  <rect x="16" y="244" width="728" height="44" fill="#fff8e6" stroke="#c9956a" stroke-width="1" rx="4"/>
-  <text x="380" y="259" text-anchor="middle" fill="#7a4a1e" font-size="11" font-weight="600">EDA first — paste column profile into AI, ask for null distribution,</text>
-  <text x="380" y="275" text-anchor="middle" fill="#7a4a1e" font-size="11" font-weight="600">outlier clusters, cardinality, and anomalies before committing to design</text>
+  <rect x="16" y="260" width="728" height="44" fill="#fff8e6" stroke="#c9956a" stroke-width="1" rx="4"/>
+  <text x="380" y="275" text-anchor="middle" fill="#7a4a1e" font-size="11" font-weight="600">EDA first — paste column profile into AI, ask for null distribution,</text>
+  <text x="380" y="291" text-anchor="middle" fill="#7a4a1e" font-size="11" font-weight="600">outlier clusters, cardinality, and anomalies before committing to design</text>
 
   <defs>
     <marker id="dm1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#888"/></marker>

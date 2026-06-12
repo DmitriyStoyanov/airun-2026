@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 184" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="940" height="184" fill="#fafafa" rx="8"/>
+  <text x="470" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The Intermediate execution chain — seven links, run in order (I1 → I7)</text>
+
+  <!-- boxes -->
+  <rect x="16" y="52" width="118" height="72" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="75" y="76" text-anchor="middle" font-size="9" fill="#5b9ec9">I1</text>
+  <text x="75" y="98" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">ATX vocabulary</text>
+
+  <rect x="150" y="52" width="118" height="72" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="209" y="76" text-anchor="middle" font-size="9" fill="#5b9ec9">I2</text>
+  <text x="209" y="98" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Grounded prompts</text>
+
+  <rect x="284" y="52" width="118" height="72" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="343" y="76" text-anchor="middle" font-size="9" fill="#5b9ec9">I3</text>
+  <text x="343" y="98" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Planned research</text>
+
+  <rect x="418" y="52" width="118" height="72" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="477" y="76" text-anchor="middle" font-size="9" fill="#5b9ec9">I4</text>
+  <text x="477" y="98" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Synthesis</text>
+
+  <rect x="552" y="52" width="118" height="72" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="611" y="76" text-anchor="middle" font-size="9" fill="#5b9ec9">I5</text>
+  <text x="611" y="92" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Current-state</text>
+  <text x="611" y="106" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">baseline</text>
+
+  <rect x="686" y="52" width="118" height="72" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="745" y="76" text-anchor="middle" font-size="9" fill="#5b9ec9">I6</text>
+  <text x="745" y="98" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">14-field brief</text>
+
+  <rect x="820" y="52" width="118" height="72" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="879" y="76" text-anchor="middle" font-size="9" fill="#5b9ec9">I7</text>
+  <text x="879" y="98" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Six-gate eval</text>
+
+  <!-- arrows -->
+  <line x1="134" y1="88" x2="150" y2="88" stroke="#999" stroke-width="1.5" marker-end="url(#execchain--arrow)"/>
+  <line x1="268" y1="88" x2="284" y2="88" stroke="#999" stroke-width="1.5" marker-end="url(#execchain--arrow)"/>
+  <line x1="402" y1="88" x2="418" y2="88" stroke="#999" stroke-width="1.5" marker-end="url(#execchain--arrow)"/>
+  <line x1="536" y1="88" x2="552" y2="88" stroke="#999" stroke-width="1.5" marker-end="url(#execchain--arrow)"/>
+  <line x1="670" y1="88" x2="686" y2="88" stroke="#999" stroke-width="1.5" marker-end="url(#execchain--arrow)"/>
+  <line x1="804" y1="88" x2="820" y2="88" stroke="#999" stroke-width="1.5" marker-end="url(#execchain--arrow)"/>
+
+  <text x="470" y="160" text-anchor="middle" font-size="10" fill="#888">A sequential chain — each link feeds the next; skip one and the next has nothing solid to stand on</text>
+
+  <defs>
+    <marker id="execchain--arrow" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#999"/></marker>
+  </defs>
+</svg>

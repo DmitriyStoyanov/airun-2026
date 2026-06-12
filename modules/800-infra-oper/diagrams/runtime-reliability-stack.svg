@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 358" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="880" height="358" fill="#f8f9fa" rx="8"/>
+  <rect x="0" y="0" width="880" height="44" rx="8" fill="#1a1a2e"/>
+  <rect x="0" y="32" width="880" height="12" fill="#1a1a2e"/>
+  <text x="440" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">Runtime reliability for AI workloads — a stack on a DevOps substrate</text>
+
+  <!-- mental-model strip -->
+  <rect x="16" y="52" width="848" height="26" rx="5" fill="#ede0f5" stroke="#8b5db8"/>
+  <text x="440" y="69" text-anchor="middle" font-size="11" font-weight="600" fill="#55237d">Agent reliability without environment reliability is a house on sand.</text>
+
+  <!-- AI reliability surface -->
+  <text x="16" y="98" font-size="11.5" font-weight="700" fill="#1d5f8a">AI RELIABILITY SURFACE</text>
+  <g font-size="9.5" font-weight="700" fill="#1d5f8a">
+    <rect x="16"  y="104" width="116" height="78" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+    <text x="74"  y="134" text-anchor="middle">Gateway</text>
+    <text x="74"  y="158" text-anchor="middle" font-size="8" font-weight="400" fill="#555">contract surface</text>
+    <rect x="138" y="104" width="116" height="78" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+    <text x="196" y="128" text-anchor="middle">Harness /</text>
+    <text x="196" y="142" text-anchor="middle">sandbox</text>
+    <text x="196" y="162" text-anchor="middle" font-size="8" font-weight="400" fill="#555">seven bounds</text>
+    <rect x="260" y="104" width="116" height="78" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+    <text x="318" y="128" text-anchor="middle">Capacity</text>
+    <text x="318" y="142" text-anchor="middle">sizing</text>
+    <text x="318" y="162" text-anchor="middle" font-size="8" font-weight="400" fill="#555">Required TPM</text>
+    <rect x="382" y="104" width="116" height="78" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+    <text x="440" y="128" text-anchor="middle">Autoscaling</text>
+    <text x="440" y="142" text-anchor="middle">on AI signals</text>
+    <text x="440" y="162" text-anchor="middle" font-size="8" font-weight="400" fill="#555">queue · KV-cache</text>
+    <rect x="504" y="104" width="116" height="78" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+    <text x="562" y="128" text-anchor="middle">Telemetry</text>
+    <text x="562" y="142" text-anchor="middle">contract</text>
+    <text x="562" y="162" text-anchor="middle" font-size="8" font-weight="400" fill="#555">required fields</text>
+    <rect x="626" y="104" width="116" height="78" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+    <text x="684" y="134" text-anchor="middle">Decision</text>
+    <text x="684" y="148" text-anchor="middle">lineage</text>
+    <rect x="748" y="104" width="116" height="78" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+    <text x="806" y="134" text-anchor="middle">Eval-as-</text>
+    <text x="806" y="148" text-anchor="middle">monitor</text>
+  </g>
+
+  <text x="440" y="202" text-anchor="middle" font-size="10" font-weight="600" fill="#888">— all of it rests on —</text>
+
+  <!-- DevOps environment substrate -->
+  <text x="16" y="228" font-size="11.5" font-weight="700" fill="#1e6b2a">DEVOPS ENVIRONMENT — the substrate it runs on</text>
+  <g font-size="9.5" font-weight="700" fill="#1e6b2a">
+    <rect x="16"  y="234" width="164" height="74" rx="4" fill="#d4edd8" stroke="#4a9e58"/>
+    <text x="98"  y="262" text-anchor="middle">GitOps reconciliation</text>
+    <text x="98"  y="282" text-anchor="middle" font-size="8.5" font-weight="400" fill="#555">IaC drift detection</text>
+    <rect x="186" y="234" width="164" height="74" rx="4" fill="#d4edd8" stroke="#4a9e58"/>
+    <text x="268" y="262" text-anchor="middle">Cluster resilience</text>
+    <text x="268" y="282" text-anchor="middle" font-size="8.5" font-weight="400" fill="#555">PDBs · priority classes</text>
+    <rect x="356" y="234" width="164" height="74" rx="4" fill="#d4edd8" stroke="#4a9e58"/>
+    <text x="438" y="262" text-anchor="middle">Network integrity</text>
+    <text x="438" y="282" text-anchor="middle" font-size="8.5" font-weight="400" fill="#555">TLS · DNS monitoring</text>
+    <rect x="526" y="234" width="164" height="74" rx="4" fill="#d4edd8" stroke="#4a9e58"/>
+    <text x="608" y="262" text-anchor="middle">State-store durability</text>
+    <text x="608" y="282" text-anchor="middle" font-size="8.5" font-weight="400" fill="#555">vector DB · cache · secrets</text>
+    <rect x="696" y="234" width="164" height="74" rx="4" fill="#d4edd8" stroke="#4a9e58"/>
+    <text x="778" y="262" text-anchor="middle">Chaos validation</text>
+    <text x="778" y="282" text-anchor="middle" font-size="8.5" font-weight="400" fill="#555">graceful degradation</text>
+  </g>
+
+  <text x="440" y="332" text-anchor="middle" font-size="10" fill="#888">Drop any one of these and reliability becomes fictional.</text>
+</svg>

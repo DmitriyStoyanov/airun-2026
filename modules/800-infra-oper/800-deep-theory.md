@@ -2,15 +2,15 @@
 
 #### Why This Matters for You
 
-Let's be clear: the platform you build is what decides whether your organization's L3 ambition remains a slide-deck dream or becomes a working reality. Other roles can design beautiful artefacts, but if your cloud environment drifts from its infrastructure-as-code, if your autoscaler reacts to the wrong signals, if your CI/CD gates fail open, or if your AI gateway leaks secrets, the L2-to-L3 transition will stall. 
+The platform you build decides whether your organization's L3 ambition ships or stalls. Other roles can design strong artefacts, but if your cloud environment drifts from its infrastructure-as-code, if your autoscaler reacts to the wrong signals, if your CI/CD gates fail open, or if your AI gateway leaks secrets, the L2-to-L3 transition stalls. 
 
-This module teaches you the concrete engineering disciplines required to operate and support cloud-hosted applications—treating AI as a governed workload, and deploying agents to handle routine operations and support tasks.
+This module teaches the engineering disciplines to operate and support cloud-hosted applications: treat AI as one more governed workload, and deploy agents for the routine operations and support work.
 
 #### Goal
 
-To master the details of L3 platform operations and the automation patterns (using AI, agents, and skills) that make them manageable. We organize this into seven core areas: Runtime Reliability, Cost & Resource Management, Incident-Request-Support, Post-Release Support, Operational Improvement, Model Serving (kept lightweight), and Release/Metadata/Lifecycle Management. 
+Master L3 platform operations and the AI, agent, and skills automation patterns that make them manageable. This Deep Theory organises the work into seven core areas: Runtime Reliability, Cost & Resource Management, Incident-Request-Support, Post-Release Support, Operational Improvement, Model Serving (kept lightweight), and Release/Metadata/Lifecycle Management. 
 
-*Prerequisite:* You should already be familiar with the Wide Theory. We assume you understand the general SRE and DevOps responsibilities, how applications reach the cloud, and how post-launch support operates.
+*Prerequisite:* You should already be familiar with the Wide Theory, and with the general SRE and DevOps responsibilities, how applications reach the cloud, and how post-launch support operates.
 
 #### Time
 
@@ -26,7 +26,7 @@ Completion of Wide Theory and a working familiarity with at least one CI/CD syst
 
 #### Must Cover
 
-> **Core Principle:** At L3, you operate and support cloud-hosted applications using agents—while humans write the specifications, evaluations, and guardrails that keep those agents honest. AI is simply another governed workload behind the gateway, not a separate discipline that requires reorganizing the entire platform.
+> **Core Principle:** At L3, you operate and support cloud-hosted applications using agents—while humans write the specifications, evaluations, and guardrails that keep those agents honest. AI is another governed workload behind the gateway, not a separate discipline that requires reorganizing the entire platform.
 
 This Deep Theory covers:
 - **Runtime reliability:** The AI gateway (EPAM DIAL), harness/sandbox boundaries, SLOs and the burn-rate ladder, KV-cache-aware autoscaling, the observability contract, and core cluster reliability (IaC drift, network, and state-store chaos).
@@ -37,7 +37,7 @@ This Deep Theory covers:
 
 #### Key Messages / Ideas
 
-* **No shortcuts to reliability:** Runtime reliability requires a gateway, sandboxed agents, SLOs, a strict telemetry contract, and a robust environment. Drop any one of these, and reliability becomes fictional.
+* **No shortcuts to reliability:** Runtime reliability requires a gateway, sandboxed agents, SLOs, a strict telemetry contract, and a drift-free, durable underlying environment. Drop any one of these, and reliability becomes fictional.
 * **Granular cost attribution:** You must attribute costs per-team and per-feature across both cloud resource rent and model token usage.
 * **Support loop prevents recurrence:** Post-release support operates in structured tiers. The operational-improvement loop is what ensures you don't pay for the same incident twice.
 * **Human-owned checks:** AI compresses the operational effort, but humans still own the write actions, rollbacks, SLO thresholds, and the emergency kill-switch.
@@ -52,6 +52,8 @@ These topics map onto three depth tiers:
 - **Intermediate (Topics 1–3):** Runtime Reliability, Cost & Resource Management, and Incident/Request/Support.
 - **Advanced (Topics 4–5):** Post-Release Support and Operational Improvement.
 - **Expert (Topics 6–7):** Model Serving and Release/Metadata/Lifecycle.
+
+![The seven Deep-Theory topics arranged in three depth tiers — Intermediate (Runtime Reliability, Cost & Resource Management, Incident/Request/Support), Advanced (Post-Release Support, Operational Improvement), and Expert (Model Serving, Release/Metadata/Lifecycle)](diagrams/deep-theory-topic-map.svg)
 
 ---
 
@@ -69,7 +71,7 @@ These topics map onto three depth tiers:
 
 ###### Agents that run inside this topic
 
-This topic is not only *"how to operate AI features reliably."* It is also *"which agents now do this work, and how the platform engineer specs and bounds them."* The reliability surface ships four agents at L3:
+This topic covers two things: how to operate AI features reliably, and which agents now do that work — under the bounds and spec the platform engineer writes. The reliability surface ships four agents at L3:
 
 - **Autoscaling-decision agent.** Reads queue depth, KV-cache utilisation, and p95 TTFT from the inference replicas. Proposes scale-up or scale-down actions inside a `minReplicas`/`maxReplicas` envelope the human set. Has a cooldown ≥ model-load time. Kill-switch: a single feature flag that disables the agent and reverts to a fixed-replica baseline.
 - **Capacity-advisor agent.** On a schedule, computes Required TPM from observed traffic + planned features and proposes provisioned-throughput purchases or commitment changes. Outputs a PR with the change; the human approves the financial decision.
@@ -340,7 +342,7 @@ spec:
         threshold: "0.85"  # scale up at 85% KV-cache utilisation
 ```
 
-**AI / Agents / Skills automation — autoscaling policies.** AI agents (Claude Code, k8sGPT-MCP, Copilot for Azure) read traffic patterns from `vllm:num_requests_waiting`, `gpu_cache_usage_perc`, p95 TTFT, and propose a `ScaledObject` PR with the trigger thresholds calibrated from history. The agent proposes; the platform engineer reviews the threshold values and cooldown period before merge. The pattern that works: AI drafts, human approves the threshold and the cooldown window, the GitOps controller reconciles.
+**AI / Agents / Skills automation — autoscaling policies.** AI agents (Claude Code, k8sGPT-MCP, Copilot for Azure) read traffic patterns from `vllm:num_requests_waiting`, `gpu_cache_usage_perc`, p95 TTFT, and propose a `ScaledObject` PR with the trigger thresholds calibrated from history. The platform engineer reviews the threshold values and cooldown period before merge; the GitOps controller then reconciles.
 
 ###### Centralised contextual data aggregation
 
@@ -355,6 +357,8 @@ Centralised contextual data aggregation names a specific platform job: pulling l
 ###### LLM observability — the telemetry contract
 
 Traditional APM answers: *Is the system up? Is it fast? Is it erroring?* LLM observability must also answer: *Is the output correct? Is it safe? Is it faithful to its sources? Is quality drifting?* A successful HTTP 200 response can contain a harmful, hallucinated, or off-brand answer — no traditional alert fires.
+
+![Five silent failures behind a green dashboard — silent quality degradation, cost runaway, prompt drift, model deprecation, and non-deterministic bugs — none of which an is-it-up uptime check catches](diagrams/silent-failure-modes.svg)
 
 **Required fields (irreducible minimum)**
 
@@ -566,6 +570,8 @@ AI workloads depend on state stores that classical app stacks rarely use at this
 
 **Takeaway.** *Runtime reliability for AI workloads is the AI gateway + harness/sandbox bounds + sizing + autoscaling on AI signals + telemetry contract + decision lineage + eval-as-monitor + the DevOps disciplines that keep the environment itself reliable: GitOps reconciliation for IaC drift, PDBs and priority classes for cluster resilience, TLS and DNS monitoring for network integrity, state-store durability for data-layer guarantees, and chaos experiments that validate graceful degradation before the next real incident.*
 
+![The runtime-reliability stack for AI workloads — an AI surface of gateway, harness/sandbox bounds, capacity sizing, autoscaling on AI signals, the telemetry contract, decision lineage, and eval-as-monitor, resting on a DevOps environment substrate of GitOps reconciliation, cluster resilience, network integrity, state-store durability, and chaos validation](diagrams/runtime-reliability-stack.svg)
+
 **Where to look next.** LiteLLM, Portkey, Helicone, Kong AI Gateway; Langfuse, Arize Phoenix, Datadog LLM; OpenTelemetry GenAI conventions; Temporal, OpenAI Agents SDK; HPA, KEDA, Karpenter, NVIDIA GPU Operator; SRE Workbook; ArgoCD, Flux (OpenGitOps); Litmus Chaos, Chaos Mesh, Gremlin; cert-manager, External-DNS; Qdrant operations, Weaviate backups.
 
 **Check your understanding**
@@ -623,6 +629,8 @@ A customer-support chatbot handles **180,000 conversations per month**, **4 turn
 | **Realistic total** | | | **≈ $6,500/month** |
 
 A "small" prompt tweak that grows output from 350 to 650 tokens jumps output cost from $2,016 to **$3,744** — about **$1,728 more per month**, with no other change.
+
+![AI cost economics — a single runaway agent loop costs $6.80 per query, a prompt tweak that grows output 350→650 tokens adds $1,728/month, a support chatbot runs $4,176 base rising to about $6,500/month, and output tokens cost 2–5× the price of input](diagrams/cost-economics-stats.svg)
 
 ###### Classical cloud cost optimisation
 
@@ -789,7 +797,7 @@ Four properties make this tool safe: bounded `replicas`, environment-aware appro
 
 Traditional incidents split into infrastructure, application, and dependency failures. AI incidents add **four more categories** — and the same symptom ("users say answers are wrong") can come from any of them.
 
-<!-- TODO(EPAM-anchor): needs sourceable EPAM ref -->
+> 🏛 **EPAM perspective.** The first place a bounded triage agent should read is the gateway's own evidence stream. EPAM's open-source [DIAL platform](https://chat.lab.epam.com/) emits one unified audit-and-usage log across every provider — who called which model, when, with what cost and result — so an incident responder (human or agent) reconstructs *what changed* from a single governed source instead of stitching together scattered provider consoles. Wire the read-only diagnostic agent's first hypothesis-check to that stream.
 
 ###### Root-cause taxonomy
 
@@ -807,32 +815,7 @@ The seventh category is distinctive because it looks like *all AI features broke
 
 ###### Diagnostic decision tree (compressed)
 
-```
-Start: AI feature behaviour degraded
-│
-├── Are *multiple unrelated* AI features degraded simultaneously?
-│   └── Yes → check environment layer first:
-│       • Any recent terraform apply / ArgoCD sync / node drain / cert renewal?
-│       • DNS sync errors from External-DNS?
-│       • TLS cert expiry on gateway or provider endpoint?
-│       • State-store (vector DB, cache, secrets manager) availability?
-│       └── → ENVIRONMENT / PLATFORM INCIDENT
-│
-├── Are infra errors/timeouts elevated (single feature)?
-│   └── Yes → check gateway/provider health, retries, queue depth → INFRA INCIDENT
-│
-├── Did model or model_version change?
-│   └── Yes → compare outputs on eval suite → MODEL REGRESSION
-│
-├── Did prompt hash or tool workflow change recently?
-│   └── Yes → re-run last known-good prompts → PROMPT DRIFT
-│
-├── Did retrieval corpus, embeddings, or ranker change?
-│   └── Yes → inspect retrieval hit rate, grounding, index freshness → DATA DRIFT
-│
-└── None of the above
-    └── investigate user-segment-specific issue or mixed-cause
-```
+![The AI-incident diagnostic decision tree — branch first on whether multiple unrelated AI features degraded together (an environment/platform incident: check IaC apply, ArgoCD sync, node drain, cert/DNS, state-store), then on elevated infra errors, a model or model_version change, a prompt-hash or tool-workflow change, and a retrieval change, each routing to its root-cause category](diagrams/incident-diagnostic-tree.svg)
 
 ###### Runbook template — "AI feature quality degraded"
 
@@ -899,11 +882,7 @@ The root-cause taxonomy above needs a human to apply it. That human can be faste
    - **H3 (5%):** Cache miss inflated build time past the job timeout. Confirm: search the runner log for `cache restored from` and compare hash to last green run.
 4. On-call runs H1's confirm command. The provider release notes confirm the breaking change. Fix path: pin the provider at 5.31 in this release window; open a follow-up PR for the migration with a `moved` block.
 
-**Three prompt patterns that work for pipeline-failure diagnosis.**
-
-- *"Rank three hypotheses, most likely first, with the command or log query to confirm each."* Same shape as the pod-Pending flow — forces a falsifiable output instead of a paragraph.
-- *"Compare these two pipeline runs."* Paste the failing run's logs and the last green run's logs. The agent diffs them; the human reads the diff.
-- *"What in the diff between the last green commit and this commit could cause this failure?"* Bounds the search to the actual change — the agent is much better at "explain this diff" than at "find the bug in this codebase."
+**Prompt patterns for pipeline-failure diagnosis.** The two patterns from kubectl diagnosis above carry over — *"rank three hypotheses with the command to confirm each"* and *"compare these two runs"* (failing vs last-green logs) — plus one for a code change: *"what in the diff between the last green commit and this commit could cause this failure?"* It bounds the search to the actual change; the agent is far better at "explain this diff" than at "find the bug in this codebase."
 
 **Where the AI stops.** The pipeline-failure diagnostic bot runs the same read-only constraint as the cluster diagnostic bot: it reads logs, runs `gh run view`, opens linked source files; it does not push commits, retry jobs, or merge PRs. A retry that masks the underlying failure costs the team the next incident, not this one — the human-typed retry forces a moment of judgement.
 
@@ -980,7 +959,7 @@ User guide creation and distribution sit downstream of KB authoring. The pattern
 
 **Mental model.** *The release doc is a derived artifact, and the AI is its compiler. A compiler that invents source code is broken. An AI that invents commits, services, or dependencies is broken in the same way.* You ship the input (git log, terraform plan, kubectl snapshot) and the AI shapes it into a changelog, a diagram, or a runbook. If the input is not linked, the output is fiction.
 
-<!-- TODO(EPAM-anchor): needs sourceable EPAM ref -->
+> 🏛 **EPAM perspective.** A grounded, SME-gated release artefact is what the *Governed* level of EPAM's AI-SDLC Maturity framework looks like for documentation — output that is tracked, traceable to a source, and reviewed before it ships, not generated and forgotten. The draft → SME-reviewed → published gate in this topic is the operational form of that maturity step; the framework lives on [EPAM LEAP](https://leap.epam.com/sp/ai-maturity-program/framework).
 
 ###### The three release artefacts and their ground-truth sources
 
@@ -1096,7 +1075,7 @@ A diagram is valid only if `render(parse(text)) == text`. Wire round-trip into C
 
 Three failure modes specific to this loop: postmortems that name individuals (off-the-shelf LLMs default to "who deployed the change" — mask usernames to roles before the AI sees the data, or blameless culture collapses on the first incident); migration PRs that bump a version line but not the call sites (Renovate/Dependabot do the version, the agent must also `grep` for usages — gate on a passing test suite, not on "PR opened"); and CVE patches that silently swap libraries (`python:3.12-alpine` instead of `python:3.12` can drop OS-CVE counts by 80% and break musl-incompatible wheels in the same diff).
 
-<!-- TODO(EPAM-anchor): needs sourceable EPAM ref -->
+> 🏛 **EPAM perspective.** The operational-improvement loop is how a team reaches the *Codified* level of EPAM's AI-SDLC Maturity framework: every recurring incident becomes a version-controlled runbook, playbook, or agent spec that humans and agents reuse, rather than a fix relearned each time. AI drafts the postmortem and the migration PR; the codified asset is what the human signs and keeps.
 
 ###### Postmortem-drafting agent
 
@@ -1259,6 +1238,8 @@ The `PLAN_ROLE_ACCESS_KEY` maps to a cloud role with `Describe*`, `Get*`, `List*
 
 The pattern compresses to a slogan: **plan in the bot's blast radius, apply in the human's.** The bot can write infinite Terraform; the bot cannot move infrastructure.
 
+![The IaC plan/apply safety split — the agent reads, plans (terraform plan -out=tfplan on a read-only role), and opens the PR inside its blast radius, while a human reviews the locked plan, approves, and runs terraform apply on a separate role; a human signs the plan-to-apply gap](diagrams/plan-apply-split.svg)
+
 ###### Incoming request summarising
 
 The incoming request summarising activity sits one layer above the migration and CVE loops: analyse the last 30 days of incoming requests/incidents, cluster by symptom + resolution, surface recurring patterns, propose KB/runbook backlog items. The AI is the analyst; the platform engineer picks which patterns get a runbook. The output of this loop feeds Topic 3 (runbook authoring) and Topic 4 (KB authoring).
@@ -1394,6 +1375,8 @@ Treat the release as a bundle of four artefacts that must move together. Pin one
 A release record names all four. Lose one and incident forensics becomes folklore.
 
 **The four-artefact rule, in one sentence.** *Every production AI response must be traceable to a specific model version, prompt version, retrieval-index version, and eval-suite version — or you cannot reproduce it, audit it, or roll it back.*
+
+![The four-artefact release bundle — model snapshot, prompt version, retrieval-index version, and eval-suite version pinned together as one release; pin one and float the other three and the release cannot be reproduced, debugged, or audited](diagrams/four-artefact-bundle.svg)
 
 ###### Model + prompt lifecycle at the gateway
 
@@ -1636,5 +1619,7 @@ By the end of Deep Theory, the Infrastructure & Operations specialist can:
 - **Enforce** the four-artefact release bundle at the gateway with pin-or-reject and alias resolution.
 - **Pick** between ArgoCD and Flux; pair Argo Rollouts or Flagger with OpenFeature flags; choose a deployment strategy by blast radius.
 - **Name** the platform decisions that remain human-owned even when the system can suggest them.
+
+![Deep-Theory recap — the mental model (AI is one more governed workload behind the gateway; agents run the routine, humans own the specs, evals, and guardrails) above the eight key messages of the module](diagrams/deep-theory-recap.svg)
 
 ---

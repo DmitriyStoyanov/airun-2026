@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="760" height="410" fill="#fafafa" rx="8"/>
+  <text x="380" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Deep Theory recap — running the adoption programme</text>
+
+  <!-- mental-model strip -->
+  <rect x="20" y="40" width="720" height="46" fill="#ede0f5" stroke="#8b5db8" stroke-width="1.5" rx="6"/>
+  <text x="380" y="60" text-anchor="middle" font-size="12" font-weight="600" fill="#55237d">An adoption programme is a delivery workstream, not a campaign —</text>
+  <text x="380" y="77" text-anchor="middle" font-size="11" fill="#55237d">run it the way you run the project: a measured baseline, named owners, gates, evidence, a cadence.</text>
+
+  <!-- chip 1 -->
+  <rect x="20" y="100" width="720" height="44" fill="#f0f0f0" stroke="#ddd" rx="4"/>
+  <circle cx="46" cy="122" r="13" fill="#5b9ec9"/>
+  <text x="46" y="126" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">1</text>
+  <text x="72" y="127" font-size="11" fill="#333">Run adoption as a delivery workstream — baseline, owners, gates, evidence, cadence.</text>
+
+  <!-- chip 2 -->
+  <rect x="20" y="150" width="720" height="44" fill="#f0f0f0" stroke="#ddd" rx="4"/>
+  <circle cx="46" cy="172" r="13" fill="#5b9ec9"/>
+  <text x="46" y="176" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">2</text>
+  <text x="72" y="177" font-size="11" fill="#333">A maturity level moves only when a version-controlled artefact backs it — measured, never asserted.</text>
+
+  <!-- chip 3 -->
+  <rect x="20" y="200" width="720" height="44" fill="#f0f0f0" stroke="#ddd" rx="4"/>
+  <circle cx="46" cy="222" r="13" fill="#5b9ec9"/>
+  <text x="46" y="226" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">3</text>
+  <text x="72" y="227" font-size="11" fill="#333">The operating model is the spine — one named accountable owner per AI checkpoint.</text>
+
+  <!-- chip 4 -->
+  <rect x="20" y="250" width="720" height="44" fill="#f0f0f0" stroke="#ddd" rx="4"/>
+  <circle cx="46" cy="272" r="13" fill="#5b9ec9"/>
+  <text x="46" y="276" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">4</text>
+  <text x="72" y="277" font-size="11" fill="#333">Assets are infrastructure — owner + review cadence + deprecation policy, or they go stale.</text>
+
+  <!-- chip 5 -->
+  <rect x="20" y="300" width="720" height="44" fill="#f0f0f0" stroke="#ddd" rx="4"/>
+  <circle cx="46" cy="322" r="13" fill="#5b9ec9"/>
+  <text x="46" y="326" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">5</text>
+  <text x="72" y="327" font-size="11" fill="#333">A metric with no denominator is a vanity number; a gate with no enforcement mechanism is a hope.</text>
+
+  <!-- chip 6 -->
+  <rect x="20" y="350" width="720" height="44" fill="#f0f0f0" stroke="#ddd" rx="4"/>
+  <circle cx="46" cy="372" r="13" fill="#5b9ec9"/>
+  <text x="46" y="376" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">6</text>
+  <text x="72" y="377" font-size="11" fill="#333">A 90-day target with no falsifiable evidence statement is a slogan.</text>
+</svg>

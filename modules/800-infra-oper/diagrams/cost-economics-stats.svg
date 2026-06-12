@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 206" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="860" height="206" fill="#f8f9fa" rx="8"/>
+  <rect x="0" y="0" width="860" height="44" rx="8" fill="#1a1a2e"/>
+  <rect x="0" y="32" width="860" height="12" fill="#1a1a2e"/>
+  <text x="430" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">AI cost economics — the numbers that move the bill</text>
+
+  <!-- Card 1 -->
+  <rect x="20" y="58" width="196" height="112" rx="4" fill="#f5e6d3" stroke="#c9956a"/>
+  <text x="118" y="104" text-anchor="middle" font-size="30" font-weight="700" fill="#7a4a1e">$6.80</text>
+  <text x="118" y="134" text-anchor="middle" font-size="10" fill="#555">one runaway agent loop,</text>
+  <text x="118" y="148" text-anchor="middle" font-size="10" fill="#555">a single customer query</text>
+
+  <!-- Card 2 -->
+  <rect x="228" y="58" width="196" height="112" rx="4" fill="#fde8e8" stroke="#c94a4a"/>
+  <text x="326" y="104" text-anchor="middle" font-size="30" font-weight="700" fill="#8a1d1d">+$1,728</text>
+  <text x="326" y="134" text-anchor="middle" font-size="10" fill="#555">/month from one prompt tweak</text>
+  <text x="326" y="148" text-anchor="middle" font-size="10" fill="#555">(output 350 → 650 tokens)</text>
+
+  <!-- Card 3 -->
+  <rect x="436" y="58" width="196" height="112" rx="4" fill="#f5e6d3" stroke="#c9956a"/>
+  <text x="534" y="104" text-anchor="middle" font-size="30" font-weight="700" fill="#7a4a1e">$6,500</text>
+  <text x="534" y="134" text-anchor="middle" font-size="10" fill="#555">realistic /month support chatbot</text>
+  <text x="534" y="148" text-anchor="middle" font-size="10" fill="#555">(from a $4,176 base)</text>
+
+  <!-- Card 4 -->
+  <rect x="644" y="58" width="196" height="112" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="742" y="104" text-anchor="middle" font-size="30" font-weight="700" fill="#1d5f8a">2–5×</text>
+  <text x="742" y="134" text-anchor="middle" font-size="10" fill="#555">output tokens cost more</text>
+  <text x="742" y="148" text-anchor="middle" font-size="10" fill="#555">per token than input</text>
+
+  <text x="430" y="192" text-anchor="middle" font-size="10" fill="#888">Per-call cost hides the scale — multiply by monthly volume before you call a number small.</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="780" height="330" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="390" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The brownfield delta-spec — and why REMOVED is the load-bearing section</text>
+
+  <!-- Doc header strip -->
+  <rect x="24" y="44" width="732" height="28" rx="4" fill="#ede0f5" stroke="#8b5db8" stroke-width="1.5"/>
+  <text x="390" y="63" text-anchor="middle" font-size="11" font-weight="600" fill="#55237d">delta.md — written and approved before any code changes</text>
+
+  <!-- ADDED -->
+  <rect x="24" y="80" width="732" height="52" rx="4" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.5"/>
+  <text x="40" y="103" font-size="12" font-weight="700" fill="#1e6b2a">ADDED</text>
+  <text x="150" y="100" font-size="10.5" fill="#333">new behaviours, fields, error codes, API surface that did not exist before</text>
+  <text x="150" y="118" font-size="9.5" fill="#555">the agent's default summary covers this well</text>
+
+  <!-- MODIFIED -->
+  <rect x="24" y="138" width="732" height="52" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="40" y="161" font-size="12" font-weight="700" fill="#1d5f8a">MODIFIED</text>
+  <text x="150" y="158" font-size="10.5" fill="#333">existing behaviours this change alters — with explicit before → after</text>
+  <text x="150" y="176" font-size="9.5" fill="#555">sometimes wrong on edge fields</text>
+
+  <!-- REMOVED (highlighted) -->
+  <rect x="24" y="196" width="732" height="86" rx="4" fill="#fde8e8" stroke="#c94a4a" stroke-width="2"/>
+  <text x="40" y="219" font-size="12" font-weight="700" fill="#8a1d1d">REMOVED</text>
+  <text x="40" y="236" font-size="8.5" fill="#8a1d1d">the silent-removal</text>
+  <text x="40" y="247" font-size="8.5" fill="#8a1d1d">defense</text>
+  <text x="170" y="218" font-size="10.5" fill="#333">behaviours, fields, error codes this change eliminates — must appear even if "nothing."</text>
+  <text x="170" y="240" font-size="10.5" fill="#333">The agent never mentions what it took away: guard clauses, error paths, fallbacks,</text>
+  <text x="170" y="256" font-size="10.5" fill="#333">backward-compat contracts. This section forces the engineer to acknowledge each one.</text>
+
+  <!-- Footer -->
+  <text x="390" y="308" text-anchor="middle" font-size="11" fill="#888">Apply to every change on existing code — refactor, migration, reverse-engineering, schema. The engineer owns the REMOVED assertion, not the agent.</text>
+</svg>

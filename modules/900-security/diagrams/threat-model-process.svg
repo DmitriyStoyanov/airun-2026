@@ -1,0 +1,59 @@
+<svg viewBox="0 0 904 196" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="904" height="196" fill="#f8f9fa" rx="10"/>
+  <defs>
+    <marker id="process--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="904" height="46" rx="10" fill="#1a1a2e"/>
+  <rect x="0" y="34" width="904" height="12" fill="#1a1a2e"/>
+  <text x="452" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" letter-spacing="0.3">AI Threat-Modeling Process (six steps)</text>
+
+  <line x1="150" y1="126" x2="168" y2="126" stroke="#999" stroke-width="1.5" marker-end="url(#process--arrow)"/>
+  <line x1="296" y1="126" x2="314" y2="126" stroke="#999" stroke-width="1.5" marker-end="url(#process--arrow)"/>
+  <line x1="442" y1="126" x2="460" y2="126" stroke="#999" stroke-width="1.5" marker-end="url(#process--arrow)"/>
+  <line x1="588" y1="126" x2="606" y2="126" stroke="#999" stroke-width="1.5" marker-end="url(#process--arrow)"/>
+  <line x1="734" y1="126" x2="752" y2="126" stroke="#999" stroke-width="1.5" marker-end="url(#process--arrow)"/>
+
+  <rect x="24" y="92" width="126" height="68" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <rect x="462" y="92" width="126" height="68" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <rect x="170" y="92" width="126" height="68" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <rect x="316" y="92" width="126" height="68" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <rect x="608" y="92" width="126" height="68" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <rect x="754" y="92" width="126" height="68" rx="4" fill="#ede0f5" stroke="#8b5db8"/>
+
+  <circle cx="87" cy="82" r="11" fill="#2980b9"/>
+  <text x="87" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text>
+  <text x="87" y="120" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5f8a">Define scope</text>
+  <text x="87" y="142" text-anchor="middle" font-size="8.5" fill="#555">AI components in scope</text>
+
+  <circle cx="233" cy="82" r="11" fill="#2980b9"/>
+  <text x="233" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">2</text>
+  <text x="233" y="120" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5f8a">Draw the DFD</text>
+  <text x="233" y="142" text-anchor="middle" font-size="8.5" fill="#555">map trust boundaries</text>
+
+  <circle cx="379" cy="82" r="11" fill="#2980b9"/>
+  <text x="379" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">3</text>
+  <text x="379" y="120" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5f8a">Apply STRIDE</text>
+  <text x="379" y="142" text-anchor="middle" font-size="8.5" fill="#555">per trust boundary</text>
+
+  <circle cx="525" cy="82" r="11" fill="#2980b9"/>
+  <text x="525" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">4</text>
+  <text x="525" y="120" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5f8a">Score threats</text>
+  <text x="525" y="142" text-anchor="middle" font-size="8.5" fill="#555">Likelihood × Impact</text>
+
+  <circle cx="671" cy="82" r="11" fill="#2980b9"/>
+  <text x="671" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">5</text>
+  <text x="671" y="114" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5f8a">Identify</text>
+  <text x="671" y="128" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5f8a">mitigations</text>
+  <text x="671" y="148" text-anchor="middle" font-size="8.5" fill="#555">+ note residual risk</text>
+
+  <circle cx="817" cy="82" r="11" fill="#8b5db8"/>
+  <text x="817" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">6</text>
+  <text x="817" y="114" text-anchor="middle" font-size="10.5" font-weight="600" fill="#55237d">Document &amp;</text>
+  <text x="817" y="128" text-anchor="middle" font-size="10.5" font-weight="600" fill="#55237d">sign off</text>
+  <text x="817" y="148" text-anchor="middle" font-size="8.5" fill="#555">named human owner</text>
+
+  <text x="452" y="182" text-anchor="middle" font-size="10" fill="#666">AI accelerates steps 3–4; a named human always scores and signs off (step 6, in purple).</text>
+</svg>

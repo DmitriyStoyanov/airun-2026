@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="360" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="360" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Lens 4 — independent tests, and what to do when one fails</text>
+
+  <!-- Left header (the trap) -->
+  <rect x="20" y="44" width="325" height="32" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="182" y="65" text-anchor="middle" font-size="12" font-weight="600" fill="#7a4a1e">Same context: code + tests</text>
+
+  <!-- Right header (independent) -->
+  <rect x="375" y="44" width="325" height="32" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="537" y="65" text-anchor="middle" font-size="12" font-weight="600" fill="#1e6b2a">Separate context: tests from the spec</text>
+
+  <!-- Left items -->
+  <text x="36" y="104" font-size="10.5" fill="#333">▸ Tests generated in the implementation's session</text>
+  <text x="36" y="128" font-size="10.5" fill="#333">▸ They inherit the same optimistic assumptions</text>
+  <text x="36" y="152" font-size="10.5" fill="#333">▸ An optimistic nil-check is repeated in the test</text>
+  <text x="36" y="176" font-size="10.5" fill="#333">▸ Tests pass — the gap is invisible</text>
+  <text x="36" y="200" font-size="10.5" fill="#333">▸ "Writes the crossword and solves it"</text>
+
+  <!-- Right items -->
+  <text x="391" y="104" font-size="10.5" fill="#333">▸ Spec + acceptance criteria, no implementation</text>
+  <text x="391" y="128" font-size="10.5" fill="#333">▸ Reason from "what should this do"</text>
+  <text x="391" y="152" font-size="10.5" fill="#333">▸ Tests fail when the code misses the spec</text>
+  <text x="391" y="176" font-size="10.5" fill="#333">▸ Flag uncertain edge cases for human review</text>
+  <text x="391" y="200" font-size="10.5" fill="#333">▸ Verification independent of generation</text>
+
+  <!-- Divider -->
+  <line x1="360" y1="44" x2="360" y2="214" stroke="#ccc" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- Adjudication bar -->
+  <rect x="20" y="232" width="680" height="86" rx="4" fill="#f0f0f0"/>
+  <text x="360" y="254" text-anchor="middle" font-size="11" font-weight="600" fill="#555">Any failing independent test is a candidate finding — adjudicate the cause:</text>
+
+  <rect x="44" y="268" width="200" height="36" rx="4" fill="#fde8e8" stroke="#c94a4a" stroke-width="1"/>
+  <text x="144" y="285" text-anchor="middle" font-size="10.5" font-weight="600" fill="#8a1d1d">bug in code</text>
+  <text x="144" y="299" text-anchor="middle" font-size="9" fill="#8a1d1d">implementation violates spec</text>
+
+  <rect x="260" y="268" width="200" height="36" rx="4" fill="#f5e6d3" stroke="#c9956a" stroke-width="1"/>
+  <text x="360" y="285" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7a4a1e">bug in test</text>
+  <text x="360" y="299" text-anchor="middle" font-size="9" fill="#7a4a1e">test mis-reads the spec</text>
+
+  <rect x="476" y="268" width="200" height="36" rx="4" fill="#ede0f5" stroke="#8b5db8" stroke-width="1"/>
+  <text x="576" y="285" text-anchor="middle" font-size="10.5" font-weight="600" fill="#55237d">spec ambiguity</text>
+  <text x="576" y="299" text-anchor="middle" font-size="9" fill="#55237d">update spec, regenerate</text>
+
+  <!-- Footer -->
+  <text x="360" y="340" text-anchor="middle" font-size="11" fill="#888">Independent = the author had the spec but not the implementation — human engineer or a separate agent session.</text>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 416" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="760" height="416" fill="#fafafa" rx="8"/>
+  <text x="380" y="24" text-anchor="middle" font-weight="700" fill="#333" font-size="14">The Gold Star Schema — One Fact, Three Conformed Dimensions</text>
+
+  <!-- dim_region (top-left) -->
+  <rect x="40" y="64" width="180" height="82" fill="#f5e6d3" stroke="#c9956a" stroke-width="1.5" rx="6"/>
+  <text x="130" y="92" text-anchor="middle" font-weight="700" fill="#7a4a1e" font-size="12">dim_region</text>
+  <text x="130" y="112" text-anchor="middle" fill="#7a4a1e" font-size="10.5">PK  region_id</text>
+  <text x="130" y="130" text-anchor="middle" fill="#888" font-size="9.5">descriptive attributes</text>
+
+  <!-- dim_product (top-right) -->
+  <rect x="540" y="64" width="180" height="82" fill="#f5e6d3" stroke="#c9956a" stroke-width="1.5" rx="6"/>
+  <text x="630" y="92" text-anchor="middle" font-weight="700" fill="#7a4a1e" font-size="12">dim_product</text>
+  <text x="630" y="112" text-anchor="middle" fill="#7a4a1e" font-size="10.5">PK  product_id</text>
+  <text x="630" y="130" text-anchor="middle" fill="#888" font-size="9.5">descriptive attributes</text>
+
+  <!-- fact_sales (center) -->
+  <rect x="290" y="150" width="180" height="134" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="2" rx="6"/>
+  <text x="380" y="174" text-anchor="middle" font-weight="700" fill="#1d5f8a" font-size="13">fact_sales</text>
+  <text x="380" y="190" text-anchor="middle" fill="#555" font-size="10">grain: 1 row / order line</text>
+  <line x1="302" y1="199" x2="458" y2="199" stroke="#5b9ec9" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="302" y="215" fill="#888" font-size="8.5" font-weight="700">MEASURES</text>
+  <text x="302" y="229" fill="#1d5f8a" font-size="10.5">amount · quantity</text>
+  <text x="302" y="249" fill="#888" font-size="8.5" font-weight="700">FOREIGN KEYS</text>
+  <text x="302" y="263" fill="#1d5f8a" font-size="10">region_id · product_id</text>
+  <text x="302" y="277" fill="#1d5f8a" font-size="10">date_id</text>
+
+  <!-- dim_date (bottom-center) -->
+  <rect x="290" y="300" width="180" height="82" fill="#f5e6d3" stroke="#c9956a" stroke-width="1.5" rx="6"/>
+  <text x="380" y="328" text-anchor="middle" font-weight="700" fill="#7a4a1e" font-size="12">dim_date</text>
+  <text x="380" y="348" text-anchor="middle" fill="#7a4a1e" font-size="10.5">PK  date_id</text>
+  <text x="380" y="366" text-anchor="middle" fill="#888" font-size="9.5">calendar attributes</text>
+
+  <!-- Join lines: fact references each dimension by FK -->
+  <line x1="300" y1="158" x2="214" y2="146" stroke="#888" stroke-width="1.5" marker-end="url(#ss1)"/>
+  <text x="244" y="150" text-anchor="middle" fill="#7a4a1e" font-size="9">region_id</text>
+  <line x1="460" y1="158" x2="546" y2="146" stroke="#888" stroke-width="1.5" marker-end="url(#ss1)"/>
+  <text x="516" y="150" text-anchor="middle" fill="#7a4a1e" font-size="9">product_id</text>
+  <line x1="380" y1="284" x2="380" y2="300" stroke="#888" stroke-width="1.5" marker-end="url(#ss1)"/>
+  <text x="404" y="296" fill="#7a4a1e" font-size="9">date_id</text>
+
+  <!-- Partition note (bottom-left) -->
+  <rect x="30" y="300" width="232" height="82" fill="#fff8e6" stroke="#c9956a" stroke-width="1" rx="5"/>
+  <text x="46" y="320" fill="#7a4a1e" font-size="10.5" font-weight="700">Partition by date_id</text>
+  <text x="46" y="338" fill="#7a4a1e" font-size="10">a single-month query scans</text>
+  <text x="46" y="353" fill="#7a4a1e" font-size="10">just one partition</text>
+  <text x="46" y="371" fill="#888" font-size="9">(or a derived month column)</text>
+
+  <!-- Cluster note (bottom-right) -->
+  <rect x="498" y="300" width="232" height="82" fill="#fff8e6" stroke="#c9956a" stroke-width="1" rx="5"/>
+  <text x="514" y="320" fill="#7a4a1e" font-size="10.5" font-weight="700">Cluster by region_id</text>
+  <text x="514" y="338" fill="#7a4a1e" font-size="10">the highest-cardinality filter,</text>
+  <text x="514" y="353" fill="#7a4a1e" font-size="10">so regional queries prune</text>
+  <text x="514" y="371" fill="#888" font-size="9">efficiently</text>
+
+  <text x="380" y="404" text-anchor="middle" fill="#888" font-size="10">Where 7.1's conceptual → logical → physical pass ends — and the DDL the ODCS contract freezes.</text>
+
+  <defs>
+    <marker id="ss1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#888"/></marker>
+  </defs>
+</svg>

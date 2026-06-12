@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 432" font-family="system-ui,sans-serif" font-size="12">
   <rect width="820" height="432" fill="#fafafa" rx="8"/>
-  <text x="410" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Module 100 Wide Theory — recap</text>
+  <text x="410" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Consulting/SME Wide Theory — recap</text>
 
   <!-- mental-model strip -->
   <rect x="20" y="38" width="780" height="48" fill="#ede0f5" stroke="#8b5db8" rx="4"/>

@@ -48,7 +48,7 @@
   <rect x="16" y="130" width="7" height="44" fill="#f39c12"/>
   <text x="45" y="156" text-anchor="middle" font-size="11" font-weight="700" fill="#d68910">LLM02</text>
   <g clip-path="url(#cat)">
-    <text x="84" y="144" font-size="10" font-weight="700" fill="#784212">Sensitive Info Disclosure</text>
+    <text x="84" y="144" font-size="10" font-weight="700" fill="#784212">Sensitive Information Disclosure</text>
     <text x="84" y="160" font-size="9.5" fill="#555">PII leaks; prompt echoing; log exposure</text>
   </g>
   <g clip-path="url(#inc)">

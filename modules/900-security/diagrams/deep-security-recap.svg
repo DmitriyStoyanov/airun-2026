@@ -1,0 +1,47 @@
+<svg viewBox="0 0 860 528" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="860" height="528" fill="#f8f9fa" rx="10"/>
+
+  <rect x="0" y="0" width="860" height="46" rx="10" fill="#1a1a2e"/>
+  <rect x="0" y="34" width="860" height="12" fill="#1a1a2e"/>
+  <text x="430" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" letter-spacing="0.3">Deep Security — Recap</text>
+
+  <rect x="24" y="58" width="812" height="50" rx="6" fill="#ede0f5" stroke="#8b5db8"/>
+  <text x="40" y="77" font-size="9" font-weight="700" fill="#8b5db8" letter-spacing="0.5">MENTAL MODEL</text>
+  <text x="40" y="96" font-size="11.5" fill="#55237d">At L3, security is a system you engineer — agents, evals, and policies that run continuously — not a document you write per feature.</text>
+
+  <rect x="24" y="120" width="812" height="58" rx="6" fill="#eef3f8" stroke="#cdddea"/>
+  <circle cx="52" cy="149" r="13" fill="#2980b9"/>
+  <text x="52" y="153" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
+  <text x="80" y="144" font-size="11" fill="#333">An AI feature is its own threat class — natural-language input, retrieved content as</text>
+  <text x="80" y="162" font-size="11" fill="#333">instructions, and irreversible agent actions change which boundaries you model.</text>
+
+  <rect x="24" y="186" width="812" height="58" rx="6" fill="#eef3f8" stroke="#cdddea"/>
+  <circle cx="52" cy="215" r="13" fill="#2980b9"/>
+  <text x="52" y="219" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
+  <text x="80" y="210" font-size="11" fill="#333">Which layer of the AI Factory surface an attack targets determines which control</text>
+  <text x="80" y="228" font-size="11" fill="#333">closes it.</text>
+
+  <rect x="24" y="252" width="812" height="58" rx="6" fill="#eef3f8" stroke="#cdddea"/>
+  <circle cx="52" cy="281" r="13" fill="#2980b9"/>
+  <text x="52" y="285" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
+  <text x="80" y="276" font-size="11" fill="#333">STRIDE still does the enumerating; AI accelerates the enumeration; a named human</text>
+  <text x="80" y="294" font-size="11" fill="#333">scores and accepts.</text>
+
+  <rect x="24" y="318" width="812" height="58" rx="6" fill="#eef3f8" stroke="#cdddea"/>
+  <circle cx="52" cy="347" r="13" fill="#2980b9"/>
+  <text x="52" y="351" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">4</text>
+  <text x="80" y="342" font-size="11" fill="#333">Policy-as-code and security evals in CI make a control enforceable; provenance over</text>
+  <text x="80" y="360" font-size="11" fill="#333">models, datasets, prompts, and MCP tools makes it trustworthy.</text>
+
+  <rect x="24" y="384" width="812" height="58" rx="6" fill="#eef3f8" stroke="#cdddea"/>
+  <circle cx="52" cy="413" r="13" fill="#2980b9"/>
+  <text x="52" y="417" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">5</text>
+  <text x="80" y="408" font-size="11" fill="#333">An agent's blast radius is a property of the full action sequence; guardrails reduce</text>
+  <text x="80" y="426" font-size="11" fill="#333">it probabilistically, never to zero.</text>
+
+  <rect x="24" y="450" width="812" height="58" rx="6" fill="#eef3f8" stroke="#cdddea"/>
+  <circle cx="52" cy="479" r="13" fill="#2980b9"/>
+  <text x="52" y="483" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">6</text>
+  <text x="80" y="474" font-size="11" fill="#333">Autonomy is governable only with the building blocks — register, tier, named owner,</text>
+  <text x="80" y="492" font-size="11" fill="#333">tested kill-switch — and a Champion to carry the practice to L3.</text>
+</svg>

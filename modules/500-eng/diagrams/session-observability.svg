@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 300" font-family="system-ui,sans-serif" font-size="12">
+  <defs>
+    <marker id="session-observability--arrow" viewBox="0 0 8 6" refX="8" refY="3"
+            markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+  <rect width="840" height="300" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="420" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Session observability — captured evidence turns a mysterious failure into a reproducible one</text>
+
+  <!-- Left: agent session -->
+  <rect x="20" y="86" width="150" height="120" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="95" y="132" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">Agent session</text>
+  <text x="95" y="152" text-anchor="middle" font-size="9.5" fill="#555">supervised or async</text>
+  <text x="95" y="170" text-anchor="middle" font-size="9.5" fill="#555">capture as you go</text>
+
+  <!-- Middle: what gets captured -->
+  <rect x="250" y="56" width="320" height="188" rx="4" fill="#f5e6d3" stroke="#c9956a" stroke-width="1.5"/>
+  <text x="410" y="78" text-anchor="middle" font-size="11.5" font-weight="600" fill="#7a4a1e">What the trace captures (the actions)</text>
+  <text x="268" y="106" font-size="10.5" fill="#333">▸ Tool calls — every read, shell, API, fetch, in order</text>
+  <text x="268" y="132" font-size="10.5" fill="#333">▸ File edits and their sequence — including reverts</text>
+  <text x="268" y="158" font-size="10.5" fill="#333">▸ Retry attempts — how many, what it tried each time</text>
+  <text x="268" y="184" font-size="10.5" fill="#333">▸ Human approvals and rejections — with the reason</text>
+  <text x="268" y="210" font-size="10.5" fill="#333">▸ Natural-language decisions — the judgment calls</text>
+  <text x="410" y="232" text-anchor="middle" font-size="9" fill="#888">a session-log.md is enough; platforms scale it</text>
+
+  <!-- Right: outcome -->
+  <rect x="650" y="86" width="170" height="120" rx="4" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.5"/>
+  <text x="735" y="122" text-anchor="middle" font-size="12" font-weight="600" fill="#1e6b2a">Reproducible</text>
+  <text x="735" y="144" text-anchor="middle" font-size="9.5" fill="#333">re-run from the step</text>
+  <text x="735" y="160" text-anchor="middle" font-size="9.5" fill="#333">that went wrong —</text>
+  <text x="735" y="176" text-anchor="middle" font-size="9.5" fill="#333">minutes, not a</text>
+  <text x="735" y="192" text-anchor="middle" font-size="9.5" fill="#333">post-mortem</text>
+
+  <!-- Arrows -->
+  <line x1="170" y1="146" x2="250" y2="146" stroke="#999" stroke-width="1.5" marker-end="url(#session-observability--arrow)"/>
+  <text x="210" y="138" text-anchor="middle" font-size="9" fill="#888">captures</text>
+  <line x1="570" y1="146" x2="650" y2="146" stroke="#999" stroke-width="1.5" marker-end="url(#session-observability--arrow)"/>
+  <text x="610" y="138" text-anchor="middle" font-size="9" fill="#888">enables</text>
+
+  <!-- Footer -->
+  <text x="420" y="280" text-anchor="middle" font-size="11" fill="#888">Action observability (what the agent did in the world), not token logs — and redact every artefact before it lands on a shared branch.</text>
+</svg>

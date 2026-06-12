@@ -1,5 +1,3 @@
-## 1 — Theory
-
 ### 1.1 — Wide Theory
 
 On most delivery teams, no dedicated security engineer is in the room when the decisions that matter get made. The Wide path assumes that is your situation: you cover the security role with AI. You model any solution your team builds, produce the three artefacts a security partner expects, and know when a risk is big enough to escalate to a real specialist. Blocks 1–7 build that baseline. (The threat class a model adds on top of it — and the specialist governance for that — is the subject of the Deep track.)
@@ -203,10 +201,6 @@ Think of controls in three classes, because no single class is enough:
 - **Responsive** — contains or reverses the damage after detection. Example: a kill switch that disables a specific tool; IAM credential revocation; model rollback to a pinned version.
 
 Deploying only one class is not defense in depth. A preventive control that misses a novel attack leaves you blind. A detective control with no response capability gives you a log of what happened but no way to stop it.
-
-![AI Security Control Stack — one control per class per High-severity threat](diagrams/control-stack.svg)
-
-*The control stack: one preventive, one detective, and one responsive control per High-severity threat — deploying only one class is not defense in depth.*
 
 **Matching the control class to the threat class**
 

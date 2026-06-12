@@ -4,8 +4,8 @@ series_id: 8.W
 module_id: 800
 title: "Wide kata series — read and ready one cloud-hosted app end-to-end"
 created: 2026-05-30
-last_reviewed: 2026-06-01
-status: draft
+last_reviewed: 2026-06-11
+status: review
 persona: non-role-learner
 reference_case: learner-project
 superpower_moment: "I can take any app my team runs and say where it lives, how it deploys and rolls back, what it costs, how it fails, and how it's supported after release — and write the one-page brief that proves it's ready."
@@ -77,7 +77,7 @@ The artefacts compound into one pack, so switching subject mid-series breaks the
 **Outcome.** You can read an app's brief and produce a component map that names what operations owns versus what you own.
 
 **Links.**
-- [Wide Theory §1 — What Infrastructure & Operations owns](800-wide-theory.md)
+- [Wide Theory, Block 1 — What Infrastructure & Operations owns](800-wide-theory.md)
 - [Mermaid Live editor](https://mermaid.live)
 
 ---
@@ -130,7 +130,7 @@ dependency_fallback: artefacts/800-wide/_fallbacks/8.W.1.sample.md
 **Outcome.** You can generate a deployment manifest and audit it in a fresh session for the controls that keep a service alive.
 
 **Links.**
-- [Wide Theory §2 — Getting a released app onto the floor](800-wide-theory.md)
+- [Wide Theory, Block 2 — Getting a released app onto the floor](800-wide-theory.md)
 
 ---
 
@@ -180,7 +180,7 @@ dependency_fallback: artefacts/800-wide/_fallbacks/8.W.2.sample.md
 **Outcome.** You can generate a CI/CD workflow and audit it against the six supply-chain controls that keep the build path trustworthy.
 
 **Links.**
-- [Wide Theory §2 — Getting a released app onto the floor](800-wide-theory.md)
+- [Wide Theory, Block 2 — Getting a released app onto the floor](800-wide-theory.md)
 
 ---
 
@@ -224,8 +224,8 @@ dependency_fallback: artefacts/800-wide/_fallbacks/8.W.2.sample.md
 **Outcome.** You can diagnose a production incident with ranked hypotheses and leave a runbook that lets a lower support tier handle the recurrence.
 
 **Links.**
-- [Wide Theory §4 — What stops it when it fails](800-wide-theory.md)
-- [Wide Theory §5 — Supporting it after release](800-wide-theory.md)
+- [Wide Theory, Block 4 — What stops it when it fails](800-wide-theory.md)
+- [Wide Theory, Block 5 — Supporting it after release](800-wide-theory.md)
 
 ---
 
@@ -278,7 +278,7 @@ dependency_fallback: artefacts/800-wide/_fallbacks/8.W.1.sample.md
 **Outcome.** You can estimate an app's monthly cost, split rent from meter, and name the gateway cap that bounds the AI spend.
 
 **Links.**
-- [Wide Theory §3 — What it costs to run](800-wide-theory.md)
+- [Wide Theory, Block 3 — What it costs to run](800-wide-theory.md)
 - [OpenAI pricing](https://openai.com/api/pricing) · [Anthropic pricing](https://claude.com/pricing)
 
 ---
@@ -323,7 +323,7 @@ dependency_fallback: artefacts/800-wide/_fallbacks/8.W.5.sample.md
 **Outcome.** You can assemble a Cloud Operations & Support Pack brief and run the readiness conversation that decides whether an app is safe to operate and support.
 
 **Links.**
-- [Wide Theory §6 — the per-role readiness questions](800-wide-theory.md)
+- [Wide Theory, Block 6 — the per-role readiness questions](800-wide-theory.md)
 - [Security module (consumes this brief)](../900-security/900-index.md)
 
 ---

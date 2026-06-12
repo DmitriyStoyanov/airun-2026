@@ -3,7 +3,7 @@ type: role-module
 module_id: 1000
 title: Delivery & Project Management
 created: 2026-05-28
-last_reviewed: 2026-06-08
+last_reviewed: 2026-06-11
 status: review
 role_focus: [delivery-manager, project-manager]
 audience_wide: all
@@ -43,22 +43,6 @@ The L2 distinction is "AI drafts the status memo and the estimate"; the **L3 dis
 - **Skills (tooling):** Sheets staffing/estimate, Markdown proposal, fresh-session review.
 - **Outcome:** a synchronised proposal pack (RFP → solution → staffing → estimate → plan → AI-native section), assembled from the artefacts carried forward by Modules 100–900; **the Deep path adds a 90-day adoption plan with maturity targets and an evidence framework.**
 - **Tested by:** the Wide artefact chain + the Deep adoption plan + the Final Kata.
-
----
-
-## Table of Contents
-
-- [0 — Role Context](#0--role-context)
-- [1 — Theory](#1--theory)
-  - [1.1 — Wide Theory](1000-wide-theory.md) (for everyone, ~45 min)
-  - [1.2 — Deep Theory](1000-deep-theory.md) (DM/PM specialists, ~105 min)
-- [2 — Materials and Links](1000-materials-links.md)
-- [3 — Practice](#3--practice)
-  - [3.1 — Wide Katas](1000-wide-katas.md) — K 10.W.1–8 (~120 min)
-  - [3.2 — Deep Katas](1000-deep-katas.md) — K 10.D.1–7 (~210 min)
-  - [3.3 — Final Kata](1000-final-kata.md) — K 10.3 (~60 min)
-- [4 — Carry-Forward](#4--carry-forward)
-- [5 — Assessment](#5--assessment)
 
 ---
 
@@ -110,11 +94,11 @@ DM/PM sits beside every phase rather than inside one. The DM/PM does not own imp
 | --- | --- |
 | [100 Consulting](../100-consulting-sme/100-index.md) | [Opportunity Brief](../000-glossary.md#opportunity-brief) |
 | [200 PROD/BA](../200-pm-ba/200-index.md) | Spec Package (PRD, [Acceptance Criteria](../000-glossary.md#acceptance-criteria), [AI Eval Card](../000-glossary.md#ai-eval-card), traceability) |
-| [300 Design](../300-design/300-index.md) | Design system + flows + usability requirements |
-| [400 Arch](../400-arch/) | Architecture decision record + capability map |
-| [500 Eng](../500-eng/) | Engineering feature pack + repo conventions |
+| [300 Design](../300-design/300-index.md) | Journey Redesign Pack (design system + flows + usability requirements) |
+| [400 Arch](../400-arch/) | Architecture Pack (decision records + capability map) |
+| [500 Eng](../500-eng/) | Feature Evidence Chain (engineering feature pack + repo conventions) |
 | [600 QA](../600-qa/) | Eval evidence + test pyramid + golden set |
-| [700 Data](../700-data/) | Data product + feature definitions |
+| [700 Data](../700-data/) | Governed Data Product Pack (data product + feature definitions) |
 | [800 Infra](../800-infra-oper/) | Infra requirements + gateway logs (the AI-costs source) |
 | [900 Security](../900-security/) | Security evidence pack (`04-evidence.md`) |
 

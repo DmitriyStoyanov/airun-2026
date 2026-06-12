@@ -8,7 +8,7 @@ For a designer who's worked delivery engagements for years, AI changes WHAT land
 
 This section moves you from L1 (you tried AI tools once, output was mixed) to L3 — **AI accelerating the design process**. The practical minimum to run a designer role on a real team engagement, with AI as a multiplier without losing craft control. Not Practitioner-grade depth on AI-native products (that's a separate growth track); enough to deliver with confidence.
 
-If at any point you want to go deeper than this section allows — each sub-skill below links to its full Novice → Intermediate → Advanced → Expert card in the AI Skill Matrix. This section gives you the practical floor; the matrix gives you the ceiling.
+If at any point you want to go deeper than this section allows — each sub-skill below has a full Novice → Intermediate → Advanced → Expert card in the [AI Design Skill Matrix](300-materials-links.md#internal-knowledge). This section gives you the practical floor; the matrix gives you the ceiling.
 
 #### Goal
 
@@ -20,7 +20,7 @@ practical minimum AI competency to run a designer role on a team engagement wher
 
 #### Audience
 
-UX / Visual / Service / Content designers with ≥ 3 years delivery engagement experience. Prerequisite: comfortable with the standard design discovery → delivery flow.
+UX / Visual / Service / Content designers with delivery-engagement experience. Prerequisite: comfortable with the standard design discovery → delivery flow.
 
 #### Prerequisites
 
@@ -30,7 +30,7 @@ bootcamp modules 010 / 020 (Wide foundation) + section [1.1 Wide Theory](300-wid
 
 Bookmark these before reading further:
 
-- [CodeMie](https://github.com/codemie-ai/codemie-code) — EPAM's agent-based dev environment (analogue of Visual Studio with agents inside, e.g. **CodeMie Claude**).
+- [CodeMie](https://codemie.lab.epam.com/) — EPAM's agent-based dev environment (e.g. **CodeMie Claude**); the [CodeMie CLI](https://github.com/codemie-ai/codemie-code) (`codemie-claude`) runs Claude Code and other coding agents from the terminal.
 - [DIAL](https://chat.lab.epam.com/) — multi-LLM platform; access to Claude / GPT / proprietary models from one interface.
 - [LEAP](https://leap.epam.com/) — AI/Run framework portal; SDLC tooling + methodology hub for generative AI delivery.
 - [EPAM Prompts Library](https://prompt.lab.epam.com/explore-prompts) — reusable prompts approved for EPAM use.
@@ -44,7 +44,7 @@ Bookmark these before reading further:
 
 > **At L3 the designer architects intent and the AI executes it — so the trust surface, the handoff, and the risk register are only as good as the context and the judgment you put into them.**
 
-The practical floor for running a designer role on an AI-accelerated engagement — the twelve sub-skills below, grouped Intermediate → Advanced → Expert, plus the in-product trust surface for when AI ships inside the product:
+The practical floor for running a designer role on an AI-accelerated engagement — the twelve sub-skills below, grouped Intermediate → Advanced → Expert, the twelfth being the in-product trust surface for when AI ships inside the product:
 
 - **Prompt discipline & governance** — reproducible Promptframes and a versioned, project-scoped prompt library (3-1, 3-3).
 - **Feasibility gating** — the two-branch gate at kickoff, and the input filter you apply to the brief (1-1).
@@ -57,7 +57,7 @@ The practical floor for running a designer role on an AI-accelerated engagement 
 
 #### Key Messages / Ideas
 
-The ideas this section will prove — each defended in full in the recap before the Outcomes:
+The ideas this section will prove across the sub-skills below:
 
 - **Context and judgment are the job.** The tool is interchangeable; the context you hand it and the calls you keep are what make the output trustworthy.
 - **Every generation step pairs with an audit.** Unaudited AI output enters production as silent UX debt — assets, UI, blueprints, and SPECs each carry their own audit.
@@ -66,7 +66,7 @@ The ideas this section will prove — each defended in full in the recap before 
 
 #### Structure (Intermediate → Advanced → Expert)
 
-Twelve sub-skills land on your plate as a designer running AI-accelerated work on a team engagement. They are grouped here into three maturity tiers — **Intermediate** (the discipline and gating you apply on every AI-touched project), **Advanced** (the generative and analytical depth that produces and validates the work), and **Expert** (the production handoff, agent-driven pipeline, and in-product trust surface). The tiers track the delivery phases they touch: Intermediate spans FRAME and early INVESTIGATE, Advanced runs INVESTIGATE → ANALYZE & DEFINE, and Expert covers DESIGN & DEVELOP plus the trust & interaction layer when AI ships *in the product* — where the twelfth sub-skill, **Skill 6 (AI Trust UX Patterns)**, is the spine of the Deep kata series. For each sub-skill: what the practical minimum looks like, the concrete craft moves you must be able to do, the common mistakes that cost teams sprint-time, and when to escalate beyond your competency to a Practitioner or Tier 2 specialist.
+Twelve sub-skills land on your plate as a designer running AI-accelerated work on a team engagement. They are grouped here into three maturity tiers — **Intermediate** (the discipline and gating you apply on every AI-touched project), **Advanced** (the generative and analytical depth that produces and validates the work), and **Expert** (the production handoff, agent-driven pipeline, and in-product trust surface). The tiers track the delivery phases they touch: Intermediate spans FRAME and early INVESTIGATE, Advanced runs INVESTIGATE → PRIORITISE & PLAN, and Expert covers DESIGN and DEVELOP plus the trust & interaction layer when AI ships *in the product* — where the twelfth sub-skill, **Skill 6 (AI Trust UX Patterns)**, is the spine of the Deep kata series. For each sub-skill: what the practical minimum looks like, the concrete craft moves you must be able to do, the common mistakes that cost teams sprint-time, and when to escalate beyond your competency to a Practitioner or Tier 2 specialist.
 
 ![Deep path — 12 sub-skills across Intermediate / Advanced / Expert tiers](diagrams/deep-skill-map.svg)
 
@@ -123,7 +123,7 @@ The floor you stand on before any AI generation begins: reproducible prompting, 
 
 **Common mistakes.** Skipping feasibility because "the client already decided" — you still have to check, the client may not have asked the gate questions. Treating "permission granted" as final without re-checking when scope changes mid-engagement.
 
-**Tools + escalation.** EPAM-approved primary: the Kata K 3.W.1 questionnaire as your repeatable tool. If the case is high-risk-classified (EU AI Act high-risk, financial autonomous decisions, healthcare diagnosis) — escalate to AI Practitioner / 6-2 AI Risk & Compliance Audit for deeper analysis.
+**Tools + escalation.** EPAM-approved primary: the Kata K 3.W.1 questionnaire as your repeatable tool. If the case is high-risk under the EU AI Act (e.g. credit scoring of natural persons — Annex III; AI diagnosis, regulated as a medical device — Annex I) — escalate to AI Practitioner / 6-2 AI Risk & Compliance Audit for deeper analysis.
 
 > **L2 method of work:** Team maintains a shared feasibility questionnaire template in the repo — both branches (AI in process / AI in product), pre-filled with the project's standard constraints (GDPR/CCPA flags, approved toolset, known data-freshness limits). Any new AI feature request generates a feasibility draft from the template in under 10 minutes. Verdicts are documented and linked from the feature brief.
 >
@@ -177,7 +177,7 @@ The generative and analytical depth: drafting service blueprints, generating ass
 
 **Concrete craft moves.**
 
-1. Use Figma AI (Make) for in-Figma asset generation when you can — keeps assets inside the design system. For richer image work outside Figma, use industry-tier tools (Adobe Firefly for brand-safe, Midjourney for breadth) only if your engagement explicitly approves them.
+1. Use Figma AI (Make) for in-Figma asset generation when you can — keeps assets inside the design system. For richer image work outside Figma, use industry-tier tools (Adobe Firefly for commercially safe output, Midjourney for breadth) only if your engagement explicitly approves them.
 2. Run the four-criteria audit on every generated asset before placing it in a design file. Most failures: brand-colour drift (AI added a saturated accent), accessibility fail (low-contrast text inside the asset), IP echo (the asset looks suspiciously like a recognisable mark).
 3. Keep a one-row log per asset: prompt used + tool + audit verdict + decision (kept / edited / discarded). Over an engagement this log becomes your provenance trail when the client asks "where did this image come from?"
 
@@ -218,7 +218,7 @@ The generative and analytical depth: drafting service blueprints, generating ass
 1. Prompt CodeMie Claude / DIAL with the design + the relevant heuristic set (Nielsen, Amershi for AI features) → get a first-pass scorecard. Audit it before sharing with the team; the AI catches obvious violations and misses subtle ones.
 2. Use synthetic persona walkthroughs (per 8-2) on the generated UI for cheap pre-real-user validation. Tag findings as synthetic-sufficient vs needs-real-user before deciding what to fix and what to test live.
 3. Run AI eval on Day 1 concepts BEFORE bridging them into the design system — catches structural failures cheaply, saves bridging work.
-4. Score every finding on a **1–4 severity scale calibrated by worst plausible outcome** — (1) cosmetic · (2) minor (user recovers) · (3) major (task failure or trust erosion) · (4) critical (harm / data loss). Pair Nielsen's 10 heuristics with **Amershi et al.'s 18 Guidelines for Human-AI Interaction** (the Initially / During / When-wrong / Over-time phases): Nielsen catches generic usability, Amershi catches the AI-specific failures it misses.
+4. Score every finding on a **1–4 severity scale calibrated by worst plausible outcome** — (1) cosmetic · (2) minor (user recovers) · (3) major (task failure or trust erosion) · (4) critical (harm / data loss) — a house adaptation of [NN/g's 0–4 severity ratings](https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/), which also weigh frequency and persistence. Pair Nielsen's 10 heuristics with **Amershi et al.'s 18 Guidelines for Human-AI Interaction** (the Initially / During / When-wrong / Over-time phases): Nielsen catches generic usability, Amershi catches the AI-specific failures it misses.
 
 **Common mistakes.** Trusting AI heuristic eval without human audit — it produces confident-looking false positives and silent false negatives. Using AI eval as a substitute for real user testing on critical flows — it isn't.
 
@@ -290,7 +290,7 @@ Production depth and the trust surface: a handoff pack an AI coding agent consum
 
 ###### Skill 6 — AI Trust UX Patterns
 
-**Practical minimum.** When AI ships *in the product* (not only in your process), you design the surface that lets a user calibrate trust: a confidence indicator, a source / citation, a refusal or "I'm not sure" state, a human-in-the-loop (HITL) checkpoint, and an error state for each way the model fails. This is the L3 designer floor for Skill 6 — enough to design the trust surface of one AI feature competently. It is the spine of the Deep kata series (K 3.D.1 → K 3.D.5).
+**Practical minimum.** When AI ships *in the product* (not only in your process), you design the surface that lets a user calibrate trust: a confidence indicator, a source / citation, a refusal or "I'm not sure" state, a human-in-the-loop (HITL) checkpoint, and an error state for each way the model fails. This is the L3 designer floor for Skill 6 — enough to design the trust surface of one AI feature competently. It is the spine of the Deep kata series (K 3.D.1 → K 3.D.6).
 
 **Concrete craft moves.**
 
@@ -299,6 +299,7 @@ Production depth and the trust surface: a handoff pack an AI coding agent consum
 3. **Classify actions for HITL (K 3.D.3).** Tag every AI action as agent-led / confirm-then-act / human-only; design the confirmation surface for confirm-then-act; name reversibility + what's logged. Classifying *everything* as confirm-then-act defeats the AI — reserve confirmation for costly or irreversible actions and compensate agent-led actions with logging.
 4. **Design the four error states (K 3.D.4).** model-wrong / model-slow / model-refusing / model-gibberish — each names the issue in plain language and offers a next step ("We can't confirm stock here — call the store, or reserve where we can confirm"), never "something went wrong."
 5. **Emit testable AC from the trust surface.** Each HITL checkpoint and error state should produce an AI-AC clause in the [4-2](#4-2-ai-user-stories--acceptance-criteria) format (`WHEN stock-confidence < 0.7, THEN label "Likely in stock"…`) so the Quality module can test it.
+6. **Compile the AI risk register (K 3.D.6).** Derive the rows from the artefacts the series already produced — every mental-model gap, agent-led action, and error state is a candidate risk. Classify each as ethical (the confident false promise), usability (a confidence cue the user can't interpret), or accessibility (an error state a screen reader can't surface); score likelihood × impact (1–5 each); write a mitigation and a **single owner role** per row — never "the team"; flag the top 3 by score for escalation to product / legal (at L3 the CI gate flags any row scoring ≥ 15).
 
 ![HITL — classify each AI action by stakes; reserve confirmation for the costly ones](diagrams/hitl-classification.svg)
 
@@ -306,7 +307,7 @@ Production depth and the trust surface: a handoff pack an AI coding agent consum
 
 **Common mistakes.** Three trust variations that differ only in colour (must differ in *strategy*). "Users will be confused" passed off as a mental-model gap (name the sentence the user would say). A prototype that demos only the happy path — an interactive AI demo that omits error states is half the value. Treating a confident wrong answer as a visual problem rather than a trust-and-liability one.
 
-**Tools + escalation.** EPAM-approved primary: Figma (free) for trust artifacts / error states; v0 / Lovable for the stitched prototype; Claude / CodeMie for the mental-model audit and AC drafting. Multimodal trust systems, org-wide trust-pattern libraries, and trust telemetry are Practitioner / Tier 2 — flag and brief, don't own.
+**Tools + escalation.** EPAM-approved primary: Figma AI (Make) / Figma (free) for trust artifacts / error states; CodeMie Claude / DIAL for the mental-model audit and AC drafting. Industry alternatives (with engagement approval): v0 / Lovable for the stitched prototype. Multimodal trust systems, org-wide trust-pattern libraries, and trust telemetry are Practitioner / Tier 2 — flag and brief, don't own.
 
 ![AI trust surface — components every AI feature needs](diagrams/trust-surface-components.svg)
 
@@ -357,7 +358,7 @@ A confidence cue earns its place only when the band drives a concrete UI treatme
 | **0.40–0.64** | Lead with the caveat; offer the manual path ("check with the store") alongside |
 | **< 0.40** | Suppress the confident state; show the fallback only |
 
-Translate the raw score into language — never surface a bare `0.62`. Tune the thresholds per feature against the worst-case cost of a confident wrong answer; the bands are a starting point, not a constant.
+Translate the raw score into language — never surface a bare `0.62`. Tune the thresholds per feature against the worst-case cost of a confident wrong answer; the bands are a starting point, not a constant. The Wide series' single 0.7 cutoff (`WHEN stock-confidence < 0.7 → "Likely in stock"`) is the two-band simplification of this table — if you adopt all four bands in the SPEC slice, update the thresholds in `04-ai-ac.md` to match, so the Deep artefacts and the Wide AC don't disagree.
 
 #### Tool reality-check (2026)
 
@@ -381,7 +382,7 @@ Ten failure modes that show up consistently when designers attempt L3 work witho
 
 *Cost:* 2–3 hours of rework per recurrence; inconsistent output quality that QA catches late
 
-*Done right:* the team's prompt library is structured on engagement day one with one folder per use case. Any prompt that produces a production design artifact is committed as a Promptframe — Role, Context, Style, Constraints — before the sprint ends. The review rule: a new Promptframe needs a second designer's eye before merging, the same lightweight gate as code. When a model version changes, the team re-tests the top-5 prompts in the library and logs any drift. The next designer starts from the library; personal prompt notes don't accumulate in Notion
+*Done right:* the team's prompt library is structured on engagement day one with one folder per use case. Any prompt that produces a production design artifact is committed as a Promptframe — Role, Context, Style, Scope, Constraints — before the sprint ends. The review rule: a new Promptframe needs a second designer's eye before merging, the same lightweight gate as code. When a model version changes, the team re-tests the top-5 prompts in the library and logs any drift. The next designer starts from the library; personal prompt notes don't accumulate in Notion
 
 **2. Copy-pasted synthetic personas without re-grounding.**
 
@@ -395,7 +396,7 @@ Ten failure modes that show up consistently when designers attempt L3 work witho
 
 *Wrongdoing:* AI generates a UI with components named `PrimaryButton`, `CardSurface`, and `ActionChip`. The designer's production design system has `Button variant="primary"`, `Card`, and `Chip`. Visual output looks correct. No component-name parity audit is run. Engineering tries to build, spends hours asking "where is CardSurface in Storybook?", escalates, gets a two-week reconciliation sprint
 
-*Cost:* a gap between generated component names and design-system names typically costs 8–16 engineering hours to reconcile, plus a delayed handoff
+*Cost:* a gap between generated component names and design-system names typically costs 8–16 engineering hours per screen to reconcile, plus a delayed handoff
 
 *Done right:* every AI-generated screen goes through a component-name parity audit before entering the design file. The audit is a checklist: list every UI element in the generated output, find it in Code Connect by its exact identifier, mark it as matched or unmatched. Unmatched elements are rebuilt from the design system — not renamed to match. The audit takes 15–30 minutes per screen; reconciling it post-handoff takes days
 
@@ -480,11 +481,12 @@ Some design decisions don't delegate to AI — not at L3, not at Practitioner, n
 
 Concrete artefacts shipped inside this module — real outputs a specialist produces during the Deep kata series. These serve as calibration: if your version of these artefacts looks structurally different, review the kata and check the acceptance criteria.
 
-- **Mental-model audit (`00-mental-model.md`)** — five gaps written as user sentences ("it said *in stock* so I assumed it was held for me"), ranked by user-disappointment impact, each tagged with the trust pattern that closes it. Lives in the Deep kata series, K 3.D.1.
+- **Mental-model audit (`00-mental-model.md`)** — five gaps written as user sentences ("it said *in stock* so I assumed it was held for me"), ranked by user-disappointment impact, with the top 2 the trust surface must close marked. Lives in the Deep kata series, K 3.D.1.
 - **Trust-artifact variations (`01-trust-artifacts.fig`)** — three strategy-distinct variations of confidence indicator, source/citation, and refusal state for the availability assistant. Annotated with when each variation is best. Lives in K 3.D.2.
 - **HITL classification table (`02-hitl-flow.md`)** — every AI action classified as agent-led / confirm-then-act / human-only, with reversibility, logging, and one emitted `WHEN…THEN…` AI-AC per checkpoint. Lives in K 3.D.3.
 - **Error state designs (`03-error-states.fig`)** — four failure-mode screens (model-wrong / model-slow / model-refusing / model-gibberish), each with copy naming the issue and offering a path, a next-step affordance, and a trigger annotation. Lives in K 3.D.4.
-- **Production SPEC.md slice (`04-spec-slice.md`)** — a production-grade component spec for one trust component (all states, token references, props, linked AI-AC, negative AC carried verbatim). This is the depth K 3.W.7 leaves to the specialist. Lives in K 3.D.5.
+- **Trust/HITL prototype (`04-prototype.fig` or URL)** — a clickable flow stitching the happy path, the chosen trust artifact, one HITL checkpoint, and two error states into one click-path a stakeholder can feel. Lives in K 3.D.5.
+- **Production SPEC.md slice (`04-spec-slice.md`)** — a production-grade component spec for one trust component (all states, token references, props, linked AI-AC, negative AC carried verbatim). This is the depth K 3.W.7 leaves to the specialist. Also lives in K 3.D.5.
 - **AI risk register (`05-risk-register.xlsx`)** — ethical / usability / accessibility risks scored likelihood × impact, each with a mitigation, a single owner role, and the top 3 flagged for escalation to product/legal. Lives in K 3.D.6.
 
 #### Key Messages / Ideas

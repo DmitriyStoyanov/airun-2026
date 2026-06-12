@@ -3,7 +3,7 @@ type: role-module
 module_id: 300
 title: Design & Experience
 created: 2026-05-27
-last_reviewed: 2026-06-08
+last_reviewed: 2026-06-10
 status: review
 role_focus: [ux-designer, visual-designer, service-designer, content-designer]
 audience_wide: all
@@ -74,13 +74,14 @@ Not owned by this role: implementation, technical architecture, sprint prioritis
 
 ### 0.3 — Main processes
 
-Those responsibilities play out across the seven phases of a typical delivery lifecycle (activity detail in [1.1 Wide Theory](300-wide-theory.md)):
+Those responsibilities play out across the eight phases of a typical delivery lifecycle, in two bands — *defining the strategic direction* (Frame → Prioritise & Plan) and *delivering at speed & scale* (Design → Operate & Optimise) (activity detail in [1.1 Wide Theory](300-wide-theory.md)):
 
 - **FRAME** (kickoff & setup) — feasibility, problem framing, as-is journey mapping, initial exploration.
 - **INVESTIGATE** (research) — user research, personas, JTBD, design-system audit, test planning.
-- **ENVISION** (concept & prototype) — ideation, wireframes, clickable prototypes, usability testing.
-- **ANALYZE & DEFINE** (synthesis) — iteration on testing insight, project wrap-up, AC drafting.
-- **DESIGN & DEVELOP** (detailed design & handoff) — detailed design, component variants, accessibility audit, design QA, handoff.
+- **DEFINE & VALIDATE** (concept & validation) — ideation, wireframes, clickable prototypes, usability testing.
+- **PRIORITISE & PLAN** (synthesis & planning) — iteration on testing insight, prioritisation, project wrap-up, AC drafting.
+- **DESIGN** (detailed design) — detailed design, component variants, accessibility audit, the agent-ready spec.
+- **DEVELOP** (build & handoff) — design QA, NFR negotiation, build support, handoff.
 - **LAUNCH & SCALE** (go-to-market) — launch readiness, onboarding finalisation.
 - **OPERATE & OPTIMISE** (post-launch) — feedback loops, performance optimisation, design-system governance.
 

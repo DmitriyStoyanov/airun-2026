@@ -1,6 +1,6 @@
 # Deep Reference Pack — Module 900 Security
 
-> **What this is.** Three vendor-neutral reference systems spanning the autonomy spectrum. A Security specialist picks **one** at K 9.D.1 and stays on it through K 9.D.6 + the Final Kata. Each system ships a pre-built scope, autonomy tier, eight-class data table, Mermaid DFD with trust boundaries, asset inventory, initial threat list, default R2 control stack, and a remapped red-team session shape — so **Deep is self-contained (D2)**: you start K 9.D.1 from a complete picture without any Wide artefact.
+> **What this is.** Three vendor-neutral reference systems spanning the autonomy spectrum. A Security specialist picks **one** at K 9.D.1 and stays on it through K 9.D.7 + the Final Kata. Each system ships a pre-built scope, autonomy tier, eight-class data table, Mermaid DFD with trust boundaries, asset inventory, initial threat list, default R2 control stack, and a remapped red-team session shape — so **Deep is self-contained (D2)**: you start K 9.D.1 from a complete picture without any Wide artefact.
 >
 > **Authored from the R5 deep-reference research.** Vendor analogs are named in scope text only; diagrams stay vendor-neutral so katas replay on any LLM gateway, vector store, or logging backend.
 
