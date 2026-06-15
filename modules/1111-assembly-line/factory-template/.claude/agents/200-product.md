@@ -6,10 +6,10 @@ tools: Read, Write
 
 # INVALID PLACEHOLDER -- DO NOT RUN
 
-Replace this file with your adapted Product / BA station spec before the required run.
+Replace this file with your adapted Product / BA subagent spec before the required run.
 
-- **Use first:** `station-slots/200-product.md`
-- **Adapter guide:** `STATION_ADAPTER.md`
+- **Use first:** `subagent-slots/200-product.md`
+- **Adapter guide:** `SUBAGENT_ADAPTER.md`
 - **Fallback:** `fallback-specs/200-product.md`
 - **Reads:** `runs/<feature-slug>/100-opportunity-brief.md`
 - **Writes:** `runs/<feature-slug>/200-spec.md`

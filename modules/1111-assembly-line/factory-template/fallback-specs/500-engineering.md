@@ -4,11 +4,11 @@ description: Produces `runs/<feature-slug>/500-implementation.md` from `runs/<fe
 tools: Read, Write
 ---
 
-# Fallback Station 500 -- Engineering
+# Fallback Subagent 500 -- Engineering
 
 Use this fallback only when the learner has no Module 500 Final Kata spec.
 
-**Station source:** `fallback`
+**Subagent source:** `fallback`
 
 - **Reads:** `runs/<feature-slug>/400-architecture.md`
 - **Writes:** `runs/<feature-slug>/500-implementation.md`

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 414" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="414" fill="#fafafa" rx="8"/>
+
+  <text x="360" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The utility tree — priority × difficulty finds the riskiest area first</text>
+
+  <!-- root -->
+  <rect x="20" y="42" width="96" height="24" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="68" y="58" text-anchor="middle" font-size="11" font-weight="600" fill="#55237d">Utility</text>
+
+  <!-- L1 spine -->
+  <line x1="40" y1="66" x2="40" y2="344" stroke="#ccc" stroke-width="1"/>
+
+  <!-- category ticks -->
+  <line x1="40" y1="88" x2="54" y2="88" stroke="#ccc" stroke-width="1"/>
+  <line x1="40" y1="184" x2="54" y2="184" stroke="#ccc" stroke-width="1"/>
+  <line x1="40" y1="280" x2="54" y2="280" stroke="#ccc" stroke-width="1"/>
+  <line x1="40" y1="344" x2="54" y2="344" stroke="#ccc" stroke-width="1"/>
+
+  <!-- sub-spines + leaf ticks -->
+  <line x1="72" y1="88" x2="72" y2="152" stroke="#ddd" stroke-width="1"/>
+  <line x1="72" y1="120" x2="84" y2="120" stroke="#ddd" stroke-width="1"/>
+  <line x1="72" y1="152" x2="84" y2="152" stroke="#ddd" stroke-width="1"/>
+  <line x1="72" y1="184" x2="72" y2="248" stroke="#ddd" stroke-width="1"/>
+  <line x1="72" y1="216" x2="84" y2="216" stroke="#ddd" stroke-width="1"/>
+  <line x1="72" y1="248" x2="84" y2="248" stroke="#ddd" stroke-width="1"/>
+  <line x1="72" y1="280" x2="72" y2="312" stroke="#ddd" stroke-width="1"/>
+  <line x1="72" y1="312" x2="84" y2="312" stroke="#ddd" stroke-width="1"/>
+  <line x1="72" y1="344" x2="72" y2="376" stroke="#ddd" stroke-width="1"/>
+  <line x1="72" y1="376" x2="84" y2="376" stroke="#ddd" stroke-width="1"/>
+
+  <!-- categories -->
+  <text x="58" y="92" font-size="12" font-weight="600" fill="#1d5f8a">Performance</text>
+  <text x="58" y="188" font-size="12" font-weight="600" fill="#1d5f8a">Availability</text>
+  <text x="58" y="284" font-size="12" font-weight="600" fill="#1d5f8a">Modifiability</text>
+  <text x="58" y="348" font-size="12" font-weight="600" fill="#1d5f8a">Cost</text>
+
+  <!-- leaves: box + P/D badge. Red = high priority + high difficulty -->
+  <rect x="84" y="108" width="486" height="24" fill="#eef5fc" stroke="#cde1f0" rx="3"/>
+  <text x="92" y="124" font-size="10" fill="#333">Response time — Search &lt; 200 ms p95 @ 500 RPS</text>
+  <rect x="578" y="108" width="104" height="24" fill="#e8eef3" stroke="#ccc" rx="3"/>
+  <text x="630" y="124" text-anchor="middle" font-size="10" fill="#555">P: H   D: M</text>
+
+  <rect x="84" y="140" width="486" height="24" fill="#fde8e8" stroke="#c94a4a" rx="3"/>
+  <text x="92" y="156" font-size="10" fill="#8a1d1d">Throughput — Checkout survives 10× peak load</text>
+  <rect x="578" y="140" width="104" height="24" fill="#f7d4d4" stroke="#c94a4a" rx="3"/>
+  <text x="630" y="156" text-anchor="middle" font-size="10" font-weight="600" fill="#8a1d1d">P: H   D: H</text>
+
+  <rect x="84" y="204" width="486" height="24" fill="#eef5fc" stroke="#cde1f0" rx="3"/>
+  <text x="92" y="220" font-size="10" fill="#333">Uptime — 99.95% per month</text>
+  <rect x="578" y="204" width="104" height="24" fill="#e8eef3" stroke="#ccc" rx="3"/>
+  <text x="630" y="220" text-anchor="middle" font-size="10" fill="#555">P: H   D: L</text>
+
+  <rect x="84" y="236" width="486" height="24" fill="#eef5fc" stroke="#cde1f0" rx="3"/>
+  <text x="92" y="252" font-size="10" fill="#333">Graceful degradation — Payment works if rec. service fails</text>
+  <rect x="578" y="236" width="104" height="24" fill="#e8eef3" stroke="#ccc" rx="3"/>
+  <text x="630" y="252" text-anchor="middle" font-size="10" fill="#555">P: M   D: M</text>
+
+  <rect x="84" y="300" width="486" height="24" fill="#eef5fc" stroke="#cde1f0" rx="3"/>
+  <text x="92" y="316" font-size="10" fill="#333">Model swap — Replace search model in &lt; 1 day</text>
+  <rect x="578" y="300" width="104" height="24" fill="#e8eef3" stroke="#ccc" rx="3"/>
+  <text x="630" y="316" text-anchor="middle" font-size="10" fill="#555">P: H   D: M</text>
+
+  <rect x="84" y="364" width="486" height="24" fill="#fde8e8" stroke="#c94a4a" rx="3"/>
+  <text x="92" y="380" font-size="10" fill="#8a1d1d">Inference — AI features within $0.008 / user-session</text>
+  <rect x="578" y="364" width="104" height="24" fill="#f7d4d4" stroke="#c94a4a" rx="3"/>
+  <text x="630" y="380" text-anchor="middle" font-size="10" font-weight="600" fill="#8a1d1d">P: H   D: H</text>
+
+  <text x="360" y="404" text-anchor="middle" font-size="11" fill="#555">Highest risk = high priority + high difficulty (red): Throughput and Inference cost — analyse these first.</text>
+</svg>

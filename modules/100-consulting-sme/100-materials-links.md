@@ -45,6 +45,7 @@ Organised by theme. Each is a primary source from the originator or standards bo
 - [Teresa Torres — *Continuous Discovery Habits* and *Product Talk*](https://www.producttalk.org/). Canonical Opportunity Solution Tree source.
 - [Tony Ulwick — *What Customers Want*](https://strategyn.com/jobs-to-be-done/) (Outcome-Driven Innovation / Jobs-to-be-Done).
 - [Marty Cagan — Silicon Valley Product Group](https://www.svpg.com/). Origin of the four product risks.
+- [Colin Bryar & Bill Carr — *Working Backwards*](https://us.macmillan.com/books/9781250267597/workingbackwards/) (St. Martin's Press, 2021). The Amazon PR/FAQ as a forcing function for value-hypothesis clarity before any build.
 
 **Strategic & landscape mapping**
 - [Simon Wardley — *Wardley Maps*](https://learnwardleymapping.com/) (free under CC-BY-SA).
@@ -59,9 +60,11 @@ Organised by theme. Each is a primary source from the originator or standards bo
 
 **Forward Deployed Engineering & AI-native delivery**
 - [Palantir — Forward Deployed Engineering](https://www.palantir.com/careers/forward-deployed-software-engineer/). Origin of the embedded engineer-consultant model.
+- [Durkin, Minick & Gaikwad — *AI-Native Software Delivery*](https://www.oreilly.com/library/view/ai-native-software-delivery/9781098171988/) (O'Reilly, 2025). End-to-end framing of AI-native delivery practices.
 
 **Storytelling & communication**
 - Edward Tufte — *The Visual Display of Quantitative Information*.
+- [Cole Nussbaumer Knaflic — *Storytelling with Data*](https://www.storytellingwithdata.com/books) (Wiley, 2015). Executive-narrative and chart-hygiene reference for the rich-media brief.
 
 **Responsible AI & governance**
 - [NIST AI Risk Management Framework (AI RMF 1.0)](https://www.nist.gov/itl/ai-risk-management-framework). The Govern / Map / Measure / Manage spine.

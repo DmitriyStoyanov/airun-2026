@@ -21,10 +21,10 @@
   <text x="420" y="251" font-size="10" fill="#55237d" text-anchor="middle">governed delivery workflow</text>
 
   <!-- LEFT COLUMN (parts 1–4) -->
-  <!-- 1. Station registry -->
+  <!-- 1. Subagent registry -->
   <rect x="20" y="40" width="250" height="74" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
-  <text x="34" y="64" font-size="12" font-weight="600" fill="#1d5f8a">1. Station registry</text>
-  <text x="34" y="84" font-size="9" fill="#666">station-registry.yaml,</text>
+  <text x="34" y="64" font-size="12" font-weight="600" fill="#1d5f8a">1. Subagent registry</text>
+  <text x="34" y="84" font-size="9" fill="#666">subagent-registry.yaml,</text>
   <text x="34" y="98" font-size="9" fill="#666">.claude/agents/*.md</text>
 
   <!-- 2. Handoff graph -->
@@ -36,7 +36,7 @@
   <!-- 3. Context substrate -->
   <rect x="20" y="208" width="250" height="74" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
   <text x="34" y="232" font-size="12" font-weight="600" fill="#1d5f8a">3. Context substrate</text>
-  <text x="34" y="252" font-size="9" fill="#666">feature.md, station specs,</text>
+  <text x="34" y="252" font-size="9" fill="#666">feature.md, subagent specs,</text>
   <text x="34" y="266" font-size="9" fill="#666">saved artefacts</text>
 
   <!-- 4. Run protocol -->

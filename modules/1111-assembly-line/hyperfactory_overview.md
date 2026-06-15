@@ -2,7 +2,7 @@
 
 > Background reading for the [Final Assembly Line](1111-assembly-line.md) capstone — the production framework your hand-wired factory is a scale model of.
 
-⏱ ~7 minutes · optional · counted **outside** the 150-minute core capstone. With optional Lane 2,
+⏱ ~7 minutes · optional · counted **outside** the 150-minute core capstone. With the optional factory evaluation,
 the planned learner time is about 180 minutes when the environment already exists.
 
 ---
@@ -21,7 +21,7 @@ AI-native delivery is organised as five interdependent domains. Each answers one
 
 ### 1 — Factory Pipeline
 
-**How features are designed and shipped.** The pipeline is the delivery line itself: one feature travelling from Discovery to Delivery across Product, Dev, and QA, each role handing its output to the next. This is the pillar your capstone models — wire the stations, run a feature, read the handoffs. The other four pillars exist to keep this line running.
+**How features are designed and shipped.** The pipeline is the delivery line itself: one feature travelling from Discovery to Delivery across Product, Dev, and QA, each role handing its output to the next. This is the pillar your capstone models — wire the subagents, run a feature, read the handoffs. The other four pillars exist to keep this line running.
 
 ### 2 — Security First
 
@@ -43,7 +43,7 @@ AI-native delivery is organised as five interdependent domains. Each answers one
 
 ## The AI Factories Marketplace
 
-A pillar describes the model; a **Factory** is a packaged, runnable instance of it. EPAM's AI Factories Marketplace is a catalogue of these packs — each one in production use on a real delivery team, installed from LEAP rather than built from scratch. The catalogue spans the whole SDLC and several role slices:
+A pillar describes the model; a **Factory** is a packaged, runnable instance of it. EPAM's [AI Factories Marketplace](PLACEHOLDER-MARKETPLACE-URL) *(URL to be added)* is a catalogue of these packs — each one in production use on a real delivery team, installed from LEAP rather than built from scratch. The catalogue spans the whole SDLC and several role slices:
 
 | Factory | Scope | Built for | What it does |
 |---|---|---|---|
@@ -71,7 +71,7 @@ The Agentic Environment pillar assembles every factory from six primitives. They
 | Primitive | What it is | Where it's declared | Tool support |
 |---|---|---|---|
 | **[Skill](../000-glossary.md#skill)** | A reusable playbook that teaches an agent one workflow — *review a PR*, *write a spec* — pulled in on demand, often via a slash command (`/tech-lead`). | `.claude/skills/` (Claude Code); adapted in `AGENTS.md` for Codex. | Claude Code, Gemini CLI |
-| **[Subagent](../000-glossary.md#subagent)** | A focused worker dispatched to finish one well-defined task on its own while the main agent stays in charge. Your capstone's stations are subagents. | `.claude/agents/` | Claude Code, Codex |
+| **[Subagent](../000-glossary.md#subagent)** | A focused worker dispatched to finish one well-defined task on its own while the main agent stays in charge. Your capstone's subagents are subagents. | `.claude/agents/` | Claude Code, Codex |
 | **Hook** | An automatic trigger that fires a shell command at a lifecycle event (`PostToolUse`, session start) — it enforces formatting, linting, or bootstrap without relying on the agent to remember. | `settings.json` (Claude Code) | Claude Code; partial elsewhere |
 | **Command** | A slash-command shortcut (`/spec`, `/tech-lead`) that loads a pre-written instruction, so you don't rephrase the same request each time. | `.claude/commands/` | Claude Code, Gemini CLI |
 | **Context File / Guide** | A markdown knowledge file the agent reads before it touches code — domain knowledge, conventions, architectural decisions. Plain markdown, so it moves between tools unchanged. | `.ai-run/guides/` | Every runtime |
@@ -79,7 +79,7 @@ The Agentic Environment pillar assembles every factory from six primitives. They
 
 Your capstone factory uses these directly: the orchestrator you wire is a **Rule** (`CLAUDE.md`,
 `AGENTS.md`, or `.cursor/rules/ai-factory.mdc`), and each role-agent you adapt into
-`station-slots/` becomes a station. In Claude Code, those stations are copied into
+`subagent-slots/` becomes a subagent. In Claude Code, those subagents are copied into
 `.claude/agents/` as **[Subagents](../000-glossary.md#subagent)**. The optional ⭐ engine,
 [sdlc-factory](../000-glossary.md#sdlc-factory), adds **Context Files** under `.ai-run/guides/` —
 the guides you copy each role-agent's rules into.
@@ -90,8 +90,8 @@ the guides you copy each role-agent's rules into.
 
 ## How this maps to your capstone
 
-Your hand-wired factory is a ten-station scale model of pillar 1, the Factory Pipeline. You assemble
-it from a rule file, visible station slots, runtime adapters, and a handoff map, then run one
+Your hand-wired factory is a ten-subagent scale model of pillar 1, the Factory Pipeline. You assemble
+it from a rule file, visible subagent slots, runtime adapters, and a handoff map, then run one
 feature down the line to find its seams. The Hyperfactory is what that model grows into: the other
 four pillars wrap the pipeline in security, environment, people, and a ramp; the marketplace is
 where a team installs a finished pipeline instead of wiring one; and the sdlc-factory engine in the

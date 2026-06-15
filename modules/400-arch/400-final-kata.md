@@ -479,9 +479,9 @@ re-run:   00-discovery-context.md -> row 1 now passes (options + choice emitted 
 
 **Outcome.** You have a runnable, project-grounded Architecture role-agent a teammate can load and run on a fresh design question without you — and the same file works whether they're in Claude, Cursor, Codex, or a plain chat. It is the module's contribution to the Module 1111 agent roster.
 
-#### Module 1111 station overlay
+#### Module 1111 subagent overlay
 
-When you bring this Final Kata into Module 1111, adapt it into `../1111-assembly-line/factory-template/station-slots/400-architecture.md`; if you run Claude Code, copy the adapted file to `.claude/agents/400-architecture.md`.
+When you bring this Final Kata into Module 1111, adapt it into `../1111-assembly-line/factory-template/subagent-slots/400-architecture.md`; if you run Claude Code, copy the adapted file to `.claude/agents/400-architecture.md`.
 
 - **Role:** Architecture
 - **Reads:** `runs/<feature-slug>/300-design.md`
@@ -489,7 +489,7 @@ When you bring this Final Kata into Module 1111, adapt it into `../1111-assembly
 - **Station mode:** one pass, no background teams, no recursive calls, no live writes.
 - **Human gates:** irreversible architecture decisions, escalation patterns, trust-boundary placement, trade-off arbitration, and final acceptance of the architecture.
 - **Fallback-gap instruction:** if this spec cannot produce a thin architecture decision note from the design output, record the gap and use `fallback-specs/400-architecture.md`.
-- **Adapter:** follow [`STATION_ADAPTER.md`](../1111-assembly-line/factory-template/STATION_ADAPTER.md) and mark the source as `own` or `own+overlay`.
+- **Adapter:** follow [`SUBAGENT_ADAPTER.md`](../1111-assembly-line/factory-template/SUBAGENT_ADAPTER.md) and mark the source as `own` or `own+overlay`.
 
 **Links.**
 - [Anthropic — Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)

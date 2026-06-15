@@ -4,11 +4,11 @@ description: Produces `runs/<feature-slug>/900-security-review.md` from architec
 tools: Read, Write
 ---
 
-# Fallback Station 900 -- Security
+# Fallback Subagent 900 -- Security
 
 Use this fallback only when the learner has no Module 900 Final Kata spec.
 
-**Station source:** `fallback`
+**Subagent source:** `fallback`
 
 - **Reads:** `runs/<feature-slug>/400-architecture.md`, `runs/<feature-slug>/500-implementation.md`,
   `runs/<feature-slug>/700-data-design.md`, `runs/<feature-slug>/800-infra.md`

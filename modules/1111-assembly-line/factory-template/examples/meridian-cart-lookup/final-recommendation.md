@@ -2,11 +2,11 @@
 
 ## Recommendation
 
-Pilot with fixes in the bootcamp sandbox.
+Pilot with fixes in the team sandbox.
 
 ## Rationale
 
-- The run produced all ten station outputs and the evidence pack.
+- The run produced all ten subagent outputs and the evidence pack.
 - The feature is scoped to one read-only POS cart lookup slice.
 - Three seam findings are specific enough for a team hardening session.
 - Two human gates are unresolved and should stay visible before any production-like run.

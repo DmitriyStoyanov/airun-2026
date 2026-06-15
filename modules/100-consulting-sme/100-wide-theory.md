@@ -10,6 +10,8 @@ Consulting and SME work is the discovery at the front of the SDLC — the work t
 
 If your team *does* have a consultant or SME, the same 45 minutes still pays. You learn what a *good* brief looks like on the way in, you recognise an *"AI told us this is a great opportunity"* pitch for what it is, and you know which decisions stay human-owned no matter who runs the prompt.
 
+**Why this sits at the front of the SDLC:** as of 2026, adoption is near-universal but value lags. Stanford's *AI Index 2026* reports 88% of organisations now use AI while agent deployment stays in the single digits, and Deloitte's *State of AI in the Enterprise* (Jan 2026) finds only 25% have moved 40%+ of their AI pilots into production. The bottleneck is problem framing and execution, not the model.
+
 > 🎓 **Before you start — managerial on-ramp.** In a managerial role with beginner-level AI experience? [The EPAM AI RUN — Gen AI Introduction for AMs & BDMs course](https://kb.epam.com/pages/viewpage.action?pageId=2812808369&spaceKey=EPMGPT&title=Curriculum%2BAI%2BRUN%2BGen%2BAI%2BIntroduction%2Bfor%2BAMs%2BBDMs) is the recommended on-ramp: practical GenAI katas for non-technical specialists, a short overview of EPAM GenAI services, and an introduction to vibe coding with Lovable and Claude Code. You could take this learn course as additional study.
 
 #### Goal

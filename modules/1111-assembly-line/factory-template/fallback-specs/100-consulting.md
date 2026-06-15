@@ -4,19 +4,22 @@ description: Produces `runs/<feature-slug>/100-opportunity-brief.md` from `featu
 tools: Read, Write
 ---
 
-# Fallback Station 100 -- Consulting / SME
+# Fallback Subagent 100 -- Consulting / SME
 
 Use this fallback only when the learner has no Module 100 Final Kata spec.
 
-**Station source:** `fallback`
+**Subagent source:** `fallback`
 
 - **Reads:** `feature.md`
 - **Writes:** `runs/<feature-slug>/100-opportunity-brief.md`
 
 ## Instructions
 
-Write a one-page opportunity brief for the feature. Include the business trigger, target users, the
-current pain, one measurable outcome, constraints, assumptions, and open questions.
+Research the feature's context first, then write a one-page, research-grounded opportunity brief.
+Cover the business trigger, target users, current pain, prior art and competitive landscape, the
+regulatory or compliance landscape where relevant, one measurable outcome, constraints, assumptions,
+and open questions. Ground each claim in what you found; mark anything you could not verify as an
+open question rather than asserting it.
 
 ## Human gates
 
@@ -25,5 +28,5 @@ priority must be chosen.
 
 ## Done when
 
-The Product / BA station can write scope and acceptance criteria without inventing the business
-reason.
+The Product / BA subagent can write scope and acceptance criteria from a researched brief, without
+inventing the business reason.

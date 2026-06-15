@@ -15,7 +15,7 @@ Then return to the star challenge:
 2. Approve the plan when the skill asks.
 3. Choose one role-agent spec and copy its delimited chain rules into the guide named by that role's Final Kata.
 4. `Use the sdlc-start skill for "<your feature>"`
-5. Write `runs/<feature-slug>/sdlc-factory-adaptation-note.md` with mapping, one station adaptation,
+5. Write `runs/<feature-slug>/sdlc-factory-adaptation-note.md` with mapping, one subagent adaptation,
    comparison, risks, and an adopt / pilot / defer recommendation.
 
 Use the same low-cost boundary as the required capstone: one feature, one pass through the line, and

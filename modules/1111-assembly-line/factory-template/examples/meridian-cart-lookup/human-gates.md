@@ -10,11 +10,11 @@
 | `paused-approved` | The line paused, a human owner approved the decision, and the run continued. |
 | `paused-blocked` | The line paused and stayed blocked because no owner approved the decision. |
 | `recorded-open` | The decision is known and recorded, but not needed to continue the training run. |
-| `n/a` | No human gate applies at this station or handoff. |
+| `n/a` | No human gate applies at this subagent or handoff. |
 
 ## Gates
 
-| # | Station or handoff | Gate status | Human decision | Owner |
+| # | Subagent or handoff | Gate status | Human decision | Owner |
 |---|--------------------|-------------|----------------|-------|
 | 1 | Product / BA -> Design | training-open | approve identity verification method before the endpoint can rely on it | Product owner and compliance owner |
 | 2 | Security -> QA | training-open | approve which reason codes associates may see and which remain audit-only | Product, Security, compliance owner |

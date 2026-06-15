@@ -26,4 +26,4 @@ Security, and compliance approve the taxonomy.
 ## Handoff to Management / Delivery
 
 Delivery needs the test evidence, unresolved human gates, and the first seam to harden before the
-team bootcamp pilot.
+delivery team pilot.

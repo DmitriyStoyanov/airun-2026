@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="960" height="420" fill="#fafafa" rx="8"/>
+
+  <text x="480" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Anatomy of an agent contract — an agent is a component with a contract</text>
+
+  <!-- left artifact panel -->
+  <rect x="24" y="48" width="420" height="352" fill="#f0f0f0" stroke="#ccc" rx="6"/>
+  <text x="40" y="74" font-size="11" font-weight="600" fill="#333"># Agent: {name}</text>
+  <line x1="36" y1="84" x2="432" y2="84" stroke="#ddd" stroke-width="1"/>
+
+  <text x="40" y="108" font-size="11" font-weight="600" fill="#1d5f8a">Purpose</text>
+  <text x="40" y="124" font-size="10" fill="#555">one sentence: what it does and why it exists</text>
+
+  <text x="40" y="152" font-size="11" font-weight="600" fill="#1d5f8a">Inputs</text>
+  <text x="40" y="168" font-size="10" fill="#555">context layers · trigger · input schema</text>
+
+  <text x="40" y="196" font-size="11" font-weight="600" fill="#1d5f8a">Outputs</text>
+  <text x="40" y="212" font-size="10" fill="#555">primary output · side effects · output schema</text>
+
+  <text x="40" y="240" font-size="11" font-weight="600" fill="#1d5f8a">Constraints</text>
+  <text x="40" y="256" font-size="10" fill="#555">latency budget · quality threshold</text>
+  <rect x="36" y="264" width="400" height="20" fill="#fde8e8" rx="3"/>
+  <text x="44" y="278" font-size="10" fill="#8a1d1d">▸ cost ceiling     ▸ scope boundary (MUST NOT)</text>
+
+  <text x="40" y="312" font-size="11" font-weight="600" fill="#1d5f8a">Observability</text>
+  <text x="40" y="328" font-size="10" fill="#555">traces · metrics · <tspan fill="#8a1d1d" font-weight="600">alerts</tspan></text>
+
+  <text x="40" y="360" font-size="11" font-weight="600" fill="#1d5f8a">Dependencies</text>
+  <text x="40" y="376" font-size="10" fill="#555">tools (MCP) · models + fallback · up / downstream</text>
+
+  <!-- right: green context band -->
+  <rect x="464" y="48" width="472" height="74" fill="#e6f4e9" stroke="#4a9e58" rx="6"/>
+  <text x="480" y="72" font-size="11" font-weight="600" fill="#1e6b2a">Same discipline as a microservice</text>
+  <text x="480" y="92" font-size="10.5" fill="#333">— but with variable cost, non-deterministic output, and the</text>
+  <text x="480" y="108" font-size="10.5" fill="#333">ability to "go rogue" without the right constraints.</text>
+
+  <!-- right: red failure modes -->
+  <rect x="464" y="138" width="472" height="220" fill="#fde8e8" stroke="#c94a4a" rx="6"/>
+  <text x="480" y="162" font-size="11" font-weight="600" fill="#8a1d1d">The three lines reviews miss</text>
+  <text x="480" y="190" font-size="10.5" fill="#333">▸ <tspan font-weight="600">Cost ceiling</tspan> — no self-terminate; a $400 bill on one PR</text>
+  <text x="480" y="220" font-size="10.5" fill="#333">▸ <tspan font-weight="600">Scope boundary</tspan> — the MUST-NOT line is empty, so the</text>
+  <text x="494" y="236" font-size="10.5" fill="#333">agent eventually does something irreversible</text>
+  <text x="480" y="266" font-size="10.5" fill="#333">▸ <tspan font-weight="600">Alerts</tspan> — observability logs everything but pages no one;</text>
+  <text x="494" y="282" font-size="10.5" fill="#333">nobody sees the failure until a user reports it</text>
+  <line x1="472" y1="306" x2="928" y2="306" stroke="#e3b5b5" stroke-width="1"/>
+  <text x="480" y="326" font-size="10" fill="#555">Cost ceiling + scope boundary are human-owned, never AI-</text>
+  <text x="480" y="341" font-size="10" fill="#555">defaulted. The fix lives in the contract, not the code.</text>
+
+  <!-- leader line linking the highlighted constraint to the failure box -->
+  <line x1="436" y1="274" x2="464" y2="200" stroke="#c94a4a" stroke-width="1" stroke-dasharray="3,2"/>
+</svg>

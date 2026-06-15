@@ -1,14 +1,14 @@
-# Fallback Station Specs
+# Fallback Subagent Specs
 
 Use these when you do not have a Final Kata spec for a role module or your source spec proves too
-narrow for the Module 1111 station contract. Copy the matching file into `station-slots/` before the
-run so all ten visible station slots are present. If you run Claude Code auto-dispatch, also copy
+narrow for the Module 1111 subagent contract. Copy the matching file into `subagent-slots/` before the
+run so all ten visible subagent slots are present. If you run Claude Code auto-dispatch, also copy
 the adapted file into the matching `.claude/agents/` runtime adapter.
 
 Fallback specs keep the capstone moving, but they are intentionally thin. Record every fallback you
-use in `factory-passport.md`, the station header, and `runs/<feature-slug>/run-record.md`.
+use in `factory-passport.md`, the subagent header, and `runs/<feature-slug>/run-record.md`.
 
-Canonical station order:
+Canonical subagent order:
 
 1. `100-consulting.md`
 2. `200-product.md`

@@ -6,10 +6,10 @@ tools: Read, Write
 
 # INVALID PLACEHOLDER -- DO NOT RUN
 
-Replace this file with your adapted Design station spec before the required run.
+Replace this file with your adapted Design subagent spec before the required run.
 
-- **Use first:** `station-slots/300-design.md`
-- **Adapter guide:** `STATION_ADAPTER.md`
+- **Use first:** `subagent-slots/300-design.md`
+- **Adapter guide:** `SUBAGENT_ADAPTER.md`
 - **Fallback:** `fallback-specs/300-design.md`
 - **Reads:** `runs/<feature-slug>/200-spec.md`
 - **Writes:** `runs/<feature-slug>/300-design.md`

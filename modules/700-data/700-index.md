@@ -178,7 +178,7 @@ Three artefacts leave this module for consumption downstream.
 - **Consuming stage(s):**
   - **Infrastructure & Operations module** — deploys the served metric and schedules the pipeline run, using the notebook and DQ checks as the deployable unit.
   - **Delivery & Project Management module** — reports against the served gold metric as a delivery signal, treating it as the source of truth for the number it tracks.
-  - **Final Assembly Line** — the pipeline and served metric are the Data station in the end-to-end delivery scenario.
+  - **Final Assembly Line** — the pipeline and served metric are the Data subagent in the end-to-end delivery scenario.
 - **Format:** a Jupyter notebook plus parquet outputs and a Markdown comparison, under `artefacts/700-wide/` (fallbacks under `artefacts/700-wide/_fallbacks/`).
 
 ### 4.2 — Governed Data Product Pack

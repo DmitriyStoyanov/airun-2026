@@ -473,9 +473,9 @@ re-run:   agent-bounds.md draft -> row 1 now passes (0 prose bounds; retry_cap: 
 
 **Outcome.** You have a runnable, project-grounded Infrastructure & Operations role-agent a teammate can load and run on a fresh incident or IaC PR without you — read-only by construction, escalating every write to live infrastructure — and the same file works whether they're in Claude, Cursor, Codex, or a plain chat. It is this module's contribution to the Module 1111 agent roster.
 
-#### Module 1111 station overlay
+#### Module 1111 subagent overlay
 
-When you bring this Final Kata into Module 1111, adapt it into `../1111-assembly-line/factory-template/station-slots/800-infrastructure.md`; if you run Claude Code, copy the adapted file to `.claude/agents/800-infrastructure.md`.
+When you bring this Final Kata into Module 1111, adapt it into `../1111-assembly-line/factory-template/subagent-slots/800-infrastructure.md`; if you run Claude Code, copy the adapted file to `.claude/agents/800-infrastructure.md`.
 
 - **Role:** Infra/Ops
 - **Reads:** `runs/<feature-slug>/400-architecture.md`, `runs/<feature-slug>/500-implementation.md`, `runs/<feature-slug>/700-data-design.md`
@@ -483,7 +483,7 @@ When you bring this Final Kata into Module 1111, adapt it into `../1111-assembly
 - **Station mode:** one pass, no background teams, no recursive calls, no live writes.
 - **Human gates:** live infrastructure writes, gateway policy changes, cost-cap raises, rollbacks, SLO redefinitions, and pages to on-call.
 - **Fallback-gap instruction:** this Final Kata may be incident, IaC, cost, or bounds scoped. If it cannot produce feature infrastructure and release-readiness guidance, record the gap and use `fallback-specs/800-infrastructure.md` or `own+overlay`.
-- **Adapter:** follow [`STATION_ADAPTER.md`](../1111-assembly-line/factory-template/STATION_ADAPTER.md) and mark the source as `own`, `own+overlay`, or `fallback-after-gap`.
+- **Adapter:** follow [`SUBAGENT_ADAPTER.md`](../1111-assembly-line/factory-template/SUBAGENT_ADAPTER.md) and mark the source as `own`, `own+overlay`, or `fallback-after-gap`.
 
 **Links.**
 - [Anthropic — Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)

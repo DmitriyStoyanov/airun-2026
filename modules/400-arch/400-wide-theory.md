@@ -16,7 +16,7 @@ Recognise the four architectural materials that feed AI-native delivery — disc
 
 #### Time
 
-~45 min.
+~50 min.
 
 #### Audience
 
@@ -517,6 +517,41 @@ Example: "p95 < 3 s" → a load test runs on every PR → the PR is blocked if l
 - Budget → automated check → enforcement. If any link is missing, the budget is fiction.
 
 **Key terms:** NFR budget, latency budget, cost ceiling, quality threshold, compliance budget, fitness function.
+
+---
+
+#### EPAM Technology Copilot — the tool behind these materials
+
+Topics 1–4 describe *what* an architect produces: discovery, solution structure, decisions, NFR budgets. [EPAM Technology Copilot](https://epa.ms/copilot) is EPAM's official tool for producing them. It mines the context an engagement starts from, generates the architecture materials on that context, and exposes the result so every other role's AI tools can read it — continuous context mining and AI-assisted architecture in one workspace.
+
+**What it produces.** Give it the documents and URLs an engagement already has — an RFP, requirements, call transcripts, existing architecture and engineering docs — and it mines and generates four context sets:
+
+| Context it builds | What's in it | Roles that consume it |
+|---|---|---|
+| **Business** | client business drivers, business goals with their KPIs, in-scope business capabilities | Architects, Delivery Managers, QA Architects, Business Analysts |
+| **Product** | functional and non-functional requirements | Architects, Business Analysts, QA Engineers, Software Engineers |
+| **Architecture** | quality attributes & metrics, architecture decisions and ADRs, solution-architecture strategy, architecture diagrams (with DSL), governance recommendations per team role | Architects, QA Architects & Engineers, System & DevOps Engineers, Security Engineers |
+| **Engineering** | an agentic team bundle wired to the other three contexts | Software Engineers (spec-driven development from step one) |
+
+These four contexts line up with this module's four topics: Business + Product are the discovery layers of Topic 1; Architecture covers solution structure (Topic 2), decisions (Topic 3), and NFR budgets (Topic 4) in one pass; Engineering hands the build straight to coding agents. It works in both time directions — it generates the **AS-IS** architecture of the current system and the **TO-BE** target architecture, each with its solution-architecture strategy, quality attributes and metrics, and governance recommendations.
+
+![EPAM Technology Copilot turns engagement inputs (RFP, requirements, call transcripts, existing architecture and engineering docs) into four generated context sets — Business and Product (the discovery layers of Topic 1), Architecture (solution structure, decisions, and NFR budgets, Topics 2–4 in one pass), and Engineering (an agentic team bundle that hands the build to coding agents) — produced in both AS-IS and TO-BE directions](diagrams/technology-copilot-contexts.svg)
+
+Beyond generating context, it assesses the quality of an existing architecture document, runs a Rapid EngX Assessment of a project, and supports presales work.
+
+**How the context reaches your tools — MCP.** Technology Copilot is built around a shared workspace where the team co-works, and the mined context plus every generated outcome is exposed through an [MCP server](../000-glossary.md#mcp-server) — the boundary contract from Topic 2. That is what makes it more than a document generator:
+
+- A Business Analyst pulls the Business and Product contexts into CodeMie — or any MCP-aware tool — for requirements and gap analysis.
+- QA Architects and Engineers, System and DevOps Engineers, and Security Engineers read the Architecture context (quality attributes, metrics, governance recommendations) the same way.
+- Software and System Engineers load the engineering context — the agentic team bundle — directly in the IDE. They start spec-driven development against all the other contexts in one step, and build a POC or do regular development without re-explaining the system to a coding agent.
+
+Any role can re-mine any part of the context by adding more documents or URLs, so the context pack gets more complete as the engagement goes on.
+
+![How Technology Copilot's shared workspace reaches every role's AI tools through one MCP server — a Business Analyst pulls the Business and Product contexts into CodeMie or any MCP-aware tool; QA, system, DevOps, and Security engineers read the Architecture context; software and system engineers load the Engineering bundle in the IDE for spec-driven development — and any role can re-mine by adding more documents or URLs](diagrams/technology-copilot-mcp.svg)
+
+**Why you care.** This is how the module's four materials get produced in practice. Instead of writing the context pack, the C4, the ADRs, and the NFR table by hand and one at a time, the architect gives Technology Copilot what already exists, reviews and corrects what it generates, and the output goes where every downstream role's AI tools can read it. The judgment stays human — the tool drafts the materials; the architect still decides which option, which trust boundary, which budget.
+
+**Key terms:** EPAM Technology Copilot, AS-IS / TO-BE architecture, agentic team bundle.
 
 ---
 

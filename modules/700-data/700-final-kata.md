@@ -472,9 +472,9 @@ re-run:   dataset-spec.yaml + raw CSV -> row 1 now passes (8/8 checks fired on i
 
 **Outcome.** You have a runnable, project-grounded Data role-agent a teammate can load and run on a fresh dataset without you — and the same file works whether they're in Claude, Cursor, Codex, or a plain chat. It is the module's contribution to the Module 1111 agent roster.
 
-#### Module 1111 station overlay
+#### Module 1111 subagent overlay
 
-When you bring this Final Kata into Module 1111, adapt it into `../1111-assembly-line/factory-template/station-slots/700-data.md`; if you run Claude Code, copy the adapted file to `.claude/agents/700-data.md`.
+When you bring this Final Kata into Module 1111, adapt it into `../1111-assembly-line/factory-template/subagent-slots/700-data.md`; if you run Claude Code, copy the adapted file to `.claude/agents/700-data.md`.
 
 - **Role:** Data
 - **Reads:** `runs/<feature-slug>/400-architecture.md`
@@ -482,7 +482,7 @@ When you bring this Final Kata into Module 1111, adapt it into `../1111-assembly
 - **Station mode:** one pass, no background teams, no recursive calls, no live writes.
 - **Human gates:** data classification, retention, schema breaking-change approval, source-of-truth designation, metric sign-off, and DQ blocker-vs-warning calls.
 - **Fallback-gap instruction:** this Final Kata may focus on a governed data pipeline. If it cannot produce feature data design from the architecture note, record the gap and use `fallback-specs/700-data.md` or `own+overlay`.
-- **Adapter:** follow [`STATION_ADAPTER.md`](../1111-assembly-line/factory-template/STATION_ADAPTER.md) and mark the source as `own`, `own+overlay`, or `fallback-after-gap`.
+- **Adapter:** follow [`SUBAGENT_ADAPTER.md`](../1111-assembly-line/factory-template/SUBAGENT_ADAPTER.md) and mark the source as `own`, `own+overlay`, or `fallback-after-gap`.
 
 **Links.**
 - [Anthropic — Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)

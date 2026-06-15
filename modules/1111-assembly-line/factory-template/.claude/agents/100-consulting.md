@@ -6,10 +6,10 @@ tools: Read, Write
 
 # INVALID PLACEHOLDER -- DO NOT RUN
 
-Replace this file with your adapted Consulting / SME station spec before the required run.
+Replace this file with your adapted Consulting / SME subagent spec before the required run.
 
-- **Use first:** `station-slots/100-consulting.md`
-- **Adapter guide:** `STATION_ADAPTER.md`
+- **Use first:** `subagent-slots/100-consulting.md`
+- **Adapter guide:** `SUBAGENT_ADAPTER.md`
 - **Fallback:** `fallback-specs/100-consulting.md`
 - **Reads:** `feature.md`
 - **Writes:** `runs/<feature-slug>/100-opportunity-brief.md`

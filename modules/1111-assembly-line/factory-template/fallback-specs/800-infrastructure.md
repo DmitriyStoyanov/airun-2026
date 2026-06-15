@@ -4,11 +4,11 @@ description: Produces `runs/<feature-slug>/800-infra.md` from architecture, impl
 tools: Read, Write
 ---
 
-# Fallback Station 800 -- Infra/Ops
+# Fallback Subagent 800 -- Infra/Ops
 
 Use this fallback only when the learner has no Module 800 Final Kata spec.
 
-**Station source:** `fallback`
+**Subagent source:** `fallback`
 
 - **Reads:** `runs/<feature-slug>/400-architecture.md`, `runs/<feature-slug>/500-implementation.md`,
   `runs/<feature-slug>/700-data-design.md`

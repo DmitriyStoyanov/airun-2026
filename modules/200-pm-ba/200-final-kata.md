@@ -454,17 +454,17 @@ re-run:   02-personas-journey.md -> row 1 now passes (0 vague ACs)
 
 **Outcome.** You have a runnable, project-grounded PROD/BA role-agent a teammate can load and run on a fresh feature without you — and the same file works whether they're in Claude, Cursor, Codex, or a plain chat.
 
-#### Module 1111 station overlay
+#### Module 1111 subagent overlay
 
-When you bring this Final Kata into Module 1111, adapt it into `../1111-assembly-line/factory-template/station-slots/200-product.md`; if you run Claude Code, copy the adapted file to `.claude/agents/200-product.md`.
+When you bring this Final Kata into Module 1111, adapt it into `../1111-assembly-line/factory-template/subagent-slots/200-product.md`; if you run Claude Code, copy the adapted file to `.claude/agents/200-product.md`.
 
 - **Role:** Product / BA
 - **Reads:** `runs/<feature-slug>/100-opportunity-brief.md`
 - **Writes:** `runs/<feature-slug>/200-spec.md`
 - **Station mode:** one pass, no background teams, no recursive calls, no live writes.
 - **Human gates:** scope, prioritisation, final spec acceptance, AI capability choices, and killing a feature.
-- **Fallback-gap instruction:** if this spec cannot produce the station feature spec from the opportunity brief, record the gap and use `fallback-specs/200-product.md`.
-- **Adapter:** follow [`STATION_ADAPTER.md`](../1111-assembly-line/factory-template/STATION_ADAPTER.md) and mark the source as `own` or `own+overlay`.
+- **Fallback-gap instruction:** if this spec cannot produce the subagent feature spec from the opportunity brief, record the gap and use `fallback-specs/200-product.md`.
+- **Adapter:** follow [`SUBAGENT_ADAPTER.md`](../1111-assembly-line/factory-template/SUBAGENT_ADAPTER.md) and mark the source as `own` or `own+overlay`.
 
 **Links.**
 - [Anthropic — Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)

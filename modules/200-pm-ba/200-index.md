@@ -188,7 +188,7 @@ Two artefacts leave this module.
   - **Infra & Ops** — consumes spec-stated operational requirements and the release brief's rollback triggers and monitors.
   - **Security** — consumes the AI-capability scope, trust requirements, and sensitive-data handling.
   - **Management** — consumes the portfolio-rollup spec, eval criteria, and [Decision Memory](../000-glossary.md#decision-memory) for tracking.
-  - **Final Assembly Line** — the Spec Package is station 2 of the end-to-end agentic delivery scenario (after the Consulting/SME Opportunity Brief).
+  - **Final Assembly Line** — the Spec Package is subagent 2 of the end-to-end agentic delivery scenario (after the Consulting/SME Opportunity Brief).
 - **Format:** Markdown in the engagement repo — `/specs/[feature].md` (PRD + stories + ACs / [AI Eval Card](../000-glossary.md#ai-eval-card)), `/specs/[feature]-traceability.md`, the eval pack (`rubric.md`, `golden-set.jsonl`, `eval-run.md`, `dor-dod.md`, `release-brief.md`), and [Decision Memory](../000-glossary.md#decision-memory) entries in `/decisions/`. Each story links forward to a test/eval and back to an outcome metric.
 
 ### 4.2 — PROD/BA Role-Agent Spec

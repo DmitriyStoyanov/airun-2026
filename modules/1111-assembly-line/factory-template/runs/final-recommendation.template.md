@@ -2,11 +2,11 @@
 
 ## Recommendation
 
-Choose one: **adopt for bootcamp**, **pilot with fixes**, or **defer**.
+Choose one: **adopt for team use**, **pilot with fixes**, or **defer**.
 
 ## Rationale
 
-[Three to five bullets grounded in station outputs, seam findings, human gates, and risk.]
+[Three to five bullets grounded in subagent outputs, seam findings, human gates, and risk.]
 
 ## Next action
 

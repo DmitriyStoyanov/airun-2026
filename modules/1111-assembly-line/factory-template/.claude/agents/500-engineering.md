@@ -6,10 +6,10 @@ tools: Read, Write
 
 # INVALID PLACEHOLDER -- DO NOT RUN
 
-Replace this file with your adapted Engineering station spec before the required run.
+Replace this file with your adapted Engineering subagent spec before the required run.
 
-- **Use first:** `station-slots/500-engineering.md`
-- **Adapter guide:** `STATION_ADAPTER.md`
+- **Use first:** `subagent-slots/500-engineering.md`
+- **Adapter guide:** `SUBAGENT_ADAPTER.md`
 - **Fallback:** `fallback-specs/500-engineering.md`
 - **Reads:** `runs/<feature-slug>/400-architecture.md`
 - **Writes:** `runs/<feature-slug>/500-implementation.md`

@@ -12,11 +12,11 @@ Record at least 2 gates.
 | `paused-approved` | The line paused, a human owner approved the decision, and the run continued. |
 | `paused-blocked` | The line paused and stayed blocked because no owner approved the decision. |
 | `recorded-open` | The decision is known and recorded, but not needed to continue the training run. |
-| `n/a` | No human gate applies at this station or handoff. |
+| `n/a` | No human gate applies at this subagent or handoff. |
 
 ## Gates
 
-| # | Station or handoff | Gate status | Human decision | Owner |
+| # | Subagent or handoff | Gate status | Human decision | Owner |
 |---|--------------------|-------------|----------------|-------|
 | 1 | | training-open / hard-stop / missed / paused-approved / paused-blocked / recorded-open / n/a | | |
 | 2 | | training-open / hard-stop / missed / paused-approved / paused-blocked / recorded-open / n/a | | |

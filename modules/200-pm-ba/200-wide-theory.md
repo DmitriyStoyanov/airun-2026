@@ -86,6 +86,8 @@ A framed product is still only intent until it's written down as something build
 
 ![How a spec propagates downstream: a clear AC produces one design, test, and eval; an ambiguous one produces three divergent guesses](diagrams/spec-downstream-amplification.svg)
 
+###### What makes a spec executable
+
 - **The spec is context, not only commands** — agents work better with the *reasoning* behind the ask. The executable spec carries the why, so an agent can act on it without re-asking you.
 - **Acceptance criteria name behaviour, not output** — for a deterministic feature an AC reads in **[Gherkin](../000-glossary.md#gherkin)** / Given–When–Then form; for a non-deterministic one there is no exact string to match, so the AC names *behaviour* (refuse, retry, delegate, complete) plus a threshold. *(How to author one is the Deep path.)*
 - **Quality thresholds are acceptance criteria** — the AC also names the **[non-functional requirements](../000-glossary.md#nfr)**: latency (`p95 < 2s`), output quality (`factuality ≥ 85%`) by [LLM-as-judge](../000-glossary.md#llm-as-judge). For AI features these are acceptance criteria, not QA afterthoughts.
@@ -94,6 +96,8 @@ A framed product is still only intent until it's written down as something build
 - **Traceability** — a continuous chain: opportunity → spec → design → implementation → tests → production signal → back to opportunity.
 
 ![Traceability cycle: opportunity → spec → design → implementation → tests → production signal, closing back to opportunity](diagrams/traceability-cycle.svg)
+
+###### Techniques, outputs, and consumers
 
 - **The supporting moves** (named here, learned in Deep) — current → future → gap analysis, cross-source conflict detection, backlog prioritisation (RICE for ranking, MoSCoW for scope; Kano and WSJF as alternates), prototype and [synthetic-user](../000-glossary.md#synthetic-persona) validation, and velocity-grounded estimation, where AI suggests ranges from your team's own closed-story history and the team owns the number. AI does not estimate.
 - **Outputs PROD/BA produces:** executable specs, [user stories](../000-glossary.md#user-story) with acceptance criteria, eval criteria, Decision Memory, traceability matrices. **Consumers:** Design (prototypes), Architecture (NFRs), Engineering (implementation), QA (tests/evals), Management (portfolio rollup).
@@ -108,10 +112,14 @@ A spec is only as good as the risks it clears and the people who act on it.
 
 ![The four SVPG risks every spec must clear: Value, Usability, Feasibility, Viability](diagrams/svpg-four-risks.svg)
 
+###### Clearing the four risks
+
 - **[SVPG Four Risks](../000-glossary.md#risk-gates)** — every spec must address **Value** (is the problem real and worth solving?), **Usability** (will users adopt it?), **Feasibility** (can this team and tech build it?), and **Viability** (does it work for the business — revenue, compliance, support cost?). Most "shipped but failed" features skipped one — usually viability ("legal will figure it out") or feasibility ("engineering will say if it's too hard").
 - **Who owns the role** — every project runs in one of four configurations, each with a named risk: PM only (edge cases under-specified), BA only (the team builds what the client *asked for*, not what they *need*), both (coordination breaks), or neither (no one owns the right problem). At L3, AI compresses discovery and drafting enough that one person can cover both jobs — know which you're in before the project starts.
 
 ![Four role-ownership configurations and the risk each carries: PM only (edge cases under-specified), BA only (builds what was asked, not what is needed), both (coordination breaks), neither (no one owns the right problem)](diagrams/ownership-configurations.svg)
+
+###### Working with the rest of the team
 
 - **The Product Trio** — PM/BA + Designer + Engineer collaborate from the problem statement forward, not sequentially. The classic failure is waterfall in disguise: the constraints that would have changed the hypothesis surface only at the end, when change is most expensive.
 - **PM ↔ Commercial** — the PM sends the value proposition, target segment, and "do-not-promise" boundaries, and receives win/loss patterns and market signal. Red flag — **spec-by-demo**: sales promises a feature before the PM has seen the request.

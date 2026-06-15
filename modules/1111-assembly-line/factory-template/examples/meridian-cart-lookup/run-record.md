@@ -13,28 +13,28 @@
 
 | # | Evidence item | Status | File or note |
 |---|---------------|--------|--------------|
-| 1 | All 10 station slots present | pass | `station-specs/*.md` includes all ten worked station specs |
-| 2 | Station registry valid | pass | `station-registry.yaml` order follows `100,200,300,400,500,700,800,900,600,1000` |
+| 1 | All 10 subagent slots present | pass | `subagent-specs/*.md` includes all ten worked subagent specs |
+| 2 | Subagent registry valid | pass | `subagent-registry.yaml` order follows `100,200,300,400,500,700,800,900,600,1000` |
 | 3 | Handoff map explicit | pass | `handoff-map.yaml` names the read/write chain |
 | 4 | Feature scoped | pass | `feature.md` is one POS cart lookup slice |
-| 5 | Station outputs produced or documented stop | pass | 10 station output files exist |
+| 5 | Subagent outputs produced or documented stop | pass | 10 subagent output files exist |
 | 6 | At least 3 seam findings | pass | `seam-ledger.md` |
 | 7 | At least 2 human gates | pass | `human-gates.md` |
 | 8 | Eval report complete | pass | `eval-report.md` |
 | 9 | Cost log complete | pass | `cost-log.md` |
 | 10 | Risk note complete | pass | `risk-note.md` |
 | 11 | Final recommendation complete | pass | `final-recommendation.md` |
-| 12 | Lane 2 comparison complete or n/a | n/a | Lane 2 not attempted in this example |
+| 12 | Factory-evaluation comparison complete or n/a | n/a | factory evaluation not attempted in this example |
 
 ## Result-state rules
 
-- `complete-pass`: all 10 station outputs exist and evidence items 1-11 pass.
-- `documented-stall-pass`: at least 6 station outputs exist, stopped at a documented hard stop or a station contract that looked valid before the run but proved too narrow, and the run record explains why continuing would be unsafe or fake.
+- `complete-pass`: all 10 subagent outputs exist and evidence items 1-11 pass.
+- `documented-stall-pass`: at least 6 subagent outputs exist, stopped at a documented hard stop or a subagent contract that looked valid before the run but proved too narrow, and the run record explains why continuing would be unsafe or fake.
 - `incomplete-fail`: fewer than 6 outputs, missing run record, or undocumented stop.
 
 ## The line
 
-| # | Station | Module | Spec source | Output file |
+| # | Subagent | Module | Spec source | Output file |
 |---|---------|--------|-------------|-------------|
 | 1 | Consulting / SME | 100 | fallback example | `100-opportunity-brief.md` |
 | 2 | Product / BA | 200 | fallback example | `200-spec.md` |
@@ -47,11 +47,11 @@
 | 9 | QA | 600 | fallback example | `600-test-plan.md` |
 | 10 | Management / Delivery | 1000 | fallback example | `1000-release-plan.md` |
 
-**Orchestrator:** `CLAUDE.md` routes one feature through stations in the canonical order.
-**Station registry:** pass -- all ten station specs are represented.
-**Handoff map:** pass -- each station cites upstream reads and downstream writes.
+**Orchestrator:** `CLAUDE.md` routes one feature through subagents in the canonical order.
+**Subagent registry:** pass -- all ten subagent specs are represented.
+**Handoff map:** pass -- each subagent cites upstream reads and downstream writes.
 **Transcript:** `transcript.md`
-**Where the line stopped or stalled:** did not stop; three handoffs under-supplied downstream stations and were recorded as seam findings.
+**Where the line stopped or stalled:** did not stop; three handoffs under-supplied downstream subagents and were recorded as seam findings.
 
 ---
 
@@ -84,13 +84,13 @@ Status vocabulary present for the example: `training-open`, `hard-stop`, `missed
 - **Cost log:** `cost-log.md`
 - **Risk note:** `risk-note.md`
 - **Final recommendation:** `final-recommendation.md`
-- **Lane 2 comparison:** n/a
+- **Factory-evaluation comparison:** n/a
 
 ---
 
-## What this hands to the bootcamp
+## What this hands to the team
 
-This example hands over a small, runnable ten-station line and three seam findings. The first seam
+This example hands over a small, runnable ten-subagent line and three seam findings. The first seam
 to harden is the Product / BA -> Design handoff: the spec must carry enough failure-state,
 accessibility, and reason-code detail for Design to avoid inventing policy.
 

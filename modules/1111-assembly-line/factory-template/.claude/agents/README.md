@@ -1,14 +1,14 @@
-# Claude station adapter
+# Claude subagent adapter
 
-This folder is the Claude Code adapter for the visible station contract in `../../station-slots/`.
-Edit `station-slots/` first, then copy the adapted file here when you run in Claude Code.
+This folder is the Claude Code adapter for the visible subagent contract in `../../subagent-slots/`.
+Edit `subagent-slots/` first, then copy the adapted file here when you run in Claude Code.
 
-Use [`../../STATION_ADAPTER.md`](../../STATION_ADAPTER.md) to convert a Skill, sub-agent, or plain
-chat prompt into the station wrapper. If you did not complete a role module, copy the matching
-fallback spec from `../../fallback-specs/` into `../../station-slots/`, then copy the adapted slot
+Use [`../../SUBAGENT_ADAPTER.md`](../../SUBAGENT_ADAPTER.md) to convert a Skill, subagent, or plain
+chat prompt into the subagent wrapper. If you did not complete a role module, copy the matching
+fallback spec from `../../fallback-specs/` into `../../subagent-slots/`, then copy the adapted slot
 here when you run Claude Code. Record `fallback` in `factory-passport.md` and the run record.
 
-| Station | File | Writes |
+| Subagent | File | Writes |
 |---------|------|--------|
 | 100 Consulting / SME | `100-consulting.md` | `runs/<feature-slug>/100-opportunity-brief.md` |
 | 200 Product / BA | `200-product.md` | `runs/<feature-slug>/200-spec.md` |
@@ -21,6 +21,6 @@ here when you run Claude Code. Record `fallback` in `factory-passport.md` and th
 | 600 QA | `600-qa.md` | `runs/<feature-slug>/600-test-plan.md` |
 | 1000 Management / Delivery | `1000-delivery.md` | `runs/<feature-slug>/1000-release-plan.md` |
 
-A station that still holds only its placeholder is **invalid** — the line stops there and you record
-it as a registry finding. For the required run, all ten station slots must be present through either
+A subagent that still holds only its placeholder is **invalid** — the line stops there and you record
+it as a registry finding. For the required run, all ten subagent slots must be present through either
 your own spec, `own+overlay`, `fallback`, or `fallback-after-gap`.

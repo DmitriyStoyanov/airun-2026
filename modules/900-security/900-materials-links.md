@@ -316,6 +316,6 @@ These categories are out of scope for the Wide path but expected on an L3-mature
 | D-4 | `03-ip-license.md` + `aibom.cdx.json` | K 9.D.4 | K 9.D.5 · Delivery & Project Management / Legal |
 | D-5 | `04-audit.md` | K 9.D.5 | K 9.D.6 · Infrastructure & Operations (SOC) |
 | D-6 | `05-red-team.md` | K 9.D.6 | Final Kata K 9.3 · Engineering |
-| D-7 | Governance pack (all six) | Deep series | **Delivery & Project Management** (AI-readiness gate) · **Assembly Line** (Security station) |
+| D-7 | Governance pack (all six) | Deep series | **Delivery & Project Management** (AI-readiness gate) · **Assembly Line** (Security subagent) |
 
 Full carry-forward edges, including the Deep-is-self-contained rationale, live in 900-index.md §4 Carry-Forward.

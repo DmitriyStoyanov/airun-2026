@@ -5,7 +5,7 @@
   <!-- Box 1: clean (green) -->
   <rect x="14" y="60" width="172" height="120" rx="4" fill="#d4edd8" stroke="#4a9e58"/>
   <text x="28" y="84" font-size="13" font-weight="600" fill="#1e6b2a">clean</text>
-  <text x="28" y="108" font-size="11" fill="#333">the downstream station</text>
+  <text x="28" y="108" font-size="11" fill="#333">the downstream subagent</text>
   <text x="28" y="124" font-size="11" fill="#333">got exactly what it</text>
   <text x="28" y="140" font-size="11" fill="#333">needed</text>
 
@@ -26,14 +26,14 @@
   <!-- Box 4: missing (red) -->
   <rect x="584" y="60" width="172" height="120" rx="4" fill="#fde8e8" stroke="#c94a4a"/>
   <text x="598" y="84" font-size="13" font-weight="600" fill="#8a1d1d">missing</text>
-  <text x="598" y="108" font-size="11" fill="#333">no station owned the</text>
+  <text x="598" y="108" font-size="11" fill="#333">no subagent owned the</text>
   <text x="598" y="124" font-size="11" fill="#333">handoff</text>
 
   <!-- Box 5: routing (red) -->
   <rect x="774" y="60" width="172" height="120" rx="4" fill="#fde8e8" stroke="#c94a4a"/>
   <text x="788" y="84" font-size="13" font-weight="600" fill="#8a1d1d">routing</text>
   <text x="788" y="108" font-size="11" fill="#333">the work went to the</text>
-  <text x="788" y="124" font-size="11" fill="#333">wrong station</text>
+  <text x="788" y="124" font-size="11" fill="#333">wrong subagent</text>
 
   <text x="480" y="200" font-size="11" fill="#888" text-anchor="middle">Mark every handoff as you read it — a stall is a finding, not a failure.</text>
 </svg>

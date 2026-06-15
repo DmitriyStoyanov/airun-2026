@@ -2,7 +2,7 @@
 
 ## Top risks
 
-| # | Risk | Source station | Mitigation | Human owner |
+| # | Risk | Source subagent | Mitigation | Human owner |
 |---|------|----------------|------------|-------------|
 | 1 | Associate-facing reason code leaks sensitive detail | Security / QA | keep detailed reason in audit; approve visible message taxonomy | Product, Security, compliance |
 | 2 | Identity verification method is assumed instead of approved | Product / Security | gate release until owner approves allowed verification method | Product owner, compliance |
@@ -10,5 +10,5 @@
 
 ## Residual risk
 
-The run is suitable for bootcamp practice with synthetic data. A real repository needs identity,
+The run is suitable for team practice with synthetic data. A real repository needs identity,
 reason-code, and retention decisions before implementation.

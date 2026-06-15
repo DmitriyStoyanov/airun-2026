@@ -473,17 +473,17 @@ re-run:   01-golden-set.jsonl -> row 1 now passes (0 scores without a named rule
 
 **Outcome.** You have a runnable, project-grounded QA role-agent a teammate can load and run on a fresh AI feature without you — automating one QA step while the calibration, thresholds, and release call stay human. It is the module's contribution to the Module 1111 agent roster, shipped alongside the Deep eval pack — and the same file works whether they're in Claude, Cursor, Codex, or a plain chat.
 
-#### Module 1111 station overlay
+#### Module 1111 subagent overlay
 
-When you bring this Final Kata into Module 1111, adapt it into `../1111-assembly-line/factory-template/station-slots/600-qa.md`; if you run Claude Code, copy the adapted file to `.claude/agents/600-qa.md`.
+When you bring this Final Kata into Module 1111, adapt it into `../1111-assembly-line/factory-template/subagent-slots/600-qa.md`; if you run Claude Code, copy the adapted file to `.claude/agents/600-qa.md`.
 
 - **Role:** QA
 - **Reads:** `runs/<feature-slug>/200-spec.md`, `runs/<feature-slug>/500-implementation.md`, `runs/<feature-slug>/700-data-design.md`, `runs/<feature-slug>/800-infra.md`, `runs/<feature-slug>/900-security-review.md`
 - **Writes:** `runs/<feature-slug>/600-test-plan.md`
 - **Station mode:** one pass, no background teams, no recursive calls, no live writes.
 - **Human gates:** acceptance criteria, risk score strictness, release decision, edge-case review, and high-impact review.
-- **Fallback-gap instruction:** this Final Kata often automates one QA step. If it cannot produce the multi-input station test plan, record the gap and use `fallback-specs/600-qa.md` or `own+overlay`.
-- **Adapter:** follow [`STATION_ADAPTER.md`](../1111-assembly-line/factory-template/STATION_ADAPTER.md) and mark the source as `own`, `own+overlay`, or `fallback-after-gap`.
+- **Fallback-gap instruction:** this Final Kata often automates one QA step. If it cannot produce the multi-input subagent test plan, record the gap and use `fallback-specs/600-qa.md` or `own+overlay`.
+- **Adapter:** follow [`SUBAGENT_ADAPTER.md`](../1111-assembly-line/factory-template/SUBAGENT_ADAPTER.md) and mark the source as `own`, `own+overlay`, or `fallback-after-gap`.
 
 **Links.**
 - [Anthropic — Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)

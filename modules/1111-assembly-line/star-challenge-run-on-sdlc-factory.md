@@ -4,7 +4,7 @@
 
 ⏱ Optional. Budget **30 minutes if environment is already available**; budget **60–90 minutes if installing for the first time**. Count this outside the 150-minute core capstone.
 
-> You built and ran the line by hand. This optional challenge evaluates how one course station could
+> You built and ran the line by hand. This optional challenge evaluates how one course subagent could
 > fit into a structured engine — [sdlc-factory](../000-glossary.md#sdlc-factory), EPAM's AI-native
 > delivery engine available through the CodeMie marketplace — and has you compare that environment
 > against your hand-wired run.
@@ -45,10 +45,10 @@ In your sandbox repo, in a plugin host (Claude Code or Codex CLI):
 Full install detail, including the Codex CLI specifics, is in [INSTALL.md](sdlc-factory/INSTALL.md). Then:
 
 1. **Bootstrap the guides** — `Use the knowledge-foundation skill`. It presents a plan and waits for your `approve` before writing.
-2. **Select one station to adapt.** A spec built to the current Final Kata form carries a delimited `<!-- chain:rules:start guide="…" -->` block; copy the text between the delimiters into the `guide=` path it names.
+2. **Select one subagent to adapt.** A spec built to the current Final Kata form carries a delimited `<!-- chain:rules:start guide="…" -->` block; copy the text between the delimiters into the `guide=` path it names.
 3. **Run the same feature or a smaller equivalent** — `Use the sdlc-start skill for "<your feature>"`. Decide each gate as it fires.
-4. **Compare.** Put the implementation beside your hand-run using the Scenario B worksheet in [System of Agency — Use Cases](system-of-agency-use-cases.md): which seams did the implementation surface, which gates became explicit, what did the one station adaptation need, and what would be unsafe on a customer repository?
-5. **Write the note.** Save `runs/<feature-slug>/sdlc-factory-adaptation-note.md` with mapping, one station adaptation, comparison, risks, and an adopt / pilot / defer recommendation.
+4. **Compare.** Put the implementation beside your hand-run using the Scenario B worksheet in [System of Agency — Use Cases](system-of-agency-use-cases.md): which seams did the implementation surface, which gates became explicit, what did the one subagent adaptation need, and what would be unsafe on a customer repository?
+5. **Write the note.** Save `runs/<feature-slug>/sdlc-factory-adaptation-note.md` with mapping, one subagent adaptation, comparison, risks, and an adopt / pilot / defer recommendation.
 
 That adaptation note is the star deliverable. It is an evaluation of fit, not a claim that this is
 the one implementation every team must use.
@@ -57,7 +57,7 @@ the one implementation every team must use.
 
 Use this table when adapting one Final Kata rules block.
 
-| Course station or source | Candidate `guide=` value |
+| Course subagent or source | Candidate `guide=` value |
 |--------------------------|--------------------------|
 | Project framing / consulting / product | `.ai-run/guides/project.md` |
 | Engineering practices | `.ai-run/guides/development/development-practices.md` |

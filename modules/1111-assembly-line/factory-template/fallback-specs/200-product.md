@@ -4,11 +4,11 @@ description: Produces `runs/<feature-slug>/200-spec.md` from `runs/<feature-slug
 tools: Read, Write
 ---
 
-# Fallback Station 200 -- Product / BA
+# Fallback Subagent 200 -- Product / BA
 
 Use this fallback only when the learner has no Module 200 Final Kata spec.
 
-**Station source:** `fallback`
+**Subagent source:** `fallback`
 
 - **Reads:** `runs/<feature-slug>/100-opportunity-brief.md`
 - **Writes:** `runs/<feature-slug>/200-spec.md`

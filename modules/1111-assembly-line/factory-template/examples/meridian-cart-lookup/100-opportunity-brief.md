@@ -25,4 +25,4 @@ stock status, and moves eligible items into the POS checkout flow.
 ## Handoff to Product / BA
 
 Turn this into a thin feature spec with acceptance criteria, non-goals, and open questions for the
-team bootcamp.
+delivery team.

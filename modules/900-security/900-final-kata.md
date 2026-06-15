@@ -19,7 +19,7 @@ katas: [9.W.F.1]
 
 ### 3.3 — Final Kata — Agent / Skill specification
 
-*Simplified, fill-in-the-blanks build for non-technical specialists — package the threat-modeling station as a role-agent that works in Claude, Cursor, Codex, or any AI chat.*
+*Simplified, fill-in-the-blanks build for non-technical specialists — package the threat-modeling subagent as a role-agent that works in Claude, Cursor, Codex, or any AI chat.*
 
 > **What this is.** A fill-in-the-blanks manual. You copy one template, fill in its fields, prove it works, and end with a small "role-agent" — an instruction file an AI assistant reads to do the core of your threat-modeling work: turn a feature description into a data-flow diagram, a STRIDE pass, and a scored risk register. A teammate can then run it **without asking you anything**.
 >
@@ -480,17 +480,17 @@ re-run:   StarAssist v2 description -> row 1 now passes (app→model boundary dr
 
 > 🔒 EPAM SDLC Maturity Framework (part of AI/Run™) — the L3 maturity context this spec plugs into: [leap.epam.com/sp/ai-maturity-program/framework](https://leap.epam.com/sp/ai-maturity-program/framework) (EPAM SSO required)
 
-#### Module 1111 station overlay
+#### Module 1111 subagent overlay
 
-When you bring this Final Kata into Module 1111, adapt it into `../1111-assembly-line/factory-template/station-slots/900-security.md`; if you run Claude Code, copy the adapted file to `.claude/agents/900-security.md`.
+When you bring this Final Kata into Module 1111, adapt it into `../1111-assembly-line/factory-template/subagent-slots/900-security.md`; if you run Claude Code, copy the adapted file to `.claude/agents/900-security.md`.
 
 - **Role:** Security
 - **Reads:** `runs/<feature-slug>/400-architecture.md`, `runs/<feature-slug>/500-implementation.md`, `runs/<feature-slug>/700-data-design.md`, `runs/<feature-slug>/800-infra.md`
 - **Writes:** `runs/<feature-slug>/900-security-review.md`
 - **Station mode:** one pass, no background teams, no recursive calls, no live writes.
 - **Human gates:** risk acceptance, kill-switch ownership, autonomy-tier classification, residual-risk sign-off, governance-charter approval, and EU AI Act classification.
-- **Fallback-gap instruction:** this Final Kata may produce a threat model. If it cannot produce the station security review and release checks from architecture, implementation, data, and infra inputs, record the gap and use `fallback-specs/900-security.md` or `own+overlay`.
-- **Adapter:** follow [`STATION_ADAPTER.md`](../1111-assembly-line/factory-template/STATION_ADAPTER.md) and mark the source as `own`, `own+overlay`, or `fallback-after-gap`.
+- **Fallback-gap instruction:** this Final Kata may produce a threat model. If it cannot produce the subagent security review and release checks from architecture, implementation, data, and infra inputs, record the gap and use `fallback-specs/900-security.md` or `own+overlay`.
+- **Adapter:** follow [`SUBAGENT_ADAPTER.md`](../1111-assembly-line/factory-template/SUBAGENT_ADAPTER.md) and mark the source as `own`, `own+overlay`, or `fallback-after-gap`.
 
 **Links.**
 - [Anthropic — Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)

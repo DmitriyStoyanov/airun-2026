@@ -19,7 +19,7 @@
 
 ## Cost guardrails
 
-This run uses one feature, one pass per station, and synthetic artefacts. No background agents,
+This run uses one feature, one pass per subagent, and synthetic artefacts. No background agents,
 parallel autonomous workers, or production telemetry access are required.
 
 ## Rollback

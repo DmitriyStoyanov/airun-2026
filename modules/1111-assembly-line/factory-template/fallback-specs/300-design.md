@@ -4,11 +4,11 @@ description: Produces `runs/<feature-slug>/300-design.md` from `runs/<feature-sl
 tools: Read, Write
 ---
 
-# Fallback Station 300 -- Design
+# Fallback Subagent 300 -- Design
 
 Use this fallback only when the learner has no Module 300 Final Kata spec.
 
-**Station source:** `fallback`
+**Subagent source:** `fallback`
 
 - **Reads:** `runs/<feature-slug>/200-spec.md`
 - **Writes:** `runs/<feature-slug>/300-design.md`

@@ -6,10 +6,10 @@ tools: Read, Write
 
 # INVALID PLACEHOLDER -- DO NOT RUN
 
-Replace this file with your adapted Infra/Ops station spec before the required run.
+Replace this file with your adapted Infra/Ops subagent spec before the required run.
 
-- **Use first:** `station-slots/800-infrastructure.md`
-- **Adapter guide:** `STATION_ADAPTER.md`
+- **Use first:** `subagent-slots/800-infrastructure.md`
+- **Adapter guide:** `SUBAGENT_ADAPTER.md`
 - **Fallback:** `fallback-specs/800-infrastructure.md`
 - **Reads:** `runs/<feature-slug>/400-architecture.md`, `runs/<feature-slug>/500-implementation.md`, `runs/<feature-slug>/700-data-design.md`
 - **Writes:** `runs/<feature-slug>/800-infra.md`

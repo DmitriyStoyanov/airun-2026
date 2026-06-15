@@ -4,11 +4,11 @@ description: Produces `runs/<feature-slug>/700-data-design.md` from `runs/<featu
 tools: Read, Write
 ---
 
-# Fallback Station 700 -- Data
+# Fallback Subagent 700 -- Data
 
 Use this fallback only when the learner has no Module 700 Final Kata spec.
 
-**Station source:** `fallback`
+**Subagent source:** `fallback`
 
 - **Reads:** `runs/<feature-slug>/400-architecture.md`
 - **Writes:** `runs/<feature-slug>/700-data-design.md`

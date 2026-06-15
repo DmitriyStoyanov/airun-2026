@@ -15,10 +15,10 @@ The seven parts are:
 
 | # | Part | What it does in this course |
 |---|------|-----------------------------|
-| 1 | Station registry | Names the role agents and where each spec lives |
-| 2 | Handoff graph | Defines station order and which artefact each station reads/writes |
+| 1 | Subagent registry | Names the role agents and where each spec lives |
+| 2 | Handoff graph | Defines subagent order and which artefact each subagent reads/writes |
 | 3 | Context substrate | Carries stable project knowledge: guides, rules, reference files, repo context |
-| 4 | Run protocol | Starts one feature, routes work, records transcript, stops at invalid station slots |
+| 4 | Run protocol | Starts one feature, routes work, records transcript, stops at invalid subagent slots |
 | 5 | Human gates | Names decisions the agent must not make alone |
 | 6 | Verification layer | Critique, tests, evals, policy checks, or source checks before acceptance |
 | 7 | Telemetry / run record | Captures cost/model notes, findings, seam marks, and handoff evidence |
@@ -37,50 +37,50 @@ scratch.
 ### Expected flow
 
 1. The participant copies `factory-template/` into a sandbox repo.
-2. The participant adapts Final Kata outputs through `STATION_ADAPTER.md` into `station-slots/`.
-   Claude Code users copy the adapted stations into `.claude/agents/`. If a Final Kata spec is
+2. The participant adapts Final Kata outputs through `SUBAGENT_ADAPTER.md` into `subagent-slots/`.
+   Claude Code users copy the adapted subagents into `.claude/agents/`. If a Final Kata spec is
    missing, the participant copies the matching fallback spec from `fallback-specs/`.
 3. The participant fills `feature.md` with one running-case feature.
 4. `CLAUDE.md` acts as the top-level orchestrator.
-5. The orchestrator runs stations in order:
+5. The orchestrator runs subagents in order:
    `100 -> 200 -> 300 -> 400 -> 500 -> 700 -> 800 -> 900 -> 600 -> 1000`.
-6. Each station writes its named artefact under `runs/<feature-slug>/`.
-7. The line stops at an invalid station slot, hard-stop human gate, or missing upstream context that cannot be handled with a labelled training assumption.
-8. The participant saves the transcript, station outputs, seam ledger, human gates, eval report,
+6. Each subagent writes its named artefact under `runs/<feature-slug>/`.
+7. The line stops at an invalid subagent slot, hard-stop human gate, or missing upstream context that cannot be handled with a labelled training assumption.
+8. The participant saves the transcript, subagent outputs, seam ledger, human gates, eval report,
    cost log, risk note, final recommendation, and run record.
 
 ### Evidence of success
 
 | # | Evidence | File |
 |---|----------|------|
-| 1 | All 10 station slots present | `.claude/agents/*.md` or `station-slots/*.md` |
-| 2 | Station registry valid | `station-registry.yaml` |
+| 1 | All 10 subagent slots present | `.claude/agents/*.md` or `subagent-slots/*.md` |
+| 2 | Subagent registry valid | `subagent-registry.yaml` |
 | 3 | Handoff map explicit | `handoff-map.yaml` / `CLAUDE.md` |
 | 4 | Feature scoped | `feature.md` |
-| 5 | Station outputs produced or documented stop | `runs/<feature-slug>/*.md` |
+| 5 | Subagent outputs produced or documented stop | `runs/<feature-slug>/*.md` |
 | 6 | At least 3 seam findings | `runs/<feature-slug>/seam-ledger.md` |
 | 7 | At least 2 human gates | `runs/<feature-slug>/human-gates.md` |
 | 8 | Eval report complete | `runs/<feature-slug>/eval-report.md` |
 | 9 | Cost log complete | `runs/<feature-slug>/cost-log.md` |
 | 10 | Risk note complete | `runs/<feature-slug>/risk-note.md` |
 | 11 | Final recommendation complete | `runs/<feature-slug>/final-recommendation.md` |
-| 12 | Lane 2 comparison complete or n/a | `runs/<feature-slug>/sdlc-factory-adaptation-note.md` or `n/a` |
+| 12 | Factory-evaluation comparison complete or n/a | `runs/<feature-slug>/sdlc-factory-adaptation-note.md` or `n/a` |
 
 ### Failure signals to preserve
 
 Do not hide these. They are the learning signal.
 
-- A station slot is invalid or still a raw placeholder.
-- A station writes no named output file.
-- A downstream station asks for context the upstream artefact should have carried.
-- A station tries to decide a human-owned gate.
+- A subagent slot is invalid or still a raw placeholder.
+- A subagent writes no named output file.
+- A downstream subagent asks for context the upstream artefact should have carried.
+- A subagent tries to decide a human-owned gate.
 - The run requires repeated premium-model reruns to look acceptable.
 
 ## Scenario B — Strategic factory evaluation
 
 **Participant state:** the learner completed Scenario A and has a hand-wired run record.
 
-**Goal:** evaluate an existing EPAM factory implementation and test how one course station could be
+**Goal:** evaluate an existing EPAM factory implementation and test how one course subagent could be
 adapted into that environment. This supports later delivery-program work where teams apply factory
 patterns to real customer repositories without treating any single implementation as the canonical
 answer.
@@ -94,7 +94,7 @@ answer.
 5. Run the same feature used in Scenario A, or a smaller equivalent if the implementation requires
    a narrower input.
 6. Compare the output against the hand-wired run.
-7. Write an adaptation note: System of Agency mapping, one station adaptation, comparison with the
+7. Write an adaptation note: System of Agency mapping, one subagent adaptation, comparison with the
    hand-wired run, risks, and an adopt / pilot / defer recommendation.
 
 ### Factory passport
@@ -120,12 +120,12 @@ Use this before recommending the implementation for a customer repository.
 
 | Question | Hand-wired factory | EPAM factory implementation |
 |----------|--------------------|-----------------------------|
-| Where is station order defined? | `CLAUDE.md` | |
+| Where is subagent order defined? | `CLAUDE.md` | |
 | Where do role rules live? | `.claude/agents/*.md` | |
-| How is context loaded? | Saved files and station specs | |
-| How is an invalid station slot handled? | Stop and record a registry finding | |
-| How are human gates represented? | Run record and station instructions | |
-| How are outputs verified? | Station self-check + learner seam review | |
+| How is context loaded? | Saved files and subagent specs | |
+| How is an invalid subagent slot handled? | Stop and record a registry finding | |
+| How are human gates represented? | Run record and subagent instructions | |
+| How are outputs verified? | Subagent self-check + learner seam review | |
 | How are cost/model choices bounded? | Low-cost run protocol | |
 | Which course spec transferred cleanly? | | |
 | Which spec needed rewriting? | | |

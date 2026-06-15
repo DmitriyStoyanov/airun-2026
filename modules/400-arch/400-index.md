@@ -3,7 +3,7 @@ type: role-module
 module_id: 400
 title: Architecture
 created: 2026-05-30
-last_reviewed: 2026-06-11
+last_reviewed: 2026-06-12
 status: review
 role_focus: [solution-architect, software-architect, technical-architect, enterprise-architect]
 audience_wide: all
@@ -11,13 +11,13 @@ audience_deep: role_focus
 prerequisites: [10, 20, 100, 200, 300]
 consumes_from: [100, 200, 300]
 carries_forward_to: [500, 600, 800, 1000, 1111]
-wide_theory_minutes: 45
+wide_theory_minutes: 50
 wide_katas_minutes: 120
 final_kata_minutes: 60
 deep_theory_minutes: 180
 deep_katas_minutes: 150
-total_minutes_wide_only: 225
-total_minutes_with_deep: 555
+total_minutes_wide_only: 230
+total_minutes_with_deep: 560
 tags: [architecture, c4, adr, nfr, design-patterns, options-first, integration-contracts, adversarial-review, ai-native-architecture, agent-contracts, governance, mcp, fitness-functions, cost-aware-orchestration, reference-cases]
 ---
 
@@ -28,7 +28,7 @@ tags: [architecture, c4, adr, nfr, design-patterns, options-first, integration-c
 **Deep for:** Solution, Software, Technical, and Enterprise architects on AI-native delivery teams.
 
 **Total time per learner:**
-- Wide path: 45 min Theory + ~120 min kata series (8 × 15) + 60 min Final Kata ≈ 3.75h
+- Wide path: 50 min Theory + ~120 min kata series (8 × 15) + 60 min Final Kata ≈ 3.8h
 - Deep path (own role): + 180 min Theory + ~150 min kata series (5 × 30) ≈ +5.5h (Final Kata is universal — done once)
 
 The architect produces the materials the rest of the team — and its AI tools — consume every day: context, options, diagrams, decisions, contracts, and budgets. The L3 distinction for this role is twofold: **decisions become agent-readable constraints** (an ADR whose Agent-Readable Summary stops a coding agent from quietly reversing it), and **the architect ships automation** — impact-analysis, governance-conformance, handoff, and documentation agents that run the role's recurring work, plus an AI-native architecture layer designed with fallbacks. This module trains you to produce both — and to consume them well when an architect hands them to you.
@@ -45,7 +45,7 @@ The architect produces the materials the rest of the team — and its AI tools �
 | Your role | Track | Time |
 | --------- | ----- | ---- |
 | Architect | **Deep** | ~9.25h (Wide foundation + Deep on your role) |
-| Anyone else | **Wide** | ~3.75h |
+| Anyone else | **Wide** | ~3.8h |
 
 ---
 
@@ -126,7 +126,7 @@ The Wide path teaches you to *recognise and consume* these artefacts. The Deep p
 
 | Path | File | Time |
 |------|------|------|
-| Wide (all learners) | [400-wide-theory.md](400-wide-theory.md) | ~45 min |
+| Wide (all learners) | [400-wide-theory.md](400-wide-theory.md) | ~50 min |
 | Deep (architects) | [400-deep-theory.md](400-deep-theory.md) | ~180 min |
 
 ---

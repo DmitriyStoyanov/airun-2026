@@ -8,9 +8,9 @@ Use this only after you complete the required hand-wired factory run in `factory
 
 ## What you compare
 
-- **Hand-wired run:** you route the feature through station files and record seams yourself.
+- **Hand-wired run:** you route the feature through subagent files and record seams yourself.
 - **sdlc-factory evaluation:** you map the implementation against the seven System of Agency parts,
-  adapt one station, and compare the result against your hand-run.
+  adapt one subagent, and compare the result against your hand-run.
 
 The useful output is `runs/<feature-slug>/sdlc-factory-adaptation-note.md`: what transferred, what
 needed rewriting, which risk changed, and whether you recommend adopt, pilot, or defer.

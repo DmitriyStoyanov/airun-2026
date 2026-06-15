@@ -206,7 +206,7 @@ This module **consumes from** the Product Management & BA, Engineering, and Infr
 | Artefact | Produced in | Consumed by |
 |---|---|---|
 | `04-evidence.md` — working control + auditor-readable **evidence pack** | K 9.W.5 (Wide) | **Delivery & Project Management** (risk register, status reporting); **Assembly Line** (portfolio) |
-| Deep governance pack (`00-decomposition.md` → `08-charter.md`) | K 9.D.1–6 (Deep) | **Delivery & Project Management** (AI-readiness gate); **Assembly Line** (Security station) |
+| Deep governance pack (`00-decomposition.md` → `08-charter.md`) | K 9.D.1–6 (Deep) | **Delivery & Project Management** (AI-readiness gate); **Assembly Line** (Security subagent) |
 
 The Wide kata chain (`00-assets.md` → `01-threats.md` → `02-risks.xlsx` → `03-mitigation.md` → `04-evidence.md`) is internal to this module; only `04-evidence.md` leaves the Wide path.
 

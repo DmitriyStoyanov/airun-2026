@@ -7,56 +7,56 @@ capture what happened.
 
 - **Running case:** [name]
 - **Feature slug:** [short-slug]
-- **Feature boundary:** one small-to-medium feature, one pass per station.
-- **Out of scope:** background agent teams, parallel autonomous workers, recursive station calls,
+- **Feature boundary:** one small-to-medium feature, one pass per subagent.
+- **Out of scope:** background agent teams, parallel autonomous workers, recursive subagent calls,
   live production writes, secrets, client-confidential data, enterprise-transformation planning.
 
 ## System of Agency parts
 
 | Part | File or location | Filled? |
 |------|------------------|---------|
-| Station registry | `station-registry.yaml` and `.claude/agents/*.md` | yes / no |
+| Subagent registry | `subagent-registry.yaml` and `.claude/agents/*.md` | yes / no |
 | Handoff graph | `handoff-map.yaml` and `CLAUDE.md` | yes / no |
-| Context substrate | `feature.md`, station specs, safe project notes | yes / no |
+| Context substrate | `feature.md`, subagent specs, safe project notes | yes / no |
 | Run protocol | `CLAUDE.md` | yes / no |
 | Human gates | `runs/<feature-slug>/human-gates.md` | yes / no |
 | Verification layer | `runs/<feature-slug>/eval-report.md` | yes / no |
 | Telemetry / run record | `runs/<feature-slug>/transcript.md`, `cost-log.md`, `run-record.md` | yes / no |
 
-## Station source policy
+## Subagent source policy
 
 Use your own Final Kata spec when you have it. Use the adapter guide when it needs a Module 1111
-wrapper: [`STATION_ADAPTER.md`](STATION_ADAPTER.md).
+wrapper: [`SUBAGENT_ADAPTER.md`](SUBAGENT_ADAPTER.md).
 
 | Source option | Use when |
 |---------------|----------|
-| `own` | Your Final Kata spec already covers the station contract and output file. |
-| `own+overlay` | Your Final Kata spec is useful but narrower than the Module 1111 station contract. |
-| `fallback` | You did not complete that role module; copy `fallback-specs/<station>.md`. |
+| `own` | Your Final Kata spec already covers the subagent contract and output file. |
+| `own+overlay` | Your Final Kata spec is useful but narrower than the Module 1111 subagent contract. |
+| `fallback` | You did not complete that role module; copy `fallback-specs/<subagent>.md`. |
 | `fallback-after-gap` | You tried your own spec, found a scope gap, and used fallback to keep the training run honest. |
 
 Fill the snapshot below before the run starts. The run record captures what actually happened after
 the run.
 
-## Station source snapshot
+## Subagent source snapshot
 
-| Station | Planned source (`own` / `own+overlay` / `fallback` / `fallback-after-gap`) | Visible station slot | Claude adapter if used | Note |
+| Subagent | Planned source (`own` / `own+overlay` / `fallback` / `fallback-after-gap`) | Visible subagent slot | Claude adapter if used | Note |
 |---------|------------------------------------------------------------------------------|----------------------|------------------------|------|
-| 100 Consulting / SME | | `station-slots/100-consulting.md` | `.claude/agents/100-consulting.md` | |
-| 200 Product / BA | | `station-slots/200-product.md` | `.claude/agents/200-product.md` | |
-| 300 Design | | `station-slots/300-design.md` | `.claude/agents/300-design.md` | |
-| 400 Architecture | | `station-slots/400-architecture.md` | `.claude/agents/400-architecture.md` | |
-| 500 Engineering | | `station-slots/500-engineering.md` | `.claude/agents/500-engineering.md` | |
-| 700 Data | | `station-slots/700-data.md` | `.claude/agents/700-data.md` | |
-| 800 Infra/Ops | | `station-slots/800-infrastructure.md` | `.claude/agents/800-infrastructure.md` | |
-| 900 Security | | `station-slots/900-security.md` | `.claude/agents/900-security.md` | |
-| 600 QA | | `station-slots/600-qa.md` | `.claude/agents/600-qa.md` | |
-| 1000 Management / Delivery | | `station-slots/1000-delivery.md` | `.claude/agents/1000-delivery.md` | |
+| 100 Consulting / SME | | `subagent-slots/100-consulting.md` | `.claude/agents/100-consulting.md` | |
+| 200 Product / BA | | `subagent-slots/200-product.md` | `.claude/agents/200-product.md` | |
+| 300 Design | | `subagent-slots/300-design.md` | `.claude/agents/300-design.md` | |
+| 400 Architecture | | `subagent-slots/400-architecture.md` | `.claude/agents/400-architecture.md` | |
+| 500 Engineering | | `subagent-slots/500-engineering.md` | `.claude/agents/500-engineering.md` | |
+| 700 Data | | `subagent-slots/700-data.md` | `.claude/agents/700-data.md` | |
+| 800 Infra/Ops | | `subagent-slots/800-infrastructure.md` | `.claude/agents/800-infrastructure.md` | |
+| 900 Security | | `subagent-slots/900-security.md` | `.claude/agents/900-security.md` | |
+| 600 QA | | `subagent-slots/600-qa.md` | `.claude/agents/600-qa.md` | |
+| 1000 Management / Delivery | | `subagent-slots/1000-delivery.md` | `.claude/agents/1000-delivery.md` | |
 
 ## Recommendation options
 
 At the end, choose one:
 
-- **Adopt for bootcamp:** all required evidence exists and risks are bounded.
+- **Adopt for team use:** all required evidence exists and risks are bounded.
 - **Pilot with fixes:** useful run, but one or more seams or gates need hardening before team use.
 - **Defer:** evidence is too thin, unsafe, or hard to explain.

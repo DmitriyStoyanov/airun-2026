@@ -3,7 +3,7 @@ type: role-module
 module_id: 100
 title: Consulting & SME
 created: 2026-05-25
-last_reviewed: 2026-06-11
+last_reviewed: 2026-06-12
 status: review
 role_focus: [consultant, sme-vertical, sme-horizontal, principal-consultant, solution-architect-discovery]
 audience_wide: all
@@ -174,7 +174,7 @@ Two distinct artefacts leave this module.
   - **Design** — grounds intent in the value hypothesis; personas reference the target customer segment; the binding-gate verdict shapes journey priorities.
   - **Architecture** — evaluates technical alternatives against the brief; commodity-vs-novel framing and the no-AI baseline shape build-vs-buy.
   - **Delivery & Management** — rolls up opportunity-level decisions into portfolio view; Decision Memory connects to that module's portfolio-scope Decision Memory. The brief's ROI hypothesis is *decision-grade* (pursue / don't); ongoing commercial and portfolio finance is owned by the Delivery & Management module's Financial & Commercial section, not duplicated here (see §1.2 Deep Theory A5).
-  - **Final Assembly Line** — the brief is station 1 of the end-to-end agentic delivery scenario.
+  - **Final Assembly Line** — the brief is subagent 1 of the end-to-end agentic delivery scenario.
 - **Format:** Markdown at `/discovery/opportunity-brief.md` in the engagement repo. 14 fields (see §1.2 Intermediate). Supporting artefacts (discovery prompt/agent, opportunity map, industry context pack, Decision Memory log, prototype brief (`04-prototype-brief.md`, Deep kata K 1.D.5), ATX transformation pack) live in the same repo and are linked from the brief.
 
 ### 4.2 — Role-agent (native-format Skill or sub-agent)

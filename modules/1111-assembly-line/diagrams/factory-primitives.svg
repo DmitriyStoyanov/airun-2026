@@ -13,7 +13,7 @@
   <rect x="315" y="55" width="270" height="110" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
   <text x="329" y="80" font-size="13" font-weight="600" fill="#1d5f8a">Subagent</text>
   <rect x="487" y="69" width="84" height="18" rx="4" fill="#d4edd8" stroke="#1e6b2a"/>
-  <text x="529" y="82" font-size="10" fill="#1e6b2a" text-anchor="middle">your stations</text>
+  <text x="529" y="82" font-size="10" fill="#1e6b2a" text-anchor="middle">your subagents</text>
   <text x="329" y="102" font-size="11" fill="#333">A focused worker dispatched to finish</text>
   <text x="329" y="119" font-size="11" fill="#333">one task on its own.</text>
   <text x="329" y="152" font-size="10" fill="#666">where: .claude/agents/</text>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="760" height="350" fill="#fafafa" rx="8"/>
+  <text x="380" y="28" font-size="14" font-weight="600" fill="#333" text-anchor="middle">Why a factory beats vibe coding</text>
+
+  <!-- column headers -->
+  <rect x="140" y="46" width="288" height="32" rx="4" fill="#f5e6d3" stroke="#c9956a"/>
+  <text x="284" y="67" font-size="13" font-weight="600" fill="#7a4a1e" text-anchor="middle">Vibe coding</text>
+  <rect x="436" y="46" width="300" height="32" rx="4" fill="#d4edd8" stroke="#4a9e58"/>
+  <text x="586" y="67" font-size="13" font-weight="600" fill="#1e6b2a" text-anchor="middle">AI factory</text>
+
+  <!-- Handoffs -->
+  <text x="24" y="104" font-size="11" font-weight="600" fill="#555">Handoffs</text>
+  <text x="150" y="104" font-size="11" fill="#333">implicit — in your head</text>
+  <text x="446" y="104" font-size="11" fill="#333">explicit files — seams you can inspect</text>
+  <line x1="20" y1="117" x2="740" y2="117" stroke="#eee" stroke-width="1"/>
+
+  <!-- Evidence -->
+  <text x="24" y="138" font-size="11" font-weight="600" fill="#555">Evidence</text>
+  <text x="150" y="138" font-size="11" fill="#333">only the output, nothing behind it</text>
+  <text x="446" y="138" font-size="11" fill="#333">brief, spec, tests, review, release plan</text>
+  <line x1="20" y1="151" x2="740" y2="151" stroke="#eee" stroke-width="1"/>
+
+  <!-- Decisions -->
+  <text x="24" y="172" font-size="11" font-weight="600" fill="#555">Decisions</text>
+  <text x="150" y="172" font-size="11" fill="#333">made silently mid-prompt</text>
+  <text x="446" y="172" font-size="11" fill="#333">surfaced at human gates</text>
+  <line x1="20" y1="185" x2="740" y2="185" stroke="#eee" stroke-width="1"/>
+
+  <!-- Repeatable -->
+  <text x="24" y="206" font-size="11" font-weight="600" fill="#555">Repeatable</text>
+  <text x="150" y="206" font-size="11" fill="#333">re-prompt and hope</text>
+  <text x="446" y="206" font-size="11" fill="#333">re-run the same line, same contract</text>
+  <line x1="20" y1="219" x2="740" y2="219" stroke="#eee" stroke-width="1"/>
+
+  <!-- Reviewable -->
+  <text x="24" y="240" font-size="11" font-weight="600" fill="#555">Reviewable</text>
+  <text x="150" y="240" font-size="11" fill="#333">only the author knows the path</text>
+  <text x="446" y="240" font-size="11" fill="#333">a team can audit it and continue</text>
+  <line x1="20" y1="253" x2="740" y2="253" stroke="#eee" stroke-width="1"/>
+
+  <!-- Scope -->
+  <text x="24" y="274" font-size="11" font-weight="600" fill="#555">Scope</text>
+  <text x="150" y="274" font-size="11" fill="#333">the coding step only</text>
+  <text x="446" y="274" font-size="11" fill="#333">the whole SDLC, every role</text>
+
+  <text x="380" y="320" font-size="11" fill="#888" text-anchor="middle">Vibe coding is fine for a throwaway prototype. The line is what a team ships with.</text>
+</svg>

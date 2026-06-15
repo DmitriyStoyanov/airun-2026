@@ -64,4 +64,4 @@ The Deep series chains into one six-file **responsible-AI governance pack** for 
 - K 9.D.5. Specify the tamper-evident audit trail. Six JSON event schemas, retention bands, redaction-before-log, append-only object lock, and a Wazuh confirmed-exploitation correlation rule. **Artifact:** `04-audit.md`.
 - K 9.D.6. Run the diversified red-team session (fresh session). Exercise ≥ 6 distinct V1–V15 vector classes against the deployed control stack; produce a findings register with CVSS-style severity, named owner, and deadline per finding. **Artifact:** `05-red-team.md`.
 
-**Specialist outcome:** the six-file responsible-AI governance pack (`00-data-classes.md` → `05-red-team.md`), carried forward to Module 1000 (AI-readiness gate) and Module 1111 (Security station).
+**Specialist outcome:** the six-file responsible-AI governance pack (`00-data-classes.md` → `05-red-team.md`), carried forward to Module 1000 (AI-readiness gate) and Module 1111 (Security subagent).

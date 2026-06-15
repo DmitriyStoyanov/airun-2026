@@ -24,42 +24,42 @@ Keep these paths:
 - `CLAUDE.md` — the orchestrator.
 - `AGENTS.md` — Codex guided-mode instructions.
 - `.cursor/rules/ai-factory.mdc` — Cursor guided/manual mode instructions.
-- `station-registry.yaml` — the station inventory.
+- `subagent-registry.yaml` — the subagent inventory.
 - `handoff-map.yaml` — the explicit handoff graph.
 - `factory-passport.md` — the run boundary and evidence checklist.
-- `STATION_ADAPTER.md` — how to adapt a Final Kata Skill, sub-agent, or prompt.
-- `PREFLIGHT.md` — checks before the first station call.
-- `MANUAL_RUN_PROMPTS.md` — station-by-station manual prompts.
+- `SUBAGENT_ADAPTER.md` — how to adapt a Final Kata Skill, subagent, or prompt.
+- `PREFLIGHT.md` — checks before the first subagent call.
+- `MANUAL_RUN_PROMPTS.md` — subagent-by-subagent manual prompts.
 - `COST_GUARDRAILS.md` — model, pass, and stop boundaries.
-- `station-slots/` — visible station wrappers; edit these first.
-- `.claude/agents/` — Claude Code adapter files copied from adapted station slots.
-- `fallback-specs/` — station specs you may copy when you do not have your own.
+- `subagent-slots/` — visible subagent wrappers; edit these first.
+- `.claude/agents/` — Claude Code adapter files copied from adapted subagent slots.
+- `fallback-specs/` — subagent specs you may copy when you do not have your own.
 - `feature.md` — the feature you run.
 - `runs/` — the run output folder.
 
-## 2. Fill all ten station slots
+## 2. Fill all ten subagent slots
 
-For each role module you completed, adapt the matching file in `station-slots/` using
-`STATION_ADAPTER.md`. Then copy it into `.claude/agents/` only if you run in Claude Code.
+For each role module you completed, adapt the matching file in `subagent-slots/` using
+`SUBAGENT_ADAPTER.md`. Then copy it into `.claude/agents/` only if you run in Claude Code.
 
-| Module | Visible station slot | Claude adapter if used |
+| Module | Visible subagent slot | Claude adapter if used |
 |--------|----------------------|------------------------|
-| 100 Consulting / SME | `station-slots/100-consulting.md` | `.claude/agents/100-consulting.md` |
-| 200 Product / BA | `station-slots/200-product.md` | `.claude/agents/200-product.md` |
-| 300 Design | `station-slots/300-design.md` | `.claude/agents/300-design.md` |
-| 400 Architecture | `station-slots/400-architecture.md` | `.claude/agents/400-architecture.md` |
-| 500 Engineering | `station-slots/500-engineering.md` | `.claude/agents/500-engineering.md` |
-| 700 Data | `station-slots/700-data.md` | `.claude/agents/700-data.md` |
-| 800 Infra/Ops | `station-slots/800-infrastructure.md` | `.claude/agents/800-infrastructure.md` |
-| 900 Security | `station-slots/900-security.md` | `.claude/agents/900-security.md` |
-| 600 QA | `station-slots/600-qa.md` | `.claude/agents/600-qa.md` |
-| 1000 Management / Delivery | `station-slots/1000-delivery.md` | `.claude/agents/1000-delivery.md` |
+| 100 Consulting / SME | `subagent-slots/100-consulting.md` | `.claude/agents/100-consulting.md` |
+| 200 Product / BA | `subagent-slots/200-product.md` | `.claude/agents/200-product.md` |
+| 300 Design | `subagent-slots/300-design.md` | `.claude/agents/300-design.md` |
+| 400 Architecture | `subagent-slots/400-architecture.md` | `.claude/agents/400-architecture.md` |
+| 500 Engineering | `subagent-slots/500-engineering.md` | `.claude/agents/500-engineering.md` |
+| 700 Data | `subagent-slots/700-data.md` | `.claude/agents/700-data.md` |
+| 800 Infra/Ops | `subagent-slots/800-infrastructure.md` | `.claude/agents/800-infrastructure.md` |
+| 900 Security | `subagent-slots/900-security.md` | `.claude/agents/900-security.md` |
+| 600 QA | `subagent-slots/600-qa.md` | `.claude/agents/600-qa.md` |
+| 1000 Management / Delivery | `subagent-slots/1000-delivery.md` | `.claude/agents/1000-delivery.md` |
 
 For every role you did not complete, copy the matching file from `fallback-specs/` into
-`station-slots/` and, for Claude Code, into `.claude/agents/`. A raw placeholder is an invalid
-station slot for the required run.
+`subagent-slots/` and, for Claude Code, into `.claude/agents/`. A raw placeholder is an invalid
+subagent slot for the required run.
 
-Record the source option for every station: `own`, `own+overlay`, `fallback`, or
+Record the source option for every subagent: `own`, `own+overlay`, `fallback`, or
 `fallback-after-gap`.
 
 ## 2.5 Pick a feature slug and a good first feature
@@ -68,7 +68,7 @@ Use lowercase words and hyphens: `cart-lookup`, `claim-upload-validation`,
 `customer-merge-confidence`. Create `runs/<feature-slug>/`. Do not edit YAML files just to replace
 `<feature-slug>`; it is a path placeholder.
 
-Good first-run features touch at least 6 stations:
+Good first-run features touch at least 6 subagents:
 
 | Case | Feature | Why it works |
 |------|---------|--------------|
@@ -103,40 +103,40 @@ customer can complete the purchase in store.
 Open the repo in your agent runtime and use this prompt:
 
 ```text
-Run feature.md through the factory. Use low-cost mode: one pass per station, default or cheaper
-approved model, no background teams, stop at invalid station slots, and record seam findings instead of
+Run feature.md through the factory. Use low-cost mode: one pass per subagent, default or cheaper
+approved model, no background teams, stop at invalid subagent slots, and record seam findings instead of
 trying to hide them. Keep this to one small factory slice; do not turn it into an
 enterprise-transformation plan.
 ```
 
 The run should create `runs/<feature-slug>/` with:
 
-- station output files such as `100-opportunity-brief.md` and `200-spec.md`;
+- subagent output files such as `100-opportunity-brief.md` and `200-spec.md`;
 - `transcript.md`;
 - `seam-ledger.md`, `human-gates.md`, `eval-report.md`, `cost-log.md`, `risk-note.md`, and
   `final-recommendation.md`;
 - a run record based on `runs/run-record.template.md`.
 
-Stop and record a finding when a station:
+Stop and record a finding when a subagent:
 
-- asks for context an upstream station should have supplied;
+- asks for context an upstream subagent should have supplied;
 - tries to make a human-owned decision;
 - asks for secrets, credentials, or client-confidential data;
 - tries a live write to a production system;
 - loops without producing its named output file;
-- reaches a station that is still a placeholder or missing from the registry.
+- reaches a subagent that is still a placeholder or missing from the registry.
 
 ## 5. Manual mode fallback
 
-If your runtime cannot dispatch between station files, run the same line by hand:
+If your runtime cannot dispatch between subagent files, run the same line by hand:
 
 1. Open [`MANUAL_RUN_PROMPTS.md`](MANUAL_RUN_PROMPTS.md).
 2. Open `feature.md`.
-3. Open the first station file under `station-slots/` or `.claude/agents/`.
-4. Paste the station prompt and input bundle into the approved chat.
+3. Open the first subagent file under `subagent-slots/` or `.claude/agents/`.
+4. Paste the subagent prompt and input bundle into the approved chat.
 5. Save the output under `runs/<feature-slug>/`.
-6. Paste that saved output into the next station prompt.
-7. Repeat until the line reaches Management / Delivery or an invalid station slot blocks the run.
+6. Paste that saved output into the next subagent prompt.
+7. Repeat until the line reaches Management / Delivery or an invalid subagent slot blocks the run.
 8. Save your notes in `runs/<feature-slug>/transcript.md`.
 
 Manual mode is not a weaker result. It often makes seams easier to see.
@@ -147,13 +147,13 @@ For each handoff, mark it:
 
 | Mark | Use when |
 |------|----------|
-| clean | the downstream station got what it needed |
+| clean | the downstream subagent got what it needed |
 | under-supply | the upstream file missed something the downstream needed |
 | over-supply | the upstream file carried more than the downstream could use |
-| missing | no station owned the handoff |
-| routing | work went to the wrong station |
+| missing | no subagent owned the handoff |
+| routing | work went to the wrong subagent |
 
-Name the file and the two stations. For example: `200 Product / BA -> 300 Design,
+Name the file and the two subagents. For example: `200 Product / BA -> 300 Design,
 runs/cart-lookup/200-spec.md, under-supply: no empty-state or accessibility requirement.`
 
 ## 7. Commit the run pack
@@ -161,13 +161,13 @@ runs/cart-lookup/200-spec.md, under-supply: no empty-state or accessibility requ
 Fill `runs/run-record.template.md`, save it as `runs/<feature-slug>/run-record.md`, and commit:
 
 - `CLAUDE.md`;
-- `station-registry.yaml`;
+- `subagent-registry.yaml`;
 - `handoff-map.yaml`;
 - `factory-passport.md`;
 - `.claude/agents/`;
 - `feature.md`;
 - `runs/<feature-slug>/transcript.md`;
-- every station output file;
+- every subagent output file;
 - `runs/<feature-slug>/seam-ledger.md`;
 - `runs/<feature-slug>/human-gates.md`;
 - `runs/<feature-slug>/eval-report.md`;

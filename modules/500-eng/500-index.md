@@ -189,7 +189,7 @@ Two artefacts leave this module for consumption downstream.
   - **Quality** — consumes the independent test artefacts (spec, tests, pass/fail record) and the seven-lens review findings to drive QA verification; uses the CI gate configuration from K 5.D.3 in the QA eval harness.
   - **Security** — consumes the security-lens findings from the seven-lens review and the PR provenance block to trace security-sensitive decisions.
   - **Infrastructure & Operations** — consumes the operational impact notes from the business requirements review and the run-operational requirements in the PR.
-  - **Final Assembly Line** — the Feature Evidence Chain is Engineering's station in the end-to-end delivery scenario.
+  - **Final Assembly Line** — the Feature Evidence Chain is Engineering's subagent in the end-to-end delivery scenario.
 - **Format:** Markdown in the repo — `specs/<feature-id>/` (spec, audit, plan, tasks) or `changes/<change-id>/` (delta, plan, tasks); `sessions/<task-id>/session-log.md`; independent tests in the repo's own test convention; `reviews/<pr-or-task-id>/review.md`; PR body (provenance block); `.github/workflows/<gate>.yml` (CI gate).
 
 ### 4.2 — Engineering Role-Agent Spec

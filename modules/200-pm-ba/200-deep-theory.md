@@ -47,6 +47,8 @@ If your team has no dedicated PM/BA, this is the depth that lets you produce —
 
 This layer is one workflow, not a topic list: the four-block operating model below is the spine, and every other Intermediate topic is one of those blocks in practice.
 
+###### The spine: 4-block operating model
+
 **The PROD/BA operating model (4 blocks).** This is the anchor — the rest of Deep Theory hangs off these four. Together they name the L3 PROD/BA daily workflow: what you do, in what order, with which artefacts.
 
 | Block | What it is | Core artefacts |
@@ -72,6 +74,8 @@ Complementary BA practices sit *inside* these blocks: **traceability automation*
 | **Outcome Auditing** | [OKRs](../000-glossary.md#okr) + [north star metric](../000-glossary.md#north-star-metric) | [AARRR](../000-glossary.md#aarrr) (find the funnel leak) · [HEART](../000-glossary.md#heart) (UX quality signal) · [Nielsen's 10 heuristics](../000-glossary.md#nielsens-10-heuristics) (20-min usability pass) |
 | **Cross-cutting (keeps all four honest)** | [Decision Memory](../000-glossary.md#decision-memory) · [traceability matrix](../000-glossary.md#traceability-matrix) · Product/Solution Vision | — |
 
+###### Writing specs that can be tested and graded
+
 **Spec patterns for agentic workflows.** An agent reads a spec more literally than a colleague does — it can't infer the section you forgot to write — so structure the spec for that reader: clear sections, falsifiable criteria, and explicit pointers to the context it should load. Write acceptance criteria an [LLM-as-judge](../000-glossary.md#llm-as-judge) can actually score, and for non-deterministic features specify *behaviour* — distributions and contracts — rather than exact outputs. These patterns draw on [Spec-Driven Development](../000-glossary.md#spec-driven-development) (SDD). The acceptance-criteria discipline is the highest-impact habit in the role: a falsifiable AC ("refusal rate ≤ 5% on the safety set; factuality ≥ 85% by [LLM-as-judge](../000-glossary.md#llm-as-judge)") downstreams cleanly into a design, a test, and an eval. The [AI Eval Card](../000-glossary.md#ai-eval-card) is the canonical artefact for probabilistic ACs (this module owns it; the Design module co-authors UI-surface conditions).
 
 **Eval-pack vocabulary — what the AC discipline rests on.** Three foundational distinctions the K 2.D.1–8 series puts to work; learn them once and they apply across every AI feature:
@@ -85,6 +89,8 @@ Complementary BA practices sit *inside* these blocks: **traceability automation*
 ![The canonical 20-prompt golden set covers failure as well as success: 6 happy, 6 edge, 4 adversarial, 2 multilingual, 2 sensitive](diagrams/golden-set-buckets.svg)
 
 - **Anchored rubric.** A rubric whose levels are paraphrases (*poor / okay / good / very good*) can't be applied consistently by a human or an [LLM-as-judge](../000-glossary.md#llm-as-judge) — the anchors aren't observable. An anchored rubric attaches an observable property to each level (*1 = missing citation; 2 = citation present, wrong source; 3 = citation present and correct*) plus one example response per level. When two graders disagree, fix the rubric, not the grader.
+
+###### Prioritisation and product sensing
 
 **Prioritisation frameworks.** Wide named [MoSCoW](../000-glossary.md#moscow) and [Kano](../000-glossary.md#kano-model); three more the PROD/BA reaches for at this level:
 
@@ -105,6 +111,8 @@ The human-owned call: AI describes *what* changed; you decide what it *means* �
 
 **UX literacy for PMs/BAs.** You don't design UX, but a PROD/BA who can't *evaluate* UX is a passenger. Usability is one of the four [risks](../000-glossary.md#risk-gates) you must address before committing. Two tools: reading a user flow (entry point, happy path, branch clarity, error states, dead ends, the flows *not* shown) and a heuristic checklist — **[Nielsen's 10 heuristics](../000-glossary.md#nielsens-10-heuristics)**, used at two moments: in the spec (flag which heuristics are most at risk; put them in ACs) and at mockup review (a 20-minute pass, one sentence per heuristic: pass / fail / discuss). Usability ACs are how this ties back to spec discipline: *"user can upload a file; progress is shown during upload (H1); upload errors display the reason and a retry option (H9)."* For features shipping too fast for a per-feature review, **[HEART](../000-glossary.md#heart)** (Happiness / Engagement / Adoption / Retention / Task Success) gives a quantitative UX signal — one HEART metric per launch, measured at D7 and D30. HEART pairs with AARRR: AARRR shows where the funnel leaks; HEART shows whether the UX is the cause.
 
+###### Before the spec: elicit, confirm, and formalize
+
 **BA elicitation discipline — prepare / conduct / confirm.** Elicitation is the requirements work the spec rests on. Run it as a three-phase discipline, each with a defined AI/BA split:
 
 - **Prepare** — scope objectives, select techniques, draft materials, coordinate stakeholders (produce the stakeholder map + [RACI](../000-glossary.md#raci) + a **communication plan** — who's briefed, through which channel, at what cadence). *AI:* stakeholder research from org charts and prior docs, technique recommendation, question generation, a first-draft comm. plan from the map. *BA:* final stakeholder selection (politics), the technique call when AI's recommendation conflicts with what you know about the room.
@@ -124,6 +132,8 @@ The human-owned decision when the two diverge: which rule survives — the docum
 
 **BA-owned: formalising business rules as decision tables.** Complex business rules — eligibility logic, approval workflows, fallback handling — hide in prose and emails until they fail under stress. A **decision table** externalises them: each row is a condition, each column is a rule path, each cell carries the action. Decision tables matter double for AI features: a fallback rule (*"KB unavailable? → use cached response within 24h freshness; else refuse"*) becomes an [AI Eval Card](../000-glossary.md#ai-eval-card) constraint and an eval-set scenario; an eligibility rule (*"refusal if query mentions salary AND user lacks HR role"*) becomes the expected-behaviour annotation on the golden-set prompt. The discipline: after requirements firm up, pick the 1–2 rules most likely to break under AI (safety, fallback, integration); model them as a table; walk the table with the SME to surface hidden contradictions before engineering inherits them. AI generates the first table from messy text; the BA validates, reconciles conflicts, and signs it off.
 
+###### Closing the silent handoff gap
+
 **PROD/BA ownership split per phase.** When both roles are on a project, the biggest risk isn't duplication — it's a silent gap. The split that works at L3:
 
 | Phase | PM owns | BA owns | Shared |
@@ -137,6 +147,8 @@ The human-owned decision when the two diverge: which rule survives — the docum
 ![PM and BA ownership split across five delivery phases: problem framing, discovery, validation, spec, carry-forward](diagrams/pm-ba-ownership-split.svg)
 
 The join point — where PM's spec-package feeds BA's detailed spec — is where specs drift from the validated opportunity if the handoff is sloppy. When only one role is present, run the other's challenge against your draft (prompts in §2 Materials): *PM without BA* — "act as a senior BA: what edge cases and business rules are missing?"; *BA without PM* — "challenge me: is this the right problem? what's the riskiest unvalidated assumption?"
+
+###### PM strategic discipline
 
 **Goal-based planning and OKRs.** PMs who plan by features ship features; PMs who plan by goals ship outcomes. The hierarchy runs Company objective → Product goal → Discovery focus → Delivery outcomes → Features/experiments — features appear *last*. An **[OKR](../000-glossary.md#okr)** is Objective (qualitative, direction-setting) + Key Result (quantitative, time-bound) + Initiative (what you build to move the KR — features live here, not in the KR). OKRs are a *decision filter*, not a reporting tool: when a stakeholder requests a feature, the first question is "which KR does this move?" If "none," it doesn't belong this quarter. Failure modes: output KRs ("ship 3 features") instead of outcome KRs ("reduce churn by 10%"); setting OKRs after the roadmap (post-hoc justification); more than 3–4 KRs per quarter.
 
@@ -157,6 +169,8 @@ The join point — where PM's spec-package feeds BA's detailed spec — is where
 
 Tag every logged decision with its **2-way / 1-way door** type (Bezos): 2-way = reversible, decide fast; 1-way = hard to reverse, slow down and demand more evidence. Before any 3+ month bet, run a **pre-mortem**: *"It's 6 months out. This shipped. It failed. Walk me through what happened."* The entry format (Decision / Date / Context / Options / Rationale / Trade-offs / Reversibility / Owner / Review trigger) lives in `/decisions/` in the team context repo — so when a new engineer asks "why does the API work this way?", the answer is in the repo, not in one person's memory.
 
+###### Sprint cadence: decompose, refine, and hand off
+
 **The BA delivery rhythm (work decomposition → estimation → dependencies).** Between elicitation and engineering handoff, the BA owns a delivery rhythm. AI compresses every mechanical step; the BA owns the calls AI can't make.
 
 - **Work decomposition:** Epic (spans sprints; 5–30 stories) → User story (one user-facing capability, fits a sprint, passes [INVEST](../000-glossary.md#invest)) → Task (engineering's, sized in hours). Story format: *"As a [user], I want [goal], so that [outcome]"* + acceptance criteria. **Splitting** stories: by user role, workflow step, data variant, or happy-path-vs-edge — never by technical layer (frontend + backend stories that must ship together are individually un-shippable).
@@ -172,7 +186,11 @@ Tag every logged decision with its **2-way / 1-way door** type (Bezos): 2-way = 
 
 Intermediate was daily execution; Advanced makes that execution *reusable and validated* — the workflows that turn one-off spec skill into team capability, and the validation discipline that stops you building the wrong thing well. It opens with the hinge that reorders the whole role, then works outward to the loops, prototypes, and reusable assets that hang off it.
 
+###### Write the eval before the spec
+
 **Evaluator-driven requirement definition — the L3 hinge.** Write the eval rubric *before* the feature spec, then structure the spec so the rubric applies. This inverts the QA-comes-last assumption: the eval *is* the acceptance criterion for non-deterministic features. The entire Deep kata series practises this end-to-end.
+
+###### Validation discipline
 
 **The three-stage validation loop.** Run every hypothesis through three stages before committing to delivery:
 
@@ -190,6 +208,8 @@ Most teams jump straight to stage 3 — six-week sprints building something nobo
 
 **AI-assisted rapid prototyping.** A functional prototype (working HTML/React, not a Figma mockup) can be built in 2–4 hours with a coding agent. The point isn't production quality; it's *real enough to test with* — users interact differently with something that "works." Prototype the core value moment, the onboarding flow, or a controversial UI decision. The human-owned call: deciding *what's worth* prototyping. The limit: AI prototypes have no backend — concept and flow only, never performance or integration. **MVP correction:** an MVP is not v1 with smaller scope — it's the cheapest experiment that disproves the riskiest assumption. If you didn't measure and make a pivot/persevere call, you shipped a small product, not an MVP.
 
+###### Discovery workflows, traceability, and legacy code
+
 **Reusable PM discovery workflows.** Three workflows turn discovery into a habit (full prompts in §2 Materials): **interview synthesis** (auto-transcribe → structure each transcript → synthesise across all N for theme clusters, contradictions, and assumptions the interviews support or challenge — always verify quotes against source); **competitive review mining** (extract recurring pain points, praised features, and gaps from app-store/G2 reviews — public review data skews to frustrated users, so balance with interviews); and the **weekly AI discovery rhythm** (Mon: pull signals; Tue: synthesise into opportunity candidates; Wed: one real user touchpoint — no AI replaces this; Thu: update the opportunity map; Fri: prep sprint inputs).
 
 **Traceability framework design.** Forward traceability (opportunity → spec → design → impl → test → outcome) and backward (code → spec → opportunity); coverage analysis and change-impact analysis are the live uses of the matrix. Every gap-identified requirement gets an edge back to the future-state goal that motivates it — **no orphaned requirements**: if a requirement can't trace to a goal, either the goal is missing or the requirement shouldn't ship. Pair this with **requirements as reusable assets** — spec libraries and templates by feature type, the PROD/BA equivalent of an engineer's rule files.
@@ -198,11 +218,15 @@ Most teams jump straight to stage 3 — six-week sprints building something nobo
 
 **Current / future / gap deep-dive.** Treat it as the engine that produces *transformation requirements*, not a documentation exercise. Current-state assessment surfaces the baseline (processes, system inventory, performance, constraints); future-state design names targets in numbers ("p95 < 800ms", not "make it faster"); gap analysis produces the requirement list. AI is good at "what changed"; the BA judges "what matters" — which gaps are worth the transformation cost, which point at unstated needs.
 
+###### Strategy, roadmapping and release
+
 **Product strategy & outcome roadmapping.** Strategy is the set of choices defining where you compete, how you win, and what you will *not* do (product vision · strategic bets · target customer · differentiation · explicit exclusions · success metrics). A strategic bet is falsifiable — *"embedding AI into reconciliation eliminates the dedicated-analyst role in 90% of target accounts"* — or it's a slogan. An **outcome roadmap** (NOW committed / NEXT outcome-level / LATER strategic bet) lists behavioural changes, not features; features are the initiatives *under* each outcome. Never let stakeholders treat "Later" as committed delivery. **Strategy execution reporting** closes the loop: track each strategic bet and its [OKRs](../000-glossary.md#okr) against milestones on a named cadence (monthly roadmap review, quarterly strategy review) and report progress as *outcome movement vs. target*, not features shipped — AI drafts the status rollup from the metrics dashboard, but the PM owns the call on what a movement means and what to escalate.
 
 **Release rollout & product communication (Deep extension of K 2.W.8).** Wide treats the release-comms pack as a single artefact; at Deep level it's a contract with four parts that the PROD/BA owns end-to-end. **Release-scope confirmation** pins what shipped vs. what slipped — every in-scope line tagged with the story that delivered it, every deferred item carrying a reason and a target date. **Two-audience comms split**: delivery leads receive scope + open risks + known-issue summary (action-oriented); business stakeholders receive behaviour change + benefit + dates (outcome-oriented). **Release-note discipline**: every claim traces to a shipped story in the [traceability matrix](../000-glossary.md#traceability-matrix) — cut any bullet that doesn't, because release notes that promise behaviour no story delivered set the next release up to fail. **Spec/user-guide update** closes the traceability loop back to the [Opportunity Brief](../000-glossary.md#opportunity-brief) from the Consulting/SME module, so the next discovery cycle starts from current truth, not last quarter's spec. AI drafts each artefact from the matrix and metrics; the PROD/BA owns the audience calls and signs off the trace check.
 
 **ATX applied to product orgs.** Use [ATX](../000-glossary.md#atx) (the Agentic Transformation Framework from the Consulting/SME module) to scope which requirements activities (spec drafting, traceability maintenance, backlog refinement) become agent-led first, and which stay human-owned because of the decisions they carry.
+
+###### Specify, assess options, and recommend
 
 **BA solution-design work** (consulting-heavy engagements; PM-owned with BA support in product companies) — the work between "spec is ready" and "Architecture takes over":
 
@@ -216,6 +240,8 @@ Most teams jump straight to stage 3 — six-week sprints building something nobo
 
 Advanced made the work reusable; Expert makes it *governable and systemic* — the move from doing PROD/BA work well to designing the system that does it.
 
+###### Spec quality infrastructure
+
 **Spec quality as a gated pipeline.** At Expert level a spec doesn't reach engineering without passing eval criteria — the spec-quality gate an [AI Factory](../000-glossary.md#ai-factory) treats as delivery infrastructure, not team hygiene:
 
 - **Spec quality evals** — rubrics that grade *specs* before they ship ([LLM-as-judge](../000-glossary.md#llm-as-judge) for spec quality is real and useful).
@@ -226,6 +252,8 @@ Advanced made the work reusable; Expert makes it *governable and systemic* — t
 - **Operational metrics for PROD/BA work** — spec-to-merge time, rework rate, eval pass rate, post-ship outcome lift. The role measures itself the way it asks QA to measure features.
 
 ![Spec quality as a gated pipeline: a draft spec passes an LLM-as-judge eval rubric before reaching engineering — pass proceeds to the build, fail returns to refinement](diagrams/spec-quality-gate.svg)
+
+###### Context architecture
 
 **The [PM Context Pack](../000-glossary.md#context-pack).** At L3, the quality of PM work is limited by the quality of context you bring to AI. The Context Pack (product context · discovery context · delivery context · constraints context) becomes a system prompt so every AI interaction starts from the right place — you stop re-explaining the product. Build once, update weekly.
 
@@ -244,7 +272,11 @@ onboarding.md — what a new teammate reads first
 
 Ownership: PM owns `/context` and `/specs`; Designer owns `/design`; Engineering owns ADR-equivalents in `/decisions`; everyone contributes to `/research`. The PM is the **editorial gate** — publish to the shared repo only when a hypothesis is *validated*; publishing half-baked hypotheses makes the team's AI cite them as decisions. Context hygiene: one source of truth per topic; dated research; rationale not only decisions; short files over long; PM reviews monthly.
 
+###### From episodic to continuous discovery
+
 **Discovery as a system, not an event.** The biggest L2→L3 gap isn't tools — it's whether discovery is *continuous* or *episodic*. The L3 PM maintains a living opportunity map, assumptions log, research repository, hypothesis backlog, and metrics dashboard. A **minimal Discovery Agent** (Zapier/Make ingestion + a Claude prompt over the weekly batch) processes app-store reviews, support-ticket themes, NPS/CSAT, competitor changelogs, and usage data into a weekly batch of top signals and assumption violations — 30 minutes of PM review instead of 4 hours. It's a filter that tells you where to point your interview capacity, not a replacement for interviews.
+
+###### Owning the system, not just the features
 
 **Killing features & PM as system architect.** Shipping is celebrated; killing is career risk — which is why products accumulate features no one uses. At L3 the PM makes the case with evidence (12-month usage + maintenance cost + strategy fit), proposes a migration path before announcing, and documents the kill in Decision Memory. At the top level the PM designs the discovery-to-delivery system itself, not only the artefacts inside it: artifact-chain design (what format lets Design start without a call), AI-handoff design (which tool each role uses and where output gets human-reviewed), and feedback-loop design (how a failing Engineering test signals a flawed spec assumption).
 

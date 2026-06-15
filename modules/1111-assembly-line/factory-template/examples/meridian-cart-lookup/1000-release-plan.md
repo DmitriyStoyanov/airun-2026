@@ -2,7 +2,7 @@
 
 ## Recommendation
 
-Pilot with fixes in the bootcamp sandbox. Do not use on a real customer repository until the human
+Pilot with fixes in the team sandbox. Do not use on a real customer repository until the human
 gates are resolved and the reason-code policy is approved.
 
 ## Release scope
@@ -16,7 +16,7 @@ gates are resolved and the reason-code policy is approved.
 
 | Evidence | Status |
 |----------|--------|
-| 10 station outputs | complete |
+| 10 subagent outputs | complete |
 | At least 3 seam findings | complete |
 | At least 2 human gates | complete |
 | Eval report | complete |

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 338" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="820" height="338" fill="#fafafa" rx="8"/>
+
+  <text x="410" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Four evaluation modes — where evaluators live and when they fire</text>
+
+  <!-- Offline (blue) -->
+  <rect x="24" y="46" width="380" height="120" fill="#eef5fc" stroke="#5b9ec9" rx="6"/>
+  <rect x="24" y="46" width="380" height="28" fill="#d8eaf6" stroke="#5b9ec9" rx="6"/>
+  <text x="38" y="65" font-size="12.5" font-weight="600" fill="#1d5f8a">Offline</text>
+  <rect x="300" y="50" width="98" height="20" fill="#d4edd8" stroke="#4a9e58" rx="3"/>
+  <text x="349" y="64" text-anchor="middle" font-size="9.5" fill="#1e6b2a">Latency: none</text>
+  <text x="38" y="98" font-size="10" fill="#333"><tspan font-weight="600">Fires:</tspan> batch — nightly / weekly / on model change</text>
+  <text x="38" y="120" font-size="10" fill="#333"><tspan font-weight="600">Purpose:</tspan> regression detection</text>
+  <text x="38" y="146" font-size="9.5" fill="#666">e.g. golden-dataset eval after a model upgrade</text>
+
+  <!-- Online (blue) -->
+  <rect x="420" y="46" width="380" height="120" fill="#eef5fc" stroke="#5b9ec9" rx="6"/>
+  <rect x="420" y="46" width="380" height="28" fill="#d8eaf6" stroke="#5b9ec9" rx="6"/>
+  <text x="434" y="65" font-size="12.5" font-weight="600" fill="#1d5f8a">Online</text>
+  <rect x="696" y="50" width="98" height="20" fill="#d4edd8" stroke="#4a9e58" rx="3"/>
+  <text x="745" y="64" text-anchor="middle" font-size="9.5" fill="#1e6b2a">Latency: none</text>
+  <text x="434" y="98" font-size="10" fill="#333"><tspan font-weight="600">Fires:</tspan> continuous in production (shadow)</text>
+  <text x="434" y="120" font-size="10" fill="#333"><tspan font-weight="600">Purpose:</tspan> drift detection, real-time monitoring</text>
+  <text x="434" y="146" font-size="9.5" fill="#666">e.g. evaluate ~5% of production outputs async</text>
+
+  <!-- In-flight (orange) -->
+  <rect x="24" y="178" width="380" height="120" fill="#fff8f0" stroke="#c9956a" rx="6"/>
+  <rect x="24" y="178" width="380" height="28" fill="#f5e6d3" stroke="#c9956a" rx="6"/>
+  <text x="38" y="197" font-size="12.5" font-weight="600" fill="#7a4a1e">In-flight</text>
+  <rect x="284" y="182" width="114" height="20" fill="#f7dfc6" stroke="#c9956a" rx="3"/>
+  <text x="341" y="196" text-anchor="middle" font-size="9.5" fill="#7a4a1e">Latency: 100ms–2s</text>
+  <text x="38" y="230" font-size="10" fill="#333"><tspan font-weight="600">Fires:</tspan> per request, before response delivery</text>
+  <text x="38" y="252" font-size="10" fill="#333"><tspan font-weight="600">Purpose:</tspan> quality gate — blocks bad output</text>
+  <text x="38" y="278" font-size="9.5" fill="#666">e.g. LLM-as-judge checks before the user sees it</text>
+
+  <!-- Replay (purple) -->
+  <rect x="420" y="178" width="380" height="120" fill="#f6f0fb" stroke="#8b5db8" rx="6"/>
+  <rect x="420" y="178" width="380" height="28" fill="#ede0f5" stroke="#8b5db8" rx="6"/>
+  <text x="434" y="197" font-size="12.5" font-weight="600" fill="#55237d">Replay</text>
+  <rect x="696" y="182" width="98" height="20" fill="#d4edd8" stroke="#4a9e58" rx="3"/>
+  <text x="745" y="196" text-anchor="middle" font-size="9.5" fill="#1e6b2a">Latency: none</text>
+  <text x="434" y="230" font-size="10" fill="#333"><tspan font-weight="600">Fires:</tspan> post-incident, from a saved trace</text>
+  <text x="434" y="252" font-size="10" fill="#333"><tspan font-weight="600">Purpose:</tspan> reproduce a failure in CI</text>
+  <text x="434" y="278" font-size="9.5" fill="#666">e.g. re-run a 3 a.m. incident trace to validate a fix</text>
+
+  <text x="410" y="320" text-anchor="middle" font-size="11" fill="#555">Only in-flight adds latency. Replay is the only mode that reproduces a specific failure — the prereq for root-cause and regression tests.</text>
+</svg>

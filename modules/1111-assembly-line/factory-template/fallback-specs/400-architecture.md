@@ -4,11 +4,11 @@ description: Produces `runs/<feature-slug>/400-architecture.md` from `runs/<feat
 tools: Read, Write
 ---
 
-# Fallback Station 400 -- Architecture
+# Fallback Subagent 400 -- Architecture
 
 Use this fallback only when the learner has no Module 400 Final Kata spec.
 
-**Station source:** `fallback`
+**Subagent source:** `fallback`
 
 - **Reads:** `runs/<feature-slug>/300-design.md`
 - **Writes:** `runs/<feature-slug>/400-architecture.md`
@@ -26,5 +26,5 @@ non-functional risk.
 
 ## Done when
 
-Engineering, Data, Infra/Ops, Security, and QA can each produce their station output without
+Engineering, Data, Infra/Ops, Security, and QA can each produce their subagent output without
 guessing the structure.

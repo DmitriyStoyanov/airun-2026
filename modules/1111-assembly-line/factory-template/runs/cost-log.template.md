@@ -1,6 +1,6 @@
 # Cost Log -- [feature-slug]
 
-| Station | Status (ran / skipped / stopped) | Runtime | Model | Passes | Cost/token note | Premium reason |
+| Subagent | Status (ran / skipped / stopped) | Runtime | Model | Passes | Cost/token note | Premium reason |
 |---------|----------------------------------|---------|-------|--------|-----------------|----------------|
 | 100 | ran / skipped / stopped | | | 1 | | |
 | 200 | ran / skipped / stopped | | | 1 | | |
@@ -13,8 +13,8 @@
 | 600 | ran / skipped / stopped | | | 1 | | |
 | 1000 | ran / skipped / stopped | | | 1 | | |
 
-**Run boundary check:** one feature, one pass per station, no background teams, no parallel
-autonomous workers, no recursive station calls, no enterprise-transformation planning.
+**Run boundary check:** one feature, one pass per subagent, no background teams, no parallel
+autonomous workers, no recursive subagent calls, no enterprise-transformation planning.
 
-**Stop rule:** stop after 10 station calls or the first hard stop. Premium model max: one named
+**Stop rule:** stop after 10 subagent calls or the first hard stop. Premium model max: one named
 human-reviewed decision.

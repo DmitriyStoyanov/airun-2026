@@ -460,9 +460,9 @@ re-run:   02-primary-signal.md -> row 1 now passes (0 scores with no constraint)
 
 **Outcome.** You have a runnable, project-grounded Consulting/SME role-agent a teammate can load and run on a fresh opportunity without you — and the same file works whether they're in Claude, Cursor, Codex, or a plain chat. It is the module's contribution to the Module 1111 agent roster: *"the SME's approach, written down and runnable."*
 
-#### Module 1111 station overlay
+#### Module 1111 subagent overlay
 
-When you bring this Final Kata into Module 1111, adapt it into `../1111-assembly-line/factory-template/station-slots/100-consulting.md`; if you run Claude Code, copy the adapted file to `.claude/agents/100-consulting.md`.
+When you bring this Final Kata into Module 1111, adapt it into `../1111-assembly-line/factory-template/subagent-slots/100-consulting.md`; if you run Claude Code, copy the adapted file to `.claude/agents/100-consulting.md`.
 
 - **Role:** Consulting / SME
 - **Reads:** `feature.md`
@@ -470,7 +470,7 @@ When you bring this Final Kata into Module 1111, adapt it into `../1111-assembly
 - **Station mode:** one pass, no background teams, no recursive calls, no live writes.
 - **Human gates:** problem selection, ethical go/no-go, opportunity go/no-go, stakeholder commitments, and final value framing.
 - **Fallback-gap instruction:** if this spec cannot produce a one-page opportunity brief from `feature.md`, record the gap and use `fallback-specs/100-consulting.md`.
-- **Adapter:** follow [`STATION_ADAPTER.md`](../1111-assembly-line/factory-template/STATION_ADAPTER.md) and mark the source as `own` or `own+overlay`.
+- **Adapter:** follow [`SUBAGENT_ADAPTER.md`](../1111-assembly-line/factory-template/SUBAGENT_ADAPTER.md) and mark the source as `own` or `own+overlay`.
 
 **Links.**
 - [Anthropic — Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)

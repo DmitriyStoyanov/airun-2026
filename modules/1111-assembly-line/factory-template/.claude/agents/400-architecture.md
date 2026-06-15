@@ -6,10 +6,10 @@ tools: Read, Write
 
 # INVALID PLACEHOLDER -- DO NOT RUN
 
-Replace this file with your adapted Architecture station spec before the required run.
+Replace this file with your adapted Architecture subagent spec before the required run.
 
-- **Use first:** `station-slots/400-architecture.md`
-- **Adapter guide:** `STATION_ADAPTER.md`
+- **Use first:** `subagent-slots/400-architecture.md`
+- **Adapter guide:** `SUBAGENT_ADAPTER.md`
 - **Fallback:** `fallback-specs/400-architecture.md`
 - **Reads:** `runs/<feature-slug>/300-design.md`
 - **Writes:** `runs/<feature-slug>/400-architecture.md`

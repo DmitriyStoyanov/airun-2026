@@ -1,6 +1,6 @@
 # sdlc-factory Adaptation Note -- [feature-slug]
 
-Use this only if you attempted Lane 2.
+Use this only if you attempted the optional factory evaluation.
 
 ## Access preflight
 
@@ -22,9 +22,9 @@ Use this section when you cannot access the implementation.
 
 | Part | Hand-wired factory | Existing EPAM implementation | Fit / gap |
 |------|--------------------|------------------------------|-----------|
-| Station registry | `.claude/agents/*.md` / `station-slots/*.md` | | |
+| Subagent registry | `.claude/agents/*.md` / `subagent-slots/*.md` | | |
 | Handoff graph | `handoff-map.yaml` / `CLAUDE.md` | | |
-| Context substrate | files and station specs | | |
+| Context substrate | files and subagent specs | | |
 | Run protocol | `CLAUDE.md` / `AGENTS.md` / manual prompts | | |
 | Human gates | `human-gates.md` | | |
 | Verification layer | `eval-report.md` and tests | | |
@@ -32,7 +32,7 @@ Use this section when you cannot access the implementation.
 
 ## Guide mapping
 
-| Course station or source | Candidate guide |
+| Course subagent or source | Candidate guide |
 |--------------------------|-----------------|
 | Project framing / consulting / product | `.ai-run/guides/project.md` |
 | Engineering practices | `.ai-run/guides/development/development-practices.md` |
@@ -42,9 +42,9 @@ Use this section when you cannot access the implementation.
 | Security | `.ai-run/guides/security/security-practices.md` |
 | Delivery-local rules | `project-local` |
 
-## One station adaptation
+## One subagent adaptation
 
-- **Station adapted:** [module / station]
+- **Subagent adapted:** [module / subagent]
 - **Guide or slot used:** [path or name]
 - **What transferred cleanly:** [bullets]
 - **What required rewriting:** [bullets]

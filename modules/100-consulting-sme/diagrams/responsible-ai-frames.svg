@@ -22,12 +22,12 @@
 
   <!-- Right column: supporting frames -->
   <rect x="600" y="44" width="180" height="110" fill="#ffffff" stroke="#ccc" rx="4"/>
-  <text x="614" y="64" font-size="10.5" font-weight="600" fill="#555">IMDA · Singapore (Jan 2026)</text>
-  <text x="614" y="84" font-size="9" fill="#333">▸ risk assessment &amp; bounding</text>
+  <text x="614" y="64" font-size="10.5" font-weight="600" fill="#555">IMDA · Singapore (2026)</text>
+  <text x="614" y="84" font-size="9" fill="#333">▸ assess &amp; bound risks</text>
   <text x="614" y="100" font-size="9" fill="#333">▸ human accountability</text>
-  <text x="614" y="116" font-size="9" fill="#333">▸ safeguards</text>
+  <text x="614" y="116" font-size="9" fill="#333">▸ technical controls &amp; processes</text>
   <text x="614" y="132" font-size="9" fill="#333">▸ end-user responsibility</text>
-  <text x="614" y="148" font-size="8.5" fill="#888">every agent → accountable human</text>
+  <text x="614" y="148" font-size="8.5" fill="#888">deployer stays accountable</text>
 
   <rect x="600" y="166" width="180" height="90" fill="#ffffff" stroke="#ccc" rx="4"/>
   <text x="614" y="186" font-size="10.5" font-weight="600" fill="#555">Sectoral overlays</text>
