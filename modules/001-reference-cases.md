@@ -2,12 +2,13 @@
 type: reference-cases
 created: 2026-05-22
 tags: [reference-cases]
-status: draft
+status: review
+last_reviewed: 2026-06-16
 title: Reference Cases
 description:
 - Case A: Omnichannel Commerce Platform for a Global Retailer. Meridian Retail Group unifies 22 regional e-commerce stacks into one headless platform—shared identity, cart, loyalty, and cross-channel inventory across 1,400 stores—over 18 months ($42M), strangler cutover only, no acceptable downtime.
 - Case B: Cloud-to-Cloud Migration of 50 Legacy Applications. Kepler Insurance must migrate 50 critical apps from AWS and on-prem to Azure before contract expiry—18 months, $31M remaining— with zero-downtime claims, SOX-ready audit trail; 42 apps remain, 11 have no owner, and recent waves are over budget with post-go-live incidents.
-- Case C: Customer 360 on Databricks for a Global Building Materials Manufacturer. Nordstar Materials must build a governed Customer 360 data product on Databricks, connecting sales, distributor, e-commerce, logistics, and product master data across 38 countries. Use only in Module 7 — Data.
+- Case C: Customer 360 on Databricks for a Global Building Materials Manufacturer. Nordstar Materials must build a governed Customer 360 data product on Databricks, connecting sales, distributor, e-commerce, logistics, and product master data across 38 countries. Use only in the Data module.
 ---
 
 
@@ -18,7 +19,7 @@ Practice runs on your real current project first — that's always the highest-s
 Three cases are available. **Pick one and stay on it for the entire module** — your kata outputs are designed to compound on the same project, and switching cases mid-module breaks that chain.
 
 - **Case A** or **Case B** — for any role module.
-- **Case C** — only in the Data module (700), where a kata needs a more technical data-platform scenario than Case A or Case B can provide.
+- **Case C** — only in the Data module, where a kata needs a more technical data-platform scenario than Case A or Case B can provide.
 
 ---
 
@@ -153,7 +154,7 @@ The program is 6 months in. 8 of 50 applications have been migrated (mostly the 
 
 > **Nordstar Materials wants to build a governed Customer 360 data product on Databricks for 38 countries, connecting direct sales, distributor orders, e-commerce, logistics, and product master data so regional commercial teams can identify strategic customer needs earlier and act on them consistently.**
 
-Use this case **only in Module 7 — Data**.
+Use this case **only in the Data module**.
 
 ### Client snapshot
 
@@ -223,7 +224,7 @@ Case A and Case B work for every role module. Pick based on what's closer to you
 
 - **Case A** is greenfield-heavy, customer-facing, design-rich, with strong product/UX dimensions and multi-region complexity.
 - **Case B** is brownfield-heavy, internal-facing, compliance-rich, with strong governance/risk dimensions and legacy-system archaeology.
-- **Case C** is data-platform-specific, commercial-data-heavy, and technically deeper on Databricks, governance, entity resolution, and analytics engineering. Use it only in Module 7 — Data.
+- **Case C** is data-platform-specific, commercial-data-heavy, and technically deeper on Databricks, governance, entity resolution, and analytics engineering. Use it only in the Data module.
 
 If your day job is closer to one of these shapes, pick that one. If you're not sure, default to Case A — it tends to surface more cross-functional questions for newer learners.
 
@@ -231,7 +232,7 @@ If your day job is closer to one of these shapes, pick that one. If you're not s
 
 ## Reference-case rotation matrix
 
-The diversity gate (rule 37 in [`notes-n-rules.md`](notes-n-rules.md)) requires that across the ten role modules, neither Case A nor Case B dominates more than 6 of 10 modules. Case C is reserved for Module 700. The matrix below is the **proposed rotation** — role-module leads may swap with adjacent modules but should keep the 6-of-10 cap.
+The diversity gate (rule 37 of the bootcamp notes-n-rules) requires that across the ten role modules, neither Case A nor Case B dominates more than 6 of 10 modules. Case C is reserved for the Data module. The matrix below is the **proposed rotation** — role-module leads may swap with adjacent modules but should keep the 6-of-10 cap.
 
 | Module | Role | Reference case | Why this case fits |
 |--------|------|----------------|--------------------|
@@ -248,7 +249,7 @@ The diversity gate (rule 37 in [`notes-n-rules.md`](notes-n-rules.md)) requires 
 
 Distribution check: Case A appears in 4 modules (100, 300, 500, 1000), Case B in 5 (200, 400, 600, 800, 900), Case C in 1 (700). Within the 6-of-10 cap.
 
-The three cross-cutting series in [`030-ai-factories-and-epam/`](030-ai-factories-and-epam/) — Series A on Case A, Series B on Case B, Series C on Case C — show the foundation cohort that the same end-to-end shape works on all three cases.
+The three cross-cutting series in the AI Factories & EPAM foundation module — Series A on Case A, Series B on Case B, Series C on Case C — show the foundation cohort that the same end-to-end shape works on all three cases.
 
 ---
 

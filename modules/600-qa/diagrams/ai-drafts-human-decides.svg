@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 352" font-family="system-ui,sans-serif" font-size="12">
-  <rect width="720" height="352" fill="#fafafa" rx="8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 316" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="316" fill="#fafafa" rx="8"/>
 
   <text x="360" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">AI drafts, you decide</text>
 
   <!-- column tints -->
-  <rect x="30" y="40" width="315" height="268" fill="#eaf3fa" rx="6"/>
-  <rect x="375" y="40" width="315" height="268" fill="#fbf1e6" rx="6"/>
+  <rect x="30" y="40" width="315" height="232" fill="#eaf3fa" rx="6"/>
+  <rect x="375" y="40" width="315" height="232" fill="#fbf1e6" rx="6"/>
 
   <!-- headers -->
   <rect x="30" y="40" width="315" height="30" fill="#1d5f8a" rx="6"/>
@@ -20,16 +20,14 @@
   <text x="48" y="187" font-size="11.5" fill="#1d5f8a">▸ Defect entries</text>
   <text x="48" y="216" font-size="11.5" fill="#1d5f8a">▸ Defect clusters</text>
   <text x="48" y="245" font-size="11.5" fill="#1d5f8a">▸ Reports</text>
-  <text x="48" y="274" font-size="11.5" fill="#1d5f8a">▸ Red-team attack variants</text>
 
   <!-- Human bullets -->
   <text x="393" y="100" font-size="11.5" fill="#7a4a1e">▸ Scope — in and out</text>
   <text x="393" y="129" font-size="11.5" fill="#7a4a1e">▸ Severity &amp; priority</text>
-  <text x="393" y="158" font-size="11.5" fill="#7a4a1e">▸ Calibration cadence</text>
-  <text x="393" y="187" font-size="11.5" fill="#7a4a1e">▸ Pass-rate thresholds</text>
-  <text x="393" y="216" font-size="11.5" fill="#7a4a1e">▸ The release call</text>
+  <text x="393" y="158" font-size="11.5" fill="#7a4a1e">▸ Pass-rate thresholds</text>
+  <text x="393" y="187" font-size="11.5" fill="#7a4a1e">▸ The release call</text>
 
-  <line x1="360" y1="44" x2="360" y2="304" stroke="#ccc" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="360" y1="44" x2="360" y2="268" stroke="#ccc" stroke-width="1" stroke-dasharray="4,3"/>
 
-  <text x="360" y="334" text-anchor="middle" font-size="11" fill="#888">“AI is the fast first-drafter; you are the editor with domain context.”</text>
+  <text x="360" y="298" text-anchor="middle" font-size="11" fill="#888">“AI is the fast first-drafter; you are the editor with domain context.”</text>
 </svg>

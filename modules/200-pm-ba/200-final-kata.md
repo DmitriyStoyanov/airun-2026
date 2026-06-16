@@ -4,7 +4,7 @@ series_id: 2.W
 module_id: 200
 title: Final Kata — Author a project-grounded PROD/BA role-agent
 created: 2026-05-26
-last_reviewed: 2026-06-01
+last_reviewed: 2026-06-15
 status: final
 persona: all-learners
 reference_case: Meridian
@@ -37,10 +37,10 @@ katas: [2.W.F.1]
 **You'll learn to:** copy a template, work through nine short steps, and end with a working AI assistant you have watched pick the right task, run on a real input, and improve once.
 
 **In plain words — what you're building.** One text file that turns rough notes into:
-- clear **user stories** (small, independent, testable chunks of "as a user, I want…" — the course calls these [INVEST](../000-glossary.md#invest) stories),
-- **acceptance criteria** you can mark *pass* or *fail* with a yes/no (the course calls these "falsifiable" ACs; for an AI behaviour you capture them in an [AI Eval Card](../000-glossary.md#ai-eval-card) — a one-page test plan),
-- a one-page [PRD](../000-glossary.md#prd) (product requirements doc), and
-- a small [traceability matrix](../000-glossary.md#traceability-matrix) (a table linking each story to the business number it should move).
+- clear **user stories** (small, independent, testable chunks of "as a user, I want…" — the course calls these **INVEST** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#invest`) stories),
+- **acceptance criteria** you can mark *pass* or *fail* with a yes/no (the course calls these "falsifiable" ACs; for an AI behaviour you capture them in an **AI Eval Card** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#ai-eval-card`) — a one-page test plan),
+- a one-page **PRD** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#prd`) (product requirements doc), and
+- a small **traceability matrix** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#traceability-matrix`) (a table linking each story to the business number it should move).
 
 The file **drafts** the spec and **hands the big judgment calls back to a human** (what's in scope, what's top priority, whether it's ready to ship). It never decides those itself.
 
@@ -48,7 +48,7 @@ The file **drafts** the spec and **hands the big judgment calls back to a human*
 
 #### Section 0 — Gather these before you start (~5 min)
 
-Pull everything from **one** project, or from **Case A — Meridian** (the course [Reference Case](../000-glossary.md#running-case)) if you don't have a live project — Meridian is the worked example used throughout this kata, so you can copy it line by line.
+Pull everything from **one** project, or from **Case A — Meridian** (the course **Reference Case**, course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#running-case`) if you don't have a live project — Meridian is the worked example used throughout this kata, so you can copy it line by line.
 
 - Your **Wide kata outputs**: `00-feature.md`, `01-vision.md`, `02-personas-journey.md`, `03-competitors.md`, `04-stories-acs.md`, `05-backlog.xlsx`, `06-prd.md`, `06-traceability.md`.
 - **Specialists only** — your Deep outputs too (`01-ai-metrics.md` … `06-release-brief.md`).
@@ -456,15 +456,15 @@ re-run:   02-personas-journey.md -> row 1 now passes (0 vague ACs)
 
 #### Module 1111 subagent overlay
 
-When you bring this Final Kata into Module 1111, adapt it into `../1111-assembly-line/factory-template/subagent-slots/200-product.md`; if you run Claude Code, copy the adapted file to `.claude/agents/200-product.md`.
+When you bring this Final Kata into Module 1111, adapt it into `./modules/1111-assembly-line/factory-template/subagent-slots/200-product.md`; if you run Claude Code, copy the adapted file to `.claude/agents/200-product.md`.
 
 - **Role:** Product / BA
 - **Reads:** `runs/<feature-slug>/100-opportunity-brief.md`
 - **Writes:** `runs/<feature-slug>/200-spec.md`
-- **Station mode:** one pass, no background teams, no recursive calls, no live writes.
+- **Subagent mode:** one pass, no background teams, no recursive calls, no live writes.
 - **Human gates:** scope, prioritisation, final spec acceptance, AI capability choices, and killing a feature.
 - **Fallback-gap instruction:** if this spec cannot produce the subagent feature spec from the opportunity brief, record the gap and use `fallback-specs/200-product.md`.
-- **Adapter:** follow [`SUBAGENT_ADAPTER.md`](../1111-assembly-line/factory-template/SUBAGENT_ADAPTER.md) and mark the source as `own` or `own+overlay`.
+- **Adapter:** follow the subagent adapter (**1111-ASSEMBLY-LINE**, curriculum repo: `./modules/1111-assembly-line/factory-template/SUBAGENT_ADAPTER.md`) and mark the source as `own` or `own+overlay`.
 
 **Links.**
 - [Anthropic — Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)

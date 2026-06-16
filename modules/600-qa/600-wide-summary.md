@@ -4,7 +4,7 @@ module: 600-qa
 track: wide
 prerequisites: [10, 20, 100, 200, 300, 400, 500]
 time_minutes: 45
-last_reviewed: 2026-06-15
+last_reviewed: 2026-06-16
 ---
 
 # Module 600 — Quality (Wide track summary)
@@ -18,7 +18,7 @@ reproduce, and ship only when the report says the risk is acceptable. This track
 second way for an AI-enabled team, where AI now drafts the plan, the cases, the data, the
 defect, and the report in minutes. The one durable anchor: **AI is the fast first-drafter;
 you are the editor with domain context** — it drafts at volume, you own scope, severity, and
-the release call. This track is for every role (not just QA), because the whole of QA fits in
+the release call. This track is for every role (not only QA), because the whole of QA fits in
 one question any role can ask: *what did we test, what did we skip, and how do we know it's
 good enough to ship?*
 
@@ -46,13 +46,13 @@ good enough to ship?*
 | Term | One-line meaning |
 |---|---|
 | Test plan | One page: what you'll test, what you won't, the top risks, and the entry/exit criteria. |
-| [Acceptance criteria (AC)](../000-glossary.md#acceptance-criteria) | The conditions a feature must meet to count as done — written as observable behaviour, not vibes. |
-| [Definition of Ready (DoR)](../000-glossary.md#definition-of-ready) | The checklist a story passes before testing starts: testable AC, named risk, test data and environment ready. |
+| **Acceptance criteria (AC)** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#acceptance-criteria`) | The conditions a feature must meet to count as done — written as observable behaviour, not vibes. |
+| **Definition of Ready (DoR)** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#definition-of-ready`) | The checklist a story passes before testing starts: testable AC, named risk, test data and environment ready. |
 | Smoke / regression / critical-path / edge | The four test buckets — "does it load?", "did anything we shipped before break?", "do the can't-ship-broken flows work?", "uncommon but consequential cases." |
 | Severity vs priority | Severity = how bad the bug is when it hits; priority = how soon you fix it. They move independently. |
 | RCA (root cause analysis) | Tracing a defect to the *condition* that triggered it, not the symptom the user saw. |
-| [Guard test](../000-glossary.md#guard-test) | A test built from the root-cause condition and its variations, so the bug can't return through a neighbouring case. |
-| [Traceability](../000-glossary.md#traceability-matrix) | A bi-directional link from requirement → test cases → defects → production signals. |
+| **Guard test** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#guard-test`) | A test built from the root-cause condition and its variations, so the bug can't return through a neighbouring case. |
+| **Traceability** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#traceability-matrix`) | A bi-directional link from requirement → test cases → defects → production signals. |
 | Test data | The records a test runs against — realistic, varied across the dimensions that matter, and PII-safe. |
 | Anomaly detection | Alerting when a metric crosses a numeric threshold or strays from its historical baseline. |
 

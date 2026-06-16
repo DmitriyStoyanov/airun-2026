@@ -1,26 +1,42 @@
-# Kata 1 — Model Selection Note
+# Kata 1 — Compare two models and commit the pick
 
-| # | Field | Value |
-|---|-------|-------|
-| 1 | **Kata** | 1 of 3 |
-| 2 | **Name** | Model Selection Note |
-| 3 | **Time** | 15 minutes |
-| 4 | **Learning Outcome** | WK1 — Evaluate two or more AI models on the same task and select the best fit based on explicit criteria |
-| 5 | **Audience** | Cross-functional (any role) |
-| 6 | **Format** | Solo, async |
-| 7 | **Output artifact** | `model-selection-note.md` — committed to shared team location |
+**Time:** ~15 min · **Difficulty:** Beginner · **Audience:** all learners (any role)
+**Micro-skill:** Running one recurring task through two models and committing a one-page selection note.
+
+**Tools, cost, and access:**
+- Primary: EPAM DIAL (free for EPAM; compares models side by side, epa.ms/chat)
+- Alternatives: GitHub Copilot, Cursor, Claude
+- If you lack the primary tool: use any two models in your approved toolchain.
 
 ---
 
-## Context
+## Challenge
 
-Teams choose AI models by habit or by whoever set up the tool first — and that choice is never written down. This Kata makes the decision explicit: run the same task through two models, compare the outputs, and commit a one-page note that any teammate can read and challenge.
+Teams choose AI models by habit or by whoever set up the tool first — and that choice is never written down. This kata makes the decision explicit: run the same task through two models, compare the outputs, and commit a one-page note that any teammate can read and challenge.
 
-> 🎓 **EPAM DIAL** (epa.ms/chat) gives you a single interface to compare multiple models side-by-side without switching tools — the natural environment for this Kata. If your engagement permits, use it as Model A and Model B's runtime; otherwise use any two models in your approved toolchain.
+*Anti-pattern this kills — AP-5 (Chat as Delivery): a model comparison lives in a chat window for about 30 seconds before it is forgotten; here it becomes a committed, versioned artefact. It also counters AP-2 (Tool Cargo Cult): you score models against explicit criteria instead of defaulting to whichever tool is installed.*
 
 ---
 
-## Task
+## Input
+
+A real, recurring task from your current project (one concrete sentence), plus the 3–4 evaluation criteria you fix BEFORE running anything. This is kata 1 — no prior-kata artefact to consume.
+
+---
+
+## Goal
+
+Commit `model-selection-note.md` to your team's shared location: a one-page note that names the task, scores two models against pre-fixed criteria, and states which model you picked and why.
+
+---
+
+## Superpower moment
+
+You turned a gut-feel tool choice into a written, challengeable decision your whole team can reuse.
+
+---
+
+## Steps
 
 Work on a **real, recurring task from your current project** — not a hypothetical.
 
@@ -34,9 +50,22 @@ Work on a **real, recurring task from your current project** — not a hypotheti
 
 5. **Select one model and write your rationale.** Choose the model with the stronger score on your highest-priority criterion. Write 2–3 sentences: which model you selected, why, and what the losing model's main shortcoming was for this task.
 
-6. **Commit the artifact.** Save the completed template as `model-selection-note.md` and commit it to your team's shared repository or designated shared location. A chat log is not a committed artifact.
+6. **Commit the artefact.** Save the completed template as `model-selection-note.md` and commit it to your team's shared repository or designated shared location. A chat log is not a committed artefact.
 
 > ⏱ **Time check:** Steps 1–2 = 3 min. Step 3 = 5 min. Steps 4–5 = 5 min. Step 6 = 2 min. If you are still running models at minute 10, stop, capture what you have, and write your rationale from the evidence you already hold.
+
+> 🎓 **EPAM DIAL** (epa.ms/chat) gives you a single interface to compare multiple models side by side without switching tools — the natural environment for this kata. If your engagement permits, use it as Model A and Model B's runtime; otherwise use any two models in your approved toolchain.
+
+---
+
+## Tips — failure modes I have actually seen
+
+- Criteria written after seeing the outputs → fix the criteria first, then run; reverse-engineered criteria only confirm the model you already liked.
+- Different prompts on each model → paste one identical prompt verbatim into the artefact and run it unchanged on both.
+- One output excerpt missing or both excerpts look the same → capture a distinct 3–10 line excerpt from each model before you score.
+- Scorecard cells left empty → populate every cell with a 1–3 score and one sentence of evidence.
+- Rationale that does not name the loser's shortcoming → state which model won, on which criterion, and exactly what the losing model failed at.
+- Saved only in a chat window → commit the file to a shared location; a chat log is not the artefact.
 
 ---
 
@@ -118,34 +147,6 @@ Copy this template exactly. Fill in every field. Do not delete any section heade
 
 ---
 
-## Review Criteria
+## Outcome
 
-The facilitator or peer reviewer uses this checklist. All items must be ✅ before the artifact is considered complete.
-
-| # | # | Criterion | ✅ / ❌ |
-|---|---|-----------|--------|
-| 1 | 1 | Task is specific and real — not a hypothetical or generic description | |
-| 2 | 2 | Evaluation criteria are written before outputs are shown (criteria do not appear to be reverse-engineered from the result) | |
-| 3 | 3 | The same prompt was used on both models — prompt is pasted verbatim in the artifact | |
-| 4 | 4 | Output excerpts from both models are present and distinct | |
-| 5 | 5 | Scorecard is fully populated with evidence (no empty cells) | |
-| 6 | 6 | A single model is selected with a 2–3 sentence rationale | |
-| 7 | 7 | The losing model's shortcoming is explicitly named | |
-| 8 | 8 | An active constraint is stated | |
-| 9 | 9 | Artifact is committed to a shared location — not a personal note or chat window | |
-
-**Pass threshold:** 9 of 9. Items 3, 6, and 9 are non-negotiable — without the same prompt, a stated rationale, and a committed artifact, the Kata has not been completed.
-
----
-
-## Anti-Pattern Connection
-
-**Primary — AP-5: Chat as Delivery.** The output of a model comparison lives in a chat window for approximately 30 seconds before it is forgotten. This Kata forces the comparison into a committed, versioned artifact that a teammate can read, challenge, and build on.
-
-**Secondary — AP-2: Tool Cargo Cult.** Scoring models against explicit criteria — rather than defaulting to whichever tool is installed — is the direct antidote to deploying tools without intentional practice or evidence.
-
----
-
-## Bridge
-
-The model you selected here is the tool you will use to build your reusable prompt template in Kata 2 — the two artifacts are connected by design.
+You can now turn a model choice into a committed, peer-readable selection note that scores two models against criteria you fixed up front — and the model you pick here is the one you build a reusable template with in Kata 2.

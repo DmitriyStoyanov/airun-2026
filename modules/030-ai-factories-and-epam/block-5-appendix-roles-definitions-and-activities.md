@@ -1,8 +1,8 @@
 # Block 5 — Appendix — Roles Definitions and Activities
 
-This course was prepared using a set of roles and their activities. The framework helped us decide which role perspectives, artefacts, and agentic workflows to train across the role modules. For the course curriculum we selected just some of the activities to explain them in theory and katas.
+This course was prepared using a set of roles and their activities. The framework helped us decide which role perspectives, artefacts, and agentic workflows to train across the role modules. For the course curriculum we selected a subset of the activities to explain in theory and katas.
 
-More over this is not an exhaustive list. For example, we did not include Legal or Account Manager roles, even though those roles are often crucial. The list of activities can also vary or be expanded depending on the project, industry, client operating model, delivery phase, and AI Factory setup.
+This is not an exhaustive list. For example, we did not include Legal or Account Manager roles, even though those roles are often crucial. The list of activities can also vary or be expanded depending on the project, industry, client operating model, delivery phase, and AI Factory setup.
 
 When you create your Final Kata, use this list as additional context for your agents and specification development. Since the course can only select a few katas for practical training rather than covering every typical activity, we recommend:
 
@@ -123,7 +123,7 @@ Defines product vision, target outcomes, scope, priorities, and success measures
 - **2.2.6** Business rule definition
 - **2.2.7** Documentation analysis
 - **2.2.8** Technical analysis of the existing solution
-- **2.2.9** RACI and stakeholder communication artifact preparation
+- **2.2.9** RACI and stakeholder communication artefact preparation
 
 ### 2.3 Requirements Elicitation & Analysis
 
@@ -199,7 +199,7 @@ Defines product vision, target outcomes, scope, priorities, and success measures
 
 ## 3. Design & Experience
 
-Defines the user experience, service experience, personas, journeys, workflows, prototypes, and validation artifacts. Ensures that user needs, accessibility, usability, content, and interaction patterns are clear before architecture and engineering work begins.
+Defines the user experience, service experience, personas, journeys, workflows, prototypes, and validation artefacts. Ensures that user needs, accessibility, usability, content, and interaction patterns are clear before architecture and engineering work begins.
 
 ### 3.1 Workshops & Framing
 
@@ -281,11 +281,11 @@ Defines the user experience, service experience, personas, journeys, workflows, 
 - **3.8.3** Asset and component handoff
 - **3.8.4** Knowledge transfer
 - **3.8.5** Development sprint support
-- **3.8.6** Research artifact maintenance
+- **3.8.6** Research artefact maintenance
 - **3.8.7** Design system maintenance and evolution
 - **3.8.8** Post-implementation UX review
 - **3.8.9** Design backlog, priority, and roadmap maintenance
-- **3.8.10** Research artifact tagging and reuse management
+- **3.8.10** Research artefact tagging and reuse management
 
 ## 4. Architecture
 
@@ -750,7 +750,7 @@ Provides the operational foundation for delivery and production: environments, C
 - **8.9.2** Automation opportunity identification
 - **8.9.3** Operational risk reduction
 - **8.9.4** Service management reporting
-- **8.9.5** RCA and lessons learned artifact creation
+- **8.9.5** RCA and lessons learned artefact creation
 - **8.9.6** Incoming request summarization
 - **8.9.7** Post-mortem facilitation and documentation
 

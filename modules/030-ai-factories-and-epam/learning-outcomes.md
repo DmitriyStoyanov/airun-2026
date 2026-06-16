@@ -5,7 +5,7 @@
 | # | Outcome |
 |---|---------|
 | W1 | Explain why EPAM delivery uses a network of AI Factories rather than one monolithic Factory |
-| W2 | Describe the supply-chain analogy: specialized factories exchange artifacts, decisions, and constraints |
+| W2 | Describe the supply-chain analogy: specialized factories exchange artefacts, decisions, and constraints |
 | W3 | Identify the two sourcing patterns: found inside EPAM vs created and adapted from scratch |
 | W4 | Explain how mixed EPAM/client teams and client infrastructure constraints change Factory setup |
 | W5 | Explain how the 10 delivery roles participate in the AI Factory network from customer signal to successful delivery |

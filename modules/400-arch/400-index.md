@@ -3,7 +3,7 @@ type: role-module
 module_id: 400
 title: Architecture
 created: 2026-05-30
-last_reviewed: 2026-06-12
+last_reviewed: 2026-06-15
 status: review
 role_focus: [solution-architect, software-architect, technical-architect, enterprise-architect]
 audience_wide: all
@@ -73,7 +73,7 @@ The architect owns the space between *"here's what to build"* and *"here's how i
 - **Structures** the solution — C4 diagrams, dependency graphs, integration contracts.
 - **Budgets** the non-functionals — measurable latency, cost, quality, reliability, and security & compliance targets owned by named containers.
 - **Stress-tests** the design — adversarial pre-mortems before production runs the experiment for you.
-- **Researches** prior art — studies how other EPAM teams solved similar problems and brings those patterns into the current engagement, querying the internal [MCP server](../000-glossary.md#mcp-server)s now open to every employee instead of starting each problem from scratch.
+- **Researches** prior art — studies how other EPAM teams solved similar problems and brings those patterns into the current engagement, querying the internal **MCP servers** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#mcp-server`) now open to every employee instead of starting each problem from scratch.
 
 What this role does *not* own: final ownership of the production code, the sprint backlog, or production sign-off. Those belong downstream in Engineering. On many teams the architect is also the most senior engineer on the project and is hands-on in the code every day — the carve-out is about where final accountability sits, not about staying out of the codebase.
 
@@ -89,14 +89,14 @@ Architecture work recurs across an EPAM delivery project as five activities (det
 
 ### 0.4 — Role in SDLC
 
-Architecture sits **downstream of Design (Module 300) and PROD/BA (Module 200)** and **upstream of Engineering (Module 500)**. It receives the redesigned journey, the agent-ready handoff, and the requirements; it produces the structure, decisions, and budgets the build runs against. The audience contract:
+Architecture sits **downstream of Design and PROD/BA** and **upstream of Engineering**. It receives the redesigned journey, the agent-ready handoff, and the requirements; it produces the structure, decisions, and budgets the build runs against. The audience contract:
 
 | Your role | You send Architecture | You expect back |
 |---|---|---|
-| Design (M300) | Redesigned journey, CONTEXT.md, agent-ready handoff | A C4 pack + integration contracts that honour the experience |
-| PROD/BA (M200) | Requirements, scope, success metrics | NFR budgets traceable to the requirements |
-| Engineering (M500) | What's already built, the repo state | C4 + ADRs + NFR budgets + patterns an AI coding agent can build against |
-| Quality (M600) | "Done" shape for the system | NFR budgets with test approaches that drive the test plan |
+| Design | Redesigned journey, CONTEXT.md, agent-ready handoff | A C4 pack + integration contracts that honour the experience |
+| PROD/BA | Requirements, scope, success metrics | NFR budgets traceable to the requirements |
+| Engineering | What's already built, the repo state | C4 + ADRs + NFR budgets + patterns an AI coding agent can build against |
+| Quality | "Done" shape for the system | NFR budgets with test approaches that drive the test plan |
 
 The most common upstream failure: a solution arrives named in the brief, and Architecture skips the actual job — generating and choosing between options.
 
@@ -114,7 +114,7 @@ At L3 the work restructures around agent-readable artefacts and automation. The 
 
 - **Decisions as constraints.** ADRs carry an Agent-Readable Summary that stops a coding agent reversing the decision; governance becomes rule-file content, not a SharePoint PDF.
 - **The architect ships agents.** Impact-analysis, governance-conformance, handoff, and documentation agents run the role's recurring work — the specialist authors the contracts, not the one-off reports.
-- **The architect co-builds the AI Factory.** Beyond shipping their own role-agents, the architect helps the team stand up the project's [AI Factory](../000-glossary.md#ai-factory) — the shared agentic delivery pipeline the whole team runs against — and owns the technical side of it: which platform capabilities to build, how the role-agents chain, and who provisions and monitors access to them. Seniority and a broad view of the client's architecture and ways of working are usually what put the architect in the best position to see how to stand it up.
+- **The architect co-builds the AI Factory.** Beyond shipping their own role-agents, the architect helps the team stand up the project's **AI Factory** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#ai-factory`) — the shared agentic delivery pipeline the whole team runs against — and owns the technical side of it: which platform capabilities to build, how the role-agents chain, and who provisions and monitors access to them. Seniority and a broad view of the client's architecture and ways of working are usually what put the architect in the best position to see how to stand it up.
 - **An AI-native architecture layer.** When AI ships inside the product, the architect designs the component map, request flow, fallback/degradation, cost and rate-limit architecture, observability, and security — failure-mode design is first-class.
 - **New artefacts the role produces:** the agent-readable Architecture Pack, the four architecture-automation agents, and a native-format Architecture role-agent.
 
@@ -133,13 +133,13 @@ The Wide path teaches you to *recognise and consume* these artefacts. The Deep p
 
 ## 2 — [Materials and Links](400-materials-links.md)
 
-Required materials, internal EPAM knowledge, external references, and the Meridian reference-case task menu live in [400-materials-links.md](400-materials-links.md).
+Required materials, internal EPAM knowledge, external references, and the Meridian reference-case task menu live in **400-ARCH:Materials**, curriculum repo: `./modules/400-arch/400-materials-links.md`).
 
 ---
 
 ## 3 — Practice
 
-> **Practice rule for every kata and the Final Kata in this module:** use a real architecture problem from your current project if you have one; otherwise run on **[Case A — Meridian](../001-reference-cases.md#case-a--omnichannel-commerce-platform-for-a-global-retailer)** (the omnichannel-commerce platform whose carry-forward chain you inherit from the Design module). Stay on one subject across all katas so your artefacts compound; switching mid-series breaks the carry-forward chain.
+> **Practice rule for every kata and the Final Kata in this module:** use a real architecture problem from your current project if you have one; otherwise run on **Reference Cases** — Case A — Meridian (Learn portal or curriculum repo: `./modules/001-reference-cases.md#case-a-omnichannel-commerce-platform-for-a-global-retailer`) (the omnichannel-commerce platform whose carry-forward chain you inherit from the Design module). Stay on one subject across all katas so your artefacts compound; switching mid-series breaks the carry-forward chain.
 
 ### 3.1 — [Wide Katas](400-wide-katas.md)
 
@@ -168,7 +168,7 @@ Three artefacts leave this module: the Wide-series Architecture Pack, the Deep-s
   - **Module 600 (QA)** — consumes the NFR budgets (each with a test approach) to drive the test plan.
   - **Module 800 (Infrastructure & Operations)** — consumes the C4 containers, NFR budgets (availability, reliability, cost), and resilience patterns (Bulkhead, Circuit Breaker) to shape deployment topology, the AI gateway, and operational SLOs.
   - **Module 1111 (Final Assembly)** — the pack is part of the portfolio.
-- **Format:** Markdown + Mermaid — `meridian-arch-pack/` with `00-discovery-context.md`, `00-options.md`, `01-context.mmd`, `02-containers.mmd`, `03-flow-instore-cart.mmd`, `03-deps.mmd`, `03-integrations.md`, `04-adr-001..003.md`, `05-patterns.md`, `06-nfrs.md`, `07-adversarial.md`.
+- **Format:** Markdown + Mermaid — `meridian-arch-pack/` with `00-discovery-context.md`, `00-options.md`, `01-context.mmd`, `02-containers.mmd`, `03-flow-instore-cart.mmd`, `03-deps.mmd`, `03-integrations.md`, `04-adr-001..003.md`, `05-patterns.md`, `06-nfrs.md`, `06-nfrs.yaml`, `07-adversarial.md`.
 
 ### 4.2 — Architecture Automation Agents + AI-Native Pack (Deep)
 

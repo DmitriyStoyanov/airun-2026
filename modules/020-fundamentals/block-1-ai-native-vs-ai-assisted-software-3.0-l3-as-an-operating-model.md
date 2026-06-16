@@ -11,7 +11,7 @@ In 2025, Andrej Karpathy — former Director of AI at Tesla, co-founder of OpenA
 > Source: Andrej Karpathy, "Software Is Changing (Again)", Y Combinator talk, June 2025
 > https://www.youtube.com/watch?v=LCEmiRjPEtQ
 
-The idea is simple: software has gone through three distinct programming paradigms, and we are living through the third one right now.
+The idea is direct: software has gone through three distinct programming paradigms, and we are living through the third one right now.
 
 **Software 1.0** — explicit instructions. A developer writes deterministic code: `if X then Y`. The computer does exactly what it is told. Every behavior is hand-authored. This is the paradigm most engineers were trained in.
 
@@ -19,13 +19,15 @@ The idea is simple: software has gone through three distinct programming paradig
 
 **Software 3.0** — natural language programs. Large language models (LLMs) are programmed with prompts, context, examples, and instructions written in natural language. The "code" is a prompt. The "compiler" is the model. The "runtime" is the context window.
 
+![Three programming paradigms: Software 1.0 explicit instructions, Software 2.0 learned weights, Software 3.0 natural-language programs where the code is a prompt, the compiler is the model, and the runtime is the context window](diagrams/software-3-paradigms.svg)
+
 > *"The hottest new programming language is English."* — Andrej Karpathy
 
-This is not a metaphor. When you write a system prompt that instructs an agent to review pull requests, classify bugs, or generate test cases — you are programming. The artifact you produce is the prompt, the context, the agent configuration. These are software artifacts in the Software 3.0 sense.
+This is not a metaphor. When you write a system prompt that instructs an agent to review pull requests, classify bugs, or generate test cases — you are programming. The artefact you produce is the prompt, the context, the agent configuration. These are software artefacts in the Software 3.0 sense.
 
-Modern coding agents and their harnesses extend this further. A 500-line prompt — or a 5,000-line one — can be turned into a working system by an agent, then modified at every level (design, code, instructions retained for future runs) through additional prompts. The artifacts you accumulate this way — specs, rules, system prompts, knowledge files — start to behave like a codebase that compounds over time.
+Modern coding agents and their harnesses extend this further. A 500-line prompt — or a 5,000-line one — can be turned into a working system by an agent, then modified at every level (design, code, instructions retained for future runs) through additional prompts. The artefacts you accumulate this way — specs, rules, system prompts, knowledge files — start to behave like a codebase that compounds over time.
 
-> 📖 Want to go deeper? Andrej Karpathy on the **LLM Wiki** concept — an agent-maintained markdown knowledge base that grows as you add to it, in contrast with RAG which rediscovers context on every query. A concrete example of prompts and context behaving as compounding software artifacts.
+> 📖 Want to go deeper? Andrej Karpathy on the **LLM Wiki** concept — an agent-maintained markdown knowledge base that grows as you add to it, in contrast with RAG which rediscovers context on every query. A concrete example of prompts and context behaving as compounding software artefacts.
 > https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f
 
 **Why this matters for your team:** Software 3.0 does not replace Software 1.0 or 2.0. All three coexist in modern systems. But Software 3.0 introduces a new layer of programmable behavior — and teams that develop the skills to work in this layer pull ahead of those that do not.
@@ -41,8 +43,8 @@ Here is the distinction:
 | # | | AI-Assisted | AI-Native |
 |---|---|-------------|-----------|
 | 1 | **Unit of work** | Individual task | Team pipeline |
-| 2 | **AI output** | Suggestions, completions | Reviewed, committed artifacts |
-| 3 | **Prompts, skills, specs** | In someone's head or personal notes | Shared, versioned, reusable |
+| 2 | **AI output** | Suggestions, completions | Reviewed, committed artefacts |
+| 3 | **Prompts, skills, specs** | In a shared folder or basic prompt library — not yet versioned or systematically reused | Shared, versioned, reusable |
 | 4 | **Measurement** | "It feels faster" | Defined metrics, tracked per sprint |
 | 5 | **AI knowledge** | Concentrated in 1–2 people | Distributed across all core roles |
 | 6 | **When AI is used** | Ad hoc, when someone thinks of it | Embedded in every SDLC stage |
@@ -51,7 +53,7 @@ Here is the distinction:
 
 *AI-Assisted team:* A senior developer uses Claude Code to generate boilerplate. It saves her 2 hours. Nobody else on the team knows which prompt she used. The next sprint, a different developer writes the same boilerplate from scratch.
 
-*AI-Native team:* The same task is covered by a shared prompt template in the team's repository. Any developer runs it. The output is reviewed against a checklist. The artifact is committed. The time saved is logged. The prompt is improved based on output quality.
+*AI-Native team:* The same task is covered by a shared prompt template in the team's repository. Any developer runs it. The output is reviewed against a checklist. The artefact is committed. The time saved is logged. The prompt is improved based on output quality.
 
 Same tool. Completely different operating model.
 
@@ -68,12 +70,12 @@ An **operating model** defines:
 
 - **Who** does what (roles and responsibilities)
 - **How** work flows from input to output (process)
-- **What** is produced and handed off (artifacts)
+- **What** is produced and handed off (artefacts)
 - **How** performance is measured (metrics)
 
 When we say **L3 is an operating model — not a toolset** — we mean:
 
-> Installing Copilot, Cursor, Claude, or Claude Code on every developer's machine does not make you L3. It makes you a team with tools. L3 is what happens when those tools are embedded in a defined process, producing versioned artifacts, with measured outcomes, across all roles.
+> Installing Copilot, Cursor, Claude, or Claude Code on every developer's machine does not make you L3. It makes you a team with tools. L3 is what happens when those tools are embedded in a defined process, producing versioned artefacts, with measured outcomes, across all roles.
 
 Think of it this way: a hospital does not become a high-performing hospital by buying the best medical equipment. It becomes one by having defined protocols, trained staff across all roles, measurement systems, and continuous improvement loops. The equipment is necessary but not sufficient.
 
@@ -81,9 +83,9 @@ The same logic applies to AI in software delivery.
 
 **L3 in practice looks like this:**
 
-- Every SDLC stage has defined AI touchpoints with expected artifact outputs
+- Every SDLC stage has defined AI touchpoints with expected artefact outputs
 - Prompts, context files, and agent configurations are versioned in the repository
-- AI Champions exist in every core role — not just engineering
+- AI Champions exist in every core role — not only engineering
 - Productivity metrics are tracked and reviewed regularly
 - The system improves itself: outputs feed back into prompt refinement
 
@@ -104,7 +106,7 @@ The three domains:
 
 - **Full Stack Software Engineer (the Foundation)** — end-to-end ownership: Data Model → API → UI. AI amplifies the scope a single engineer can cover, which makes the foundation more important, not less.
 - **Agentic Tooling (going Deep)** — fluency with tools (Cursor, Windsurf, Claude Code, LangChain, LangGraph, CrewAI) and techniques (context engineering, prompt design, memory management, skills, `agents.md`). Surface-level adoption stays at "basic Copilot."
-- **Delivery-as-Code (the Structure)** — structured artifacts that both humans and agents read: workflows (specify → plan → review), rules and commands, layered context (specs, system design plans), supervision architecture with human checkpoints, testing integration.
+- **Delivery-as-Code (the Structure)** — structured artefacts that both humans and agents read: workflows (specify → plan → review), rules and commands, layered context (specs, system design plans), supervision architecture with human checkpoints, testing integration.
 
 The value lives in the **center — AI-Native Workflows for a team**. Any one domain alone produces individual gains. The convergence is what transforms how a team delivers software.
 
@@ -150,9 +152,9 @@ Examples:
 
 ## 📌 Recap & next
 
-**What you covered in Block 1:** the three software paradigms (1.0 → 2.0 → 3.0) and why prompts, specs, and skills are now software artifacts in their own right; the operational difference between AI-Assisted and AI-Native teams; what "L3 as an operating model" means in concrete terms; and the Commodity vs Novel distinction that gates L2 → L3 progression.
+**What you covered in Block 1:** the three software paradigms (1.0 → 2.0 → 3.0) and why prompts, specs, and skills are now software artefacts in their own right; the operational difference between AI-Assisted and AI-Native teams; what "L3 as an operating model" means in concrete terms; and the Commodity vs Novel distinction that gates L2 → L3 progression.
 
-**Next — Block 2:** the AI Factory model, the key SDLC stages where AI creates value, and the rule that ties everything together: **artifacts — not chats or prompts — are the unit of delivery**.
+**Next — Block 2:** the AI Factory model, the key SDLC stages where AI creates value, and the rule that ties everything together: **artefacts — not chats or prompts — are the unit of delivery**.
 
 ---
 

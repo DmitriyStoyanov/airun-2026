@@ -1,0 +1,59 @@
+<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="760" height="320" fill="#f8f9fa" rx="10"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="760" height="46" rx="10" fill="#1a1a2e"/>
+  <rect x="0" y="34" width="760" height="12" fill="#1a1a2e"/>
+  <text x="380" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Three ideas behind every security decision</text>
+  <text x="380" y="63" text-anchor="middle" font-size="10" fill="#555">Mental models first — each one recurs across the blocks of this module.</text>
+
+  <!-- Panel 1 — CIA triad (blue) -->
+  <rect x="20" y="78" width="229" height="34" rx="5" fill="#1d5f8a"/>
+  <text x="134" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">CIA triad</text>
+  <rect x="20" y="116" width="229" height="184" rx="5" fill="#eaf4fb" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="34" y="140" font-size="9.5" fill="#444">Every risk threatens one or</text>
+  <text x="34" y="154" font-size="9.5" fill="#444">more of three things:</text>
+  <text x="34" y="178" font-size="10" font-weight="700" fill="#1d5f8a">▸ Confidentiality</text>
+  <text x="46" y="192" font-size="9" fill="#666">data stays private</text>
+  <text x="34" y="214" font-size="10" font-weight="700" fill="#1d5f8a">▸ Integrity</text>
+  <text x="46" y="228" font-size="9" fill="#666">data stays accurate</text>
+  <text x="34" y="250" font-size="10" font-weight="700" fill="#1d5f8a">▸ Availability</text>
+  <text x="46" y="264" font-size="9" fill="#666">the system keeps running</text>
+  <text x="34" y="290" font-size="9" font-style="italic" fill="#15466b">Ask which one a control protects.</text>
+
+  <!-- Panel 2 — Least privilege (orange) -->
+  <rect x="265" y="78" width="229" height="34" rx="5" fill="#7a4a1e"/>
+  <text x="379" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Least privilege</text>
+  <rect x="265" y="116" width="229" height="184" rx="5" fill="#fdf0e8" stroke="#c9956a" stroke-width="1.5"/>
+  <text x="279" y="140" font-size="9.5" fill="#444">Give a component exactly the</text>
+  <text x="279" y="154" font-size="9.5" fill="#444">access its job needs —</text>
+  <text x="279" y="168" font-size="9.5" font-weight="700" fill="#7a4a1e">nothing more.</text>
+  <line x1="279" y1="186" x2="480" y2="186" stroke="#f0dcc8" stroke-width="1"/>
+  <text x="279" y="210" font-size="9" fill="#666">A reporting service that reads</text>
+  <text x="279" y="224" font-size="9" fill="#666">order history doesn't need</text>
+  <text x="279" y="238" font-size="9" fill="#666">write access to the customer table.</text>
+  <line x1="279" y1="256" x2="480" y2="256" stroke="#f0dcc8" stroke-width="1"/>
+  <text x="279" y="278" font-size="9" font-style="italic" fill="#7a4a1e">Limits how far a compromise</text>
+  <text x="279" y="291" font-size="9" font-style="italic" fill="#7a4a1e">can spread.</text>
+
+  <!-- Panel 3 — Defense in depth (purple) -->
+  <rect x="510" y="78" width="230" height="34" rx="5" fill="#55237d"/>
+  <text x="625" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Defense in depth</text>
+  <rect x="510" y="116" width="230" height="184" rx="5" fill="#ede0f5" stroke="#8b5db8" stroke-width="1.5"/>
+  <text x="524" y="138" font-size="9.5" fill="#444">Never rely on one control.</text>
+  <text x="524" y="152" font-size="9.5" font-weight="700" fill="#55237d">Layer them:</text>
+
+  <rect x="540" y="160" width="170" height="18" rx="3" fill="#fff" stroke="#8b5db8"/>
+  <text x="625" y="172" text-anchor="middle" font-size="9" fill="#55237d">input filter</text>
+  <text x="625" y="190" text-anchor="middle" font-size="9" fill="#8b5db8">▼</text>
+  <rect x="540" y="194" width="170" height="18" rx="3" fill="#fff" stroke="#8b5db8"/>
+  <text x="625" y="206" text-anchor="middle" font-size="9" fill="#55237d">output filter</text>
+  <text x="625" y="224" text-anchor="middle" font-size="9" fill="#8b5db8">▼</text>
+  <rect x="540" y="228" width="170" height="18" rx="3" fill="#fff" stroke="#8b5db8"/>
+  <text x="625" y="240" text-anchor="middle" font-size="9" fill="#55237d">audit log</text>
+  <text x="625" y="258" text-anchor="middle" font-size="9" fill="#8b5db8">▼</text>
+  <rect x="540" y="262" width="170" height="18" rx="3" fill="#fff" stroke="#8b5db8"/>
+  <text x="625" y="274" text-anchor="middle" font-size="9" fill="#55237d">kill switch</text>
+
+  <text x="524" y="296" font-size="9" font-style="italic" fill="#55237d">Each layer assumes the previous failed.</text>
+</svg>

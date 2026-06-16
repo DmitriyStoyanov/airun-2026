@@ -66,7 +66,7 @@ Seven topics: the shared vocabulary first, then the five areas of AI-assisted en
 - **Coding agents** — supervised versus async work, and what skills and MCP connections let an agent do (Block 5).
 - **Talk to your code** — asking your own codebase grounded, source-backed questions safely, and telling a useful answer from a decorative one (Block 6).
 
-A short glossary first, so the blocks below read without surprise. Each term is defined here and in the canonical [glossary](../000-glossary.md), and italicised on first use in the blocks.
+A short glossary first, so the blocks below read without surprise. Each term is defined here and in the canonical **glossary** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md`), and italicised on first use in the blocks.
 
 | Term | One-line meaning |
 |---|---|
@@ -247,7 +247,7 @@ The depth scales with risk. *Provenance proportional to risk* is the discipline:
 | Medium | New API endpoint, refactored function | A note on the context the AI had and what was verified. |
 | High / high blast radius | Authentication, billing, data migration | Full provenance block plus independent review before merge. |
 
-**A failure pattern.** An engineer ships a feature with an async AI agent: clean PR, passing tests, a summary that says "AI assisted with implementation." Two months later a security engineer finds an unsafe pattern in the data layer and needs to know whether it was copied from existing code or introduced by the AI. With no provenance note and no record of the AI's context, the investigation takes a week — a two-paragraph note on the original PR would have answered it in five minutes.
+**A failure pattern.** An engineer ships a feature with an async AI agent: clean PR, passing tests, a summary that says "AI assisted with implementation." Two months later a security engineer finds an unsafe pattern in an input-validation path and needs to know whether it was copied from existing code or introduced by the AI. With no provenance note and no record of the AI's context, the investigation takes a week — a two-paragraph note on the original PR would have answered it in five minutes.
 
 ###### Your part in an AI-assisted change
 
@@ -263,7 +263,7 @@ You do not write the code, but you shape its quality at three points. Each is a 
 
 ##### Block 4 — Simple Modernization with AI
 
-When you ask AI to modernise code, the hard part is not the rewrite — it is confirming the code still does what it did before. AI is fast at rewriting, refactoring, and modernising existing code, and that speed creates a specific risk: it rewrites what it can see and quietly removes what it judges unnecessary, including behaviour the team depends on. Catching that is what independent tests are for.
+When you ask AI to modernise code, the hard part is not the rewrite — it is confirming the code still does what it did before. AI is fast at refactoring and modernising existing code, and that speed creates a specific risk: it rewrites what it can see and quietly removes what it judges unnecessary, including behaviour the team depends on. Catching that is what independent tests are for.
 
 ###### Why independent tests matter
 
@@ -342,7 +342,7 @@ Specificity is what makes a skill reliable. "Analyse this data for problems" is 
 
 ###### MCP: connecting agents to your systems
 
-A skill tells the agent *what to do*; an MCP server gives it *something live to act on*. MCP — the Model Context Protocol — is a standard way to connect an AI tool to a real system, so it reads current data instead of a copy you pasted in. With the right connections an agent can read the actual codebase, query a development database, or pull a ticket straight from the tracker — reading a Jira ticket through a tracker MCP and the relevant code through a codebase MCP to propose a fix grounded in both, no copy-paste, every source current. For your role, MCP is why an async agent's answers can be trusted to reflect today's system rather than last month's snapshot — and, because it grants live access, why the approved-tool and read-only rules from Block 1 matter most exactly here.
+A skill tells the agent *what to do*; an MCP server gives it *something live to act on*. MCP — the Model Context Protocol — is a standard way to connect an AI tool to a real system, so it reads current data instead of a copy you pasted in. With the right connections an agent can read the actual codebase, query a development database, or pull a ticket straight from the tracker. It might read a Jira ticket through a tracker MCP and the relevant code through a codebase MCP, then propose a fix grounded in both — no copy-paste, every source current. For your role, MCP is why an async agent's answers can be trusted to reflect today's system rather than last month's snapshot — and, because it grants live access, why the approved-tool and read-only rules from Block 1 matter most exactly here.
 
 ![What a skill and an MCP server each give a coding agent: a skill packages the procedure to follow (what to do), while MCP connections supply live data from the codebase, development database, and ticket tracker (something to act on), producing a fix grounded in current sources.](diagrams/agent-skills-mcp.svg)
 

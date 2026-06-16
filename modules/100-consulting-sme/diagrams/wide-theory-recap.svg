@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 432" font-family="system-ui,sans-serif" font-size="12">
-  <rect width="820" height="432" fill="#fafafa" rx="8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 484" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="820" height="484" fill="#fafafa" rx="8"/>
   <text x="410" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Consulting/SME Wide Theory — recap</text>
 
   <!-- mental-model strip -->
@@ -55,5 +55,10 @@
   <circle cx="437" cy="380" r="11" fill="#5b9ec9"/><text x="437" y="384" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">12</text>
   <text x="459" y="384" font-size="9" fill="#1d5f8a">A weak brief has tells any role can spot — then push back</text>
 
-  <text x="410" y="422" text-anchor="middle" font-size="10" fill="#888">Wide path, all roles — name the contribution, tell good discovery from bad, work with consultants and SMEs</text>
+  <!-- Row 7 — two-lens (KM11), full width -->
+  <rect x="20" y="410" width="780" height="44" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <circle cx="42" cy="432" r="11" fill="#5b9ec9"/><text x="42" y="436" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">13</text>
+  <text x="62" y="436" font-size="9" fill="#1d5f8a">Two lenses name an opportunity — business (where to play) + technology (reachable now, at what cost); one alone is the shallow brief</text>
+
+  <text x="410" y="474" text-anchor="middle" font-size="10" fill="#888">Wide path, all roles — name the contribution, tell good discovery from bad, work with consultants and SMEs</text>
 </svg>

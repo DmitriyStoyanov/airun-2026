@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="800" height="420" fill="#fafafa" rx="8"/>
+  <text x="400" y="26" text-anchor="middle" font-weight="700" fill="#333" font-size="14">Section recap — the seven load-bearing ideas</text>
+
+  <!-- Mental-model strip -->
+  <rect x="20" y="40" width="760" height="40" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="400" y="65" text-anchor="middle" fill="#55237d" font-size="13" font-weight="600">Mental model: L3 is an operating model — not a toolset</text>
+
+  <!-- Takeaway chips -->
+  <rect x="20" y="96" width="760" height="36" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <circle cx="46" cy="114" r="12" fill="#5b9ec9"/>
+  <text x="46" y="118" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">1</text>
+  <text x="72" y="119" fill="#1d5f8a" font-size="11">L3 is an operating model, not a toolset</text>
+
+  <rect x="20" y="138" width="760" height="36" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <circle cx="46" cy="156" r="12" fill="#5b9ec9"/>
+  <text x="46" y="160" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">2</text>
+  <text x="72" y="161" fill="#1d5f8a" font-size="11">The AI Factory produces artefacts across every key SDLC stage</text>
+
+  <rect x="20" y="180" width="760" height="36" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <circle cx="46" cy="198" r="12" fill="#5b9ec9"/>
+  <text x="46" y="202" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">3</text>
+  <text x="72" y="203" fill="#1d5f8a" font-size="11">Maturity is a profile across 5 dimensions, not a single score</text>
+
+  <rect x="20" y="222" width="760" height="36" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <circle cx="46" cy="240" r="12" fill="#5b9ec9"/>
+  <text x="46" y="244" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">4</text>
+  <text x="72" y="245" fill="#1d5f8a" font-size="11">The team — not the individual — is the primary unit of measurement</text>
+
+  <rect x="20" y="264" width="760" height="36" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <circle cx="46" cy="282" r="12" fill="#5b9ec9"/>
+  <text x="46" y="286" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">5</text>
+  <text x="72" y="287" fill="#1d5f8a" font-size="11">Anti-patterns block maturity transitions at predictable points</text>
+
+  <rect x="20" y="306" width="760" height="36" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <circle cx="46" cy="324" r="12" fill="#5b9ec9"/>
+  <text x="46" y="328" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">6</text>
+  <text x="72" y="329" fill="#1d5f8a" font-size="11">Ten shared terms enable cross-role collaboration</text>
+
+  <rect x="20" y="348" width="760" height="36" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <circle cx="46" cy="366" r="12" fill="#5b9ec9"/>
+  <text x="46" y="370" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">7</text>
+  <text x="72" y="371" fill="#1d5f8a" font-size="11">The AI Factory is a four-pillar framework (Delivery Plan · Environment · People · Trajectory)</text>
+
+  <text x="400" y="406" text-anchor="middle" fill="#888" font-size="10">Block 0 → Block 8 · the load-bearing structure of everything that follows</text>
+</svg>

@@ -4,7 +4,7 @@ series_id: 9.W
 module_id: 900
 title: Final Kata — Project-grounded threat-modeling role-agent
 created: 2026-05-26
-last_reviewed: 2026-06-01
+last_reviewed: 2026-06-15
 status: review
 persona: all-learners
 reference_case: Meridian checkout service (W-1, generic solution menu)
@@ -37,10 +37,10 @@ katas: [9.W.F.1]
 **You'll learn to:** copy a template, work through nine short steps, and end with a working AI assistant you have watched pick the right task, run on a real input, and improve once — the file a teammate drops into their project to threat-model the next AI feature without you in the room.
 
 **In plain words — what you're building.** One text file that turns a solution description into:
-- a [data-flow diagram](../000-glossary.md#data-flow-diagram) (a DFD — a map of how data moves through the system, with **trust boundaries** drawn wherever the level of trust changes: user → app, service → service, service → data store, and — if there's a model — app → model and retrieved content → prompt),
-- a [STRIDE](../000-glossary.md#stride)-per-Element list (a structured walk through six attack categories — Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege — applied to each element of the diagram, not to the diagram as a whole),
-- a Likelihood × Impact [risk register](../000-glossary.md#ai-risk-register) (a table that scores each threat, marks the [lethal trifecta](../000-glossary.md#lethal-trifecta) where the solution has an AI feature, and names the top critical risk), and
-- the start of a reusable [threat model](../000-glossary.md#threat-model) the next teammate can run themselves.
+- a **data-flow diagram** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#data-flow-diagram`) (a DFD — a map of how data moves through the system, with **trust boundaries** drawn wherever the level of trust changes: user → app, service → service, service → data store, and — if there's a model — app → model and retrieved content → prompt),
+- a **STRIDE** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#stride`)-per-Element list (a structured walk through six attack categories — Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege — applied to each element of the diagram, not to the diagram as a whole),
+- a Likelihood × Impact **risk register** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#ai-risk-register`) (a table that scores each threat, marks the **lethal trifecta** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#lethal-trifecta`) where the solution has an AI feature, and names the top critical risk), and
+- the start of a reusable **threat model** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#threat-model`) the next teammate can run themselves.
 
 The file works on **any solution** — a web app, an API, a data pipeline, or an AI feature; the AI-specific pass kicks in only when there's a model in scope. It **drafts** the threat model and **hands the big judgment calls back to a human** (whether to accept a residual risk, who owns the kill-switch, what autonomy tier the system is, which EU AI Act tier applies). It never decides those itself. An assistant that signs off the calls it should escalate is worse than no assistant.
 
@@ -48,9 +48,9 @@ The file works on **any solution** — a web app, an API, a data pipeline, or an
 
 #### Section 0 — Gather these before you start (~5 min)
 
-Pull everything from **one** source — the solution you carried through the Wide katas (your own project, a Reference Case, or a generic archetype from the Wide menu). The worked example below uses the **Meridian checkout service** (W-1, the [Meridian Retail Group](../001-reference-cases.md#case-a--omnichannel-commerce-platform-for-a-global-retailer) web-app + API), so you can copy it line by line. Mixing systems means the agent doesn't generalise to a single context — keep all your inputs from the same source.
+Pull everything from **one** source — the solution you carried through the Wide katas (your own project, a Reference Case, or a generic archetype from the Wide menu). The worked example below uses the **Meridian checkout service** (W-1, the **Reference Cases** — Case A (Learn portal or curriculum repo: `./modules/001-reference-cases.md#case-a--omnichannel-commerce-platform-for-a-global-retailer`) web-app + API), so you can copy it line by line. Mixing systems means the agent doesn't generalise to a single context — keep all your inputs from the same source.
 
-- Your **Wide kata outputs**: `00-dfd.mmd`, `00-assets.md`, `01-threats.md`, `02-risks.xlsx`, `03-mitigation.md`, `04-evidence.md`.
+- Your **Wide kata outputs**: `00-assets.md`, `01-threats.md`, `02-risks.xlsx`, `03-mitigation.md`, `04-evidence.md`.
 - **Specialists only** — your Deep governance-pack outputs too (`00-decomposition.md`, `01-dfd.mmd`, `02-stride.md`, `03-risks.md`, `04-eval-criteria.md`, `05-attack-log.md`, `06-evaluator/`, `07-guardrail-pack.md`, `08-charter.md`).
 - The **§0 Role Context "Human-owned decisions — always" list** — you'll paste these into the guardrails in Step 4.
 
@@ -437,10 +437,10 @@ re-run:           same input -> now draws the service→data-store boundary it h
 Same nine steps, a denser file — add these **inside the fields you already wrote**, not as new sections:
 
 - **Reserved Decisions** — in Step 4, quote the six human-owned decisions from **Human-owned decisions — always** (risk acceptance, kill-switch decisions, autonomy-tier classification, residual-risk sign-off, governance-charter approval, EU AI Act classification) verbatim, inside the guardrails block. The agent surfaces options and a recommendation; the human decides.
-- **V1–V15 enumeration step** — in Step 3 (Goal) and the body process: the agent adds a V1–V15 vector-class pass, naming which classes apply to the feature and which runtime controls (from `07-guardrail-pack.md`) cover each. Cite the canonical catalog and the no-clean-ATLAS note for V15 (`900-deep-theory.md` §3.5 / D3).
+- **V1–V15 enumeration step** — in Step 3 (Goal) and the body process: the agent adds a V1–V15 vector-class pass, naming which classes apply to the feature and which runtime controls (from `07-guardrail-pack.md`) cover each. Cite the canonical catalog and the no-clean-ATLAS note for V15 (**900-SECURITY:Deep:Theory**, curriculum repo: `./modules/900-security/900-deep-theory.md`, §3.5 / D3).
 - **Autonomy-tier branching** — in the body process: the agent reads the feature's tier (assisted / augmented / agentic) and scales rigour — assisted → STRIDE + a V1–V15 subset; augmented → add tool-call and supply-chain vectors; agentic → require ≥1 of {V11, V13, V14} and a chain-of-actions blast-radius estimate.
 - **Eval-of-evals row** — in Step 5, the table (≥4 rows, executed in Step 7 against ≥2 inputs) gains a row where the agent's own output must cover ≥6 distinct vector classes for an agentic feature, or it flags its own coverage as incomplete. The agent red-teams its own thoroughness.
-- **Bundled context pack** (Skills only) — package the [context pack](../000-glossary.md#context-pack) (`07-guardrail-pack.md`) as a bundled `REFERENCE.md` the Skill references on demand, so the agent starts from your real runtime-control inventory. (This is the same `REFERENCE.md` slot that carries the platform/governance matrix — keep both reference docs bundled, never inline as decision rules.)
+- **Bundled context pack** (Skills only) — package the **context pack** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#context-pack`) (`07-guardrail-pack.md`) as a bundled `REFERENCE.md` the Skill references on demand, so the agent starts from your real runtime-control inventory. (This is the same `REFERENCE.md` slot that carries the platform/governance matrix — keep both reference docs bundled, never inline as decision rules.)
 - **Stand-in verdict** (optional) — if you write the `tech-lead-reviewer` overlay (Module 1111's decision-router uses it at gate `feature.verification`), phrase your escalation triggers as the overlay's structured verdict (`decision` / `confidence` / `risk_flags`).
 
 **A Deep eval table, worked — what "fail → pass" looks like.** Fill ≥4 rows (Step 5), run them against two real inputs (Step 7), and move at least one row from fail to pass (Step 8). A test input is either raw material the agent generates from (you then check its output) or a finished file the agent audits — both are valid. The last column is what you record:
@@ -487,7 +487,7 @@ When you bring this Final Kata into Module 1111, adapt it into `../1111-assembly
 - **Role:** Security
 - **Reads:** `runs/<feature-slug>/400-architecture.md`, `runs/<feature-slug>/500-implementation.md`, `runs/<feature-slug>/700-data-design.md`, `runs/<feature-slug>/800-infra.md`
 - **Writes:** `runs/<feature-slug>/900-security-review.md`
-- **Station mode:** one pass, no background teams, no recursive calls, no live writes.
+- **Subagent mode:** one pass, no background teams, no recursive calls, no live writes.
 - **Human gates:** risk acceptance, kill-switch ownership, autonomy-tier classification, residual-risk sign-off, governance-charter approval, and EU AI Act classification.
 - **Fallback-gap instruction:** this Final Kata may produce a threat model. If it cannot produce the subagent security review and release checks from architecture, implementation, data, and infra inputs, record the gap and use `fallback-specs/900-security.md` or `own+overlay`.
 - **Adapter:** follow [`SUBAGENT_ADAPTER.md`](../1111-assembly-line/factory-template/SUBAGENT_ADAPTER.md) and mark the source as `own`, `own+overlay`, or `fallback-after-gap`.

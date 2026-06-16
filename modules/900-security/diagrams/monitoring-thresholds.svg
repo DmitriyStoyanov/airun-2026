@@ -1,5 +1,5 @@
-<svg viewBox="0 0 720 232" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="12">
-  <rect width="720" height="232" fill="#f8f9fa" rx="10"/>
+<svg viewBox="0 0 720 246" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="246" fill="#f8f9fa" rx="10"/>
 
   <!-- Header -->
   <rect x="0" y="0" width="720" height="46" rx="10" fill="#1a1a2e"/>
@@ -29,5 +29,6 @@
   <text x="590" y="182" text-anchor="middle" font-size="10" font-weight="700" fill="#1d5f8a">→ resource exhaustion / DoS</text>
 
   <!-- Footer -->
-  <text x="360" y="220" text-anchor="middle" font-size="9.5" fill="#888">~1 hour to configure. The cost spike is the AI-feature tell for LLMjacking (Sysdig 2024: $46K/day on AWS Bedrock).</text>
+  <text x="360" y="222" text-anchor="middle" font-size="9.5" fill="#888">Each is one dashboard query and one alert rule — no security platform needed.</text>
+  <text x="360" y="236" text-anchor="middle" font-size="9.5" fill="#888">The cost spike is the AI-feature tell for LLMjacking (Sysdig 2024: $46K/day on AWS Bedrock).</text>
 </svg>

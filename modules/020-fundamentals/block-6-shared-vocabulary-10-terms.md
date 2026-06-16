@@ -18,7 +18,7 @@ The ten terms below are the minimum shared vocabulary for this bootcamp. Every r
 
 **Definition:** An agent is a system where an LLM dynamically directs its own processes and tool usage to accomplish a task, maintaining control over how it achieves its goal. Unlike a simple prompt-response interaction, an agent operates in a loop: it plans, acts, observes the result, and decides the next step.
 
-**In plain language:** An agent does not just answer a question — it takes a sequence of actions to complete a task. It can call tools, read files, write code, run tests, and decide what to do next based on what it finds.
+**In plain language:** An agent does not only answer a question — it takes a sequence of actions to complete a task. It can call tools, read files, write code, run tests, and decide what to do next based on what it finds.
 
 **In your project:** A coding agent that reads a GitHub issue, explores the codebase, writes a fix, runs the tests, and opens a PR — that is an agent. A chatbot that answers questions about your documentation — that is not an agent.
 
@@ -35,7 +35,7 @@ The ten terms below are the minimum shared vocabulary for this bootcamp. Every r
 
 ### Two emerging agent interfaces worth knowing:
 
-**🌐 Agentic Browser** An agentic browser gives an AI agent the ability to navigate the web autonomously — clicking, scrolling, filling forms, extracting data, and interacting with web applications — just as a human would. The agent uses the browser as a tool within its action loop.
+**🌐 Agentic Browser** An agentic browser gives an AI agent the ability to navigate the web autonomously — clicking, scrolling, filling forms, extracting data, and interacting with web applications — as a human would. The agent uses the browser as a tool within its action loop.
 
 **In practice:** A research agent uses an agentic browser to visit competitor pricing pages, extract structured data, and compile a comparison report — without a human touching the keyboard. Tools implementing this pattern include Claude's computer use capability and browser-use frameworks.
 
@@ -47,7 +47,7 @@ The ten terms below are the minimum shared vocabulary for this bootcamp. Every r
 
 **In practice:** A developer uses voice mode in Claude to navigate a large codebase hands-free while reviewing code on screen. A BA dictates interview notes post-discovery call and the agent structures them into a draft user story set.
 
-**Why it matters for your team:** Voice mode reduces the friction of context switching — particularly useful during Build and Discovery stages where the cognitive load of switching between tools is high. It is not a replacement for structured prompts and committed artifacts — it is a faster input method for the same artifact-driven workflow.
+**Why it matters for your team:** Voice mode reduces the friction of context switching — particularly useful during Build and Discovery stages where the cognitive load of switching between tools is high. It is not a replacement for structured prompts and committed artefacts — it is a faster input method for the same artefact-driven workflow.
 
 ---
 
@@ -89,7 +89,7 @@ The ten terms below are the minimum shared vocabulary for this bootcamp. Every r
 
 **In your project:** A code generation agent produces a module. An evaluator agent checks it against the team's coding standards, security patterns, and test coverage requirements. If it fails, the generator receives the feedback and tries again. This is the evaluator-optimizer workflow.
 
-**Why it matters:** Without an evaluator, AI output quality depends entirely on human review for every artifact. With an evaluator, routine quality checks are automated — human review focuses on judgment calls, not pattern matching.
+**Why it matters:** Without an evaluator, AI output quality depends entirely on human review for every artefact. With an evaluator, routine quality checks are automated — human review focuses on judgment calls, not pattern matching.
 
 > 📎 Source: Anthropic, *"Building Effective Agents"* — Evaluator-optimizer workflow
 > https://www.anthropic.com/engineering/building-effective-agents
@@ -154,20 +154,20 @@ The ten terms below are the minimum shared vocabulary for this bootcamp. Every r
 
 ---
 
-## Term 8 — Artifact
+## Term 8 — Artefact
 
-**Definition:** An artifact is any AI-assisted output that has been reviewed, approved, and committed to a shared, versioned location — making it a permanent, reusable, and traceable unit of delivery.
+**Definition:** An artefact is any AI-assisted output that has been reviewed, approved, and committed to a shared, versioned location — making it a permanent, reusable, and traceable unit of delivery.
 
-**In plain language:** A chat response is not an artifact. A prompt in your head is not an artifact. An artifact is what remains after the conversation closes — something another team member can find, review, build on, and improve.
+**In plain language:** A chat response is not an artefact. A prompt in your head is not an artefact. An artefact is what remains after the conversation closes — something another team member can find, review, build on, and improve.
 
 **In your project:**
 
-- A user story set generated by Claude, reviewed by a BA, and committed to Confluence → **artifact**
-- A test plan generated by Copilot, reviewed by QA, and committed to the repository → **artifact**
-- A context file (MD) describing the architecture, maintained under source control → **artifact**
-- A refactored module generated by Claude Code and applied directly without review → **not an artifact**
+- A user story set generated by Claude, reviewed by a BA, and committed to Confluence → **artefact**
+- A test plan generated by Copilot, reviewed by QA, and committed to the repository → **artefact**
+- A context file (MD) describing the architecture, maintained under source control → **artefact**
+- A refactored module generated by Claude Code and applied directly without review → **not an artefact**
 
-**Why it is the unit of delivery:** Artifacts are what the AI Factory produces. They are what the next SDLC stage consumes. They are what makes AI gains measurable, transferable, and durable. Without artifacts, AI-Native delivery is indistinguishable from AI-Assisted delivery.
+**Why it is the unit of delivery:** Artefacts are what the AI Factory produces. They are what the next SDLC stage consumes. They are what makes AI gains measurable, transferable, and durable. Without artefacts, AI-Native delivery is indistinguishable from AI-Assisted delivery.
 
 ---
 
@@ -216,7 +216,7 @@ The ten terms below are the minimum shared vocabulary for this bootcamp. Every r
 | 5 | **RAG** | Retrieving external documents at query time to ground model output in real data |
 | 6 | **Orchestration** | Coordinating multiple agents, tools, and data sources to complete a complex task |
 | 7 | **Memory** | Mechanisms for retaining information across interactions beyond one context window |
-| 8 | **Artifact** | A reviewed, committed, versioned AI output — the unit of delivery in the AI Factory |
+| 8 | **Artefact** | A reviewed, committed, versioned AI output — the unit of delivery in the AI Factory |
 | 9 | **Prompt caching** | Marking a stable prefix so reuse is charged at a fraction of input price |
 | 10 | **Token budget** | A declared upper bound on the tokens a workflow is allowed to consume |
 
@@ -224,7 +224,7 @@ The ten terms below are the minimum shared vocabulary for this bootcamp. Every r
 
 ## 📌 Recap & next
 
-**What you covered in Block 6:** the ten shared terms used across every Kata and every Deep track — agent, sub-agent, context window, evaluator, RAG, orchestration, memory, artifact, prompt caching, token budget — plus two emerging interfaces (agentic browser, voice mode) worth tracking. These are the words you will use in cross-role conversations for the rest of the program.
+**What you covered in Block 6:** the ten shared terms used across every Kata and every Deep track — agent, sub-agent, context window, evaluator, RAG, orchestration, memory, artefact, prompt caching, token budget — plus two emerging interfaces (agentic browser, voice mode) worth tracking. These are the words you will use in cross-role conversations for the rest of the program.
 
 **Next — Block 7:** the AI Factory at full scope — four interdependent pillars (Delivery Plan, Environment, People, Team Trajectory) with a 3 × 3 stages-by-actors matrix, six environment primitives, five role profiles, and an eight-week ramp. Block 2's SDLC pipeline view becomes the entry point into a much wider model.
 

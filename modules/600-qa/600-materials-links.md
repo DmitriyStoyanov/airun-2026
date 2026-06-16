@@ -26,14 +26,14 @@
 | Browser execution (AI agent) | Claude Desktop or Cursor + Playwright MCP server | K 6.W.4 |
 | Test-data generation | Faker (open-source); Mockaroo (free tier); the AI chat above | K 6.W.3 |
 | Eval / LLM-as-judge platforms | Promptfoo (open-source); OpenAI Evals; LangSmith; Braintrust; the Claude / OpenAI APIs (via DIAL*) | K 6.D.3, K 6.D.6 |
-| Red-team taxonomy | OWASP LLM Top-10 (the seed attack categories) | K 6.D.4 |
+| Red-team taxonomy | OWASP LLM Top 10 (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#owasp-llm-top-10`) plus Security-provided seed payloads | K 6.D.4 |
 | Role-agent build (Final Kata) | Claude Skills; Claude Code sub-agents; OpenAI Agents SDK | K 6.3 |
 
 \* EPAM-provisioned. DIAL is the multi-model gateway; CodeMie (`codemie-claude`) is the EPAM Claude surface.
 
 ### Internal Knowledge
 
-- The EPAM GenAI policy — the data-class matrix (*"what can I paste where"*) and the test-data handling rules the kata series follows.
+- The [EPAM GenAI policy](https://policy.epam.com/pages/policies/epam-acceptable-use-of-ai) — the data-class matrix (*"what can I paste where"*) and the test-data handling rules the kata series follows.
 - EPAM DIAL and CodeMie access for the engagement — the approved endpoints for the AI-chat and judge steps.
 - Internal QA accelerators and templates — test-plan, defect, and test-report skeletons where the engagement provides them; the EPAM eval-pack reference layout that the Deep series produces.
 
@@ -53,19 +53,19 @@ Organised by theme. Read at least one per cluster relevant to your work; pick de
 
 **Evals for AI features**
 - [Anthropic — test & evaluate](https://platform.claude.com/en/docs/test-and-evaluate/develop-tests); [OpenAI Evals](https://github.com/openai/evals); [Promptfoo](https://www.promptfoo.dev/docs/intro).
-- [LangSmith evaluation](https://docs.smith.langchain.com/evaluation); [Braintrust](https://www.braintrust.dev/docs).
+- [LangSmith evaluation](https://docs.langchain.com/langsmith/evaluation-concepts); [Braintrust](https://www.braintrust.dev/docs).
 
 **Red-teaming, security & bias**
-- [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) — the red-team seed taxonomy used in K 6.D.4.
+- [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) — the external source behind the OWASP LLM Top 10 glossary entry and the red-team seed taxonomy used in K 6.D.4.
 - [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) — risk, bias, and trustworthiness framing.
 - [Anthropic — reducing jailbreaks and prompt injection](https://www.anthropic.com/research) — adversarial-robustness research.
 
 **Drift & production monitoring**
-- [Arize Phoenix](https://docs.arize.com/phoenix) and [Evidently AI](https://docs.evidentlyai.com/) — drift detection and production-eval monitoring patterns.
+- [Arize Phoenix](https://arize.com/docs/phoenix) and [Evidently AI](https://docs.evidentlyai.com/) — drift detection and production-eval monitoring patterns.
 
 ### Reference Cases and task menu
 
-Practice runs against real project material. **First choice is always your own current project.** Otherwise pick **one** of the two standard cases and stay on it across every kata so your artefacts compound (full case detail at [`reference-cases.md`](../001-reference-cases.md)). The Wide series runs on Case A — Meridian's Click & Collect flow; the Deep series tests Meridian's customer-service assistant. Stay on one case across the whole module so the eval pack and the test report describe the same product.
+Practice runs against real project material. **First choice is always your own current project.** Otherwise pick **one** of the two standard cases and stay on it across every kata so your artefacts compound (full case detail in **Reference Cases** — Learn portal or curriculum repo: `./modules/001-reference-cases.md`). The Wide series runs on Case A — Meridian's Click & Collect flow; the Deep series tests Meridian's customer-service assistant. Stay on one case across the whole module so the eval pack and the test report describe the same product.
 
 - **Case A — Omnichannel Commerce Platform (Meridian Retail Group).** *Primary fit for QA.* Unifies 22 country sites, 12 mobile apps, and 1,400 POS systems into one headless commerce platform with shared identity, cart, and loyalty — phased rollout, strict EU/JP/US regulatory layer. Rich functional surfaces (Click & Collect, identity merge, loyalty credit) plus an AI customer-service assistant to evaluate.
 - **Case B — Cloud-to-Cloud Migration (Kepler Insurance).** *Secondary fit.* Move 50 critical apps from AWS/on-prem to Azure — zero downtime on claims (99.95% SLA), SOX-ready audit trail. Strong for regression scope, cutover/rollback criteria, and risk-based test strategy under hard constraints.
@@ -79,7 +79,7 @@ When a kata says *"use a real, recurring task,"* pick from this menu — tasks Q
 - Expand a seed list into a risk-driven test suite for the pickup flow with ≥5 explicit negatives (PSD2 SCA failure, identity-merge collision, SAP timeout, phantom-stock cancellation).
 - Author and calibrate the eval **rubric** for the customer-service assistant (answers order, inventory, store-availability, returns/refund, and loyalty questions across 22 countries), with a known-bad anchor.
 - Build the 30-prompt **golden set** for the assistant — happy / edge / adversarial / multilingual / sensitive — sourced from requirements and past incidents.
-- Red-team the assistant against the OWASP LLM Top-10 and log each attack with verbatim prompt, classification, and required mitigation.
+- Red-team the assistant against the OWASP LLM Top 10 using Security-provided seed payloads, and log each attack with verbatim prompt, classification, and required mitigation.
 - Write the **drift-monitor plan**: daily eval on a golden-set slice, numeric alert and recall thresholds per locale, named owner, and escalation path.
 
 **Case B — Kepler (QA):**

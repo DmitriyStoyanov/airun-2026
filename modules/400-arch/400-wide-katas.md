@@ -4,7 +4,7 @@ series_id: 4.W
 module_id: 400
 title: Wide kata series — take an ambiguous problem to a defensible, stress-tested architecture
 created: 2026-05-30
-last_reviewed: 2026-06-01
+last_reviewed: 2026-06-15
 status: review
 persona: non-role-learner
 reference_case: A
@@ -19,7 +19,7 @@ katas: [4.W.1, 4.W.2, 4.W.3, 4.W.4, 4.W.5, 4.W.6, 4.W.7, 4.W.8]
 
 ### 3.1 — Wide kata series (all learners)
 
-All Wide Katas are set on the **[Meridian Retail Group — Omnichannel Commerce Platform](../001-reference-cases.md#case-a--omnichannel-commerce-platform-for-a-global-retailer)** project. Across these katas you work on the Meridian solution and build out a **Meridian Architecture Pack** — a set of architecture artefacts produced with AI assistance. Each kata stands on its own: start from the Meridian brief and any fallback context provided inside the kata. Case A specifies PSD2 SCA / PCI-DSS Level 1 and local payment methods but names no specific payment processor or email vendor; these katas use **Stripe** and **SendGrid** as concrete illustrative stand-ins — substitute your project's actual providers if you have them.
+All Wide Katas are set on the **Reference Cases** — Case A (Learn portal or curriculum repo: `./modules/001-reference-cases.md#case-a-omnichannel-commerce-platform-for-a-global-retailer`) project. Across these katas you work on the Meridian solution and build out a **Meridian Architecture Pack** — a set of architecture artefacts produced with AI assistance. Each kata stands on its own: start from the Meridian brief and any fallback context provided inside the kata. Case A specifies PSD2 SCA / PCI-DSS Level 1 and local payment methods but names no specific payment processor or email vendor; these katas use **Stripe** and **SendGrid** as concrete illustrative stand-ins — substitute your project's actual providers if you have them.
 
 The tool in every kata is a generic AI assistant (EPAM DIAL, or ChatGPT / Claude / Gemini free tier). The skill being trained is not "use AI"; it is "drive AI through one architectural workflow on a real case — from generating options through to stress-testing the result — and recognise what it gets wrong." You start by framing the problem and generating genuinely different options, choose one with evidence, draw and document it, then run a fresh-session pre-mortem against the design you have built.
 
@@ -27,7 +27,7 @@ The tool in every kata is a generic AI assistant (EPAM DIAL, or ChatGPT / Claude
 *Persona:* non-role-learner. Someone who consumes an architect's materials and wants to drive AI through the architecture workflow, not a specialist architect.
 *Superpower moment:* You took an ambiguous problem, generated real architectural options, chose one with evidence, drew the C4 pack, recorded the decisions as agent-readable constraints, set measurable budgets, and only then tried to break it.
 *Reference case:* Case A — Meridian Retail Group. Use a real architecture problem from your current project if you have one; otherwise stay on Meridian across all eight katas so your artefacts compound.
-*Artefact folder:* `artefacts/400-wide/` — every kata writes here. Each kata after the first declares a `consumes_from:` block; fallback inputs live under [`artefacts/400-wide/_fallbacks/`](artefacts/400-wide/_fallbacks/).
+*Artefact folder (curriculum repo):* `./modules/400-arch/artefacts/400-wide/` — you can find output examples there.
 
 **Pack artefacts:** `meridian-arch-pack/` with `00-discovery-context.md`, `00-options.md`, `01-context.mmd`, `02-containers.mmd`, `03-flow-instore-cart.mmd`, `03-deps.mmd`, `03-integrations.md`, `04-adr-001..003.md`, `05-patterns.md`, `06-nfrs.md`, `07-adversarial.md`.
 
@@ -41,7 +41,7 @@ The tool in every kata is a generic AI assistant (EPAM DIAL, or ChatGPT / Claude
 
 **Tools, cost, and access:**
 - Primary tool: EPAM DIAL, or ChatGPT / Claude / Gemini free tier — any chat AI.
-- Input: the Meridian brief from [reference-cases.md](../001-reference-cases.md#case-a--omnichannel-commerce-platform-for-a-global-retailer).
+- Input: the Meridian brief from **Reference Cases** — Case A (Learn portal or curriculum repo: `./modules/001-reference-cases.md#case-a-omnichannel-commerce-platform-for-a-global-retailer`).
 - No diagramming tool needed.
 
 **Challenge.**
@@ -77,9 +77,9 @@ The Meridian brief. Read it once end-to-end before opening the AI. Note the stak
 A one-page `00-discovery-context.md` that any downstream kata — or AI tool — can read in 60 seconds to know what kind of system Meridian is, what it must coexist with, and what could quietly go wrong.
 
 **Links**
-- [Wide Theory Topic 1 — Discovery (four-layer context)](400-wide-theory.md)
-- [Deep Theory §4.7.1 — Discovery & Context Mining](400-deep-theory.md)
-- [Meridian Retail Group brief](../001-reference-cases.md#case-a--omnichannel-commerce-platform-for-a-global-retailer)
+- Wide Theory Block 1 — Discovery (four-layer context) (**400-ARCH:Wide:Theory**, curriculum repo: `./modules/400-arch/400-wide-theory.md`)
+- Deep Theory §4.7.1 — Discovery & Context Mining (**400-ARCH:Deep:Theory**, curriculum repo: `./modules/400-arch/400-deep-theory.md`)
+- **Reference Cases** — Case A
 
 ---
 
@@ -132,8 +132,8 @@ dependency_fallback: artefacts/400-wide/_fallbacks/4.W.1.sample.md
 `00-options.md`: three real architectural options on one Meridian decision, each with its trade-off named. This is the input the trade-off scoring in K 4.W.5 chooses from — and the reason the C4 you draw next represents a *chosen* direction, not the first thing the AI suggested.
 
 **Links**
-- [Wide Theory Topic 2 — Solution Structure](400-wide-theory.md)
-- [Deep Theory §4.6.2 — Validation during Delivery (trade-off analysis)](400-deep-theory.md)
+- Wide Theory Block 2 — Solution Structure (**400-ARCH:Wide:Theory**, curriculum repo: `./modules/400-arch/400-wide-theory.md`)
+- Deep Theory §4.6.2 — Validation during Delivery (trade-off analysis) (**400-ARCH:Deep:Theory**, curriculum repo: `./modules/400-arch/400-deep-theory.md`)
 
 ---
 
@@ -190,17 +190,17 @@ Two rendered Mermaid C4 diagrams: `01-context.mmd` (L1) and `02-containers.mmd` 
 `01-context.mmd` + `02-containers.mmd`, both rendering without errors and passing the C4 notation checklist. Tomás could put either on a slide tomorrow.
 
 **Links**
-- [Wide Theory Topic 2 — Solution Structure (System Diagrams)](400-wide-theory.md)
+- Wide Theory Block 2 — Solution Structure (System Diagrams) (**400-ARCH:Wide:Theory**, curriculum repo: `./modules/400-arch/400-wide-theory.md`)
 - [Mermaid C4 Syntax](https://mermaid.js.org/syntax/c4.html)
 - [c4model.com](https://c4model.com/)
 
 ---
 
-##### Kata K 4.W.4 — Generate Dependency Graph, Sequence Flow, and Integration Contract for the In-Store/Online Cart Bridge
+##### Kata K 4.W.4 — Map the In-Store Cart-Bridge: Sequence, Dependencies, Contract
 
 **Time:** ~15 min | **Difficulty:** Beginner–Intermediate
 **Audience:** All learners
-**Micro-skill:** Drive an AI to produce a runtime sequence diagram, a static dependency graph, and one integration contract for Meridian's signature cross-channel moment — a Store Associate looking up a customer's online cart at the POS.
+**Micro-skill:** Drive an AI to produce a runtime sequence diagram, a static dependency graph, and one integration-contract skeleton for Meridian's signature cross-channel moment — a Store Associate looking up a customer's online cart at the POS.
 
 **Tools, cost, and access:**
 - Primary tool: EPAM DIAL, or any chat AI (ChatGPT / Claude / Gemini) + [mermaid.live](https://mermaid.live).
@@ -209,7 +209,7 @@ Two rendered Mermaid C4 diagrams: `01-context.mmd` (L1) and `02-containers.mmd` 
 
 **Challenge.**
 
-One of Meridian's most painful current-state moments: a customer adds 4 items to their online cart at home, walks into a store an hour later, asks an associate to ring them up. Today, the associate retypes the email into the POS and rebuilds the cart by hand. In Phase 1, the platform must bridge this. You will produce a sequence diagram showing the runtime flow at the POS, a dependency graph showing which containers depend on which, and one integration contract for the boundary that matters most. AI tools can generate all three — they consistently get one stage and one contract detail wrong.
+One of Meridian's most painful current-state moments: a customer adds 4 items to their online cart at home, walks into a store an hour later, asks an associate to ring them up. Today, the associate retypes the email into the POS and rebuilds the cart by hand. In Phase 1, the platform must bridge this. You will produce a sequence diagram showing the runtime flow at the POS, a dependency graph showing which containers depend on which, and one integration-contract skeleton for the boundary that matters most. AI tools can generate all three — they consistently get one stage and one contract detail wrong.
 
 **Input.**
 
@@ -223,7 +223,7 @@ dependency_fallback: artefacts/400-wide/_fallbacks/4.W.3.sample.md
 
 **Goal.**
 
-`03-flow-instore-cart.mmd` (sequence diagram) + `03-deps.mmd` (dependency graph) + `03-integrations.md` (one integration contract). The sequence diagram annotates each step with p95 latency. The dependency graph names which containers POS Client depends on transitively. The contract specifies one critical integration end to end.
+`03-flow-instore-cart.mmd` (sequence diagram) + `03-deps.mmd` (dependency graph) + `03-integrations.md` (one integration contract). The sequence diagram annotates each step with p95 latency. The dependency graph names which containers POS Client depends on transitively. The contract pins the one critical integration as a skeleton — resource, verb, auth, and the cache-miss error.
 
 **Superpower moment.** You showed exactly what happens, step by step, when a store associate rings up someone's online cart — and where it would get slow.
 
@@ -233,7 +233,7 @@ dependency_fallback: artefacts/400-wide/_fallbacks/4.W.3.sample.md
 2. Render. Verify: (1) loyalty-QR lookup → Identity Service; (2) cart pull → Cart Service; (3) per-line-item availability check → Inventory Cache (not SAP directly — SAP is the source-of-truth that hydrates the cache async via Kafka).
 3. Add an `alt` block for the failure path: cache miss on one SKU → query SAP ECC inline (slow, +400ms). Annotate. Total it up.
 4. Now prompt: "Generate a Mermaid dependency graph (graph TD) showing which containers the POS Client depends on transitively for this operation. Include synchronous dependencies (solid arrows) and async dependencies (dashed arrows for Kafka)." Save as `03-deps.mmd`.
-5. Specify the contract for the single most critical integration in this flow — the POS Client → Apollo Gateway cart-lookup call. Prompt: "Write the integration contract for this call: API style (REST/GraphQL/gRPC), auth method, request and response payload shape, and the error-code mapping for at least three failure cases (unknown loyalty ID, cart not found, inventory-cache miss)." Save as `03-integrations.md`. Force a named resource, verb, auth header, and an explicit error-code-to-user-state mapping — reject "returns an error."
+5. Specify a contract *skeleton* for the single most critical integration in this flow — the POS Client → Apollo Gateway cart-lookup call. Prompt: "Write a contract skeleton for this call: API style (REST/GraphQL/gRPC), auth method, request/response payload shape, and the error-code-to-user-state mapping for the inventory-cache-miss case." Save as `03-integrations.md`. Force a named resource, verb, auth header, and the one explicit error-state mapping — reject "returns an error." (One failure case is enough to fix the shape here; add the rest when you specialise.)
 6. Sum the latency on the happy path. Compare against your PSD2 SCA latency budget (or use 1500ms as a working target for in-store cart hydration). Note the worst stage — almost always the SAP inline fallback. Write one sentence at the bottom of `03-flow-instore-cart.mmd`: "Bottleneck: SAP ECC inline lookup at ~400ms p95 dominates when the inventory cache misses. Primary mitigation lever: cache warm-up on Kafka stock events; secondary: degrade to 'stock unknown — confirm with floor staff' on cache miss."
 
 **Tips: failure modes I've actually seen.**
@@ -246,11 +246,11 @@ dependency_fallback: artefacts/400-wide/_fallbacks/4.W.3.sample.md
 
 **Outcome.**
 
-Three artefacts. The sequence shows what happens at runtime when a store associate scans a QR code; the dependency graph shows the static reach of the POS Client; the contract pins one integration so an engineer can build it unambiguously. Together they answer three questions architects get asked: "what is the latency budget?", "what blast radius does this container have?", and "what exactly do I call?"
+Three artefacts. The sequence shows what happens at runtime when a store associate scans a QR code; the dependency graph shows the static reach of the POS Client; the contract skeleton pins the one integration's shape so an engineer knows exactly what to call. Together they answer three questions architects get asked: "what is the latency budget?", "what blast radius does this container have?", and "what exactly do I call?"
 
 **Links**
-- [Wide Theory Topic 2 — Solution Structure (System Diagrams)](400-wide-theory.md)
-- [Deep Theory §4.6.1 — Agent Contracts (Handoff & Support)](400-deep-theory.md)
+- Wide Theory Block 2 — Solution Structure (System Diagrams) (**400-ARCH:Wide:Theory**, curriculum repo: `./modules/400-arch/400-wide-theory.md`)
+- Deep Theory §4.6.1 — Agent Contracts (Handoff & Support) (**400-ARCH:Deep:Theory**, curriculum repo: `./modules/400-arch/400-deep-theory.md`)
 - [Mermaid Sequence Diagram docs](https://mermaid.js.org/syntax/sequenceDiagram.html)
 
 ---
@@ -337,7 +337,7 @@ We will [specific, actionable statement].
 A defensible choice and three ADRs that will survive their first encounter with a fresh AI session. Each Agent-Readable Summary, pasted into an unrelated AI chat, would prevent the most likely accidental reversal of the decision.
 
 **Links**
-- [Wide Theory Topic 3 — Decisions / Architecture Decision Records](400-wide-theory.md)
+- Wide Theory Block 3 — Decisions / Architecture Decision Records (**400-ARCH:Wide:Theory**, curriculum repo: `./modules/400-arch/400-wide-theory.md`)
 - [Michael Nygard — Documenting Architecture Decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions)
 - [adr.github.io — MADR template](https://adr.github.io/)
 
@@ -405,8 +405,8 @@ dependency_fallback: artefacts/400-wide/_fallbacks/4.W.5.sample.md
 `05-patterns.md`: a placed pattern catalog. Any squad lead onboarding to Meridian can read it in 3 minutes and know which patterns the architecture relies on and where to find them.
 
 **Links**
-- [Wide Theory Topic 3 — Decisions (Design Patterns)](400-wide-theory.md)
-- [Deep Theory §4.7.9 — Design Patterns in AI-Native Systems](400-deep-theory.md)
+- Wide Theory Block 3 — Decisions (Design Patterns) (**400-ARCH:Wide:Theory**, curriculum repo: `./modules/400-arch/400-wide-theory.md`)
+- Deep Theory §4.7.9 — Design Patterns in AI-Native Systems (**400-ARCH:Deep:Theory**, curriculum repo: `./modules/400-arch/400-deep-theory.md`)
 
 ---
 
@@ -437,14 +437,14 @@ dependency_fallback: artefacts/400-wide/_fallbacks/4.W.3.sample.md
 
 **Goal.**
 
-`06-nfrs.md` — a table of 7 NFR budgets covering latency, cost, quality, reliability, and security & compliance, with values grounded in Meridian specifics.
+`06-nfrs.md` — a table of 7 NFR budgets covering latency, cost, quality, reliability, and security & compliance, with values grounded in Meridian specifics — plus `06-nfrs.yaml`, the same budgets as a machine-checkable file a CI fitness function can read.
 
 **Superpower moment.** You replaced "it should be fast and reliable" with numbers anyone on the team can test against.
 
 **Steps.**
 
 1. Paste your arch pack + the Meridian constraints and pain points into AI. Prompt: "Produce 7 NFR budgets for Meridian Phase 1 covering five families: latency, cost, quality, reliability, and security & compliance. Each must have: (a) a concrete number or a binary gate — not a band, not 'TBD'; (b) the container(s) responsible (from `02-containers.mmd`); (c) a test approach that can run in CI; (d) one quote from the Meridian brief that justifies the number."
-2. Review the AI output for cargo-culted numbers. The two most common: latency target of `< 100ms` for EU checkout (impossible — PSD2 SCA round-trip alone is 500–1500ms), and `99.999% availability` (five-nines is a $10M/year commitment Meridian has not budgeted for). Use the reference ranges in Wide Theory Topic 4.
+2. Review the AI output for cargo-culted numbers. The two most common: latency target of `< 100ms` for EU checkout (impossible — PSD2 SCA round-trip alone is 500–1500ms), and `99.999% availability` (five-nines is a $10M/year commitment Meridian has not budgeted for). Use the reference ranges in Wide Theory Block 4.
 3. Write the table:
 
 ```markdown
@@ -460,6 +460,7 @@ dependency_fallback: artefacts/400-wide/_fallbacks/4.W.3.sample.md
 ```
 
 4. For each row, name an anti-pattern that would silently violate it. Example for NFR #3: "anti-pattern: hydrating the inventory cache lazily on first request — guarantees phantom stock during peak."
+5. Export the table to `06-nfrs.yaml` — one list item per NFR with `id`, `family`, `containers`, `target`, `test_approach`, and `justification` keys. Prompt: "Convert this NFR table to YAML, one list item per row, with keys id, family, containers, target, test_approach, justification." This is the machine-readable form a CI fitness function reads to fail a build when a budget is breached (Deep Theory §4.7.4 — NFR Encoding and Fitness Functions).
 
 **Tips: failure modes I've actually seen.**
 
@@ -472,12 +473,12 @@ dependency_fallback: artefacts/400-wide/_fallbacks/4.W.3.sample.md
 
 **Outcome.**
 
-`06-nfrs.md`: a budget table any Meridian engineer can read and immediately know the targets their work must meet, who owns each, and how breach is detected. This is the input to the Deep K 4.D.1 impact-analysis agent.
+`06-nfrs.md` (human-readable) and `06-nfrs.yaml` (machine-checkable): a budget any Meridian engineer can read and immediately know the targets their work must meet, who owns each, and how breach is detected — and that a fitness function can enforce in CI. These are the input to the Deep K 4.D.1 impact-analysis agent.
 
 **Links**
-- [Wide Theory Topic 4 — Non-Functional Requirements / NFR Budgets](400-wide-theory.md)
-- [Deep Theory §4.7.4 — NFR Encoding and Fitness Functions](400-deep-theory.md)
-- [Meridian constraints + pain points](../001-reference-cases.md#case-a--omnichannel-commerce-platform-for-a-global-retailer)
+- Wide Theory Block 4 — Non-Functional Requirements / NFR Budgets (**400-ARCH:Wide:Theory**, curriculum repo: `./modules/400-arch/400-wide-theory.md`)
+- Deep Theory §4.7.4 — NFR Encoding and Fitness Functions (**400-ARCH:Deep:Theory**, curriculum repo: `./modules/400-arch/400-deep-theory.md`)
+- **Reference Cases** — Case A (Learn portal or curriculum repo: `./modules/001-reference-cases.md#case-a-omnichannel-commerce-platform-for-a-global-retailer`)
 
 ---
 
@@ -530,7 +531,7 @@ dependency_fallback: artefacts/400-wide/_fallbacks/4.W.7.sample.md
 `07-adversarial.md`: a pre-mortem that found the design's weak points before production did, with each one patched or explicitly owned. The superpower across this whole series: you took an ambiguous problem, generated real options, chose one with evidence, drew and documented it, and only then tried to break it — the order architecture is actually done under uncertainty, not after everything is already decided.
 
 **Links**
-- [Wide Theory Anti-Patterns](400-wide-theory.md)
-- [Deep Theory §4.6.2 — Validation during Delivery](400-deep-theory.md)
+- Wide Theory Anti-Patterns (**400-ARCH:Wide:Theory**, curriculum repo: `./modules/400-arch/400-wide-theory.md`)
+- Deep Theory §4.6.2 — Validation during Delivery (**400-ARCH:Deep:Theory**, curriculum repo: `./modules/400-arch/400-deep-theory.md`)
 
 ---

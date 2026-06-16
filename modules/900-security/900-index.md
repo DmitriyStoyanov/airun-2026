@@ -3,7 +3,7 @@ type: role-module
 module_id: 900
 title: Security
 created: 2026-05-29
-last_reviewed: 2026-06-11
+last_reviewed: 2026-06-15
 status: review
 role_focus: [security-engineer, security-champion, tech-lead]
 audience_wide: all
@@ -33,7 +33,7 @@ tags: [security, threat-modeling, STRIDE, risk-register, secure-design-review, e
 
 *(Per-role times are firm; the program-wide ~40h total is under recomputation.)*
 
-Security decisions are made in every sprint, by every role, on every solution — not only the ones with AI in them. Which data crosses which boundary. Which service can call which API. Whether a control actually closes the gap or only describes closing it. This module gives you the vocabulary and the practice chain to make those decisions deliberately on any solution your team builds — from telling an AI-specific threat from a classical one and running the [OWASP LLM Top 10](../000-glossary.md#owasp-llm-top-10) checklist, through a scored risk register, a mitigation design, and the evidence pack an auditor reads two minutes before deciding whether to issue a finding. The superpower you walk away with: *"I built a risk-based plan, mitigated one critical risk end-to-end, and specified the assistant that does the first half of this work for the next solution."* AI features carry an extra threat class on top of this baseline; the Deep track covers it — naming the threat class itself (D1) and building the specialist governance pack.
+Security decisions are made in every sprint, by every role, on every solution — not only the ones with AI in them. Which data crosses which boundary. Which service can call which API. Whether a control actually closes the gap or only describes closing it. This module gives you the vocabulary and the practice chain to make those decisions deliberately on any solution your team builds — from telling an AI-specific threat from a classical one and running the **OWASP LLM Top 10** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#owasp-llm-top-10`) checklist, through a scored risk register, a mitigation design, and the evidence pack an auditor reads two minutes before deciding whether to issue a finding. The superpower you walk away with: *"I built a risk-based plan, mitigated one critical risk end-to-end, and specified the assistant that does the first half of this work for the next solution."* AI features carry an extra threat class on top of this baseline; the Deep track covers it — naming the threat class itself (D1) and building the specialist governance pack.
 
 **Objectives**
 - **Learn to do:** Build and deliver a complete threat model → risk register → mitigation → evidence pack for any solution or feature your team ships.
@@ -42,7 +42,7 @@ Security decisions are made in every sprint, by every role, on every solution �
 - **Outcome:** Five chained artifacts (`00-assets.md` through `04-evidence.md`) plus a project-grounded threat-modeling role-agent (a Claude Skill or sub-agent under `.claude/`). Deep adds a production-grade AI-security / governance pack (`00-decomposition.md` → `08-charter.md`) and an agentic vulnerability-analysis report.
 - **Tested by:** The K 9.W.1 → K 9.W.5 chain and the Final Kata (K 9.3); Deep is tested by the K 9.D.1 → K 9.D.7 governance + vuln-analysis pack.
 
-No security background is required for the Wide path. The Wide katas run on a solution you pick — your own project, a [Reference Case](../001-reference-cases.md), or one of the generic solution archetypes in the Wide menu — so nobody stalls on choosing a system.
+No security background is required for the Wide path. The Wide katas run on a solution you pick — your own project, a **Reference Cases** (Learn portal or curriculum repo: `./modules/001-reference-cases.md`), or one of the generic solution archetypes in the Wide menu — so nobody stalls on choosing a system.
 
 ---
 
@@ -114,7 +114,7 @@ As the work becomes more automated, it is restructured around agents and policy-
 
 ## Theory contents
 
-### Wide Theory — for all roles (`900-wide-theory.md`)
+### [Wide Theory](900-wide-theory.md) — for all roles
 
 | Section | Learning Outcome | What it covers |
 |---|---|---|
@@ -126,7 +126,7 @@ As the work becomes more automated, it is restructured around agents and policy-
 | **Block 6 — Governance & Compliance** | Classify a feature against EU AI Act tiers; name an approved-gateway control for data-leakage risk | Data-leakage and usage policy; approved-gateway routing for model calls; license scanning; EU AI Act four tiers |
 | **Block 7 — Security Operations** | State the three requirements for a production-ready kill switch; walk the four-step incident loop and map it to the NIST CSF 2.0 Respond/Recover functions | Kill-switch design for any irreversible-action component; the operational incident loop; NIST SP 800-61 Rev.3 (organized around the CSF 2.0 functions); monitoring thresholds |
 
-### Deep Theory — for specialists (`900-deep-theory.md`)
+### [Deep Theory](900-deep-theory.md) — for specialists
 
 | Section | Learning Outcome | What it covers |
 |---|---|---|
@@ -143,7 +143,7 @@ As the work becomes more automated, it is restructured around agents and policy-
 
 ---
 
-## Wide katas overview (`900-wide-katas.md`)
+## [Wide katas overview](900-wide-katas.md)
 
 All five katas run on one solution chosen at K 9.W.1 — your own project, a Reference Case, or a generic solution archetype from the Wide menu — carried through all five without switching.
 
@@ -163,9 +163,9 @@ All five katas run on one solution chosen at K 9.W.1 — your own project, a Ref
 
 ---
 
-## Deep katas overview (`900-deep-katas.md`)
+## [Deep katas overview](900-deep-katas.md)
 
-All seven katas use the StarAssist v2 running case (L3 agentic JIRA assistant with People Central write access) — commit to one system before K 9.D.1 and carry it through all seven without switching. (The five published AI reference archetypes in `900-materials-links.md` are alternates if StarAssist doesn't fit your project.)
+All seven katas use the StarAssist v2 running case (L3 agentic JIRA assistant with People Central write access) — commit to one system before K 9.D.1 and carry it through all seven without switching. (The five published AI reference archetypes in the module Materials (**900-SECURITY:Materials**, curriculum repo: `./modules/900-security/900-materials-links.md`) are alternates if StarAssist doesn't fit your project.)
 
 *Specialist outcome:* a complete AI-security pack — use-case decomposition, AI-feature threat model, eval rubric + guardrail context pack, AI governance charter, and an agentic vulnerability-analysis report — production-grade enough to gate a Tier 3 AI system.
 
@@ -193,13 +193,13 @@ AI drafts in this module. Humans decide:
 - **Governance charter approval** — a charter signed only by Security is incomplete. The requesting-side owner must also sign, accepting the autonomy tier and residual risks.
 - **EU AI Act classification** — every production AI system must be classified against Article 6 / Annex III with documented reasoning. This is a legal determination that AI can assist but cannot make.
 
-See `900-deep-theory.md` — Autonomous Security Agents (D8) and AI Governance Building Blocks (D9) — for the full accountability discussion.
+See the Deep Theory (**900-SECURITY:Deep:Theory**, curriculum repo: `./modules/900-security/900-deep-theory.md`) — Autonomous Security Agents (D8) and AI Governance Building Blocks (D9) — for the full accountability discussion.
 
 ---
 
 ## 4 — Carry-Forward
 
-This module **consumes from** the Product Management & BA, Engineering, and Infrastructure & Operations modules, and **carries forward to** the Delivery & Project Management and Assembly Line modules. The full per-artefact edges, fallbacks, and the Deep governance-pack chain live in `900-materials-links.md` (Carry-Forward Catalog).
+This module **consumes from** the Product Management & BA, Engineering, and Infrastructure & Operations modules, and **carries forward to** the Delivery & Project Management and Assembly Line modules. The full per-artefact edges, fallbacks, and the Deep governance-pack chain live in the module Materials (**900-SECURITY:Materials**, curriculum repo: `./modules/900-security/900-materials-links.md`), Carry-Forward Catalog.
 
 ### 4.1 — Evidence pack and governance pack
 

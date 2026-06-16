@@ -3,7 +3,7 @@ type: role-module
 module_id: 700
 title: Data
 created: 2026-05-26
-last_reviewed: 2026-06-08
+last_reviewed: 2026-06-15
 status: review
 role_focus: [data-engineer, analytics-engineer, ml-engineer, data-scientist]
 audience_wide: all
@@ -194,7 +194,7 @@ Three artefacts leave this module for consumption downstream.
 ### 4.3 — Data Role-Agent Spec
 
 - **Artefact name:** Data Role-Agent Spec.
-- **Source:** Final Kata K 7.3 (all learners; specialists add the depth sections covering the full data-product harness).
+- **Source:** Final Kata K 7.3 (all learners; specialists add the depth sections covering the full data-product pack).
 - **Consuming stage(s):** **the downstream role modules** load the Data role-agent when no data specialist is on the team — read in place for data context, not transformed. **Final Assembly Line** lists it in the agent roster a joining teammate reads.
 - **Format:** a runnable Claude Skill or sub-agent under `.claude/`, with the human-owned decisions (business-rule interpretation, data classification, source-of-truth designation, retention) inline as guardrails.
 - **Engine guide target:** `.ai-run/guides/data/database-patterns.md`, under header `## Data contracts + lineage rules (from Module 700 — Data)`. This is the authoritative chain mapping; the spec's `<!-- chain:rules:start guide=… topic=… -->` delimiter attributes mirror it, and on any disagreement this line wins.

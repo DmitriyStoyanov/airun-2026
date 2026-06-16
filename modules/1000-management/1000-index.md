@@ -102,7 +102,7 @@ DM/PM sits beside every phase rather than inside one. The DM/PM does not own imp
 | [800 Infra](../800-infra-oper/) | Infra requirements + gateway logs (the AI-costs source) |
 | [900 Security](../900-security/) | Security evidence pack (`04-evidence.md`) |
 
-Hands off downstream to the client and to [Module 1111](../1111-assembly-line/) station 10 (the role-agent the assembly line plugs in).
+Hands off downstream to the client and to [Module 1111](../1111-assembly-line/) subagent 10 (the role-agent the assembly line plugs in).
 
 ### 0.5 — How the role changed with AI (general)
 
@@ -154,7 +154,7 @@ Seven katas, each ~30 min, that chain into the **90-day adoption plan**: maturit
 
 ### 3.3 — [Final Kata](1000-final-kata.md) — K 10.3 (~60 min)
 
-Specify the **Delivery PM agent** — a runnable Claude Skill or Claude Code sub-agent that takes upstream carry-forwards (Modules 100–900) plus the learner's proposal pack and produces a weekly delivery-health + AI-adoption status memo with go-to-green actions. The artefact Module 1111 station 10 plugs in.
+Specify the **Delivery PM agent** — a runnable Claude Skill or Claude Code sub-agent that takes upstream carry-forwards (Modules 100–900) plus the learner's proposal pack and produces a weekly delivery-health + AI-adoption status memo with go-to-green actions. The artefact Module 1111 subagent 10 plugs in.
 
 ---
 
@@ -167,7 +167,7 @@ After completing this module you'll hold the artefacts below — the ones the as
   - **90-day Adoption Plan** (Deep path) — `06-90day-plan.md` with its `00-baseline.md` → `05-champions.md` chain (maturity baseline · operating model · asset governance · quality & risk gates · telemetry · Champion network), in `artefacts/1000-deep/`. The artefact a delivery lead uses to move a team up the L1–L3 ladder.
   - **Final Kata:** Delivery PM agent spec — a runnable Claude Skill at `.claude/skills/delivery-pm-status/SKILL.md` or a Claude Code sub-agent at `.claude/agents/delivery-pm.md`.
 - **Source:** the **Proposal Pack** is assembled by the Wide kata series (K 10.W.1–8, reconciled in K 10.W.8); the **90-day Adoption Plan** by the Deep kata series (K 10.D.1–7, assembled in K 10.D.7); the **Delivery PM agent spec** in the Final Kata (K 10.3).
-- **Consuming stage(s):** [Module 1111 — Assembly Line](../1111-assembly-line/) station 10. The agent reads the upstream artefacts and produces the weekly delivery-health + AI-adoption memo; the proposal pack is the contract frame.
+- **Consuming stage(s):** [Module 1111 — Assembly Line](../1111-assembly-line/) subagent 10. The agent reads the upstream artefacts and produces the weekly delivery-health + AI-adoption memo; the proposal pack is the contract frame.
 - **Format:** Version-controlled directory with Markdown proposal pack, `.xlsx` staffing and estimate, and the agent/skill spec. One reference case (or one real opportunity / team) across every kata so the chain holds.
 - **Engine guide target:** none ships — delivery/PR rules integrate via the `mr-creator` skill + project-local configuration (a documented gap, not a failure). The Final-Kata spec's `<!-- chain:rules:start guide="project-local" topic="Delivery + PR rules" -->` delimiter keeps the engine-consumable pattern consistent; until a dedicated guide ships, Module 1111 copies the rule sections by hand and records the one-line gap. This line is the authoritative chain mapping; the spec's delimiter attributes mirror it, and on any disagreement this line wins.
 

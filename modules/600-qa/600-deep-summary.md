@@ -4,15 +4,15 @@ module: 600-qa
 track: deep
 prerequisites: [10, 20, 100, 200, 300, 400, 500]
 time_minutes: 180
-last_reviewed: 2026-06-15
+last_reviewed: 2026-06-16
 ---
 
 # Module 600 — Quality (Deep track summary)
 
 ## What this Deep track is about
 
-At L2, an AI-assistant QA runs a one-off eval — a handful of inputs, a hand-written prompt,
-a quick read — to convince herself a feature works. At L3 the eval stops being a one-off and
+At L2, you run a one-off eval — a handful of inputs, a hand-written prompt,
+a quick read — to convince yourself a feature works. At L3 the eval stops being a one-off and
 becomes **infrastructure**: the rubric is versioned with the prompt that produced it, the
 golden set grows on a documented cadence as production complaints arrive, the LLM-as-judge is
 calibrated against a human anchor on a schedule, and the release recommendation is a structured
@@ -48,19 +48,19 @@ The carry-forward artefact is a runnable **eval pack** — six files versioned t
 
 | Term | One-line meaning |
 |---|---|
-| Eval pack | Six files versioned together: [rubric](../000-glossary.md#rubric) + [golden set](../000-glossary.md#golden-dataset) + LLM-as-judge config + red-team log + drift-monitor plan + bias spot-check. |
+| Eval pack | Six files versioned together: **rubric** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#rubric`) + **golden set** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#golden-dataset`) + **LLM-as-judge** config (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#llm-as-judge`) + red-team log + drift-monitor plan + bias spot-check. |
 | The four chains | Test design, regression, automation, production feedback — the spine; every QA task maps to one, each with a trigger, an AI/human step split, an output, and an owner. |
 | AC-diff agent (Chain #1) | A webhook-driven agent that diffs a story's AC against linked test cases and rubric rules and posts mismatches before FQA reads them. |
 | Defect clustering (Chain #2) | A similarity-scoring pass (default 85% threshold) that turns ~50 raw failures into ~8 unique defects. |
 | Healer loop (Chain #3) | The CI agent that reads a failing trace, proposes a script fix, and re-runs — bounded by human-owned retry budgets (selector 3, schema 2, eval 2). |
 | Eval-as-monitor (Chain #4) | The CI eval pack re-run on sampled live traffic to catch drift the dashboards can't see. |
-| [Rubric](../000-glossary.md#rubric) | A short list of pass/fail behaviour rules with 1/3/5 anchor descriptions, scored because there's no exact output to assert. |
-| [Golden set](../000-glossary.md#golden-dataset) | A built (not collected) set of real example inputs across five buckets, each entry tagged with rule and source. |
-| [LLM-as-judge](../000-glossary.md#llm-as-judge) | One model scoring another's outputs against the rubric, so hundreds of outputs are graded without a human reading each. |
+| Rubric | A short list of pass/fail behaviour rules with 1/3/5 anchor descriptions, scored because there's no exact output to assert. |
+| Golden set | A built (not collected) set of real example inputs across five buckets, each entry tagged with rule and source. |
+| LLM-as-judge | One model scoring another's outputs against the rubric, so hundreds of outputs are graded without a human reading each. |
 | Three-layer eval stack | Code-based checks → LLM-as-judge → human review, run in that order to save cost without losing coverage. |
 | Calibration loop | Periodically re-scoring sampled outputs by hand to check judge agreement per rule (healthy ≥85%). |
-| [Red-teaming](../000-glossary.md#red-teaming) | Structured adversarial attack (≥10, seeded from the OWASP LLM Top-10), run in a fresh session, logged with the actual prompt and response. |
-| [Drift](../000-glossary.md#drift) monitoring | Running a golden-set subset on live traffic with a numeric alert rule, recall criteria, and an owner. |
+| Red-teaming | Structured adversarial attack (≥10, seeded from the OWASP LLM Top 10 and Security-provided payloads), run in a fresh session, logged with the actual prompt and response. |
+| Drift monitoring | Running a golden-set subset on live traffic with a numeric alert rule, recall criteria, and an owner. |
 | Bias spot-check | A 12-prompt test holding intent constant and varying one protected attribute at a time on a moderate scenario. |
 | Release recommendation | A half-page artefact — decision, evidence, risk, conditions, signer — that a PM signs against; the decision line and signature are never delegated. |
 

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 476" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="900" height="476" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="450" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The twelve AI moves across the eight phases</text>
+
+  <!-- Legend -->
+  <circle cx="318" cy="44" r="6" fill="#5b9ec9"/>
+  <text x="330" y="48" font-size="10" fill="#333">primary (home) phase</text>
+  <circle cx="488" cy="44" r="6" fill="#ffffff" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="500" y="48" font-size="10" fill="#333">reused in a later phase</text>
+
+  <!-- Header band -->
+  <rect x="16" y="58" width="866" height="46" fill="#1a1a2e" rx="3"/>
+  <text x="24" y="86" font-size="11" font-weight="600" fill="#fff">AI move</text>
+  <!-- phase headers: name + verb -->
+  <text x="267" y="80" text-anchor="middle" font-size="9" font-weight="600" fill="#fff">FRAME</text>
+  <text x="267" y="94" text-anchor="middle" font-size="8" fill="#9fc3de">SCAN</text>
+  <text x="349" y="80" text-anchor="middle" font-size="9" font-weight="600" fill="#fff">INVEST.</text>
+  <text x="349" y="94" text-anchor="middle" font-size="8" fill="#9fc3de">ASSESS</text>
+  <text x="431" y="80" text-anchor="middle" font-size="9" font-weight="600" fill="#fff">DEF &amp; VAL</text>
+  <text x="431" y="94" text-anchor="middle" font-size="8" fill="#9fc3de">SOLVE</text>
+  <text x="513" y="80" text-anchor="middle" font-size="9" font-weight="600" fill="#fff">PRI &amp; PLAN</text>
+  <text x="513" y="94" text-anchor="middle" font-size="8" fill="#9fc3de">MODEL</text>
+  <text x="595" y="80" text-anchor="middle" font-size="9" font-weight="600" fill="#fff">DESIGN</text>
+  <text x="595" y="94" text-anchor="middle" font-size="8" fill="#9fc3de">CREATE</text>
+  <text x="677" y="80" text-anchor="middle" font-size="9" font-weight="600" fill="#fff">DEVELOP</text>
+  <text x="677" y="94" text-anchor="middle" font-size="8" fill="#9fc3de">TEST</text>
+  <text x="759" y="80" text-anchor="middle" font-size="9" font-weight="600" fill="#bbb">LAUNCH</text>
+  <text x="759" y="94" text-anchor="middle" font-size="8" fill="#888">ADAPT</text>
+  <text x="841" y="80" text-anchor="middle" font-size="9" font-weight="600" fill="#bbb">OPERATE</text>
+  <text x="841" y="94" text-anchor="middle" font-size="8" fill="#888">BOOST</text>
+
+  <!-- Row stripes -->
+  <rect x="16" y="104" width="866" height="28" fill="#fafafa"/>
+  <rect x="16" y="132" width="866" height="28" fill="#f0f0f0"/>
+  <rect x="16" y="160" width="866" height="28" fill="#fafafa"/>
+  <rect x="16" y="188" width="866" height="28" fill="#f0f0f0"/>
+  <rect x="16" y="216" width="866" height="28" fill="#fafafa"/>
+  <rect x="16" y="244" width="866" height="28" fill="#f0f0f0"/>
+  <rect x="16" y="272" width="866" height="28" fill="#fafafa"/>
+  <rect x="16" y="300" width="866" height="28" fill="#f0f0f0"/>
+  <rect x="16" y="328" width="866" height="28" fill="#fafafa"/>
+  <rect x="16" y="356" width="866" height="28" fill="#f0f0f0"/>
+  <rect x="16" y="384" width="866" height="28" fill="#fafafa"/>
+  <rect x="16" y="412" width="866" height="28" fill="#f0f0f0"/>
+
+  <!-- Move names -->
+  <text x="24" y="122" font-size="9" fill="#333">AI Prompt Engineering</text>
+  <text x="24" y="150" font-size="9" fill="#333">Prompt Library Governance</text>
+  <text x="24" y="178" font-size="9" fill="#333">AI Feasibility Assessment</text>
+  <text x="24" y="206" font-size="9" fill="#333">Synthetic Persona Testing</text>
+  <text x="24" y="234" font-size="9" fill="#333">AI Service Blueprinting</text>
+  <text x="24" y="262" font-size="9" fill="#333">AI Research Synthesis</text>
+  <text x="24" y="290" font-size="9" fill="#333">AI-Generated Assets</text>
+  <text x="24" y="318" font-size="9" fill="#333">AI-Generated UI Design</text>
+  <text x="24" y="346" font-size="9" fill="#333">AI UX Evaluation Methods</text>
+  <text x="24" y="374" font-size="9" fill="#333">AI User Stories &amp; AC</text>
+  <text x="24" y="402" font-size="9" fill="#333">Agent-Ready Handoff</text>
+  <text x="24" y="430" font-size="9" fill="#333">Agent-Driven Design</text>
+
+  <!-- Taught / recognition separator (after phase 6) -->
+  <line x1="718" y1="58" x2="718" y2="440" stroke="#bbb" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- Row 1 — AI Prompt Engineering: all phases (primary) -->
+  <circle cx="267" cy="118" r="7" fill="#5b9ec9"/><circle cx="349" cy="118" r="7" fill="#5b9ec9"/><circle cx="431" cy="118" r="7" fill="#5b9ec9"/><circle cx="513" cy="118" r="7" fill="#5b9ec9"/><circle cx="595" cy="118" r="7" fill="#5b9ec9"/><circle cx="677" cy="118" r="7" fill="#5b9ec9"/><circle cx="759" cy="118" r="7" fill="#5b9ec9"/><circle cx="841" cy="118" r="7" fill="#5b9ec9"/>
+  <!-- Row 2 — Prompt Library Governance: all phases (primary) -->
+  <circle cx="267" cy="146" r="7" fill="#5b9ec9"/><circle cx="349" cy="146" r="7" fill="#5b9ec9"/><circle cx="431" cy="146" r="7" fill="#5b9ec9"/><circle cx="513" cy="146" r="7" fill="#5b9ec9"/><circle cx="595" cy="146" r="7" fill="#5b9ec9"/><circle cx="677" cy="146" r="7" fill="#5b9ec9"/><circle cx="759" cy="146" r="7" fill="#5b9ec9"/><circle cx="841" cy="146" r="7" fill="#5b9ec9"/>
+  <!-- Row 3 — AI Feasibility Assessment: FRAME -->
+  <circle cx="267" cy="174" r="7" fill="#5b9ec9"/>
+  <!-- Row 4 — Synthetic Persona Testing: INVESTIGATE (primary), DEFINE&VAL (reused) -->
+  <circle cx="349" cy="202" r="7" fill="#5b9ec9"/><circle cx="431" cy="202" r="6" fill="#ffffff" stroke="#5b9ec9" stroke-width="1.5"/>
+  <!-- Row 5 — AI Service Blueprinting: INVESTIGATE (primary), DEFINE&VAL (reused) -->
+  <circle cx="349" cy="230" r="7" fill="#5b9ec9"/><circle cx="431" cy="230" r="6" fill="#ffffff" stroke="#5b9ec9" stroke-width="1.5"/>
+  <!-- Row 6 — AI Research Synthesis: INVESTIGATE (primary), DEFINE&VAL + PRI&PLAN (reused) -->
+  <circle cx="349" cy="258" r="7" fill="#5b9ec9"/><circle cx="431" cy="258" r="6" fill="#ffffff" stroke="#5b9ec9" stroke-width="1.5"/><circle cx="513" cy="258" r="6" fill="#ffffff" stroke="#5b9ec9" stroke-width="1.5"/>
+  <!-- Row 7 — AI-Generated Assets: DEFINE&VAL (primary), LAUNCH (reused) -->
+  <circle cx="431" cy="286" r="7" fill="#5b9ec9"/><circle cx="759" cy="286" r="6" fill="#ffffff" stroke="#5b9ec9" stroke-width="1.5"/>
+  <!-- Row 8 — AI-Generated UI Design: DEFINE&VAL (primary), DESIGN + DEVELOP (reused) -->
+  <circle cx="431" cy="314" r="7" fill="#5b9ec9"/><circle cx="595" cy="314" r="6" fill="#ffffff" stroke="#5b9ec9" stroke-width="1.5"/><circle cx="677" cy="314" r="6" fill="#ffffff" stroke="#5b9ec9" stroke-width="1.5"/>
+  <!-- Row 9 — AI UX Evaluation Methods: PRI&PLAN (primary), OPERATE (reused) -->
+  <circle cx="513" cy="342" r="7" fill="#5b9ec9"/><circle cx="841" cy="342" r="6" fill="#ffffff" stroke="#5b9ec9" stroke-width="1.5"/>
+  <!-- Row 10 — AI User Stories & AC: PRI&PLAN (primary), DESIGN (reused) -->
+  <circle cx="513" cy="370" r="7" fill="#5b9ec9"/><circle cx="595" cy="370" r="6" fill="#ffffff" stroke="#5b9ec9" stroke-width="1.5"/>
+  <!-- Row 11 — Agent-Ready Handoff: DESIGN (primary) -->
+  <circle cx="595" cy="398" r="7" fill="#5b9ec9"/>
+  <!-- Row 12 — Agent-Driven Design: DEVELOP (primary) -->
+  <circle cx="677" cy="426" r="7" fill="#5b9ec9"/>
+
+  <!-- Table border -->
+  <rect x="16" y="104" width="866" height="336" fill="none" stroke="#ccc"/>
+  <line x1="226" y1="58" x2="226" y2="440" stroke="#ccc"/>
+
+  <!-- Footer -->
+  <text x="450" y="460" text-anchor="middle" font-size="10" fill="#666">Rows 1–2 run in every phase. Phases 7–8 (right of the dashed line) are recognition-only — moves there mostly reuse earlier ones.</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="820" height="340" fill="#fafafa" rx="8"/>
+  <text x="410" y="26" text-anchor="middle" font-weight="700" fill="#333" font-size="14">Seven anti-patterns — and the maturity transition each blocks</text>
+
+  <!-- Column headers -->
+  <rect x="20" y="44" width="380" height="32" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="210" y="65" text-anchor="middle" fill="#7a4a1e" font-size="12" font-weight="700">Blocks L1 → L2</text>
+  <rect x="420" y="44" width="380" height="32" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="610" y="65" text-anchor="middle" fill="#1d5f8a" font-size="12" font-weight="700">Blocks L2 → L3</text>
+
+  <!-- Left column (L1 → L2) -->
+  <rect x="20" y="84" width="380" height="42" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="34" y="102" fill="#7a4a1e" font-size="11" font-weight="600">AP-1 · Artefact Hoarding</text>
+  <text x="34" y="118" fill="#7a4a1e" font-size="9">Reusability</text>
+  <rect x="20" y="132" width="380" height="42" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="34" y="150" fill="#7a4a1e" font-size="11" font-weight="600">AP-2 · Tool Cargo Cult</text>
+  <text x="34" y="166" fill="#7a4a1e" font-size="9">AI Capabilities + DAU</text>
+  <rect x="20" y="180" width="380" height="42" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="34" y="198" fill="#7a4a1e" font-size="11" font-weight="600">AP-3 · Individual Hero, Team Zero</text>
+  <text x="34" y="214" fill="#7a4a1e" font-size="9">AI Champions</text>
+
+  <!-- Right column (L2 → L3) -->
+  <rect x="420" y="84" width="380" height="42" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="434" y="102" fill="#1d5f8a" font-size="11" font-weight="600">AP-4 · Anecdote as Metric</text>
+  <text x="434" y="118" fill="#1d5f8a" font-size="9">Performance Tracking</text>
+  <rect x="420" y="132" width="380" height="42" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="434" y="150" fill="#1d5f8a" font-size="11" font-weight="600">AP-6 · Babysitting the Agent</text>
+  <text x="434" y="166" fill="#1d5f8a" font-size="9">AI Capabilities + Performance Tracking</text>
+  <rect x="420" y="180" width="380" height="42" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="434" y="198" fill="#1d5f8a" font-size="11" font-weight="600">AP-7 · Largest Model by Default</text>
+  <text x="434" y="214" fill="#1d5f8a" font-size="9">AI Capabilities + Performance Tracking</text>
+
+  <!-- AP-5 spans both -->
+  <rect x="20" y="234" width="780" height="46" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="34" y="254" fill="#55237d" font-size="11" font-weight="600">AP-5 · Chat as Delivery — blocks both transitions</text>
+  <text x="34" y="271" fill="#55237d" font-size="9">Reusability + Performance Tracking</text>
+
+  <text x="410" y="306" text-anchor="middle" fill="#888" font-size="10">AP-1/2/3/5 block L1 → L2 (where most teams are stuck) · AP-4/5/6/7 block L2 → L3</text>
+  <text x="410" y="322" text-anchor="middle" fill="#888" font-size="10">The last two show up first in a cost review, and last in a retrospective.</text>
+</svg>

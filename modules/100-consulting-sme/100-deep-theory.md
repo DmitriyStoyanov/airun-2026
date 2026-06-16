@@ -2,9 +2,9 @@
 
 #### Why This Matters for You
 
-Here is how the L3 role actually works for a consultant or SME. Wide Theory established the basic concepts: the four risk gates and the distinction between commodity and novel opportunities. Deep Theory turns those concepts into an actionable playbook. You stop writing slides that decay the moment they are presented and start building **discovery-as-asset**—codified, version-controlled knowledge that compounds across engagements and retains its value long after you've closed the project.
+Here is how the L3 role actually works for a consultant or SME. Wide Theory established the basic concepts: the four risk gates and the distinction between commodity and novel opportunities. Deep Theory turns those concepts into an actionable playbook. You stop writing slides that decay the moment they are presented and start building **discovery-as-asset** — codified, version-controlled knowledge that compounds across engagements and retains its value long after you've closed the project.
 
-The stakes in 2026 are high. The bottom of the consulting pyramid—activities like rote research, template-filling, and slide-deck production—is exactly what large language models do well. If your business model relies on selling those commoditized deliverables, your margins will compress quickly. The value that survives is human-in-the-loop: **judgement**, **calibration**, **context curation**, and **building artefacts that ensure the next engagement starts at a higher baseline**. This module is designed to put you on the right side of that divide.
+The bottom of the consulting pyramid — rote research, template-filling, slide-deck production — is exactly what large language models do well. If your business model relies on selling those commoditized deliverables, your margins compress quickly. The value that survives is human-in-the-loop: **judgement**, **calibration**, **context curation**, and **building artefacts that ensure the next engagement starts at a higher baseline**. This Deep path trains you on the surviving side of that line.
 
 #### Goal
 
@@ -31,7 +31,7 @@ Deep Theory teaches a single capability at three distinct depths, using the **Ag
 - **Advanced** elevates those one-off outputs into compounding assets and introduces the build side.
 - **Expert** provides the tools to make both a single brief and an entire transformation programme defensible.
 
-Read the layer that matches your current practice—but remember that Intermediate is the baseline everyone must master.
+Read the layer that matches your current practice — but remember that Intermediate is the baseline everyone must master.
 
 This section covers:
 - **Intermediate — AI-native execution:** The sequential execution chain: ATX vocabulary, context-engineered prompts, planned multi-source research, synthesis, current-state baselines, the 14-field opportunity brief, and the six-gate risk evaluation.
@@ -44,10 +44,10 @@ This is the depth that takes you from *recognizing* good discovery to *producing
 
 #### Key Messages / Ideas
 
-* **Discovery as a compounding asset:** version-controlled assets that compound across engagements, not slide decks that decay. Every tool and technique below serves this goal.
-* **ATX is the vocabulary of discovery:** It converts cognitive work into safe, costed, and governed digital labour. The Deep katas will walk you through its Blueprint end-to-end.
-* **Six risk gates, not four:** model risk and data/ethical risk are first-class gates, not optional appendices.
-* **The human-owned core:** Deciding what stays human is the hardest L3 skill. AI can handle the breadth, but you must own problem selection, ethics, and final framing.
+- **Discovery as a compounding asset:** version-controlled assets that compound across engagements, not slide decks that decay. Every tool and technique below serves this goal.
+- **ATX is the vocabulary of discovery:** It converts cognitive work into safe, costed, and governed digital labour. The Deep katas will walk you through its Blueprint end-to-end.
+- **Six risk gates, not four:** model risk and data/ethical risk are first-class gates, not optional appendices.
+- **The human-owned core:** Deciding what stays human is the hardest L3 skill. AI can handle the breadth, but you must own problem selection, ethics, and final framing.
 
 #### Structure (Intermediate → Advanced → Expert)
 
@@ -63,13 +63,13 @@ The Intermediate layer is a sequential chain. You must execute it in order: fix 
 
 ATX is EPAM's structured methodology for converting cognitive work into safe, reliable, and cost-effective **digital labour**. This module walks you through the ATX Blueprint end-to-end. The vocabulary below is the substrate you will use in every Deep kata:
 
-* **Digital labour (the third factor of production):** Historically, enterprises scaled through deterministic software and human labour. Agents represent a third factor: they absorb cognitive load, reason over unstructured inputs, and act with a degree of autonomy. They scale like software, but you govern them like a workforce. Crucially, agents are **statistical, not deterministic**: you engineer their reliability through design, testing, and guardrails, rather than assuming it from code.
-* **Cognitive work vs. processes:** Traditional automation (ERP, RPA, BPM) targets *processes*—sequences of activities with stable inputs and outputs. Cognitive work lives in the gaps: interpretation, judgment, exception handling, reconciling partial truths, and translating between system records and human intent. ATX changes the unit of analysis: it doesn't automate processes, it decomposes and recomposes cognitive work.
-* **Lived work vs. documented work:** Every enterprise operates in two modes: *documented* (SOPs, swimlane diagrams) and *lived* (how work actually happens when systems are slow, data is missing, or customers behave unexpectedly). **Agentic value lives in the gap between the two.** If you build agents from documentation alone, you are building them for an imaginary organization. ATX requires you to elicit lived processes through interviews, shadowing, and case walk-throughs.
-* **Jobs to be Done (JTBD):** This is ATX's atomic unit of delegation—a *cognitive contract*, not a simple task. For example, "resolve a billing dispute" is not "update an invoice." It involves understanding intent, validating identity, reconciling data, applying policy, choosing a resolution path, and communicating a decision. A JTBD decomposes work by asking: what must be decided vs. executed? What is knowledge-bound, rule-bound, or exception-bound? Which systems and data sources participate?
-* **Cognitive Zones and Cognitive Breakpoints:** Within a single JTBD, cognitive effort is not uniform. **Cognitive Zones** cluster similar activities (e.g., intent recognition, authentication, diagnosis, resolution, documentation). Each zone has its own data dependencies, error tolerances, and latency constraints. **Cognitive Breakpoints** are the handoff points (user-to-agent, system-to-human, rule-to-judgment) where agents create either disproportionate value or disproportionate risk. Mapping these zones and breakpoints converts vague "complexity" into a precise cognitive topology.
-* **Cognitive Load Map:** An 8-dimension pre-classification sheet. For each micro-task in a JTBD, you score High, Medium, or Low on: *Cognitive Load, Input Structure, Decision Determinism, Exception Frequency, Turn-Taking Degree, Latency Constraint, Compliance/Risk Sensitivity,* and *Tool/API Availability*. You build this map before assigning any agent archetype; it provides a defensible classification of complexity.
-* **Five canonical delegation archetypes:** These are design choices, not maturity levels. You will run these stable operating modes in parallel:
+- **Digital labour (the third factor of production):** Historically, enterprises scaled through deterministic software and human labour. Agents represent a third factor: they absorb cognitive load, reason over unstructured inputs, and act with a degree of autonomy. They scale like software, but you govern them like a workforce. Crucially, agents are **statistical, not deterministic**: you engineer their reliability through design, testing, and guardrails, rather than assuming it from code.
+- **Cognitive work vs processes:** Traditional automation (ERP, RPA, BPM) targets *processes* — sequences of activities with stable inputs and outputs. Cognitive work lives in the gaps: interpretation, judgment, exception handling, reconciling partial truths, and translating between system records and human intent. ATX changes the unit of analysis: it doesn't automate processes, it decomposes and recomposes cognitive work.
+- **Lived work vs documented work:** Every enterprise operates in two modes: *documented* (SOPs, swimlane diagrams) and *lived* (how work actually happens when systems are slow, data is missing, or customers behave unexpectedly). **Agentic value lives in the gap between the two.** If you build agents from documentation alone, you are building them for an imaginary organization. ATX requires you to elicit lived processes through interviews, shadowing, and case walk-throughs.
+- **Jobs to be Done (JTBD):** This is ATX's atomic unit of delegation — a *cognitive contract*, not a simple task. For example, "resolve a billing dispute" is not "update an invoice." It involves understanding intent, validating identity, reconciling data, applying policy, choosing a resolution path, and communicating a decision. A JTBD decomposes work by asking: what must be decided vs executed? What is knowledge-bound, rule-bound, or exception-bound? Which systems and data sources participate?
+- **Cognitive Zones and Cognitive Breakpoints:** Within a single JTBD, cognitive effort is not uniform. **Cognitive Zones** cluster similar activities (e.g., intent recognition, authentication, diagnosis, resolution, documentation). Each zone has its own data dependencies, error tolerances, and latency constraints. **Cognitive Breakpoints** are the handoff points (user-to-agent, system-to-human, rule-to-judgment) where agents create either disproportionate value or disproportionate risk. Mapping these zones and breakpoints converts vague "complexity" into a precise cognitive topology.
+- **Cognitive Load Map:** An 8-dimension pre-classification sheet. For each micro-task in a JTBD, you score High, Medium, or Low on: *Cognitive Load, Input Structure, Decision Determinism, Exception Frequency, Turn-Taking Degree, Latency Constraint, Compliance/Risk Sensitivity,* and *Tool/API Availability*. You build this map before assigning any agent archetype; it provides a defensible classification of complexity.
+- **Five canonical delegation archetypes:** These are design choices, not maturity levels. You will run these stable operating modes in parallel:
   1. *Human Only:* Required for tacit knowledge, ethical decisions, or irreversible actions.
   2. *Human-led + Automation Support:* Rule-bound tasks where tools accelerate the work, but judgment remains human.
   3. *Human-led + Agent Support:* The agent provides synthesis and recommendations, but the human makes the final decision.
@@ -77,7 +77,7 @@ ATX is EPAM's structured methodology for converting cognitive work into safe, re
   5. *Fully Agentic:* Autonomous execution within strictly defined bounds.
   
   *Note:* Collapsing this to three tiers (agent-led, agent-assisted, human-only) hides the most useful intermediate states.
-* **Suitability Gate:** This is your anti-pattern check. If a task can be solved completely with static rules, RPA, or a script, **do not build an agent**. Agents are for non-deterministic work, not for adding engineering overhead. Disqualify a task if: (1) it is fully solvable with deterministic rules, (2) it requires tacit human judgment with no structure, (3) critical data or integrations are unavailable, (4) it carries extreme compliance risk with no human-in-the-loop (HITL) design, or (5) it fails to meet the volume-and-value floor.
+- **Suitability Gate:** This is your anti-pattern check. If a task can be solved completely with static rules, RPA, or a script, **do not build an agent**. Agents are for non-deterministic work, not for adding engineering overhead. Disqualify a task if: (1) it is fully solvable with deterministic rules, (2) it requires tacit human judgment with no structure, (3) critical data or integrations are unavailable, (4) it carries extreme compliance risk with no human-in-the-loop (HITL) design, or (5) it fails to meet the volume-and-value floor.
 
 ![ATX task classification — score each task on the eight cognitive-load dimensions (cognitive load, input structure, decision determinism, exception frequency, turn-taking degree, latency constraint, compliance/risk sensitivity, tool/API availability), then assign one of five delegation archetypes from Human Only to Fully Agentic — design choices, not maturity levels](diagrams/atx-task-classification.svg)
 
@@ -230,7 +230,7 @@ Whatever you lighten, the business metric is not one of the things you drop. Eve
 
 **Metric trees and driver maps** are the deep-work vocabulary. A metric tree decomposes the top-line KPI into the drivers that move it; a driver map identifies which drivers are AI-addressable. The L3 brief names the specific driver the AI capability is moving, not the top-line KPI — because top-line attribution is rarely defensible and almost never causal.
 
-**Where ROI work stops here and resumes in Delivery & Management.** The ROI work this module owns is *decision-grade, not accounting-grade*: the opportunity-level ROI sketch (Wide kata K 1.W.6) and the discovery-stage transformation business case (Deep kata K 1.D.8) exist to answer *"is this worth pursuing, and on what evidence?"* — back-of-envelope ranges, sensitivity, eval-shaped measurement, payback. The **ongoing commercial and portfolio finance** — actuals tracking, budget reconciliation, multi-initiative portfolio ROI rollup — belongs to the Delivery & Management module's Financial & Commercial section. The brief's ROI hypothesis is the input that side consumes; it is not a substitute for it. Keep the discovery case lightweight enough to throw away if the bet dies at a gate.
+**Where ROI work stops here and resumes in Delivery & Management.** The ROI work this module owns is *decision-grade, not accounting-grade*: the opportunity-level ROI sketch (Wide kata K 1.W.7) and the discovery-stage transformation business case (Deep kata K 1.D.8) exist to answer *"is this worth pursuing, and on what evidence?"* — back-of-envelope ranges, sensitivity, eval-shaped measurement, payback. The **ongoing commercial and portfolio finance** — actuals tracking, budget reconciliation, multi-initiative portfolio ROI rollup — belongs to the Delivery & Management module's Financial & Commercial section. The brief's ROI hypothesis is the input that side consumes; it is not a substitute for it. Keep the discovery case lightweight enough to throw away if the bet dies at a gate.
 
 **A6. → Rigour bar — eval-shaped, not adoption-shaped.**
 
@@ -306,11 +306,11 @@ Before anyone writes a single line of code, you must specify how the agent will 
 1. **Agent Purpose Document:** The foundational contract. It defines the Job to be Done (JTBD), business context, primary objectives, key performance indicators (accuracy, coverage, throughput, cost-per-case, and human-in-the-loop rate), failure modes, the chosen delegation archetype with rationale, and explicit escalation triggers.
 2. **Agent Activity Catalog:** A breakdown of every micro-task the agent performs. Each entry specifies the type of activity (Reasoning, Retrieval, Decision, Action, or Generation), the delegation archetype, required data, required tools, and risk level.
 3. **Autonomy Matrix (Decision Authority Matrix):** The operational contract between the agent and the organization. It defines four clear bands of authority: *agent decides alone*, *agent acts and notifies a human*, *agent proposes and awaits human approval*, and *human takes over (agent supports)*.
-4. **System and Data Inventory:** A detailed map of every system and data source the agent touches. It specifies the required data, access type (read vs. read-write), availability, and gaps or risks.
+4. **System and Data Inventory:** A detailed map of every system and data source the agent touches. It specifies the required data, access type (read vs read-write), availability, and gaps or risks.
 5. **Context Engineering Design:** The agent's memory architecture (in-context, episodic, semantic, or procedural), its retrieval strategy, and the prompt engineering principles it must follow.
 6. **Compounding Roadmap with Integration Reuse Matrix:** A plan sequencing the agent waves (foundation → compounding → multi-agent workflows), featuring an explicit table that cross-references integrations against agents with build-or-reuse markers.
 
-**A13. → The five elements of an enterprise agent.** Across all six artefacts, every enterprise agent contains the same five core elements: **Purpose, Scope, Context, Tools,** and **Governance**. If an agent lacks any of these elements, it isn't an enterprise agent—it is a naked model invocation.
+**A13. → The five elements of an enterprise agent.** Across all six artefacts, every enterprise agent contains the same five core elements: **Purpose, Scope, Context, Tools,** and **Governance**. If an agent lacks any of these elements, it isn't an enterprise agent — it is a naked model invocation.
 
 ##### Expert — Production readiness and governance
 
@@ -322,11 +322,11 @@ The Expert layer focuses on defensibility. The first half makes a single brief d
 
 At the expert level, context engineering is a rigorous engineering discipline rather than a trial-and-error craft. The core operating principles:
 
-* **The context window is a finite, contested resource:** Sending irrelevant context dilutes the model's attention and degrades the quality of its output. The discipline is *curated context*, not *maximum context*.
-* **Tiered context:** structure context into three layers: a base layer (firm principles, Responsible-AI boundaries, and glossaries), an engagement layer (client context and project charter), and a task layer (the specific source bundle for the active prompt).
-* **Context staleness is a critical failure mode:** A context pack with a stale regulatory map will confidently produce outdated outputs. For example, the EU AI Act high-risk obligations originally set for 2 August 2026 were politically agreed for a 12–16 month delay in May 2026. Stale context will miss this shift entirely. Tag every entry with a *valid-as-of* date and a refresh trigger.
-* **Anti-context:** Explicitly list what the model should *not* use (such as deprecated frameworks, marketing brochures, or confidential client data).
-* **Context update cadence:** Refresh industry packs quarterly at a minimum, update regulatory maps immediately upon changes, and archive engagement context when the project closes.
+- **The context window is a finite, contested resource:** Sending irrelevant context dilutes the model's attention and degrades the quality of its output. The discipline is *curated context*, not *maximum context*.
+- **Tiered context:** structure context into three layers: a base layer (firm principles, Responsible-AI boundaries, and glossaries), an engagement layer (client context and project charter), and a task layer (the specific source bundle for the active prompt).
+- **Context staleness is a critical failure mode:** A context pack with a stale regulatory map will confidently produce outdated outputs. For example, the EU AI Act high-risk obligations originally set for 2 August 2026 were politically agreed for a 12–16 month delay in May 2026. Stale context will miss this shift entirely. Tag every entry with a *valid-as-of* date and a refresh trigger.
+- **Anti-context:** Explicitly list what the model should *not* use (such as deprecated frameworks, marketing brochures, or confidential client data).
+- **Context update cadence:** Refresh industry packs quarterly at a minimum, update regulatory maps immediately upon changes, and archive engagement context when the project closes.
 
 **E2. → Provenance and source-tracking — defensibility.**
 
@@ -337,7 +337,7 @@ Curated context is only as good as its audit trail. Every load-bearing claim in 
 **E3. → Eval rubrics for opportunity briefs.**
 
 The brief gets the same eval rigour as the AI capabilities it proposes. A candidate rubric evaluates:
-* Problem framing clarity, value hypothesis falsifiability, ROI hypothesis specificity, risk-gate coverage (all six gates evaluated, dominant risk identified, cheapest test defined), Responsible-AI specificity, presence of a no-AI baseline, source trail provenance, commodity-vs-novel positioning, downstream actionability, and Decision Memory link.
+- Problem framing clarity, value hypothesis falsifiability, ROI hypothesis specificity, risk-gate coverage (all six gates evaluated, dominant risk identified, cheapest test defined), Responsible-AI specificity, presence of a no-AI baseline, source trail provenance, commodity-vs-novel positioning, downstream actionability, and Decision Memory link.
 
 A score of 8/10 or better is required to proceed to the PROD/BA stage; anything lower goes back for rework.
 
@@ -345,11 +345,11 @@ A score of 8/10 or better is required to proceed to the PROD/BA stage; anything 
 
 You cannot evaluate Responsible-AI compliance with vague intentions. You must use named, industry-standard frameworks:
 
-* **NIST AI Risk Management Framework (AI RMF 1.0) and GenAI Profile (NIST.AI.600-1):** The operational spine. It decomposes compliance into *Govern* (roles, policy, accountability), *Map* (context, intended use, affected groups), *Measure* (eval sets, fairness probes, drift detection), and *Manage* (mitigations, incident response, decommissioning).
-* **EU AI Act (Regulation 2024/1689):** The regulatory floor for EU-touching systems. It applies in phases (prohibitions in Feb 2025, GPAI obligations in Aug 2025). The high-risk obligations (originally set for 2 August 2026) were politically agreed for a 12–16 month delay in May 2026 (pushing them to late 2027)—be sure to verify the active deadlines. Classify your system into one of the four risk tiers: prohibited, high-risk, limited-risk, or minimal-risk.
-* **ISO/IEC 42001:2023:** The international standard for AI management systems. Use NIST as your method, ISO as your organizational structure, and the EU AI Act as your compliance ceiling.
-* **Singapore IMDA Model AI Governance Framework for Agentic AI (v1.0 January 2026; v1.5 May 2026):** Decomposes agentic risk into four dimensions — assess and bound the risks, make humans meaningfully accountable, implement technical controls and processes, and enable end-user responsibility. The deployer stays accountable for the agent's actions; agent identity is treated as a core, still-evolving control rather than a finished standard.
-* **Sector-specific guidance:** Such as SR 11-7 for US banking model risk, FDA guidance for medical devices, or DORA for EU financial systems.
+- **NIST AI Risk Management Framework (AI RMF 1.0) and GenAI Profile (NIST.AI.600-1):** The operational spine. It decomposes compliance into *Govern* (roles, policy, accountability), *Map* (context, intended use, affected groups), *Measure* (eval sets, fairness probes, drift detection), and *Manage* (mitigations, incident response, decommissioning).
+- **EU AI Act (Regulation 2024/1689):** The regulatory floor for EU-touching systems. It applies in phases (prohibitions in Feb 2025, GPAI obligations in Aug 2025). The high-risk obligations (originally set for 2 August 2026) were politically agreed for a 12–16 month delay in May 2026 (pushing them to late 2027) — be sure to verify the active deadlines. Classify your system into one of the four risk tiers: prohibited, high-risk, limited-risk, or minimal-risk.
+- **ISO/IEC 42001:2023:** The international standard for AI management systems. Use NIST as your method, ISO as your organizational structure, and the EU AI Act as your compliance ceiling.
+- **Singapore IMDA Model AI Governance Framework for Agentic AI (v1.0 January 2026; v1.5 May 2026):** Decomposes agentic risk into four dimensions — assess and bound the risks, make humans meaningfully accountable, implement technical controls and processes, and enable end-user responsibility. The deployer stays accountable for the agent's actions; agent identity is treated as a core, still-evolving control rather than a finished standard.
+- **Sector-specific guidance:** Such as SR 11-7 for US banking model risk, FDA guidance for medical devices, or DORA for EU financial systems.
 
 ![Responsible-AI frames layered as method, structure, and ceiling — the EU AI Act (2024/1689) as the compliance ceiling with four risk tiers, NIST AI RMF 1.0 plus GenAI Profile as the operational method (Govern, Map, Measure, Manage), and ISO/IEC 42001:2023 as the organisational structure, with the Singapore IMDA agentic-AI framework and sectoral overlays alongside](diagrams/responsible-ai-frames.svg)
 
@@ -358,9 +358,9 @@ You cannot evaluate Responsible-AI compliance with vague intentions. You must us
 **E5. → Governance: confidentiality, IP, regulated industry constraints.**
 
 Governance policies must specify who owns the controls and how they survive team changes:
-* **Confidentiality:** Prompts, data, and traces must live within the client's secure perimeter, using zero-data-retention model APIs.
-* **IP boundaries:** Clearly tag all artefacts as firm-IP, client-IP, or public-domain.
-* **Audit trail:** Record every claim, decision, and recommendation in an append-only log so an external auditor can reconstruct the project's lineage.
+- **Confidentiality:** Prompts, data, and traces must live within the client's secure perimeter, using zero-data-retention model APIs.
+- **IP boundaries:** Clearly tag all artefacts as firm-IP, client-IP, or public-domain.
+- **Audit trail:** Record every claim, decision, and recommendation in an append-only log so an external auditor can reconstruct the project's lineage.
 
 Do not treat governance as a compliance check at the very end of the project. It must be baked directly into your discovery workflow.
 

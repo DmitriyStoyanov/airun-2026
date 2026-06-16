@@ -8,9 +8,9 @@
 
 A local AI Factory answers a local question:
 
-> How does this team use AI to produce reviewed, committed delivery artifacts?
+> How does this team use AI to produce reviewed, committed delivery artefacts?
 
-That is the right starting point. It gives you the primitives from Section 0.2: artifacts, context, agents, evaluation, maturity, and team trajectory.
+That is the right starting point. It gives you the primitives from Section 0.2: artefacts, context, agents, evaluation, maturity, and team trajectory.
 
 The local view breaks when the customer opportunity crosses boundaries. A retail transformation needs commerce domain knowledge, data governance, engineering patterns, test automation, security review, client infrastructure, and delivery management. One Factory cannot own all of that cleanly.
 
@@ -22,7 +22,7 @@ EPAM's question is:
 
 > Which factories does EPAM need to assemble around this opportunity?
 
-Some AI factories are being created inside EPAM. Some need to be created. Some must run inside the customer's environment. Some are not allowed to connect directly and can only exchange reviewed artifacts.
+Some AI factories are being created inside EPAM. Some need to be created. Some must run inside the customer's environment. Some are not allowed to connect directly and can only exchange reviewed artefacts.
 
 This is still one delivery system. A delivery system like this assembles five Factory types.
 
@@ -36,7 +36,9 @@ This is still one delivery system. A delivery system like this assembles five Fa
 
 
 
-Specialization is the point. An AI Factory does not do everything. It has a domain, input, output, owner, and review logic. Some AI Factories integrate directly. Others interact through people. Others stay isolated and exchange only sanitized artifacts.
+Specialization is the point. An AI Factory does not do everything. It has a domain, input, output, owner, and review logic. Some AI Factories integrate directly. Others interact through people. Others stay isolated and exchange only sanitized artefacts.
+
+![Five specialized Factory types assembled around an opportunity: Industry, Solution, Technology, Role, and Delivery & Project Work, each with what it specializes in](diagrams/factory-types.svg)
 
 ---
 
@@ -46,7 +48,7 @@ The hard part is not naming the factories. The hard part is the space between th
 
 - who decides which Factory is used;
 - who adapts it to the customer;
-- which artifacts move between factories;
+- which artefacts move between factories;
 - which data stays inside the client boundary;
 - which human approves the output;
 - which part becomes reusable for the next opportunity.
@@ -62,7 +64,7 @@ The order matters for this section. Delivery Management and Client Partners (Acc
 ![Ten delivery roles arranged around a customer opportunity, each contributing a Factory perspective from signal to delivery](assets/ai-enabled-delivery-engine.png)
 *Source: EPAM AI Run program team*
 
-The diagram is not a strict waterfall. It is a way to see role coverage. In real delivery, roles loop, split, overlap, and hand artifacts back to each other. The operating model works when the roles create agentic workflows that can be reused across engagement types and client opportunities.
+The diagram is not a strict waterfall. It is a way to see role coverage. In real delivery, roles loop, split, overlap, and hand artefacts back to each other. The operating model works when the roles create agentic workflows that can be reused across engagement types and client opportunities.
 
 ---
 

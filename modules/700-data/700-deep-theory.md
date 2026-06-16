@@ -10,7 +10,7 @@ The L2 data specialist can ask an AI tool to draft SQL, a schema, or a data-qual
 
 Every discipline in this theory block exists because something breaks when it is absent. Analysis breaks when the design is committed before the data is profiled. Specifications break when "revenue" ships as a metric name with no formula, grain, or owner. Schemas break when a breaking change deploys without a deprecation window. Ingestion breaks when a zero-row load is persisted as valid data. Transformations break when AI infers a plausible business rule that does not match the real one. Orchestration breaks when gold runs on stale silver and the dashboard serves wrong numbers. Reports break when the formula is reverse-engineered from a chart instead of derived from a spec. Data quality breaks when the checks test structure but not business meaning. Lineage breaks when the diagram is written once and never updated. This entire Deep Theory maps to the EPAM ADLC (Analytics Development Life Cycle) — the data-delivery lifecycle framework — and each discipline below is the L3 method of work for one of its phases.
 
-> 📎 The disciplines in this section are organised against the EPAM ADLC phases and the EPAM playbook. See [`700-materials-links.md`](700-materials-links.md) for both references.
+> 📎 The disciplines in this section are organised against the EPAM ADLC phases and the EPAM playbook. See the Data module's Materials and Links (**700-DATA:Materials**, curriculum repo: `./modules/700-data/700-materials-links.md`) for both references.
 
 You will build each of these from a small synthetic dataset that runs on any laptop, then re-run the same patterns against the module's reference case so the artefacts compose into a governed product.
 
@@ -36,7 +36,7 @@ Data specialists: data engineers, analytics engineers, data analysts, ML enginee
 
 #### Prerequisites
 
-Working access to an AI tool (EPAM DIAL, or Claude / ChatGPT free tier) and a local data environment (DuckDB or equivalent — no cloud account required). SQL fluency and familiarity with at least one analytical workload. The katas teach these patterns on a small synthetic dataset, so no Databricks or cloud platform is needed to start. The agentic data terminology shared across the SDLC roles (covered in this module's Wide Theory and the Fundamentals module) is helpful but not required — every concept used here is defined when first introduced.
+Working access to an AI tool (EPAM DIAL, or Claude / ChatGPT free tier) and a local data environment (DuckDB or equivalent — no cloud account required). SQL fluency and familiarity with at least one analytical workload. The katas teach these patterns on a small synthetic dataset, so no Databricks or cloud platform is needed to start. The agentic data terminology shared across the SDLC roles (covered in this module's Wide Theory and the [Fundamentals module](../020-fundamentals/020-index.md)) is helpful but not required — every concept used here is defined when first introduced.
 
 ---
 
@@ -65,13 +65,13 @@ Each layer opens with what is new at that level, then works through the ADLC pha
 
 ![The ten data-delivery disciplines grouped into three depth layers — Intermediate, Advanced, Expert — each mapped to its EPAM ADLC phases](diagrams/depth-ladder.svg)
 
-On a real engagement these patterns apply to the course's designated data reference case — **Case C: Customer 360 on Databricks (Nordstar Materials)** in [`reference-cases.md`](../001-reference-cases.md). Once you have worked the deep katas, re-run them against Case C (or your own project data): the STTM, contract, SCD2 dimension, DQ rules, lineage, and change runbook you produce are exactly the artefacts Nordstar's governed Customer 360 product needs.
+On a real engagement these patterns apply to the course's designated data reference case — **Case C: Customer 360 on Databricks (Nordstar Materials)**, defined in full in the course **Reference Cases** (Learn portal or curriculum repo: `./modules/001-reference-cases.md`). Once you have worked the deep katas, re-run them against Case C (or your own project data): the STTM, contract, SCD2 dimension, DQ rules, lineage, and change runbook you produce are exactly the artefacts Nordstar's governed Customer 360 product needs.
 
 ##### Intermediate — Analysis, specification, and ingestion
 
 What is new at this level: you stop treating the dataset as a given and start establishing ground truth before any design commitment. The Intermediate layer covers the front of the ADLC — the Learn and Plan phases — where AI compresses exploratory analysis, drafts the source-to-target mapping and metric definitions, and generates ingestion connectors, while a human still decides which anomalies are quality issues and which business rules are real. These three disciplines (analysis and modeling, specification, ingestion) produce the artefacts every later layer consumes: the EDA report, the STTM, and a validating ingestion job. Each maps to a named ADLC phase, and EPAM maintains the shared templates referenced throughout.
 
-> 📎 The Intermediate disciplines align to the Learn and Plan phases of the EPAM ADLC. See [`700-materials-links.md`](700-materials-links.md).
+> 📎 The Intermediate disciplines align to the Learn and Plan phases of the EPAM ADLC. See the Data module's Materials and Links (**700-DATA:Materials**, curriculum repo: `./modules/700-data/700-materials-links.md`).
 
 ---
 
@@ -144,7 +144,7 @@ The value of the table is the **Business rule** column: it is where "net of retu
 
 What is new at this level: the work stops being a single dataset and becomes a chain of datasets with consumers, contracts, and a delivery cadence. The Advanced layer covers the heart of the ADLC — Plan, Validate, Build, and Operate — where schemas become machine-readable contracts that hold across organisational boundaries, transformations encode business rules that AI must be verified against, orchestration makes failure propagation visible rather than silent, and adoption instrumentation closes the loop on whether anyone uses what shipped. AI drafts the contract YAML, the SCD2 SQL, and the DAG; a human verifies the business rule, owns the breaking-change call, and decides what counts as adoption. Each discipline maps to an ADLC phase, and EPAM provides the contract and orchestration templates these katas start from.
 
-> 📎 The Advanced disciplines align to the Plan, Validate, Build, and Operate phases of the EPAM ADLC. See [`700-materials-links.md`](700-materials-links.md).
+> 📎 The Advanced disciplines align to the Plan, Validate, Build, and Operate phases of the EPAM ADLC. See the Data module's Materials and Links (**700-DATA:Materials**, curriculum repo: `./modules/700-data/700-materials-links.md`).
 
 ---
 
@@ -303,7 +303,7 @@ The guard keys on `product_id` (the natural key), never on the surrogate `produc
 
 What is new at this level: the product is live, business users act on it, and the cost of an error compounds across every report and decision downstream. The Expert layer covers the tail of the ADLC — Verify, Deploy, Operate — where reporting and conversational BI expose the data to non-technical users, data quality moves from structural checks to encoded business rules, and lineage and governance let any consumer trace a number to its source and let the team route a breaking change before it lands. AI drafts the DAX measure, the DQ rule, and the lineage diagram; a human owns the metric definition sign-off, the data classification, and the source-of-truth call when systems disagree. Each discipline maps to an ADLC phase, and EPAM maintains the governance and catalog standards these katas produce against.
 
-> 📎 The Expert disciplines align to the Verify, Deploy, Operate phases of the EPAM ADLC. See [`700-materials-links.md`](700-materials-links.md).
+> 📎 The Expert disciplines align to the Verify, Deploy, Operate phases of the EPAM ADLC. See the Data module's Materials and Links (**700-DATA:Materials**, curriculum repo: `./modules/700-data/700-materials-links.md`).
 
 ---
 
@@ -347,7 +347,7 @@ What is new at this level: the product is live, business users act on it, and th
 
 **Upstream/downstream impact analysis.** Before changing any dataset, map: which upstream sources feed it, and which downstream consumers read it. A column rename in silver can break a gold aggregation and a dashboard that reads gold. Full impact analysis takes 10 minutes with a lineage tool; it takes days of production incidents without one.
 
-**Schema evolution and change management.** Changes arrive from two directions: upstream source-system changes you detect, and incoming change requests from consumers (a DDO change raised in the requirements process — see the Product Management & BA module) that obligate a schema or logic update. Either way, run the same workflow: (1) identify all consumers from lineage, (2) classify the change as additive or breaking, (3) for breaking changes, create a deprecation branch, notify all consumers with a migration guide and a deadline, (4) deploy the new version alongside the old, (5) retire the old version after the deadline.
+**Schema evolution and change management.** Changes arrive from two directions: upstream source-system changes you detect, and incoming change requests from consumers (a DDO change raised in the requirements process — see the [Product Management & BA module](../200-pm-ba/200-index.md)) that obligate a schema or logic update. Either way, run the same workflow: (1) identify all consumers from lineage, (2) classify the change as additive or breaking, (3) for breaking changes, create a deprecation branch, notify all consumers with a migration guide and a deadline, (4) deploy the new version alongside the old, (5) retire the old version after the deadline.
 
 **Metadata publishing: data catalog and end-user documentation.** Every gold table must have catalog metadata: owner, description, column definitions, data classification, refresh cadence, and SLA. Every gold table accessible to business users must have a 1-page end-user document in plain language. AI drafts both from code comments and STTM; the data product owner reviews for accuracy before publishing.
 
@@ -510,21 +510,21 @@ These reference points are drawn from the module's data reference case — **Cas
 
 #### Key Messages / Ideas
 
-1. **Profile before you design.** Exploratory analysis establishes ground truth; a design committed before the data is profiled inherits every anomaly the engineer never saw. AI compresses profiling, but the call on "quality issue versus legitimate business event" stays human.
+- **Profile before you design.** Exploratory analysis establishes ground truth; a design committed before the data is profiled inherits every anomaly the engineer never saw. AI compresses profiling, but the call on "quality issue versus legitimate business event" stays human.
 
-2. **A metric is a formula, a grain, a cadence, and an owner — not a name.** "Revenue" is not a specification. The STTM and the metric spec are where each definition lives exactly once, and every downstream report, DAX measure, and conversational-BI answer inherits whatever you wrote there.
+- **A metric is a formula, a grain, a cadence, and an owner — not a name.** "Revenue" is not a specification. The STTM and the metric spec are where each definition lives exactly once, and every downstream report, DAX measure, and conversational-BI answer inherits whatever you wrote there.
 
-3. **A data contract holds across organisational boundaries; a schema only describes one table.** An ODCS YAML validated on every run turns a breaking change from a silent surprise into a classified, routed notification. The breaking-change call itself is human-owned.
+- **A data contract holds across organisational boundaries; a schema only describes one table.** An ODCS YAML validated on every run turns a breaking change from a silent surprise into a classified, routed notification. The breaking-change call itself is human-owned.
 
-4. **Ingestion and transformation must fail loudly.** A zero-row load is a broken source, not valid data; an idempotent transformation produces the same result on the first and tenth run. Validation at ingress and idempotency testing are what keep a pipeline from persisting wrong data silently.
+- **Ingestion and transformation must fail loudly.** A zero-row load is a broken source, not valid data; an idempotent transformation produces the same result on the first and tenth run. Validation at ingress and idempotency testing are what keep a pipeline from persisting wrong data silently.
 
-5. **Verify AI SQL against business rules, not against the compiler.** Syntactically correct SQL that implements the wrong rule is the dominant data failure mode AI amplifies. Three to five manually traced rows catch most formula errors; five catch grain errors.
+- **Verify AI SQL against business rules, not against the compiler.** Syntactically correct SQL that implements the wrong rule is the dominant data failure mode AI amplifies. Three to five manually traced rows catch most formula errors; five catch grain errors.
 
-6. **Structural DQ checks create false confidence on their own.** A zero-amount completed order passes every null-and-range check. The six dimensions cover structure; a second pass with the domain owner encodes the business rules that AI cannot infer.
+- **Structural DQ checks create false confidence on their own.** A zero-amount completed order passes every null-and-range check. The six dimensions cover structure; a second pass with the domain owner encodes the business rules that AI cannot infer.
 
-7. **Lineage is an enforced system, not a diagram.** A README map written once and never updated is a liability the day a schema change needs root-cause analysis. Auto-generate lineage from pipeline code on every run, and let the change runbook read from it.
+- **Lineage is an enforced system, not a diagram.** A README map written once and never updated is a liability the day a schema change needs root-cause analysis. Auto-generate lineage from pipeline code on every run, and let the change runbook read from it.
 
-8. **Adoption and discovery are part of the product, not after it.** A data product nobody uses is waste; a well-built product nobody can find is a marketing failure, not a quality one. Instrument consumption against a 90-day threshold and market the catalog entry.
+- **Adoption and discovery are part of the product, not after it.** A data product nobody uses is waste; a well-built product nobody can find is a marketing failure, not a quality one. Instrument consumption against a 90-day threshold and market the catalog entry.
 
 ---
 

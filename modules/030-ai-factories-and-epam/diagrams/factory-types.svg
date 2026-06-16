@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 220" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="820" height="220" fill="#fafafa" rx="8"/>
+  <text x="410" y="26" text-anchor="middle" font-weight="700" fill="#333" font-size="14">Five specialized Factory types assembled around an opportunity</text>
+
+  <!-- Industry -->
+  <rect x="15" y="46" width="150" height="130" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="90" y="68" text-anchor="middle" fill="#1d5f8a" font-size="12" font-weight="600">Industry</text>
+  <line x1="27" y1="78" x2="153" y2="78" stroke="#5b9ec9" stroke-width="1"/>
+  <text x="27" y="98" fill="#1d5f8a" font-size="9">Domain patterns,</text>
+  <text x="27" y="113" fill="#1d5f8a" font-size="9">regulatory context,</text>
+  <text x="27" y="128" fill="#1d5f8a" font-size="9">market language,</text>
+  <text x="27" y="143" fill="#1d5f8a" font-size="9">reusable scenarios</text>
+
+  <!-- Solution -->
+  <rect x="176" y="46" width="150" height="130" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="251" y="68" text-anchor="middle" fill="#1d5f8a" font-size="12" font-weight="600">Solution</text>
+  <line x1="188" y1="78" x2="314" y2="78" stroke="#5b9ec9" stroke-width="1"/>
+  <text x="188" y="98" fill="#1d5f8a" font-size="9">Business solutions,</text>
+  <text x="188" y="113" fill="#1d5f8a" font-size="9">solution patterns,</text>
+  <text x="188" y="128" fill="#1d5f8a" font-size="9">reusable capabilities,</text>
+  <text x="188" y="143" fill="#1d5f8a" font-size="9">value propositions</text>
+
+  <!-- Technology -->
+  <rect x="337" y="46" width="150" height="130" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="412" y="68" text-anchor="middle" fill="#1d5f8a" font-size="12" font-weight="600">Technology</text>
+  <line x1="349" y1="78" x2="475" y2="78" stroke="#5b9ec9" stroke-width="1"/>
+  <text x="349" y="98" fill="#1d5f8a" font-size="9">Platform, framework,</text>
+  <text x="349" y="113" fill="#1d5f8a" font-size="9">cloud, data, or</text>
+  <text x="349" y="128" fill="#1d5f8a" font-size="9">integration patterns</text>
+
+  <!-- Role -->
+  <rect x="498" y="46" width="150" height="130" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="573" y="68" text-anchor="middle" fill="#1d5f8a" font-size="12" font-weight="600">Role</text>
+  <line x1="510" y1="78" x2="636" y2="78" stroke="#5b9ec9" stroke-width="1"/>
+  <text x="510" y="98" fill="#1d5f8a" font-size="9">Repeatable work of</text>
+  <text x="510" y="113" fill="#1d5f8a" font-size="9">a role: BA, Design,</text>
+  <text x="510" y="128" fill="#1d5f8a" font-size="9">Eng, QA, Data,</text>
+  <text x="510" y="143" fill="#1d5f8a" font-size="9">Security, Management</text>
+
+  <!-- Delivery & Project Work -->
+  <rect x="659" y="46" width="150" height="130" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="734" y="64" text-anchor="middle" fill="#1d5f8a" font-size="11" font-weight="600">Delivery &amp;</text>
+  <text x="734" y="78" text-anchor="middle" fill="#1d5f8a" font-size="11" font-weight="600">Project Work</text>
+  <line x1="671" y1="88" x2="797" y2="88" stroke="#5b9ec9" stroke-width="1"/>
+  <text x="671" y="108" fill="#1d5f8a" font-size="9">Opportunity-specific</text>
+  <text x="671" y="123" fill="#1d5f8a" font-size="9">workflows for</text>
+  <text x="671" y="138" fill="#1d5f8a" font-size="9">downstream delivery</text>
+  <text x="671" y="153" fill="#1d5f8a" font-size="9">&amp; project work</text>
+
+  <text x="410" y="206" text-anchor="middle" fill="#888" font-size="10">An AI Factory does not do everything — it has a domain, input, output, owner, and review logic.</text>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="470" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="twts--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+
+  <text x="360" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Two ways to ship a feature</text>
+
+  <!-- column headers -->
+  <rect x="30" y="42" width="310" height="30" fill="#c94a4a" rx="4"/>
+  <text x="185" y="62" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffffff">The shortcut</text>
+  <rect x="380" y="42" width="310" height="30" fill="#4a9e58" rx="4"/>
+  <text x="535" y="62" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffffff">The workflow</text>
+
+  <!-- LEFT: shortcut (5 steps) -->
+  <rect x="40" y="84" width="290" height="54" fill="#fde8e8" stroke="#c94a4a" rx="4"/>
+  <text x="54" y="115" font-size="11" fill="#8a1d1d">Build it</text>
+
+  <rect x="40" y="148" width="290" height="54" fill="#fde8e8" stroke="#c94a4a" rx="4"/>
+  <text x="54" y="179" font-size="11" fill="#8a1d1d">Click through it 3× with the inputs on hand</text>
+
+  <rect x="40" y="212" width="290" height="54" fill="#fde8e8" stroke="#c94a4a" rx="4"/>
+  <text x="54" y="243" font-size="11" fill="#8a1d1d">Looks fine — call it done, merge</text>
+
+  <rect x="40" y="276" width="290" height="54" fill="#fde8e8" stroke="#c94a4a" rx="4"/>
+  <text x="54" y="307" font-size="11" fill="#8a1d1d">Ship</text>
+
+  <rect x="40" y="340" width="290" height="54" fill="#fde8e8" stroke="#c94a4a" rx="4"/>
+  <text x="54" y="362" font-size="11" fill="#8a1d1d">2 weeks later: a customer hits a half-paid</text>
+  <text x="54" y="379" font-size="11" fill="#8a1d1d">order — a sprint lost untangling it</text>
+
+  <line x1="185" y1="138" x2="185" y2="146" stroke="#999" stroke-width="1.5" marker-end="url(#twts--arrow)"/>
+  <line x1="185" y1="202" x2="185" y2="210" stroke="#999" stroke-width="1.5" marker-end="url(#twts--arrow)"/>
+  <line x1="185" y1="266" x2="185" y2="274" stroke="#999" stroke-width="1.5" marker-end="url(#twts--arrow)"/>
+  <line x1="185" y1="330" x2="185" y2="338" stroke="#999" stroke-width="1.5" marker-end="url(#twts--arrow)"/>
+
+  <!-- RIGHT: workflow (6 steps) -->
+  <rect x="390" y="84" width="290" height="54" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="404" y="106" font-size="11" fill="#1e6b2a">Write down what “working” means</text>
+  <text x="404" y="123" font-size="11" fill="#1e6b2a">(the acceptance criteria)</text>
+
+  <rect x="390" y="148" width="290" height="54" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="404" y="179" font-size="11" fill="#1e6b2a">List the risks worth testing</text>
+
+  <rect x="390" y="212" width="290" height="54" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="404" y="234" font-size="11" fill="#1e6b2a">Run the cases — happy paths,</text>
+  <text x="404" y="251" font-size="11" fill="#1e6b2a">edges, money-losing fails</text>
+
+  <rect x="390" y="276" width="290" height="54" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="404" y="298" font-size="11" fill="#1e6b2a">Log each defect so a teammate</text>
+  <text x="404" y="315" font-size="11" fill="#1e6b2a">can reproduce it</text>
+
+  <rect x="390" y="340" width="290" height="54" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="404" y="362" font-size="11" fill="#1e6b2a">Trace the worst to its condition;</text>
+  <text x="404" y="379" font-size="11" fill="#1e6b2a">ship only when risk is acceptable</text>
+
+  <rect x="390" y="404" width="290" height="54" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="404" y="426" font-size="11" fill="#1e6b2a">The half-paid order → into the suite;</text>
+  <text x="404" y="443" font-size="11" fill="#1e6b2a">the next regression catches it</text>
+
+  <line x1="535" y1="138" x2="535" y2="146" stroke="#999" stroke-width="1.5" marker-end="url(#twts--arrow)"/>
+  <line x1="535" y1="202" x2="535" y2="210" stroke="#999" stroke-width="1.5" marker-end="url(#twts--arrow)"/>
+  <line x1="535" y1="266" x2="535" y2="274" stroke="#999" stroke-width="1.5" marker-end="url(#twts--arrow)"/>
+  <line x1="535" y1="330" x2="535" y2="338" stroke="#999" stroke-width="1.5" marker-end="url(#twts--arrow)"/>
+  <line x1="535" y1="394" x2="535" y2="402" stroke="#999" stroke-width="1.5" marker-end="url(#twts--arrow)"/>
+</svg>

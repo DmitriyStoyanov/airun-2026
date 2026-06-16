@@ -4,7 +4,7 @@ series_id: 6.W
 module_id: 600
 title: Final Kata — Author a project-grounded QA role-agent
 created: 2026-05-27
-last_reviewed: 2026-06-11
+last_reviewed: 2026-06-15
 status: final
 persona: all-learners
 reference_case: Meridian
@@ -43,21 +43,21 @@ katas: [6.W.F.1]
 - **test-case expander** — turns a short case list into more cases, tagged by category and priority,
 - **defect-log structurer** — turns a rough session note into a clean defect entry (title, repro, severity),
 - **report rollup** — turns several runs into a one-page test report with coverage and pass rate (these three are the Wide-path picks);
-- **golden-set extender** — adds new entries to the [golden set](../000-glossary.md#golden-dataset) (the version-controlled list of input→expected pairs you replay every time) without breaking its buckets,
-- **[LLM-as-judge](../000-glossary.md#llm-as-judge) runner** — scores a batch of model outputs against the [rubric](../000-glossary.md#rubric) (the short list of pass/fail behaviour rules), per rule, and reports how often the judge agrees with a human,
-- **[red-team](../000-glossary.md#red-teaming) variant generator** — produces new attack prompts to try to break the feature (these three are the Deep-path picks).
+- **golden-set extender** — adds new entries to the **golden set** (the version-controlled list of input→expected pairs you replay every time) without breaking its buckets,
+- **LLM-as-judge runner** — scores a batch of model outputs against the **rubric** (the short list of pass/fail behaviour rules), per rule, and reports how often the judge agrees with a human,
+- **red-team variant generator** — produces new attack prompts to try to break the feature (these three are the Deep-path picks).
 
-The file **drafts** the step's output and **hands the big judgment calls back to a human** — what "good enough" means, the risk scores, the release call, whether to retire a rubric rule. It never decides those itself. The worked example in this kata uses the **LLM-as-judge runner**, so you can copy it line by line.
+The file **drafts** the step's output and **hands the big judgement calls back to a human** — what "good enough" means, the risk scores, the release call, whether to retire a rubric rule. It never decides those itself. The worked example in this kata uses the **LLM-as-judge runner**, so you can copy it line by line.
 
 ---
 
 #### Section 0 — Gather these before you start (~5 min)
 
-Pull everything from **one** project, or from **Case A — Meridian** (the course [Reference Case](../000-glossary.md#running-case)) if you don't have a live project — Meridian is the worked example used throughout this kata, so you can copy it line by line. (Case B — Kepler is the secondary case; stay on one.)
+Pull everything from **one** project, or from **Case A — Meridian** (course **Reference Cases**, Learn portal or curriculum repo: `./modules/001-reference-cases.md`) if you don't have a live project; Meridian is the worked example used throughout this kata, so you can copy it line by line. (**Case B — Kepler** is the secondary case; stay on one.)
 
 - Your **Wide kata outputs**: `00-test-plan.md`, `01-test-cases.md`, `02-test-data.json`, `02-data-method.md`, `03-defects.md`, `04-rca.md`, `05-report.md`.
 - **Specialists only** — your Deep outputs too: `00-rubric.md`, `01-golden-set.jsonl`, `02-judge-run.md`, `03-red-team.md`, `04-drift-plan.md`, `05-bias.md`.
-- The **§0 Role Context list of human-owned decisions** (in the QA index) — what "good enough" means, risk assessment, the release decision, edge-case and high-impact review. You'll paste these into the guardrails in Step 4.
+- The **§0 Role Context list of human-owned decisions** (see the QA module index → §0 Role Context — **600-QA:Index**, curriculum repo: `./modules/600-qa/600-index.md`) — what "good enough" means, risk assessment, the release decision, edge-case and high-impact review. You'll paste these into the guardrails in Step 4.
 
 **No live project and no outputs yet?** Use Meridian. Every example below is filled in for Meridian, so you can copy it and adapt the names later.
 
@@ -466,7 +466,7 @@ re-run:   01-golden-set.jsonl -> row 1 now passes (0 scores without a named rule
 - **Check criteria say "produces good scores"** → that can't be checked; name a test input and a number (Step 5: 30 entries scored, per-rule agreement reported, 0 sub-85% rules shipped).
 - **Rules put in a separate file the agent doesn't load** → guardrails it can't see are guardrails it can't follow; keep them inline inside the markers (Step 4).
 - **The rules block is prose, not a numbered table** → write the table with numbers (≥ 85% agreement, 10/8/6/3/3 buckets), not adjectives — or the Module 1111 engine can't lift countable rules.
-- **`guide=` / `topic=` drifted from the index** → the wiring lands your rules in the wrong guide; keep the two in sync with the QA index §4.2 "Engine guide target" (the index wins).
+- **`guide=` / `topic=` drifted from the index** → the wiring lands your rules in the wrong guide; keep the two in sync with the QA module index → §4.2 QA Role-Agent Spec (**600-QA:Index**, curriculum repo: `./modules/600-qa/600-index.md`) "Engine guide target" (the index wins).
 - **You filled the template but skipped the run-log** → it doesn't pass; the run-log is the proof the agent picked correctly, ran, and improved.
 
 ---
@@ -480,7 +480,7 @@ When you bring this Final Kata into Module 1111, adapt it into `../1111-assembly
 - **Role:** QA
 - **Reads:** `runs/<feature-slug>/200-spec.md`, `runs/<feature-slug>/500-implementation.md`, `runs/<feature-slug>/700-data-design.md`, `runs/<feature-slug>/800-infra.md`, `runs/<feature-slug>/900-security-review.md`
 - **Writes:** `runs/<feature-slug>/600-test-plan.md`
-- **Station mode:** one pass, no background teams, no recursive calls, no live writes.
+- **Subagent mode:** one pass, no background teams, no recursive calls, no live writes.
 - **Human gates:** acceptance criteria, risk score strictness, release decision, edge-case review, and high-impact review.
 - **Fallback-gap instruction:** this Final Kata often automates one QA step. If it cannot produce the multi-input subagent test plan, record the gap and use `fallback-specs/600-qa.md` or `own+overlay`.
 - **Adapter:** follow [`SUBAGENT_ADAPTER.md`](../1111-assembly-line/factory-template/SUBAGENT_ADAPTER.md) and mark the source as `own`, `own+overlay`, or `fallback-after-gap`.
@@ -490,4 +490,4 @@ When you bring this Final Kata into Module 1111, adapt it into `../1111-assembly
 - [Claude Code — Subagents](https://code.claude.com/docs/en/sub-agents)
 - [OpenAI Codex — AGENTS.md](https://developers.openai.com/codex/guides/agents-md)
 - [OpenAI Codex — Agent Skills](https://developers.openai.com/codex/skills)
-- [Cursor — Rules (`.cursor/rules`, `.mdc`)](https://docs.cursor.com/context/rules)
+- [Cursor — Rules (`.cursor/rules`, `.mdc`)](https://cursor.com/docs/context/rules)

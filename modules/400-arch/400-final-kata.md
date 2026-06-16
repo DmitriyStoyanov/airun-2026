@@ -4,7 +4,7 @@ series_id: 4.W
 module_id: 400
 title: Final Kata — Author a project-grounded Architecture role-agent
 created: 2026-05-26
-last_reviewed: 2026-06-01
+last_reviewed: 2026-06-15
 status: final
 persona: all-learners
 reference_case: Meridian
@@ -25,7 +25,7 @@ katas: [4.W.F.1]
 >
 > **Who it's for.** Everyone who finished the path, including people who have never written an architecture spec and don't think of themselves as technical. If you can copy text and edit a few lines, you can do this. Budget about **60 minutes** — roughly 25 to write the file and 35 to prove it works.
 >
-> **Works with any AI tool.** We use Claude as the main example, but the same file works in Cursor, OpenAI Codex, GitHub Copilot, and even a plain AI chat. You write the content **once** — only the filename and where you save it change. The cross-tool table in Section 2 shows exactly where.
+> **Works with any AI tool.** This kata uses Claude as the main example, but the same file works in Cursor, OpenAI Codex, GitHub Copilot, and even a plain AI chat. You write the content **once** — only the filename and where you save it change. The cross-tool table in Section 2 shows exactly where.
 
 **Fastest path (the whole thing in one breath):** copy the template (Part 1) → fill the seven fields (Steps 1–5) → in a fresh chat, check it gets picked for the right task (Step 6) → run it once on a real input (Step 7) → paste the run-log (Step 9). Everything below explains each step in plain language.
 
@@ -37,11 +37,11 @@ katas: [4.W.F.1]
 **You'll learn to:** copy a template, work through nine short steps, and end with a working AI assistant you have watched pick the right task, run on a real input, and improve once.
 
 **In plain words — what you're building.** One text file that turns a rough problem statement into:
-- a short **context doc** (who and what the system touches, where the boundaries sit — the course calls these [Architecture Context](../000-glossary.md#architecture-context-layer) layers),
+- a short **context doc** (who and what the system touches, where the boundaries sit — the course calls these **Architecture Context** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#architecture-context-layer`) layers),
 - three genuinely different **options** with a one-page trade-off table and a **chosen direction** carrying a two-sentence reason (the agent generates the options; the human signs off the choice),
 - a **C4 diagram pack** (a picture of the system at two zoom levels), drawn *only after* a direction is chosen,
-- a few **[ADRs](../000-glossary.md#adr-architecture-decision-record)** (architecture decision records — a short note of *why* each decision was made, so nobody quietly reverses it later), and
-- **[NFR](../000-glossary.md#nfr) budgets** (numbers for *how* the system must perform — speed, cost, reliability — not only *what* it does).
+- a few **ADRs** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#adr-architecture-decision-record`) (architecture decision records — a short note of *why* each decision was made, so nobody quietly reverses it later), and
+- **NFR** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#nfr`) **budgets** (numbers for *how* the system must perform — speed, cost, reliability — not only *what* it does).
 
 The file **drafts** the architecture work and **hands the big judgment calls back to a human** — the final option choice, irreversible migrations, where the security boundary sits, and whether the design is ready to build against. It never decides those itself. The one rule it enforces above all others: **options and a chosen direction come before any diagram** — a diagram of the first idea the AI suggests is not architecture.
 
@@ -49,9 +49,9 @@ The file **drafts** the architecture work and **hands the big judgment calls bac
 
 #### Section 0 — Gather these before you start (~5 min)
 
-Pull everything from **one** project, or from **Case A — Meridian** (the course [Reference Case](../000-glossary.md#running-case)) if you don't have a live project — Meridian is the worked example used throughout this kata, so you can copy it line by line.
+Pull everything from **one** project, or from **Case A — Meridian** (the course **Reference Case**, course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#running-case`) if you don't have a live project — Meridian is the worked example used throughout this kata, so you can copy it line by line.
 
-- Your **Wide kata outputs** (the Meridian Architecture Pack): `00-discovery-context.md`, `00-options.md`, `01-context.mmd`, `02-containers.mmd`, `03-flow-instore-cart.mmd`, `03-deps.mmd`, `03-integrations.md`, `04-adr-001..003.md`, `05-patterns.md`, `06-nfrs.md`, `07-adversarial.md`.
+- Your **Wide kata outputs** (the Meridian Architecture Pack): `00-discovery-context.md`, `00-options.md`, `01-context.mmd`, `02-containers.mmd`, `03-flow-instore-cart.mmd`, `03-deps.mmd`, `03-integrations.md`, `04-adr-001..003.md`, `05-patterns.md`, `06-nfrs.md`, `06-nfrs.yaml`, `07-adversarial.md`.
 - **Specialists only** — your Deep outputs too (the Meridian Architecture Agents: `arch-impact/`, `governance-check/`, `handoff-gen/`, `docs-gen/`, and the `phase3-ai-arch/` pack).
 - The **§0 Role Context list of human-owned decisions** — you'll paste these into the guardrails in Step 4.
 
@@ -486,10 +486,10 @@ When you bring this Final Kata into Module 1111, adapt it into `../1111-assembly
 - **Role:** Architecture
 - **Reads:** `runs/<feature-slug>/300-design.md`
 - **Writes:** `runs/<feature-slug>/400-architecture.md`
-- **Station mode:** one pass, no background teams, no recursive calls, no live writes.
+- **Subagent mode:** one pass, no background teams, no recursive calls, no live writes.
 - **Human gates:** irreversible architecture decisions, escalation patterns, trust-boundary placement, trade-off arbitration, and final acceptance of the architecture.
 - **Fallback-gap instruction:** if this spec cannot produce a thin architecture decision note from the design output, record the gap and use `fallback-specs/400-architecture.md`.
-- **Adapter:** follow [`SUBAGENT_ADAPTER.md`](../1111-assembly-line/factory-template/SUBAGENT_ADAPTER.md) and mark the source as `own` or `own+overlay`.
+- **Adapter:** follow the subagent adapter (**1111-ASSEMBLY-LINE**, curriculum repo: `./modules/1111-assembly-line/factory-template/SUBAGENT_ADAPTER.md`) and mark the source as `own` or `own+overlay`.
 
 **Links.**
 - [Anthropic — Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)

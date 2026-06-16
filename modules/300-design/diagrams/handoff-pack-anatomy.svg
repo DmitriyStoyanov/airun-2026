@@ -35,5 +35,5 @@
 
   <!-- Cost-of-skipping note (neutral) -->
   <rect x="20" y="320" width="780" height="26" fill="#f0f0f0" rx="4"/>
-  <text x="410" y="337" text-anchor="middle" font-size="10" fill="#888">A Figma link alone: engineering spends 3–5 hrs interpreting · 15 follow-ups · the AI agent can't read the file at all.</text>
+  <text x="410" y="337" text-anchor="middle" font-size="10" fill="#888">A Figma link alone leaves engineering to interpret intent by hand; the AI agent needs the structured build contract.</text>
 </svg>

@@ -4,7 +4,7 @@ module: 200-pm-ba
 track: deep
 prerequisites: [10, 20, 100]
 time_minutes: 180
-last_reviewed: 2026-06-15
+last_reviewed: 2026-06-16
 ---
 
 ## What this Deep track is about
@@ -28,19 +28,19 @@ The Deep track turns spec-writing from a personal skill into a reusable team cap
 |---|---|
 | Four-block operating model | Context Engineering · Spec Co-Creation · Agentic Prototyping · Outcome Auditing — the spine of the L3 daily workflow. |
 | Evaluator-driven requirement definition | Write the eval rubric before the feature spec, then structure the spec so the rubric applies — the L3 hinge. |
-| [AI Eval Card](../000-glossary.md#ai-eval-card) | The canonical artefact for probabilistic acceptance criteria; this module owns it, Design co-authors UI-surface conditions. |
+| **AI Eval Card** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#ai-eval-card`) | The canonical artefact for probabilistic acceptance criteria; this module owns it, Design co-authors UI-surface conditions. |
 | Gates vs. monitors | A gate must pass to release (safety/core capability, 2–3 of them); a monitor is tracked but never blocks (performance/cost, many). |
-| [Golden set](../000-glossary.md#golden-dataset) | A test set covering failure as well as success — the canonical 20-prompt mix of 6 happy / 6 edge / 4 adversarial / 2 multilingual / 2 sensitive, each storing expected *behaviour*. |
+| **Golden set** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#golden-dataset`) | A test set covering failure as well as success — the canonical 20-prompt mix of 6 happy / 6 edge / 4 adversarial / 2 multilingual / 2 sensitive, each storing expected *behaviour*. |
 | Anchored rubric | A grading rubric whose levels attach an observable property plus one example each — when two graders disagree, you fix the rubric, not the grader. |
-| [INVEST](../000-glossary.md#invest) | The test a user story must pass; stories split by user role, workflow step, or data variant — never by technical layer. |
-| [RICE](../000-glossary.md#rice) / [ICE](../000-glossary.md#ice) / [Opportunity Scoring](../000-glossary.md#opportunity-scoring) | Prioritisation frameworks for large backlogs / thin-data MVPs / finding underserved needs — each informs, the human decides. |
+| **INVEST** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#invest`) | The test a user story must pass; stories split by user role, workflow step, or data variant — never by technical layer. |
+| **RICE** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#rice`) / **ICE** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#ice`) / **Opportunity Scoring** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#opportunity-scoring`) | Prioritisation frameworks for large backlogs / thin-data MVPs / finding underserved needs — each informs, the human decides. |
 | Three-stage validation loop | Synthetic pre-validation → prototype validation → metrics validation, run before committing to delivery. |
 | Assumption mapping | Rank each unproven claim by impact-if-wrong × uncertainty; the high-impact, high-uncertainty quadrant is the discovery priority. |
-| [OKR](../000-glossary.md#okr) + [north star metric](../000-glossary.md#north-star-metric) | A decision filter (Objective + Key Result + Initiative) and the one slow-moving metric that captures core value. |
-| [Decision Memory](../000-glossary.md#decision-memory) | A structured log of decisions, options, and rationale, each tagged 2-way (reversible) or 1-way (hard to reverse) door. |
-| [Definition of Ready / Done](../000-glossary.md#definition-of-ready) | The "ready for sprint" gate and the jointly-owned "done" contract; AI features add eval coverage and fallback behaviour on top. |
-| [PM Context Pack](../000-glossary.md#context-pack) | Product / discovery / delivery / constraints context as a system prompt, so every AI interaction starts from the right place. |
-| [Spec-Driven Development](../000-glossary.md#spec-driven-development) | Structuring the spec for an agent reader — clear sections, falsifiable criteria, explicit pointers to context. |
+| **OKR** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#okr`) + **north star metric** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#north-star-metric`) | A decision filter (Objective + Key Result + Initiative) and the one slow-moving metric that captures core value. |
+| **Decision Memory** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#decision-memory`) | A structured log of decisions, options, and rationale, each tagged 2-way (reversible) or 1-way (hard to reverse) door. |
+| **Definition of Ready / Done** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#definition-of-ready`) | The "ready for sprint" gate and the jointly-owned "done" contract; AI features add eval coverage and fallback behaviour on top. |
+| **PM Context Pack** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#context-pack`) | Product / discovery / delivery / constraints context as a system prompt, so every AI interaction starts from the right place. |
+| **Spec-Driven Development** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#spec-driven-development`) | Structuring the spec for an agent reader — clear sections, falsifiable criteria, explicit pointers to context. |
 
 ## Core claims
 

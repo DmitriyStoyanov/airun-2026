@@ -6,7 +6,7 @@
 
 ## 7.1 The AI Factory at full scope — beyond the SDLC pipeline
 
-Block 2 introduced the AI Factory through the SDLC lens — the key stages where AI creates value, with artifacts produced at each step. That description is correct, and it is narrow. It tells you what the Factory does *inside the delivery pipeline*, but not what surrounds the pipeline that makes it work.
+Block 2 introduced the AI Factory through the SDLC lens — the key stages where AI creates value, with artefacts produced at each step. That description is correct, and it is narrow. It tells you what the Factory does *inside the delivery pipeline*, but not what surrounds the pipeline that makes it work.
 
 The full picture is the **AI Factory framework** developed within EPAM's AI Run program — a tool-agnostic operating model for AI-native delivery teams. *Tool-agnostic* is the load-bearing word: the model is designed to outlast any specific tool or vendor. The pillars stay the same; the tools rotate underneath.
 
@@ -29,9 +29,11 @@ The framework names the four pillars by the question each answers:
 
 **Two things to notice.**
 
-First — the pillars are *interdependent*, not stackable. A strong Environment with weak People is a tool deployment, not a Factory. A strong Delivery Plan without Team Trajectory ships features but does not survive team turnover. Score all four when assessing a team — never just the strongest.
+First — the pillars are *interdependent*, not stackable. A strong Environment with weak People is a tool deployment, not a Factory. A strong Delivery Plan without Team Trajectory ships features but does not survive team turnover. Score all four when assessing a team — never only the strongest.
 
 Second — every pillar has a concrete shape in the framework, not a slogan. If one feels abstract above, that is the cue to read its dedicated section below.
+
+![The four interdependent pillars of the AI Factory: Delivery Plan (a 3 by 3 stages-by-actors matrix), Environment (six primitives), People (five role profiles by eight competencies), and Team Trajectory (an eight-week ramp)](diagrams/ai-factory-pillars.svg)
 
 ---
 
@@ -105,6 +107,8 @@ The framework defines a typical **8-week ramp** from kickoff to a self-sustainin
 | 3 | **Full team capacity · ongoing calibration** | end of W6 | Simple, Medium, and Complex tickets flow routinely; daily calibration loop on agents and guides |
 | 4 | **Ready to scale the factory approach** | end of W8 | Reusable patterns harvested; onboarding runbook ready; CI/CD AI agents in shadow / comment mode |
 
+![The eight-week Team Trajectory: AI Factory established by week 2, first tickets shipped end-to-end by week 4, full team capacity by week 6, and ready to scale by week 8](diagrams/eight-week-ramp.svg)
+
 The milestones map back onto the 3 × 3 matrix. The Discovery × Development cell — repo scan + guide pack — is what ships by W2. The Foundation × Development cell — calibrated factory + first PRs — is what ships by W4. The Delivery × Development cell — SDLC factory in routine operation — is what flows by W6 and stabilizes by W8. Product and QA cells fill in alongside; the trajectory foregrounds the Development column because it is the most observable signal. Same model, viewed as a calendar rather than as a grid.
 
 **The trajectory turns abstract maturity progression into a dated plan with per-milestone signals.** Block 3's matrix tells you where the team stands today; the trajectory tells you what concrete things must be in place by when. "We will be at L2 sometime soon" is anecdote (Block 5 — AP-4). "We will hit the W4 milestone — first real tickets shipped end-to-end — by [date], owned by [name]" is a commitment with a verifiable signal.
@@ -115,7 +119,7 @@ The milestones map back onto the 3 × 3 matrix. The Discovery × Development cel
 
 **What you covered in Block 7:** the AI Factory framework from EPAM's AI Run program in its full shape. Four interdependent pillars: Delivery Plan, Environment, People, Team Trajectory. Inside each, a specific structure — a 3 × 3 stages-by-actors matrix for delivery, six primitives for environment, five role profiles on eight competencies for people, an eight-week ramp with four milestones for trajectory. You also have the correction that Block 2's SDLC lens is the **entry point** view of the Factory; the wider model adds two more axes (actor lenses, environment primitives) and two more pillars (People, Team Trajectory).
 
-**Next — Block 8:** a short wrap-up that ties together the seven load-bearing ideas of this section and hands you off to the Wide Kata, where you produce the first committed artifacts of the bootcamp.
+**Next — Block 8:** a short wrap-up that ties together the seven load-bearing ideas of this section and hands you off to the Wide Kata, where you produce the first committed artefacts of the bootcamp.
 
 ---
 

@@ -1,42 +1,48 @@
-# Kata 3 — Maturity Gap Analysis
+# Kata 3 — Score your project on the AI Maturity Matrix
 
-| # | Field | Value |
-|---|-------|-------|
-| 1 | **Kata** | 3 of 3 |
-| 2 | **Name** | Maturity Gap Analysis |
-| 3 | **Time** | 5 sub-exercises × 15 min = 75 minutes total |
-| 4 | **Learning Outcome** | WK3 — Self-assess a real project against the AI Maturity Matrix across all 5 dimensions, identify the top gaps, and propose two concrete next steps |
-| 5 | **Audience** | Cross-functional (any role) |
-| 6 | **Format** | Solo (sub-exercises 1–4) → Peer review (sub-exercise 5) |
-| 7 | **Output artifact** | `maturity-gap-analysis.md` — committed to shared team location, peer-reviewed |
+**Time:** ~75 min (5 sub-exercises × 15 min) · **Difficulty:** Intermediate · **Audience:** all learners (any role)
+**Micro-skill:** Scoring a real project across five maturity dimensions and committing an evidence-backed gap analysis with a 30-day plan.
 
----
+**Tools, cost, and access:**
+- Primary: any approved AI chat for drafting (free tier works) + your team repository (commit the file there)
+- Anchor: EPAM AI Maturity Program Framework — leap.epam.com (free for EPAM staff)
+- If you lack the primary tool: score and write the artefact by hand in any text editor, then commit it; the AI chat only speeds drafting, it does not do the scoring.
 
-## Context
+## Challenge
 
-A maturity score that lives in someone's head changes nothing. This Kata converts your intuition about your project's AI maturity into a structured, evidence-backed artifact — scored across all 5 dimensions, with named gaps, root causes, and a 30-day improvement plan that has an owner, a timeline, and a success metric.
+A maturity score that lives in someone's head changes nothing. This kata converts your read on your project's AI maturity into a structured, evidence-backed artefact — scored across all five dimensions, with named gaps, root causes, and a 30-day improvement plan that has an owner, a timeline, and a success metric.
 
----
+*This kata is the antidote to three anti-patterns: AP-4 (Anecdote as Metric) — the scoring method makes anecdotal evidence visible and rejects it; AP-3 (Individual Hero, Team Zero) — the AI Champions dimension scores L1 when one enthusiast carries all usage with no mandate; and AP-5 (Chat as Delivery) — the artefact only counts once committed.*
 
-## Sub-Exercise 1 — Score: AI Capabilities + Reusability (15 min)
+## Input
 
-### Task
+Your project, plus the Maturity Self-Read table from your `onboarding.md` (the Onboarding module) — you already gave each dimension a quick level there, and this kata checks those levels against the full matrix and backs each one with evidence. Fallback if you skipped the Onboarding module: score cold from the AI Maturity Matrix below.
 
-1. **Open the AI Maturity Matrix** (reproduced below) and the Maturity Self-Read table from your `onboarding.md` (Module 010). You already gave each dimension a quick level there — this kata checks those levels against the full matrix and backs each one with evidence. Read the L1, L2, and L3 descriptors for **AI Capabilities** and **Reusability** carefully before scoring anything.
+## Goal
+
+Commit `maturity-gap-analysis.md` to your team's shared repository — all five dimensions scored with evidence, the top two gaps with root causes, a four-field 30-day improvement plan, and a peer-review record.
+
+## Superpower moment
+
+You turned a hunch about how AI-native your team is into a scored, evidence-backed baseline with a dated improvement plan anyone can check.
+
+## Steps
+
+This is a foundation mega-kata of five sub-exercises. Work through each one in order — the scorecard, gap analysis, and improvement plan build on each other.
+
+### Sub-Exercise 1 — Score: AI Capabilities + Reusability (15 min)
+
+1. **Open the AI Maturity Matrix** (reproduced below) and the Maturity Self-Read table from your `onboarding.md` (the Onboarding module). You already gave each dimension a quick level there — this kata checks those levels against the full matrix and backs each one with evidence. Read the L1, L2, and L3 descriptors for **AI Capabilities** and **Reusability** carefully before scoring anything.
 
 2. **Score AI Capabilities.** Assign your project a level: L1, L2, or L3. Then write 2–3 sentences of evidence — specific, observable facts from your project. Not what you plan to do. Not what one person does. What the team does consistently today.
 
-3. **Score Reusability.** Same method. Use the artifact you committed in Kata 2 as one data point if applicable.
+3. **Score Reusability.** Same method. Use the artefact you committed in Kata 2 as one data point if applicable.
 
 4. **Fill in columns 1 and 2** of the Scorecard in the Output Template.
 
 > ⏱ **Time check:** Reading the matrix = 3 min. Scoring AI Capabilities = 5 min. Scoring Reusability = 5 min. Writing evidence = included in scoring time. If you cannot write evidence in 2–3 sentences, your score is L1 — observable evidence is the definition of L2+.
 
----
-
-## Sub-Exercise 2 — Score: AI Champions + Performance Tracking + DAU (15 min)
-
-### Task
+### Sub-Exercise 2 — Score: AI Champions + Performance Tracking + DAU (15 min)
 
 1. **Score AI Champions.** Assign L1, L2, or L3. Write 2–3 sentences of evidence. Name a specific person if one exists — "we have a Champion" without a name is an L1 signal.
 
@@ -48,15 +54,11 @@ A maturity score that lives in someone's head changes nothing. This Kata convert
 
 > ⏱ **Time check:** 5 min per dimension. If you are unsure between two levels, pick the lower one — the gap analysis in Sub-Exercise 3 is more valuable when the score is honest.
 
----
-
-## Sub-Exercise 3 — Gap Analysis (15 min)
-
-### Task
+### Sub-Exercise 3 — Gap Analysis (15 min)
 
 1. **Calculate your overall level.** Average your 5 dimension scores (use 1.0 for L1, 2.0 for L2, 3.0 for L3). Apply the thresholds: 1.0–1.9 = L1, 2.0–2.9 = L2, 3.0 = L3.
 
-2. **Identify your top 2 gaps.** A gap is a dimension where your score is lower than your overall level, or where the L1 descriptor matches your project more than you would like. Name the two dimensions where the gap is most damaging to team delivery — not just the two lowest scores.
+2. **Identify your top 2 gaps.** A gap is a dimension where your score is lower than your overall level, or where the L1 descriptor matches your project more than you would like. Name the two dimensions where the gap is most damaging to team delivery — not merely the two lowest scores.
 
 3. **Write a root cause for each gap.** One sentence per gap. A root cause is not a symptom. *"We don't share prompts"* is a symptom. *"There is no designated location for shared prompts and no norm that requires it"* is a root cause.
 
@@ -64,11 +66,7 @@ A maturity score that lives in someone's head changes nothing. This Kata convert
 
 > ⏱ **Time check:** Averaging scores = 2 min. Identifying top 2 gaps = 5 min. Writing root causes = 8 min. If you find more than 2 gaps — list them all, then select the 2 most damaging for the improvement plan.
 
----
-
-## Sub-Exercise 4 — 30-Day Improvement Plan (15 min)
-
-### Task
+### Sub-Exercise 4 — 30-Day Improvement Plan (15 min)
 
 1. **Write one improvement step per gap.** Two steps total. Each step must be concrete enough that a teammate reading it in 30 days can verify whether it happened.
 
@@ -80,19 +78,15 @@ A maturity score that lives in someone's head changes nothing. This Kata convert
 
 3. **Fill in the Improvement Plan section** of the Output Template.
 
-4. **Commit the full artifact** as `maturity-gap-analysis.md` to your team's shared repository. The artifact must include all five scored dimensions, the gap analysis, and the improvement plan before you commit.
+4. **Commit the full artefact** as `maturity-gap-analysis.md` to your team's shared repository. The artefact must include all five scored dimensions, the gap analysis, and the improvement plan before you commit.
 
 > ⏱ **Time check:** Step 1 per gap = 5 min each. Filling in all four fields = included. Committing = 2 min. If your success metric contains the word "better" or "more" — rewrite it with a number.
 
----
+### Sub-Exercise 5 — Peer Review (15 min)
 
-## Sub-Exercise 5 — Peer Review (15 min)
+1. **Share the committed artefact** with your assigned peer reviewer. Share the repository path — not a screenshot, not a copy-paste into chat.
 
-### Task
-
-1. **Share the committed artifact** with your assigned peer reviewer. Share the repository path — not a screenshot, not a copy-paste into chat.
-
-2. **Reviewer reads the full artifact** and completes the Peer Review section of the Output Template. The reviewer must challenge at least one score — if every score looks correct on first read, the reviewer has not reviewed.
+2. **Reviewer reads the full artefact** and completes the Peer Review section of the Output Template. The reviewer must challenge at least one score — if every score looks correct on first read, the reviewer has not reviewed.
 
 3. **Author and reviewer discuss** any challenged scores for no more than 5 minutes. The author may update scores based on the discussion — or keep them and note the disagreement in the revision history.
 
@@ -100,7 +94,14 @@ A maturity score that lives in someone's head changes nothing. This Kata convert
 
 > ⏱ **Time check:** Reviewer reads = 5 min. Reviewer fills in peer review section = 5 min. Discussion + author update = 5 min. Async is acceptable — reviewer can leave comments on the committed file within 24 hours.
 
----
+## Tips — failure modes I have actually seen
+
+- **Evidence reads as a plan, not a fact** ("we're going to start tracking metrics") → score on what the team does consistently today, not on intent; if you can't write 2–3 sentences of observable fact, the score is L1.
+- **"We have a Champion" with no name** → name the specific person, or score AI Champions L1; an unnamed Champion is an enthusiast, not a mandate.
+- **A success metric that says "better" or "more"** → rewrite it with a number or a binary observable state a teammate can check without asking you.
+- **The reviewer signs off without challenging a single score** → the reviewer must challenge at least one score; if every score looks right on first read, no review happened.
+- **Root cause is actually a symptom** ("we don't share prompts") → state the structural or behavioural cause ("there is no designated location for shared prompts and no norm that requires it").
+- **Saved only in a chat window** → commit the file to the shared repository; a chat log is not the artefact, and an uncommitted gap analysis is AP-5 in its purest form.
 
 ## AI Maturity Matrix (source of truth, March 2026)
 
@@ -113,8 +114,6 @@ A maturity score that lives in someone's head changes nothing. This Kata convert
 | 5 | **DAU** | Low: occasional | Majority: >70% | Majority: >80% |
 | 6 | **Level Score** | 1.0–1.9 | 2.0–2.9 | 3.0 |
 | 7 | **Assessment** | Not required | Required | Required |
-
----
 
 ## Output Template
 
@@ -211,43 +210,8 @@ Copy this template exactly. Fill in every field. Do not delete any section heade
 | 1.1 | YYYY-MM-DD | Post-review update | [Name] |
 ```
 
----
+## Outcome
 
-## Review Criteria
-
-The facilitator or peer reviewer uses this checklist. All items must be ✅ before the artifact is considered complete.
-
-| # | # | Criterion | ✅ / ❌ |
-|---|---|-----------|--------|
-| 1 | 1 | All 5 dimensions are scored with a level and a numeric score | |
-| 2 | 2 | Evidence for each dimension is 2–3 sentences of specific, observable fact — not aspiration | |
-| 3 | 3 | Overall level is correctly calculated from the average score | |
-| 4 | 4 | Top 2 gaps are identified by delivery impact — not just by lowest score | |
-| 5 | 5 | Each root cause is structural or behavioural — not a symptom | |
-| 6 | 6 | Each improvement step has a named owner (not "the team") | |
-| 7 | 7 | Each improvement step has a specific date within 30 days | |
-| 8 | 8 | Each success metric contains a number or a binary observable state | |
-| 9 | 9 | Peer review section is completed by a named reviewer — not the author | |
-| 10 | 10 | Reviewer has challenged at least one score | |
-| 11 | 11 | Artifact is committed to shared repository — not a personal note or chat window | |
-| 12 | 12 | Revision history shows at least version 1.0 and 1.1 | |
-
-**Pass threshold:** 12 of 12. Items 2, 8, 9, 10, and 11 are non-negotiable — aspirational evidence, unmeasurable metrics, and unreviewed or uncommitted artifacts do not pass.
-
----
-
-## Anti-Pattern Connection
-
-**Primary — AP-4: Anecdote as Metric.** The scoring method in this Kata is designed to make anecdotal evidence visible and reject it. If your evidence for Performance Tracking is "people say it's faster" — the matrix forces you to score L1. The success metric requirement (must contain a number) is the direct antidote.
-
-**Secondary — AP-3: Individual Hero, Team Zero.** The AI Champions dimension exposes this pattern structurally: if one enthusiast carries all AI usage and no mandate exists, the score is L1 regardless of that person's individual output. The improvement plan must address the team, not the individual.
-
-**Tertiary — AP-5: Chat as Delivery.** The artifact must be committed. A gap analysis discussed in a meeting or typed into a chat window and never committed is AP-5 in its purest form.
-
----
-
-## Bridge
-
-This artifact is your project's current baseline. In Section 1.x, you will return to it — the improvement plan you committed here is the starting point for role-specific deep dives across the AI Factory.
+You now hold an evidence-backed maturity baseline for a real project — five dimensions scored, two gaps named with root causes, and a dated 30-day plan a peer has signed off — and this baseline is where your role-specific deep dives start.
 
 > Reference: EPAM AI Maturity Program Framework — https://leap.epam.com/sp/ai-maturity-program/framework

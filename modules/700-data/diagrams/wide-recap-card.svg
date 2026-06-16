@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="system-ui,sans-serif" font-size="12">
-  <rect width="760" height="420" fill="#fafafa" rx="8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 462" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="760" height="462" fill="#fafafa" rx="8"/>
 
   <!-- Title -->
   <text x="380" y="26" text-anchor="middle" font-weight="600" fill="#333" font-size="14">Wide Theory — Recap</text>
@@ -27,23 +27,29 @@
   <rect x="20" y="210" width="720" height="40" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.2" rx="6"/>
   <circle cx="46" cy="230" r="11" fill="#1d5f8a"/>
   <text x="46" y="234" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">3</text>
-  <text x="70" y="234" fill="#1d5f8a" font-size="11">Products, not pipelines — owner · contract · lineage · SLA · monitors · deprecation policy.</text>
+  <text x="70" y="234" fill="#1d5f8a" font-size="11">The data platform — where org data lives (Databricks, Snowflake, Fabric), running the medallion.</text>
 
   <!-- 4 -->
   <rect x="20" y="258" width="720" height="40" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.2" rx="6"/>
   <circle cx="46" cy="278" r="11" fill="#1d5f8a"/>
   <text x="46" y="282" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">4</text>
-  <text x="70" y="282" fill="#1d5f8a" font-size="11">Its own lifecycle — the eight ADLC phases iterate; old bugs corrupt decisions retroactively.</text>
+  <text x="70" y="282" fill="#1d5f8a" font-size="11">Products, not pipelines — owner · contract · lineage · SLA · monitors · deprecation policy.</text>
 
   <!-- 5 -->
   <rect x="20" y="306" width="720" height="40" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.2" rx="6"/>
   <circle cx="46" cy="326" r="11" fill="#1d5f8a"/>
   <text x="46" y="330" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">5</text>
-  <text x="70" y="330" fill="#1d5f8a" font-size="11">AI drafts, humans govern — rules, classification, schema, source-of-truth, access, retention.</text>
+  <text x="70" y="330" fill="#1d5f8a" font-size="11">Its own lifecycle — the eight ADLC phases iterate; old bugs corrupt decisions retroactively.</text>
 
   <!-- 6 -->
   <rect x="20" y="354" width="720" height="40" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.2" rx="6"/>
   <circle cx="46" cy="374" r="11" fill="#1d5f8a"/>
   <text x="46" y="378" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">6</text>
-  <text x="70" y="378" fill="#1d5f8a" font-size="11">Lineage is the handoff — demand source-to-table lineage before accepting any delivery.</text>
+  <text x="70" y="378" fill="#1d5f8a" font-size="11">AI drafts, humans govern — rules, classification, schema, source-of-truth, access, retention.</text>
+
+  <!-- 7 -->
+  <rect x="20" y="402" width="720" height="40" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.2" rx="6"/>
+  <circle cx="46" cy="422" r="11" fill="#1d5f8a"/>
+  <text x="46" y="426" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">7</text>
+  <text x="70" y="426" fill="#1d5f8a" font-size="11">Lineage is the handoff — demand source-to-table lineage before accepting any delivery.</text>
 </svg>

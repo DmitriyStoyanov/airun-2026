@@ -13,7 +13,7 @@ That does not weaken the Factory model. It changes the setup task.
 The Factory must become portable:
 
 - prompts and role packets survive tool substitution;
-- artifact formats survive repository and platform differences;
+- artefact formats survive repository and platform differences;
 - gates survive approval workflow differences;
 - evidence survives audit requirements;
 - orchestration survives when direct integration is blocked.
@@ -36,7 +36,9 @@ Clients often do this because they want delivery outcomes and competence retenti
 | 4 | **Advisory** | EPAM provides method, templates, prompts, coaching, and review |
 | 5 | **Capability-building** | Client participates to retain competence; practices must be visible |
 
-The question is not "who is on the team?" The question is "who owns each artifact and decision?"
+The question is not "who is on the team?" The question is "who owns each artefact and decision?"
+
+![Five ownership modes for a mixed EPAM/client Factory — EPAM-owned, Advisory, Joint, Capability-building, and Client-owned — grouped from EPAM-led through shared to client-led](diagrams/ownership-modes.svg)
 
 ---
 
@@ -49,7 +51,7 @@ An AI Factory network should make capability transfer explicit:
 - which client roles must be able to run or review the Factory;
 - which prompts, templates, and gates are visible to them;
 - which decisions remain human-owned on the client side;
-- which artifacts become part of the client's operating model;
+- which artefacts become part of the client's operating model;
 - which parts EPAM keeps as reusable accelerators.
 
 The best Factory setup gives the client confidence in the outcome and confidence that they are not losing the ability to govern it.

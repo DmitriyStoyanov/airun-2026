@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 230" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="820" height="230" fill="#fafafa" rx="8"/>
+  <text x="410" y="26" text-anchor="middle" font-weight="700" fill="#333" font-size="14">Five ownership modes for a mixed EPAM / client Factory</text>
+
+  <!-- EPAM-owned -->
+  <rect x="15" y="46" width="150" height="140" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="90" y="68" text-anchor="middle" fill="#1d5f8a" font-size="12" font-weight="600">EPAM-owned</text>
+  <line x1="27" y1="78" x2="153" y2="78" stroke="#5b9ec9" stroke-width="1"/>
+  <text x="27" y="98" fill="#1d5f8a" font-size="9">EPAM owns</text>
+  <text x="27" y="113" fill="#1d5f8a" font-size="9">execution,</text>
+  <text x="27" y="128" fill="#1d5f8a" font-size="9">review pattern,</text>
+  <text x="27" y="143" fill="#1d5f8a" font-size="9">and evidence</text>
+
+  <!-- Advisory -->
+  <rect x="176" y="46" width="150" height="140" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="251" y="68" text-anchor="middle" fill="#1d5f8a" font-size="12" font-weight="600">Advisory</text>
+  <line x1="188" y1="78" x2="314" y2="78" stroke="#5b9ec9" stroke-width="1"/>
+  <text x="188" y="98" fill="#1d5f8a" font-size="9">EPAM provides</text>
+  <text x="188" y="113" fill="#1d5f8a" font-size="9">method, templates,</text>
+  <text x="188" y="128" fill="#1d5f8a" font-size="9">prompts, coaching,</text>
+  <text x="188" y="143" fill="#1d5f8a" font-size="9">and review</text>
+
+  <!-- Joint -->
+  <rect x="337" y="46" width="150" height="140" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="412" y="68" text-anchor="middle" fill="#55237d" font-size="12" font-weight="600">Joint</text>
+  <line x1="349" y1="78" x2="475" y2="78" stroke="#8b5db8" stroke-width="1"/>
+  <text x="349" y="98" fill="#55237d" font-size="9">EPAM &amp; client</text>
+  <text x="349" y="113" fill="#55237d" font-size="9">split framing,</text>
+  <text x="349" y="128" fill="#55237d" font-size="9">execution, review,</text>
+  <text x="349" y="143" fill="#55237d" font-size="9">and approval</text>
+
+  <!-- Capability-building -->
+  <rect x="498" y="46" width="150" height="140" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="573" y="68" text-anchor="middle" fill="#55237d" font-size="11" font-weight="600">Capability-building</text>
+  <line x1="510" y1="78" x2="636" y2="78" stroke="#8b5db8" stroke-width="1"/>
+  <text x="510" y="98" fill="#55237d" font-size="9">Client takes part</text>
+  <text x="510" y="113" fill="#55237d" font-size="9">to retain</text>
+  <text x="510" y="128" fill="#55237d" font-size="9">competence;</text>
+  <text x="510" y="143" fill="#55237d" font-size="9">practices stay visible</text>
+
+  <!-- Client-owned -->
+  <rect x="659" y="46" width="150" height="140" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="734" y="68" text-anchor="middle" fill="#7a4a1e" font-size="12" font-weight="600">Client-owned</text>
+  <line x1="671" y1="78" x2="797" y2="78" stroke="#c9956a" stroke-width="1"/>
+  <text x="671" y="98" fill="#7a4a1e" font-size="9">Client owns</text>
+  <text x="671" y="113" fill="#7a4a1e" font-size="9">authority;</text>
+  <text x="671" y="128" fill="#7a4a1e" font-size="9">EPAM defines</text>
+  <text x="671" y="143" fill="#7a4a1e" font-size="9">integration &amp; support</text>
+
+  <text x="410" y="208" text-anchor="middle" fill="#888" font-size="10">Not "who is on the team?" but "who owns each artefact and decision?" · grouped EPAM-led → shared → client-led</text>
+</svg>

@@ -483,4 +483,4 @@ dependency_fallback: artefacts/1000-wide/_fallbacks/10.W.7.sample.md
 - Executive summary that opens with "We are pleased to submit" → the reviewer skips the page. Open with the *win theme*, not the politeness.
 - Open-items log missing → every bid has open items. Naming them shows discipline and gives the bid-review director a steering input.
 
-**Outcome.** You have a `07-proposal-pack.md` that reads as one coherent voice — an executive summary at the top, an RFP-criteria match in the middle, the supporting artefacts behind it, and an honest open-items log at the bottom. **This is the carry-forward to [Module 1111](../1111-assembly-line/) station 10.**
+**Outcome.** You have a `07-proposal-pack.md` that reads as one coherent voice — an executive summary at the top, an RFP-criteria match in the middle, the supporting artefacts behind it, and an honest open-items log at the bottom. **This is the carry-forward to [Module 1111](../1111-assembly-line/) subagent 10.**

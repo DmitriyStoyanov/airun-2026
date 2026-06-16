@@ -27,11 +27,11 @@ katas: [3.W.1, 3.W.2, 3.W.3, 3.W.4, 3.W.5, 3.W.6, 3.W.7, 3.W.8]
 >
 > *Reference case:* Case A — Meridian (the cross-channel availability / click-&-collect assistant). Hold it constant across all eight katas.
 >
-> *Artefact folder:* `artefacts/300-wide/` — every kata writes here. Each kata after the first declares a `consumes_from:` block; fallback inputs live under [`artefacts/300-wide/_fallbacks/`](artefacts/300-wide/_fallbacks/).
+> *Artefact folder (curriculum repo):* `./modules/300-design/artefacts/300-wide/` — you can find output examples there.
 >
 > *How to read every kata.* Each title starts with a verb. Each kata is hard-capped at ~15 minutes — when a step runs long, stop and use the supplied template. Each kata names the artefact it consumes and a **fallback** so you can join mid-series. Two katas (K 3.W.2 heuristic review, K 3.W.4 synthesis) include an adversarial AI step — run it in a **fresh AI session**, never the one that produced the work.
 >
-> *Pick your subject once.* Use a real AI feature from your project if you have one; otherwise run on **[Case A — Meridian](../001-reference-cases.md)**. The whole series anchors on one Meridian feature: the **cross-channel availability / click-&-collect assistant** — the AI surface that tells a shopper whether an item is really on the shelf at a nearby store before they reserve it and drive over. Stay on it across all eight katas so the artefacts compound.
+> *Pick your subject once.* Use a real AI feature from your project if you have one; otherwise run on **Reference Cases** — Case A (Learn portal or curriculum repo: `./modules/001-reference-cases.md`). The whole series anchors on one Meridian feature: the **cross-channel availability / click-&-collect assistant** — the AI surface that tells a shopper whether an item is really on the shelf at a nearby store before they reserve it and drive over. Stay on it across all eight katas so the artefacts compound.
 
 ##### Kata K 3.W.1 — Frame the job & gate the AI
 

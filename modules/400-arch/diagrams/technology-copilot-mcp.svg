@@ -23,7 +23,7 @@
   <rect x="250" y="124" width="150" height="80" fill="#d8eaf6" stroke="#5b9ec9" rx="6"/>
   <text x="325" y="158" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5f8a">MCP server</text>
   <text x="325" y="178" text-anchor="middle" font-size="9.5" fill="#333">exposes every outcome</text>
-  <text x="325" y="222" text-anchor="middle" font-size="9.5" fill="#888">the boundary contract (Topic 2)</text>
+  <text x="325" y="222" text-anchor="middle" font-size="9.5" fill="#888">the boundary contract (Block 2)</text>
 
   <!-- fan arrows MCP -> consumers -->
   <line x1="400" y1="164" x2="444" y2="110" stroke="#999" stroke-width="1.5" marker-end="url(#mcp-arrow)"/>

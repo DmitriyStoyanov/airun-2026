@@ -1,6 +1,6 @@
 ## Abbreviations — Module 700 (Data)
 
-Quick reference for every abbreviation used in this module. Full entries for terms marked ↗ are in the [course glossary](../000-glossary.md).
+Quick reference for every abbreviation used in this module. Full entries for terms marked ↗ are in the course **Glossary** (Learn portal or curriculum repo: `./modules/000-glossary.md`).
 
 ---
 
@@ -34,7 +34,7 @@ Quick reference for every abbreviation used in this module. Full entries for ter
 | **ODCS** | Open Data Contract Standard | Machine-readable YAML data-contract specification (Bitol / LF AI & Data, current version v3.x). The contract format used in K 7.D.2. ↗ |
 | **OLAP** | Online Analytical Processing | Query pattern optimised for aggregations and scans over large datasets — as opposed to OLTP (transactional row lookups). Cloud warehouses and DuckDB are OLAP engines. |
 | **PII** | Personally Identifiable Information | Data fields that identify or can be linked to a specific individual (name, email, government ID, etc.). PII classification is a human-owned decision in this module — the agent surfaces candidates; a human confirms. |
-| **PM** | Product Manager | The role that owns the business question and KPI sign-off. In Module 700 the PM/BA supplies the business questions this module turns into STTM definitions. ↗ (see *PROD/BA* in course glossary) |
+| **PM** | Product Manager | The role that owns the business question and KPI sign-off. Here the PM/BA supplies the business questions this module turns into STTM definitions. ↗ (see *PROD/BA* in course glossary) |
 | **PRD** | Product Requirements Document | The one-page document stating what a feature must do and why. This module consumes the PRD from the PM/BA module as input to STTM authoring. ↗ |
 | **QA** | Quality Assurance | The role that owns quality expectations. The QA module supplies the quality expectations the DQ gates in this module enforce. |
 | **RCA** | Root Cause Analysis | Structured investigation to identify the underlying cause of a data-quality failure or pipeline incident, rather than treating the symptom. |

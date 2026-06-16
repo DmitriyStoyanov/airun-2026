@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" font-family="system-ui,sans-serif" font-size="12">
-  <rect width="720" height="470" fill="#fafafa" rx="8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 505" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="505" fill="#fafafa" rx="8"/>
   <defs>
     <marker id="swvw--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="4" markerHeight="3" orient="auto-start-reverse">
       <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
@@ -36,34 +36,39 @@
   <line x1="185" y1="266" x2="185" y2="274" stroke="#999" stroke-width="1.5" marker-end="url(#swvw--arrow)"/>
   <line x1="185" y1="330" x2="185" y2="338" stroke="#999" stroke-width="1.5" marker-end="url(#swvw--arrow)"/>
 
-  <!-- RIGHT: workflow (6 steps) -->
-  <rect x="390" y="84" width="290" height="54" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
-  <text x="404" y="106" font-size="11" fill="#1e6b2a">Write the rules a good answer</text>
-  <text x="404" y="123" font-size="11" fill="#1e6b2a">must follow</text>
+  <!-- RIGHT: workflow (7 steps) -->
+  <rect x="390" y="84" width="290" height="45" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="404" y="103" font-size="10.5" fill="#1e6b2a">Version the rubric with the prompt</text>
+  <text x="404" y="119" font-size="10.5" fill="#1e6b2a">and threshold policy</text>
 
-  <rect x="390" y="148" width="290" height="54" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
-  <text x="404" y="171" font-size="11" fill="#1e6b2a">Collect real example questions —</text>
-  <text x="404" y="188" font-size="11" fill="#1e6b2a">the start of the golden set</text>
+  <rect x="390" y="142" width="290" height="45" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="404" y="161" font-size="10.5" fill="#1e6b2a">Build the golden set: happy, edge,</text>
+  <text x="404" y="177" font-size="10.5" fill="#1e6b2a">adversarial, multilingual, sensitive</text>
 
-  <rect x="390" y="212" width="290" height="54" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
-  <text x="404" y="234" font-size="11" fill="#1e6b2a">Run the feature, score each output</text>
-  <text x="404" y="251" font-size="11" fill="#1e6b2a">against the rules</text>
+  <rect x="390" y="200" width="290" height="45" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="404" y="219" font-size="10.5" fill="#1e6b2a">Calibrate the judge against</text>
+  <text x="404" y="235" font-size="10.5" fill="#1e6b2a">human-scored anchors</text>
 
-  <rect x="390" y="276" width="290" height="54" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
-  <text x="404" y="298" font-size="11" fill="#1e6b2a">Ship only when the pass rate</text>
-  <text x="404" y="315" font-size="11" fill="#1e6b2a">clears the bar</text>
+  <rect x="390" y="258" width="290" height="45" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="404" y="277" font-size="10.5" fill="#1e6b2a">Run red-team log and bias</text>
+  <text x="404" y="293" font-size="10.5" fill="#1e6b2a">spot-check before release</text>
 
-  <rect x="390" y="340" width="290" height="54" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
-  <text x="404" y="362" font-size="11" fill="#1e6b2a">Wire the check into CI and into</text>
-  <text x="404" y="379" font-size="11" fill="#1e6b2a">production (sample live traffic)</text>
+  <rect x="390" y="316" width="290" height="45" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="404" y="335" font-size="10.5" fill="#1e6b2a">Gate CI on pass thresholds,</text>
+  <text x="404" y="351" font-size="10.5" fill="#1e6b2a">retries, and escalation policy</text>
 
-  <rect x="390" y="404" width="290" height="54" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
-  <text x="404" y="426" font-size="11" fill="#1e6b2a">New complaint → add it to the</text>
-  <text x="404" y="443" font-size="11" fill="#1e6b2a">examples; the next regression catches it</text>
+  <rect x="390" y="374" width="290" height="45" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="404" y="393" font-size="10.5" fill="#1e6b2a">Run drift monitor on sampled</text>
+  <text x="404" y="409" font-size="10.5" fill="#1e6b2a">live traffic</text>
 
-  <line x1="535" y1="138" x2="535" y2="146" stroke="#999" stroke-width="1.5" marker-end="url(#swvw--arrow)"/>
-  <line x1="535" y1="202" x2="535" y2="210" stroke="#999" stroke-width="1.5" marker-end="url(#swvw--arrow)"/>
-  <line x1="535" y1="266" x2="535" y2="274" stroke="#999" stroke-width="1.5" marker-end="url(#swvw--arrow)"/>
-  <line x1="535" y1="330" x2="535" y2="338" stroke="#999" stroke-width="1.5" marker-end="url(#swvw--arrow)"/>
-  <line x1="535" y1="394" x2="535" y2="402" stroke="#999" stroke-width="1.5" marker-end="url(#swvw--arrow)"/>
+  <rect x="390" y="432" width="290" height="45" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="404" y="451" font-size="10.5" fill="#1e6b2a">New complaint → golden-set entry</text>
+  <text x="404" y="467" font-size="10.5" fill="#1e6b2a">and rubric changelog</text>
+
+  <line x1="535" y1="129" x2="535" y2="140" stroke="#999" stroke-width="1.5" marker-end="url(#swvw--arrow)"/>
+  <line x1="535" y1="187" x2="535" y2="198" stroke="#999" stroke-width="1.5" marker-end="url(#swvw--arrow)"/>
+  <line x1="535" y1="245" x2="535" y2="256" stroke="#999" stroke-width="1.5" marker-end="url(#swvw--arrow)"/>
+  <line x1="535" y1="303" x2="535" y2="314" stroke="#999" stroke-width="1.5" marker-end="url(#swvw--arrow)"/>
+  <line x1="535" y1="361" x2="535" y2="372" stroke="#999" stroke-width="1.5" marker-end="url(#swvw--arrow)"/>
+  <line x1="535" y1="419" x2="535" y2="430" stroke="#999" stroke-width="1.5" marker-end="url(#swvw--arrow)"/>
 </svg>

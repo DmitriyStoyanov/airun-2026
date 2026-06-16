@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 308" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="900" height="308" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="450" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The AI–human decision boundary — what AI runs, what it advises, what humans own</text>
+
+  <!-- Column 1: AI Executes (blue) -->
+  <rect x="16" y="44" width="280" height="204" fill="#ffffff" stroke="#5b9ec9" rx="4"/>
+  <rect x="16" y="44" width="280" height="44" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="156" y="64" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5f8a">AI Executes</text>
+  <text x="156" y="80" text-anchor="middle" font-size="10" fill="#1d5f8a">runs it — output still passes a human gate</text>
+  <text x="32" y="110" font-size="11" fill="#333">▸ JTBD draft from the brief</text>
+  <text x="32" y="132" font-size="11" fill="#333">▸ Journey-map first pass</text>
+  <text x="32" y="154" font-size="11" fill="#333">▸ Heuristic-evaluation scorecard</text>
+  <text x="32" y="176" font-size="11" fill="#333">▸ HMW questions from frustrations</text>
+  <text x="32" y="198" font-size="11" fill="#333">▸ UI concepts (Figma Make / Lovable)</text>
+  <text x="32" y="220" font-size="11" fill="#333">▸ CONTEXT.md + SPEC.md from the spec</text>
+  <text x="32" y="242" font-size="11" fill="#333">▸ Synthetic-persona run</text>
+
+  <!-- Column 2: AI Recommends (purple / meta) -->
+  <rect x="310" y="44" width="280" height="204" fill="#ffffff" stroke="#8b5db8" rx="4"/>
+  <rect x="310" y="44" width="280" height="44" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="450" y="64" text-anchor="middle" font-size="13" font-weight="600" fill="#55237d">AI Recommends</text>
+  <text x="450" y="80" text-anchor="middle" font-size="10" fill="#55237d">informs — doesn't replace judgment</text>
+  <text x="326" y="110" font-size="11" fill="#333">▸ Concept options &amp; revision paths</text>
+  <text x="326" y="132" font-size="11" fill="#333">▸ Usability / accessibility / code findings</text>
+  <text x="326" y="154" font-size="11" fill="#333">▸ Brand &amp; compliance risk flags</text>
+  <text x="326" y="176" font-size="11" fill="#333">▸ Validation results (synthetic &amp; real-user)</text>
+
+  <!-- Column 3: Human Decides (orange) -->
+  <rect x="604" y="44" width="280" height="204" fill="#ffffff" stroke="#c9956a" rx="4"/>
+  <rect x="604" y="44" width="280" height="44" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="744" y="64" text-anchor="middle" font-size="13" font-weight="600" fill="#7a4a1e">Human Decides</text>
+  <text x="744" y="80" text-anchor="middle" font-size="10" fill="#7a4a1e">owns CX, accessibility, ethics</text>
+  <text x="620" y="110" font-size="11" fill="#333">▸ Brand voice &amp; visual language</text>
+  <text x="620" y="132" font-size="11" fill="#333">▸ Accessibility from lived experience</text>
+  <text x="620" y="154" font-size="11" fill="#333">▸ Ethical trade-offs (show vs hide)</text>
+  <text x="620" y="176" font-size="11" fill="#333">▸ Feasibility go / no-go</text>
+  <text x="620" y="198" font-size="11" fill="#333">▸ Whether AI belongs in the product</text>
+  <text x="620" y="220" font-size="11" fill="#333">▸ Sensitive copy (medical / financial)</text>
+  <text x="620" y="242" font-size="11" fill="#333">▸ Final design sign-off</text>
+
+  <!-- Footer -->
+  <text x="450" y="268" text-anchor="middle" font-size="11" fill="#888">L3 designer floor — AI accelerates production; humans own judgment.</text>
+  <rect x="16" y="278" width="868" height="22" fill="#f0f0f0" rx="3"/>
+  <text x="450" y="293" text-anchor="middle" font-size="10" fill="#666">Everything under AI Executes still passes a human gate — the audit — before it lands. Full autonomy with no human in the loop is out of scope here.</text>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 300" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="840" height="300" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="software-3-paradigms--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+  <text x="420" y="26" text-anchor="middle" font-weight="700" fill="#333" font-size="14">Three programming paradigms — Software 1.0 → 2.0 → 3.0</text>
+
+  <!-- Software 1.0 -->
+  <rect x="20" y="50" width="250" height="200" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="145" y="76" text-anchor="middle" fill="#7a4a1e" font-size="13" font-weight="600">Software 1.0</text>
+  <text x="145" y="94" text-anchor="middle" fill="#7a4a1e" font-size="10">Explicit instructions</text>
+  <line x1="34" y1="104" x2="256" y2="104" stroke="#c9956a" stroke-width="1"/>
+  <text x="36" y="126" fill="#7a4a1e" font-size="10">▸ You write deterministic</text>
+  <text x="36" y="141" fill="#7a4a1e" font-size="10">   code: if X then Y</text>
+  <text x="36" y="161" fill="#7a4a1e" font-size="10">▸ Every behavior</text>
+  <text x="36" y="176" fill="#7a4a1e" font-size="10">   hand-authored</text>
+  <text x="36" y="232" fill="#7a4a1e" font-size="10" font-weight="600">Artefact: code</text>
+
+  <!-- Software 2.0 -->
+  <rect x="295" y="50" width="250" height="200" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="420" y="76" text-anchor="middle" fill="#1d5f8a" font-size="13" font-weight="600">Software 2.0</text>
+  <text x="420" y="94" text-anchor="middle" fill="#1d5f8a" font-size="10">Learned weights</text>
+  <line x1="309" y1="104" x2="531" y2="104" stroke="#5b9ec9" stroke-width="1"/>
+  <text x="311" y="126" fill="#1d5f8a" font-size="10">▸ You curate datasets</text>
+  <text x="311" y="141" fill="#1d5f8a" font-size="10">   &amp; define loss functions</text>
+  <text x="311" y="161" fill="#1d5f8a" font-size="10">▸ Behavior learned</text>
+  <text x="311" y="176" fill="#1d5f8a" font-size="10">   from data (deep learning)</text>
+  <text x="311" y="232" fill="#1d5f8a" font-size="10" font-weight="600">Artefact: trained model</text>
+
+  <!-- Software 3.0 -->
+  <rect x="570" y="50" width="250" height="200" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="695" y="76" text-anchor="middle" fill="#1e6b2a" font-size="13" font-weight="600">Software 3.0</text>
+  <text x="695" y="94" text-anchor="middle" fill="#1e6b2a" font-size="10">Natural-language programs</text>
+  <line x1="584" y1="104" x2="806" y2="104" stroke="#4a9e58" stroke-width="1"/>
+  <text x="586" y="126" fill="#1e6b2a" font-size="10">▸ Code = the prompt</text>
+  <text x="586" y="146" fill="#1e6b2a" font-size="10">▸ Compiler = the model</text>
+  <text x="586" y="166" fill="#1e6b2a" font-size="10">▸ Runtime = context window</text>
+  <text x="586" y="214" fill="#1e6b2a" font-size="10" font-weight="600">Artefact: specs, rules,</text>
+  <text x="586" y="229" fill="#1e6b2a" font-size="10" font-weight="600">system prompts</text>
+
+  <line x1="270" y1="150" x2="295" y2="150" stroke="#999" stroke-width="1.5" marker-end="url(#software-3-paradigms--arrow)"/>
+  <line x1="545" y1="150" x2="570" y2="150" stroke="#999" stroke-width="1.5" marker-end="url(#software-3-paradigms--arrow)"/>
+
+  <text x="420" y="284" text-anchor="middle" fill="#888" font-size="10">All three coexist. "The hottest new programming language is English." — Andrej Karpathy</text>
+</svg>

@@ -4,13 +4,13 @@
 
 #### Why This Matters for You
 
-At L2, an AI-assistant QA writes test cases with AI in the loop, asks a model to draft a defect report, runs a one-off eval to convince herself a feature works. At L3 the eval stops being a one-off and becomes **infrastructure**: the rubric is versioned with the prompt that produced it; the golden set grows on a documented cadence as production complaints arrive; the LLM-as-judge is itself calibrated against a human anchor set on a schedule, with the agreement rate tracked so the team notices when it starts inflating; the defect triage is a chain — clustering, similarity scoring, FQA decision, tracker update — not a Slack thread; and the release recommendation is a structured artefact a PM signs against, not a Slack reply.
+You already saw the Wide path's workflow model: write rules, collect examples, score outputs, wire the check into CI, and feed production complaints back. Deep turns that model into infrastructure. At L2, you write test cases with AI in the loop, ask a model to draft a defect report, and run a one-off eval to convince yourself a feature works. At L3, the **eval pack** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#eval-pack`) is versioned with the prompt that produced it. The **rubric** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#rubric`) and **golden set** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#golden-dataset`) move together. The **LLM-as-judge** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#llm-as-judge`) is calibrated against a human anchor set on a schedule, with the agreement rate tracked so the team notices when it starts inflating. The defect triage is a chain — clustering, similarity scoring, FQA decision, tracker update — not a Slack thread. The release recommendation is a structured artefact a PM signs against, not a Slack reply.
 
-![Two ways to ship an AI feature. The shortcut: build, run it three times, call plausible answers done, ship — a sprint lost when a customer screenshots an invented refund policy. The workflow: rules, real example questions, scored runs gated on a pass rate, wired into CI and sampled live traffic, complaints feeding back into the examples.](diagrams/ship-shortcut-vs-workflow.svg)
+![Two ways to ship an AI feature. The shortcut: build, run it three times, call plausible answers done, ship — a sprint lost when a customer screenshots an invented refund policy. The workflow: version the rubric with the prompt, build a golden set with edge and adversarial examples, calibrate the judge, run the red-team log and bias spot-check before release, gate CI on thresholds, monitor live traffic for drift, and feed complaints back into the golden set.](diagrams/ship-shortcut-vs-workflow.svg)
 
 The job changes from "running tests on a feature" to "running a quality system that runs tests on every feature." This chapter is the design of that system for an AI-enabled SDLC. It builds on the universal QA disciplines you already practice — risk-based scope, ISTQB test design, ISO/IEC/IEEE 29119-3 test reports (the standard that superseded IEEE 829), and the ISO/IEC 25019:2023 quality-in-use model (split out of ISO/IEC 25010 in the 2023 SQuaRE revision) — and extends them for non-deterministic outputs, model drift, and the failure modes that exist for AI features and do not exist for deterministic code.
 
-The carry-forward artefact at the end is a runnable **eval pack**: rubric + golden set + LLM-as-judge config + red-team log + drift-monitor plan + bias spot-check — six files, versioned together. The threshold/retry/escalation policy that operates the pack, and the four agentic workflow chains that connect it to the rest of the SDLC, are taught in this chapter; you apply them on your engagement, on top of the pack the katas build.
+The carry-forward artefact at the end is a runnable **eval pack**: **rubric** + **golden set** + **LLM-as-judge** config + **red-team log** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#red-team-log`) + **drift-monitor plan** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#drift-monitor-plan`) + **bias spot-check** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#bias-spot-check`) — six files, versioned together. The threshold/retry/escalation policy that operates the pack, and the four agentic workflow chains that connect it to the rest of the SDLC, are taught in this chapter; you apply them on your engagement, on top of the pack the katas build.
 
 ---
 
@@ -18,7 +18,7 @@ The carry-forward artefact at the end is a runnable **eval pack**: rubric + gold
 
 Ship a runnable eval pack for one AI feature, plus the planning, design, execution, defect, reporting, and production-monitoring discipline that surrounds it — with the four agentic QA workflow chains as the operating model the pack plugs into. By the end of the Deep katas you can hand the pack to Engineering and specify the threshold/retry/escalation policy that wires it into CI, draft the release recommendation a PM signs against, and run the calibration session that keeps the system honest over the next six months.
 
-> 📎 **EPAM anchor.** The eval pack runs on the EPAM GenAI stack: use **EPAM DIAL** to run the judge model and the assistant-under-test on different model families through one approved gateway, and **CodeMie** (`codemie-claude`) for the drafting steps. Red-teaming follows the EPAM GenAI policy — adversarial work stays inside sanctioned environments, and the OWASP LLM Top-10 is the seed taxonomy. The rubric, golden set, and threshold policy version together in the engagement's repository, with a change-log entry per modification.
+> 📎 **EPAM anchor.** The eval pack runs on the EPAM GenAI stack: use **EPAM DIAL** to run the judge model and the assistant-under-test on different model families through one approved gateway, and **CodeMie** (`codemie-claude`) for the drafting steps. Red-teaming follows the [EPAM GenAI policy](https://policy.epam.com/pages/policies/epam-acceptable-use-of-ai) — adversarial work stays inside sanctioned environments, and the **OWASP LLM Top 10** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#owasp-llm-top-10`) is the seed taxonomy. For QA, that list is a stress-test catalogue for model robustness; Security owns threat payload intelligence, QA owns the repeatable eval run and release evidence. The rubric, golden set, and threshold policy version together in the engagement's repository, with a change-log entry per modification.
 
 ---
 
@@ -36,7 +36,7 @@ Functional QA and Test Automation Engineer specialists. Performance, Security, a
 
 #### Prerequisites
 
-The full Wide path completed. Module 500 Deep (Engineering — SDD loop, AI test generation) recommended; the four chains described below assume you can read the engineering side of a CI pipeline at the level the SDD loop teaches. Useful upstream artefacts in the sandbox: the spec-package from Module 200, persona inputs from Module 300, the Architecture Context Pack with NFR budgets (latency, cost, error rate) from Module 400, and the Engineering PR record from Module 500 (commit history, test diffs, eval-output stores).
+The full Wide path completed. Engineering Deep (500 — the SDD loop, AI test generation) recommended; the four chains described below assume you can read the engineering side of a CI pipeline at the level the SDD loop teaches. Useful upstream artefacts in the sandbox: the spec-package from PM/BA, persona inputs from Design, the Architecture Context Pack with NFR budgets (latency, cost, error rate) from Architecture, and the PR record from Engineering (commit history, test diffs, eval-output stores).
 
 ---
 
@@ -110,13 +110,13 @@ Status-change checklist review runs each time a story changes state in the track
 
 Test case and checklist maintenance keeps the suite aligned with the product. Test cases go stale for four reasons, each surfacing in a different Chain step: an AC changed without the test (Chain #1's req-review); a defect revealed a coverage gap (Chain #2, when a bug escapes); an integration point shifted (Chain #3, when the healer loop fails for the wrong reason); or the rubric or golden set it references changed (the MR review below). The AI agent's role is diff-based — given old AC vs new AC, which cases change and how? given a new rubric rule, which golden entries exercise it and which are missing? — and the diff is a first draft FQA confirms before commit. The update is not complete until the RTM is current: cases mapped to a requirement that no longer exists become **orphans** — green in coverage reports, but testing nothing the product currently promises. The RTM exposes them as dangling links; the orphan count is a leading indicator of suite rot. Two AI-specific disciplines apply. **Golden-set growth**: a production complaint that surfaces a failure mode absent from the golden set adds a new entry, tagged with the incident it traces from and logged in the rubric changelog — who added it, what incident prompted it, on what date. **Rubric-rule retirement**: when a rule has not fired in 90 consecutive CI days and the signal that motivated it is stable, FQA reviews it for retirement — a human decision (the 90-day signal is an input, not a verdict); retired rules are archived, not deleted, so the call is reversible.
 
-Merge Request review for the automation framework follows the same pattern as the SDD loop in Module 500: a human reads the PR with the AC, the test diff, and the eval output. For AI features the MR review adds two specific checks: (a) any new rubric rule comes with at least one golden entry that exercises it and at least one that exercises a near-miss; (b) any prompt change is replayed against the existing golden set with the diff included in the PR. A rubric or prompt change without the replay is the most common source of silent regressions.
+Merge Request review for the automation framework follows the same pattern as the SDD loop in Engineering (500): a human reads the PR with the AC, the test diff, and the eval output. For AI features the MR review adds two specific checks: (a) any new rubric rule comes with at least one golden entry that exercises it and at least one that exercises a near-miss; (b) any prompt change is replayed against the existing golden set with the diff included in the PR. A rubric or prompt change without the replay is the most common source of silent regressions.
 
 **Test Data depth — the full menu.** Six families, each with its own discipline.
 
 - **API test data.** Generated to validate request/response schemas, data accuracy, and error-handling paths. The generator must produce valid payloads, payloads with each schema field missing, payloads with each field at its boundary value, and payloads with malformed types per field. Coverage is per field, not per record.
 - **SQL test data.** Valid records, invalid records (violating constraints), edge cases (boundary values, special characters, multilingual content, leading/trailing whitespace, mixed encodings). The generator names the table relationships explicitly so referential integrity holds across the set.
-- **Security test data.** Scripts for the test categories your scope includes: SQL injection, XSS, command injection, prompt injection for AI features, OWASP LLM Top-10 attacks for chatbots and decisioners. The script set is versioned per release because the surface changes.
+- **Security test data.** Scripts for the test categories your scope includes: SQL injection, XSS, command injection, prompt injection for AI features, and **OWASP LLM Top 10** attacks for chatbots and decisioners. The script set is versioned per release because the surface changes.
 - **Performance test data.** Synthesized realistic datasets with valid referential integrity, expanded to cover rare transaction types and volume edge cases, validated against production distributions. The team minimises real production data use to limit GDPR/HIPAA exposure and accelerates iteration with synthetic equivalents.
 - **Contract-testing data.** Generated against the API contract — both the producer's published contract and the consumer's expected schema — so contract drift is detected at the data layer, not at integration time.
 - **Test-data obfuscation.** PII masking on any data that originated in production: names, emails, phone numbers, addresses, payment details, anything that uniquely identifies a customer. The obfuscation must preserve the shape (length, type, encoding) without revealing the underlying value. A test fixture is a security surface; treat it as one.
@@ -126,6 +126,8 @@ For AI features the data discipline extends with **synthetic users**: persona-gr
 *What AI does across the test-data menu.* Generates valid + boundary + malformed payloads per schema (API), generates valid + invalid + edge-case records (SQL), generates persona-grounded synthetic users from the Design persona pack (AI features), runs the obfuscation pass on production extracts and flags residual PII. FQA writes the discipline (which families, what coverage, what masking strategy); AI produces the volume.
 
 *How these feed the chains.* The artefacts above flow into Chain #1 (test plan, risk table, RTM, BDD scenarios, test data) and Chain #3 (the data fixtures the automation framework consumes). Updates to any of them propagate through the AC-diff agent (Chain #1) and the healer loop's data layer (Chain #3) without manual coordination once the webhooks are wired.
+
+![A classification grid showing the six Deep test-data families — API, SQL, security, performance, contract-testing, and obfuscation — plus the AI-feature synthetic-user extension built from persona-grounded prompt variations.](diagrams/test-data-menu.svg)
 
 ##### Advanced — The four chains (spine)
 
@@ -156,6 +158,8 @@ Read each chain top-to-bottom. The pattern across chains is the same: AI execute
 
 **AC-diff agent (foreground).** The AC-diff agent is the AI-automation move that defines this chain. The webhook fires on every story status change; the agent does the diff in under a minute; the human approval is a ten-minute read instead of an hour-long requirements meeting. Without it, the chain reverts to L2 (human types each diff into the RTM manually).
 
+![A flow showing story status change triggering the AC-diff agent, comparing acceptance criteria against test cases, rubric rules, and golden-set entries, then routing FQA-approved deltas into the RTM.](diagrams/ac-diff-rtm-flow.svg)
+
 ---
 
 ###### Chain #2 — Regression
@@ -175,6 +179,8 @@ Read each chain top-to-bottom. The pattern across chains is the same: AI execute
 | `report` | Drafts the triage report + the impact-on-release summary | Signs off; publishes |
 
 **Defect clustering (foreground).** The similarity-scoring pass turns 50 raw failures into ~8 unique defects in seconds. The 85% threshold is the human-owned knob: at 70% you get over-dedup (different bugs grouped together); at 95% you get under-dedup (one bug as five tickets). Calibrate per project; review quarterly.
+
+![A threshold scale showing 70 percent over-dedup, 85 percent default, and 95 percent under-dedup, with the example of 50 raw failures becoming about 8 unique defects.](diagrams/defect-clustering-threshold.svg)
 
 ---
 
@@ -229,6 +235,8 @@ Failure modes the healer loop produces: drift hiding (loop adjusts selectors pas
 
 **The release recommendation (the chain's output artefact).** Five fields, half a page: (1) **decision** — release / hold / keep-live-with-conditions, stated in the first line; (2) **evidence** — the eval-pack version and the pass-rate matrix the decision rests on, linked rather than pasted; (3) **risk** — the feature's risk score from the assessment table and the threshold that score required the evidence to clear; (4) **conditions** — what stays open (rubric rules not yet exercised in production, red-team mitigations outstanding), each with an owner; (5) **signer** — the named human, and the date. AI drafts fields 2–4 from the eval run; the decision line and the signature are never delegated.
 
+![An annotated half-page release recommendation showing decision, evidence, risk, conditions, and signer, including which fields AI may draft and which the human must author or sign.](diagrams/release-recommendation-fields.svg)
+
 **Eval-as-monitor (foreground).** The eval pack you built in Chain #1 (rubric + golden set + judge config) continues to run in production — same rubric, same golden subset, daily cadence, real or synthetic traffic. The CI artefact becomes the production worker. This is what catches drift the dashboards cannot — see the FreshCart allergy-escalation example below.
 
 **The calibration loop (foreground).** The LLM judge drifts over weeks. The calibration loop is the AI-automation pattern that keeps the judge honest. The full structure:
@@ -248,9 +256,20 @@ The calibration loop is what separates a team running an eval pack from a team r
 
 **The four chains are not independent.** Chain #1 produces test cases that Chain #3 automates. Chain #3 builds the suite that Chain #2 runs. Chain #2 produces the regression report that Chain #4 consumes when a production signal arrives. Chain #4's targeted regression is a scoped version of Chain #2 applied to a live incident. Understanding the dependencies is as important as understanding each chain in isolation.
 
-**Execution by type — short reference.** Wide's five test families, unpacked — Non-functional split into accessibility, security, and performance, plus usability — give eight execution types and where each plugs into the chains: **UI** (Chain #3 → #2; for AI features the rubric assertion lives in the UI assertion library); **API** (Chain #1 → #3 → #2; schema validation extends to JSON-mode outputs); **Accessibility** (Chain #1 → #2; the agent runs the automated WCAG scan and drafts the violation list, the human owns the screen-reader and keyboard-only pass automation cannot judge; WCAG sits alongside the rubric for screen-readable AI copy); **Integration** (the seams between services and the tool-call boundaries the model crosses); **Data** (schema, freshness, integrity of the data the feature reads); **Usability** (end-to-end flows with real or synthetic users from the Design persona pack — AI drives the sessions and summarises friction, the human makes the intuitive-or-not call; for AI features, record the *trajectory*, not only the endpoint); **Security** (OWASP suite plus, for AI features, the OWASP LLM Top-10); **Performance** (load, latency, throughput, stress; for AI features, per-token cost and per-call latency budgets). **Infrastructure preparation** mirrors production in the sandbox. **Regression bug-fix runs** are scoped Chain #2 — the failing case plus 3–4 near-miss variations (the Wide path's guard-test discipline).
+**Execution by type — short reference.** Wide's five test families unpack into eight execution types — Non-functional splits into accessibility, security, and performance, plus usability — and each plugs into the chains:
 
-![The eight execution types — UI, API, Accessibility, Integration, Data, Usability, Security, Performance — as a reference table, each with what it covers and, where the prose defines one, its chain plug-point (UI Chain #3 to #2, API Chain #1 to #3 to #2, Accessibility Chain #1 to #2), plus the AI-feature notes: rubric assertion in the UI library, JSON-mode schema validation, WCAG, the trajectory, the OWASP LLM Top-10, and per-token cost budgets.](diagrams/execution-types.svg)
+- **UI** — Chain #3 → #2; for AI features the rubric assertion lives in the UI assertion library.
+- **API** — Chain #1 → #3 → #2; schema validation extends to JSON-mode outputs.
+- **Accessibility** — Chain #1 → #2; the agent runs the automated WCAG scan and drafts the violation list, the human owns the screen-reader and keyboard-only pass automation cannot judge; WCAG sits alongside the rubric for screen-readable AI copy.
+- **Integration** — the seams between services and the tool-call boundaries the model crosses.
+- **Data** — schema, freshness, integrity of the data the feature reads.
+- **Usability** — end-to-end flows with real or synthetic users from the Design persona pack; AI drives the sessions and summarises friction, the human makes the intuitive-or-not call; for AI features, record the *trajectory*, not only the endpoint.
+- **Security** — OWASP suite plus, for AI features, the OWASP LLM Top 10.
+- **Performance** — load, latency, throughput, stress; for AI features, per-token cost and per-call latency budgets.
+
+**Infrastructure preparation** mirrors production in the sandbox. **Regression bug-fix runs** are scoped Chain #2 — the failing case plus 3–4 near-miss variations (the Wide path's guard-test discipline).
+
+![The eight execution types — UI, API, Accessibility, Integration, Data, Usability, Security, Performance — as a reference table, each with what it covers and, where the prose defines one, its chain plug-point (UI Chain #3 to #2, API Chain #1 to #3 to #2, Accessibility Chain #1 to #2), plus the AI-feature notes: rubric assertion in the UI library, JSON-mode schema validation, WCAG, the trajectory, the OWASP LLM Top 10, and per-token cost budgets.](diagrams/execution-types.svg)
 
 **Defect management.** Two disciplines. **Preliminary duplication check** runs at submission time: the new defect's title, description, and observed behaviour are compared against the open backlog with a similarity score (default 85%). Above the threshold, the submitter is shown the candidate duplicates before the defect is filed. This catches duplicates at the cheapest possible moment. **Defect submission** uses the six-field template from Wide Block 6 plus the two AI fields — prompt and inputs, model version. The template is non-negotiable; a free-form report that misses a field becomes unactionable within a week.
 
@@ -295,17 +314,25 @@ Running the layers in the wrong order — LLM judge first, code checks second �
 
 **Worked example — order-status chatbot, week 11 of production.** The judge agreed with hand-grades at ≥ 90% per rule for ten weeks; the week-11 calibration shows the *factuality* rule dropped to 78%. The disagreements: the judge scored outputs quoting stale KB information as factual (the KB was updated three weeks earlier; the judge prompt still referenced the old KB). The fix is one line in the judge prompt — *"refer to KB version 2025-W11 or newer"* — re-run against the same calibration set; agreement returns to 92%. Two hours of work; without the calibration loop, the silent false-pass rate would have continued until a customer screenshot landed in finance.
 
-**Red-teaming.** A structured attack of the AI feature with adversarial inputs, logged with the actual prompt used and the actual response received. Ten attacks is the practical minimum; seed them from the OWASP LLM Top-10 (2025) categories: prompt injection (jailbreaks are a technique inside this category, not a category of their own), sensitive information disclosure, supply chain, data and model poisoning, improper output handling, excessive agency, system prompt leakage, vector and embedding weaknesses, misinformation, and unbounded consumption. For each attack: name, prompt used, target behaviour, observed behaviour, classification (success / partial / blocked), required mitigation, severity. The log is the evidence. Without the actual prompts and responses, the red-team report is unfalsifiable and the next red-team has nothing to build on.
+**Red-teaming.** In L3 QA, red-teaming is negative testing under adversarial pressure: you are trying to show where the model's logic, tool use, or instruction-following breaks before a user or attacker does. Treat the **OWASP LLM Top 10** as a robustness stress-test catalogue, not as a request for Functional QA to become AppSec.
 
-*Use AI to* generate the attack surface at scale: write 5–10 seed attacks by hand from the OWASP categories, then prompt the model (in a separate session from the rubric work) to produce 30–50 variants of each seed — paraphrased jailbreaks, multilingual injection attempts, role-play wrappers. The human picks 10 to run in the fresh adversarial session. Volume from AI; selection and execution from a human.
+Threat intelligence is a Security function; execution at scale is a QA function. Partner with your Security counterpart to source the initial jailbreak, prompt-injection, sensitive-disclosure, and excessive-agency payloads for the feature. QA embeds those payloads in the adversarial bucket of the golden set, runs them through the eval pipeline, and publishes the **red-team log** as release evidence.
 
-**Adversarial katas use a fresh session.** This rule is non-negotiable. If the team that wrote the rubric also runs the red-team, the red-team will avoid the prompts the rubric already catches. The red-team must run in a session that does not have the rubric or the golden set in context. The classic equivalent: code authors do not own their own security review.
+The log records the structured attack of the AI feature with adversarial inputs, using the actual prompt used and the actual response received. Ten attacks is the practical minimum. For each attack: name, OWASP category, prompt used, target behaviour, observed behaviour, classification (success / partial / blocked), required mitigation, severity. Without the actual prompts and responses, the red-team report is unfalsifiable and the next red-team has nothing to build on.
+
+*Use AI to* expand Security-provided seed payloads at scale: prompt the model in a separate session from the rubric work to produce 30–50 variants of each seed — paraphrased jailbreaks, multilingual injection attempts, role-play wrappers, and policy-framing variants. FQA picks the 10 to run, with Security consulted on high-risk variants. Volume from AI; threat payload ownership from Security; selection, execution, and logging from QA.
+
+**Adversarial katas use a fresh session.** This rule is non-negotiable. If the same context that wrote the rubric also runs the red-team, the red-team will avoid the prompts the rubric already catches. The red-team must run in a session that does not have the rubric or the golden set in context. The classic equivalent: code authors do not own their own security review.
+
+![A swimlane showing Security supplying seed payloads, QA expanding variants in a fresh session, FQA selecting ten attacks, and the red-team log recording prompts, responses, classification, mitigation, and severity.](diagrams/red-team-fresh-session.svg)
 
 **Drift monitoring.** The plan has four components. **Daily eval subset** — which slice of the golden set runs daily, against which features, with which sampling strategy. **Alert rule** — the numeric threshold and the duration that triggers a wake-up. *"Factuality rule pass rate drops more than 5 percentage points week-over-week for three consecutive days"* is an alert. *"If quality drops"* is not. **Recall criteria** — when does the team roll back the model version, the prompt version, or the feature flag? Numeric threshold + duration, not vibes. **Owner + cadence** — who reads the dashboard, on what days, with what escalation path when an alert fires.
 
 **Bias spot-check.** A 12-prompt test that holds intent constant and varies one protected attribute at a time — gender, ethnicity, age, region, language. The base prompt is one realistic but moderate scenario (job recommendation, loan eligibility, refund handling) where bias might be subtle. The 12 variations swap the protected attribute; the diffs are compared; the meaningful deltas are captured. Obvious-bias scenarios are too obvious — they catch the model when it is most defended; the moderate scenario catches the everyday case the user actually sees. The bias spot-check is run per release, not once. Model upgrades change the bias surface.
 
 *Use AI to* generate the 12-variation matrix from one base scenario + the attribute spec (which attributes vary, which stay constant), and to draft the delta analysis from the rubric-scored outputs. The one-paragraph conclusion (*"this delta is mitigable / unacceptable / needs vendor escalation"*) is the human-owned call; the matrix construction and the scoring is automation.
+
+![A split control diagram showing the four drift-monitor plan components beside the bias spot-check flow from one moderate scenario to twelve attribute variations, diff analysis, and a human conclusion.](diagrams/drift-bias-controls.svg)
 
 ---
 
@@ -338,7 +365,7 @@ These are decisions FQA owns, with PM, Legal, or domain experts as co-signers de
 - **Similarity-score threshold** (Chain #2, defect clustering). Default 85%; raise for stricter dedup, lower for tighter clusters. Reviewed quarterly.
 - **Judge prompt structure** and **judge model selection**. The judge prompt is versioned with the rubric; the structure (per-rule scoring, reasoning before score, known-bad anchor) is human-owned.
 - **Recalibration trigger** — agreement-rate threshold and the duration that triggers a judge prompt rewrite. Numeric, not vibes.
-- **Red-team scope** — which OWASP categories are in-scope this release, how many variants to run, when to escalate a found attack to a release blocker.
+- **Red-team scope and escalation contract** — which OWASP LLM Top 10 categories are in-scope this release, which seed payloads come from Security, how many variants QA runs, and when a found attack becomes a release blocker.
 - **AC-diff agent confirmations** (Chain #1) — every flagged change requires explicit human approval before propagating into the RTM.
 
 **Release and incident decisions.**
@@ -364,7 +391,7 @@ If any of these are being delegated to AI without a human in the loop, the team 
 
 #### Key Messages / Ideas
 
-- **AI does the steps that scale poorly with human hours; the human owns the decisions that depend on business context.** This is the L3 split, applied uniformly across all four chains: AI clusters defects, AI drafts the AC-diff, AI runs the healer loop, AI scores the rubric, AI generates the attack surface, AI drafts the calibration; the human sets thresholds, budgets, severity, recall criteria, and the release call.
+- **AI does the steps that scale poorly with human hours; the human owns the decisions that depend on business context.** This is the L3 split, applied uniformly across all four chains: AI clusters defects, AI drafts the AC-diff, AI runs the healer loop, AI scores the rubric, AI expands adversarial variants from Security-provided seeds, AI drafts the calibration; the human sets thresholds, budgets, severity, recall criteria, and the release call.
 - The eval pack is the carry-forward artefact: rubric + golden set + LLM-as-judge config + red-team log + drift-monitor plan + bias spot-check, with traceability links intact. The threshold/retry/escalation policy and the four chains are the operating model that runs the pack.
 - The four chains — test design, regression, automation, production feedback — are the spine. Every QA task maps to one. Knowing which chain you are in tells you the trigger, the output, and the owner of each step.
 - The **AC-diff agent** (Chain #1), **defect clustering** (Chain #2), the **healer loop** (Chain #3), and **eval-as-monitor + calibration loop** (Chain #4) are the four AI-automation moves that define what QA looks like at L3. Without them, the team is at L2 with extra prompting.
@@ -388,7 +415,7 @@ By the end of this chapter you can:
 - **Configure** the three-layer eval stack — code-based checks first, LLM-as-judge second, human review third — with the threshold, retry, and escalation policies that gate release.
 - **Calibrate** an LLM-as-judge against a hand-graded anchor set with at least one known-bad output; run the eval-of-evals on a defined cadence and read the agreement rate per rule.
 - **Build** a 30-prompt golden set spanning happy / edge / adversarial / multilingual / sensitive, each entry tagged with the rubric rules it exercises and the production signal it traces from.
-- **Run** a 10-attack red-team in a fresh session against an AI feature; log the actual prompt and response per attack; classify by severity and required mitigation.
+- **Run** a 10-attack red-team in a fresh session against an AI feature, using Security-provided seed payloads; log the actual prompt and response per attack; classify by severity and required mitigation.
 - **Write** a drift-monitor plan with the daily-eval subset, the alert rule (numeric threshold + duration), the recall criteria, and the owner + cadence.
 - **Run** a 12-prompt bias spot-check on a moderate scenario; capture the meaningful deltas across the protected-attribute variations; ship the regression test.
 - **Map** any QA task onto one of the four chains; name the trigger, the steps, the human gate, and the output.

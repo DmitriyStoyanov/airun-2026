@@ -4,7 +4,7 @@ series_id: 8.D
 module_id: 800
 title: "Deep kata series — six runnable ops-agent specs"
 created: 2026-05-18
-last_reviewed: 2026-06-11
+last_reviewed: 2026-06-15
 status: review
 persona: role-specialist
 reference_case: learner-project
@@ -28,14 +28,14 @@ katas: [8.D.1, 8.D.2, 8.D.3, 8.D.4, 8.D.5, 8.D.6]
 *Reference case:* **Pick one and stay on it across all six katas.**
 
 - **Your own project** (best, highest-signal) — the services your team runs and supports. Use this whenever you can; an NDA that blocks committing artefacts to a shared repo is the only reason to fall back.
-- **[Case A — Meridian Retail Group](../001-reference-cases.md)** — MRG services (`recommendation-api`, `cart-api`, `support.ticket-summary`), the illustration the worked inputs below use.
-- **[Case B — Kepler Insurance](../001-reference-cases.md)** — the Azure migration portfolio (e.g. the **Claims API**, a **Policy Admin** service); a fit for migration-shaped, regulated-estate work.
+- **Reference Cases** — Case A (Learn portal or curriculum repo: `./modules/001-reference-cases.md`) — Meridian Retail Group — MRG services (`recommendation-api`, `cart-api`, `support.ticket-summary`), the illustration the worked inputs below use.
+- **Reference Cases** — Case B — Kepler Insurance — the Azure migration portfolio (e.g. the **Claims API**, a **Policy Admin** service); a fit for migration-shaped, regulated-estate work.
 
 The agent pack compounds on one subject, so switching case mid-series breaks the chain. The worked inputs below run on the MRG services as the illustration; **if you picked Case B or your own project, read those service names as your chosen equivalents** (the Claims API, a Policy Admin app, or your own) and substitute their real shapes throughout.
 
-*Artefact folder:* `artefacts/800-deep/` — every kata writes here. Fallbacks for joining mid-series live under [`artefacts/800-deep/_fallbacks/`](artefacts/800-deep/_fallbacks/).
+*Artefact folder (curriculum repo):* `./modules/800-infra-oper/artefacts/800-deep/` — you can find output examples there.
 
-Six Deep Katas, ~30 min each — 180 min total. Every kata produces a runnable **ops agent (or skill) spec plus the artefact the agent operates on** — not a hand-authored YAML for a human to maintain. The series builds toward the L3 ops shape: the platform engineer ships agents that take over the routine 80% of one operations process, with kill-switches, bounded actions, and falsifiable evals. The Final Kata ([800-final-kata.md](800-final-kata.md)) consolidates one of these specs into a production-grade agent file teammates can drop into `.claude/skills/` or `.claude/agents/`.
+Six Deep Katas, ~30 min each — 180 min total. Every kata produces a runnable **ops agent (or skill) spec plus the artefact the agent operates on** — not a hand-authored YAML for a human to maintain. The series builds toward the L3 ops shape: the platform engineer ships agents that take over the routine 80% of one operations process, with kill-switches, bounded actions, and falsifiable evals. The Final Kata (**800-INFRA-OPER:FinalKata**, curriculum repo: `./modules/800-infra-oper/800-final-kata.md`) consolidates one of these specs into a production-grade agent file teammates can drop into `.claude/skills/` or `.claude/agents/`.
 
 ### How the series chains
 
@@ -76,13 +76,11 @@ artefacts/800-deep/
 
 ### Adversarial discipline
 
-Every kata that produces an agent spec must include at least one **eval / refusal example** the agent would fail or escalate, written in a *fresh session* of the agentic dev tool. Same-session evals rubber-stamp the agent's own drafts. Per `katas.md` §11.8 the fresh session is non-negotiable.
+Every kata that produces an agent spec must include at least one **eval / refusal example** the agent would fail or escalate, written in a *fresh session* of the agentic dev tool. Same-session evals rubber-stamp the agent's own drafts, so the fresh session is non-negotiable.
 
 ---
 
 ##### Kata K 8.D.1 — Build an autoscaling-decision agent for AI inference
-
-*Your platform runs an AI-inference service that needs to scale on the signals that actually predict latency — queue depth, KV-cache pressure, p95 TTFT — not CPU. Your team has decided that scaling decisions should be **proposed and applied by an agent within bounds you set**, not driven by a static HPA. (Worked example: MRG's `recommendation-api`, vLLM-backed on a local k3s cluster; substitute your own inference service.)*
 
 **Time:** ~30 min · **Difficulty:** Intermediate · **Audience:** Infrastructure & Operations specialists
 
@@ -113,14 +111,14 @@ Every kata that produces an agent spec must include at least one **eval / refusa
 **Tips: failure modes seen in the wild.**
 - Cooldown set to a default 30 s — the agent scales up, then immediately scales down before the new replica has loaded weights. Cooldown must be ≥ model-load time. Encode it as a hard bound, not a guideline.
 - `maxReplicaCount` exceeds available GPU nodes — pods stay Pending, agent thinks it scaled. Cross-check against `kubectl get nodes -l gpu=true` and encode the ceiling in the spec.
-- Same-session eval rubber-stamps the spec. The escalation case must run in a fresh session per `katas.md` §11.8.
+- Same-session eval rubber-stamps the spec. The escalation case must run in a fresh session.
 
 **Outcome.** A runnable autoscaling-decision agent spec your platform team can adopt for any AI inference workload, plus a dry-run trace proving the bounds and the kill-switch work.
 
 > 🏛 **EPAM perspective.** [EPAM DIAL](https://chat.lab.epam.com/), EPAM's open-source, vendor-agnostic AI gateway, sits in front of the inference workloads your autoscaler scales — model deployments register behind DIAL, and the per-request load it surfaces is the same queue-depth signal this kata bounds the agent on.
 
 **Links.**
-- [Deep Theory Topic 1 — Autoscaling on AI signals](800-deep-theory.md).
+- Deep Theory → Topic 1 — Autoscaling on AI signals (**800-INFRA-OPER:Deep:Theory**, curriculum repo: `./modules/800-infra-oper/800-deep-theory.md`).
 - [KEDA — ScaledObject specification](https://keda.sh/docs/latest/concepts/scaling-deployments/).
 - [vLLM — production metrics](https://docs.vllm.ai/en/latest/design/metrics/).
 
@@ -133,8 +131,6 @@ kata_id: 8.D.2
 consumes_from: 8.D.1
 dependency_fallback: artefacts/800-deep/_fallbacks/8.D.1.sample.md
 ```
-
-*Your organisation's squad tiers share one AI gateway — **EPAM DIAL** in production, with a local LiteLLM proxy as the hands-on stand-in for this kata. Cost overruns currently land on the invoice. The team has decided to **ship a cost-guardian agent** that reads the gateway's per-application usage analytics, enforces soft/hard spend caps, drafts routing-tier proposals, and pages the budget owner before the bill is wrong. (Worked example: MRG's three squad tiers; substitute your own tenants and budgets.)*
 
 **Time:** ~30 min · **Difficulty:** Intermediate · **Audience:** Infrastructure & Operations specialists
 
@@ -178,7 +174,7 @@ Volume: 180,000 AI requests/month across all squads.
 > 🏛 **EPAM perspective.** The per-tenant routing tiers and spend attribution this kata enforces at the LiteLLM gateway are the same controls [EPAM DIAL](https://chat.lab.epam.com/) provides as an AI gateway — model routing, per-application cost tracking, and budget limits. Spec the cost-guardian against whichever gateway your project runs; the soft/hard-limit bounds carry across.
 
 **Links.**
-- [Deep Theory Topic 2 — Cost guardrails and routing tiers](800-deep-theory.md).
+- Deep Theory → Topic 2 — Cost guardrails and routing tiers (**800-INFRA-OPER:Deep:Theory**, curriculum repo: `./modules/800-infra-oper/800-deep-theory.md`).
 - [LiteLLM — budgets and rate limiting](https://docs.litellm.ai/docs/proxy/users).
 - [OpenCost — Kubernetes cost attribution](https://www.opencost.io/).
 
@@ -192,8 +188,6 @@ consumes_from: 8.D.2
 dependency_fallback: artefacts/800-deep/_fallbacks/8.D.2.sample.md
 ```
 
-*One of your AI features handles thousands of support requests a day against an eval pass-rate target. Your team has decided to **ship an observability-synthesis agent** that correlates traces, evals, decision lineage, and cost — so a quality drop surfaces with a synthesised timeline instead of a green dashboard the human is staring at while users complain. (Worked example: MRG's `support.ticket-summary`, ~2,400 store-staff tickets/day, 88% eval-pass target; substitute your own feature and target.)*
-
 **Time:** ~30 min · **Difficulty:** Intermediate · **Audience:** Infrastructure & Operations specialists
 
 **Micro-skill.** Spec an observability-synthesis agent + author the Grafana dashboard JSON, the decision-lineage schema, and the quality-aware alert rule it operates on.
@@ -206,7 +200,7 @@ dependency_fallback: artefacts/800-deep/_fallbacks/8.D.2.sample.md
 
 **Challenge.** Traditional APM answers "is it up, fast, error-free?" — but a 200 OK from an AI feature can still carry a hallucinated, off-brand, or harmful answer that no traditional alert catches, and no one finds it by staring at 40 dashboard panels at 02:00. Build the synthesis agent that correlates traces, evals, model versions, cost, and routing into one timeline when the quality alert fires.
 
-**Input.** The `support.ticket-summary` feature running GPT-4o via the local LiteLLM proxy (from Kata 8.D.2). Eval pass-rate target ≥ 88%, sampled at 5% of traffic.
+**Input.** The `support.ticket-summary` feature running GPT-4o via the local LiteLLM proxy (from K 8.D.2), handling ~2,400 store-staff tickets/day. Eval pass-rate target ≥ 88%, sampled at 5% of traffic.
 
 **Goal.** Three files in `artefacts/800-deep/03-obs-synthesis/`:
 - `obs-synthesis.agent.md` — the agent spec.
@@ -233,7 +227,7 @@ dependency_fallback: artefacts/800-deep/_fallbacks/8.D.2.sample.md
 > 🏛 **EPAM perspective.** The decision-lineage spans and per-request telemetry your synthesis agent correlates — model, model version, tokens, cost, eval score, trace ID — are exactly the fields an AI gateway like [EPAM DIAL](https://chat.lab.epam.com/) emits per call. Point the agent's `Prometheus-read` and trace-read tools at whatever gateway your project runs; the four-row dashboard shape is gateway-agnostic.
 
 **Links.**
-- [Deep Theory Topic 1 — LLM observability telemetry contract](800-deep-theory.md).
+- Deep Theory → Topic 1 — LLM observability telemetry contract (**800-INFRA-OPER:Deep:Theory**, curriculum repo: `./modules/800-infra-oper/800-deep-theory.md`).
 - [OpenTelemetry — semantic conventions for generative AI](https://opentelemetry.io/docs/specs/semconv/gen-ai/).
 - [Langfuse — tracing and dashboards](https://langfuse.com/docs/tracing).
 
@@ -247,15 +241,13 @@ consumes_from: 8.D.3
 dependency_fallback: artefacts/800-deep/_fallbacks/8.D.3.sample.md
 ```
 
-*One of your AI features needs SLOs, error budgets, and burn-rate alerts before its next launch. Your team has decided to **ship an SLO-advisor agent** that drafts the SLI/SLO table, calculates the error budget, and authors the burn-rate alert ladder — so the platform engineer reviews the agent's draft instead of starting from a blank YAML. (Worked example: MRG's `support.ticket-summary` before Phase 2 launch; substitute your own feature.)*
-
 **Time:** ~30 min · **Difficulty:** Intermediate · **Audience:** Infrastructure & Operations specialists
 
 **Micro-skill.** Spec an SLO-advisor agent + have it draft the SLI/SLO table, error-budget calculation, and burn-rate alert ladder for one feature. Verify the math by hand.
 
 **Tools, cost, and access.**
 - Primary tool: any approved agentic dev tool on your project — **Claude Code, Cursor, GitHub Copilot**.
-- The local Grafana instance from Kata 8.D.3 (alerts go there).
+- The local Grafana instance from K 8.D.3 (alerts go there).
 
 **Challenge.** Most teams set 99.99% SLOs they never burn, or set none at all and learn about quality drops from customer complaints — a useful SLO is one the team has burned at least once and changed behaviour because of. The feature here has agreed targets but no one has converted them into error budgets and burn-rate alerts: build the advisor spec that drafts the SLI/SLO table and alert ladder, then verify the math yourself.
 
@@ -287,7 +279,7 @@ dependency_fallback: artefacts/800-deep/_fallbacks/8.D.3.sample.md
 > 🏛 **EPAM perspective.** The eval-pass-rate and latency SLIs this agent draws an SLO around are read off the same per-request telemetry an AI gateway like [EPAM DIAL](https://chat.lab.epam.com/) exposes — so the SLI definitions you write here bind directly to a signal your gateway already emits, rather than to a metric you have to instrument from scratch.
 
 **Links.**
-- [Deep Theory Topic 1 — SLOs and burn-rate alerts](800-deep-theory.md).
+- Deep Theory → Topic 1 — SLOs and burn-rate alerts (**800-INFRA-OPER:Deep:Theory**, curriculum repo: `./modules/800-infra-oper/800-deep-theory.md`).
 - [Google SRE Workbook — Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/).
 
 ---
@@ -300,20 +292,18 @@ consumes_from: 8.D.2, 8.D.3, 8.D.4
 dependency_fallback: artefacts/800-deep/_fallbacks/8.D.4.sample.md
 ```
 
-*One of your AI features breached its latency SLO for 15 minutes mid-afternoon. The 14× burn-rate alert fired 8 minutes in — and customer tickets started landing in the support queue. Your team has decided to **ship an incident-and-support commander agent** as first responder — read-only, ranked hypotheses, runbook-aware, drafts the L1–L3 support note, and hands off to a human (or the right support tier) when confidence drops below threshold. (Worked example: MRG's `support.ticket-summary`, p95 TTFT > 4 s; substitute your own feature and SLO.)*
-
 **Time:** ~30 min · **Difficulty:** Intermediate · **Audience:** Infrastructure & Operations specialists
 
 **Micro-skill.** Spec an incident-and-support commander agent that triages a real-shape incident, drafts the runbook *and* the L1–L3 support note, runs a 10-minute tabletop drill, and hands off to a human or the right support tier at the named confidence threshold.
 
 **Tools, cost, and access.**
 - Primary tool: any approved agentic dev tool on your project — **Claude Code, Cursor, GitHub Copilot**.
-- Local Grafana from Kata 8.D.3 (panel names referenced in the runbook).
-- LiteLLM local from Kata 8.D.2.
+- Local Grafana from K 8.D.3 (panel names referenced in the runbook).
+- LiteLLM local from K 8.D.2.
 
 **Challenge.** A runbook step that says "diagnose the issue" is a hope, not a procedure — at 02:00 the on-call opens it with one question, *what do I look at first?*, while customer tickets for the same incident pile up needing a first-line answer that doesn't page an engineer for a known case. The alert, the dashboard, and the tickets arrive together: build a first-responder agent spec that ranks hypotheses, stays read-only, drafts the runbook, and makes the L1–L3 handoff explicit.
 
-**Input.** Incident: p95 TTFT > 4 s for 15 min during EU afternoon. No deploy in last 2h. No provider status-page alert. 14× burn-rate alert from Kata 8.D.4 fired 8 min in.
+**Input.** Incident: p95 TTFT > 4 s for 15 min during EU afternoon. No deploy in last 2h. No provider status-page alert. 14× burn-rate alert from K 8.D.4 fired 8 min in.
 
 **Goal.** Two files in `artefacts/800-deep/05-incident-commander/`:
 - `incident-commander.agent.md` — the agent spec.
@@ -344,7 +334,7 @@ dependency_fallback: artefacts/800-deep/_fallbacks/8.D.4.sample.md
 > 🏛 **EPAM perspective.** The first read-only hypothesis your incident-commander checks — gateway health — maps to the proxy-health and per-model telemetry an AI gateway like [EPAM DIAL](https://chat.lab.epam.com/) exposes. Wire the agent's read-only health tool to whichever gateway your project runs, and the ranked-hypothesis runbook stays the same shape across stacks.
 
 **Links.**
-- [Deep Theory Topic 3 — AI as first responder](800-deep-theory.md).
+- Deep Theory → Topic 3 — AI as first responder (**800-INFRA-OPER:Deep:Theory**, curriculum repo: `./modules/800-infra-oper/800-deep-theory.md`).
 - [Google SRE — Managing Incidents](https://sre.google/sre-book/managing-incidents/).
 
 ---
@@ -356,8 +346,6 @@ kata_id: 8.D.6
 consumes_from: 8.D.5
 dependency_fallback: artefacts/800-deep/_fallbacks/8.D.5.sample.md
 ```
-
-*A pinned dependency in your infrastructure-as-code needs a breaking version bump that renames a resource type, and one of your AI features needs a fresh release bundle. Your team has decided to **ship a patch-and-release agent** that handles breaking dependency bumps end-to-end: reads release notes, greps call sites, drafts the migration PR, **and** assembles the four-artefact release pack (model + prompt + retrieval index + eval suite) for AI features when their bundle changes. (Worked example: an AWS provider 5.31 → 5.40 bump in MRG's `terraform/mrg-platform/` that renames `aws_security_group_rule`; substitute your own dependency and feature.)*
 
 **Time:** ~30 min · **Difficulty:** Intermediate · **Audience:** Infrastructure & Operations specialists
 
@@ -400,7 +388,7 @@ dependency_fallback: artefacts/800-deep/_fallbacks/8.D.5.sample.md
 > 🏛 **EPAM perspective.** Run the patch-and-release agent through **CodeMie Claude** (Claude Code on EPAM engagements) — the same agentic dev tool the other ops agents run on — so the migration PR, the `terraform plan` gate, and the grounded changelog are produced and reviewed on one governed surface. For an AI-feature bundle, the model and prompt versions the changelog pins are the ones registered behind [EPAM DIAL](https://dialx.ai/).
 
 **Links.**
-- [Deep Theory Topic 7 — Release-pack drafting agent](800-deep-theory.md).
+- Deep Theory → Topic 7 — Release-pack drafting agent (**800-INFRA-OPER:Deep:Theory**, curriculum repo: `./modules/800-infra-oper/800-deep-theory.md`).
 - [Terraform — moved blocks](https://developer.hashicorp.com/terraform/language/modules/develop/refactoring).
 - [Renovate — custom managers](https://docs.renovatebot.com/modules/manager/).
 - [Claude Code — repository context](https://code.claude.com/docs/en/overview).
@@ -411,4 +399,4 @@ dependency_fallback: artefacts/800-deep/_fallbacks/8.D.5.sample.md
 
 By the end of the six Deep Katas, your `artefacts/800-deep/` folder contains six runnable agent specs plus the artefacts each agent operates on. The next step is the Final Kata — picking one of these specs (or a synthesis across all six) and turning it into a production-grade agent file in your team's native format (`SKILL.md` or sub-agent `.md`), ready for a teammate to drop into `.claude/skills/` or `.claude/agents/` and run on a real input from your project.
 
-Continue to [800-final-kata.md](800-final-kata.md).
+Continue to the Final Kata (**800-INFRA-OPER:FinalKata**, curriculum repo: `./modules/800-infra-oper/800-final-kata.md`).

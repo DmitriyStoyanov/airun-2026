@@ -3,12 +3,12 @@ type: role-module
 module_id: 800
 title: Infrastructure & Operations
 created: 2026-05-18
-last_reviewed: 2026-06-11
+last_reviewed: 2026-06-15
 status: review
 role_focus: [devops, sre, platform-engineer, build-release-engineer, support-engineer]
 audience_wide: all
 audience_deep: role_focus
-prerequisites: [0.1, 0.2, 100, 200, 300, 400, 500, 600, 700]
+prerequisites: [10, 20, 100, 200, 300, 400, 500, 600, 700]
 carries_forward_to: [900, 1000, 1111]
 consumes_from: [200, 400, 500, 600, 700]
 wide_theory_minutes: 50
@@ -16,8 +16,6 @@ wide_katas_minutes: 90
 final_kata_minutes: 60
 deep_theory_minutes: 240
 deep_katas_minutes: 180
-wide_practical_minutes: 120
-deep_practical_minutes: 300
 total_minutes_wide_only: 200
 total_minutes_with_deep: 620
 tags: [infrastructure, cloud, devops, sre, gitops, observability, finops, ai-gateway, dial, incident-management, post-release-support]
@@ -103,7 +101,7 @@ The recurring workflows this role runs:
 
 ### 0.4 — Role in SDLC
 
-In the pre-AI SDLC, infrastructure & operations sat at the *end* of the pipeline — *deploy*, *run*, *page when broken*. The role received the running system upstream roles hand down — Architecture's [Architecture Pack](../400-arch/400-index.md), Engineering's [Feature Evidence Chain](../500-eng/500-index.md), and Data's [Governed Data Product Pack](../700-data/700-index.md) — plus deployment requests from Release Management and incident escalations from QA or Support. It handed off SLO reports and post-incident reviews to Management.
+In the pre-AI SDLC, infrastructure & operations sat at the *end* of the pipeline — *deploy*, *run*, *page when broken*. The role received the running system upstream roles hand down — Architecture's Architecture Pack (**400-ARCH:Index**, curriculum repo: `./modules/400-arch/400-index.md`), Engineering's Feature Evidence Chain (**500-ENG:Index**, curriculum repo: `./modules/500-eng/500-index.md`), and Data's Governed Data Product Pack (**700-DATA:Index**, curriculum repo: `./modules/700-data/700-index.md`) — plus deployment requests from Release Management and incident escalations from QA or Support. It handed off SLO reports and post-incident reviews to Management.
 
 In the AI-augmented SDLC, the role's surface area shifts in two directions. *Earlier* — because IaC, pipelines, and dashboards are now drafted by agents inside the same loop as application code, the platform team reviews and gates agent output continuously, not at deploy alone. *Later* — because the heaviest part of the job lives after release: incident and request handling across the support tiers, hypercare on a fresh launch, cost attribution, and the operational-improvement loop that turns each incident into a backlog item. Where the app embeds an AI feature, the platform also watches its cost and behaviour through the gateway — one more workload to govern, not a separate discipline.
 
@@ -163,7 +161,7 @@ Two artefacts leave this module: the operations work (Wide pack + Deep agent spe
 ### 4.1 — Cloud Operations & Support Pack (+ ops-agent specs)
 
 - **Artefact name:** Cloud Operations & Support Pack (Wide), plus the six ops-agent specs (Deep).
-- **Source:** the Wide series (`artefacts/800-wide/01-stack-map.md` → `06-readiness-brief.md` — a cloud stack/ownership map, a deployment manifest with a fresh-session audit, a CI/CD workflow with a supply-chain audit, an incident diagnosis with a drafted runbook, a monthly cloud + AI cost estimate, and a readiness-and-support readout) for all learners; extended by the Deep series into six ops-agent specs (autoscaler, DIAL cost-guardian, observability-synthesis, SLO-advisor, incident-and-support commander, patch-and-release, each with kill-switch and bounds) for specialists. Produced on the learner's chosen [Reference Case](../001-reference-cases.md) (their live engagement, else Case A or Case B), used consistently across every kata.
+- **Source:** the Wide series (`artefacts/800-wide/01-stack-map.md` → `06-readiness-brief.md` — a cloud stack/ownership map, a deployment manifest with a fresh-session audit, a CI/CD workflow with a supply-chain audit, an incident diagnosis with a drafted runbook, a monthly cloud + AI cost estimate, and a readiness-and-support readout) for all learners; extended by the Deep series into six ops-agent specs (autoscaler, DIAL cost-guardian, observability-synthesis, SLO-advisor, incident-and-support commander, patch-and-release, each with kill-switch and bounds) for specialists. Produced on the learner's chosen **Reference Cases** (Learn portal or curriculum repo: `./modules/001-reference-cases.md`) (their live engagement, else Case A or Case B), used consistently across every kata.
 - **Consuming stage(s):**
   - **Security** — threat-models the Operations & Support Pack and the ops-agent specs; the pack's deployment manifest, CI controls, and gateway configuration feed the threat model and the audit trail.
   - **Delivery & Project Management** — the pack's cost estimate and readiness readout roll up into delivery dashboards and FinOps reporting; the maturity scorecard feeds the adoption plan.

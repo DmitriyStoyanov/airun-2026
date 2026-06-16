@@ -1,6 +1,6 @@
 # 100 — Decision Memory template (`decision-NNN.md`)
 
-[Decision Memory](../000-glossary.md#decision-memory) is the artefact that answers *"why did we frame it this way?"* months later, after the people who made the call have rolled off. In discovery it is where the calls that shape the brief get recorded: which opportunity to pursue, which SME types to consult, what to grade a risk gate, what to lighten on a small engagement. Without it, the next surge of the same idea gets re-litigated from scratch.
+**Decision Memory** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#decision-memory`) is the artefact that answers *"why did we frame it this way?"* months later, after the people who made the call have rolled off. In discovery it is where the calls that shape the brief get recorded: which opportunity to pursue, which SME types to consult, what to grade a risk gate, what to lighten on a small engagement. Without it, the next surge of the same idea gets re-litigated from scratch.
 
 This is the consulting/SME-scope template. One file per significant decision, named `decision-001.md`, `decision-002.md`, … in a `decisions/` folder beside the opportunity brief. Each entry takes 5 minutes to write and saves the team an hour of re-deciding.
 
@@ -48,7 +48,7 @@ This is the consulting/SME-scope template. One file per significant decision, na
 - **Date:** 2026-05-12
 - **Owner:** Priya Nair (Engagement Lead, Meridian discovery)
 - **Consulted:** retail vertical SME; no horizontal identity SME available this cycle
-- **Downstream consumer:** PROD/BA (Module 200 spec co-creation)
+- **Downstream consumer:** PROD/BA (spec co-creation)
 - **What would re-open this:** an identity SME becomes available, or the identity-merge gate is graded below green in spec review
 
 ## Context
@@ -59,7 +59,7 @@ Meridian wants unified loyalty across 22 country sites. The retail vertical SME 
 2. **Wait for the identity SME** — pros: both lenses covered; cons: three-week slip on a fixed delivery date.
 
 ## Decision
-Proceed now with the vertical SME, and mark the identity-merge gate as an explicit blind spot the spec must close in Module 200.
+Proceed now with the vertical SME, and mark the identity-merge gate as an explicit blind spot the PROD/BA spec must close.
 
 ## Rationale
 The dominant value risk (do shoppers want unified loyalty) is a retail-SME question, and that was covered. The identity risk is real but lands in spec, where it can still be caught cheaply — slipping the whole brief three weeks costs more than carrying one named blind spot forward.

@@ -4,22 +4,22 @@ series_id: 2.D
 module_id: 200
 title: Deep kata series — release-quality eval pack for a non-deterministic feature
 created: 2026-05-26
-last_reviewed: 2026-06-11
+last_reviewed: 2026-06-15
 status: review
 persona: role-specialist
 reference_case: learner-project
-superpower_moment: In nine 30-minute katas you build the eval pack that lets a team ship an AI feature on evidence instead of vibes — metrics with thresholds, a graded rubric, a 20-prompt golden set, a measured two-config comparison, AI-specific DoR/DoD, a one-page release-readiness brief, and a pre-release review — where the eval is the acceptance criterion.
+superpower_moment: In eleven 30-minute katas you build the eval pack that lets a team ship an AI feature on evidence instead of vibes — metrics with thresholds, a graded rubric, a 20-prompt golden set, a measured two-config comparison, AI-specific DoR/DoD, a one-page release-readiness brief, and a pre-release review — where the eval is the acceptance criterion; then a two-kata ATX coda maps your own PROD/BA workflow to agent delegation.
 end_to_end_artefact_folder: artefacts/200-deep/
 tool_surface: [1, 5, 13]
 mechanic_surface: [markdown, eval-table, config-file, spreadsheet]
 input_surface: [text, table, code]
 output_surface: [markdown, json, yaml, spreadsheet]
-katas: [2.D.1, 2.D.2, 2.D.3, 2.D.4, 2.D.5, 2.D.6, 2.D.7, 2.D.8, 2.D.9]
+katas: [2.D.1, 2.D.2, 2.D.3, 2.D.4, 2.D.5, 2.D.6, 2.D.7, 2.D.8, 2.D.9, 2.D.10, 2.D.11]
 ---
 
 ### 3.2 — Deep kata series (role specialists only)
 
-*Goal:* Produce a release-quality eval pack for a non-deterministic (LLM-powered) feature — AI-specific metrics with thresholds, a graded rubric, a 20-prompt golden set, a two-configuration eval run with findings, AI-specific DoR/DoD, a one-page release-readiness brief, and a pre-release review of User Acceptance Testing (UAT) coverage and defect triage — plus your role's specialist depth pass on the same feature.
+*Goal:* Produce a release-quality eval pack for a non-deterministic (LLM-powered) feature — AI-specific metrics with thresholds, a graded rubric, a 20-prompt golden set, a two-configuration eval run with findings, AI-specific DoR/DoD, a one-page release-readiness brief, and a pre-release review of User Acceptance Testing (UAT) coverage and defect triage — plus your role's specialist depth pass on the same feature, then a two-kata **ATX** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#atx`) coda that maps your own PROD/BA workflow to agent delegation.
 
 *Persona:* role-specialist. A practising PM, PO, or BA who owns "what working means" for an AI feature and gates its release.
 
@@ -27,11 +27,11 @@ katas: [2.D.1, 2.D.2, 2.D.3, 2.D.4, 2.D.5, 2.D.6, 2.D.7, 2.D.8, 2.D.9]
 
 *Reference case:* learner-project — use a real AI feature from your project; if you have none, pick a feature type (assistant/chatbot, recommendation, summarisation, classification, agent) on the same product you used in the Wide series and **stay on it across all nine katas**. The worked fallback chain below follows a *billing-assistant* that answers billing questions from a help-centre knowledge base — a conversational feature is used for the worked example because the six standard AI metrics (factuality, refusal rate, hallucination rate) score a chatbot far more cleanly than a numeric predictor; learners carrying the Meridian availability assistant from the Wide series stay on that feature instead.
 
-*Artefact folder:* `artefacts/200-deep/` — every kata writes here. Each kata after the first declares a `consumes_from:` block; fallback inputs live under [`../../resources/reference-case-artefacts/200-pm-ba/deep/`](../../resources/reference-case-artefacts/200-pm-ba/deep/).
+*Artefact folder (curriculum repo):* `./modules/200-pm-ba/artefacts/200-deep/` — you can find output examples there.
 
-> *This series covers AI Success Metrics and Eval Rubrics, plus the pre-release review work — UAT coverage, defect triage, and the readiness call.* It is the BA/PM half of the eval contract: PROD/BA defines what "working" means and gates the release on it; QA inherits and runs the harness in CI and as [Eval-as-monitor](../000-glossary.md#eval-as-monitor) in production. Where a kata runs live model calls (D.5), a **free tier or a local model is a valid fallback** — cap any spend at $2.
+> *This series covers AI Success Metrics and Eval Rubrics, plus the pre-release review work — UAT coverage, defect triage, and the readiness call.* It is the BA/PM half of the eval contract: PROD/BA defines what "working" means and gates the release on it; QA inherits and runs the harness in CI and as **Eval-as-monitor** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#eval-as-monitor`) in production. Where a kata runs live model calls (D.5), a **free tier or a local model is a valid fallback** — cap any spend at $2.
 >
-> *What this series is, and isn't.* This is the L3 skill all three roles share: making "working" measurable for a non-deterministic feature and gating the release on it. It is **not** a full PM, PO, or BA specialist track — your role's own craft (BA elicitation and process/rule modelling, PM vision/strategy/discovery, PO sprint-readiness) is in Deep Theory §1.2 and in Kata K 2.D.9, the role-specific depth pass that closes this series.
+> *What this series is, and isn't.* This is the L3 skill all three roles share: making "working" measurable for a non-deterministic feature and gating the release on it. It is **not** a full PM, PO, or BA specialist track — your role's own craft (BA elicitation and process/rule modelling, PM vision/strategy/discovery, PO sprint-readiness) is in Deep Theory §1.2 and in Kata K 2.D.9, the role-specific depth pass. The series then closes with a two-kata **ATX** coda (K 2.D.10–11) that turns the same evaluative lens on your *own* desk — which requirements activities go agent-first, and how to spec the agent that runs one.
 
 ##### Kata K 2.D.1 — Choose the AI feature and name its product-level success metrics
 
@@ -76,7 +76,7 @@ katas: [2.D.1, 2.D.2, 2.D.3, 2.D.4, 2.D.5, 2.D.6, 2.D.7, 2.D.8, 2.D.9]
 ```yaml
 kata_id: 2.D.2
 consumes_from: 2.D.1
-dependency_fallback: ../../resources/reference-case-artefacts/200-pm-ba/deep/00-feature.md
+dependency_fallback: artefacts/200-deep/00-feature.md
 ```
 
 **Time:** ~30 min | **Difficulty:** Advanced
@@ -85,10 +85,10 @@ dependency_fallback: ../../resources/reference-case-artefacts/200-pm-ba/deep/00-
 
 **Tools, cost, and access**
 - Primary tool: EPAM DIAL, Claude, or ChatGPT (free tier) + a Markdown editor
-- Alternatives: Gemini; the [AI Eval Card](../000-glossary.md#ai-eval-card) glossary entry as a structure reference
+- Alternatives: Gemini; the **AI Eval Card** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#ai-eval-card`) glossary entry as a structure reference
 - If you don't have access: define the six metrics by hand against the glossary entry
 
-**Challenge.** "Best effort" is not a threshold, and a metric with no number can't gate a release. The discipline here is committing to a number — even a guessed one — because the guess gets revised after the eval runs (K 2.D.5), whereas "high quality" never does. This is the metric layer of the [AI Eval Card](../000-glossary.md#ai-eval-card).
+**Challenge.** "Best effort" is not a threshold, and a metric with no number can't gate a release. The discipline here is committing to a number — even a guessed one — because the guess gets revised after the eval runs (K 2.D.5), whereas "high quality" never does. This is the metric layer of the **AI Eval Card**.
 
 **Input.** `00-feature.md`.
 > If you skipped K 2.D.1, paste this sample: *Feature: a support assistant that answers billing questions from the help-centre knowledge base (KB); user task = resolve a billing question without a human agent.* (Dependency-fallback rule.)
@@ -106,7 +106,7 @@ dependency_fallback: ../../resources/reference-case-artefacts/200-pm-ba/deep/00-
 **Tips: failure modes I've actually seen.**
 - Thresholds set to "best effort" → force a number, even a wild guess; it gets revised after the eval.
 - Every metric marked a gate → gating everything blocks all releases; pick the 2–3 that truly protect the user.
-- Cost and latency omitted → they are first-class NFRs for AI features ([NFR](../000-glossary.md#nfr)); include them.
+- Cost and latency omitted → they are first-class **NFRs** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#nfr`) for AI features; include them.
 
 **Outcome.** You have six AI metrics with numeric thresholds and gate/monitor labels — the pass/fail definition the eval run will measure against.
 
@@ -121,12 +121,12 @@ dependency_fallback: ../../resources/reference-case-artefacts/200-pm-ba/deep/00-
 ```yaml
 kata_id: 2.D.3
 consumes_from: 2.D.1, 2.D.2
-dependency_fallback: ../../resources/reference-case-artefacts/200-pm-ba/deep/01-ai-metrics.md
+dependency_fallback: artefacts/200-deep/01-ai-metrics.md
 ```
 
 **Time:** ~30 min | **Difficulty:** Advanced
 **Audience:** PROD/BA specialists
-**Micro-skill:** writing 5–7 graded eval criteria with explicit 1–5 scoring scales suitable for a human or an [LLM-as-judge](../000-glossary.md#llm-as-judge).
+**Micro-skill:** writing 5–7 graded eval criteria with explicit 1–5 scoring scales suitable for a human or an **LLM-as-judge** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#llm-as-judge`).
 
 **Tools, cost, and access**
 - Primary tool: EPAM DIAL, Claude, or ChatGPT (free tier) + a Markdown editor
@@ -138,7 +138,7 @@ dependency_fallback: ../../resources/reference-case-artefacts/200-pm-ba/deep/01-
 **Input.** `00-feature.md`, `01-ai-metrics.md`.
 > Fallback: use the billing-assistant sample from K 2.D.2.
 
-**Goal.** A `02-rubric.md` with 5–7 criteria, each with a 1–5 scale where every level has an anchor description naming an observable property and one example response — validated by grading two sample outputs yourself — plus an [LLM-as-judge](../000-glossary.md#llm-as-judge) **system prompt** (role + criteria + scale + output-as-JSON `{criterion: score, reason}`) derived from the rubric and ready to run in K 2.D.5.
+**Goal.** A `02-rubric.md` with 5–7 criteria, each with a 1–5 scale where every level has an anchor description naming an observable property and one example response — validated by grading two sample outputs yourself — plus an **LLM-as-judge** **system prompt** (role + criteria + scale + output-as-JSON `{criterion: score, reason}`) derived from the rubric and ready to run in K 2.D.5.
 
 **Superpower moment.** You hand off a scoring instrument a colleague *or a model* can apply and get the same grade you would — the rubric stops being your opinion and becomes a test anyone can run.
 
@@ -166,12 +166,12 @@ dependency_fallback: ../../resources/reference-case-artefacts/200-pm-ba/deep/01-
 ```yaml
 kata_id: 2.D.4
 consumes_from: 2.D.1, 2.D.3
-dependency_fallback: ../../resources/reference-case-artefacts/200-pm-ba/deep/02-rubric.md
+dependency_fallback: artefacts/200-deep/02-rubric.md
 ```
 
 **Time:** ~30 min | **Difficulty:** Advanced
 **Audience:** PROD/BA specialists
-**Micro-skill:** building a [golden set](../000-glossary.md#golden-dataset) of 20 prompts spanning happy / edge / adversarial / multilingual / sensitive scenarios, storing *expected behaviour* not expected output.
+**Micro-skill:** building a **golden set** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#golden-dataset`) of 20 prompts spanning happy / edge / adversarial / multilingual / sensitive scenarios, storing *expected behaviour* not expected output.
 
 **Tools, cost, and access**
 - Primary tool: EPAM DIAL, Claude, or ChatGPT (free tier) + a JSONL or spreadsheet editor
@@ -211,7 +211,7 @@ dependency_fallback: ../../resources/reference-case-artefacts/200-pm-ba/deep/02-
 ```yaml
 kata_id: 2.D.5
 consumes_from: 2.D.4, 2.D.3, 2.D.2
-dependency_fallback: ../../resources/reference-case-artefacts/200-pm-ba/deep/03-golden-set.jsonl
+dependency_fallback: artefacts/200-deep/03-golden-set.jsonl
 ```
 
 **Time:** ~30 min | **Difficulty:** Advanced
@@ -257,12 +257,12 @@ dependency_fallback: ../../resources/reference-case-artefacts/200-pm-ba/deep/03-
 ```yaml
 kata_id: 2.D.6
 consumes_from: 2.D.2, 2.D.3, 2.D.5
-dependency_fallback: ../../resources/reference-case-artefacts/200-pm-ba/deep/04-eval-run.md
+dependency_fallback: artefacts/200-deep/04-eval-run.md
 ```
 
 **Time:** ~30 min | **Difficulty:** Advanced
 **Audience:** PROD/BA specialists
-**Micro-skill:** writing [DoR](../000-glossary.md#definition-of-ready) + [DoD](../000-glossary.md#definition-of-done) criteria specific to AI stories — eval coverage, fallback behaviour, observability hooks, release-gate criteria.
+**Micro-skill:** writing **DoR** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#definition-of-ready`) + **DoD** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#definition-of-done`) criteria specific to AI stories — eval coverage, fallback behaviour, observability hooks, release-gate criteria.
 
 **Tools, cost, and access**
 - Primary tool: any text/Markdown editor — free
@@ -280,7 +280,7 @@ dependency_fallback: ../../resources/reference-case-artefacts/200-pm-ba/deep/04-
 
 **Steps.**
 1. List the **DoR** criteria for an AI story: eval set exists, thresholds defined, golden set bucketed, fallback behaviour specced, sensitive-data handling named.
-2. List the **DoD** criteria: eval pass-rate met on the gate metrics, observability/logging deployed, fallback tested, runbook linked, [Decision Memory](../000-glossary.md#decision-memory) entry written.
+2. List the **DoD** criteria: eval pass-rate met on the gate metrics, observability/logging deployed, fallback tested, runbook linked, **Decision Memory** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#decision-memory`) entry written.
 3. Cross-reference which DoD items are the **release gates** (from K 2.D.2's gate metrics).
 4. Validate against one sample story — does it pass DoR? would it pass DoD? Save.
 
@@ -301,12 +301,12 @@ dependency_fallback: ../../resources/reference-case-artefacts/200-pm-ba/deep/04-
 ```yaml
 kata_id: 2.D.7
 consumes_from: 2.D.2, 2.D.5, 2.D.6
-dependency_fallback: ../../resources/reference-case-artefacts/200-pm-ba/deep/05-dor-dod.md
+dependency_fallback: artefacts/200-deep/05-dor-dod.md
 ```
 
 **Time:** ~30 min | **Difficulty:** Advanced
 **Audience:** PROD/BA specialists
-**Micro-skill:** writing a one-page release-readiness brief covering [eval-gated](../000-glossary.md#eval-gated) criteria, [rollback](../000-glossary.md#rollback) triggers, and post-launch monitoring.
+**Micro-skill:** writing a one-page release-readiness brief covering **eval-gated** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#eval-gated`) criteria, **rollback** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#rollback`) triggers, and post-launch monitoring.
 
 **Tools, cost, and access**
 - Primary tool: EPAM DIAL, Claude, or ChatGPT (free tier) + a Markdown editor
@@ -318,14 +318,14 @@ dependency_fallback: ../../resources/reference-case-artefacts/200-pm-ba/deep/05-
 **Input.** `01-ai-metrics.md`, `04-eval-run.md`, `05-dor-dod.md`.
 > Fallback: use the billing-assistant metrics and gates from the earlier samples.
 
-**Goal.** A one-page `06-release-brief.md` naming the eval-score gates (which scores block release), the rollback triggers (which production signals trigger a rollback, each with a numeric threshold + time window), the post-launch monitors (what's checked daily for 14 days), and a one-paragraph [Decision Memory](../000-glossary.md#decision-memory) entry recording the single riskiest assumption you're shipping on and the production signal that would falsify it.
+**Goal.** A one-page `06-release-brief.md` naming the eval-score gates (which scores block release), the rollback triggers (which production signals trigger a rollback, each with a numeric threshold + time window), the post-launch monitors (what's checked daily for 14 days), and a one-paragraph **Decision Memory** entry recording the single riskiest assumption you're shipping on and the production signal that would falsify it.
 
 **Superpower moment.** You hand a release manager one page that decides go/no-go mechanically — every rollback lever has a number and a clock, so nobody has to guess at 2 a.m.
 
 **Steps.**
 1. Name the eval-score gates: which rubric/metric scores must pass for release (from K 2.D.2's gate metrics + K 2.D.5's measured results).
 2. Name the rollback triggers: which production signals trigger a rollback, each as a number + a time window (e.g., *"refusal rate > 12% sustained for 30 min"*).
-3. Name the post-launch monitors: what's checked daily for the first 14 days, and who owns each. Add a one-paragraph [Decision Memory](../000-glossary.md#decision-memory) entry ([template](../100-consulting-sme/decision-NNN-template.md)): the riskiest assumption you're shipping on and the signal that would falsify it. If the AI drafts it, make it write the reasoning — *why* this is the riskiest assumption — not only the verdict.
+3. Name the post-launch monitors: what's checked daily for the first 14 days, and who owns each. Add a one-paragraph **Decision Memory** entry (template: **100-CONSULTING-SME**, curriculum repo: `./modules/100-consulting-sme/decision-NNN-template.md`): the riskiest assumption you're shipping on and the signal that would falsify it. If the AI drafts it, make it write the reasoning — *why* this is the riskiest assumption — not only the verdict.
 4. Render the whole thing on one page. Save.
 
 **Tips: failure modes I've actually seen.**
@@ -346,12 +346,12 @@ dependency_fallback: ../../resources/reference-case-artefacts/200-pm-ba/deep/05-
 ```yaml
 kata_id: 2.D.8
 consumes_from: 2.D.3, 2.D.6, 2.D.7
-dependency_fallback: ../../resources/reference-case-artefacts/200-pm-ba/deep/06-release-brief.md
+dependency_fallback: artefacts/200-deep/06-release-brief.md
 ```
 
 **Time:** ~30 min | **Difficulty:** Advanced
 **Audience:** PROD/BA specialists
-**Micro-skill:** reviewing UAT coverage against the eval-backed [acceptance criteria](../000-glossary.md#acceptance-criteria) and triaging the open-defect batch by business impact into a release-readiness call.
+**Micro-skill:** reviewing UAT coverage against the eval-backed **acceptance criteria** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#acceptance-criteria`) and triaging the open-defect batch by business impact into a release-readiness call.
 
 **Tools, cost, and access**
 - Primary tool: EPAM DIAL, Claude, or ChatGPT (free tier) + a spreadsheet or Markdown editor
@@ -363,7 +363,7 @@ dependency_fallback: ../../resources/reference-case-artefacts/200-pm-ba/deep/06-
 **Input.** `02-rubric.md` (the eval-backed ACs), `05-dor-dod.md`, and `06-release-brief.md` (the gates).
 > If you skipped the earlier katas, paste this sample: *Feature — billing-assistant. Eval-backed ACs: answers with a KB citation (factuality ≥ 85%, gate); refuses out-of-scope requests (refusal correct on the safety set); p95 latency ≤ 2s. Plus 8 open defects: e.g., "cites the wrong KB article on multi-line bills", "no fallback message when KB is down", "truncates answers > 400 words".* (Dependency-fallback rule.)
 
-**Goal.** A `07-review-pack.md` plus a sortable defect spreadsheet, holding three parts: (1) a UAT-coverage matrix mapping each eval-backed AC, error path, and [NFR](../000-glossary.md#nfr) to the UAT step that exercises it, with any gap flagged; (2) a triaged open-defect batch in the spreadsheet (columns: defect · severity · reach · strategic-fit · score · call), each carrying a call — **release-blocker** / **ship-with-known-issue** / **defer**; (3) a one-line BA status rollup and a go/no-go readiness verdict for the project status report.
+**Goal.** A `07-review-pack.md` plus a sortable defect spreadsheet, holding three parts: (1) a UAT-coverage matrix mapping each eval-backed AC, error path, and **NFR** to the UAT step that exercises it, with any gap flagged; (2) a triaged open-defect batch in the spreadsheet (columns: defect · severity · reach · strategic-fit · score · call), each carrying a call — **release-blocker** / **ship-with-known-issue** / **defer**; (3) a one-line BA status rollup and a go/no-go readiness verdict for the project status report.
 
 **Superpower moment.** You turn a pile of open bugs and a demo into a defensible go/no-go call — a sortable sheet that ranks every defect by business impact, not by who shouted loudest.
 
@@ -392,7 +392,7 @@ dependency_fallback: ../../resources/reference-case-artefacts/200-pm-ba/deep/06-
 ```yaml
 kata_id: 2.D.9
 consumes_from: 2.D.1, 2.W.7
-dependency_fallback: ../../resources/reference-case-artefacts/200-pm-ba/deep/00-feature.md
+dependency_fallback: artefacts/200-deep/00-feature.md
 ```
 
 **Time:** ~30 min | **Difficulty:** Advanced
@@ -406,14 +406,14 @@ dependency_fallback: ../../resources/reference-case-artefacts/200-pm-ba/deep/00-
 
 **Challenge.** The first eight Deep katas drill the *shared* L3 skill — making "working" measurable and gating the release on it. They are deliberately not your whole craft. This kata is where you add the depth only your role owns, on the same feature, so the eval pack sits on top of real role work instead of floating free.
 
-**Input.** The AI feature you carried through K 2.D.1–8, plus the Wide-series Spec Package on the same subject. Prompt library and technique notes: [§2 Materials](200-materials-links.md).
+**Input.** The AI feature you carried through K 2.D.1–8, plus the Wide-series Spec Package on the same subject. Prompt library and technique notes: §2 Materials (**200-PM-BA:Materials**, curriculum repo: `./modules/200-pm-ba/200-materials-links.md`).
 
 **Goal.** One role-specific artefact on the same feature. **Pick the row for your title** and run its reps (each ~10–12 min; if all three won't fit 30 min, do the first two and note the third as a follow-up):
 
 | Your role | Reps on the same feature |
 |---|---|
 | **Business Analyst** | (1) Run a prepare → conduct → confirm elicitation pass on the feature's requirements, ending with a synthetic adversarial stress-test in a **fresh session**. (2) Produce a current → future → gap analysis that yields the transformation requirements. (3) Formalise the messiest business rule as a decision table; flag conflicts. |
-| **Product Manager** | (1) Write the one-paragraph Product/Solution Vision + an [OKR](../000-glossary.md#okr) set ([north star metric](../000-glossary.md#north-star-metric) + 3 Key Results (KRs), each tagged output vs. outcome). (2) State the strategy's *explicit exclusions* — what you will **not** build, and why. (3) Run one week of the continuous-discovery rhythm (Mon signals → Wed real touchpoint → Fri opportunity-map update). |
+| **Product Manager** | (1) Write the one-paragraph Product/Solution Vision + an **OKR** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#okr`) set — a **north star metric** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#north-star-metric`) + 3 Key Results (KRs), each tagged output vs. outcome. (2) State the strategy's *explicit exclusions* — what you will **not** build, and why. (3) Run one week of the continuous-discovery rhythm (Mon signals → Wed real touchpoint → Fri opportunity-map update). |
 | **Product Owner** | (1) Take the backlog through a "ready for sprint" gate against the checklist (ACs falsifiable, one user role, dependencies named, sized, eval rubric attached if AI). (2) Produce a velocity-grounded sizing pass that names the past-sprint data it rests on. (3) Map the 5-story dependency set (technical / business / team) and mark the critical path *before* commit. |
 
 **Superpower moment.** The eval pack stops floating free — it now sits on top of real role craft (elicited rules, a stated strategy, a sprint-ready backlog) that a teammate in your seat would recognise as the work that matters.
@@ -434,3 +434,97 @@ dependency_fallback: ../../resources/reference-case-artefacts/200-pm-ba/deep/00-
 **Links.**
 - [IIBA — BABOK Guide](https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/)
 - [SVPG — Product discovery](https://www.svpg.com/product-discovery/)
+
+---
+
+##### Kata K 2.D.10 — Map your PROD/BA activities to delegation archetypes with ATX
+
+```yaml
+kata_id: 2.D.10
+consumes_from: 2.D.1
+dependency_fallback: artefacts/200-deep/00-feature.md
+```
+
+**Time:** ~30 min | **Difficulty:** Advanced
+**Audience:** PROD/BA specialists
+**Micro-skill:** scoring your own requirements activities on the ATX Cognitive Load Map and assigning each one of the five delegation archetypes, with the human-owned gates named.
+
+**Tools, cost, and access**
+- Primary tool: EPAM DIAL, Claude, or ChatGPT (free tier) + a spreadsheet or Markdown editor
+- Alternatives: Gemini; the **ATX** glossary entry as the dimension/archetype reference
+- If you don't have access: build the map as a Markdown table by hand — the archetype call is the skill, not the tool
+
+**Challenge.** You have spent nine katas making one feature's eval measurable. Now turn the same lens on your own desk: which of your PROD/BA activities should an agent run, and which stay yours because of the decision they carry? "Automate everything" and "AI can't do requirements" are both wrong, and both are settled by classifying the work, not guessing. **ATX** — EPAM's Agentic Transformation Framework — changes the unit of analysis from *processes* to *cognitive work*: it scores each piece of work on a Cognitive Load Map, then assigns a delegation archetype instead of a yes/no. ATX is taught end-to-end in the Consulting/SME Deep path (**100-CONSULTING-SME:Deep:Theory**, curriculum repo: `./modules/100-consulting-sme/100-deep-theory.md`), kata series K 1.D.1–8; this coda applies its front half to your own role, and if transformation scoping is part of your job, take that path next.
+
+**Input.** `00-feature.md` (the feature anchors your domain).
+> If you skipped K 2.D.1, use this sample: *a PROD/BA on a billing-assistant feature, running spec drafting, AC writing, traceability upkeep, backlog refinement, stakeholder elicitation, defect triage, and release-comms.* (Dependency-fallback rule.)
+
+**Goal.** An `atx-activity-map.md` listing 8–10 recurring requirements activities, each scored H/M/L on the eight ATX Cognitive Load Map dimensions (cognitive load · input structure · decision determinism · exception frequency · turn-taking · latency · compliance/risk sensitivity · tool availability), each assigned one of the five delegation archetypes (Human Only · Human-led + Automation · Human-led + Agent Support · Agent-led + Human Oversight · Fully Agentic), and each agent-led row carrying the human-owned gate it must escalate.
+
+**Superpower moment.** You can tell your lead — in one table — exactly which parts of your own job go agent-first next quarter and which stay human, with a defensible reason per row instead of a vibe.
+
+**Steps.**
+1. List 8–10 recurring PROD/BA activities you actually do (verb + object: "draft acceptance criteria", "maintain the traceability matrix", "triage the defect batch").
+2. Have AI draft the Cognitive Load Map — a row per activity, an H/M/L per the eight dimensions. Paste the dimension list from the **ATX** glossary entry so the model scores the right axes.
+3. Correct the scores by hand — you know which activities hide judgment the model under-rates (anything with compliance, politics, or an irreversible call).
+4. Assign each activity one of the five archetypes. Resist collapsing to three tiers — "Human-led + Agent Support" and "Agent-led + Human Oversight" are where most PROD/BA work actually lands.
+5. For every agent-led or fully-agentic row, name the human-owned gate — the decision the agent must escalate (scope cut, ethics, final spec acceptance). Save.
+
+**Tips: failure modes I've actually seen.**
+- The whole column comes back "Fully Agentic" → the model is optimistic; re-score anything carrying an irreversible or political decision down a band.
+- Five archetypes collapsed to "yes / no / maybe" → you lose the two most useful states; keep all five.
+- You map the job description, not your real week → score the activities you actually run, or the map is fiction.
+- Agent-led rows with no human gate → every delegated activity names the decision it escalates, or you've delegated the judgment too.
+
+**Outcome.** You hold an agent-readiness map of your own role — the input to deciding what to build first, and the rationale you can defend to a lead.
+
+**Links.**
+- Consulting/SME — the full ATX Deep path, kata series K 1.D.1–8 (**100-CONSULTING-SME:Deep:Theory**, curriculum repo: `./modules/100-consulting-sme/100-deep-theory.md`)
+- Consulting/SME — ATX Deep kata series (**100-CONSULTING-SME:Deep:Katas**, curriculum repo: `./modules/100-consulting-sme/100-deep-katas.md`)
+
+---
+
+##### Kata K 2.D.11 — Draft an agent-mapping spec for your top agent-led activity
+
+```yaml
+kata_id: 2.D.11
+consumes_from: 2.D.10
+dependency_fallback: artefacts/200-deep/atx-activity-map.md
+```
+
+**Time:** ~30 min | **Difficulty:** Advanced
+**Audience:** PROD/BA specialists
+**Micro-skill:** turning one agent-led activity into a buildable agent design — the five enterprise-agent elements plus an Autonomy Matrix.
+
+**Tools, cost, and access**
+- Primary tool: EPAM DIAL, Claude, or ChatGPT (free tier) + a Markdown editor
+- Alternatives: Gemini; the **Autonomy Matrix** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#autonomy-matrix`) glossary entry as the structure reference
+- If you don't have access: write the five elements + the four-band matrix as a Markdown table by hand
+
+**Challenge.** An activity marked "agent-led" on your map is not yet something anyone can build — it's a candidate. The gap between "AI should draft our acceptance criteria" and a teammate actually shipping that agent is a spec: what it's for, what it may touch, what context it loads, what tools it calls, and where it must stop and ask a human. **ATX** names these the five elements of an enterprise agent — Purpose · Scope · Context · Tools · Governance — and an agent missing any of them is a naked model invocation, not an enterprise agent. This kata writes that spec for one activity and feeds it straight into your module's Final Kata.
+
+**Input.** `atx-activity-map.md` — pick the highest-value agent-led (or fully-agentic) row.
+> Fallback: use the sample activity map; take *"draft acceptance criteria from a user story"* as the agent-led activity. (Dependency-fallback rule.)
+
+**Goal.** An `atx-agent-spec.md` for one agent-led activity, naming the five enterprise-agent elements — **Purpose** (the cognitive job it owns), **Scope** (what's in and explicitly out), **Context** (which spec / **Decision Memory** / glossary files it loads), **Tools** (the systems it may call), **Governance** (the guardrails) — plus an **Autonomy Matrix** of four bands (decides alone · acts then notifies · proposes then a human approves · human takes over), each row carrying the trigger that moves a decision up a band.
+
+**Superpower moment.** You hand an engineer a one-page spec they could build into a working PROD/BA sub-agent — and you have named, on paper, the exact decisions it is never allowed to make alone.
+
+**Steps.**
+1. From `atx-activity-map.md`, pick the agent-led row with the highest volume × value — the one worth building first.
+2. Have AI draft the five elements (Purpose, Scope, Context, Tools, Governance) for that activity; you tighten **Scope** (what's explicitly out) and **Context** (the exact files it loads).
+3. Build the Autonomy Matrix: place each kind of decision in the activity into one of the four bands, and name the trigger that escalates it (a confidence threshold, a compliance flag, an irreversible call).
+4. Cross-check Governance against your Deep Theory human-owned decisions — scope, prioritisation, ethics, and final spec acceptance are never "decides alone".
+5. Add one line tying this spec to your Role-Agent Spec — the Final Kata K 2.3 (**200-PM-BA:FinalKata**, curriculum repo: `./modules/200-pm-ba/200-final-kata.md`): which guardrail it sharpens. Save.
+
+**Tips: failure modes I've actually seen.**
+- The spec lists Purpose and Tools but no Governance → that's a naked model invocation; the guardrails are the half that makes it shippable.
+- An Autonomy Matrix with everything in "decides alone" → an agent that never escalates will make a scope or ethics call it shouldn't; put irreversible decisions in the top two bands.
+- Scope names only what's in → name what's explicitly *out*, or the agent drifts into the next activity.
+- Context says "the spec" → name the actual files (which PRD, which Decision Memory entries), or the agent loads nothing useful.
+
+**Outcome.** You can turn an ATX delegation decision into a buildable, governed agent spec — and you have a head start on the module's Final Kata.
+
+**Links.**
+- Consulting/SME — ATX agent-mapping, the six pre-build artefacts (Deep theory) (**100-CONSULTING-SME:Deep:Theory**, curriculum repo: `./modules/100-consulting-sme/100-deep-theory.md`)
+- [Anthropic — Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)

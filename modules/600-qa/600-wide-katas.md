@@ -4,7 +4,7 @@ series_id: 6.W
 module_id: 600
 title: Wide kata series — risk-based test strategy and a shippable test report
 created: 2026-05-27
-last_reviewed: 2026-06-11
+last_reviewed: 2026-06-15
 status: review
 persona: non-role-learner
 reference_case: A
@@ -27,7 +27,7 @@ katas: [6.W.1, 6.W.2, 6.W.3, 6.W.4, 6.W.5, 6.W.6]
 >
 > *Reference case:* A — Meridian Retail Group. You stay on Click & Collect for all six katas; switching breaks the artefact chain.
 >
-> *Artefact folder:* `artefacts/600-wide/` — every kata writes here. Each kata after the first declares a `consumes_from:` block; fallback inputs live under [`artefacts/600-wide/_fallbacks/`](artefacts/600-wide/_fallbacks/).
+> *Artefact folder (curriculum repo):* `./modules/600-qa/artefacts/600-wide/` — you can find output examples there.
 >
 > 📎 *EPAM anchor:* run the AI-chat steps on **EPAM DIAL** (the EPAM-provisioned multi-model gateway — Claude, GPT, and Gemini behind one approved endpoint) or **CodeMie** (`codemie-claude`) where your engagement provides them; the tooling boundary and the test-data handling rules in this series follow the EPAM GenAI policy.
 >
@@ -49,7 +49,7 @@ You stay on Click & Collect for all six katas. Switching breaks the artefact cha
 
 #### Setup, one-time (before Kata 6.W.4)
 
-*One-time setup. Run it once; the agent is reused for every kata in this series that needs browser execution, and across any other module that drives a browser (e.g., Module 300's prototype-walkthrough kata).*
+*One-time setup. Run it once; the agent is reused for every kata in this series that needs browser execution, and across any other module that drives a browser (e.g., Design's prototype-walkthrough kata).*
 
 **What you'll have at the end.** A chat client that can drive a real browser. You will paste plain-English instructions — *"open meridian.com, sign in with these test credentials, add the kettle to cart, complete reservation, capture the order number"* — and the client will operate the browser through the Playwright MCP server, returning a step trace you can paste into your defect log.
 
@@ -134,7 +134,7 @@ This gives up the speed advantage of agent execution. It does not give up the di
 
 **Challenge.** A test plan that lists "everything will be tested" is not a plan. It is a wish. Fifteen minutes spent narrowing scope is the highest-return move you make all module — every artefact downstream consumes this one.
 
-**Input.** The Meridian Click & Collect feature card in the series preamble (above). Have the Case A snapshot ([`reference-cases.md`](../001-reference-cases.md) — Case A) open in a second window for stakeholder names and constraints.
+**Input.** The Meridian Click & Collect feature card in the series preamble (above). Have the Case A snapshot (**Reference Cases** in the Learn portal or curriculum repo: `./modules/001-reference-cases.md`) open in a second window for stakeholder names and constraints.
 
 **Goal.** A one-page `00-test-plan.md` with five sections: in-scope features (3–5 bullets), out-of-scope (≥1 explicit item with rationale), top-3 risks if the in-scope work fails, entry criteria, exit criteria.
 
@@ -295,7 +295,7 @@ dependency_fallback: artefacts/600-wide/_fallbacks/6.W.3.sample.md
 
 **Links.**
 - Wide Theory Block 6 — *"Defects you can reproduce"*.
-- [Playwright MCP](https://playwright.dev/docs/mcp)
+- [Playwright MCP](https://github.com/microsoft/playwright-mcp)
 
 ---
 

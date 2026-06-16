@@ -4,7 +4,7 @@ series_id: 3.W
 module_id: 300
 title: Final Kata — Project-Grounded Design Role-Agent
 created: 2026-05-27
-last_reviewed: 2026-06-01
+last_reviewed: 2026-06-15
 status: review
 persona: all-learners
 reference_case: Meridian
@@ -25,7 +25,7 @@ katas: [3.W.F.1]
 >
 > **Who it's for.** Everyone who finished the path, including people who have never written one of these and don't think of themselves as technical. If you can copy text and edit a few lines, you can do this. Budget about **60 minutes** — roughly 25 to write the file and 35 to prove it works.
 >
-> **Works with any AI tool.** We use Claude as the main example, but the same file works in Cursor, OpenAI Codex, GitHub Copilot, and even a plain AI chat. You write the content **once** — only the filename and where you save it change. The cross-tool table in Section 2 shows exactly where.
+> **Works with any AI tool.** This kata uses Claude as the main example, but the same file works in Cursor, OpenAI Codex, GitHub Copilot, and even a plain AI chat. You write the content **once** — only the filename and where you save it change. The cross-tool table in Section 2 shows exactly where.
 
 **Fastest path (the whole thing in one breath):** copy the template (Part 1) → fill the seven fields (Steps 1–5) → in a fresh chat, check it gets picked for the right task (Step 6) → run it once on a real input (Step 7) → paste the run-log (Step 9). Everything below explains each step in plain language.
 
@@ -39,8 +39,8 @@ katas: [3.W.F.1]
 **In plain words — what you're building.** One text file that turns journey evidence and a handful of user frustrations into:
 - a **workshop plan** that names one real decision to close and a person who owns it (no decision = it was only a meeting),
 - a set of **How-Might-We questions** — short "how might we…" prompts, each naming a moment in the user's journey rather than a feature,
-- **AI-aware acceptance criteria** you can mark *pass* or *fail* (the course calls these AI-AC; they cover confidence, refusal/fallback, latency, disclosure, feedback, and a "must NOT" line — each with a number or an observable condition you can write down as an [acceptance criterion](../000-glossary.md#acceptance-criteria)), and
-- an **agent-ready handoff** — a [CONTEXT.md](../000-glossary.md#contextmd) (the project background an AI coding agent reads) plus a [SPEC.md](../000-glossary.md#specmd) (the build instructions: components, tokens, states) that an AI coding agent can build from directly.
+- **AI-aware acceptance criteria** you can mark *pass* or *fail* (the course calls these AI-AC; they cover confidence, refusal/fallback, latency, disclosure, feedback, and a "must NOT" line — each with a number or an observable condition you can write down as an **acceptance criterion**, course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#acceptance-criteria`), and
+- an **agent-ready handoff** — a **CONTEXT.md** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#contextmd`) (the project background an AI coding agent reads) plus a **SPEC.md** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#specmd`) (the build instructions: components, tokens, states) that an AI coding agent can build from directly.
 
 The file **drafts** the design work and **hands the big judgment calls back to a human** — brand voice, accessibility from lived experience, ethical tradeoffs, and whether AI even belongs in the feature (the feasibility verdict). It never decides those itself.
 
@@ -48,7 +48,7 @@ The file **drafts** the design work and **hands the big judgment calls back to a
 
 #### Section 0 — Gather these before you start (~5 min)
 
-Pull everything from **one** project, or from **Case A — Meridian** (the course [Reference Case](../000-glossary.md#running-case)) if you don't have a live project — Meridian is the worked example used throughout this kata, anchored on one feature: the cross-channel availability / click-&-collect assistant (the AI surface that tells a shopper whether an item is really in stock at a nearby store). So you can copy it line by line.
+Pull everything from **one** project, or from **Case A — Meridian** (the course **Reference Case**, course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#running-case`) if you don't have a live project — Meridian is the worked example used throughout this kata, anchored on one feature: the cross-channel availability / click-&-collect assistant (the AI surface that tells a shopper whether an item is really in stock at a nearby store). So you can copy it line by line.
 
 - Your **Wide kata outputs**: `00-jtbd-feasibility.md`, `01-journey-map.md` / `01-heuristics.md`, `02-workshop.md`, `03-decision.md`, `04-ai-ac.md`, `05-mockup.html`, `06-context.md` / `06-spec.md`, `07-validation-plan.md` / `07-narrative.md`.
 - **Specialists only** — your Deep outputs too (`00-mental-model.md`, `01-trust-artifacts.fig`, `02-hitl-flow.md`, `03-error-states.fig`, `04-spec-slice.md`, `05-risk-register.xlsx`).
@@ -478,7 +478,7 @@ When you bring this Final Kata into Module 1111, adapt it into `../1111-assembly
 - **Role:** Design
 - **Reads:** `runs/<feature-slug>/200-spec.md`
 - **Writes:** `runs/<feature-slug>/300-design.md`
-- **Station mode:** one pass, no background teams, no recursive calls, no live writes.
+- **Subagent mode:** one pass, no background teams, no recursive calls, no live writes.
 - **Human gates:** brand judgment, accessibility from lived experience, ethical tradeoffs, controversial UX patterns, strategic IA decisions, sensitive copy, and saying no to an AI feature.
 - **Fallback-gap instruction:** if this spec cannot produce feature flow, screen states, and design questions from the feature spec, record the gap and use `fallback-specs/300-design.md`.
 - **Adapter:** follow [`SUBAGENT_ADAPTER.md`](../1111-assembly-line/factory-template/SUBAGENT_ADAPTER.md) and mark the source as `own` or `own+overlay`.

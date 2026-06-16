@@ -4,7 +4,7 @@ series_id: 7.D
 module_id: 700
 title: Deep kata series — ship a governed data product pack
 created: 2026-05-26
-last_reviewed: 2026-06-11
+last_reviewed: 2026-06-15
 status: review
 persona: role-specialist
 reference_case: C
@@ -27,9 +27,9 @@ katas: [7.D.1, 7.D.2, 7.D.3, 7.D.4, 7.D.5, 7.D.6, 7.D.7]
 
 *Specialist outcome:* the governed data product pack — a data product PRD/STTM, a physical schema plus ODCS contract, an ingestion module, an SCD2 dimension, a DQ end-to-end suite with auto-ticketing, lineage plus catalog plus end-user doc, and a schema-change runbook.
 
-*Reference case:* Case C — Customer 360 on Databricks (Nordstar Materials) ([`reference-cases.md`](../001-reference-cases.md)) — runnable on synthetic retail / course-completion data as your training ground; re-run against Case C on a real engagement (or your own project) as extended practice.
+*Reference case:* Case C — Customer 360 on Databricks (Nordstar Materials) (full detail in the course **Reference Cases** — Learn portal or curriculum repo: `./modules/001-reference-cases.md`) — runnable on synthetic retail / course-completion data as your training ground; re-run against Case C on a real engagement (or your own project) as extended practice.
 
-*Artefact folder:* `artefacts/700-deep/` — fallbacks live under [`artefacts/700-deep/_fallbacks/`](artefacts/700-deep/_fallbacks/).
+*Artefact folder (curriculum repo):* `./modules/700-data/artefacts/700-deep/` — you can find output examples there.
 
 These seven katas are for data specialists. Each kata runs ~30 minutes, including reading. All assume you have completed the Wide kata series — the Deep katas build on the retail pipeline and the course-completion pipeline established there. AI is in the loop throughout: it drafts each artefact, and you verify the business rules and sign off before it ships. Each kata maps to a phase of the EPAM ADLC (Analytics Development Life Cycle), the data-delivery lifecycle framework in this module's Materials and Links.
 

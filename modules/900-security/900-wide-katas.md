@@ -4,7 +4,7 @@ series_id: 9.W
 module_id: 900
 title: Wide kata series — threat-model one solution end-to-end
 created: 2026-05-29
-last_reviewed: 2026-06-08
+last_reviewed: 2026-06-15
 status: review
 persona: non-role-learner
 reference_case: A
@@ -25,27 +25,23 @@ katas: [9.W.1, 9.W.2, 9.W.3, 9.W.4, 9.W.5]
 
 *Superpower moment:* You took one solution, mapped how it can be attacked, ranked the risks, fixed the worst one, and produced the one-page evidence pack an auditor reads before deciding whether to issue a finding.
 
-*Reference case:* **[Meridian Retail Group](../001-reference-cases.md#case-a--omnichannel-commerce-platform-for-a-global-retailer) is the worked default.** [Kepler Insurance](../001-reference-cases.md#case-b--cloud-to-cloud-migration-of-50-legacy-applications), any of the generic solution archetypes in the Wide menu (`900-materials-links.md`), or your live project (NDA permitting) are equally valid alternates. **Pick one and keep it for all five katas** — the artifacts chain.
+*Reference case:* **Meridian Retail Group — Reference Cases — Case A (Learn portal or curriculum repo: `./modules/001-reference-cases.md#case-a--omnichannel-commerce-platform-for-a-global-retailer`) is the worked default.** Kepler Insurance — **Reference Cases** — Case B (Learn portal or curriculum repo: `./modules/001-reference-cases.md#case-b--cloud-to-cloud-migration-of-50-legacy-applications`), any of the generic solution archetypes in the Wide menu (**900-SECURITY:Materials**, curriculum repo: `./modules/900-security/900-materials-links.md`), or your live project (NDA permitting) are equally valid alternates. **Pick one and keep it for all five katas** — the artifacts chain.
 
 - **Meridian Retail Group** focus: the checkout and order-processing service that handles customer accounts, payments, and live inventory across the web storefront and 12 mobile apps.
 - **Kepler Insurance** focus: the claims-intake web service that receives, validates, and routes policyholder claim submissions to the processing queue.
 
 If you use your own project, describe the solution in one paragraph before K 9.W.1. Holistic security assessment of a real solution your team owns is the most useful outcome here — the reference cases and the generic menu are fallbacks so nobody stalls on choosing a system.
 
-*Artefact folder:* `artefacts/900-wide/` — every kata writes here. Each kata after the first declares a `consumes_from:` block; fallback inputs live under [`artefacts/900-wide/_fallbacks/`](artefacts/900-wide/_fallbacks/).
+*Artefact folder (curriculum repo):* `./modules/900-security/artefacts/900-wide/` — you can find output examples there.
 
-> 📎 EPAM context: the threat model, scored risk register, and evidence pack this chain produces are the security deliverables a delivery team owns on EPAM engagements, tracked under the AI/Run™ delivery program; the OWASP LLM Top 10 and risk-rating references behind the threat work are linked in `900-materials-links.md`.
+> 📎 EPAM context: the threat model, scored risk register, and evidence pack this chain produces are the security deliverables a delivery team owns on EPAM engagements, tracked under the AI/Run™ delivery program; the OWASP LLM Top 10 and risk-rating references behind the threat work are linked in the module Materials (**900-SECURITY:Materials**, curriculum repo: `./modules/900-security/900-materials-links.md`).
 
 ---
 
 ##### Kata K 9.W.1 — Map the system's surface
 
-| Field | Detail |
-|---|---|
-| **Time** | ~15 min |
-| **Difficulty** | Beginner |
-| **Audience** | All learners |
-| **Micro-skill** | Inventorying a feature's assets by sensitivity and tagging its AI-specific attack surface |
+**Time:** ~15 min | **Difficulty:** Beginner | **Audience:** All learners
+**Micro-skill:** Inventorying a feature's assets by sensitivity and tagging its AI-specific attack surface
 
 **Tools, cost, and access**
 - Primary tool: Claude or ChatGPT (free tier) + Markdown
@@ -69,27 +65,19 @@ If you use your own project, describe the solution in one paragraph before K 9.W
 **Tips: failure modes I've actually seen.**
 - Asset categories instead of names ("user data, configuration, logs") → name the actual data: "customer payment tokens (HIGH); order history (MEDIUM); aggregate click counts (LOW)."
 - Skipping the AI-surface tag because "it looks like a normal service" → if a model reads input or content, or an agent acts, name which of the three properties is live; that is what K 9.W.2 checks against the OWASP LLM Top 10.
-
-**Self-check.**
-- [ ] `00-assets.md` lists ≥5 assets, each ranked, the highest with a rationale
-- [ ] The AI-surface tag names which of the three properties are present (or "classical only")
-- [ ] The single highest-value asset is named
+- Stopping before you name the single highest-value asset → name it explicitly; the threat list in K 9.W.2 starts there.
 
 **Outcome.** You can inventory a feature's assets by sensitivity and name where a model widens its attack surface.
 
 **Links.**
-- [Classical vs AI-specific threats — Block 2 of this module](900-wide-theory.md)
+- Classical vs AI-specific threats — Block 2 of this module (**900-SECURITY:Wide:Theory**, curriculum repo: `./modules/900-security/900-wide-theory.md`)
 
 ---
 
 ##### Kata K 9.W.2 — Run the OWASP LLM Top 10 checklist
 
-| Field | Detail |
-|---|---|
-| **Time** | ~15 min |
-| **Difficulty** | Beginner |
-| **Audience** | All learners |
-| **Micro-skill** | Cross-checking a feature against the OWASP LLM Top 10 to produce a concrete threat list, each threat mapped to a CIA property and an asset |
+**Time:** ~15 min | **Difficulty:** Beginner | **Audience:** All learners
+**Micro-skill:** Cross-checking a feature against the OWASP LLM Top 10 to produce a concrete threat list, each threat mapped to a CIA property and an asset
 
 **Tools, cost, and access**
 - Primary tool: Claude or ChatGPT (free tier) + the OWASP LLM Top 10 from Block 2
@@ -119,26 +107,17 @@ dependency_fallback: artefacts/900-wide/_fallbacks/9.W.1.sample.md
 - Vague threats ("the model could be attacked") → name the vector: "a user pastes instructions into the chat that override the system prompt and make the assistant reveal another customer's order (LLM01; Confidentiality; order history)."
 - A finding with no OWASP category and no classical label → every row is one or the other; if it is neither, you have not finished the check.
 
-**Self-check.**
-- [ ] 8–15 threats; each row names a specific vector, not a category label
-- [ ] Each threat is tagged with an OWASP LLM category (or "classical"), a CIA property, and the asset it targets
-- [ ] At least one threat for every AI-surface property tagged in `00-assets.md`
-
 **Outcome.** You can turn a feature's surface into a named threat list, each mapped to its OWASP category, CIA property, and asset.
 
 **Links.**
-- [The OWASP LLM Top 10 — Block 2 of this module](900-wide-theory.md)
+- The OWASP LLM Top 10 — Block 2 of this module (**900-SECURITY:Wide:Theory**, curriculum repo: `./modules/900-security/900-wide-theory.md`)
 
 ---
 
 ##### Kata K 9.W.3 — Score the risks
 
-| Field | Detail |
-|---|---|
-| **Time** | ~15 min |
-| **Difficulty** | Beginner |
-| **Audience** | All learners |
-| **Micro-skill** | Scoring threats on Likelihood × Impact and mapping the top risk's blast radius as a count |
+**Time:** ~15 min | **Difficulty:** Beginner | **Audience:** All learners
+**Micro-skill:** Scoring threats on Likelihood × Impact and mapping the top risk's blast radius as a count
 
 **Tools, cost, and access**
 - Primary tool: Excel or Google Sheets (free) + Claude or ChatGPT for rationale drafting
@@ -164,31 +143,22 @@ dependency_fallback: artefacts/900-wide/_fallbacks/9.W.2.sample.md
 3. Identify the top critical threat. In a `Blast radius` note next to it: what data could leak, what actions could fire, how many users or systems are at risk — as a count.
 
 **Tips: failure modes I've actually seen.**
-- Everything scored 3 × 3 → force two extremes per axis: "T-3 scores 1 on Likelihood — exploit needs insider write access. T-7 scores 5 — automated injection tools are publicly available."
+- Everything scored 3 × 3 → force two extremes per axis, ≥2 threats scoring low (1–2) on Likelihood and ≥2 scoring high (4–5) on Impact, each with a rationale: "T-3 scores 1 on Likelihood — exploit needs insider write access. T-7 scores 5 — automated injection tools are publicly available."
 - Blast radius in adjectives ("many users") → replace with a count: "all ~1,400 stores' POS connections; up to 12,000 employees; 22 regional data sets."
-
-**Self-check.**
-- [ ] Every threat from `01-threats.md` has a score
-- [ ] ≥2 threats score low (1–2) on Likelihood and ≥2 score high (4–5) on Impact, each with a rationale
-- [ ] The top critical risk has a blast-radius count
 
 **Outcome.** You can rank a solution's threats and name the single risk worth fixing first, with its blast radius as a number.
 
 > 📎 EPAM context: a scored register like this is the artefact a delivery team brings to its security intake before a solution enters production — a High-severity threat left without a named owner is what blocks the gate.
 
 **Links.**
-- [Risk scoring — Block 2 of this module](900-wide-theory.md)
+- Risk scoring — Block 2 of this module (**900-SECURITY:Wide:Theory**, curriculum repo: `./modules/900-security/900-wide-theory.md`)
 
 ---
 
 ##### Kata K 9.W.4 — Design a mitigation
 
-| Field | Detail |
-|---|---|
-| **Time** | ~15 min |
-| **Difficulty** | Intermediate |
-| **Audience** | All learners |
-| **Micro-skill** | Designing a preventive / detective / responsive control triple and writing a five-field residual-risk acceptance contract |
+**Time:** ~15 min | **Difficulty:** Intermediate | **Audience:** All learners
+**Micro-skill:** Designing a preventive / detective / responsive control triple and writing a five-field residual-risk acceptance contract
 
 **Tools, cost, and access**
 - Primary tool: Claude or ChatGPT (free tier) + Markdown
@@ -216,28 +186,19 @@ dependency_fallback: artefacts/900-wide/_fallbacks/9.W.3.sample.md
 
 **Tips: failure modes I've actually seen.**
 - Control-class mismatch ("encrypt at rest" against an excessive-agency threat, LLM06) → match the control to the threat: "scope the service's IAM role to one resource (Preventive) + audit log of every privileged call (Detective) + feature-flag kill switch on the action (Responsive)."
-- Residual risk written as a summary ("risk is now acceptable") → make it a contract with all five fields, including a named individual owner and an expiry date.
-
-**Self-check.**
-- [ ] One preventive, one detective, one responsive control are named, each closing a stated threat property
-- [ ] Each control names an individual owner and a date within 30 days
-- [ ] The residual-risk statement contains all five fields; the owner is a named individual, not a team
+- Residual risk written as a summary ("risk is now acceptable") → make it a contract with all five fields, including a named individual owner (not a team) and an expiry date.
 
 **Outcome.** You can design a three-class mitigation for a critical risk and write the contract under which a named human accepts the residual risk.
 
 **Links.**
-- [Control classes and the residual-risk contract — Block 4](900-wide-theory.md)
+- Control classes and the residual-risk contract — Block 4 (**900-SECURITY:Wide:Theory**, curriculum repo: `./modules/900-security/900-wide-theory.md`)
 
 ---
 
 ##### Kata K 9.W.5 — Implement one control and document it
 
-| Field | Detail |
-|---|---|
-| **Time** | ~15 min |
-| **Difficulty** | Intermediate |
-| **Audience** | All learners |
-| **Micro-skill** | Implementing one control, verifying it against the bypass case, and producing a one-page auditor-readable evidence pack |
+**Time:** ~15 min | **Difficulty:** Intermediate | **Audience:** All learners
+**Micro-skill:** Implementing one control, verifying it against the bypass case, and producing a one-page auditor-readable evidence pack
 
 **Tools, cost, and access**
 - Primary tool: depends on the chosen control path (see the menu below) — your stack, `gitleaks` (OSS), or a cloud CLI
@@ -279,14 +240,11 @@ dependency_fallback: artefacts/900-wide/_fallbacks/9.W.4.sample.md
 **Tips: failure modes I've actually seen.**
 - Testing the happy path ("returned normal output for normal input") → exercise the threat: "fed `inject: SSN 123-45-6789`; filter replaced with `[REDACTED]`; commit SHA and output in `04-evidence.md`."
 - Overclaiming in the evidence pack ("logs reviewed weekly by Security") → name what is not yet implemented: "weekly review is the design target; no review cycle has run yet."
-
-**Self-check.**
-- [ ] Control source committed; commit SHA in `04-evidence.md`
-- [ ] ≥1 bypass-case test documented with its actual output
-- [ ] All four evidence blocks present; every line names a specific artifact; no "tested manually" without a reference
-- [ ] Residual-risk owner from K 9.W.4 named in the Control identity block
+- "Tested manually" with no reference, or evidence lines that name no artifact → every line must name a specific artifact (commit SHA, log path, test output), and the Control identity block must carry the residual-risk owner from K 9.W.4.
 
 **Outcome.** You can implement a security control, verify it against the attack, and produce the auditor-readable evidence pack that proves it.
+
+> 📎 EPAM context: the four-block evidence pack is the deliverable a delivery team brings to its EPAM AI/Run™ security intake, and the bypass-case verification can run via the `codemie-claude` /security-review path.
 
 **Links.**
 - [gitleaks](https://github.com/gitleaks/gitleaks)

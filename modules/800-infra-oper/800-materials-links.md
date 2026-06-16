@@ -41,7 +41,7 @@
 - **Case A — Omnichannel Commerce Platform for a Global Retailer (Meridian Retail Group / MRG).** *The illustration this module's worked examples use.* A 22-country headless commerce build (commercetools, Apollo GraphQL, EKS, Kafka, Next.js, React Native) with a strangler-fig rollout against a legacy SAP ERP and six regional CRMs. The katas use the MRG `cart-api` / `recommendation-api` / `support.ticket-summary` services. Best when your project resembles a high-traffic, multi-region, customer-facing platform with a mix of services and AI features at checkout, search, and support.
 - **Case B — Cloud-to-Cloud Migration of 50 Legacy Applications.** *Acceptable alternative for regulated-migration-shaped projects.* A regulated-industry migration with claims-processing SLOs, SOX-audit trail requirements, compliance governance, and observability gaps post-cutover — a fit for ops/SRE work on a heterogeneous estate: capacity planning under SLA pressure, IaC across many services, and agent-assisted patching.
 
-Full case details (scenario, stakeholders, scope, constraints, sample inputs): [`reference-cases.md`](../001-reference-cases.md).
+Full case details (scenario, stakeholders, scope, constraints, sample inputs): **Reference Cases** (Learn portal or curriculum repo: `./modules/001-reference-cases.md`).
 
 #### Role-specific task menu
 
@@ -53,8 +53,7 @@ When a kata asks you to "name a real, recurring task," pick from this menu — t
 - Configure the EPAM DIAL / LiteLLM gateway for the AI recommendations feature (model tier per squad, soft/hard cost caps, usage analytics, audit trail).
 - Wire the three observability signals (metrics, logs, traces) for `cart-api` into the platform Grafana, with one SLO burn-rate alert.
 - Define the L1–L3 support tiers and the first-line playbook for the top two `cart-api` ticket types, and set the hypercare window for the next release.
-- Stand up the autoscaling-decision agent for the `recommendation-api` against load signals (queue depth, latency, token throughput).
-- Run a tabletop drill on the *latency spike* runbook with the incident-and-support commander agent as first responder, ending in an L1 support note.
+- Stand up the autoscaling-decision agent for the `recommendation-api` against load signals (queue depth, latency, token throughput), then run a tabletop drill on the *latency spike* runbook with the incident-and-support commander agent as first responder, ending in an L1 support note.
 
 **Case B — recurring tasks for this role:**
 - Inventory the IaC across 50 legacy apps and produce the migration prioritisation matrix (an agent reads the seed repos and proposes the order).

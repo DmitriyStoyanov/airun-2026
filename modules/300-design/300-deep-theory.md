@@ -76,7 +76,7 @@ The floor you stand on before any AI generation begins: reproducible prompting, 
 
 ###### 3-1 AI Prompt Engineering
 
-**Practical minimum.** You write [Promptframes](../000-glossary.md#promptframe) (Role / Context / Style / Scope / Constraints) for any design task you delegate to AI — never ad-hoc one-line prompts in production work. A Promptframe is reproducible: you can hand it to a colleague and they'll get a similar-quality output. Without this discipline, every prompt is a snowflake and the team can't share velocity.
+**Practical minimum.** You write **Promptframes** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#promptframe`) (Role / Context / Style / Scope / Constraints) for any design task you delegate to AI — never ad-hoc one-line prompts in production work. A Promptframe is reproducible: you can hand it to a colleague and they'll get a similar-quality output. Without this discipline, every prompt is a snowflake and the team can't share velocity.
 
 **Concrete craft moves.**
 
@@ -155,7 +155,7 @@ The generative and analytical depth: drafting service blueprints, generating ass
 
 ###### 9-1 AI Service Blueprinting
 
-**Practical minimum.** Scenario A only — you use AI as a drafting tool to generate a standard [service blueprint](../000-glossary.md#service-blueprint) (4 swimlanes: User Actions / Frontstage UI / Backstage Systems / Support Processes) from a one-paragraph business description, then audit and correct it. You're not (yet) designing services where AI is a participant with its own swimlane — that's Scenario B and Practitioner territory.
+**Practical minimum.** Scenario A only — you use AI as a drafting tool to generate a standard **service blueprint** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#service-blueprint`) (4 swimlanes: User Actions / Frontstage UI / Backstage Systems / Support Processes) from a one-paragraph business description, then audit and correct it. You're not (yet) designing services where AI is a participant with its own swimlane — that's Scenario B and Practitioner territory.
 
 **Concrete craft moves.**
 

@@ -4,7 +4,7 @@ series_id: 5.W
 module_id: 500
 title: Final Kata — Wide Spec to Evidence-Chain Agent
 created: 2026-05-27
-last_reviewed: 2026-06-01
+last_reviewed: 2026-06-15
 status: review
 persona: all-learners
 reference_case: log-summariser sandbox
@@ -25,7 +25,7 @@ katas: [5.W.F.1]
 >
 > **Who it's for.** Everyone who finished the path, including people who don't write code and don't think of themselves as technical. The agent is what *produces* the engineering evidence; you don't have to. If you can copy text and edit a few lines, you can do this. Budget about **60 minutes** — roughly 25 to write the file and 35 to prove it works.
 >
-> **Works with any AI tool.** We use Claude as the main example, but the same file works in Cursor, OpenAI Codex, GitHub Copilot, and even a plain AI chat. You write the content **once** — only the filename and where you save it change. The cross-tool table in Section 2 shows exactly where.
+> **Works with any AI tool.** This kata uses Claude as the main example, but the same file works in Cursor, OpenAI Codex, GitHub Copilot, and even a plain AI chat. You write the content **once** — only the filename and where you save it change. The cross-tool table in Section 2 shows exactly where.
 
 **Fastest path (the whole thing in one breath):** copy the template (Part 1) → fill the seven fields (Steps 1–5) → in a fresh chat, check it gets picked for the right task (Step 6) → run it once on a real spec (Step 7) → paste the run-log (Step 9). Everything below explains each step in plain language.
 
@@ -37,10 +37,10 @@ katas: [5.W.F.1]
 **You'll learn to:** copy a template, work through nine short steps, and end with a working AI assistant you have watched pick the right task, run on a real spec, and improve once.
 
 **In plain words — what you're building.** One text file that turns a feature spec into a pull request that carries its own proof. The agent:
-- sets up a **layered context bundle** — a small stack of rule and reference files the AI reads before it touches the code, so it starts from your project's real conventions, not a guess (the course calls each tier a [context layer](../000-glossary.md#context-layer): a hot rule file, a warm reference layer, a cold gaps note),
+- sets up a **layered context bundle** — a small stack of rule and reference files the AI reads before it touches the code, so it starts from your project's real conventions, not a guess (the course calls each tier a **context layer** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#context-layer`): a hot rule file, a warm reference layer, a cold gaps note),
 - takes a **spec** in and writes **independent tests** — tests produced in a fresh session that has *not* seen the code, so they check the spec, not the implementation's own assumptions, with the **isolation tier** (how clean that room was) written down,
-- runs a **[seven-lens review](../000-glossary.md#seven-lens-review)** — a fixed seven-angle checklist plus one adversarial pass that actively tries to break the change, and
-- opens a pull request with a **[PR provenance block](../000-glossary.md#pr-provenance-block)** — a short footer that links the spec, the session log, the tests, and the review, so QA, Security, and the next engineer can reconstruct what happened without asking the author.
+- runs a **seven-lens review** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#seven-lens-review`) — a fixed seven-angle checklist plus one adversarial pass that actively tries to break the change, and
+- opens a pull request with a **PR provenance block** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#pr-provenance-block`) — a short footer that links the spec, the session log, the tests, and the review, so QA, Security, and the next engineer can reconstruct what happened without asking the author.
 
 The file **drafts and assembles the evidence** and **hands the big judgment calls back to a human** (which architecture to pick, whether to press merge, security-sensitive choices, scope changes, gate exceptions, database schema changes). It never decides those itself.
 
@@ -48,7 +48,7 @@ The file **drafts and assembles the evidence** and **hands the big judgment call
 
 #### Section 0 — Gather these before you start (~5 min)
 
-Pull everything from **one** project, or from the **log-summariser sandbox** (the course [Reference Case](../000-glossary.md#running-case) for this module) if you don't have a live project — the sandbox is the worked example used throughout this kata, so you can copy it line by line.
+Pull everything from **one** project, or from the **log-summariser sandbox** (the course **Reference Case** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#running-case`) for this module) if you don't have a live project — the sandbox is the worked example used throughout this kata, so you can copy it line by line.
 
 - Your **Wide kata outputs**: `CLAUDE.md`, `spec.md`, `src/logsum.py`, `tests/test_logsum.py`, `.github/workflows/ci.yml`, `refactor-notes.md`, `questions.md`, `by-hand-vs-agent.md`.
 - **Specialists only** — your Deep outputs too: the layered context bundle (`context/`), the portable Skill (`skills/<skill-name>/SKILL.md`), the CI gate (`.github/workflows/<gate>.yml`), the spec or brownfield delta (`specs/<feature-id>/` or `changes/<change-id>/`), the session log (`sessions/<task-id>/session-log.md`), the independent tests in repo convention, `reviews/<pr>/review.md`, and the PR provenance block.
@@ -488,7 +488,7 @@ When you bring this Final Kata into Module 1111, adapt it into `../1111-assembly
 - **Role:** Engineering
 - **Reads:** `runs/<feature-slug>/400-architecture.md`
 - **Writes:** `runs/<feature-slug>/500-implementation.md`
-- **Station mode:** one pass, no background teams, no recursive calls, no live writes.
+- **Subagent mode:** one pass, no background teams, no recursive calls, no live writes.
 - **Human gates:** architecture approvals, merge decisions, security-sensitive decisions, scope/spec changes, verification-gate exceptions, and database schema changes.
 - **Fallback-gap instruction:** if this spec cannot produce an implementation plan for one vertical slice from the architecture note, record the gap and use `fallback-specs/500-engineering.md`.
 - **Adapter:** follow [`SUBAGENT_ADAPTER.md`](../1111-assembly-line/factory-template/SUBAGENT_ADAPTER.md) and mark the source as `own` or `own+overlay`.

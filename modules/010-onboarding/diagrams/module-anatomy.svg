@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 210" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="900" height="210" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="module-anatomy--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+  <text x="450" y="28" text-anchor="middle" font-weight="700" fill="#333" font-size="14">How every role module is built</text>
+
+  <rect x="18" y="76" width="150" height="66" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="93" y="106" text-anchor="middle" fill="#1d5f8a" font-size="12" font-weight="600">Role Context</text>
+  <text x="93" y="124" text-anchor="middle" fill="#1d5f8a" font-size="9">where the role fits</text>
+
+  <rect x="196" y="76" width="150" height="66" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="271" y="106" text-anchor="middle" fill="#1d5f8a" font-size="12" font-weight="600">Theory</text>
+  <text x="271" y="124" text-anchor="middle" fill="#1d5f8a" font-size="9">Wide (all) + Deep (your role)</text>
+
+  <rect x="374" y="76" width="150" height="66" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="449" y="106" text-anchor="middle" fill="#1d5f8a" font-size="12" font-weight="600">Kata series</text>
+  <text x="449" y="124" text-anchor="middle" fill="#1d5f8a" font-size="9">Wide 15m → Deep 30m</text>
+
+  <rect x="552" y="76" width="150" height="66" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="627" y="106" text-anchor="middle" fill="#1d5f8a" font-size="12" font-weight="600">Final Kata</text>
+  <text x="627" y="124" text-anchor="middle" fill="#1d5f8a" font-size="9">runnable agent spec · ~60m</text>
+
+  <rect x="730" y="76" width="150" height="66" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="805" y="100" text-anchor="middle" fill="#1e6b2a" font-size="12" font-weight="600">Carry-forward</text>
+  <text x="805" y="116" text-anchor="middle" fill="#1e6b2a" font-size="12" font-weight="600">artefact</text>
+  <text x="805" y="133" text-anchor="middle" fill="#1e6b2a" font-size="9">feeds the next module</text>
+
+  <line x1="168" y1="109" x2="196" y2="109" stroke="#999" stroke-width="1.5" marker-end="url(#module-anatomy--arrow)"/>
+  <line x1="346" y1="109" x2="374" y2="109" stroke="#999" stroke-width="1.5" marker-end="url(#module-anatomy--arrow)"/>
+  <line x1="524" y1="109" x2="552" y2="109" stroke="#999" stroke-width="1.5" marker-end="url(#module-anatomy--arrow)"/>
+  <line x1="702" y1="109" x2="730" y2="109" stroke="#999" stroke-width="1.5" marker-end="url(#module-anatomy--arrow)"/>
+
+  <text x="450" y="192" text-anchor="middle" fill="#888" font-size="10">Order is fixed: Role Context → Theory → Kata series → Final Kata · Wide before Deep at every level</text>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 400" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="940" height="400" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="470" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Classic concept → how we do it with AI</text>
+  <text x="470" y="42" text-anchor="middle" font-size="10" fill="#666">Which concepts are themselves the AI move, which get an AI-accelerated version, and which stay human-owned craft</text>
+
+  <!-- Legend -->
+  <circle cx="210" cy="58" r="5" fill="#4a9e58"/>
+  <text x="220" y="62" font-size="10" fill="#1e6b2a">is the AI move</text>
+  <circle cx="360" cy="58" r="5" fill="#5b9ec9"/>
+  <text x="370" y="62" font-size="10" fill="#1d5f8a">AI-accelerated</text>
+  <circle cx="510" cy="58" r="5" fill="#c9956a"/>
+  <text x="520" y="62" font-size="10" fill="#7a4a1e">human-owned (AI assists)</text>
+
+  <!-- Header -->
+  <rect x="20" y="74" width="250" height="28" fill="#1a1a2e" rx="3"/>
+  <text x="40" y="93" font-size="12" font-weight="600" fill="#fff">Classic concept</text>
+  <rect x="274" y="74" width="646" height="28" fill="#1a1a2e" rx="3"/>
+  <text x="290" y="93" font-size="12" font-weight="600" fill="#fff">How we do it with AI</text>
+
+  <!-- Row 1 — JTBD (human-owned) -->
+  <rect x="20" y="104" width="900" height="40" fill="#fafafa" stroke="#eee"/>
+  <rect x="20" y="104" width="6" height="40" fill="#c9956a"/>
+  <text x="40" y="128" font-size="11" font-weight="600" fill="#333">Jobs-To-Be-Done (JTBD)</text>
+  <text x="290" y="128" font-size="11" fill="#444">framed by hand; AI can draft candidates from a brief, the human selects</text>
+
+  <!-- Row 2 — Journey map (human-owned) -->
+  <rect x="20" y="144" width="900" height="40" fill="#f0f0f0" stroke="#eee"/>
+  <rect x="20" y="144" width="6" height="40" fill="#c9956a"/>
+  <text x="40" y="168" font-size="11" font-weight="600" fill="#333">Journey map</text>
+  <text x="290" y="168" font-size="11" fill="#444">AI drafts the as-is map from a brief; the human fills the emotion layer</text>
+
+  <!-- Row 3 — Heuristic evaluation (AI-accelerated) -->
+  <rect x="20" y="184" width="900" height="40" fill="#fafafa" stroke="#eee"/>
+  <rect x="20" y="184" width="6" height="40" fill="#5b9ec9"/>
+  <text x="40" y="208" font-size="11" font-weight="600" fill="#333">Heuristic evaluation</text>
+  <text x="290" y="208" font-size="11" fill="#444">vision-AI runs a first-pass heuristic scoring on screenshots; the human audits every finding</text>
+
+  <!-- Row 4 — Lo-fi prototyping (AI-accelerated) -->
+  <rect x="20" y="224" width="900" height="40" fill="#f0f0f0" stroke="#eee"/>
+  <rect x="20" y="224" width="6" height="40" fill="#5b9ec9"/>
+  <text x="40" y="248" font-size="11" font-weight="600" fill="#333">Lo-fi prototyping</text>
+  <text x="290" y="248" font-size="11" fill="#444">generate the clickable flow with AI (Figma Make / Lovable / v0), then audit against the real design system</text>
+
+  <!-- Row 5 — Task-based validation (AI-accelerated) -->
+  <rect x="20" y="264" width="900" height="40" fill="#fafafa" stroke="#eee"/>
+  <rect x="20" y="264" width="6" height="40" fill="#5b9ec9"/>
+  <text x="40" y="288" font-size="11" font-weight="600" fill="#333">Task-based validation</text>
+  <text x="290" y="288" font-size="11" fill="#444">synthetic personas pre-walk the flow before real users; AI analyses the results</text>
+
+  <!-- Row 6 — AI feasibility check (is the AI move) -->
+  <rect x="20" y="304" width="900" height="40" fill="#f0f0f0" stroke="#eee"/>
+  <rect x="20" y="304" width="6" height="40" fill="#4a9e58"/>
+  <text x="40" y="328" font-size="11" font-weight="600" fill="#333">AI feasibility check</text>
+  <text x="290" y="328" font-size="11" font-style="italic" fill="#1e6b2a">this is itself the AI move (= AI Feasibility Assessment)</text>
+
+  <!-- Row 7 — Agent-ready handoff (is the AI move) -->
+  <rect x="20" y="344" width="900" height="40" fill="#fafafa" stroke="#eee"/>
+  <rect x="20" y="344" width="6" height="40" fill="#4a9e58"/>
+  <text x="40" y="368" font-size="11" font-weight="600" fill="#333">Agent-ready handoff</text>
+  <text x="290" y="368" font-size="11" font-style="italic" fill="#1e6b2a">this is itself the AI move (= Agent-Ready Handoff)</text>
+
+  <!-- Table border -->
+  <rect x="20" y="104" width="900" height="280" fill="none" stroke="#ccc"/>
+  <line x1="274" y1="104" x2="274" y2="384" stroke="#ddd"/>
+</svg>

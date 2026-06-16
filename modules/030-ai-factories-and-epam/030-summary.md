@@ -4,7 +4,7 @@ module: 030-ai-factories-and-epam
 track: foundation
 prerequisites: []
 time_minutes: 45
-last_reviewed: 2026-06-15
+last_reviewed: 2026-06-16
 ---
 
 # Module 030 — AI Factories and EPAM — Summary

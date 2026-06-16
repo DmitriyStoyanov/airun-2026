@@ -1,36 +1,51 @@
-# Kata 2 — Shared Prompt or Skill Template
+# Kata 2 — Build a reusable prompt or skill template
 
-| # | Field | Value |
-|---|-------|-------|
-| 1 | **Kata** | 2 of 3 |
-| 2 | **Name** | Shared Prompt or Skill Template |
-| 3 | **Time** | 15 min solo + 10 min pair = 25 minutes total |
-| 4 | **Learning Outcome** | WK2 — Create a reusable prompt or skill template for a recurring task and validate it with at least one teammate |
-| 5 | **Audience** | Cross-functional (any role) |
-| 6 | **Format** | Solo → Pair (async-friendly: pair step can be done via comment thread) |
-| 7 | **Output artifact** | `prompt-or-skill-template-[task-name].md` — saved in DIAL and committed to team repository |
+**Time:** ~25 min (15 solo + 10 pair) · **Difficulty:** Beginner · **Audience:** all learners (any role)
+**Micro-skill:** Turning a prompt or skill you already use into a parameterised template a teammate can run with no explanation.
+
+**Tools, cost, and access:**
+- Primary: EPAM DIAL (save the template) + your team repository (commit it), included in your EPAM engagement
+- Alternatives: any approved chat or agent in your toolchain
+- If you lack the primary tool: save the template to any shared location your team already uses for version control, and link it from wherever your team stores prompts
 
 ---
 
-## Context
+## Challenge
 
-A prompt or skill that lives in one person's head, personal notes, or local Claude/Cursor folder is invisible to the team. This Kata converts an AI artifact you already use — a prompt, or a Claude/Cursor skill, or an agent config — into a reusable template with a purpose statement, variable placeholders, and an output format instruction. You then validate it by having a teammate run it without any explanation from you.
+A prompt or skill that lives in one person's head, personal notes, or local Claude/Cursor folder is invisible to the team. This kata converts an AI artefact you already use — a prompt, a Claude/Cursor skill, or an agent config — into a reusable template with a purpose statement, variable placeholders, and an output format instruction. You then validate it by having a teammate run it with no explanation from you.
 
 You can choose what to share:
 
 - A **prompt** — a parameterised natural-language instruction you run inside a chat or agent
 - A **skill** — a named, packaged capability (e.g., Claude Skill, Cursor command) that bundles prompt, tools, and context for a recurring task
 
-Same Kata, same template, same review criteria — the format you pick depends on how your team consumes the artifact.
+Same kata, same template, same criteria — the format you pick depends on how your team consumes the artefact.
 
-> 🎓 EPAM Learn: *Prompt Engineering Advanced* — for teams that want deeper prompt-template practice before or after this Kata. Covers prompt frameworks, parameterization, patterns/templates, and prompt diagnostics.
-> https://learn.epam.com/catalog/detailsPage?id=45af67ef-0174-4ea5-b54a-a29707cf6cfa
+*This kata is the direct counter to AP-1 (Artefact Hoarding) and AP-5 (Chat as Delivery): the deliverable is the committed template file, not the chat response it generates, and it is hoarded until a teammate can run it without your help.*
 
 ---
 
-## Task
+## Input
 
-### Part A — Solo (15 min)
+An AI artefact you already use — a prompt, a Claude/Cursor skill, or an agent config — and the model you selected in Kata 1. Fallback if you skipped Kata 1: pick any model in your approved toolchain.
+
+---
+
+## Goal
+
+Produce `prompt-or-skill-template-[task-name].md` — a parameterised template with purpose, placeholders, and output-format instruction — saved in DIAL, committed to the team repository, and run cold by one teammate who fills in the Peer Review section.
+
+---
+
+## Superpower moment
+
+A teammate ran your prompt cold and got a usable result — your personal trick is now a team asset.
+
+---
+
+## Steps
+
+**Part A — Solo (15 min)**
 
 Work on a **real, recurring task from your current project** — not a hypothetical. Use the model you selected in Kata 1.
 
@@ -48,19 +63,32 @@ Work on a **real, recurring task from your current project** — not a hypotheti
 
 > ⏱ **Time check:** Steps 1–2 = 7 min. Step 3 = 5 min. Step 4 = 3 min. If you are still writing the prompt body at minute 10, stop, add placeholders to what you have, and move to testing.
 
----
-
-### Part B — Pair (10 min)
+**Part B — Pair (10 min)**
 
 1. **Send the template to one teammate — no explanation.** Share the DIAL link or the committed file path. Do not explain what the prompt does, how to fill in the placeholders, or what output to expect. The template must be self-explanatory.
 
 2. **Teammate runs the template.** The reviewer substitutes their own real values for all placeholders and runs the prompt in the same model. They do not ask the author for help — if they need to ask, that is feedback data.
 
-3. **Reviewer gives structured feedback.** The reviewer fills in the Peer Review section of the artifact (see Output Template below) and returns it within the 10-minute window. Async is fine — a comment on the committed file or a DIAL annotation is sufficient.
+3. **Reviewer gives structured feedback.** The reviewer fills in the Peer Review section of the artefact (see Output Template below) and returns it within the 10-minute window. Async is fine — a comment on the committed file or a DIAL annotation is sufficient.
 
 4. **Author commits the reviewed version.** After receiving feedback, the author updates the template if needed and commits version 1.1 with the reviewer's name and date in the revision history.
 
 > ⏱ **Time check:** Step 5 = 1 min. Step 6 = 5 min. Step 7 = 3 min. Step 8 = 1 min.
+
+> 🎓 EPAM Learn: *Prompt Engineering Advanced* — for teams that want deeper prompt-template practice before or after this kata. Covers prompt frameworks, parameterization, patterns/templates, and prompt diagnostics.
+> https://learn.epam.com/catalog/detailsPage?id=45af67ef-0174-4ea5-b54a-a29707cf6cfa
+
+---
+
+## Tips — failure modes I have actually seen
+
+- Template saved only in a chat window or local folder -> commit the file to the repository and save it in DIAL; a chat log is not the artefact.
+- No variable placeholders, so only you can run it -> add `{{double_curly_braces}}` for every input that changes between runs (at least two).
+- Purpose buried or missing -> state it in one sentence at the top: what the prompt does, for whom, and at which SDLC stage.
+- Output format left to the model's guess -> name the exact format, structure, and constraints in the output instruction.
+- Author reviews their own template -> a named teammate who is not the author must run it independently and complete the Peer Review section.
+- Teammate had to ask you how to run it -> the template is still hoarded; fix the prompt body until it runs with zero explanation.
+- No revision history -> record version 1.0 (initial commit) and version 1.1 (post-review update) with names and dates.
 
 ---
 
@@ -147,36 +175,6 @@ Copy this template exactly. Fill in every field. Do not delete any section heade
 
 ---
 
-## Review Criteria
+## Outcome
 
-The facilitator or peer reviewer uses this checklist. All items must be ✅ before the artifact is considered complete.
-
-| # | # | Criterion | ✅ / ❌ |
-|---|---|-----------|--------|
-| 1 | 1 | Task is specific, real, and recurs at least weekly or per sprint | |
-| 2 | 2 | Purpose statement is present and written in one sentence | |
-| 3 | 3 | At least two variable placeholders are present in `{{double_curly_braces}}` syntax | |
-| 4 | 4 | Output format instruction is explicit — format, structure, and constraints are named | |
-| 5 | 5 | Prompt body is complete and self-explanatory with no external context needed | |
-| 6 | 6 | Author's test run is documented with real input values | |
-| 7 | 7 | Peer review section is completed by a named reviewer — not the author | |
-| 8 | 8 | Reviewer ran the template independently without asking the author for help | |
-| 9 | 9 | Template is saved in DIAL (shared link present) | |
-| 10 | 10 | Template is committed to team repository (path present) | |
-| 11 | 11 | Revision history shows at least version 1.0 and 1.1 | |
-
-**Pass threshold:** 11 of 11. Items 7, 8, 9, and 10 are non-negotiable — a template that has not been run by another person and is not saved in both DIAL and the repository has not completed this Kata.
-
----
-
-## Anti-Pattern Connection
-
-**Primary — AP-1: Artifact Hoarding (Prompts, Skills, Agents, Specs).** An AI artifact — prompt, skill, or agent — that exists only in one person's memory, personal notes, or local tool config disappears when that person is unavailable. Saving to DIAL and committing to the repository converts a personal habit into a team asset. The peer review step is the proof: if a teammate cannot run the template without your help, it is still hoarded — regardless of where it is saved.
-
-**Secondary — AP-5: Chat as Delivery.** The prompt template is not the chat output — it is the reusable input structure that produces consistent outputs across the team. The artifact is the template file, not the response it generates.
-
----
-
-## Bridge
-
-The prompt template you committed here is a Reusability L2 signal on the AI Maturity Matrix. In Kata 3, you will score your entire project across all 5 maturity dimensions — including Reusability — and this artifact will serve as evidence for your self-assessment.
+You can turn a prompt or skill you already rely on into a parameterised template a teammate runs cold and a peer review proves works — and this committed template is a Reusability L2 signal you score in Kata 3.

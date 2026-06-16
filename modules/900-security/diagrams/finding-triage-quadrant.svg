@@ -1,0 +1,51 @@
+<svg viewBox="0 0 660 462" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="660" height="462" fill="#f8f9fa" rx="10"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="660" height="46" rx="10" fill="#1a1a2e"/>
+  <rect x="0" y="34" width="660" height="12" fill="#1a1a2e"/>
+  <text x="330" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Triage scanner findings: severity × reachability</text>
+  <text x="330" y="63" text-anchor="middle" font-size="10" fill="#555">Fix first what is both high-severity and reachable; defer and record the rest.</text>
+
+  <!-- Axis guides (sit in the gaps between cells) -->
+  <line x1="125" y1="245" x2="612" y2="245" stroke="#ccc" stroke-width="1"/>
+  <line x1="368" y1="86" x2="368" y2="404" stroke="#ccc" stroke-width="1"/>
+
+  <!-- Severity axis (Y) -->
+  <text x="36" y="248" transform="rotate(-90 36 248)" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a2e">Severity →</text>
+  <text x="120" y="171" text-anchor="end" font-size="10" font-weight="600" fill="#555">High</text>
+  <text x="120" y="328" text-anchor="end" font-size="10" font-weight="600" fill="#555">Low</text>
+
+  <!-- Top-left: High + Unreachable (defer) -->
+  <rect x="130" y="92" width="234" height="150" rx="5" fill="#eef1f4" stroke="#c3ccd4" stroke-width="1.2"/>
+  <text x="247" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="#555">Defer + record</text>
+  <text x="247" y="174" text-anchor="middle" font-size="9.5" fill="#777">high severity, but</text>
+  <text x="247" y="189" text-anchor="middle" font-size="9.5" fill="#777">no live path — a flagged pattern</text>
+
+  <!-- Top-right: High + Reachable (FIX FIRST) -->
+  <rect x="372" y="92" width="234" height="150" rx="5" fill="#fde8e8" stroke="#c94a4a" stroke-width="1.5"/>
+  <text x="489" y="148" text-anchor="middle" font-size="15" font-weight="700" fill="#8a1d1d">FIX FIRST</text>
+  <text x="489" y="174" text-anchor="middle" font-size="10" fill="#7a2020">high-severity AND reachable</text>
+  <text x="489" y="194" text-anchor="middle" font-size="9.5" fill="#555">an exploitable path exists</text>
+  <text x="489" y="208" text-anchor="middle" font-size="9.5" fill="#555">in your code</text>
+
+  <!-- Bottom-left: Low + Unreachable (defer) -->
+  <rect x="130" y="249" width="234" height="150" rx="5" fill="#eef1f4" stroke="#c3ccd4" stroke-width="1.2"/>
+  <text x="247" y="307" text-anchor="middle" font-size="12" font-weight="700" fill="#555">Defer + record</text>
+  <text x="247" y="331" text-anchor="middle" font-size="9.5" fill="#777">low severity</text>
+  <text x="247" y="346" text-anchor="middle" font-size="9.5" fill="#777">and unreachable</text>
+
+  <!-- Bottom-right: Low + Reachable (defer) -->
+  <rect x="372" y="249" width="234" height="150" rx="5" fill="#eef1f4" stroke="#c3ccd4" stroke-width="1.2"/>
+  <text x="489" y="307" text-anchor="middle" font-size="12" font-weight="700" fill="#555">Defer + record</text>
+  <text x="489" y="331" text-anchor="middle" font-size="9.5" fill="#777">reachable, but</text>
+  <text x="489" y="346" text-anchor="middle" font-size="9.5" fill="#777">low severity</text>
+
+  <!-- Reachability axis (X) -->
+  <text x="247" y="420" text-anchor="middle" font-size="10" font-weight="600" fill="#555">Unreachable</text>
+  <text x="489" y="420" text-anchor="middle" font-size="10" font-weight="600" fill="#555">Reachable</text>
+  <text x="368" y="438" text-anchor="middle" font-size="9" font-weight="700" fill="#1a1a2e" letter-spacing="0.5">REACHABILITY →</text>
+
+  <!-- Footer -->
+  <text x="330" y="456" text-anchor="middle" font-size="9.5" fill="#888">An unranked backlog of 200 scanner findings tells you nothing about what to fix first.</text>
+</svg>

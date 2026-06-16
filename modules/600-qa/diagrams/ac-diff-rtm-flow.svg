@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 360" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="920" height="360" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="ac-diff-rtm-flow--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+
+  <text x="460" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">AC-diff agent to RTM update</text>
+
+  <rect x="30" y="132" width="150" height="76" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="105" y="157" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">Trigger</text>
+  <text x="48" y="181" font-size="10.5" fill="#444">Story moves to</text>
+  <text x="48" y="197" font-size="10.5" fill="#444">Ready for QA</text>
+
+  <rect x="236" y="48" width="160" height="58" fill="#eef4f8" stroke="#cdddea" rx="4"/>
+  <text x="316" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Current AC</text>
+  <text x="252" y="92" font-size="9.5" fill="#555">new or changed story rules</text>
+
+  <rect x="236" y="136" width="160" height="58" fill="#eef4f8" stroke="#cdddea" rx="4"/>
+  <text x="316" y="160" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Linked cases</text>
+  <text x="252" y="180" font-size="9.5" fill="#555">existing tests in the TMS</text>
+
+  <rect x="236" y="224" width="160" height="58" fill="#eef4f8" stroke="#cdddea" rx="4"/>
+  <text x="316" y="248" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Rubric + entries</text>
+  <text x="252" y="268" font-size="9.5" fill="#555">rules and golden coverage</text>
+
+  <rect x="458" y="116" width="170" height="108" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="543" y="142" text-anchor="middle" font-size="12" font-weight="600" fill="#55237d">AC-diff agent</text>
+  <text x="476" y="166" font-size="10.5" fill="#444">Diffs the AC against</text>
+  <text x="476" y="182" font-size="10.5" fill="#444">cases, rubric rules,</text>
+  <text x="476" y="198" font-size="10.5" fill="#444">and missing coverage</text>
+
+  <rect x="690" y="62" width="170" height="70" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="775" y="88" text-anchor="middle" font-size="12" font-weight="600" fill="#7a4a1e">FQA gate</text>
+  <text x="708" y="110" font-size="10.5" fill="#444">Confirm or reject flags</text>
+
+  <rect x="690" y="184" width="170" height="100" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="775" y="210" text-anchor="middle" font-size="12" font-weight="600" fill="#1e6b2a">RTM update</text>
+  <text x="708" y="234" font-size="10.5" fill="#444">Requirement -> cases</text>
+  <text x="708" y="250" font-size="10.5" fill="#444">Cases -> rubric rules</text>
+  <text x="708" y="266" font-size="10.5" fill="#444">Rules -> golden entries</text>
+
+  <line x1="180" y1="170" x2="226" y2="170" stroke="#999" stroke-width="1.5" marker-end="url(#ac-diff-rtm-flow--arrow)"/>
+  <line x1="396" y1="77" x2="456" y2="143" stroke="#999" stroke-width="1.5" marker-end="url(#ac-diff-rtm-flow--arrow)"/>
+  <line x1="396" y1="165" x2="456" y2="165" stroke="#999" stroke-width="1.5" marker-end="url(#ac-diff-rtm-flow--arrow)"/>
+  <line x1="396" y1="253" x2="456" y2="199" stroke="#999" stroke-width="1.5" marker-end="url(#ac-diff-rtm-flow--arrow)"/>
+  <line x1="628" y1="145" x2="688" y2="108" stroke="#999" stroke-width="1.5" marker-end="url(#ac-diff-rtm-flow--arrow)"/>
+  <line x1="775" y1="132" x2="775" y2="182" stroke="#999" stroke-width="1.5" marker-end="url(#ac-diff-rtm-flow--arrow)"/>
+
+  <text x="460" y="326" text-anchor="middle" font-size="10" fill="#888">The agent drafts mismatches; FQA approval is required before the RTM changes.</text>
+</svg>

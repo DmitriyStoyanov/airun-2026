@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 360" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="920" height="360" fill="#fafafa" rx="8"/>
+  <text x="460" y="26" text-anchor="middle" font-weight="700" fill="#333" font-size="14">The AI Maturity Matrix — five dimensions × three levels</text>
+
+  <!-- Header row -->
+  <rect x="15" y="40" width="205" height="34" fill="#2c3e50" stroke="#fff" stroke-width="1.5"/>
+  <text x="117" y="61" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Dimension</text>
+  <rect x="220" y="40" width="228" height="34" fill="#c94a4a" stroke="#fff" stroke-width="1.5"/>
+  <text x="334" y="62" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">L1</text>
+  <rect x="448" y="40" width="228" height="34" fill="#5b9ec9" stroke="#fff" stroke-width="1.5"/>
+  <text x="562" y="62" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">L2</text>
+  <rect x="676" y="40" width="228" height="34" fill="#4a9e58" stroke="#fff" stroke-width="1.5"/>
+  <text x="790" y="62" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">L3</text>
+
+  <!-- Row 1: AI Capabilities -->
+  <rect x="15" y="74" width="205" height="52" fill="#2c3e50" stroke="#fff" stroke-width="1.5"/>
+  <text x="117" y="104" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">AI Capabilities</text>
+  <rect x="220" y="74" width="228" height="52" fill="#fde8e8" stroke="#fff" stroke-width="1.5"/>
+  <text x="334" y="96" text-anchor="middle" fill="#8a1d1d" font-size="11" font-weight="700">Assisted</text>
+  <text x="334" y="113" text-anchor="middle" fill="#8a1d1d" font-size="9">individual tasks, inconsistent</text>
+  <rect x="448" y="74" width="228" height="52" fill="#d8eaf6" stroke="#fff" stroke-width="1.5"/>
+  <text x="562" y="96" text-anchor="middle" fill="#1d5f8a" font-size="11" font-weight="700">Augmented</text>
+  <text x="562" y="113" text-anchor="middle" fill="#1d5f8a" font-size="9">&gt;50% deliverables with AI</text>
+  <rect x="676" y="74" width="228" height="52" fill="#d4edd8" stroke="#fff" stroke-width="1.5"/>
+  <text x="790" y="96" text-anchor="middle" fill="#1e6b2a" font-size="11" font-weight="700">Agentic</text>
+  <text x="790" y="113" text-anchor="middle" fill="#1e6b2a" font-size="9">novel, multi-agent, autonomous</text>
+
+  <!-- Row 2: Reusability -->
+  <rect x="15" y="126" width="205" height="52" fill="#2c3e50" stroke="#fff" stroke-width="1.5"/>
+  <text x="117" y="156" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">Reusability</text>
+  <rect x="220" y="126" width="228" height="52" fill="#fde8e8" stroke="#fff" stroke-width="1.5"/>
+  <text x="334" y="148" text-anchor="middle" fill="#8a1d1d" font-size="11" font-weight="700">Siloed</text>
+  <text x="334" y="165" text-anchor="middle" fill="#8a1d1d" font-size="9">prompts in personal notes</text>
+  <rect x="448" y="126" width="228" height="52" fill="#d8eaf6" stroke="#fff" stroke-width="1.5"/>
+  <text x="562" y="148" text-anchor="middle" fill="#1d5f8a" font-size="11" font-weight="700">Shared</text>
+  <text x="562" y="165" text-anchor="middle" fill="#1d5f8a" font-size="9">prompt libraries, rules files</text>
+  <rect x="676" y="126" width="228" height="52" fill="#d4edd8" stroke="#fff" stroke-width="1.5"/>
+  <text x="790" y="148" text-anchor="middle" fill="#1e6b2a" font-size="11" font-weight="700">Codified</text>
+  <text x="790" y="165" text-anchor="middle" fill="#1e6b2a" font-size="9">agents as code, version-controlled</text>
+
+  <!-- Row 3: AI Champions -->
+  <rect x="15" y="178" width="205" height="52" fill="#2c3e50" stroke="#fff" stroke-width="1.5"/>
+  <text x="117" y="208" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">AI Champions</text>
+  <rect x="220" y="178" width="228" height="52" fill="#fde8e8" stroke="#fff" stroke-width="1.5"/>
+  <text x="334" y="200" text-anchor="middle" fill="#8a1d1d" font-size="11" font-weight="700">Sporadic</text>
+  <text x="334" y="217" text-anchor="middle" fill="#8a1d1d" font-size="9">enthusiasts, no mandate</text>
+  <rect x="448" y="178" width="228" height="52" fill="#d8eaf6" stroke="#fff" stroke-width="1.5"/>
+  <text x="562" y="200" text-anchor="middle" fill="#1d5f8a" font-size="11" font-weight="700">Designated</text>
+  <text x="562" y="217" text-anchor="middle" fill="#1d5f8a" font-size="9">≥1 Champion per team</text>
+  <rect x="676" y="178" width="228" height="52" fill="#d4edd8" stroke="#fff" stroke-width="1.5"/>
+  <text x="790" y="200" text-anchor="middle" fill="#1e6b2a" font-size="11" font-weight="700">Embedded</text>
+  <text x="790" y="217" text-anchor="middle" fill="#1e6b2a" font-size="9">all core roles, networked</text>
+
+  <!-- Row 4: Performance Tracking -->
+  <rect x="15" y="230" width="205" height="52" fill="#2c3e50" stroke="#fff" stroke-width="1.5"/>
+  <text x="117" y="254" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">Performance</text>
+  <text x="117" y="268" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">Tracking</text>
+  <rect x="220" y="230" width="228" height="52" fill="#fde8e8" stroke="#fff" stroke-width="1.5"/>
+  <text x="334" y="252" text-anchor="middle" fill="#8a1d1d" font-size="11" font-weight="700">Partial</text>
+  <text x="334" y="269" text-anchor="middle" fill="#8a1d1d" font-size="9">anecdotal, "feels faster"</text>
+  <rect x="448" y="230" width="228" height="52" fill="#d8eaf6" stroke="#fff" stroke-width="1.5"/>
+  <text x="562" y="252" text-anchor="middle" fill="#1d5f8a" font-size="11" font-weight="700">Tracked</text>
+  <text x="562" y="269" text-anchor="middle" fill="#1d5f8a" font-size="9">system metrics, not surveys</text>
+  <rect x="676" y="230" width="228" height="52" fill="#d4edd8" stroke="#fff" stroke-width="1.5"/>
+  <text x="790" y="252" text-anchor="middle" fill="#1e6b2a" font-size="11" font-weight="700">Governed</text>
+  <text x="790" y="269" text-anchor="middle" fill="#1e6b2a" font-size="9">ROI + AI cost reported</text>
+
+  <!-- Row 5: DAU -->
+  <rect x="15" y="282" width="205" height="52" fill="#2c3e50" stroke="#fff" stroke-width="1.5"/>
+  <text x="117" y="306" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">DAU</text>
+  <text x="117" y="320" text-anchor="middle" fill="#cfd6dd" font-size="9">Daily Active Use</text>
+  <rect x="220" y="282" width="228" height="52" fill="#fde8e8" stroke="#fff" stroke-width="1.5"/>
+  <text x="334" y="304" text-anchor="middle" fill="#8a1d1d" font-size="11" font-weight="700">Low</text>
+  <text x="334" y="321" text-anchor="middle" fill="#8a1d1d" font-size="9">occasional usage</text>
+  <rect x="448" y="282" width="228" height="52" fill="#d8eaf6" stroke="#fff" stroke-width="1.5"/>
+  <text x="562" y="304" text-anchor="middle" fill="#1d5f8a" font-size="11" font-weight="700">Majority</text>
+  <text x="562" y="321" text-anchor="middle" fill="#1d5f8a" font-size="9">&gt;70% use AI daily</text>
+  <rect x="676" y="282" width="228" height="52" fill="#d4edd8" stroke="#fff" stroke-width="1.5"/>
+  <text x="790" y="304" text-anchor="middle" fill="#1e6b2a" font-size="11" font-weight="700">Prevalent</text>
+  <text x="790" y="321" text-anchor="middle" fill="#1e6b2a" font-size="9">&gt;80% across all roles</text>
+
+  <text x="460" y="352" text-anchor="middle" fill="#888" font-size="10">A profile across all five — not a single score. Average 1.0–1.9 = L1 · 2.0–2.9 = L2 · 3.0 = L3</text>
+</svg>

@@ -440,18 +440,18 @@ re-run:           same input (no gateway log) -> now refuses the AI costs sectio
 
 ---
 
-**Outcome.** You have a runnable, project-grounded Delivery PM role-agent a teammate can load and run on a fresh sprint without you — and the same file works whether they're in Claude, Cursor, Codex, or a plain chat. It is the module's contribution to the [Module 1111](../1111-assembly-line/) agent roster, at station 10 of the assembly line.
+**Outcome.** You have a runnable, project-grounded Delivery PM role-agent a teammate can load and run on a fresh sprint without you — and the same file works whether they're in Claude, Cursor, Codex, or a plain chat. It is the module's contribution to the [Module 1111](../1111-assembly-line/) agent roster, at subagent 10 of the assembly line.
 
 #### Module 1111 subagent overlay
 
 When you bring this Final Kata into Module 1111, adapt it into `../1111-assembly-line/factory-template/subagent-slots/1000-delivery.md`; if you run Claude Code, copy the adapted file to `.claude/agents/1000-delivery.md`.
 
 - **Role:** Management / Delivery
-- **Reads:** all prior station outputs in `runs/<feature-slug>/`
+- **Reads:** all prior subagent outputs in `runs/<feature-slug>/`
 - **Writes:** `runs/<feature-slug>/1000-release-plan.md`
-- **Station mode:** one pass, no background teams, no recursive calls, no live writes.
+- **Subagent mode:** one pass, no background teams, no recursive calls, no live writes.
 - **Human gates:** commitments, escalation calls, performance conversations, contract changes, Champion designations, and portfolio risk acceptance.
-- **Fallback-gap instruction:** this Final Kata may produce weekly status. If it cannot produce a feature release plan from the whole station chain, record the gap and use `fallback-specs/1000-delivery.md` or `own+overlay`.
+- **Fallback-gap instruction:** this Final Kata may produce weekly status. If it cannot produce a feature release plan from the whole subagent chain, record the gap and use `fallback-specs/1000-delivery.md` or `own+overlay`.
 - **Adapter:** follow [`SUBAGENT_ADAPTER.md`](../1111-assembly-line/factory-template/SUBAGENT_ADAPTER.md) and mark the source as `own`, `own+overlay`, or `fallback-after-gap`.
 
 **Real-team transfer (within 2 working days).** The agent is yours; it should run on your real team within the working week, not sit in a private repo. Pick the prompts that apply to your work:

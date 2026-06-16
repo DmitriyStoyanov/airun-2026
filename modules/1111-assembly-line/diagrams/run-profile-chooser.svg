@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="800" height="420" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="run-profile-chooser--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+  <text x="400" y="26" font-size="14" font-weight="600" fill="#333" text-anchor="middle">Run profile chooser</text>
+
+  <rect x="280" y="55" width="240" height="60" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="400" y="80" font-size="12" font-weight="600" fill="#55237d" text-anchor="middle">Do you have safe artefacts?</text>
+  <text x="400" y="99" font-size="10" fill="#55237d" text-anchor="middle">No restricted or unclear data</text>
+
+  <rect x="42" y="185" width="205" height="86" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="144" y="211" font-size="12" font-weight="600" fill="#1e6b2a" text-anchor="middle">Own safe project</text>
+  <text x="62" y="236" font-size="10" fill="#333">Use your artefacts.</text>
+  <text x="62" y="253" font-size="10" fill="#333">Replace sensitive wording.</text>
+
+  <rect x="298" y="185" width="205" height="86" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="400" y="211" font-size="12" font-weight="600" fill="#1d5f8a" text-anchor="middle">Training / sample</text>
+  <text x="318" y="236" font-size="10" fill="#333">Use sample feature.</text>
+  <text x="318" y="253" font-size="10" fill="#333">Use sample artefacts.</text>
+
+  <rect x="553" y="185" width="205" height="86" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="655" y="211" font-size="12" font-weight="600" fill="#7a4a1e" text-anchor="middle">Sensitive / unclear</text>
+  <text x="573" y="236" font-size="10" fill="#333">Do not paste it.</text>
+  <text x="573" y="253" font-size="10" fill="#333">Move to sample pack.</text>
+
+  <line x1="350" y1="115" x2="144" y2="185" stroke="#999" stroke-width="1.5" marker-end="url(#run-profile-chooser--arrow)"/>
+  <text x="215" y="150" font-size="10" fill="#666" text-anchor="middle">yes</text>
+  <line x1="400" y1="115" x2="400" y2="185" stroke="#999" stroke-width="1.5" marker-end="url(#run-profile-chooser--arrow)"/>
+  <text x="421" y="153" font-size="10" fill="#666">no artefacts</text>
+  <line x1="450" y1="115" x2="655" y2="185" stroke="#999" stroke-width="1.5" marker-end="url(#run-profile-chooser--arrow)"/>
+  <text x="591" y="150" font-size="10" fill="#666" text-anchor="middle">unclear</text>
+
+  <rect x="210" y="325" width="380" height="44" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="400" y="344" font-size="11" font-weight="600" fill="#55237d" text-anchor="middle">Same valid outcome</text>
+  <text x="400" y="362" font-size="10" fill="#333" text-anchor="middle">Every route can produce a pass when the readout cites evidence.</text>
+
+  <line x1="144" y1="271" x2="335" y2="325" stroke="#999" stroke-width="1.2" marker-end="url(#run-profile-chooser--arrow)"/>
+  <line x1="400" y1="271" x2="400" y2="325" stroke="#999" stroke-width="1.2" marker-end="url(#run-profile-chooser--arrow)"/>
+  <line x1="655" y1="271" x2="465" y2="325" stroke="#999" stroke-width="1.2" marker-end="url(#run-profile-chooser--arrow)"/>
+</svg>

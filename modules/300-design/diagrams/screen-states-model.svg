@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 320" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="820" height="320" fill="#fafafa" rx="8"/>
+
+  <text x="410" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Screen states — happy path is only one state</text>
+  <text x="410" y="46" text-anchor="middle" font-size="10" fill="#666">A screen with only the success state is a demo, not a shippable feature.</text>
+
+  <rect x="30" y="74" width="236" height="78" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="148" y="99" text-anchor="middle" font-size="12" font-weight="600" fill="#1e6b2a">Happy path / content</text>
+  <text x="148" y="121" text-anchor="middle" font-size="10.5" fill="#333">"It worked" — the state</text>
+  <text x="148" y="137" text-anchor="middle" font-size="10.5" fill="#333">AI generates by default.</text>
+
+  <rect x="292" y="74" width="236" height="78" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="410" y="99" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">Empty</text>
+  <text x="410" y="121" text-anchor="middle" font-size="10.5" fill="#333">No data yet, no saved items,</text>
+  <text x="410" y="137" text-anchor="middle" font-size="10.5" fill="#333">or no matching results.</text>
+
+  <rect x="554" y="74" width="236" height="78" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="672" y="99" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">Loading</text>
+  <text x="672" y="121" text-anchor="middle" font-size="10.5" fill="#333">Waiting, streaming,</text>
+  <text x="672" y="137" text-anchor="middle" font-size="10.5" fill="#333">or checking a dependency.</text>
+
+  <rect x="30" y="178" width="236" height="78" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="148" y="203" text-anchor="middle" font-size="12" font-weight="600" fill="#7a4a1e">Error / failure</text>
+  <text x="148" y="225" text-anchor="middle" font-size="10.5" fill="#333">The request fails, times out,</text>
+  <text x="148" y="241" text-anchor="middle" font-size="10.5" fill="#333">or cannot be trusted.</text>
+
+  <rect x="292" y="178" width="236" height="78" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="410" y="203" text-anchor="middle" font-size="12" font-weight="600" fill="#55237d">Content-specific edge cases</text>
+  <text x="410" y="225" text-anchor="middle" font-size="10.5" fill="#333">Unknown / pending review /</text>
+  <text x="410" y="241" text-anchor="middle" font-size="10.5" fill="#333">resolved / normal.</text>
+
+  <rect x="554" y="178" width="236" height="78" fill="#fde8e8" stroke="#c94a4a" rx="4"/>
+  <text x="672" y="203" text-anchor="middle" font-size="12" font-weight="600" fill="#8a1d1d">SPEC rule</text>
+  <text x="672" y="225" text-anchor="middle" font-size="10.5" fill="#333">The handoff SPEC lists</text>
+  <text x="672" y="241" text-anchor="middle" font-size="10.5" fill="#333">every state before build.</text>
+
+  <text x="410" y="292" text-anchor="middle" font-size="11" fill="#888">Watch signal: "looks done" usually means only the success state was designed.</text>
+</svg>

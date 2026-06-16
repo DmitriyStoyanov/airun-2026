@@ -24,7 +24,7 @@ All learners — every role that consumes an architect's materials: consultants,
 
 #### Prerequisites
 
-Onboarding (010), Fundamentals (020), Consulting & SME (100), PM/BA (200), and Design (300) completed. Helpful inputs to have on hand: the Meridian brief (Case A) and the redesigned journey plus agent-ready handoff carried forward from Design. Every term used here is defined on first use; no prior architecture background is assumed.
+Onboarding, Fundamentals, Consulting & SME, PM/BA, and Design completed. Helpful inputs to have on hand: the Meridian brief (Case A) and the redesigned journey plus agent-ready handoff carried forward from Design. Every term used here is defined on first use; no prior architecture background is assumed.
 
 #### Must Cover
 
@@ -51,11 +51,11 @@ Each block elaborates one topic from the list above — the material, its tradit
 
 ![The four architect materials and how each shifts from its traditional, AI-opaque form to its AI-native, repo-resident form — discovery (tribal knowledge → a four-layer context pack), solution structure (slide PNGs and "ask Team B" → diagrams-as-code and boundary contracts), decisions (a wiki page → an ADR with an Agent-Readable Summary), and NFR budgets ("should be fast" → a number with an enforcement chain)](diagrams/materials-trad-vs-ai-native.svg)
 
-**Two jobs, one role.** Everything below is job one — the materials an architect produces on *any* project. A second job starts when the product itself ships AI features: designing the agent runtime, its boundaries, the knowledge layer it retrieves from, how its output is evaluated, and what it may cost. That is specialist architecture — [Deep Theory](400-deep-theory.md) covers it; this Wide path stays on the materials every role needs to recognise.
+**Two jobs, one role.** Everything below is job one — the materials an architect produces on *any* project. A second job starts when the product itself ships AI features: designing the agent runtime, its boundaries, the knowledge layer it retrieves from, how its output is evaluated, and what it may cost. That is specialist architecture — Deep Theory (**400-ARCH:Deep:Theory**, curriculum repo: `./modules/400-arch/400-deep-theory.md`) covers it; this Wide path stays on the materials every role needs to recognise.
 
-##### Topic 1 — Discovery (4.1)
+##### Block 1 — Discovery (4.1)
 
-**What is this activity?** The architect's first job on any engagement: surface what the team "knows" but never wrote down, so AI agents (and new joiners) can consume it. Discovery produces a **[context pack](../000-glossary.md#context-pack)** — the structured set of constraints, dependencies, and assumptions every downstream tool needs before it can help.
+**What is this activity?** The architect's first job on any engagement: surface what the team "knows" but never wrote down, so AI agents (and new joiners) can consume it. Discovery produces a **context pack** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#context-pack`) — the structured set of constraints, dependencies, and assumptions every downstream tool needs before it can help.
 
 **In this topic you will:**
 - Name the two types of context (architecture vs engineering) and the four layers the context document is written in (business, product, engineering, regulatory).
@@ -105,7 +105,7 @@ So the practical question for *you* is: **which layer does my role's AI tool dep
 **Discovery outcomes.** A complete discovery produces:
 1. A **context pack** — current architecture in structured text (constraints, dependencies, boundaries, rule files).
 2. A **challenge list** — key bottlenecks, risks, and gaps identified against the business/technical objectives.
-3. An **architecture map** — diagram of current state, ideally as Mermaid in the repo (see Topic 2).
+3. An **architecture map** — diagram of current state, ideally as Mermaid in the repo (see Block 2).
 
 Without the challenge list, the context pack is a description, not a diagnosis.
 
@@ -130,7 +130,7 @@ Without the challenge list, the context pack is a description, not a diagnosis.
 
 ---
 
-##### Topic 2 — Solution Structure (4.2)
+##### Block 2 — Solution Structure (4.2)
 
 **What is this material?** A visual and textual representation of how parts of a system relate — services, data flows, boundaries, dependencies, and integration points. Architects produce these so the team can reason about the system without reading all the code.
 
@@ -261,7 +261,7 @@ graph LR
     fedex -.->|"tracking webhooks"| worker
 ```
 
-Notice: the L1 answers "who interacts with the system and what external systems does it depend on?" The L2 zooms in to answer "what must be running, where does state live, and how do components communicate?" Each level adds one zoom level — never both at once.
+Notice: the L1 answers "who interacts with the system and what external systems does it depend on?" The L2 zooms in to answer "what must be running, where does state live, and how do components communicate?" Each level adds one zoom level — never both at once. Notice too the **job queue** between the Order API and the Fulfilment Worker, rather than a direct call. The API drops a job on the queue and returns to the customer at once, so a slow fulfilment step — shipping, inventory reconciliation, email — never blocks the order response, and a burst of orders queues up instead of overwhelming the worker.
 
 ![The C4 model's four zoom levels — L1 system context, L2 containers, L3 components, L4 code — each adding one level of detail; L1–L2 are used for all-learner communication, L3–L4 rarely](diagrams/c4-zoom-levels.svg)
 
@@ -275,7 +275,7 @@ Notice: the L1 answers "who interacts with the system and what external systems 
 
 **The AI-native way.** Boundaries are written as explicit contracts in the repository. An AI agent can discover what tools and data are available, what security posture applies, and what it must not touch.
 
-The standard for this is **[MCP (Model Context Protocol)](../000-glossary.md#mcp-model-context-protocol)** — think of it as "USB-C for AI tools." It defines how AI agents discover and use external tools and context; the boundaries themselves (read-only vs write, scope, rate limits) are set by how each server is built, not by the protocol:
+The standard for this is **MCP (Model Context Protocol)** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#mcp-model-context-protocol`) — think of it as "USB-C for AI tools." It defines how AI agents discover and use external tools and context; the boundaries themselves (read-only vs write, scope, rate limits) are set by how each server is built, not by the protocol:
 
 ```mermaid
 graph LR
@@ -312,7 +312,7 @@ Boundaries prevent AI tools from "going rogue" — not through malice, but throu
 
 **Part C — Reusable Procedures: Skills**
 
-**What is this material?** A boundary contract tells an agent *what it can reach*. An **[Agent Skill](../000-glossary.md#agent-skill)** — a *Skill* for short — tells it *how to do a recurring task well*. Where an MCP server hands the agent a capability — read this database, trigger that pipeline — a Skill hands it a procedure: a reusable instruction pack the agent pulls in when a task matches it.
+**What is this material?** A boundary contract tells an agent *what it can reach*. An **Agent Skill** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#agent-skill`) — a *Skill* for short — tells it *how to do a recurring task well*. Where an MCP server hands the agent a capability — read this database, trigger that pipeline — a Skill hands it a procedure: a reusable instruction pack the agent pulls in when a task matches it.
 
 ![Two ways to equip an agent — an MCP server packages capabilities and data (the agent's reach: read a database, trigger a pipeline); an Agent Skill packages procedures and instructions (a reusable how-to loaded on demand, e.g. how the team reviews a PR). Prompt content is the one-off third primitive, left to specialist depth.](diagrams/mcp-vs-skill.svg)
 
@@ -339,7 +339,7 @@ Before any diagram, there is a prior decision: *what shape should this feature e
 | **Workflow** | LLM steps chained in a fixed, named order | the path is known but several steps need judgement |
 | **Agent** | the model chooses the steps at run time | the path genuinely cannot be known in advance |
 
-The rule of thumb: **pick the simplest shape that fits, and treat reaching for an agent — or worse, for *multi*-agent — as a choice to justify, not a default.** A workflow you can read top to bottom beats an agent you have to debug at 3 a.m. The shape itself is an architecture decision, so it earns an ADR (Topic 3).
+The rule of thumb: **pick the simplest shape that fits, and treat reaching for an agent — or worse, for *multi*-agent — as a choice to justify, not a default.** A workflow you can read top to bottom beats an agent you have to debug at 3 a.m. The shape itself is an architecture decision, so it earns an ADR (Block 3).
 
 ![The four shapes of an AI feature as an escalation ladder — standard service (plain deterministic code, no LLM) at the base as the default, then automation (one scripted LLM call), then workflow (LLM steps in a fixed order), then agent (the model chooses steps at run time) at the top; climb to a higher shape only when the one below genuinely can't do the job, treating an agent or multi-agent as a choice to justify](diagrams/ai-feature-shapes.svg)
 
@@ -367,9 +367,9 @@ The rule of thumb: **pick the simplest shape that fits, and treat reaching for a
 
 ---
 
-##### Topic 3 — Decisions / Architecture Decision Records (4.3)
+##### Block 3 — Decisions / Architecture Decision Records (4.3)
 
-**What is this material?** A short document that captures *what* was decided, *why*, and *what alternatives were rejected*. Architects write these so the team (and now AI agents) don't accidentally undo past decisions. The collection of all [ADRs](../000-glossary.md#adr-architecture-decision-record) for a project is called an **Architecture Decision Log (ADL)** — the complete audit trail of every significant architecture choice.
+**What is this material?** A short document that captures *what* was decided, *why*, and *what alternatives were rejected*. Architects write these so the team (and now AI agents) don't accidentally undo past decisions. The collection of all **ADRs** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#adr-architecture-decision-record`) for a project is called an **Architecture Decision Log (ADL)** — the complete audit trail of every significant architecture choice.
 
 **In this topic you will:**
 - Name the four sections of a decision record.
@@ -447,7 +447,7 @@ This is the immutability rule: once accepted, an ADR is not edited. If the decis
 | Event Sourcing | Persist state as an append-only log of events | Audit trails and replay for high-stakes decisions |
 | CQRS | Separate the read model from the write model | Read-heavy workloads where reads and writes scale differently |
 
-Deep §4.7.9 covers how these mutate for AI-native systems.
+How these patterns mutate for AI-native systems is covered in Deep Theory §4.7.9 (**400-ARCH:Deep:Theory**, curriculum repo: `./modules/400-arch/400-deep-theory.md`).
 
 **Check your understanding**
 1. Your team decided to use PostgreSQL over MongoDB six months ago. Where should that decision live so an AI tool respects it?
@@ -468,7 +468,7 @@ Deep §4.7.9 covers how these mutate for AI-native systems.
 
 ---
 
-##### Topic 4 — Non-Functional Requirements / NFR Budgets (4.4)
+##### Block 4 — Non-Functional Requirements / NFR Budgets (4.4)
 
 **What is this material?** A concrete number that defines how fast, how cheap, how reliable, or how good a feature must be. Architects set these budgets so the team builds to a measurable target instead of guessing.
 
@@ -493,7 +493,7 @@ Deep §4.7.9 covers how these mutate for AI-native systems.
 - **Cost** — LLM calls cost money per request. Without a ceiling, bills surprise everyone.
 - **Quality** — output is non-deterministic. Quality is now a statistical property you measure and enforce, like latency.
 
-**Security & compliance is a budget too.** Regulatory and trust-boundary constraints (PSD2 SCA on EU payments, PCI scope, GDPR data residency) get waved at in prose and silently violated in practice. Stated as a budget — "100% of EU card payments complete SCA"; "0 PII fields leave the PCI trust boundary"; "data-residency check passes in CI" — they become testable like any other quality attribute. The specialist treatment of trust boundaries, PII flow, and the controls that enforce these budgets is in [Deep Theory §4.7.10 — Security & Safety Architecture](400-deep-theory.md).
+**Security & compliance is a budget too.** Regulatory and trust-boundary constraints (PSD2 SCA on EU payments, PCI scope, GDPR data residency) get waved at in prose and silently violated in practice. Stated as a budget — "100% of EU card payments complete SCA"; "0 PII fields leave the PCI trust boundary"; "data-residency check passes in CI" — they become testable like any other quality attribute. The specialist treatment of trust boundaries, PII flow, and the controls that enforce these budgets is in Deep Theory §4.7.10 — Security & Safety Architecture (**400-ARCH:Deep:Theory**, curriculum repo: `./modules/400-arch/400-deep-theory.md`).
 
 **The enforcement chain.** A budget without enforcement is a wish. The chain that makes it real:
 
@@ -520,9 +520,9 @@ Example: "p95 < 3 s" → a load test runs on every PR → the PR is blocked if l
 
 ---
 
-#### EPAM Technology Copilot — the tool behind these materials
+##### EPAM Technology Copilot — the tool behind these materials
 
-Topics 1–4 describe *what* an architect produces: discovery, solution structure, decisions, NFR budgets. [EPAM Technology Copilot](https://epa.ms/copilot) is EPAM's official tool for producing them. It mines the context an engagement starts from, generates the architecture materials on that context, and exposes the result so every other role's AI tools can read it — continuous context mining and AI-assisted architecture in one workspace.
+Blocks 1–4 describe *what* an architect produces: discovery, solution structure, decisions, NFR budgets. [EPAM Technology Copilot](https://epa.ms/copilot) is EPAM's official tool for producing them. It mines the context an engagement starts from, generates the architecture materials on that context, and exposes the result so every other role's AI tools can read it — continuous context mining and AI-assisted architecture in one workspace.
 
 **What it produces.** Give it the documents and URLs an engagement already has — an RFP, requirements, call transcripts, existing architecture and engineering docs — and it mines and generates four context sets:
 
@@ -533,13 +533,13 @@ Topics 1–4 describe *what* an architect produces: discovery, solution structur
 | **Architecture** | quality attributes & metrics, architecture decisions and ADRs, solution-architecture strategy, architecture diagrams (with DSL), governance recommendations per team role | Architects, QA Architects & Engineers, System & DevOps Engineers, Security Engineers |
 | **Engineering** | an agentic team bundle wired to the other three contexts | Software Engineers (spec-driven development from step one) |
 
-These four contexts line up with this module's four topics: Business + Product are the discovery layers of Topic 1; Architecture covers solution structure (Topic 2), decisions (Topic 3), and NFR budgets (Topic 4) in one pass; Engineering hands the build straight to coding agents. It works in both time directions — it generates the **AS-IS** architecture of the current system and the **TO-BE** target architecture, each with its solution-architecture strategy, quality attributes and metrics, and governance recommendations.
+These four contexts line up with this module's four material topics: Business + Product are the discovery layers of Block 1; Architecture covers solution structure (Block 2), decisions (Block 3), and NFR budgets (Block 4) in one pass; Engineering hands the build straight to coding agents. It works in both time directions — it generates the **AS-IS** architecture of the current system and the **TO-BE** target architecture, each with its solution-architecture strategy, quality attributes and metrics, and governance recommendations.
 
-![EPAM Technology Copilot turns engagement inputs (RFP, requirements, call transcripts, existing architecture and engineering docs) into four generated context sets — Business and Product (the discovery layers of Topic 1), Architecture (solution structure, decisions, and NFR budgets, Topics 2–4 in one pass), and Engineering (an agentic team bundle that hands the build to coding agents) — produced in both AS-IS and TO-BE directions](diagrams/technology-copilot-contexts.svg)
+![EPAM Technology Copilot turns engagement inputs (RFP, requirements, call transcripts, existing architecture and engineering docs) into four generated context sets — Business and Product (the discovery layers of Block 1), Architecture (solution structure, decisions, and NFR budgets, Blocks 2–4 in one pass), and Engineering (an agentic team bundle that hands the build to coding agents) — produced in both AS-IS and TO-BE directions](diagrams/technology-copilot-contexts.svg)
 
 Beyond generating context, it assesses the quality of an existing architecture document, runs a Rapid EngX Assessment of a project, and supports presales work.
 
-**How the context reaches your tools — MCP.** Technology Copilot is built around a shared workspace where the team co-works, and the mined context plus every generated outcome is exposed through an [MCP server](../000-glossary.md#mcp-server) — the boundary contract from Topic 2. That is what makes it more than a document generator:
+**How the context reaches your tools — MCP.** Technology Copilot is built around a shared workspace where the team co-works, and the mined context plus every generated outcome is exposed through an **MCP server** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#mcp-server`) — the boundary contract from Block 2. That is what makes it more than a document generator:
 
 - A Business Analyst pulls the Business and Product contexts into CodeMie — or any MCP-aware tool — for requirements and gap analysis.
 - QA Architects and Engineers, System and DevOps Engineers, and Security Engineers read the Architecture context (quality attributes, metrics, governance recommendations) the same way.
@@ -557,12 +557,12 @@ Any role can re-mine any part of the context by adding more documents or URLs, s
 
 #### Anti-Patterns
 
-- Starting design before discovery — drawing diagrams without knowing the constraints that shape them.
-- Diagrams as PNGs in slide decks instead of code in the repo.
-- Decision records buried in wikis nobody opens.
-- NFR budgets without numbers ("should be fast").
-- Integration knowledge as tribal memory instead of contracts.
-- Context packs that exist but aren't structured enough for an AI agent to consume.
+- Starting design before discovery — drawing diagrams without knowing the constraints that shape them, so the design unravels the first time a hidden constraint surfaces.
+- Diagrams as PNGs in slide decks instead of code in the repo — an AI tool can't reliably read them, so it generates against a system shape it has to guess at.
+- Decision records buried in wikis nobody opens — the AI keeps re-proposing options the team already rejected, and the rework lands every review cycle.
+- NFR budgets without numbers ("should be fast") — nothing fails when the feature is slow, so the regression ships unnoticed.
+- Integration knowledge as tribal memory instead of contracts — an agent calls the wrong endpoint or hits production because nothing told it where the boundary is.
+- Context packs that exist but aren't structured enough for an AI agent to consume — the tool falls back to its own defaults, so the pack buys no accuracy.
 
 #### Outcomes
 

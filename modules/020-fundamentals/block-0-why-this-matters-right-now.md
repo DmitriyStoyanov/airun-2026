@@ -8,7 +8,7 @@ AI now writes more code than people ever did, and is taking on work that used to
 
 In 2026, the question for delivery teams is not whether to use AI — it is how to do the same work differently. Smaller teams. Faster cycles. More business context per person. Shared responsibility with clients from strategy through operations.
 
-Throughout this course, hold one mental model: every system starts from a signal — a market need, a business problem, an organizational shift. From signal to running system, through every SDLC stage from strategy to decommission, there are roles, decisions, and artifacts. Your work as an AI-native practitioner is to understand how that flow runs today — and how it changes when AI agents take part in it.
+Throughout this course, hold one mental model: every system starts from a signal — a market need, a business problem, an organizational shift. From signal to running system, through every SDLC stage from strategy to decommission, there are roles, decisions, and artefacts. Your work as an AI-native practitioner is to understand how that flow runs today — and how it changes when AI agents take part in it.
 
 ---
 
@@ -41,7 +41,7 @@ It will make you a productive participant in an AI-Native delivery team — rega
 |---|-------|-------|------|
 | 1 | 0 | Why this matters right now | 12 min |
 | 2 | 1 | AI-Native vs AI-Assisted. Software 3.0. L3 as an operating model | 15 min |
-| 3 | 2 | AI Factory. Key SDLC stages. Artifacts as the unit of delivery | 20 min |
+| 3 | 2 | AI Factory. Key SDLC stages. Artefacts as the unit of delivery | 20 min |
 | 4 | 3 | AI Maturity Matrix: 5 dimensions, L1 → L2 → L3 (incl. 30 min LEAP pre-read) | 60 min |
 | 5 | 4 | Individual vs Team vs Org AI Gains | 10 min |
 | 6 | 5 | Anti-patterns that block progression | 13 min |
@@ -78,7 +78,7 @@ You are reading the Wide foundation now. After completing it (and its Kata), you
 | 9 | **Security** | Security, compliance, privacy, access, risk, audit, threat modeling, incident response. | Owns the security/compliance/privacy boundary around AI usage — threat-models agent designs, gates permissions, validates outputs for risk |
 | 10 | **Delivery & Project Management** | Governance, planning, staffing, risks, reporting, coordination, presales support, rollout, continuous improvement, and AI-assisted delivery practices. | Owns delivery governance, planning, staffing, and risk; sets the AI operating model and reports delivery metrics including AI ROI and adoption |
 
-As you read the Wide foundation below, keep your own role in mind — at the end of each block, ask yourself: *"What artifact does this idea produce for someone in my role?"* That mental rehearsal makes your Deep track much faster to absorb.
+As you read the Wide foundation below, keep your own role in mind — at the end of each block, ask yourself: *"What artefact does this idea produce for someone in my role?"* That mental rehearsal makes your Deep track much faster to absorb.
 
 ---
 
@@ -95,7 +95,7 @@ As you read the Wide foundation below, keep your own role in mind — at the end
 Take 60 seconds. Answer honestly:
 
 1. On your current project — what percentage of your team uses AI tools daily?
-2. Can you name one AI-produced artifact that was reviewed and committed to your project repository in the last sprint?
+2. Can you name one AI-produced artefact that was reviewed and committed to your project repository in the last sprint?
 3. If your AI Champion left the team tomorrow — would the team's AI usage change significantly?
 
 Keep your answers in mind. You will revisit them in Block 3.

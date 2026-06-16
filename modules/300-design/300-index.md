@@ -23,7 +23,7 @@ tags: [design, ux, jtbd, journey-mapping, heuristic-review, workshop-facilitatio
 
 # Module 300 — Design & Experience
 
-**Focus.** Every team learns to take a real user journey, find where it breaks, redesign it in a workshop, prototype the fix, and hand it off so an AI coding agent can build it — after checking whether AI even belongs in the feature. Designers go further: when AI ships *inside* the product, they own the trust surface — confidence, citations, refusal, [human-in-the-loop](../000-glossary.md#human-in-the-loop-hitl), and error states — plus the AI risk register. For designers this moves the craft from L1 (ad-hoc AI use) to L3 (AI-native); everyone else learns to recognise and consume what a designer produces.
+**Focus.** Every team learns to take a real user journey, find where it breaks, redesign it in a workshop, prototype the fix, and hand it off so an AI coding agent can build it — after checking whether AI even belongs in the feature. Designers go further: when AI ships *inside* the product, they own the trust surface — confidence, citations, refusal, **human-in-the-loop** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#human-in-the-loop-hitl`), and error states — plus the AI risk register. For designers this moves the craft from L1 (ad-hoc AI use) to L3 (AI-native); everyone else learns to recognise and consume what a designer produces.
 
 **Deep for:** UX, Visual, Experience Consultant / Service, and Content designers on AI-native delivery teams.
 
@@ -87,7 +87,7 @@ Those responsibilities play out across the eight phases of a typical delivery li
 
 ### 0.4 — Role in SDLC
 
-Design sits **downstream of Product Management & BA** and **upstream of Engineering**. It receives the spec package — [JTBD](../000-glossary.md#jobs-to-be-done), user segments, scope boundaries, success metrics, usability ACs — and turns it into prototypes and an agent-ready handoff. The audience contract:
+Design sits **downstream of Product Management & BA** and **upstream of Engineering**. It receives the spec package — **JTBD** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#jobs-to-be-done`), user segments, scope boundaries, success metrics, usability ACs — and turns it into prototypes and an agent-ready handoff. The audience contract:
 
 | Your role | You send Design | You expect back |
 |---|---|---|
@@ -121,7 +121,7 @@ Stays human at L2 (the lines that don't move): **brand judgment, accessibility f
 At L3 the work restructures around reusable assets and a continuous loop. The role gains reach; it does not disappear. The concrete shifts:
 
 - **Designer as Context Architect.** The primary output is machine-readable context — CONTEXT.md, SPEC.md, design tokens, Figma MCP context — that agents consume directly, not only a visual file for human readers. Its quality drives code quality more than the pixels do.
-- **The Day 1 / Day 2 loop.** [Day 1](../000-glossary.md#day-1-design) is greenfield concept generation (Figma Make / Lovable / v0); [Day 2](../000-glossary.md#day-2-design) is production-connected iteration via Figma MCP + Code Connect + tokens. The bridge between them is where most teams lose velocity.
+- **The Day 1 / Day 2 loop.** **Day 1** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#day-1-design`) is greenfield concept generation (Figma Make / Lovable / v0); **Day 2** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#day-2-design`) is production-connected iteration via Figma MCP + Code Connect + tokens. The bridge between them is where most teams lose velocity.
 - **Reusable prompt assets.** A structured, versioned project prompt library turns one designer's prompt wins into team capability — the design equivalent of an engineer's rule files.
 - **An explicit audit step.** AI-generated assets and UI carry an audit (brand / technical / accessibility / IP) before they enter production; without it, AI UX debt accumulates as silent bugs.
 - **New artefacts the role produces:** the agent-ready Design Handoff Pack, and a native-format design role-agent (Skill or sub-agent) that runs the role's work when no designer is on the team.
@@ -147,7 +147,7 @@ EPAM design repositories (AI Design Skill Matrix, Design Outcome Templates, Desi
 
 ## 3 — Practice
 
-> **Practice rule for every kata and the Final Kata:** use a real AI feature from your current project if you have one; otherwise run on **[Case A — Meridian](../001-reference-cases.md)** (the omnichannel-commerce platform whose carry-forward chain you inherit from Product Management & BA). The series anchors on one Meridian feature — the **cross-channel availability / click-&-collect assistant** (the AI surface that tells a shopper whether an item is really in stock at a nearby store). Stay on one subject across all katas so your artefacts compound; switching mid-series breaks the carry-forward chain.
+> **Practice rule for every kata and the Final Kata:** use a real AI feature from your current project if you have one; otherwise run on **Reference Cases** — Case A (Learn portal or curriculum repo: `./modules/001-reference-cases.md`) (the omnichannel-commerce platform whose carry-forward chain you inherit from Product Management & BA). The series anchors on one Meridian feature — the **cross-channel availability / click-&-collect assistant** (the AI surface that tells a shopper whether an item is really in stock at a nearby store). Stay on one subject across all katas so your artefacts compound; switching mid-series breaks the carry-forward chain.
 
 ### 3.1 — [Wide Katas](300-wide-katas.md)
 
@@ -213,7 +213,7 @@ A short knowledge check + self-reflection. Run it after you finish reading and p
 
 ### Knowledge Check (3 retrieval-practice questions)
 
-1. **(Wide Theory — framing & gate)** What makes a [JTBD](../000-glossary.md#jobs-to-be-done) statement different from a feature request? Rewrite *"I want the app to show stock faster"* as a JTBD. Then name the two branches of the feasibility gate (AI **in the process** vs AI **in the product**) and one gate question for each.
+1. **(Wide Theory — framing & gate)** What makes a **JTBD** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#jobs-to-be-done`) statement different from a feature request? Rewrite *"I want the app to show stock faster"* as a JTBD. Then name the two branches of the feasibility gate (AI **in the process** vs AI **in the product**) and one gate question for each.
 2. **(Deep Theory — trust & HITL)** What makes something a *gap* in a mental-model audit, versus "users will be confused"? Give one concrete gap for the availability assistant. Then classify three availability-assistant actions as **agent-led / confirm-then-act / human-only**, and explain why classifying *everything* as confirm-then-act defeats the point of the AI.
 3. **(Kata / Final Kata — AI-aware AC & handoff)** Name 3 of the 6 AI-specific AC layers and write one **testable** clause for the availability assistant (a number / threshold / observable condition). Why is the **negative AC** ("must NOT") the most expensive one to skip? Then name two of the six checks in the Definition of Handoff Done (K 3.W.7).
 

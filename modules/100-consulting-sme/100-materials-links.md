@@ -6,17 +6,17 @@
 
 - Opportunity brief template (14 fields including value hypothesis, six risk gates, ROI hypothesis with eval-shaped measurement, source trail, Responsible-AI section).
 - Industry context pack template (vertical and horizontal variants).
-- Decision Memory format — ADR shape adapted for discovery decisions; copy-paste skeleton and worked example in [`decision-NNN-template.md`](decision-NNN-template.md).
+- Decision Memory format — ADR shape adapted for discovery decisions; copy-paste skeleton and worked example in [`decision-NNN-template.md`](curriculum repo: `./modules/100-consulting-sme/decision-NNN-template.md`).
 - Eval rubric for opportunity briefs.
 - NIST AI RMF *Govern / Map / Measure / Manage* cheat-sheet.
 - EU AI Act risk-tier quick reference.
-- *"Where AI should NOT be applied"* checklist from Module 020.
+- *"Where AI should NOT be applied"* checklist from *Module 020 AI-Native SDLC Fundamentals*.
 
 **Tools for AI-native discovery** — pick one per row. EPAM teams confirm allow-list status against the internal data-class matrix before pasting non-public material; external learners pick whichever vendor in each row they can access.
 
 | Capability | Tools | Use in this block |
 |---|---|---|
-| Multi-source research synthesis | Perplexity Deep Research; ChatGPT / Claude / Gemini Deep Research modes; agentic browsers | Wide Katas K 1.W.2 market scan, K 1.W.4 use case generation; Deep Kata K 1.D.2 CSA |
+| Multi-source research synthesis | Perplexity Deep Research; ChatGPT / Claude / Gemini Deep Research modes; agentic browsers | Wide Katas K 1.W.2 market scan, K 1.W.5 use case generation; Deep Kata K 1.D.2 CSA |
 | Document-grounded research | NotebookLM | Industry context pack drafting from curated PDFs, transcripts, internal docs |
 | Customer-feedback synthesis | Dovetail; Insight7; BuildBetter; Gong | Wide Kata K 1.W.3 primary-signal synthesis (interviews, sales/support calls, NPS verbatims) |
 | Call-transcript capture | Otter; Granola; Fireflies; Read.ai | Wide Kata K 1.W.3 / Vertical-SME interview capture |
@@ -26,8 +26,8 @@
 | Eval platforms | Confident AI; Braintrust; LangSmith; Galileo | Scoring opportunity briefs against the rubric; monitoring discovery-agent outputs |
 | Continuous-discovery orchestration | n8n; Make; LangGraph | Scheduled refresh of context packs, production-signal triggers |
 | Role-agent build (for the Final Kata role-agent) | Claude Skills; OpenAI Agents SDK; Anthropic Computer Use; Cursor / Claude Code subagents | Building the Consulting/SME role-agent the Final Kata specs out; Deep Kata K 1.D.5 optional vibe-code prototype |
-| Spreadsheet / ROI modelling | Google Sheets; Excel | Wide Kata K 1.W.6 ROI sketch; Deep Kata K 1.D.8 business case |
-| Slide / narrative rendering | Gamma; Google Slides; Beautiful.ai | Wide Kata K 1.W.7 exec narrative; Deep Kata K 1.D.8 5-slide exec pack |
+| Spreadsheet / ROI modelling | Google Sheets; Excel | Wide Kata K 1.W.7 ROI sketch; Deep Kata K 1.D.8 business case |
+| Slide / narrative rendering | Gamma; Google Slides; Beautiful.ai | Wide Kata K 1.W.8 exec narrative; Deep Kata K 1.D.8 5-slide exec pack |
 | Process / roadmap diagramming | draw.io; Whimsical; Miro | Deep Kata K 1.D.2 process map; Deep Kata K 1.D.7 roadmap |
 
 ### Internal Knowledge (EPAM-specific)
@@ -45,7 +45,6 @@ Organised by theme. Each is a primary source from the originator or standards bo
 - [Teresa Torres — *Continuous Discovery Habits* and *Product Talk*](https://www.producttalk.org/). Canonical Opportunity Solution Tree source.
 - [Tony Ulwick — *What Customers Want*](https://strategyn.com/jobs-to-be-done/) (Outcome-Driven Innovation / Jobs-to-be-Done).
 - [Marty Cagan — Silicon Valley Product Group](https://www.svpg.com/). Origin of the four product risks.
-- [Colin Bryar & Bill Carr — *Working Backwards*](https://us.macmillan.com/books/9781250267597/workingbackwards/) (St. Martin's Press, 2021). The Amazon PR/FAQ as a forcing function for value-hypothesis clarity before any build.
 
 **Strategic & landscape mapping**
 - [Simon Wardley — *Wardley Maps*](https://learnwardleymapping.com/) (free under CC-BY-SA).
@@ -60,11 +59,9 @@ Organised by theme. Each is a primary source from the originator or standards bo
 
 **Forward Deployed Engineering & AI-native delivery**
 - [Palantir — Forward Deployed Engineering](https://www.palantir.com/careers/forward-deployed-software-engineer/). Origin of the embedded engineer-consultant model.
-- [Durkin, Minick & Gaikwad — *AI-Native Software Delivery*](https://www.oreilly.com/library/view/ai-native-software-delivery/9781098171988/) (O'Reilly, 2025). End-to-end framing of AI-native delivery practices.
 
 **Storytelling & communication**
 - Edward Tufte — *The Visual Display of Quantitative Information*.
-- [Cole Nussbaumer Knaflic — *Storytelling with Data*](https://www.storytellingwithdata.com/books) (Wiley, 2015). Executive-narrative and chart-hygiene reference for the rich-media brief.
 
 **Responsible AI & governance**
 - [NIST AI Risk Management Framework (AI RMF 1.0)](https://www.nist.gov/itl/ai-risk-management-framework). The Govern / Map / Measure / Manage spine.
@@ -79,7 +76,7 @@ Organised by theme. Each is a primary source from the originator or standards bo
 
 ### Reference Cases and task menu
 
-Practice in this module runs against real project material. First choice is always your own current project — that is the highest-signal practice. The course maintains two standard fallback cases shared across every role module; full case details (scenario, stakeholders, scope, sample inputs) live at [`reference-cases.md`](../001-reference-cases.md).
+Practice in this module runs against real project material. First choice is always your own current project — that is the highest-signal practice. The course maintains two standard fallback cases shared across every role module; full case details (scenario, stakeholders, scope, sample inputs) live in the course **Reference Cases** (Learn portal or curriculum repo: `./modules/001-reference-cases.md`).
 
 **Pick ONE case and use it across every kata in this module.** The carry-forward chain only works if your artefacts compound on the same project. Switching cases mid-module breaks the chain.
 

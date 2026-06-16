@@ -31,7 +31,7 @@ The shift is simple:
 
 > A team builds an AI Factory. EPAM delivers through a supply chain of AI Factories.
 
-That supply chain may be tightly integrated. It may be connected only through humans and reviewed artifacts. It may contain isolated factories that never share data directly. Your job is to make the chain produce one coherent customer outcome anyway.
+That supply chain may be tightly integrated. It may be connected only through humans and reviewed artefacts. It may contain isolated factories that never share data directly. Your job is to make the chain produce one coherent customer outcome anyway.
 
 ---
 
@@ -39,4 +39,4 @@ That supply chain may be tightly integrated. It may be connected only through hu
 
 1. On your current project, where do you already depend on another team, platform, accelerator, or client-owned system?
 2. Which part of your delivery flow would break first if data could not leave the client's environment?
-3. What is one artifact that could move safely between two teams even when tools and data cannot?
+3. What is one artefact that could move safely between two teams even when tools and data cannot?

@@ -23,8 +23,8 @@
   - `diagrams/adoption-exploration.svg` — the AI-adoption exploration curve.
   - `diagrams/data-factory-analogy.svg` — the data-factory analogy.
 - **Runnable notebook** (`notebooks/700-wide-katas.ipynb`) — a Jupyter / Google Colab notebook that runs every Wide kata (K 7.W.1 through K 7.W.7) end to end on a laptop. Open it in Colab or any local Jupyter and work the cells in order.
-- **Wide Theory** (`700-wide-theory.md`) — 45 minutes, for every learner: the data-delivery lifecycle, the STTM and KPI definitions, schema and contract basics, ingestion and quality, lineage, and the AI / human split.
-- **Deep Theory** (`700-deep-theory.md`) — 180 minutes, for data specialists: physical modeling, ODCS contracts, validation at ingress with retry and dead-letter handling, SCD2 idempotency, end-to-end DQ across bronze/silver/gold, lineage and cataloguing, and the human-owned decisions a data team keeps.
+- **Wide Theory** (**700-DATA:Wide:Theory**, curriculum repo: `./modules/700-data/700-wide-theory.md`) — 45 minutes, for every learner: the data-delivery lifecycle, the STTM and KPI definitions, schema and contract basics, ingestion and quality, lineage, and the AI / human split.
+- **Deep Theory** (**700-DATA:Deep:Theory**, curriculum repo: `./modules/700-data/700-deep-theory.md`) — 180 minutes, for data specialists: physical modeling, ODCS contracts, validation at ingress with retry and dead-letter handling, SCD2 idempotency, end-to-end DQ across bronze/silver/gold, lineage and cataloguing, and the human-owned decisions a data team keeps.
 
 ### Internal Knowledge
 
@@ -77,7 +77,7 @@ Pick depth, not breadth. Read at least one per cluster relevant to your work. No
 
 ### Reference Cases and task menu
 
-Practice runs against real project material. **First choice is always your own current project / repo** — your own Customer 360, lakehouse, or analytics work is the highest-signal practice. Three standard cases exist (full detail at [`reference-cases.md`](../001-reference-cases.md)):
+Practice runs against real project material. **First choice is always your own current project / repo** — your own Customer 360, lakehouse, or analytics work is the highest-signal practice. Three standard cases exist (full detail in the course **Reference Cases** — Learn portal or curriculum repo: `./modules/001-reference-cases.md`):
 
 - **Case A — Omnichannel Commerce Platform (Meridian Retail Group).** A customer-facing, multi-region commerce build. Used by other role modules; not the technical-data fit this module needs.
 - **Case B — Cloud-to-Cloud Migration (Kepler Insurance).** A brownfield, compliance-heavy migration. Used by other role modules.

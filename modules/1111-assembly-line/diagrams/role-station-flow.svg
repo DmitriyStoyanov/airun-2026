@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="960" height="300" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="role-station-flow--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+  <text x="480" y="24" font-size="14" font-weight="600" fill="#333" text-anchor="middle">Ten role stations in the non-engineering run</text>
+
+  <rect x="26" y="62" width="150" height="58" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="101" y="86" font-size="12" font-weight="600" fill="#1d5f8a" text-anchor="middle">Consulting / SME</text>
+  <text x="101" y="104" font-size="10" fill="#333" text-anchor="middle">value concern</text>
+
+  <rect x="210" y="62" width="150" height="58" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="285" y="86" font-size="12" font-weight="600" fill="#1d5f8a" text-anchor="middle">Product / BA</text>
+  <text x="285" y="104" font-size="10" fill="#333" text-anchor="middle">behavior clarity</text>
+
+  <rect x="394" y="62" width="150" height="58" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="469" y="86" font-size="12" font-weight="600" fill="#1d5f8a" text-anchor="middle">UX Research</text>
+  <text x="469" y="104" font-size="10" fill="#333" text-anchor="middle">user risk</text>
+
+  <rect x="578" y="62" width="150" height="58" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="653" y="86" font-size="12" font-weight="600" fill="#1d5f8a" text-anchor="middle">Visual Design</text>
+  <text x="653" y="104" font-size="10" fill="#333" text-anchor="middle">experience handoff</text>
+
+  <rect x="762" y="62" width="150" height="58" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="837" y="86" font-size="12" font-weight="600" fill="#1d5f8a" text-anchor="middle">Architecture</text>
+  <text x="837" y="104" font-size="10" fill="#333" text-anchor="middle">system boundary</text>
+
+  <rect x="26" y="190" width="150" height="58" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="101" y="214" font-size="12" font-weight="600" fill="#1d5f8a" text-anchor="middle">Data</text>
+  <text x="101" y="232" font-size="10" fill="#333" text-anchor="middle">metric concern</text>
+
+  <rect x="210" y="190" width="150" height="58" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="285" y="214" font-size="12" font-weight="600" fill="#1d5f8a" text-anchor="middle">Development</text>
+  <text x="285" y="232" font-size="10" fill="#333" text-anchor="middle">build slice</text>
+
+  <rect x="394" y="190" width="150" height="58" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="469" y="214" font-size="12" font-weight="600" fill="#1d5f8a" text-anchor="middle">QA</text>
+  <text x="469" y="232" font-size="10" fill="#333" text-anchor="middle">failure mode</text>
+
+  <rect x="578" y="190" width="150" height="58" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="653" y="214" font-size="12" font-weight="600" fill="#1d5f8a" text-anchor="middle">DevOps / Platform</text>
+  <text x="653" y="232" font-size="10" fill="#333" text-anchor="middle">release concern</text>
+
+  <rect x="762" y="190" width="150" height="58" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="837" y="214" font-size="12" font-weight="600" fill="#1d5f8a" text-anchor="middle">Delivery / PM</text>
+  <text x="837" y="232" font-size="10" fill="#333" text-anchor="middle">decision summary</text>
+
+  <line x1="176" y1="91" x2="210" y2="91" stroke="#999" stroke-width="1.5" marker-end="url(#role-station-flow--arrow)"/>
+  <line x1="360" y1="91" x2="394" y2="91" stroke="#999" stroke-width="1.5" marker-end="url(#role-station-flow--arrow)"/>
+  <line x1="544" y1="91" x2="578" y2="91" stroke="#999" stroke-width="1.5" marker-end="url(#role-station-flow--arrow)"/>
+  <line x1="728" y1="91" x2="762" y2="91" stroke="#999" stroke-width="1.5" marker-end="url(#role-station-flow--arrow)"/>
+
+  <polyline points="837,120 837,154 101,154 101,190" fill="none" stroke="#999" stroke-width="1.5" marker-end="url(#role-station-flow--arrow)"/>
+
+  <line x1="176" y1="219" x2="210" y2="219" stroke="#999" stroke-width="1.5" marker-end="url(#role-station-flow--arrow)"/>
+  <line x1="360" y1="219" x2="394" y2="219" stroke="#999" stroke-width="1.5" marker-end="url(#role-station-flow--arrow)"/>
+  <line x1="544" y1="219" x2="578" y2="219" stroke="#999" stroke-width="1.5" marker-end="url(#role-station-flow--arrow)"/>
+  <line x1="728" y1="219" x2="762" y2="219" stroke="#999" stroke-width="1.5" marker-end="url(#role-station-flow--arrow)"/>
+
+  <text x="480" y="280" font-size="10" fill="#888" text-anchor="middle">One feature moves station by station; each output becomes context for the next inspection.</text>
+</svg>

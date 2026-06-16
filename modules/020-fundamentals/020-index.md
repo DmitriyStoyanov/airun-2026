@@ -3,12 +3,12 @@ type: foundation-module
 module_id: "020"
 title: AI-Native SDLC Fundamentals
 created: 2026-06-01
-last_reviewed: 2026-06-05
-status: draft
+last_reviewed: 2026-06-16
+status: review
 prerequisites: ["010"]
 consumes_from: ["010"]
 carries_forward_to: ["1111"]
-total_minutes: 180
+total_minutes: 277
 tags: [foundation, ai-native-sdlc, maturity, ai-factory, vocabulary]
 ---
 
@@ -18,7 +18,7 @@ tags: [foundation, ai-native-sdlc, maturity, ai-factory, vocabulary]
 modules begin: AI-assisted versus AI-native work, AI Factory stages, the maturity matrix, team-level
 gains, anti-patterns, and token-economy basics.
 
-**Total time:** ~180 minutes.
+**Total time:** ~277 minutes (~162 min Theory, including a ~30 min LEAP pre-read inside Block 3, plus ~115 min for the three foundation katas).
 
 **Audience:** All delivery roles.
 
@@ -31,8 +31,8 @@ gains, anti-patterns, and token-economy basics.
 - **Skills (tooling):** compare models for a bounded task, save a reusable prompt template, and
   reason about token spend as spec spend versus run spend.
 - **Outcome:** a maturity gap analysis and shared prompt/model notes that feed the learner's role
-  modules and Module 1111 vocabulary.
-- **Tested by:** three katas and the assessment questions in `learning-outcomes.md`.
+  modules and the Assembly Line module's vocabulary.
+- **Tested by:** three katas and the assessment questions in this module's **Learning Outcomes**.
 
 ## Block Index
 
@@ -40,7 +40,7 @@ Read the files in this order:
 
 1. `block-0-why-this-matters-right-now.md`
 2. `block-1-ai-native-vs-ai-assisted-software-3.0-l3-as-an-operating-model.md`
-3. `block-2-ai-factory-key-sdlc-stages-artifacts-as-the-unit-of-delivery.md`
+3. `block-2-ai-factory-key-sdlc-stages-artefacts-as-the-unit-of-delivery.md`
 4. `block-3-ai-maturity-matrix-5-dimensions-l1-l2-l3.md`
 5. `block-4-individual-vs-team-vs-org-ai-gains.md`
 6. `block-5-anti-patterns-that-block-progression.md`
@@ -55,7 +55,7 @@ Read the files in this order:
 
 ## Carry-Forward
 
-- **Consumes from:** Module 010 onboarding baseline and running-case choice.
-- **Carries to:** Module 1111 vocabulary and maturity framing for the factory run.
+- **Consumes from:** the Onboarding module's onboarding baseline and running-case choice.
+- **Carries to:** the Assembly Line module's vocabulary and maturity framing for the factory run.
 - **Format:** saved model-selection note, shared prompt template, and maturity gap analysis in the
   learner's sandbox repo.

@@ -16,7 +16,7 @@
   <text x="34" y="122" fill="#1d5f8a" font-size="12">▸  Schema DDL from plain-language description</text>
   <text x="34" y="144" fill="#1d5f8a" font-size="12">▸  Data quality checks from column profiles</text>
   <text x="34" y="166" fill="#1d5f8a" font-size="12">▸  Dashboard scaffolding from metric list</text>
-  <text x="34" y="188" fill="#1d5f8a" font-size="12">▸  Pipeline boilerplate (retry, logging)</text>
+  <text x="34" y="188" fill="#1d5f8a" font-size="12">▸  Pipeline boilerplate (ingestion, retry, logging)</text>
   <text x="34" y="210" fill="#1d5f8a" font-size="12">▸  Documentation from code (STTM, lineage)</text>
 
   <!-- HUMANS DECIDE column header -->

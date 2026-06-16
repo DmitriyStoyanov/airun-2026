@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 528" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="960" height="528" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="480" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Six design anti-patterns — the failure mode, its cost, and the fix</text>
+  <text x="480" y="42" text-anchor="middle" font-size="10" fill="#666">Spot these from your seat — covering the role or working alongside a designer.</text>
+
+  <!-- Header band -->
+  <rect x="16" y="54" width="928" height="28" fill="#1a1a2e" rx="3"/>
+  <text x="34" y="72" font-size="11" font-weight="600" fill="#fff">Anti-pattern</text>
+  <text x="312" y="72" font-size="11" font-weight="600" fill="#fff">Cost if skipped</text>
+  <text x="618" y="72" font-size="11" font-weight="600" fill="#fff">The fix you run instead</text>
+
+  <!-- Row backgrounds (alternating) + red accent stripe -->
+  <rect x="16" y="84"  width="928" height="72" fill="#fafafa"/>
+  <rect x="16" y="156" width="928" height="72" fill="#f0f0f0"/>
+  <rect x="16" y="228" width="928" height="72" fill="#fafafa"/>
+  <rect x="16" y="300" width="928" height="72" fill="#f0f0f0"/>
+  <rect x="16" y="372" width="928" height="72" fill="#fafafa"/>
+  <rect x="16" y="444" width="928" height="72" fill="#f0f0f0"/>
+  <rect x="16" y="84"  width="6" height="72" fill="#c94a4a"/>
+  <rect x="16" y="156" width="6" height="72" fill="#c94a4a"/>
+  <rect x="16" y="228" width="6" height="72" fill="#c94a4a"/>
+  <rect x="16" y="300" width="6" height="72" fill="#c94a4a"/>
+  <rect x="16" y="372" width="6" height="72" fill="#c94a4a"/>
+  <rect x="16" y="444" width="6" height="72" fill="#c94a4a"/>
+
+  <!-- Row 1 — Adding AI because the client asked -->
+  <text x="34" y="126" font-size="11" font-weight="600" fill="#8a1d1d">Adding AI because the client asked</text>
+  <text x="312" y="108" font-size="10" fill="#444">Ships, then breaks ~3 months later: stale data, a</text>
+  <text x="312" y="123" font-size="10" fill="#444">flagged consent, no live wiring. Fix &gt; the build.</text>
+  <text x="618" y="108" font-size="10" fill="#1e6b2a">Run the two-branch check as a named charter activity;</text>
+  <text x="618" y="123" font-size="10" fill="#1e6b2a">log Yes/Conditional/No + rationale + approved tools;</text>
+  <text x="618" y="138" font-size="10" fill="#1e6b2a">re-run when scope changes.</text>
+
+  <!-- Row 2 — Workshop with no decision to close -->
+  <text x="34" y="198" font-size="11" font-weight="600" fill="#8a1d1d">Workshop with no decision to close</text>
+  <text x="312" y="180" font-size="10" fill="#444">Post-its, no commitment. The real call happens later</text>
+  <text x="312" y="195" font-size="10" fill="#444">in Microsoft Teams, undocumented, to whoever argued loudest.</text>
+  <text x="618" y="180" font-size="10" fill="#1e6b2a">Invite names the decision + owner; in the last 10 min</text>
+  <text x="618" y="195" font-size="10" fill="#1e6b2a">the owner writes it in one sentence, facilitator logs</text>
+  <text x="618" y="210" font-size="10" fill="#1e6b2a">it. No decision → extend or reschedule.</text>
+
+  <!-- Row 3 — Handoff as a Figma file drop -->
+  <text x="34" y="270" font-size="11" font-weight="600" fill="#8a1d1d">Handoff as a Figma file drop</text>
+  <text x="312" y="252" font-size="10" fill="#444">Engineering interprets intent by hand and asks follow-up</text>
+  <text x="312" y="267" font-size="10" fill="#444">questions; the AI agent can't read Figma as the contract.</text>
+  <text x="618" y="252" font-size="10" fill="#1e6b2a">Not done until CONTEXT.md + SPEC.md pass Definition-of-</text>
+  <text x="618" y="267" font-size="10" fill="#1e6b2a">Handoff-Done (exact component IDs, all states, named</text>
+  <text x="618" y="282" font-size="10" fill="#1e6b2a">tokens, negative AC). Figma = reference, not deliverable.</text>
+
+  <!-- Row 4 — AI-generated UI shipped without a component-system audit -->
+  <text x="34" y="333" font-size="11" font-weight="600" fill="#8a1d1d">AI-generated UI shipped without</text>
+  <text x="34" y="348" font-size="11" font-weight="600" fill="#8a1d1d">a component-system audit</text>
+  <text x="312" y="324" font-size="10" fill="#444">Invents names like CardSurface/ActionChip that don't</text>
+  <text x="312" y="339" font-size="10" fill="#444">exist; screens that looked ready must be rebuilt.</text>
+  <text x="618" y="324" font-size="10" fill="#1e6b2a">Before any screen enters a file, run a component-name</text>
+  <text x="618" y="339" font-size="10" fill="#1e6b2a">parity check — verify each exists by exact name; resolve</text>
+  <text x="618" y="354" font-size="10" fill="#1e6b2a">mismatches before handoff.</text>
+
+  <!-- Row 5 — Trust surface added as an afterthought -->
+  <text x="34" y="414" font-size="11" font-weight="600" fill="#8a1d1d">Trust surface added as an afterthought</text>
+  <text x="312" y="396" font-size="10" fill="#444">Low confidence = blank; timeout = endless spinner;</text>
+  <text x="312" y="411" font-size="10" fill="#444">refusal = nothing. First-bad-AI churn is hard to undo.</text>
+  <text x="618" y="396" font-size="10" fill="#1e6b2a">Design the trust surface with the happy path — 5 required</text>
+  <text x="618" y="411" font-size="10" fill="#1e6b2a">surfaces: happy, low-confidence, refusal/fallback, 3</text>
+  <text x="618" y="426" font-size="10" fill="#1e6b2a">latency states, ≥1 error per failure mode.</text>
+
+  <!-- Row 6 — Briefing the designer with a feature, not a problem -->
+  <text x="34" y="477" font-size="11" font-weight="600" fill="#8a1d1d">Briefing the designer with a feature,</text>
+  <text x="34" y="492" font-size="11" font-weight="600" fill="#8a1d1d">not a problem</text>
+  <text x="312" y="468" font-size="10" fill="#444">Designer stalls or guesses; the check runs on</text>
+  <text x="312" y="483" font-size="10" fill="#444">assumptions — wrong job solved faster, surfaces late.</text>
+  <text x="618" y="468" font-size="10" fill="#1e6b2a">Bring the one-page Day-1 brief: goal+metric, AI footprint</text>
+  <text x="618" y="483" font-size="10" fill="#1e6b2a">+ type, data sensitivity + regulation, fallback, worst</text>
+  <text x="618" y="498" font-size="10" fill="#1e6b2a">case. “Don’t know yet” = a named unknown to resolve.</text>
+
+  <!-- Column dividers + table border -->
+  <line x1="300" y1="54" x2="300" y2="516" stroke="#ddd" stroke-width="1"/>
+  <line x1="606" y1="54" x2="606" y2="516" stroke="#ddd" stroke-width="1"/>
+  <rect x="16" y="54" width="928" height="462" fill="none" stroke="#ccc"/>
+</svg>

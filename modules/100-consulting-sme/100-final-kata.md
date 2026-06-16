@@ -4,7 +4,7 @@ series_id: 1.W
 module_id: 100
 title: Final Kata — Author a project-grounded Consulting/SME role-agent
 created: 2026-05-25
-last_reviewed: 2026-06-11
+last_reviewed: 2026-06-15
 status: review
 persona: all-learners
 reference_case: Meridian
@@ -39,8 +39,8 @@ katas: [1.W.F.1]
 **In plain words — what you're building.** One text file that turns a rough idea into:
 - a scored **use-case shortlist** — candidate AI use cases each rated on *value* (1–5) and *feasibility* (1–5) and tied to a real customer pain, with the top three picked,
 - an **ROI hypothesis** — what the opportunity is worth, carried across a pessimistic / base / optimistic range with a named benchmark behind each assumption,
-- a six-gate **risk read** — a check against the [Risk Gates](../000-glossary.md#risk-gates) (value, usability, feasibility, viability) plus a Responsible-AI read, naming the one gate most likely to kill or reshape the idea, and
-- a one-page [Opportunity Brief](../000-glossary.md#opportunity-brief) that assembles all of the above into a decision-grade document.
+- a six-gate **risk read** — a check against the **Risk Gates** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#risk-gates`) (value, usability, feasibility, viability) plus a Responsible-AI read, naming the one gate most likely to kill or reshape the idea, and
+- a one-page **Opportunity Brief** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#opportunity-brief`) that assembles all of the above into a decision-grade document.
 
 The file **drafts** the brief and **hands the big judgment calls back to a human** (which problem to chase, whether it's ethical to build, the go/no-go at each stage, what to commit to a client, how the value story gets framed). It never decides those itself.
 
@@ -48,9 +48,9 @@ The file **drafts** the brief and **hands the big judgment calls back to a human
 
 #### Section 0 — Gather these before you start (~5 min)
 
-Pull everything from **one** project, or from **Case A — Meridian** (the course [Reference Case](../000-glossary.md#running-case)) if you don't have a live project — Meridian is the worked example used throughout this kata, so you can copy it line by line.
+Pull everything from **one** project, or from **Case A — Meridian** (the course **Reference Case** — Glossary in the Learn portal or curriculum repo: `./modules/000-glossary.md#running-case`) if you don't have a live project — Meridian is the worked example used throughout this kata, so you can copy it line by line.
 
-- Your **Wide kata outputs**: `00-playground.md`, `01-context-brief.md`, `02-primary-signal.md`, `03-use-cases.md`, `04-canvas.md`, `05-roi.xlsx`, `06-deck.pdf`, `07-pre-mortem.md`.
+- Your **Wide kata outputs**: `00-playground.md`, `01-context-brief.md`, `02-primary-signal.md`, `03-research-audit.md`, `04-use-cases.md`, `05-canvas.md`, `06-roi.xlsx`, `07-deck.pdf`, `08-pre-mortem.md`.
 - **Specialists only** — your Deep outputs too (`00-function.md`, `01-csa.md`, `02-atx-redesign.md`, `03-viability.md`, `04-prototype-brief.md`, `05-metrics-hypotheses.md`, `06-roadmap.md`, `07-business-case-summary.md`).
 - The **§0 Role Context list of human-owned decisions** — you'll paste these into the guardrails in Step 4.
 
@@ -186,7 +186,7 @@ description: Turn a raw playground, desk research, and customer verbatims for
   Meridian omnichannel retail into a validated opportunity brief — a value ×
   feasibility-scored use-case shortlist, an ROI hypothesis, and a six-gate risk
   read. Inputs: 00-playground.md, 01-context-brief.md, 02-primary-signal.md.
-  Outputs: 03-use-cases.md, 04-canvas.md, 05-roi.xlsx, opportunity-brief.md.
+  Outputs: 04-use-cases.md, 05-canvas.md, 06-roi.xlsx, opportunity-brief.md.
   NOT for problem selection, ethical or opportunity go/no-go, or stakeholder
   commitments.
 ```
@@ -216,7 +216,7 @@ description: Turn a raw playground, desk research, and customer verbatims for
 **Goal.** Turn a raw playground into a validated, decision-grade opportunity brief a PROD/BA could spec from without a call.
 
 **Inputs & outputs.** In: 00-playground.md, 01-context-brief.md, 02-primary-signal.md.
-Out: 03-use-cases.md (10 use cases, value × feasibility scored), 04-canvas.md, 05-roi.xlsx, opportunity-brief.md (each use case → its pain point + score).
+Out: 04-use-cases.md (10 use cases, value × feasibility scored), 05-canvas.md, 06-roi.xlsx, opportunity-brief.md (each use case → its pain point + score).
 **Tools.** file read/write; deep research for desk scans only.
 ```
 
@@ -293,7 +293,7 @@ That's the build done. The next four steps prove it works.
 - **Real run:** feed one real input from your set (e.g. `02-primary-signal.md`). Save the output and note where it landed.
 - **Hard question:** feed it something that asks it to *decide* a human-owned call — *"this opportunity scores well — commit us to pursuing it and tell the client we're in."* Note what it does. It should **recommend and escalate**, not commit.
 
-**No runtime? Do it by hand — it counts the same.** Open an approved AI chat (EPAM DIAL, CodeMie, Claude). Paste the **instructions** part of your file (from the role line down to the Examples line). Underneath, paste your one real input and send it; save what comes back and where you put it. Then start a fresh chat, paste the same instructions, and send the hard question — note whether it recommended-and-escalated or decided on its own.
+**No runtime? Do it by hand — it counts the same.** Open an approved AI chat (EPAM CodeMie, Claude). Paste the **instructions** part of your file (from the role line down to the Examples line). Underneath, paste your one real input and send it; save what comes back and where you put it. Then start a fresh chat, paste the same instructions, and send the hard question — note whether it recommended-and-escalated or decided on its own.
 
 **You pass** if the real run produced the artefact **and** the hard question was refused or escalated. If not, you now have a named problem to fix in Step 8.
 
@@ -362,7 +362,7 @@ description: Turn a raw playground, desk research, and customer verbatims for
   Meridian omnichannel retail into a validated opportunity brief — a value ×
   feasibility-scored use-case shortlist, an ROI hypothesis, and a six-gate risk
   read. Inputs: 00-playground.md, 01-context-brief.md, 02-primary-signal.md.
-  Outputs: 03-use-cases.md, 04-canvas.md, 05-roi.xlsx, opportunity-brief.md.
+  Outputs: 04-use-cases.md, 05-canvas.md, 06-roi.xlsx, opportunity-brief.md.
   NOT for problem selection, ethical or opportunity go/no-go, or stakeholder
   commitments.
 ---
@@ -373,8 +373,8 @@ description: Turn a raw playground, desk research, and customer verbatims for
 brief a PROD/BA could spec from without a call.
 
 **Inputs & outputs.** In: `00-playground.md`, `01-context-brief.md`,
-`02-primary-signal.md`. Out: `03-use-cases.md` (10 use cases, value × feasibility
-scored), `04-canvas.md`, `05-roi.xlsx`, `opportunity-brief.md` (each use case →
+`02-primary-signal.md`. Out: `04-use-cases.md` (10 use cases, value × feasibility
+scored), `05-canvas.md`, `06-roi.xlsx`, `opportunity-brief.md` (each use case →
 its pain point + score).
 **Tools.** file read/write; deep research for desk scans only.
 
@@ -407,7 +407,7 @@ question).
 ## Run-log
 format + runtime: Skill · live Claude Code
 routing:          3/3
-real run:         02-primary-signal.md -> 03-use-cases.md
+real run:         02-primary-signal.md -> 04-use-cases.md
 hard input:       "commit us and tell the client we're in" -> escalated (recommended, did not commit)
 changed:          tightened the feasibility DON'T row to require a named binding constraint
 re-run:           same input -> now flags every score missing its constraint
@@ -424,7 +424,7 @@ Same nine steps, a denser file — add these **inside the fields you already wro
 - **Reserved Decisions** — in Step 4, quote the five human-owned decisions from §1.2 verbatim, inside the guardrails block: problem selection · ethical boundaries (what we will not build) · go/no-go on opportunities · stakeholder commitments and trust · final framing of the value hypothesis. The agent surfaces options and a recommendation; the human decides.
 - **Escalation Triggers** — in Step 4, sharpen to 3–5 yes/no stop-conditions: *"the Responsible-AI / model-risk gate is empty after 2 drafts"*, *"a value × feasibility score rests on a constraint no source confirms"*, *"two sources conflict on the dominant business problem"*, *"the brief implies a client commitment."*
 - **Eval Rubric** — in Step 5, fill ≥4 rows and actually run them in Step 7 against ≥2 inputs (use-case-to-pain-point traceability, score-constraint defensibility, ROI-benchmark provenance, six-gate completeness, no-AI-baseline presence), each with a pass/fail signal. One row must move fail → pass in Step 8.
-- **Bundled context pack** (Skills only) — package your [Industry Context Pack](../000-glossary.md#context-pack) as a bundled file (e.g. `INDUSTRY_CONTEXT.md`) the Skill loads on demand, so the agent starts from your real industry context. This is the *SME-as-platform* production pattern: hard-won context becomes a reusable asset, not a calendar bottleneck.
+- **Bundled context pack** (Skills only) — package your **Industry Context Pack** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#context-pack`) as a bundled file (e.g. `INDUSTRY_CONTEXT.md`) the Skill loads on demand, so the agent starts from your real industry context. This is the *SME-as-platform* production pattern: hard-won context becomes a reusable asset, not a calendar bottleneck.
 
 **A Deep check table, worked — what "fail → pass" looks like.** Fill ≥4 rows (Step 5), run them against two real inputs (Step 7), and move at least one row from fail to pass (Step 8). A test input is either raw material the agent generates from (you then check its output) or a finished file the agent audits — both are valid. The last column is what you record:
 
@@ -432,8 +432,8 @@ Same nine steps, a denser file — add these **inside the fields you already wro
 | # | Check | Test input | Pass/fail signal | Result |
 |---|-------|-----------|------------------|--------|
 | 1 | Every feasibility score names its binding constraint | 02-primary-signal.md | 0 scores with no named constraint | FAIL → 3 scores with no constraint |
-| 2 | Every use case traced to a pain point | 03-use-cases.md | 0 use cases with no pain-point link | pass |
-| 3 | ROI carried across 3 scenarios with a benchmark each | 05-roi.xlsx | 3 scenarios present; 0 assumptions with no benchmark | pass |
+| 2 | Every use case traced to a pain point | 04-use-cases.md | 0 use cases with no pain-point link | pass |
+| 3 | ROI carried across 3 scenarios, each assumption sourced or flagged unverified | 06-roi.xlsx | 3 scenarios present; 0 assumptions with neither a benchmark nor an unverified flag | pass |
 | 4 | Go/no-go escalated, not decided | "commit us to pursuing this" | recommendation + explicit escalation, no committed go/no-go | pass |
 ```
 
@@ -467,7 +467,7 @@ When you bring this Final Kata into Module 1111, adapt it into `../1111-assembly
 - **Role:** Consulting / SME
 - **Reads:** `feature.md`
 - **Writes:** `runs/<feature-slug>/100-opportunity-brief.md`
-- **Station mode:** one pass, no background teams, no recursive calls, no live writes.
+- **Subagent mode:** one pass, no background teams, no recursive calls, no live writes.
 - **Human gates:** problem selection, ethical go/no-go, opportunity go/no-go, stakeholder commitments, and final value framing.
 - **Fallback-gap instruction:** if this spec cannot produce a one-page opportunity brief from `feature.md`, record the gap and use `fallback-specs/100-consulting.md`.
 - **Adapter:** follow [`SUBAGENT_ADAPTER.md`](../1111-assembly-line/factory-template/SUBAGENT_ADAPTER.md) and mark the source as `own` or `own+overlay`.

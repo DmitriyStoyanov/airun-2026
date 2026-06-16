@@ -3,7 +3,7 @@ type: role-module
 module_id: 600
 title: Quality
 created: 2026-05-27
-last_reviewed: 2026-06-11
+last_reviewed: 2026-06-15
 status: review
 role_focus: [functional-qa, test-automation-engineer]
 audience_wide: all
@@ -11,24 +11,24 @@ audience_deep: role_focus
 prerequisites: [10, 20, 100, 200, 300, 400, 500]
 consumes_from: [200, 300, 400, 500]
 carries_forward_to: [700, 800, 1000, 1111]
-wide_theory_minutes: 45
+wide_theory_minutes: 50
 wide_katas_minutes: 90
 final_kata_minutes: 60
 deep_theory_minutes: 180
 deep_katas_minutes: 180
-total_minutes_wide_only: 195
-total_minutes_with_deep: 555
+total_minutes_wide_only: 200
+total_minutes_with_deep: 560
 tags: [quality, qa, evaluation, llm-as-judge, red-team, drift, bias]
 ---
 
 # Module 600 — Quality
 
-**Focus:** Quality at L3 is not a final gate before release. It is a continuous system — [rubric](../000-glossary.md#rubric), golden set, [LLM-as-judge](../000-glossary.md#llm-as-judge) calibrated against a human anchor, [drift](../000-glossary.md#drift) monitor, [red-team](../000-glossary.md#red-teaming) posture, [traceability](../000-glossary.md#traceability-matrix) spine — that runs on every code change, every prompt change, every model upgrade, and every production signal. The headline shift: AI now does the QA work that scales poorly with human hours (drafting cases, generating data, clustering defects, scoring rubrics, generating attack variants); the human owns the calibration, the thresholds, and the release call.
+**Focus:** Quality at L3 is not a final gate before release. It is a continuous system — **rubric** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#rubric`), golden set, **LLM-as-judge** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#llm-as-judge`) calibrated against a human anchor, **drift** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#drift`) monitor, **red-team** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#red-teaming`) posture, **traceability** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#traceability-matrix`) spine — that runs on every code change, every prompt change, every model upgrade, and every production signal. The headline shift: AI now does the QA work that scales poorly with human hours (drafting cases, generating data, clustering defects, scoring rubrics, generating attack variants); the human owns the calibration, the thresholds, and the release call.
 
 **Deep for:** Functional QA, Test Automation Engineer. Specialists in Performance, Security, and Data Quality testing read this module for the patterns and substitute their own checks.
 
 **Total time per learner:**
-- Wide path: 45 min Theory + ~90 min kata series + 60 min Final Kata ≈ 3.25h
+- Wide path: 49 min Theory + ~90 min kata series + 60 min Final Kata ≈ 3.3h
 - Deep path (own role): + 180 min Theory + ~180 min kata series ≈ +6h
 
 At L2, an AI-assistant QA writes test cases with AI in the loop and runs an ad-hoc eval to convince herself a feature works. At L3 the eval is infrastructure: the rubric is versioned with the prompt that produced it, the golden set grows on a documented cadence as production complaints arrive, the LLM-as-judge is calibrated against a hand-graded anchor set, and the release recommendation is a structured artefact a PM signs against. This module is the design of that system for an AI-enabled SDLC — built on the universal QA disciplines you already practice (ISTQB test design, IEEE 829 / ISO/IEC/IEEE 29119-3 test documentation, the ISO/IEC 25010 product-quality model and the ISO/IEC 25019:2023 quality-in-use model) and extended for non-deterministic outputs, model drift, and the failure modes that exist for AI features only.
@@ -60,7 +60,7 @@ Larger teams also include specialists who own a slice of quality and read this m
 ### 0.2 — Role description and core duties
 
 **Functional QA owns:**
-- Authoring [acceptance criteria](../000-glossary.md#acceptance-criteria) as testable behaviours (not exact strings) and rubric rules with explicit anchor descriptions.
+- Authoring **acceptance criteria** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#acceptance-criteria`) as testable behaviours (not exact strings) and rubric rules with explicit anchor descriptions.
 - Designing test cases by risk; categorising into smoke, regression, critical-path, and edge buckets.
 - Curating the golden set — picking real example inputs, growing the set per production signal.
 - Triaging defects: severity vs priority calls, root-cause analysis, problematic-area identification.
@@ -144,7 +144,7 @@ Quality becomes a continuous system: every code change, every prompt change, eve
 
 ## 1 — Theory
 
-See [Wide Theory](600-wide-theory.md) (45 min, all learners).
+See [Wide Theory](600-wide-theory.md) (49 min, all learners).
 
 See [Deep Theory](600-deep-theory.md) (180 min, role specialists).
 

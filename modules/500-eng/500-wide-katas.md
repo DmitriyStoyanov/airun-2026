@@ -4,7 +4,7 @@ series_id: 5.W
 module_id: 500
 title: Wide kata series - set up an AI coding workspace and ship a feature with tests
 created: 2026-05-27
-last_reviewed: 2026-06-11
+last_reviewed: 2026-06-15
 status: review
 persona: non-role-learner
 reference_case: learner-project
@@ -27,7 +27,7 @@ katas: [5.W.1, 5.W.2, 5.W.3, 5.W.4, 5.W.5, 5.W.6, 5.W.7, 5.W.8, 5.W.9]
 
 *Reference case:* learner-project. The default is a private sandbox repo, `logsum-sandbox` — a tiny command-line interface (CLI) that reads synthetic `events.csv` logs (`timestamp`, `level`, `service`, `message`) and writes a counted summary. You can tie it back to whatever subject you carried through the upstream modules — your own project, Meridian (Case A), or Kepler (Case B): name the `service` column after that system's services (Meridian's `checkout-service` / `cart-api`, Kepler's Claims API, or your own) so the tool reads as part of the platform you specced, designed, and architected. The CLI is identical either way; the connection is an optional overlay. Use a real backlog item instead only if it fits a 15-minute kata and holds no production or customer data. Stay on one repo across all nine katas.
 
-*Artefact folder:* `artefacts/500-wide/` — every kata writes or points to a durable file in the repo. Each kata after the first declares `consumes_from:` and has a fallback under `artefacts/500-wide/_fallbacks/`.
+*Artefact folder (curriculum repo):* `./modules/500-eng/artefacts/500-wide/` — you can find output examples there. Each kata after the first declares `consumes_from:` and has a fallback under `_fallbacks/`.
 
 > *Default tool.* Use CodeMie Claude on EPAM engagements, or Claude Code / Cursor / GitHub Copilot / Codex with equivalent repo-read and file-write capability. The raw terminal commands are shown so you can read what the agent is doing; you may ask the agent to run them and show output before you approve.
 >
@@ -258,7 +258,7 @@ dependency_fallback: artefacts/500-wide/_fallbacks/5.W.4.sample.md
 **Tools, cost, and access:**
 - Primary tool: GitHub Actions free tier, GitHub CLI or web UI, CodeMie Claude / Claude Code.
 - Alternatives: GitLab CI or Bitbucket Pipelines.
-- If you don't have CI access: write the workflow file and capture a local `ruff check .` plus `pytest -v` run in `docs/ci.md`.
+- If you don't have CI access — or a live CI queue would blow the 15-minute box — write the workflow file and run the red-then-green recovery against a local `ruff check .` plus `pytest -v`, captured in `docs/ci.md`.
 
 **Challenge.** Local checks depend on the engineer's machine. CI is the shared gate every tool has to pass.
 
@@ -393,7 +393,7 @@ dependency_fallback: artefacts/500-wide/_fallbacks/5.W.6.sample.md
 **Outcome.** You can hand a bounded task to an agent and make the review evidence visible.
 
 **Links.**
-- [Anthropic - Building effective agents](https://www.anthropic.com/research/building-effective-agents)
+- [Anthropic - Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
 
 ---
 
@@ -509,7 +509,7 @@ dependency_fallback: artefacts/500-wide/_fallbacks/5.W.8.sample.md
 **Outcome.** You have the comparison artefact that lets non-engineers reason about supervised versus async agent work.
 
 **Links.**
-- [Anthropic - Effective context engineering](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
+- [Anthropic - Effective context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 
 ---
 

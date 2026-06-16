@@ -4,7 +4,7 @@ series_id: 7.W
 module_id: 700
 title: Wide kata series — build an AI-first bronze→silver→gold pipeline and hand it to an agent
 created: 2026-05-26
-last_reviewed: 2026-06-11
+last_reviewed: 2026-06-15
 status: review
 persona: non-role-learner
 reference_case: C
@@ -27,7 +27,7 @@ katas: [7.W.1, 7.W.2, 7.W.3, 7.W.4, 7.W.5, 7.W.6, 7.W.7]
 
 *Reference case:* Case C (Customer 360 / Nordstar) — practised on a zero-setup synthetic retail dataset standing in for the Case C patterns; no real customer data. The medallion shape you build here (bronze landing → silver cleaning → gold metrics → quality gates → serving) is the same shape the EPAM Analytics Development Life Cycle (ADLC) prescribes for data delivery, so the muscle you build transfers directly to a real engagement.
 
-*Artefact folder:* `artefacts/700-wide/` — every kata writes here; each kata after the first declares a `consumes_from` block, with fallback inputs under [`artefacts/700-wide/_fallbacks/`](artefacts/700-wide/_fallbacks/).
+*Artefact folder (curriculum repo):* `./modules/700-data/artefacts/700-wide/` — you can find output examples there.
 
 > **Environment.** Default: DuckDB local + Python + Jupyter or Google Colab. Install once with `pip install duckdb pandas matplotlib plotly streamlit`. The module ships `notebooks/700-wide-katas.ipynb`, which implements all seven katas as runnable cells. Alternative: Databricks Free Edition (the serverless free tier that replaced Community Edition, retired January 2026) — no cluster spin-up wait. AI tool: EPAM DIAL is the default; Claude or ChatGPT (free tier) works for K 7.W.1 through K 7.W.6, but K 7.W.7 needs a coding agent (Claude Code, Cursor, or equivalent).
 

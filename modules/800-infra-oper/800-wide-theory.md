@@ -14,7 +14,7 @@ Team B treated launch as the *start* of the work. They shipped through a pipelin
 
 The difference was not the cloud provider or the framework. It was whether anyone **ran and supported** the application after it shipped.
 
-That is the job of Infrastructure & Operations: get the app onto the cloud floor, keep it running and cheap, and support it — diagnose, fix, and improve — after the applause stops. You are almost certainly not going to *become* that person. This 50 minutes gives you the vocabulary and the questions to do meaningful operations thinking on an application your team runs — to read where it lives, judge what it costs and how it is supported, and place your team on the maturity ladder — **without taking a specialist's word for any of it**.
+That is the job of Infrastructure & Operations: get the app onto the cloud floor, keep it running and cheap, and support it — diagnose, fix, and improve — after the applause stops. You are almost certainly not going to *become* that person. This 50 minutes gives you the vocabulary and the questions to do meaningful operations thinking on an application your team runs: read where it lives, judge what it costs and how it is supported, and place your team on the maturity ladder. You do all of that **without taking a specialist's word for any of it**.
 
 #### Goal
 
@@ -30,7 +30,7 @@ Everyone. No infrastructure background assumed.
 
 #### Prerequisites
 
-Foundations (`010`, `020`). Helpful but not required: any module where you have seen software specified, built, or released (200, 400, 500).
+The Onboarding and Fundamentals modules. Helpful but not required: any module where you have seen software specified, built, or released — the PM/BA, Architecture, or Engineering modules.
 
 #### Must Cover
 
@@ -71,6 +71,7 @@ A non-specialist meets these words the moment they talk to a platform or support
 - An application isn't finished when it ships — shipping is where its cost, its risk, and its support burden begin. Operations gets it onto the cloud, keeps it cheap and recoverable, and supports it after launch.
 - "It works on my machine" and "it is deployed, monitored, and rollback-able" are different claims; the pipeline and the rollback path are what make a release safe and reversible.
 - Cloud cost is rent plus an AI meter; one gateway turns the AI part from a per-invoice surprise into a per-request signal you can cap and attribute.
+- A running service, and any AI call inside it, needs bounded, automatic guardrails — a time budget, a retry cap, a circuit breaker, a kill-switch — so a failure stops itself instead of hammering a dependency or running up the bill.
 - A green "is it up?" dashboard misses cost runaway and silent wrongness; the gateway adds the per-request cost and response signals the classical three lack.
 - Post-release support runs in tiers (L1–L3); the cheap teams catch problems early, feed the operational-improvement loop, and let agents handle the known cases.
 - The maturity ladder rewards governed cost tracking, agentic ops and support, and codified runbooks — not the ability to deploy a container.
@@ -155,6 +156,8 @@ The kill-switch is the one every non-specialist should ask about by name. "Someo
 ![The seven runtime guardrails around a runaway request; for a slow-dependency incident, the time budget, retry cap, and circuit breaker are the three that stop it](diagrams/seven-guardrails.svg)
 
 **The green dashboard misses what matters.** A platform watches three classical signals: **metrics** (numbers over time), **logs** (what happened), **traces** (the path of one request). All three can be green while the thing customers care about is broken — the server is up, but the feature returns nonsense, or the bill is tripling, or a 3%-of-sessions defect is hurting people who never file a ticket. Two failures hide behind a healthy uptime number especially well: **cost runaway** (nothing is "down" except the budget) and **silent wrongness** (the answer arrives, fast and confidently, and is wrong). When the app calls an AI model, the gateway adds the signal the classical three lack — **per-request cost and the model's actual responses** — so "is it right?" and "what does it cost?" become answerable, not guessed.
+
+![The green dashboard's blind spots — metrics, logs, and traces all read green, while two failures hide (cost runaway, silent wrongness); the gateway (DIAL) adds the per-request cost and the model's actual responses, making "what does it cost?" and "is it right?" answerable, not guessed.](diagrams/observability-gap.svg)
 
 **Where you still own the call.** What the fallback *says* to the user, and what threshold should trip the kill-switch, are Product and domain calls — operations builds the switch, you decide when it should fire.
 

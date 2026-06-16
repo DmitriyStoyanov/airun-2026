@@ -4,7 +4,7 @@ series_id: 1.D
 module_id: 100
 title: Deep kata series — ATX transformation pack for one bounded function
 created: 2026-05-25
-last_reviewed: 2026-06-11
+last_reviewed: 2026-06-15
 status: review
 persona: role-specialist
 reference_case: learner-project
@@ -25,13 +25,13 @@ katas: [1.D.1, 1.D.2, 1.D.3, 1.D.4, 1.D.5, 1.D.6, 1.D.7, 1.D.8]
 
 *Superpower moment:* By the end of the eight Deep katas you hold the pack that takes a CIO conversation from "AI sounds interesting" to a costed, governed, self-financing transformation plan for one real function — the eval-shaped business case, not a slide about one. Each kata is hard-capped at ~30 minutes.
 
-*Reference case:* learner-project — scope a real bounded function from your engagement; if you have none, take a function on **[Case A — Meridian](../001-reference-cases.md)** or **[Case B — Kepler](../001-reference-cases.md)** and **stay on it across all eight katas** so the artefacts compound into one transformation pack.
+*Reference case:* learner-project — scope a real bounded function from your engagement; if you have none, take a function on **Case A — Meridian** or **Case B — Kepler** from the course **Reference Cases** (Learn portal or curriculum repo: `./modules/001-reference-cases.md`) and **stay on it across all eight katas** so the artefacts compound into one transformation pack.
 
-*Artefact folder:* `artefacts/100-deep/` — every kata writes here. Each kata after the first declares a `consumes_from:` block; if you join mid-series, every kata names an inline fallback input.
+*Artefact folder (curriculum repo):* `./modules/100-consulting-sme/artefacts/100-deep/` — you can find output examples there.
 
 > *How to read every kata in this block.* The eight katas walk the EPAM Agentic Transformation Framework (ATX) Blueprint end-to-end on one function — cognitive-load mapping → delegation → viability → prototype → metrics → roadmap → business case. The output mechanic varies (Markdown, a process diagram, a spreadsheet TCO model, a slide pack). The full method for the depth moves — sigma calibration, self-financing waves, token-economics levers — lives in Deep Theory; the katas practise them on your own function.
 >
-> *Default tool.* Every drafting and analysis step runs on any general AI chat — ChatGPT or Claude (free tier), or **EPAM DIAL** / **[CodeMie](../000-glossary.md#codemie)** on EPAM engagements. The skill is the ATX workflow, not the tool.
+> *Default tool.* Every drafting and analysis step runs on any general AI chat — ChatGPT or Claude (free tier), or **[EPAM CodeMie](https://codemie.lab.epam.com/chats)** on EPAM engagements. The skill is the ATX workflow, not the tool.
 
 ##### Kata K 1.D.1 — Pick and scope a bounded function with baseline KPIs
 
@@ -40,7 +40,7 @@ katas: [1.D.1, 1.D.2, 1.D.3, 1.D.4, 1.D.5, 1.D.6, 1.D.7, 1.D.8]
 **Micro-skill:** scoping a bounded function with today's volume, FTEs, and baseline Key Performance Indicators (KPIs).
 
 **Tools, cost, and access**
-- Any text editor + ChatGPT / Claude (free or paid tier); EPAM DIAL on EPAM engagements
+- Any text editor + ChatGPT / Claude (free or paid tier); EPAM CodeMie on EPAM engagements
 - Public benchmark sources (Gartner, Forrester, McKinsey) for fallback data
 
 **Challenge.** Picking a function the learner has never touched leads to generic answers and a useless transformation pack. The L3 move is to scope tight enough that real data — or named public benchmarks — anchor every number.
@@ -81,7 +81,7 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.1.sample.md
 **Micro-skill:** producing a 2-page Current State Assessment (CSA) covering process / pain points / gaps / tooling / data / org, with named KPI deficit per gap.
 
 **Tools, cost, and access**
-- Claude or ChatGPT (free tier); EPAM DIAL on EPAM engagements
+- Claude or ChatGPT (free tier); EPAM CodeMie on EPAM engagements
 - draw.io (free) or Whimsical (free tier) for the process map
 
 **Challenge.** AI gives vague gaps (*"low automation"*) that don't tell anyone what to do. The L3 cut is **named KPI deficit per gap** — every gap is anchored to a specific number it costs per quarter.
@@ -125,7 +125,7 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.2.sample.md
 **Micro-skill:** scoring each task in the function on the 8 cognitive-load dimensions and assigning one of the **five canonical delegation archetypes** (Human Only · Human-led + Automation Support · Human-led + Agent Support · Agent-led + Human Oversight · Fully Agentic), with rationale per task and explicit human-owned decision gates.
 
 **Tools, cost, and access**
-- Claude or ChatGPT (free tier); EPAM DIAL on EPAM engagements
+- Claude or ChatGPT (free tier); EPAM CodeMie on EPAM engagements
 - Markdown editor (Sheets / Excel optional for a colour-coded matrix)
 
 **Challenge.** AI over-classifies tasks toward *Fully Agentic* — fluency biases the classifier toward optimism. The L3 cut is to (a) score each task on the 8 canonical cognitive-load dimensions *before* assigning an archetype, and (b) cross-check archetype assignments against the human-owned-decisions list — reclassify 10–20% of overly-aggressive assignments down a band. The five archetypes are *stable operating modes — design choices, not maturity levels.* Collapsing them to three (agent-led / agent-assisted / human-only) hides the most useful intermediate states (especially *Human-led + Automation Support* vs *Human-led + Agent Support*, and *Agent-led + Human Oversight* vs *Fully Agentic*).
@@ -155,8 +155,8 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.2.sample.md
 **Outcome.** You have a defensible ATX-classified workflow with the canonical 5-archetype shape, 8-dimension Cognitive Load Map per task, and explicit human gates — the redesign that the feasibility and metrics katas evaluate.
 
 **Links.**
-- [ATX framework references in `modules/000-glossary.md`](../000-glossary.md)
-- [Human-Owned Decisions (non-negotiable) — this module's Deep Theory](./100-deep-theory.md#human-owned-decisions-non-negotiable)
+- ATX framework references in the course **Glossary** (Learn portal or curriculum repo: `./modules/000-glossary.md`)
+- Human-Owned Decisions (non-negotiable) — this module's Deep Theory (**100-CONSULTING-SME:Deep:Theory**, curriculum repo: `./modules/100-consulting-sme/100-deep-theory.md#human-owned-decisions-non-negotiable`)
 
 ---
 
@@ -173,7 +173,7 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.3.sample.md
 **Micro-skill:** scoring an agentic redesign across the six canonical feasibility factors from the Agentic Transformation Framework (data availability · system integration feasibility · compliance risk · context stability · organisational readiness · TCO viability) with defensible rationale and explicit blockers.
 
 **Tools, cost, and access**
-- Claude or ChatGPT (free tier); EPAM DIAL on EPAM engagements
+- Claude or ChatGPT (free tier); EPAM CodeMie on EPAM engagements
 - Markdown editor
 
 **Challenge.** Scores cluster at 3–4 (safe middle) when graders avoid commitment. The L3 cut is **at least 2 extreme scores (1 or 5)** with defensible rationale — middle scores reveal nothing. The six canonical factors come from the ATX assessment phase; together they answer *"is this opportunity operationally feasible at the required volume and reliability?"*
@@ -219,7 +219,7 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.4.sample.md
 **Micro-skill:** framing a Forward-Deployed prototype that tests the binding factor from the viability assessment against a pre-registered falsification criterion — the consultant's framing deliverable, not the build.
 
 **Tools, cost, and access**
-- Claude or ChatGPT (free tier); EPAM DIAL on EPAM engagements
+- Claude or ChatGPT (free tier); EPAM CodeMie on EPAM engagements
 - Markdown editor
 - *(Optional stretch only)* an AI coding agent — Claude Code, Cursor, Replit, or v0 — plus a sample or real dataset
 
@@ -250,7 +250,7 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.4.sample.md
 
 **Links.**
 - [Palantir — Forward Deployed Engineering](https://www.palantir.com/)
-- [Claude Code — overview](https://docs.claude.com/en/docs/claude-code/overview) — for the optional vibe-code stretch.
+- [Vibe coding — overview](https://en.wikipedia.org/wiki/Vibe_coding) — for the optional vibe-code stretch.
 
 ---
 
@@ -267,7 +267,7 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.5.sample.md
 **Micro-skill:** writing 2–3 falsifiable hypotheses with leading + lagging metrics and one experiment plan per hypothesis.
 
 **Tools, cost, and access**
-- Claude or ChatGPT (free tier); EPAM DIAL on EPAM engagements
+- Claude or ChatGPT (free tier); EPAM CodeMie on EPAM engagements
 - Markdown editor
 
 **Challenge.** *"AI improves speed"* is not a hypothesis. The L3 cut is **verb + measurable threshold + horizon** in every hypothesis, with explicit leading and lagging metrics.
@@ -310,7 +310,7 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.6.sample.md
 **Micro-skill:** producing a pilot → scale → embed roadmap with explicit RACI (Responsible / Accountable / Consulted / Informed) deltas vs current state and governance touchpoints per phase.
 
 **Tools, cost, and access**
-- Claude or ChatGPT (free tier); EPAM DIAL on EPAM engagements
+- Claude or ChatGPT (free tier); EPAM CodeMie on EPAM engagements
 - Whimsical (free tier) or Miro (free tier) for the visual export
 - Markdown editor for the narrative
 
@@ -359,7 +359,7 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.7.sample.md
 **Micro-skill:** producing a Total Cost of Ownership (TCO) + value capture + sensitivity business case for an agentic transformation, rendered as a 5-slide exec pack with a 1-page summary.
 
 **Tools, cost, and access**
-- Claude or ChatGPT (free tier) for narrative drafting; EPAM DIAL on EPAM engagements
+- Claude or ChatGPT (free tier) for narrative drafting; EPAM CodeMie on EPAM engagements
 - Google Sheets (free) for TCO model
 - Gamma or Google Slides (free) for the 5-slide pack
 
@@ -367,7 +367,7 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.7.sample.md
 
 **Input.** Everything from Katas K 1.D.1 → K 1.D.7.
 
-**Goal.** `07-business-case.pdf` (5-slide exec pack) + `07-business-case-summary.md` (1-page summary) containing: TCO across 3-year horizon with named assumption sources · value capture vs CSA baseline with eval-shaped measurement · sensitivity table on top-2 risks (move ±20% on top-2 drivers from Kata K 1.W.6 sensitivity) · change-management cost line per phase from Kata K 1.D.7.
+**Goal.** `07-business-case.pdf` (5-slide exec pack) + `07-business-case-summary.md` (1-page summary) containing: TCO across 3-year horizon with named assumption sources · value capture vs CSA baseline with eval-shaped measurement · sensitivity table on top-2 risks (move ±20% on top-2 drivers from Kata K 1.W.7 sensitivity) · change-management cost line per phase from Kata K 1.D.7.
 
 **Superpower moment.** You walk into the boardroom with a five-slide case that shows the money — total cost, value captured, and the sensitivity that says how wrong it could be.
 
@@ -381,7 +381,7 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.7.sample.md
 **Tips: failure modes I've actually seen.**
 - If the TCO model doesn't name a model tier and an expected tokens-per-case envelope, it's a guess — name them alongside the numbers; token economics is a governance instrument, not a footnote.
 - If the TCO has no change-management line, you've underestimated by 15–30% — name the cost per phase, even if rough.
-- If TCO numbers have no source, you've reproduced the Kata K 1.W.6 failure mode at higher stakes — every number gets a source.
+- If TCO numbers have no source, you've reproduced the Kata K 1.W.7 failure mode at higher stakes — every number gets a source.
 - If the 5-slide pack exceeds 30 words per slide, the discipline broke — cut. Use the speaker notes for the longer text.
 - If the *ask* slide doesn't name people / budget / timeline, the business case has no ask.
 

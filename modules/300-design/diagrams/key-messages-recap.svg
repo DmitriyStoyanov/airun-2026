@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 436" font-family="system-ui,sans-serif" font-size="12">
-  <rect width="820" height="436" fill="#fafafa" rx="8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 478" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="820" height="478" fill="#fafafa" rx="8"/>
 
   <!-- Title -->
-  <text x="410" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Wide theory recap — the one mental model and eight key messages</text>
+  <text x="410" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Wide theory recap — the one mental model and nine key messages</text>
 
   <!-- Mental-model strip (meta / purple) -->
   <rect x="20" y="44" width="780" height="46" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
@@ -11,43 +11,48 @@
 
   <!-- Takeaway chips -->
   <!-- 1 -->
-  <rect x="22" y="100" width="776" height="34" fill="#eef5fc" stroke="#d4e3f0" rx="4"/>
+  <rect x="22" y="100" width="776" height="34" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
   <circle cx="44" cy="117" r="11" fill="#5b9ec9"/>
   <text x="44" y="121" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">1</text>
   <text x="64" y="122" font-size="11" fill="#333">Design is evidence-first — a journey map is a hypothesis; a heuristic review surfaces UX debt cheaply.</text>
   <!-- 2 -->
-  <rect x="22" y="141" width="776" height="34" fill="#eef5fc" stroke="#d4e3f0" rx="4"/>
+  <rect x="22" y="141" width="776" height="34" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
   <circle cx="44" cy="158" r="11" fill="#5b9ec9"/>
   <text x="44" y="162" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">2</text>
   <text x="64" y="163" font-size="11" fill="#333">A workshop must close a decision — &#8220;align on the approach&#8221; is not one. Name the call first.</text>
   <!-- 3 -->
-  <rect x="22" y="182" width="776" height="34" fill="#eef5fc" stroke="#d4e3f0" rx="4"/>
+  <rect x="22" y="182" width="776" height="34" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
   <circle cx="44" cy="199" r="11" fill="#5b9ec9"/>
   <text x="44" y="203" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">3</text>
   <text x="64" y="204" font-size="11" fill="#333">A prototype tests the idea, not the implementation — keep it ugly; three rough screens beat one polished.</text>
   <!-- 4 -->
-  <rect x="22" y="223" width="776" height="34" fill="#eef5fc" stroke="#d4e3f0" rx="4"/>
+  <rect x="22" y="223" width="776" height="34" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
   <circle cx="44" cy="240" r="11" fill="#5b9ec9"/>
   <text x="44" y="244" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">4</text>
   <text x="64" y="245" font-size="11" fill="#333">The designer is an architect of intent — machine-readable context is the output, not a pretty file.</text>
   <!-- 5 -->
-  <rect x="22" y="264" width="776" height="34" fill="#eef5fc" stroke="#d4e3f0" rx="4"/>
+  <rect x="22" y="264" width="776" height="34" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
   <circle cx="44" cy="281" r="11" fill="#5b9ec9"/>
   <text x="44" y="285" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">5</text>
-  <text x="64" y="286" font-size="11" fill="#333">AI accelerates production, not judgment — brand, ethics, and lived-experience accessibility stay human.</text>
+  <text x="64" y="286" font-size="11" fill="#333">AI accelerates the making, not judgment — brand, ethics, and lived-experience accessibility stay human.</text>
   <!-- 6 -->
-  <rect x="22" y="305" width="776" height="34" fill="#eef5fc" stroke="#d4e3f0" rx="4"/>
+  <rect x="22" y="305" width="776" height="34" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
   <circle cx="44" cy="322" r="11" fill="#5b9ec9"/>
   <text x="44" y="326" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">6</text>
   <text x="64" y="327" font-size="11" fill="#333">The handoff is live, not a static drop — its quality drives code quality more than the visuals do.</text>
   <!-- 7 -->
-  <rect x="22" y="346" width="776" height="34" fill="#eef5fc" stroke="#d4e3f0" rx="4"/>
+  <rect x="22" y="346" width="776" height="34" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
   <circle cx="44" cy="363" r="11" fill="#5b9ec9"/>
   <text x="44" y="367" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">7</text>
   <text x="64" y="368" font-size="11" fill="#333">AI design needs an explicit audit step — skip it and AI UX debt piles up downstream.</text>
   <!-- 8 -->
-  <rect x="22" y="387" width="776" height="34" fill="#eef5fc" stroke="#d4e3f0" rx="4"/>
+  <rect x="22" y="387" width="776" height="34" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
   <circle cx="44" cy="404" r="11" fill="#5b9ec9"/>
   <text x="44" y="408" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">8</text>
   <text x="64" y="409" font-size="11" fill="#333">Output quality = context quality — garbage in, garbage out, instantly.</text>
+  <!-- 9 -->
+  <rect x="22" y="428" width="776" height="34" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <circle cx="44" cy="445" r="11" fill="#5b9ec9"/>
+  <text x="44" y="449" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">9</text>
+  <text x="64" y="450" font-size="11" fill="#333">Where the time really goes — AI speeds the making, not the up-front context or the audit; the payoff compounds with reuse.</text>
 </svg>

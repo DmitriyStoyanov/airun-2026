@@ -3,7 +3,7 @@ type: module-kata-profile
 module_id: 200
 title: Product Management & BA kata profile
 created: 2026-06-01
-last_reviewed: 2026-06-01
+last_reviewed: 2026-06-15
 status: review
 source_files: [200-wide-katas.md, 200-deep-katas.md, 200-final-kata.md]
 ---
@@ -16,8 +16,8 @@ source_files: [200-wide-katas.md, 200-deep-katas.md, 200-final-kata.md]
 
 | Track | Persona | Reference case | Series artefact | Kept output folder | Verification quota | Fallback rule |
 |---|---|---|---|---|---|---|
-| Wide | non-role-learner | Case A | PRD pack with feature frame, vision, personas, competitor read, user stories, RICE priority, traceability matrix, release-readiness brief | `artefacts/200-wide/` | At least one adversarial framing or story review | Fallbacks live in `resources/reference-case-artefacts/200-pm-ba/wide/` |
-| Deep | role-specialist | learner-project | Eval pack with metrics, rubric, golden set, eval run, Definition of Ready / Definition of Done, release brief, UAT review, specialist pass | `artefacts/200-deep/` | Two verification moves: fresh-session rubric critique and eval-run comparison | Fallbacks live in `resources/reference-case-artefacts/200-pm-ba/deep/` |
+| Wide | non-role-learner | Case A | PRD pack with feature frame, vision, personas, competitor read, user stories, RICE priority, traceability matrix, release-readiness brief | `artefacts/200-wide/` | At least one adversarial framing or story review | Fallbacks live in `artefacts/200-wide/` |
+| Deep | role-specialist | learner-project | Eval pack with metrics, rubric, golden set, eval run, Definition of Ready / Definition of Done, release brief, UAT review, specialist pass | `artefacts/200-deep/` | Two verification moves: fresh-session rubric critique and eval-run comparison | Fallbacks live in `artefacts/200-deep/` |
 
 ## Seven-Property Standard
 
@@ -35,7 +35,7 @@ source_files: [200-wide-katas.md, 200-deep-katas.md, 200-final-kata.md]
 
 **Wide:** K 2.W.1 frame feature; K 2.W.2 draft vision and attack framing; K 2.W.3 synthesize personas and journey; K 2.W.4 map competitors; K 2.W.5 write stories and acceptance criteria; K 2.W.6 prioritize with RICE; K 2.W.7 compress to PRD; K 2.W.8 package release readiness.
 
-**Deep:** K 2.D.1 choose AI feature; K 2.D.2 define metrics; K 2.D.3 write rubric; K 2.D.4 build golden set; K 2.D.5 run eval; K 2.D.6 write DoR / DoD; K 2.D.7 release brief; K 2.D.8 pre-release review; K 2.D.9 specialist depth pass.
+**Deep:** K 2.D.1 choose AI feature; K 2.D.2 define metrics; K 2.D.3 write rubric; K 2.D.4 build golden set; K 2.D.5 run eval; K 2.D.6 write DoR / DoD; K 2.D.7 release brief; K 2.D.8 pre-release review; K 2.D.9 specialist depth pass; K 2.D.10 map activities to delegation archetypes (ATX); K 2.D.11 draft agent-mapping spec.
 
 ## Module 1111 Contract
 

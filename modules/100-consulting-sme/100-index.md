@@ -3,7 +3,7 @@ type: role-module
 module_id: 100
 title: Consulting & SME
 created: 2026-05-25
-last_reviewed: 2026-06-12
+last_reviewed: 2026-06-16
 status: review
 role_focus: [consultant, sme-vertical, sme-horizontal, principal-consultant, solution-architect-discovery]
 audience_wide: all
@@ -11,12 +11,12 @@ audience_deep: role_focus
 prerequisites: [10, 20]
 carries_forward_to: [200, 300, 400, 1000, 1111]
 consumes_from: []
-wide_theory_minutes: 45
+wide_theory_minutes: 50
 wide_katas_minutes: 120
 deep_theory_minutes: 180
 deep_katas_minutes: 240
 final_kata_minutes: 60
-total_minutes_wide_only: 225
+total_minutes_wide_only: 230
 total_minutes_with_deep: 650
 tags: [consulting, sme-vertical, sme-horizontal, continuous-discovery, opportunity-brief, decision-memory, forward-deployed, responsible-ai, jtbd, wardley-mapping, nist-ai-rmf, eu-ai-act, atx, reference-cases]
 ---
@@ -27,7 +27,7 @@ tags: [consulting, sme-vertical, sme-horizontal, continuous-discovery, opportuni
 **Focus:** Set the SDLC's entry-point quality bar — turn ambiguous business intent into an opportunity brief that downstream PROD/BA, Design, Architecture, and Delivery can act on without re-doing discovery.
 **Deep for:** Consultants and SMEs (vertical/horizontal), plus principal consultants and solution architects in client-facing strategy or discovery roles.
 **Total time per learner:**
-- Wide path: 45 min Theory + 120 min Katas (8 × 15) + 60 min Final Kata ≈ 3.75h
+- Wide path: 50 min Theory + 120 min Katas (8 × 15) + 60 min Final Kata ≈ 3.8h
 - Deep path (own role): + 180 min Theory + 240 min Katas (8 × 30) ≈ +7h (Final Kata is universal — done once)
 
 Consulting and SME work sits at the gateway of the SDLC. Every downstream stage — PROD/BA, Design, Architecture, Engineering, QA, Data, Infra, Security, Management — inherits whatever decisions strategy, discovery made or skipped. The L3 distinction for this role is **discovery-as-asset** or **analysis-as-asset**: opportunity briefs, context packs, and **Decision Memory** entries are version-controlled artefacts that compound across engagements rather than slide decks that decay. This module trains you to produce that asset — and to consume it well when someone else hands one to you.
@@ -37,7 +37,7 @@ Consulting and SME work sits at the gateway of the SDLC. Every downstream stage 
 - **Skills (role):** opportunity framing with six-gate risk evaluation, commodity-vs-novel positioning, eval-shaped ROI rigour, Decision Memory authoring.
 - **Skills (tooling):** multi-source research synthesis with provenance, primary-signal capture from transcripts, ROI modelling in spreadsheets, ATX cognitive-load mapping.
 - **Outcome:** an exec-ready opportunity pack on Case A or B (Wide); an ATX transformation pack — CSA, redesign, viability, prototype brief, metrics, roadmap, business case (Deep); a Consulting/SME role-agent (Final Kata).
-- **Tested by:** the Wide kata chain K 1.W.1–8 + the Final Kata K 1.3; the Deep path adds K 1.D.1–8.
+- **Tested by:** the Wide kata chain K 1.W.1–9 + the Final Kata K 1.3; the Deep path adds K 1.D.1–8.
 
 ---
 
@@ -153,7 +153,7 @@ At L3 the work is restructured around agents and reusable assets. The role doesn
 
 > **Practice rule for every kata and the Final Kata in this module:** use a real, recurring task from your current project. If you don't have one, pick ONE Reference Case (§2 → Reference Cases) and stay on it across every kata so your artefacts compound on the same project. Switching cases mid-module breaks the carry-forward chain.
 
-### 3.1 — [Wide Katas](100-wide-katas.md) — K 1.W.1–8
+### 3.1 — [Wide Katas](100-wide-katas.md) — K 1.W.1–9
 
 ### 3.2 — [Deep Katas](100-deep-katas.md) — K 1.D.1–8
 
@@ -168,7 +168,7 @@ Two distinct artefacts leave this module.
 ### 4.1 — Opportunity Brief (canonical, 14 fields)
 
 - **Artefact name:** Opportunity Brief.
-- **Source:** assembled from Wide katas K 1.W.1 → K 1.W.8 (exec-ready opportunity pack) for non-specialists; extended by Deep katas K 1.D.1 → K 1.D.8 (ATX transformation pack) for specialists.
+- **Source:** assembled from Wide katas K 1.W.1 → K 1.W.9 (exec-ready opportunity pack) for non-specialists; extended by Deep katas K 1.D.1 → K 1.D.8 (ATX transformation pack) for specialists.
 - **Consuming stage(s):**
   - **PROD/BA** — the brief becomes the input to spec co-creation; the value hypothesis seeds acceptance criteria; the ROI hypothesis seeds the eval criteria.
   - **Design** — grounds intent in the value hypothesis; personas reference the target customer segment; the binding-gate verdict shapes journey priorities.
@@ -205,6 +205,3 @@ Two distinct artefacts leave this module.
 1. Compare your current discovery practice to the **discovery-as-asset** L3 standard set by this module. Of the artefacts your last engagement produced — opportunity briefs, context packs, Decision Memory entries, role-agent specs — which would survive past the engagement end, and which would decay because they live as slides, meeting notes, or in someone's head?
 2. Compare your team's current opportunity brief format (if one exists) to the 14-field canonical version in §1.2 Intermediate. Which fields are missing — and where does the gap show up downstream (PROD/BA spec ambiguity, Architecture build-vs-buy without a no-AI baseline, Compliance late surprises)?
 3. Honest self-evaluation on your Final-Kata role-agent: would it actually run on a teammate's machine without you in the room? If a teammate fed it a fresh Reference-Case task tomorrow, would the output be useful — or would it require you to re-explain the context?
-
----
-[NEXT BLOCK] — Module 200 (Product Management & BA): the spec as contract.

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 340" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="860" height="340" fill="#fafafa" rx="8"/>
+
+  <defs>
+    <marker id="l2l3-arrow" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M0,0 L0,8 L10,4 z" fill="#8b5db8"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="430" y="26" text-anchor="middle" font-weight="600" fill="#333" font-size="14">Two Operating Modes for the Same Data Task: L2 → L3</text>
+
+  <!-- ===== L2 panel (blue, muted / before) ===== -->
+  <rect x="24" y="44" width="360" height="252" fill="#eaf2f8" stroke="#5b9ec9" stroke-width="1.5" rx="6"/>
+  <rect x="40" y="58" width="328" height="34" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.2" rx="4"/>
+  <text x="204" y="80" text-anchor="middle" font-weight="600" fill="#1d5f8a" font-size="13">L2 — AI as an assistant you prompt</text>
+
+  <text x="48" y="118" fill="#1d5f8a" font-size="11">▸ You prompt AI for each task</text>
+  <text x="48" y="140" fill="#1d5f8a" font-size="11">▸ AI drafts SQL, schema, DQ checks</text>
+  <text x="48" y="162" fill="#1d5f8a" font-size="11">▸ You assemble it; accept it when it runs</text>
+
+  <line x1="40" y1="186" x2="368" y2="186" stroke="#cdd9e3" stroke-width="1"/>
+  <text x="48" y="208" fill="#555" font-size="10">Trigger — a human pastes the context</text>
+  <text x="48" y="228" fill="#555" font-size="10">Unit of work — a prompt</text>
+  <text x="48" y="248" fill="#555" font-size="10">Human — writes the prompt, does the work</text>
+
+  <!-- ===== Transformation arrow ===== -->
+  <text x="430" y="150" text-anchor="middle" fill="#55237d" font-size="11" font-weight="600">going AI-native</text>
+  <line x1="392" y1="170" x2="468" y2="170" stroke="#8b5db8" stroke-width="2.5" marker-end="url(#l2l3-arrow)"/>
+
+  <!-- ===== L3 panel (green / after) ===== -->
+  <rect x="476" y="44" width="360" height="252" fill="#eaf6ec" stroke="#4a9e58" stroke-width="1.5" rx="6"/>
+  <rect x="492" y="58" width="328" height="34" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.2" rx="4"/>
+  <text x="656" y="80" text-anchor="middle" font-weight="600" fill="#1e6b2a" font-size="13">L3 — agents act from a spec file</text>
+
+  <text x="500" y="118" fill="#1e6b2a" font-size="11">▸ An agent reads a spec file</text>
+  <text x="500" y="140" fill="#1e6b2a" font-size="11">▸ It generates layers / contract → a PR</text>
+  <text x="500" y="162" fill="#1e6b2a" font-size="11">▸ CI validates; a named human approves</text>
+
+  <line x1="492" y1="186" x2="820" y2="186" stroke="#bcdcc2" stroke-width="1"/>
+  <text x="500" y="208" fill="#555" font-size="10">Trigger — a spec file / CI job</text>
+  <text x="500" y="228" fill="#555" font-size="10">Unit of work — a pull request</text>
+  <text x="500" y="248" fill="#555" font-size="10">Human — reviews &amp; approves, no prompt typed</text>
+
+  <!-- Bottom note -->
+  <text x="430" y="320" text-anchor="middle" fill="#888" font-size="10">Every block in this section pairs these two modes for one data task — agents do more of the generation, a human keeps the approval.</text>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="860" height="420" fill="#fafafa" rx="8"/>
+  <text x="430" y="26" font-size="14" font-weight="600" fill="#333" text-anchor="middle">How workbook pieces serve the AI Factory</text>
+
+  <rect x="344" y="174" width="172" height="72" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="430" y="202" font-size="13" font-weight="600" fill="#55237d" text-anchor="middle">AI Factory run</text>
+  <text x="430" y="222" font-size="10" fill="#55237d" text-anchor="middle">turns inputs into a</text>
+  <text x="430" y="238" font-size="10" fill="#55237d" text-anchor="middle">recommendation with evidence</text>
+
+  <line x1="344" y1="190" x2="214" y2="82" stroke="#999" stroke-width="1"/>
+  <line x1="344" y1="210" x2="214" y2="158" stroke="#999" stroke-width="1"/>
+  <line x1="344" y1="226" x2="214" y2="254" stroke="#999" stroke-width="1"/>
+  <line x1="344" y1="242" x2="214" y2="330" stroke="#999" stroke-width="1"/>
+  <line x1="516" y1="190" x2="646" y2="82" stroke="#999" stroke-width="1"/>
+  <line x1="516" y1="210" x2="646" y2="158" stroke="#999" stroke-width="1"/>
+  <line x1="516" y1="226" x2="646" y2="254" stroke="#999" stroke-width="1"/>
+  <line x1="516" y1="242" x2="646" y2="330" stroke="#999" stroke-width="1"/>
+
+  <rect x="38" y="54" width="176" height="58" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="126" y="77" font-size="12" font-weight="600" fill="#1d5f8a" text-anchor="middle">Run mode</text>
+  <text x="126" y="96" font-size="10" fill="#333" text-anchor="middle">prevents blocked runs</text>
+
+  <rect x="38" y="130" width="176" height="58" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="126" y="153" font-size="12" font-weight="600" fill="#1d5f8a" text-anchor="middle">Run profile</text>
+  <text x="126" y="172" font-size="10" fill="#333" text-anchor="middle">sets safe depth</text>
+
+  <rect x="38" y="226" width="176" height="58" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="126" y="249" font-size="12" font-weight="600" fill="#1d5f8a" text-anchor="middle">Feature description</text>
+  <text x="126" y="268" font-size="10" fill="#333" text-anchor="middle">aligns every station</text>
+
+  <rect x="38" y="302" width="176" height="58" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="126" y="325" font-size="12" font-weight="600" fill="#1d5f8a" text-anchor="middle">Artefact list</text>
+  <text x="126" y="344" font-size="10" fill="#333" text-anchor="middle">records provenance</text>
+
+  <rect x="646" y="54" width="176" height="58" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="734" y="77" font-size="12" font-weight="600" fill="#7a4a1e" text-anchor="middle">Role prompts</text>
+  <text x="734" y="96" font-size="10" fill="#333" text-anchor="middle">simulate stations</text>
+
+  <rect x="646" y="130" width="176" height="58" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="734" y="153" font-size="12" font-weight="600" fill="#7a4a1e" text-anchor="middle">Seam ledger</text>
+  <text x="734" y="172" font-size="10" fill="#333" text-anchor="middle">names handoff repairs</text>
+
+  <rect x="646" y="226" width="176" height="58" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="734" y="249" font-size="12" font-weight="600" fill="#7a4a1e" text-anchor="middle">Person decisions</text>
+  <text x="734" y="268" font-size="10" fill="#333" text-anchor="middle">keeps gates visible</text>
+
+  <rect x="646" y="302" width="176" height="58" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="734" y="325" font-size="12" font-weight="600" fill="#7a4a1e" text-anchor="middle">Factory Readout</text>
+  <text x="734" y="344" font-size="10" fill="#333" text-anchor="middle">turns run into action</text>
+
+  <text x="430" y="396" font-size="10" fill="#888" text-anchor="middle">The workbook is not paperwork; each piece gives the factory either boundary, input, evidence, or a gate.</text>
+</svg>

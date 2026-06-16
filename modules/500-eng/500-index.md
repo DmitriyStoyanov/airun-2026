@@ -3,7 +3,7 @@ type: role-module
 module_id: 500
 title: Engineering
 created: 2026-05-27
-last_reviewed: 2026-06-11
+last_reviewed: 2026-06-16
 status: review
 role_focus: [software-engineer, frontend-developer, backend-developer, full-stack-developer]
 audience_wide: all
@@ -14,10 +14,10 @@ carries_forward_to: [600, 800, 900, 1000, 1111]
 wide_theory_minutes: 60
 wide_katas_minutes: 135
 final_kata_minutes: 60
-deep_theory_minutes: 180
+deep_theory_minutes: 265
 deep_katas_minutes: 300
 total_minutes_wide_only: 255
-total_minutes_with_deep: 735
+total_minutes_with_deep: 820
 tags: [engineering, rule-file, context-engineering, layered-context, hot-warm-cold, agents-as-code, skills, MCP-server, hooks, CI-required-checks, spec-driven-development, greenfield-spec, brownfield-delta, REMOVED-accounting, seven-lenses, adversarial-review, pre-mortem, edge-case-hunter, independent-tests, context-isolation, session-log, PR-provenance, replay-packet, session-observability, model-tiers, subagents, CLAUDE-md, AGENTS-md, reference-cases]
 ---
 
@@ -29,7 +29,7 @@ tags: [engineering, rule-file, context-engineering, layered-context, hot-warm-co
 
 **Total time per learner:**
 - Wide path: 60 min Theory + 135 min Katas (9 × 15) + 60 min Final Kata ≈ 4h15
-- Deep path (own role): + 180 min Theory + 300 min Katas (10 × 30, core path) ≈ +8h (Final Kata is universal — done once)
+- Deep path (own role): + 265 min Theory + 300 min Katas (10 × 30, core path) ≈ +9.5h (Final Kata is universal — done once)
 
 Every role on an AI-native team ends up acting on code that AI helped write — you schedule it, sell it, secure it, test it, deploy it, or build the next feature on top of it. To do that well you don't need to write the code, but you do need to recognise what reliable AI-assisted engineering looks like and ask for the evidence when it's missing. That is what the Wide path teaches every team member, whatever your role.
 
@@ -65,7 +65,7 @@ If your title varies, the test is functional. Do you spend material time writing
 The engineer owns the surface between *"here is the spec and design"* and *"here is working, shippable code with evidence that it does what the spec required."* In observable verbs:
 
 - **Builds and maintains** the layered context bundle — the hot rule file, the warm reference files, the cold archive — so every AI session starts from the team's actual conventions, not a cold guess from training data.
-- **Specifies** before implementing: writes a greenfield spec with [acceptance criteria](../000-glossary.md#acceptance-criteria), [NFRs](../000-glossary.md#nfr), and edge cases, or a brownfield delta with explicit ADDED / MODIFIED / REMOVED accounting.
+- **Specifies** before implementing: writes a greenfield spec with **acceptance criteria** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#acceptance-criteria`), **NFRs** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#nfr`), and edge cases, or a brownfield delta with explicit ADDED / MODIFIED / REMOVED accounting.
 - **Implements** in supervised or async mode, capturing rejected alternatives and discovered constraints in a session log.
 - **Generates independent tests** in a context that has not seen the implementation, from the spec alone, so the test surface does not share the implementation's blind spots.
 - **Reviews** AI-generated code with seven structured lenses plus at least one adversarial pass before opening a pull request.
@@ -96,7 +96,7 @@ Engineering sits **downstream of Architecture and Design** and **upstream of Qua
 
 | Your role | You send Engineering | You expect back |
 |---|---|---|
-| PROD/BA | [Spec Package](../000-glossary.md#spec-package): acceptance criteria, eval rubric, NFRs | Code that satisfies the ACs, with evidence the engineer can point at |
+| PROD/BA | **Spec Package** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#spec-package`): acceptance criteria, eval rubric, NFRs | Code that satisfies the ACs, with evidence the engineer can point at |
 | Design | Agent-ready handoff: CONTEXT.md, SPEC.md, AI-AC, clickable prototype | An implementation that respects the spec and design constraints |
 | Architecture | Architecture Context Pack: ADRs, NFR budgets, component map, dependency notes | Code and PRs that stay within the documented architectural boundaries |
 | Quality | Test evidence (what was verified, under what isolation, against which spec) | Independent tests + seven-lens review findings + CI gate configuration |
@@ -129,7 +129,7 @@ Stays human at L2 (the lines that do not move): **architectural decisions**, **s
 
 At L3 the workflow restructures around a layered context system, a spec-first discipline, and a provenance chain. The role's scope expands; it does not disappear. The concrete shifts:
 
-- **Context bundle as repo infrastructure.** The hot rule file, the warm reference files, and the cold archive are versioned alongside the code. Updates are triggered by the same events that trigger [ADR](../000-glossary.md#adr-architecture-decision-record) changes — not by periodic memory.
+- **Context bundle as repo infrastructure.** The hot rule file, the warm reference files, and the cold archive are versioned alongside the code. Updates are triggered by the same events that trigger **ADR** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#adr-architecture-decision-record`) changes — not by periodic memory.
 - **Spec before session.** Every non-trivial feature starts with a written spec that the agent implements against. The spec is the single source of truth the review checks against. When the spec changes, the PR carries the change.
 - **Independent test generation.** Tests are produced in a session that has not seen the implementation — a structurally different starting point from "the same agent writes the code and the tests." The gap between what the tests cover and what the spec requires is the engineer's review responsibility.
 - **Seven-lens review as a structured practice.** Code review is not "does this look right?" — it is seven passes, each looking for a different class of AI-generated gap (behaviour preservation, hidden assumptions, spec drift, test independence, edge cases, security surface, over-engineering).
@@ -145,7 +145,7 @@ The Wide path teaches you to *recognise and evaluate* this evidence. The Deep pa
 | Path | File | Time |
 |------|------|------|
 | Wide (all learners) | [500-wide-theory.md](500-wide-theory.md) | ~60 min |
-| Deep (engineers) | [500-deep-theory.md](500-deep-theory.md) | ~180 min (ten sub-sections, each Intermediate → Advanced → Expert) |
+| Deep (engineers) | [500-deep-theory.md](500-deep-theory.md) | ~190 min (ten sub-sections, each Intermediate → Advanced → Expert) |
 
 ---
 
@@ -189,7 +189,7 @@ Two artefacts leave this module for consumption downstream.
   - **Quality** — consumes the independent test artefacts (spec, tests, pass/fail record) and the seven-lens review findings to drive QA verification; uses the CI gate configuration from K 5.D.3 in the QA eval harness.
   - **Security** — consumes the security-lens findings from the seven-lens review and the PR provenance block to trace security-sensitive decisions.
   - **Infrastructure & Operations** — consumes the operational impact notes from the business requirements review and the run-operational requirements in the PR.
-  - **Final Assembly Line** — the Feature Evidence Chain is Engineering's subagent in the end-to-end delivery scenario.
+  - **Final Assembly Line** — the Feature Evidence Chain is what Engineering's subagent produces in the end-to-end delivery scenario.
 - **Format:** Markdown in the repo — `specs/<feature-id>/` (spec, audit, plan, tasks) or `changes/<change-id>/` (delta, plan, tasks); `sessions/<task-id>/session-log.md`; independent tests in the repo's own test convention; `reviews/<pr-or-task-id>/review.md`; PR body (provenance block); `.github/workflows/<gate>.yml` (CI gate).
 
 ### 4.2 — Engineering Role-Agent Spec

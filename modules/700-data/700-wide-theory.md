@@ -64,7 +64,7 @@ This section covers seven topics. The first five build in order — why data wor
 
 Each block elaborates one topic from the list above — mental model first, then the precise definition.
 
-##### 1 — Why Data Projects Exist
+##### Block 1 — Why Data Projects Exist
 
 **The factory analogy.**
 
@@ -83,15 +83,19 @@ Think of data the way a manufacturer thinks about raw materials. Raw timber arri
 
 Most projects start with question 1 and evolve toward question 2. Knowing which one you are answering shapes every design decision that follows.
 
+Each block below pairs two operating modes for the same task: **L2**, where AI is an assistant you prompt, and **L3**, where agents act from a spec file and a human approves the result. The move from one to the other is what going AI-native means for data work.
+
+![L2 to L3 operating-mode shift for data work: from prompting AI per task and assembling the output by hand, to an agent acting from a spec file and opening a PR a human approves](diagrams/l2-l3-operating-modes.svg)
+
 > **L2 method of work:** A shared AI prompt library covers data-source questionnaires, column profiling, and exploratory analysis. When a new request arrives, the data engineer pastes the raw table profile into AI and gets back a draft column inventory, null-rate summary, and candidate quality rules — a first pass that used to take half a day now takes under 15 minutes.
 >
 > **L3 method of work:** An agent reads a `problem-spec.md` file (business question plus source list), profiles the first data sample, generates source questionnaires, and drafts the initial source-to-target mapping (STTM) skeleton as a pull request. The data engineer reviews the profiling output and approves the spec rather than writing it from scratch.
 
-##### 2 — From Raw Data to Business Insight
+##### Block 2 — From Raw Data to Business Insight
 
 **The pipeline journey.**
 
-Data does not jump from a database to a chart. It travels through a series of transformations, each one adding trust and business meaning. The three-layer pattern used across the industry is the **medallion architecture**.
+Data does not jump from a database to a chart. It travels through a series of transformations, each one adding trust and business meaning. The three-layer pattern used across the industry is the **medallion architecture** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#medallion-architecture`).
 
 **Bronze — raw as-received.** Data lands exactly as the source sent it, with no modifications. If the source sends `amount` as a string when it should be a number, that string lands in bronze unchanged. Bronze is an audit log: you can always go back and see what arrived and when.
 
@@ -111,11 +115,11 @@ Each layer boundary is an audit point and a failure boundary. If your gold metri
 >
 > **L3 method of work:** An agent reads a `source-spec.yaml` file describing the source schema and business rules, then generates all three layers — bronze DDL, silver cleaning SQL with type casts and dedup logic, and gold aggregation SQL — as a single pull request. CI validates naming conventions (via SQLFluff rules checked into the repo) before the PR can be merged. The human reviews the business rules in the PR, approves, and merges.
 
-##### 3 — Data Platforms and the Organizational Data Landscape
+##### Block 3 — Data Platforms and the Organizational Data Landscape
 
-That activity trail exists inside every application — every order, support ticket, and user action is a record. At the application level it is handled by the engineering team that built the app (the work covered in the Engineering module). At the organizational level, something different exists: a **data platform**.
+Every application generates an activity trail — every order, support ticket, and user action is a record. At the application level it is handled by the engineering team that built the app (the work covered in the Engineering module). At the organizational level, something different exists: a **data platform**.
 
-A data platform is the shared infrastructure that collects, stores, governs, and serves data across the whole organization. Platforms such as Databricks, Snowflake, Microsoft Fabric, Google BigQuery, and Amazon Redshift centralize the data that would otherwise live scattered across dozens of individual application databases. Their scope spans the full analytics lifecycle — from data governance and access control, through transformation and quality gates, to serving dashboards and reports. The medallion architecture from section 2 (bronze → silver → gold) is the pattern data teams run on top of these platforms.
+A data platform is the shared infrastructure that collects, stores, governs, and serves data across the whole organization. Platforms such as Databricks, Snowflake, Microsoft Fabric, Google BigQuery, and Amazon Redshift centralize the data that would otherwise live scattered across dozens of individual application databases. Their scope spans the full analytics lifecycle — from data governance and access control, through transformation and quality gates, to serving dashboards and reports. The medallion architecture from Block 2 (bronze → silver → gold) is the pattern data teams run on top of these platforms.
 
 **Why this matters for every role.** The applications engineers build both consume data from and produce data for the data platform. A product team building a recommendation engine needs the historical purchase data in the platform's gold layer; a pipeline producing clickstream events writes to bronze. Knowing the organizational data landscape — what data is available, who owns it, what quality guarantees it carries — is the precondition for deciding where to source data for any feature and how to design reports that other teams can trust and reuse.
 
@@ -125,13 +129,13 @@ A data platform is the shared infrastructure that collects, stores, governs, and
 
 > 📎 Data platform integration is the connection between the Engineering module and the Data module: the applications engineers build are both consumers and producers of the organizational data platform. Which team owns which layer is decided at Architecture level, but every role needs to know that this boundary exists and where to ask for access. Under the EPAM ADLC, the platform's governance and access controls are owned in the Plan and Operate phases, so on an EPAM engagement this boundary is a documented decision rather than tribal knowledge.
 
-##### 4 — Data Products vs. Data Pipelines
+##### Block 4 — Data Products vs. Data Pipelines
 
 Most teams build data pipelines. Fewer build data products. The difference determines whether your work is still used six months after launch.
 
 **Pipeline thinking:** "We moved data from A to B. Done." A pipeline is built, handed over, and forgotten. If it breaks at 3am, nobody has a clear owner. If the source schema changes, nobody knows which downstream systems break. If the data goes stale, nobody gets an alert.
 
-**Product thinking:** "We serve data with guarantees, and we own it." A data product is the governed `daily_sales_by_category` gold table from section 2: it refreshes on a known cadence, a named owner is accountable for it, and a monitor fires the moment it breaks its contract. Its opposite is the spreadsheet a colleague exported from that table once and emailed around the company. That copy starts ageing the moment it is saved — nobody owns it, no check tells anyone when the real numbers move, and three teams end up quoting three different revenue figures from three stale exports. The product keeps its guarantees — freshness, ownership, accountability — and the export loses all of them the instant it leaves the pipeline.
+**Product thinking:** "We serve data with guarantees, and we own it." A **data product** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#data-product`) is the governed `daily_sales_by_category` gold table from Block 2: it refreshes on a known cadence, a named owner is accountable for it, and a monitor fires the moment it breaks its contract. Its opposite is the spreadsheet a colleague exported from that table once and emailed around the company. That copy starts ageing the moment it is saved — nobody owns it, no check tells anyone when the real numbers move, and three teams end up quoting three different revenue figures from three stale exports. The product keeps its guarantees — freshness, ownership, accountability — and the export loses all of them the instant it leaves the pipeline.
 
 ![Pipeline thinking vs data-product thinking, contrasted across ownership, alerting, freshness, schema-change, and lifespan](diagrams/pipeline-vs-product.svg)
 
@@ -156,9 +160,9 @@ A pipeline built without these six components works on day one and becomes a lia
 >
 > **L3 method of work:** An agent reads a business requirements file and generates the complete data product spec YAML — owner, contract, lineage (from source-spec), SLA, quality monitor configuration, and deprecation window — as a pull request. The product owner's GitHub approval is the only manual step before the spec is provisioned into the monitoring system automatically.
 
-##### 5 — Analytics Development Life Cycle (ADLC): The Data Delivery Lifecycle (Simplified)
+##### Block 5 — Analytics Development Life Cycle (ADLC): The Data Delivery Lifecycle (Simplified)
 
-Data delivery follows its own lifecycle, distinct from software delivery because data has properties software does not: it grows continuously, it reflects reality at a point in time, and a bug in a data product can corrupt business decisions retroactively. The EPAM ADLC is the framework that names this lifecycle for data work.
+Data delivery follows its own lifecycle, distinct from software delivery because data has properties software does not: it grows continuously, it reflects reality at a point in time, and a bug in a data product can corrupt business decisions retroactively. The EPAM **ADLC** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#analytics-development-lifecycle-adlc`) is the framework that names this lifecycle for data work.
 
 The ADLC has eight phases:
 
@@ -186,7 +190,7 @@ The ADLC is not linear, and not every phase is strictly ordered. Plan and Valida
 >
 > **L3 method of work:** Spec files trigger phase transitions: completing `design-spec.md` fires a CI job that invokes agents to generate schema DDL, STTM tables, and DQ rule skeletons automatically. CI blocks progression to Build if the Design artifacts fail schema validation or are missing required fields. Human approval gates each phase transition — not the generation work itself.
 
-##### 6 — AI in Data Work: What Changes
+##### Block 6 — AI in Data Work: What Changes
 
 **What AI drafts well:**
 
@@ -218,7 +222,7 @@ The productive pattern at L3 maturity: AI drafts the artifact, the data engineer
 >
 > **L3 method of work:** Agents generate SQL transformations, schema, DQ rules, and documentation automatically from specification files — without a human typing a prompt. The engineer's role is code review and approval. AI cost per project is tracked in a dashboard, and an automated improvement loop compares actual DQ failure rates against the AI-generated checks and flags check gaps weekly for the team to resolve.
 
-##### 7 — Collaboration Model
+##### Block 7 — Collaboration Model
 
 Data teams work at the intersection of every other role. Getting this collaboration right is the difference between a data product that drives decisions and one that sits unused.
 
@@ -251,7 +255,7 @@ Data teams work at the intersection of every other role. Getting this collaborat
 
 #### Anti-Patterns
 
-These are the failure modes a non-specialist covering the data role with AI hits most often. The ten deep anti-patterns for specialists live in §1.2 (Deep Theory).
+These are the failure modes a non-specialist covering the data role with AI hits most often. The ten deep anti-patterns for specialists live in the [Deep Theory](700-deep-theory.md) section.
 
 **Accepting a deliverable as "the data."** *Cost:* you receive a raw table dump instead of an answer, and you spend the next week deciding what it means. *Done right:* commission a named metric or dashboard with a stated business question, so the deliverable is something you can act on the day it arrives.
 
@@ -260,6 +264,8 @@ These are the failure modes a non-specialist covering the data role with AI hits
 **Letting AI decide a business rule.** *Cost:* AI confidently picks one definition of "revenue" or misses a PII field, and the error ships into a governed metric. *Done right:* keep the six human-owned decisions (business rules, classification, schema commitments, source-of-truth, access, retention) under named human sign-off, and use AI only to draft against that decision.
 
 **Accepting data with no lineage.** *Cost:* a metric shifts and nobody can trace whether the source, the cleaning step, or the aggregation caused it. *Done right:* make a source-to-table lineage diagram a condition of acceptance, the same way you would require a test report.
+
+![Four wide-path data anti-patterns with their cost and the done-right remedy: accepting a raw dump, treating a pipeline as a product, letting AI decide a business rule, and accepting data with no lineage](diagrams/wide-antipatterns.svg)
 
 ---
 

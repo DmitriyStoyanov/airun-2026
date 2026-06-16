@@ -29,7 +29,7 @@ katas: [3.D.1, 3.D.2, 3.D.3, 3.D.4, 3.D.5, 3.D.6]
 >
 > *Reference case:* Case A — Meridian (the cross-channel availability / click-&-collect assistant). Hold it constant across all six katas.
 >
-> *Artefact folder:* `artefacts/300-deep/` — every kata writes here. Each kata after the first declares a `consumes_from:` block; fallback inputs live under [`artefacts/300-deep/_fallbacks/`](artefacts/300-deep/_fallbacks/).
+> *Artefact folder (curriculum repo):* `./modules/300-design/artefacts/300-deep/` — you can find output examples there.
 >
 > *Audience: designers (UX / Visual / Service / Content).* This is the Skill 6 (AI Trust UX) spine now in scope at the L3 designer floor (see [1.2 Deep Theory](300-deep-theory.md)). Each kata is hard-capped at ~30 minutes. Two katas (K 3.D.3 HITL, K 3.D.4 error states) **emit testable AI-AC clauses** so the trust surface connects to the Quality module's tests; K 3.D.5 produces a production SPEC.md slice.
 >

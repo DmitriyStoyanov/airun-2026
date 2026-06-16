@@ -2,15 +2,13 @@
 
 #### Why This Matters for You
 
-The platform you build decides whether your organization's L3 ambition ships or stalls. Other roles can design strong artefacts, but if your cloud environment drifts from its infrastructure-as-code, if your autoscaler reacts to the wrong signals, if your CI/CD gates fail open, or if your AI gateway leaks secrets, the L2-to-L3 transition stalls. 
+The platform you build decides whether your organisation's L3 ambition ships or stalls. Other roles can design strong artefacts, but if your cloud environment drifts from its infrastructure-as-code, if your autoscaler reacts to the wrong signals, if your CI/CD gates fail open, or if your AI gateway leaks secrets, the L2-to-L3 transition stalls. 
 
 This module teaches the engineering disciplines to operate and support cloud-hosted applications: treat AI as one more governed workload, and deploy agents for the routine operations and support work.
 
 #### Goal
 
 Master L3 platform operations and the AI, agent, and skills automation patterns that make them manageable. This Deep Theory organises the work into seven core areas: Runtime Reliability, Cost & Resource Management, Incident-Request-Support, Post-Release Support, Operational Improvement, Model Serving (kept lightweight), and Release/Metadata/Lifecycle Management. 
-
-*Prerequisite:* You should already be familiar with the Wide Theory, and with the general SRE and DevOps responsibilities, how applications reach the cloud, and how post-launch support operates.
 
 #### Time
 
@@ -26,7 +24,7 @@ Completion of Wide Theory and a working familiarity with at least one CI/CD syst
 
 #### Must Cover
 
-> **Core Principle:** At L3, you operate and support cloud-hosted applications using agents—while humans write the specifications, evaluations, and guardrails that keep those agents honest. AI is another governed workload behind the gateway, not a separate discipline that requires reorganizing the entire platform.
+> **Core Principle:** At L3, you operate and support cloud-hosted applications using agents — while humans write the specifications, evaluations, and guardrails that keep those agents honest. AI is another governed workload behind the gateway, not a separate discipline that requires reorganising the entire platform.
 
 This Deep Theory covers:
 - **Runtime reliability:** The AI gateway (EPAM DIAL), harness/sandbox boundaries, SLOs and the burn-rate ladder, KV-cache-aware autoscaling, the observability contract, and core cluster reliability (IaC drift, network, and state-store chaos).
@@ -37,16 +35,16 @@ This Deep Theory covers:
 
 #### Key Messages / Ideas
 
-* **No shortcuts to reliability:** Runtime reliability requires a gateway, sandboxed agents, SLOs, a strict telemetry contract, and a drift-free, durable underlying environment. Drop any one of these, and reliability becomes fictional.
-* **Granular cost attribution:** You must attribute costs per-team and per-feature across both cloud resource rent and model token usage.
-* **Support loop prevents recurrence:** Post-release support operates in structured tiers. The operational-improvement loop is what ensures you don't pay for the same incident twice.
-* **Human-owned checks:** AI compresses the operational effort, but humans still own the write actions, rollbacks, SLO thresholds, and the emergency kill-switch.
+- **No shortcuts to reliability:** Runtime reliability requires a gateway, sandboxed agents, SLOs, a strict telemetry contract, and a drift-free, durable underlying environment. Drop any one of these, and reliability becomes fictional.
+- **Granular cost attribution:** You must attribute costs per-team and per-feature across both cloud resource rent and model token usage.
+- **Support loop prevents recurrence:** Post-release support operates in structured tiers. The operational-improvement loop is what ensures you don't pay for the same incident twice.
+- **Human-owned checks:** AI compresses the operational effort, but humans still own the write actions, rollbacks, SLO thresholds, and the emergency kill-switch.
 
 #### Structure (Intermediate → Advanced → Expert)
 
 This module is split into seven topics, each answering two questions:
 1. What is specific to this area that doesn't collapse into general SRE or DevOps theory?
-2. How do we apply AI, agents, or skills automation here, and where do we draw the line?
+2. Where do AI, agents, or skills automation apply here, and where is the line drawn?
 
 These topics map onto three depth tiers:
 - **Intermediate (Topics 1–3):** Runtime Reliability, Cost & Resource Management, and Incident/Request/Support.
@@ -1534,7 +1532,7 @@ A platform team that ships a portal nobody uses has built a museum. The metric t
 | Model card drafting | Draft sections from training-data hashes + eval results + signed approval log | Signing the card; declaring data classification |
 | Feature-flag cleanup | Identify flags past their retirement SLA; open removal PRs | Approving removal in regulated environments |
 
-**Takeaway.** *A gateway whose policies are not in version control and not under test is not a gateway — it is a proxy with a hopeful README. A model release that pins one artefact and floats the other three is not a release — it is a recipe for unreproducible incidents.*
+**Takeaway.** *A gateway whose policies are not in version control and not under test is not a gateway — it is a proxy with a hopeful README. Pin one artefact of a release and float the other three, and the next incident is one you cannot reproduce.*
 
 **Where to look next.** LiteLLM, Portkey, Helicone, Kong AI Gateway; HF Model Cards, Google Model Cards Toolkit, LaunchDarkly, OpenFeature, Unleash, Statsig; Langfuse for prompt-version registry.
 

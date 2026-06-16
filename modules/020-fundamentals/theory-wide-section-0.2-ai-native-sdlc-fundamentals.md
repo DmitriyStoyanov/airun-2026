@@ -2,7 +2,7 @@
 
 > *From the EPAM AI Run program team:*
 >
-> *This is the foundation module of the AI Run 2026 bootcamp. Every later section builds on the operating-model vocabulary and the artifacts you commit here. Read it as a working practitioner — the second-person "you" throughout is deliberate, and the artifacts you produce are designed to travel with you across the rest of the program.*
+> *This is the foundation module of the AI Run 2026 bootcamp. Every later section builds on the operating-model vocabulary and the artefacts you commit here. Read it as a working practitioner — the second-person "you" throughout is deliberate, and the artefacts you produce are designed to travel with you across the rest of the program.*
 
 > **Total time:** ~162 minutes (incl. ~30 min LEAP pre-read inside Block 3)
 >

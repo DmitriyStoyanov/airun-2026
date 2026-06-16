@@ -1,6 +1,6 @@
 ### 1.2 — Deep Theory
 
-*Wide Theory introduced four foundational activities (Discovery, Solution Structure, Decisions, NFRs). Deep Theory gives the specialist playbook across three sections aligned with the course structure: Governance & Standards (4.5); Architecture Handoff & Support (4.6) — agent contracts (4.6.1), validation during delivery (4.6.2), and knowledge transfer (4.6.3); and AI Architecture & Components (4.7). Section 4.7 is the dominant block — it covers agent runtimes, MCP boundaries with identity and skill packaging, fitness functions, orchestration patterns, knowledge layers (linking to Module 700 for implementation), evaluation architecture including deterministic replay (linking to Module 600 for rubrics), gateway-based cost routing with three-tier caching, AI-specific design patterns, and security and safety architecture.*
+*Wide Theory introduced four foundational activities (Discovery, Solution Structure, Decisions, NFRs). Deep Theory gives the specialist playbook across three sections aligned with the course structure: Governance & Standards (4.5); Architecture Handoff & Support (4.6) — agent contracts (4.6.1), validation during delivery (4.6.2), and knowledge transfer (4.6.3); and AI Architecture & Components (4.7). Section 4.7 is the dominant block — it covers agent runtimes, MCP boundaries with identity and skill packaging, fitness functions, orchestration patterns, knowledge layers (linking to the Data module for implementation), evaluation architecture including deterministic replay (linking to the QA module for rubrics), gateway-based cost routing with three-tier caching, AI-specific design patterns, and security and safety architecture.*
 
 #### Why This Matters for You
 
@@ -24,7 +24,7 @@ Solution, Software, Technical, and Enterprise architects on AI-native delivery t
 
 #### Prerequisites
 
-The Wide Theory (§1.1) and Modules 010, 020, 100, 200, 300 completed. Helpful inputs on hand: the Meridian brief (Case A) and the Design handoff carried forward from Module 300. Familiarity with C4 notation, ADRs, and agentic-coding terminology helps but is not required — every concept is defined on first use.
+The Wide Theory (§1.1) and the Onboarding, Fundamentals, Consulting & SME, PM/BA, and Design modules completed. Helpful inputs on hand: the Meridian brief (Case A) and the Design handoff carried forward from the Design module. Familiarity with C4 notation, ADRs, and agentic-coding terminology helps but is not required — every concept is defined on first use.
 
 ---
 
@@ -83,6 +83,8 @@ Designing the full AI-system architecture (4.7): agent runtimes, MCP boundaries 
 | Updated: never | Updated: when the architecture changes |
 
 ![Governance document vs governance handoff — a 10-page SharePoint PDF (read by nobody after the meeting, enforced by hope, never updated) compared with a one-paragraph markdown handoff in the repo (read by the AI agent on every invocation, enforced by the agent's constraint system, updated when the architecture changes)](diagrams/governance-pdf-vs-handoff.svg)
+
+**EPAM in practice.** EPAM Technology Copilot generates governance recommendations per team role as part of its Architecture context — a first draft of these constraint handoffs to review and tighten, not author from a blank page.
 
 **Template — one handoff per downstream agent:**
 
@@ -152,6 +154,8 @@ Standards *definition* and *design review* stay human-led: an agent can draft a 
 
 **Worked example.** Reviewing a colleague's "code-review agent". The agent works, but the contract is missing a cost ceiling and a scope boundary. Two weeks later it racks up a $400 bill running on a single PR — because nothing stopped it. The fix lives in the contract, not the code.
 
+**EPAM in practice.** Agents like this run on EPAM CodeMie, EPAM's agentic platform — the contract you specify here (purpose, I/O, tools, constraints, observability) is what a platform needs to run an agent inside guardrails rather than on trust.
+
 **Agent contract template (what the architect specifies):**
 
 ```markdown
@@ -217,6 +221,8 @@ One sentence: what this agent does and why it exists.
 > *The question isn't "does this design work?" — it's "what does this change trade away?" Without a structured analysis, trade-offs remain invisible until production.*
 
 **Worked example.** A team proposes replacing their Elasticsearch-based product search with a semantic LLM-powered search. The proposal looks compelling: better relevance, fewer missed queries. A 30-minute Mini-ATAM surfaces: p95 latency regression from 80ms to 180–250ms; cost increase from $0.0001/call to $0.006–0.012/call (60×–120×); three new SPOFs (embedding API, vector DB, re-ranker); PII compliance risk (user queries leaving the trust boundary). The team accepts the change — but with four mitigations they would have missed without the analysis.
+
+**EPAM in practice.** EPAM Technology Copilot assesses the quality of an existing architecture and can run a Rapid EngX Assessment of a project — a tool-assisted starting point for the structured impact analysis this section makes routine.
 
 **Mini-ATAM (30 minutes, sprint-scale decisions):**
 
@@ -423,6 +429,8 @@ graph LR
 
 > *You built a context pack in Wide §4.1 (K 4.W.1). Here we go deep on the two layers that change agent behaviour most: implicit constraints and dependency graphs for blast-radius analysis.*
 
+**EPAM in practice.** EPAM Technology Copilot does this context mining continuously — it ingests an engagement's documents and URLs and exposes the mined business, product, architecture, and engineering context, so the layers below start from a generated draft rather than a blank repository.
+
 **Architecture Context — making implicit constraints explicit.** Implicit constraints are things everyone on the team "knows" but nobody has written down:
 - "We never deploy on Fridays."
 - "The payment service has a 5-second timeout that can't be changed."
@@ -522,6 +530,8 @@ stateDiagram-v2
 > *Your AI agent wants to read from a database, run a CI pipeline, and send an email. Is that one MCP server with three tools? Or three separate servers? This is an architectural decision with real consequences.*
 
 **MCP (Model Context Protocol)** is the emerging integration standard for AI systems — *"USB-C for AI applications."* It defines how agents discover and use tools, access context, and interact with external systems.
+
+**EPAM in practice.** EPAM Technology Copilot exposes its mined context and generated outcomes through an MCP server, so the boundary you design here is the same contract every downstream role's AI tools read from.
 
 **Three-role model:**
 - **Host** — the LLM application that initiates connections (Claude Desktop, VS Code Copilot, custom agent).
@@ -727,6 +737,8 @@ measurement: sum(api_costs_today)
 
 > *Multi-agent is a last resort, not a starting point.*
 
+**EPAM in practice.** EPAM DIAL provides the orchestration substrate for these levels — a unified API in front of many models, with the routing and application wiring that lets a single agent, a workflow, or an orchestrator-and-workers setup run against one platform.
+
 **The progression — start at the top, escalate only when the simpler option demonstrably fails:**
 
 ```mermaid
@@ -771,7 +783,7 @@ graph TD
 
 ###### 4.7.6 — Knowledge Layer Architecture (RAG as Decision)
 
-> *Knowledge-layer quality determines agent quality. Architecture that treats knowledge as platform, not "the data team's problem," wins. This section is the architectural-decision layer; implementation (chunking, embeddings, retrieval algorithms, RAGAS) lives in Module 700.*
+> *Knowledge-layer quality determines agent quality. Architecture that treats knowledge as platform, not "the data team's problem," wins. This section is the architectural-decision layer; implementation (chunking, embeddings, retrieval algorithms, RAGAS) lives in the Data module.*
 
 **Six architectural decisions you own:**
 
@@ -784,7 +796,7 @@ graph TD
 
 **Key architectural position.** Knowledge layer is platform infrastructure, not a per-project concern. Architects who design knowledge as a platform capability enable reuse across multiple agents and teams. This is the call that prevents three teams building three independent RAG systems — each with its own embedding model, refresh schedule, and provenance gap.
 
-**Implementation reference.** For chunking strategies, embedding model selection, indexing options (HNSW/IVF), retrieval patterns (naive → hybrid → agentic RAG), and grounding-eval metrics (RAGAS five-metric framework), see **Module 700-data Deep Theory §1.2 Intermediate / Knowledge layers** (the 10-component table) and the **Advanced / Knowledge layers** RAG-pattern progression. 400-arch owns *what to decide*; 700-data owns *how to build it*.
+**Implementation reference.** For chunking strategies, embedding model selection, indexing options (HNSW/IVF), retrieval patterns (naive → hybrid → agentic RAG), and grounding-eval metrics (RAGAS five-metric framework), see the Data module's Deep Theory — §1.2 Intermediate / Knowledge layers (the 10-component table) and the Advanced / Knowledge layers RAG-pattern progression (**700-DATA:Deep:Theory**, curriculum repo: `./modules/700-data/700-deep-theory.md`). The Architecture module owns *what to decide*; the Data module owns *how to build it*.
 
 **Human-owned vs AI-owned**
 - AI drafts / suggests: chunk-size experiments, retrieval metrics on a sample corpus, comparison of provenance schemas from prior systems.
@@ -797,6 +809,8 @@ graph TD
 ###### 4.7.7 — Evaluation Architecture
 
 > *Where evaluators live, when they fire, and what happens when quality drops — these are architectural decisions, not QA afterthoughts.*
+
+**EPAM in practice.** Evaluation results feed model-routing decisions, and EPAM DIAL is where that routing is enforced — a score below threshold can reroute the next call to a different model through the same gateway the cost section (§4.7.8) describes.
 
 **Four evaluation modes:**
 
@@ -832,12 +846,12 @@ Without these seven fields, a trace is a log entry, not a replayable artefact.
 
 **Integration with fitness functions.** Evaluation results ARE fitness-function measurements. The evaluation architecture implements the quality fitness functions specified in 4.7.4.
 
-**Rubrics, golden sets, LLM-as-judge.** The *patterns* for authoring rubrics, constructing golden sets, and writing judge prompts live in **Module 600-qa Wide Theory Chapter 2 (Golden sets, rubrics, and LLM-as-judge)** and **Chapter 3 (Eval workflow: offline and online)**. 400-arch decides *where evaluators live and what they trigger*; 600-qa decides *how they score*.
+**Rubrics, golden sets, LLM-as-judge.** The *patterns* for authoring rubrics, constructing golden sets, and writing judge prompts live in the QA module's Wide Theory — Chapter 2 (Golden sets, rubrics, and LLM-as-judge) and Chapter 3 (Eval workflow: offline and online) (**600-QA:Wide:Theory**, curriculum repo: `./modules/600-qa/600-wide-theory.md`). The Architecture module decides *where evaluators live and what they trigger*; the QA module decides *how they score*.
 
-**Worked example.** A team adds an "LLM-as-judge" check before every response, adding 1.8 seconds of latency. p95 goes from 2s to 4s. The architect should have asked: "Does this evaluation need to be in-flight, or can it run online on 5% of traffic?" The answer would have been: online — and the failures that *do* slip past should land in the replay store, not block the request path.
+**Worked example.** A team adds an "LLM-as-judge" check before every response, adding 1.8 seconds of latency. p95 goes from 2s to 4s. You'd have asked: "Does this evaluation need to be in-flight, or can it run online on 5% of traffic?" The answer would have been: online — and the failures that *do* slip past should land in the replay store, not block the request path.
 
 **Human-owned vs AI-owned**
-- AI drafts / suggests: candidate rubrics (subject to 600-qa patterns), sample evaluator prompts, retry strategies, candidate replay-store schemas.
+- AI drafts / suggests: candidate rubrics (subject to the QA module's patterns), sample evaluator prompts, retry strategies, candidate replay-store schemas.
 - Human decides / commits: where evaluators live (in-flight vs online vs offline vs replay), what triggers human escalation, the latency budget evaluators are allowed to consume, retention policy for the replay store.
 
 **Key terms:** offline eval, online eval, in-flight eval, replay store, trajectory-tolerant eval, LLM-as-judge.
@@ -847,6 +861,8 @@ Without these seven fields, a trace is a log entry, not a replayable artefact.
 ###### 4.7.8 — Cost-Aware Orchestration: Gateway, Routing & Caching
 
 > *Three architectural decisions converge at one boundary: which model to call (routing), what to cache (correctness model), what to enforce (budget + rate limits). Today's mature L3 deployments name that boundary the AI Gateway and treat it as platform infrastructure — not a per-feature concern.*
+
+**EPAM in practice.** EPAM DIAL is an open-source implementation of exactly this gateway boundary — a unified API in front of many models, with routing, caching, and per-tenant budget and rate-limit controls — so the AI Gateway in this reference architecture is a platform you can adopt, not only a pattern to build.
 
 **Reference architecture (the gateway as boundary):**
 

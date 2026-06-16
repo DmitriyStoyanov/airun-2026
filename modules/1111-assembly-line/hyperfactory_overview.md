@@ -15,7 +15,7 @@ The Hyperfactory is tool-agnostic: it describes how an AI-native team delivers w
 
 ## The five pillars
 
-AI-native delivery is organised as five interdependent domains. Each answers one question; together they describe a team that produces software *and* the reusable artefacts that compound across engagements — the [AI Factory](../000-glossary.md#ai-factory) standard.
+AI-native delivery is organised as five interdependent domains. Each answers one question; together they describe a team that produces software *and* the reusable artefacts that compound across engagements — the **AI Factory** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#ai-factory`) standard.
 
 ![The five Hyperfactory pillars: Factory Pipeline (the delivery line the capstone models) on top, with Security First, Agentic Environment, AI-Native People, and Team Jump-Start beneath it, each answering one question.](diagrams/hyperfactory-pillars.svg)
 
@@ -25,7 +25,7 @@ AI-native delivery is organised as five interdependent domains. Each answers one
 
 ### 2 — Security First
 
-**How security is woven into every gate.** Security is profile-driven and native to the line — each gate carries its evidence by default, instead of a single review bolted on before release. It is the [secure-by-design](../000-glossary.md#secure-by-design) pattern from the Security module applied to the whole factory: requirements drive the spec, a check rides every stage, and a person gates the irreversible calls.
+**How security is woven into every gate.** Security is profile-driven and native to the line — each gate carries its evidence by default, instead of a single review bolted on before release. It is the **secure-by-design** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#secure-by-design`) pattern from the Security module applied to the whole factory: requirements drive the spec, a check rides every stage, and a person gates the irreversible calls.
 
 ### 3 — Agentic Environment
 
@@ -33,7 +33,7 @@ AI-native delivery is organised as five interdependent domains. Each answers one
 
 ### 4 — AI-Native People
 
-**Who does what, and at which level.** Role profiles paired with an 8-competency matrix that scores each person's AI-native skill competency by competency — so a team can see where it stands and what to build next, role by role. It is the people side of the [AI Maturity Matrix](../000-glossary.md#ai-maturity-matrix).
+**Who does what, and at which level.** Role profiles paired with an 8-competency matrix that scores each person's AI-native skill competency by competency — so a team can see where it stands and what to build next, role by role. It is the people side of the **AI Maturity Matrix** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#ai-maturity-matrix`).
 
 ### 5 — Team Jump-Start
 
@@ -43,7 +43,7 @@ AI-native delivery is organised as five interdependent domains. Each answers one
 
 ## The AI Factories Marketplace
 
-A pillar describes the model; a **Factory** is a packaged, runnable instance of it. EPAM's [AI Factories Marketplace](PLACEHOLDER-MARKETPLACE-URL) *(URL to be added)* is a catalogue of these packs — each one in production use on a real delivery team, installed from LEAP rather than built from scratch. The catalogue spans the whole SDLC and several role slices:
+A pillar describes the model; a **Factory** is a packaged, runnable instance of it. EPAM's AI Factories Marketplace is a catalogue of these packs — each one in production use on a real delivery team, installed from LEAP rather than built from scratch. The catalogue spans the whole SDLC and several role slices:
 
 | Factory | Scope | Built for | What it does |
 |---|---|---|---|
@@ -70,8 +70,8 @@ The Agentic Environment pillar assembles every factory from six primitives. They
 
 | Primitive | What it is | Where it's declared | Tool support |
 |---|---|---|---|
-| **[Skill](../000-glossary.md#skill)** | A reusable playbook that teaches an agent one workflow — *review a PR*, *write a spec* — pulled in on demand, often via a slash command (`/tech-lead`). | `.claude/skills/` (Claude Code); adapted in `AGENTS.md` for Codex. | Claude Code, Gemini CLI |
-| **[Subagent](../000-glossary.md#subagent)** | A focused worker dispatched to finish one well-defined task on its own while the main agent stays in charge. Your capstone's subagents are subagents. | `.claude/agents/` | Claude Code, Codex |
+| **Skill** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#skill`) | A reusable playbook that teaches an agent one workflow — *review a PR*, *write a spec* — pulled in on demand, often via a slash command (`/tech-lead`). | `.claude/skills/` (Claude Code); adapted in `AGENTS.md` for Codex. | Claude Code, Gemini CLI |
+| **Subagent** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#subagent`) | A focused worker dispatched to finish one well-defined task on its own while the main agent stays in charge. Your capstone's subagents are subagents. | `.claude/agents/` | Claude Code, Codex |
 | **Hook** | An automatic trigger that fires a shell command at a lifecycle event (`PostToolUse`, session start) — it enforces formatting, linting, or bootstrap without relying on the agent to remember. | `settings.json` (Claude Code) | Claude Code; partial elsewhere |
 | **Command** | A slash-command shortcut (`/spec`, `/tech-lead`) that loads a pre-written instruction, so you don't rephrase the same request each time. | `.claude/commands/` | Claude Code, Gemini CLI |
 | **Context File / Guide** | A markdown knowledge file the agent reads before it touches code — domain knowledge, conventions, architectural decisions. Plain markdown, so it moves between tools unchanged. | `.ai-run/guides/` | Every runtime |
@@ -80,8 +80,8 @@ The Agentic Environment pillar assembles every factory from six primitives. They
 Your capstone factory uses these directly: the orchestrator you wire is a **Rule** (`CLAUDE.md`,
 `AGENTS.md`, or `.cursor/rules/ai-factory.mdc`), and each role-agent you adapt into
 `subagent-slots/` becomes a subagent. In Claude Code, those subagents are copied into
-`.claude/agents/` as **[Subagents](../000-glossary.md#subagent)**. The optional ⭐ engine,
-[sdlc-factory](../000-glossary.md#sdlc-factory), adds **Context Files** under `.ai-run/guides/` —
+`.claude/agents/` as **Subagents**. The optional ⭐ engine,
+**sdlc-factory** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#sdlc-factory`), adds **Context Files** under `.ai-run/guides/` —
 the guides you copy each role-agent's rules into.
 
 ![The six factory primitives that make up the shared vocabulary — Skill, Subagent, Hook, Command, Context File/Guide, and Rule — each with what it is and where it is declared.](diagrams/factory-primitives.svg)

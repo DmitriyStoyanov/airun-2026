@@ -10,12 +10,14 @@ You now have the missing layer between Section 0.2 and the role modules.
 
 | # | Idea | Why it matters |
 |---|------|----------------|
-| 1 | A local AI Factory is mainly team-level view | It shows how one team produces reviewed artifacts with AI |
+| 1 | A local AI Factory is mainly team-level view | It shows how one team produces reviewed artefacts with AI |
 | 2 | EPAM delivery needs a Factory network | Customer opportunities cross domains, roles, client systems, and infrastructure boundaries |
 | 3 | The supply-chain analogy fits | Specialized factories contribute parts of one customer outcome |
 | 4 | Factories are found or created | EPAM specialists either reuse/adapt existing assets or build customer-specific factories from scratch |
 | 5 | Client constraints shape the Factory | Infrastructure, data, security, and mixed-role ownership decide how the Factory actually runs |
 | 6 | The 10 roles are Factory perspectives | Each role creates or governs part of the agentic workflow from customer signal to successful delivery |
+
+![Section recap card: the module's mental model that a team builds an AI Factory while EPAM delivers through a supply chain of them, plus the six connected ideas of the section](diagrams/wide-theory-recap.svg)
 
 ---
 
@@ -33,7 +35,7 @@ That means every role module should answer three questions:
 
 1. What does this role contribute to the Factory network?
 2. Which agentic workflows can this role create or govern?
-3. Which reviewed artifacts make this role's work usable by the next role, another Factory, or the client?
+3. Which reviewed artefacts make this role's work usable by the next role, another Factory, or the client?
 
 ---
 
@@ -51,4 +53,4 @@ The professional-services skill is not to optimize one role in isolation. It is 
 
 1. Which role module will expose the first Factory you need to build or adapt?
 2. Which Factory in your network needs the strongest client involvement?
-3. Which artifact will be the safest first handoff between factories?
+3. Which artefact will be the safest first handoff between factories?

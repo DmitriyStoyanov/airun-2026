@@ -14,11 +14,9 @@ tools: Read, Write
 - **Subagent source:** `fallback`
 - **Reads:** `feature.md`
 - **Writes:** `runs/<feature-slug>/100-opportunity-brief.md`
-- **Focus:** research — investigate the retail POS context before framing.
 - **Human gates:** business goal, stakeholder priority, and value framing.
 
 ## Role rules
 
-For the Meridian cart lookup example, research the retail POS context first, then write a
-research-grounded one-page brief: business trigger, user pain, prior art and competitive landscape,
-regulatory landscape, measurable outcome, constraints, assumptions, and open questions.
+For the Meridian cart lookup example, write the business trigger, user pain, measurable outcome,
+constraints, assumptions, and open questions. Keep the brief to one page.

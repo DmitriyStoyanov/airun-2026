@@ -4,7 +4,7 @@ module: 100-consulting-sme
 track: deep
 prerequisites: [10, 20]
 time_minutes: 180
-last_reviewed: 2026-06-15
+last_reviewed: 2026-06-16
 ---
 
 ## What this Deep track is about
@@ -26,21 +26,21 @@ Deep Theory turns the Wide concepts into an actionable playbook for the speciali
 
 | Term | One-line meaning |
 |---|---|
-| [ATX](../000-glossary.md#atx) | EPAM's framework for converting cognitive work into safe, costed, governed digital labour — the spine of all Deep work in this module. |
-| [Digital Labour](../000-glossary.md#digital-labour) | The third factor of production: agents that scale like software but are governed like a workforce, and are statistical, not deterministic. |
+| **ATX** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#atx`) | EPAM's framework for converting cognitive work into safe, costed, governed digital labour — the spine of all Deep work in this module. |
+| **Digital Labour** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#digital-labour`) | The third factor of production: agents that scale like software but are governed like a workforce, and are statistical, not deterministic. |
 | Cognitive work vs processes | Traditional automation targets stable processes; ATX decomposes and recomposes the cognitive work that lives in the gaps — judgment, exceptions, interpretation. |
 | Lived vs documented work | Agentic value lives in the gap between how work is documented (SOPs) and how it actually happens; build from documentation alone and you build for an imaginary org. |
-| [Jobs to be Done](../000-glossary.md#jobs-to-be-done) | ATX's atomic unit of delegation — a cognitive contract (decide vs execute, knowledge- / rule- / exception-bound), not a simple task. |
-| [Cognitive Load Map](../000-glossary.md#cognitive-load-map) | An 8-dimension pre-classification sheet scoring each micro-task before any agent archetype is assigned. |
-| [Cognitive Zones / Breakpoints](../000-glossary.md#cognitive-zones--cognitive-breakpoints) | Zones cluster similar activities; breakpoints are handoffs where agents create disproportionate value or risk. |
-| [Delegation Archetypes](../000-glossary.md#delegation-archetypes) | Five operating modes from Human Only to Fully Agentic — design choices run in parallel, not maturity levels. |
+| **Jobs to be Done** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#jobs-to-be-done`) | ATX's atomic unit of delegation — a cognitive contract (decide vs execute, knowledge- / rule- / exception-bound), not a simple task. |
+| **Cognitive Load Map** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#cognitive-load-map`) | An 8-dimension pre-classification sheet scoring each micro-task before any agent archetype is assigned. |
+| **Cognitive Zones / Breakpoints** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#cognitive-zones--cognitive-breakpoints`) | Zones cluster similar activities; breakpoints are handoffs where agents create disproportionate value or risk. |
+| **Delegation Archetypes** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#delegation-archetypes`) | Five operating modes from Human Only to Fully Agentic — design choices run in parallel, not maturity levels. |
 | Suitability Gate | The anti-pattern check: if a task is fully solvable with deterministic rules, RPA, or a script, do not build an agent. |
 | Current-state assessment (CSA) | A structured snapshot of the function today, each gap tied to a named KPI deficit — the baseline the brief's value and ROI hypotheses measure against. |
 | 14-field opportunity brief | The canonical discovery artefact, structured so each downstream role finds what it needs without re-running discovery. |
 | Six artefacts of agent mapping | Purpose Doc, Activity Catalog, Autonomy Matrix, System Inventory, Context Engineering Design, Compounding Roadmap — the mandatory pre-development set. |
 | Control planes | The four agent-hosting categories (SaaS, hyperscaler, independent platform, AI gateway); cross-system work means the agent belongs to the enterprise, not a vendor. |
 | Backward/forward compounding | Platform assets make existing agents better (backward) and future agents cheaper (forward) — the economic engine of ATX. |
-| [Sigma calibration](../000-glossary.md#sigma-calibration) | Tuning the distribution of agent outputs (wide for creative, narrow for regulated) and gating production on mock-environment economics. |
+| **Sigma calibration** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#sigma-calibration`) | Tuning the distribution of agent outputs (wide for creative, narrow for regulated) and gating production on mock-environment economics. |
 
 ## Core claims
 

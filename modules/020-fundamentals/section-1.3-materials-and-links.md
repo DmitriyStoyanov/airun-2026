@@ -13,14 +13,14 @@ This section collects all external and internal references used in Theory: Wide 
 
 | # | Resource | URL | Used in | Type |
 |---|----------|-----|---------|------|
-| 1 | I-1 EPAM AI Maturity Program Framework | https://leap.epam.com/sp/ai-maturity-program/framework | Block 1, Block 3 | 📌 Required |
-| 2 | I-2 EPAM AI Maturity Model — Official Video Walkthrough (L1/L2/L3) | https://videoportal.epam.com/video/2JwQzQla | Block 3 | 📌 Required |
-| 3 | I-3 EPAM MCP Hub (EPAM Digital Platform / MCP gateway) | https://mcp.lab.epam.com/ | Block 2, Block 6 | 🔎 Go deeper |
-| 4 | I-4 EPAM CodeMie (coding assistant platform) | https://codemie.lab.epam.com/ | Block 0, Block 2 | 🔎 Go deeper |
-| 5 | I-5 EPAM ELITEA (AI agent platform) | https://next.elitea.ai/ | Block 0, Block 2 | 🔎 Go deeper |
-| 6 | I-6 EPAM DIAL (multi-model chat platform) | https://chat.lab.epam.com/ | Block 0, Block 2 | 🔎 Go deeper |
-| 7 | I-7 SDLC Factory bundle (*CodeMie — AI Native Delivery*, owner: AI Run) — reference implementation of the AI Factory | https://leap.epam.com/ai-bundles/sdlc-factory | Block 2 | 📌 Required |
-| 8 | I-8 SDLC Factory components repository (codemie-public-skills) | https://gitbud.epam.com/epm-cdme/codemie-public-skills | Block 2 | 🔎 Go deeper |
+| 1 | I-1 EPAM AI Maturity Program Framework | [link](https://leap.epam.com/sp/ai-maturity-program/framework) | Block 1, Block 3 | 📌 Required |
+| 2 | I-2 EPAM AI Maturity Model — Official Video Walkthrough (L1/L2/L3) | [link](https://videoportal.epam.com/video/2JwQzQla) | Block 3 | 📌 Required |
+| 3 | I-3 EPAM MCP Hub (EPAM Digital Platform / MCP gateway) | [link](https://mcp.lab.epam.com/) | Block 2, Block 6 | 🔎 Go deeper |
+| 4 | I-4 EPAM CodeMie (coding assistant platform) | [link](https://codemie.lab.epam.com/) | Block 0, Block 2 | 🔎 Go deeper |
+| 5 | I-5 EPAM ELITEA (AI agent platform) | [link](https://next.elitea.ai/) | Block 0, Block 2 | 🔎 Go deeper |
+| 6 | I-6 EPAM DIAL (multi-model chat platform) | [link](https://chat.lab.epam.com/) | Block 0, Block 2 | 🔎 Go deeper |
+| 7 | I-7 SDLC Factory bundle (*CodeMie — AI Native Delivery*, owner: AI Run) — reference implementation of the AI Factory | [link](https://leap.epam.com/ai-bundles/sdlc-factory) | Block 2 | 📌 Required |
+| 8 | I-8 SDLC Factory components repository (codemie-public-skills) | [link](https://gitbud.epam.com/epm-cdme/codemie-public-skills) | Block 2 | 🔎 Go deeper |
 
 ---
 
@@ -33,7 +33,7 @@ This section collects all external and internal references used in Theory: Wide 
 The primary source for the Software 1.0 / 2.0 / 3.0 framework used in Block 1. Karpathy describes LLMs as a new programming paradigm and introduces the concept of natural language as a programming language.
 
 - 📌 **Required** — referenced directly in Block 1.1
-- ▶️ YouTube: https://www.youtube.com/watch?v=LCEmiRjPEtQ
+- ▶️ [YouTube](https://www.youtube.com/watch?v=LCEmiRjPEtQ)
 - ⏱ ~40 minutes
 
 ---
@@ -50,7 +50,7 @@ A concise written summary of Karpathy's YC talk. Covers Software 1.0/2.0/3.0, th
 
 **E-3 — Andrej Karpathy, "LLM Wiki" (gist)**
 
-The concept of an agent-maintained, compounding markdown knowledge base — distinct from RAG because new sources are read and integrated by the LLM, not just indexed. Useful for understanding how prompts and context behave as software artifacts that accumulate value over time.
+The concept of an agent-maintained, compounding markdown knowledge base — distinct from RAG because new sources are read and integrated by the LLM, not merely indexed. Useful for understanding how prompts and context behave as software artefacts that accumulate value over time.
 
 - 🔎 **Go deeper** — Block 1, section 1.1
 - 🔗 https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f
@@ -58,7 +58,7 @@ The concept of an agent-maintained, compounding markdown knowledge base — dist
 
 ---
 
-### Block 2 — AI Factory. Key SDLC Stages. Artifacts as the Unit of Delivery
+### Block 2 — AI Factory. Key SDLC Stages. Artefacts as the Unit of Delivery
 
 **E-4 — DeepLearning.AI: "Generative AI for Software Development"** Instructor: Laurence Moroney (former AI Lead at Google)
 Professional Certificate — Beginner level, ~32 hours
@@ -67,7 +67,7 @@ Covers AI-assisted coding, testing, documentation, and dependency management acr
 
 - 📖 **Pre-reading** — Block 2 (AI across SDLC stages)
 - 🔗 https://www.deeplearning.ai/courses/generative-ai-for-software-development/
-- Also on Coursera: https://www.coursera.org/professional-certificates/generative-ai-for-software-development
+- Also on [Coursera](https://www.coursera.org/professional-certificates/generative-ai-for-software-development)
 - ⏱ Full certificate: ~32 hours. Audit relevant modules: 3–5 hours
 
 ---

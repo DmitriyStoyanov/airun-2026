@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 372" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="820" height="372" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="acba--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+
+  <text x="410" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Acceptance criteria: from vibe to observable behaviour</text>
+
+  <!-- BEFORE panel -->
+  <rect x="24" y="46" width="350" height="180" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <rect x="24" y="46" width="350" height="28" fill="#1d5f8a" rx="4"/>
+  <text x="199" y="65" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">BEFORE — a vibe</text>
+  <rect x="42" y="88" width="314" height="42" fill="#ffffff" stroke="#5b9ec9" rx="3"/>
+  <text x="58" y="115" font-size="12.5" fill="#333">“Checkout works.”</text>
+  <text x="42" y="160" font-size="10.5" fill="#8a1d1d">✗ No test can check it.</text>
+  <text x="42" y="186" font-size="10.5" fill="#8a1d1d">✗ Two engineers build two different things.</text>
+
+  <!-- transformation arrow -->
+  <line x1="380" y1="136" x2="442" y2="136" stroke="#999" stroke-width="2" marker-end="url(#acba--arrow)"/>
+
+  <!-- AFTER panel -->
+  <rect x="446" y="46" width="350" height="180" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <rect x="446" y="46" width="350" height="28" fill="#1e6b2a" rx="4"/>
+  <text x="621" y="65" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">AFTER — observable behaviour</text>
+  <text x="462" y="98" font-size="10.5" font-weight="600" fill="#1e6b2a">On a successful payment —</text>
+  <text x="462" y="116" font-size="10" fill="#1e6b2a">▸ order created with the paid total</text>
+  <text x="462" y="132" font-size="10" fill="#1e6b2a">▸ inventory decrements exactly once</text>
+  <text x="462" y="148" font-size="10" fill="#1e6b2a">▸ confirmation names the order number</text>
+  <text x="462" y="172" font-size="10.5" font-weight="600" fill="#1e6b2a">On a declined payment —</text>
+  <text x="462" y="190" font-size="10" fill="#1e6b2a">▸ no order created; the cart is preserved</text>
+  <text x="462" y="214" font-size="10" font-weight="600" fill="#1e6b2a">✓ Testable, and readable at a glance</text>
+
+  <!-- Definition of Ready strip -->
+  <text x="24" y="258" font-size="11.5" font-weight="600" fill="#1d5f8a">Definition of Ready — a story is ready for QA when:</text>
+  <rect x="24" y="272" width="248" height="84" fill="#eef4f8" stroke="#cdddea" rx="4"/>
+  <text x="38" y="294" font-size="10.5" font-weight="600" fill="#1d5f8a">(a) Observable behaviour</text>
+  <text x="38" y="312" font-size="10" fill="#333">named — not a wish</text>
+  <rect x="286" y="272" width="248" height="84" fill="#eef4f8" stroke="#cdddea" rx="4"/>
+  <text x="300" y="294" font-size="10.5" font-weight="600" fill="#1d5f8a">(b) Risk flagged on the story</text>
+  <text x="300" y="312" font-size="10" fill="#333">revenue · regulatory ·</text>
+  <text x="300" y="330" font-size="10" fill="#333">customer-facing or not</text>
+  <rect x="548" y="272" width="248" height="84" fill="#eef4f8" stroke="#cdddea" rx="4"/>
+  <text x="562" y="294" font-size="10.5" font-weight="600" fill="#1d5f8a">(c) Upstream artefacts ready</text>
+  <text x="562" y="312" font-size="10" fill="#333">API contract · test data ·</text>
+  <text x="562" y="330" font-size="10" fill="#333">personas</text>
+</svg>

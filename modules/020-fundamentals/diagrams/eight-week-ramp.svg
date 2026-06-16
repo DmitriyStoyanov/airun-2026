@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 230" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="900" height="230" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="eight-week-ramp--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+  <text x="450" y="26" text-anchor="middle" font-weight="700" fill="#333" font-size="14">Team Trajectory — eight weeks from kickoff to steady state</text>
+
+  <!-- Timeline axis -->
+  <line x1="20" y1="62" x2="864" y2="62" stroke="#999" stroke-width="1.5" marker-end="url(#eight-week-ramp--arrow)"/>
+  <circle cx="120" cy="62" r="11" fill="#5b9ec9"/>
+  <text x="120" y="66" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">W2</text>
+  <circle cx="330" cy="62" r="11" fill="#5b9ec9"/>
+  <text x="330" y="66" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">W4</text>
+  <circle cx="540" cy="62" r="11" fill="#5b9ec9"/>
+  <text x="540" y="66" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">W6</text>
+  <circle cx="750" cy="62" r="11" fill="#4a9e58"/>
+  <text x="750" y="66" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">W8</text>
+
+  <!-- Milestone cards -->
+  <rect x="20" y="92" width="200" height="104" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="32" y="114" fill="#1d5f8a" font-size="11" font-weight="600">AI Factory established</text>
+  <text x="32" y="134" fill="#1d5f8a" font-size="9">▸ toolchain wired</text>
+  <text x="32" y="149" fill="#1d5f8a" font-size="9">▸ codebase mapped, first guides</text>
+  <text x="32" y="164" fill="#1d5f8a" font-size="9">▸ rules file + safety hooks + MCP</text>
+
+  <rect x="230" y="92" width="200" height="104" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="242" y="114" fill="#1d5f8a" font-size="11" font-weight="600">First tickets shipped E2E</text>
+  <text x="242" y="134" fill="#1d5f8a" font-size="9">▸ spec → plan → review → merge</text>
+  <text x="242" y="149" fill="#1d5f8a" font-size="9">   on real work</text>
+  <text x="242" y="164" fill="#1d5f8a" font-size="9">▸ CI quality gate on every PR</text>
+
+  <rect x="440" y="92" width="200" height="104" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="452" y="114" fill="#1d5f8a" font-size="11" font-weight="600">Full team capacity</text>
+  <text x="452" y="134" fill="#1d5f8a" font-size="9">▸ Simple/Medium/Complex</text>
+  <text x="452" y="149" fill="#1d5f8a" font-size="9">   tickets flow routinely</text>
+  <text x="452" y="164" fill="#1d5f8a" font-size="9">▸ daily calibration loop</text>
+
+  <rect x="650" y="92" width="200" height="104" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="662" y="114" fill="#1e6b2a" font-size="11" font-weight="600">Ready to scale</text>
+  <text x="662" y="134" fill="#1e6b2a" font-size="9">▸ reusable patterns harvested</text>
+  <text x="662" y="149" fill="#1e6b2a" font-size="9">▸ onboarding runbook ready</text>
+  <text x="662" y="164" fill="#1e6b2a" font-size="9">▸ CI/CD agents in shadow mode</text>
+
+  <text x="450" y="216" text-anchor="middle" fill="#888" font-size="10">The matrix tells you where you stand today; the trajectory tells you what must be in place by when.</text>
+</svg>

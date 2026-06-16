@@ -3,7 +3,7 @@ type: foundation-module
 module_id: "010"
 title: Onboarding
 created: 2026-05-25
-last_reviewed: 2026-06-05
+last_reviewed: 2026-06-15
 status: review
 prerequisites: []
 carries_forward_to: ["020", "1111"]
@@ -71,12 +71,16 @@ You do this course on your own to build personal fluency, captured as artefacts.
 
 Modules 010, 020, and 030 are **foundation modules** — one shared introduction for everyone. The 10 role modules and the Assembly Line are where the T-shaped work happens.
 
+![The three parts of the self-study course: Foundation (010, 020, 030), then ten role modules (100 to 1000), then the Assembly Line (1111)](diagrams/course-structure.svg)
+
 **The course is T-shaped.** You build wide literacy across all 10 roles (the Wide path), so you can read what the next role produces and pass it work it can use. You build depth in your own role (the Deep path). You do Wide for every role; you do Deep for exactly one.
 
 | # | Path | Scope | Goal | Time |
 |---|------|-------|------|------|
 | 1 | **Wide** | All 10 role modules | Fluency — read, evaluate, hand off across roles | ~3h per module |
 | 2 | **Deep** | Your one role module | Capability — produce and defend the role's L3 artefacts | +~6h, once |
+
+![The T-shaped curriculum: a Wide path of cross-role fluency across all ten role modules, with a Deep path of specialist capability in your one primary role](diagrams/t-shaped-curriculum.svg)
 
 **Choose one primary skill** — the role that best matches your day job — and complete its Deep path in full. That is the one role you take Deep. You still do the Wide path for all 10 roles, including your own. You can move faster through the Wide path of your primary skill, but do it anyway, so you finish the program with the complete set of carry-forward artefacts.
 
@@ -114,9 +118,7 @@ The Final Kata at the end of every role module is the *specification* of one suc
 
 Every role module has two halves: **Theory** — what you need to know — and **Practice** — what you produce. Each role module moves in the same order:
 
-```
-Role Context → Theory (Wide + Deep) → Kata series (Wide → Deep) → Final Kata → carry-forward artefact
-```
+![How every role module is built: Role Context, then Theory (Wide and Deep), then the Kata series (Wide to Deep), then the Final Kata, ending in a carry-forward artefact that feeds the next module](diagrams/module-anatomy.svg)
 
 **Theory has two parts.** You read the Wide part for every role; you read the Deep part only for the one role you take Deep.
 
@@ -135,16 +137,11 @@ Role Context → Theory (Wide + Deep) → Kata series (Wide → Deep) → Final 
 
 The Final Kata ends every role module — a non-specialist produces a thinner spec, a specialist a production-grade one. The ten role-agent specs chain into one pipeline: the AI Factory you wire and run in the Assembly Line (Module 1111).
 
-Foundation modules (this one, 020, and 030) skip the kata series: they have a single theory block and one hands-on practice step instead. The Practice step at the end of this module is that step.
+Foundation modules (this one, 020, and 030) share a simpler shape: no Wide/Deep split and no Final Kata. This module ends in one mandatory practice step — the Onboarding Baseline in §3 below. Modules 020 and 030 use foundation katas instead: mandatory for everyone, counted separately from the 15/30-minute role-module caps.
 
 **The delivery loop.** Beneath the learning cycle is the delivery pattern your artefacts feed. At L3, a human writes and reviews the spec; agents do the execution under human checkpoints:
 
-```
-Spec → human review → Draft agent → Critic agent → Implementation agent
-                  │                                          │
-                  └────────── tests / QA run as a ───────────┘
-                             parallel flow off the same spec
-```
+![The L3 delivery loop: a human writes and reviews the spec, then Draft, Critic, and Implementation agents execute, with tests and QA running as a parallel flow off the same spec](diagrams/l3-delivery-loop.svg)
 
 A chat log is not a deliverable; a spec is. Every role you study uses this same loop with its own context and tools.
 
@@ -172,6 +169,8 @@ Use your current account or client scenario as the kata input wherever you can. 
 Keep one idea in mind for the whole program: you build one delivery system, one artefact at a time. Each module produces a labelled artefact and hands it to the next; Module 1111 wires them into one pipeline and runs it. This module produces the first input every later module builds on.
 
 A carry-forward artefact is the one reusable thing a module produces that a later module consumes as input. It is not a certificate that you finished — it is a working input with a name, a format, and a downstream consumer. Module 100 produces an Opportunity Brief; Module 200 consumes it to write requirements. Each module's `consumes_from` is wired to an upstream module's `carries_forward_to`. Each hand-off is real: the artefact one module produces is the input the next one opens.
+
+![The carry-forward chain: Foundation modules 010 (Onboarding), 020 (Fundamentals), and 030 (AI Factories) establish the running case shared across Role Modules 100–1000, whose ten role-agent specs feed the 1111 Assembly Line](diagrams/carry-forward-chain.svg)
 
 For the chain to produce one coherent delivery system rather than 10 disconnected exercises, every module works on the **same scenario** — your running case. You choose it once, here, and keep it across every module. The best case is your own current project; if you have none, or an NDA blocks sharing project details, the course provides three reference cases — A (omnichannel retail), B (insurance cloud migration), and C (a data product, for the Data role) — detailed in §2. Most role modules accept either your running case or Case A / B as their Wide-kata input; pick one and stay on it. The case matters again at **Module 1111**, where you run one feature from it end to end through your assembled AI Factory. You check the case in the Practice step.
 
@@ -219,6 +218,8 @@ External and personal tools are for **training only — never client or customer
 
 If your running case is a real client project, it runs at Tier 2 under that client's data rules; a reference case can run at Tier 1 or Tier 3. §3 walks you through the setup sequence — what to request, in what order, and how to verify each tool.
 
+![The three data tiers for tools: Tier 1 Personal for training only and never client data, Tier 2 Client and Tier 3 Company (EPAM) for real project work](diagrams/tool-data-tiers.svg)
+
 > **Client data is the rule with no exceptions.** Tier 1 personal tools are for training only — **never** put client or customer data into them. Real project work runs only on Tier 2 (client) or Tier 3 (EPAM: DIAL, CodeMie, ELITEA) infrastructure. Follow the current EPAM *and* client AI policies and use only the tools they authorise — both change, so check the live version and confirm with your Delivery Manager when in doubt. When you are unsure whether a tool may see a piece of content, use a non-confidential version of your running case.
 
 ### 1.7 — Baseline and cadence
@@ -251,11 +252,11 @@ In most cases, take the scenario from your own production project — a real cod
 
 | Case | Scenario | Best when your work is… |
 |------|----------|--------------------------|
-| [**A — Meridian Retail**](https://eu.git.epam.com/airun-mission-26-ai-factory/curriculum-public/-/blob/main/modules/001-reference-cases.md#case-a--omnichannel-commerce-platform-for-a-global-retailer) | An omnichannel commerce platform for a global retailer — unified identity, cart, and loyalty across 1,400 stores | Greenfield-heavy, customer-facing, design-rich. **Default if unsure** |
-| [**B — Kepler Insurance**](https://eu.git.epam.com/airun-mission-26-ai-factory/curriculum-public/-/blob/main/modules/001-reference-cases.md#case-b--cloud-to-cloud-migration-of-50-legacy-applications) | A cloud-to-cloud migration of 50 legacy insurance applications under tight compliance | Brownfield-heavy, internal-facing, governance- and risk-rich |
-| [**C — Nordstar Materials**](https://eu.git.epam.com/airun-mission-26-ai-factory/curriculum-public/-/blob/main/modules/001-reference-cases.md#case-c--customer-360-on-databricks-for-a-global-building-materials-manufacturer) | A Customer 360 data product on Databricks across 38 countries | **Data role only** — use it as your Data deep-dive, with Case A or B as the spine for your Wide work |
+| **A — Meridian Retail** | An omnichannel commerce platform for a global retailer — unified identity, cart, and loyalty across 1,400 stores | Greenfield-heavy, customer-facing, design-rich. **Default if unsure** |
+| **B — Kepler Insurance** | A cloud-to-cloud migration of 50 legacy insurance applications under tight compliance | Brownfield-heavy, internal-facing, governance- and risk-rich |
+| **C — Nordstar Materials** | A Customer 360 data product on Databricks across 38 countries | **Data role only** — use it as your Data deep-dive, with Case A or B as the spine for your Wide work |
 
-Full details: [`001-reference-cases.md` in the public repository](https://eu.git.epam.com/airun-mission-26-ai-factory/curriculum-public/-/blob/main/modules/001-reference-cases.md).
+Full details: see **Reference Cases** (Learn portal or curriculum repo: `./modules/001-reference-cases.md`).
 
 ### On-page glossary
 
@@ -339,7 +340,7 @@ Pick one scenario and confirm it can carry the whole course. A workable running 
 - some data behind it, and
 - a real team context.
 
-If your scenario is missing most of these, widen it or pick a reference case (A / B / C) instead — the summary table is in §2, the full write-ups are in [`001-reference-cases.md` in the public repository](https://eu.git.epam.com/airun-mission-26-ai-factory/curriculum-public/-/blob/main/modules/001-reference-cases.md). You do not need to map it to every role now — Module 020 onward revisits fit as you go. The reference cases are built for this course: each role module names the case its katas accept, and Case A or B works in all of them except the Data module, which runs on its own Case C. If you are not sure your own project will stretch across all 10 role modules, take Case A now — switching cases mid-course breaks your chain of artefacts.
+If your scenario is missing most of these, widen it or pick a reference case (A / B / C) instead — the summary table is in §2, the full write-ups are in **Reference Cases** (Learn portal or curriculum repo: `./modules/001-reference-cases.md`). You do not need to map it to every role now — Module 020 onward revisits fit as you go. The reference cases are built for this course: each role module names the case its katas accept, and Case A or B works in all of them except the Data module, which runs on its own Case C. If you are not sure your own project will stretch across all 10 role modules, take Case A now — switching cases mid-course breaks your chain of artefacts.
 
 > **If your Deep role is Data:** Case C (Customer 360 on Databricks) is data-centric and won't cover everything — a UI surface, for instance. Use Case A or B, or your own project, as the spine, and treat Case C as your Data deep-dive.
 

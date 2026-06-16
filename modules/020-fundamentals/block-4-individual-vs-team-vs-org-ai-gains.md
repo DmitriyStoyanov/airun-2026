@@ -8,7 +8,7 @@
 
 When someone on your team saves 2 hours using Claude Code, that is real. It is not nothing. But it is also not a team gain — not yet.
 
-AI gains operate at three distinct levels: **individual**, **team**, and **organizational**. Each level requires different conditions to unlock. Moving from one level to the next is not automatic — it requires deliberate operating model changes.
+AI gains operate at three distinct levels: **individual**, **team**, and **organizational**. Each level requires different conditions to reach. Moving from one level to the next is not automatic — it requires deliberate operating model changes.
 
 This is the core insight of Block 4: **individual gains are the easiest to achieve and the least valuable at scale. Organizational gains are the hardest to achieve and the most durable.**
 
@@ -49,16 +49,16 @@ The classic failure mode: a team reports "AI is working great" based on individu
 
 > A team where one person is at L3 and four people are at L1 is an L1 team. The maturity of the team is not the average of its members — it is determined by what the team can deliver consistently, regardless of who is in the room on a given day.
 
-> 📎 The team-as-unit framing follows EPAM's AI Maturity Program: maturity is scored at the team level — not the individual level — by design. See `section-1.3-materials-and-links.md` for the framework link.
+> 📎 The team-as-unit framing follows EPAM's AI Maturity Program: maturity is scored at the team level — not the individual level — by design. See this module's **Materials and Links** for the framework link.
 
 **Team gains require:**
 
-- Shared artifacts (prompt libraries, skills, context files, agent configs)
+- Shared artefacts (prompt libraries, skills, context files, agent configs)
 - At least one designated Champion with a mandate
 - Defined metrics tracked at the sprint level
 - Review processes that make AI output a team responsibility, not an individual one
 
-**The key transition from individual to team:** The moment a prompt moves from someone's personal notes into the team repository — that is the transition. The moment an AI-generated artifact is reviewed by a second person before being committed — that is the transition. Small process changes, large impact on durability.
+**The key transition from individual to team:** The moment a prompt moves from someone's personal notes into the team repository — that is the transition. The moment an AI-generated artefact is reviewed by a second person before being committed — that is the transition. Small process changes, large impact on durability.
 
 **Team-level gains target end-to-end flows, not isolated subtasks.** An L2 team does not stop at "we share prompts for code review." It looks at the path from a Jira ticket to a merged PR — discovery, requirements clarification, implementation, review, testing, release notes — and asks where AI can connect the steps. The unit of optimization shifts from "this one task is faster" to "this whole flow has fewer handoffs and fewer hours lost between roles." If your team's biggest AI wins are still trapped inside individual stages, you are at the lower end of L2 — not yet ready for L3.
 
@@ -75,7 +75,7 @@ The classic failure mode: a team reports "AI is working great" based on individu
 
 **Why they compound:** Organizational gains are self-reinforcing. A prompt template built on one project becomes the starting point for the next. A Champion trained on one engagement trains Champions on three more. A metrics framework built for one client becomes the standard across the business unit.
 
-**End-to-end flows are the core unit at the org level.** L3 is not "we have many shared prompts across many teams" — it is "several teams have automated full delivery flows end-to-end, and those flows are reused across projects." A Discovery → Requirements → Build → Quality → Release pipeline that one team has wired up with AI becomes a starting template for the next team — including the artifacts, the agents, the evaluators, and the budgets. This is exactly what an AI Factory produces, and what *multiple* AI Factories running in parallel and cross-feeding produce at scale. If the org cannot point to at least one E2E flow that travels between teams, it is still at team-L2, not org-L3 — regardless of how many licenses are deployed.
+**End-to-end flows are the core unit at the org level.** L3 is not "we have many shared prompts across many teams" — it is "several teams have automated full delivery flows end-to-end, and those flows are reused across projects." A Discovery → Requirements → Build → Quality → Release pipeline that one team has wired up with AI becomes a starting template for the next team — including the artefacts, the agents, the evaluators, and the budgets. This is exactly what an AI Factory produces, and what *multiple* AI Factories running in parallel and cross-feeding produce at scale. If the org cannot point to at least one E2E flow that travels between teams, it is still at team-L2, not org-L3 — regardless of how many licenses are deployed.
 
 **Why they are hard:** Organizational gains require governance: someone owns the prompt and skill library, someone reviews the metrics, someone decides which agent configurations and E2E flows get promoted from team to portfolio level. Without governance, organizational gains decay back into individual gains within one or two team rotations.
 

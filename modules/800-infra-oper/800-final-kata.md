@@ -4,7 +4,7 @@ series_id: 8.W
 module_id: 800
 title: Final Kata — Author a project-grounded Ops role-agent
 created: 2026-05-27
-last_reviewed: 2026-06-11
+last_reviewed: 2026-06-15
 status: review
 persona: all-learners
 reference_case: learner-project
@@ -25,7 +25,7 @@ katas: [8.W.F.1]
 >
 > **Who it's for.** Everyone who finished the path, including people who have never written one of these. If you can copy text and edit a few lines, you can do this. Budget about **60 minutes** — roughly 25 to write the file and 35 to prove it works.
 >
-> **Works with any AI tool.** We use Claude as the main example, but the same file works in Cursor, OpenAI Codex, GitHub Copilot, and even a plain AI chat. You write the content **once** — only the filename and where you save it change. The cross-tool table in Section 2 shows exactly where.
+> **Works with any AI tool.** This kata uses Claude as the main example, but the same file works in Cursor, OpenAI Codex, GitHub Copilot, and even a plain AI chat. You write the content **once** — only the filename and where you save it change. The cross-tool table in Section 2 shows exactly where.
 
 **Fastest path (the whole thing in one breath):** copy the template (Part 1) → fill the seven fields (Steps 1–5) → in a fresh chat, check it gets picked for the right task (Step 6) → run it once on a real input (Step 7) → paste the run-log (Step 9). Everything below explains each step in plain language.
 
@@ -40,9 +40,9 @@ katas: [8.W.F.1]
 - a **pod diagnosis** — three ranked hypotheses for why something is failing, each with a confidence label and a read-only next command to confirm it (no fix is applied; the agent only reads the cluster),
 - a **gate report** — an audit of an infrastructure-as-code change (the IaC PR) against the policy checks before anyone approves it,
 - an **AI cost estimate** — what a proposed change costs per month, checked against a stated ceiling, and
-- an **agent-bounds spec** — the [bounded runtime](../000-glossary.md#bounded-runtime) limits (retry caps, cooldowns, a per-run cost cap, the [kill-switch](../000-glossary.md#kill-switch)) that say what a runtime is allowed to do.
+- an **agent-bounds spec** — the **bounded runtime** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#bounded-runtime`) limits (retry caps, cooldowns, a per-run cost cap, the **kill-switch**, course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#kill-switch`) that say what a runtime is allowed to do.
 
-The file **drafts** every recommendation and **hands the big judgment calls back to a human** — every live write (`kubectl apply`, `terraform apply`), every rollback, every [SLO](../000-glossary.md#bounded-runtime) change, every page to on-call. It never decides those itself, and it never executes a write. Packaged as a [Skill](../000-glossary.md#agent-skill), it is read-only by construction.
+The file **drafts** every recommendation and **hands the big judgment calls back to a human** — every live write (`kubectl apply`, `terraform apply`), every rollback, every SLO change, every page to on-call. It never decides those itself, and it never executes a write. Packaged as a **Skill** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#agent-skill`), it is read-only by construction.
 
 ---
 
@@ -51,8 +51,8 @@ The file **drafts** every recommendation and **hands the big judgment calls back
 Pull everything from **one** subject — the same one you carried through the kata series. Pick one and stay on it:
 
 - **Your own project** (best) — the service your team runs.
-- **[Case A — Meridian Retail Group](../001-reference-cases.md)** — MRG is the worked example used throughout this kata, so you can copy it line by line.
-- **[Case B — Kepler Insurance](../001-reference-cases.md)** — the Azure migration portfolio (e.g. the Claims API or a Policy Admin service). Read "MRG" / "`cart-api`" in the steps below as your chosen migrating app.
+- **Reference Cases** — Case A (Learn portal or curriculum repo: `./modules/001-reference-cases.md`) — Meridian Retail Group — MRG is the worked example used throughout this kata, so you can copy it line by line.
+- **Reference Cases** — Case B — Kepler Insurance — the Azure migration portfolio (e.g. the Claims API or a Policy Admin service). Read "MRG" / "`cart-api`" in the steps below as your chosen migrating app.
 
 Then gather, for the subject you picked:
 
@@ -480,10 +480,10 @@ When you bring this Final Kata into Module 1111, adapt it into `../1111-assembly
 - **Role:** Infra/Ops
 - **Reads:** `runs/<feature-slug>/400-architecture.md`, `runs/<feature-slug>/500-implementation.md`, `runs/<feature-slug>/700-data-design.md`
 - **Writes:** `runs/<feature-slug>/800-infra.md`
-- **Station mode:** one pass, no background teams, no recursive calls, no live writes.
+- **Subagent mode:** one pass, no background teams, no recursive calls, no live writes.
 - **Human gates:** live infrastructure writes, gateway policy changes, cost-cap raises, rollbacks, SLO redefinitions, and pages to on-call.
 - **Fallback-gap instruction:** this Final Kata may be incident, IaC, cost, or bounds scoped. If it cannot produce feature infrastructure and release-readiness guidance, record the gap and use `fallback-specs/800-infrastructure.md` or `own+overlay`.
-- **Adapter:** follow [`SUBAGENT_ADAPTER.md`](../1111-assembly-line/factory-template/SUBAGENT_ADAPTER.md) and mark the source as `own`, `own+overlay`, or `fallback-after-gap`.
+- **Adapter:** follow the subagent adapter (**1111-ASSEMBLY-LINE**, curriculum repo: `./modules/1111-assembly-line/factory-template/SUBAGENT_ADAPTER.md`) and mark the source as `own`, `own+overlay`, or `fallback-after-gap`.
 
 **Links.**
 - [Anthropic — Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)

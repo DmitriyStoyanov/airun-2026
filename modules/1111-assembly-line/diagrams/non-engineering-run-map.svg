@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 190" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="900" height="190" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="non-engineering-run-map--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+  <text x="450" y="26" font-size="14" font-weight="600" fill="#333" text-anchor="middle">Non-engineering factory run map</text>
+
+  <rect x="30" y="62" width="140" height="70" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="100" y="88" font-size="13" font-weight="600" fill="#1d5f8a" text-anchor="middle">Choose</text>
+  <text x="100" y="108" font-size="10" fill="#333" text-anchor="middle">mode and profile</text>
+
+  <rect x="205" y="62" width="140" height="70" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="275" y="88" font-size="13" font-weight="600" fill="#1d5f8a" text-anchor="middle">Fill</text>
+  <text x="275" y="108" font-size="10" fill="#333" text-anchor="middle">feature and artefacts</text>
+
+  <rect x="380" y="62" width="140" height="70" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="450" y="88" font-size="13" font-weight="600" fill="#1d5f8a" text-anchor="middle">Run</text>
+  <text x="450" y="108" font-size="10" fill="#333" text-anchor="middle">ten role stations</text>
+
+  <rect x="555" y="62" width="140" height="70" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="625" y="88" font-size="13" font-weight="600" fill="#1d5f8a" text-anchor="middle">Read</text>
+  <text x="625" y="108" font-size="10" fill="#333" text-anchor="middle">seams and decisions</text>
+
+  <rect x="730" y="62" width="140" height="70" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="800" y="88" font-size="13" font-weight="600" fill="#1d5f8a" text-anchor="middle">Recommend</text>
+  <text x="800" y="108" font-size="10" fill="#333" text-anchor="middle">Factory Readout</text>
+
+  <line x1="170" y1="97" x2="205" y2="97" stroke="#999" stroke-width="1.5" marker-end="url(#non-engineering-run-map--arrow)"/>
+  <line x1="345" y1="97" x2="380" y2="97" stroke="#999" stroke-width="1.5" marker-end="url(#non-engineering-run-map--arrow)"/>
+  <line x1="520" y1="97" x2="555" y2="97" stroke="#999" stroke-width="1.5" marker-end="url(#non-engineering-run-map--arrow)"/>
+  <line x1="695" y1="97" x2="730" y2="97" stroke="#999" stroke-width="1.5" marker-end="url(#non-engineering-run-map--arrow)"/>
+
+  <text x="450" y="164" font-size="11" fill="#888" text-anchor="middle">One small, honest pass: choose the boundary, fill the inputs, run the line, read the seams, recommend with evidence.</text>
+</svg>

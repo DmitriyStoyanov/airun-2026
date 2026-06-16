@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="280" fill="#fafafa" rx="8"/>
+
+  <text x="360" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Useful test data has three properties</text>
+
+  <!-- Realistic -->
+  <rect x="30" y="52" width="210" height="150" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <rect x="30" y="52" width="210" height="28" fill="#1d5f8a" rx="4"/>
+  <text x="135" y="71" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">Realistic</text>
+  <text x="44" y="106" font-size="10" fill="#444">Matches the shape and</text>
+  <text x="44" y="122" font-size="10" fill="#444">distribution of</text>
+  <text x="44" y="138" font-size="10" fill="#444">production data — not</text>
+  <text x="44" y="154" font-size="10" fill="#444">made-up shapes nobody</text>
+  <text x="44" y="170" font-size="10" fill="#444">hits.</text>
+
+  <!-- Varied -->
+  <rect x="255" y="52" width="210" height="150" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <rect x="255" y="52" width="210" height="28" fill="#1d5f8a" rx="4"/>
+  <text x="360" y="71" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">Varied</text>
+  <text x="269" y="106" font-size="10" fill="#444">Three to four field</text>
+  <text x="269" y="122" font-size="10" fill="#444">combinations a real</text>
+  <text x="269" y="138" font-size="10" fill="#444">user might produce —</text>
+  <text x="269" y="154" font-size="10" fill="#444">not one record cloned</text>
+  <text x="269" y="170" font-size="10" fill="#444">ten times.</text>
+
+  <!-- PII-safe -->
+  <rect x="480" y="52" width="210" height="150" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <rect x="480" y="52" width="210" height="28" fill="#1d5f8a" rx="4"/>
+  <text x="585" y="71" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">PII-safe</text>
+  <text x="494" y="106" font-size="10" fill="#444">Names, emails, phones,</text>
+  <text x="494" y="122" font-size="10" fill="#444">addresses obfuscated —</text>
+  <text x="494" y="138" font-size="10" fill="#444">the test data doesn't</text>
+  <text x="494" y="154" font-size="10" fill="#444">become the next</text>
+  <text x="494" y="170" font-size="10" fill="#444">breach.</text>
+
+  <!-- failure mode footer -->
+  <rect x="30" y="216" width="660" height="44" fill="#fde8e8" stroke="#c94a4a" rx="4"/>
+  <text x="360" y="235" text-anchor="middle" font-size="10.5" fill="#8a1d1d">Failure mode: realistic on one axis, identical on every other — same items, same city, same card.</text>
+  <text x="360" y="251" text-anchor="middle" font-size="10.5" fill="#8a1d1d">Vary locale, persona, and order shape at once — not only the ID.</text>
+</svg>

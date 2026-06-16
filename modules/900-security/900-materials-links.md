@@ -1,4 +1,4 @@
-# Materials and Links — Module 900 Security
+## 2 — Materials and Links
 
 *Catalog of references, templates, and reference cases used across the module (the Wide generic menu and the Deep AI archetypes). Inline `📎` callouts in the theory and katas point here; full annotations live in this file.*
 
@@ -20,10 +20,10 @@
 | I-1 | EPAM SDLC Maturity Framework (part of AI/Run™) | [link](https://leap.epam.com/sp/ai-maturity-program/framework) | Block 1, Block 3, Block 6, K 9.W.2 / W.3, Final Kata | 📌 Required (⏱ ~5 min) |
 | I-2 | EPAM DIAL (multi-model LLM gateway) | [link](https://chat.lab.epam.com/) | Block 6, Block 2, Block 5, K 9.W.4, Final Kata | 📌 Required (access) |
 | I-3 | EPAM AI/Run™ — SDLC Factory bundle (*CodeMie — AI Native Delivery*, owner: CodeMie) | [link](https://leap.epam.com/ai-assets-marketplace/sdlc-factory) | Block 6, K 9.W.1, K 9.W.5, Final Kata | 📌 Required (access) |
-| I-4 | EPAM Codemie CLI (`codemie-claude`) — runs Claude Code, including its built-in `/security-review` | [link](https://github.com/codemie-ai/codemie-code) | K 9.W.5 path #4, Final Kata | 📌 Required for path #4 (⏱ ~5 min to install) |
-| I-5 | EPAM Codemie web UI | [link](https://codemie.lab.epam.com/) | Final Kata (deployment platform) | 🔎 Go deeper |
+| I-4 | EPAM CodeMie CLI (`codemie-claude`) — runs Claude Code, including its built-in `/security-review` | [link](https://github.com/codemie-ai/codemie-code) | K 9.W.5 path #4, Final Kata | 📌 Required for path #4 (⏱ ~5 min to install) |
+| I-5 | EPAM CodeMie web UI | [link](https://codemie.lab.epam.com/) | Final Kata (deployment platform) | 🔎 Go deeper |
 | I-7 | EPAM MCP Hub (MCP gateway) — *intranet only: EPAM network / GP VPN* | [link](https://mcp.lab.epam.com/) | Block 2 (trust boundaries around MCP tools), reference systems | 🔎 Go deeper |
-| I-8 | EPAM Elitea (AI agent platform) | [link](https://next.elitea.ai/) | Final Kata (deployment platform, agent host) | 🔎 Go deeper |
+| I-8 | EPAM ELITEA (AI agent platform) | [link](https://next.elitea.ai/) | Final Kata (deployment platform, agent host) | 🔎 Go deeper |
 | I-9 | EPAM videoportal — *From Architecture to Attack Surface: AI-Driven Threat Modeling, STRIDE at the speed of AI* | [link](https://videoportal.epam.com/video/L7xklneJ) | Block 2 | 🔎 Go deeper (⏱ 33 min) |
 | I-10 | EPAM videoportal — *Using GenAI for Threat Modeling: A Practical Exercise — Lessons Learnt* | [link](https://videoportal.epam.com/video/V7gZDxpJ) | Block 2 | 🔎 Go deeper (⏱ 51 min) |
 | I-11 | EPAM videoportal — *AI-Powered Applications Development Course 7: AI Guardrails* | [link](https://videoportal.epam.com/video/V7rEAW6J) | Block 5 | 🔎 Go deeper (⏱ 47:45) |
@@ -47,7 +47,7 @@
 | E-2 | NIST AI 600-1 — Generative AI Profile (July 2024) | [link](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf) | Block 6 — GV-1.3-007, GV-1.7-001, GV-1.5-002, MG-2.4-003 | 📌 Required (⏱ ~20 min) |
 | E-3 | NIST SP 800-61 Rev. 3 — *Incident Response Recommendations* (April 2025) | [link](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf) | Block 7 — CSF 2.0 IR profile | 🔎 Go deeper |
 | E-4 | ISO/IEC 42001:2023 — AI Management System | [link](https://www.iso.org/standard/81230.html) | Block 6 — certifiable; 38 controls / 9 domains | 🔎 Go deeper |
-| E-5 | EU Regulation 2024/1689 (AI Act) | [link](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) | Block 6 — Annex III high-risk obligations from 2 Aug 2026 (Annex I high-risk: 2 Aug 2027) | 📌 Required (⏱ ~15 min, Articles 5, 6, 50) |
+| E-5 | EU Regulation 2024/1689 (AI Act) | [link](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) | Block 6 — Annex III high-risk obligations from 2 Dec 2027 (Annex I embedded: 2 Aug 2028; deferred from 2 Aug 2026 by the 2026 Digital Omnibus) | 📌 Required (⏱ ~15 min, Articles 5, 6, 50) |
 | E-6 | OWASP AI Exchange | [link](https://owaspai.org/) | Block 2 — 300-page companion to LLM Top 10 | 🔎 Go deeper |
 | E-7 | OpenTelemetry GenAI Semantic Conventions | [link](https://opentelemetry.io/docs/specs/semconv/gen-ai/) | Block 7 — audit-log schema for AI systems | 🔎 Go deeper |
 | E-8 | MITRE ATLAS | [link](https://atlas.mitre.org/) | Block 2 — adversarial taxonomy for AI red teams | 🔎 Go deeper |
@@ -103,13 +103,13 @@ The Wide kata series (K 9.W.1 → K 9.W.5) runs on **any solution** — a real p
 | W-3 | **Data / ETL pipeline** | A batch pipeline that ingests files, transforms records, and writes to a warehouse. | source ↔ ingest; transform ↔ warehouse; pipeline ↔ external feed |
 | W-4 | **Mobile-app backend** | A mobile client talking to an auth service and a backend-for-frontend over a public API. | device ↔ API; API ↔ auth service; service ↔ data store |
 
-> 📌 [Meridian Retail Group](../001-reference-cases.md#case-a--omnichannel-commerce-platform-for-a-global-retailer) maps to W-1 — the checkout and order-processing service. [Kepler Insurance](../001-reference-cases.md#case-b--cloud-to-cloud-migration-of-50-legacy-applications) maps to W-2/W-4 — the claims-intake web service. Use a reference case if you don't have a real project to model.
+> 📌 Meridian Retail Group — **Reference Cases** — Case A (Learn portal or curriculum repo: `./modules/001-reference-cases.md#case-a--omnichannel-commerce-platform-for-a-global-retailer`) maps to W-1 — the checkout and order-processing service. Kepler Insurance — **Reference Cases** — Case B (Learn portal or curriculum repo: `./modules/001-reference-cases.md#case-b--cloud-to-cloud-migration-of-50-legacy-applications`) maps to W-2/W-4 — the claims-intake web service. Use a reference case if you don't have a real project to model.
 
 ---
 
 ## AI solution archetypes (Deep path)
 
-These five AI systems are the subjects the **Deep** track threat-models (the Deep reference pack S1/S2/S3 draws on three of them; the StarAssist v2 running case in `900-deep-katas.md` is the default). They are **not** the Wide subject — the Wide series uses the generic menu above. The full archetype descriptions live here.
+These five AI systems are the subjects the **Deep** track threat-models (the Deep reference pack S1/S2/S3 draws on three of them; the StarAssist v2 running case in the Deep katas (**900-SECURITY:Deep:Katas**, curriculum repo: `./modules/900-security/900-deep-katas.md`) is the default). They are **not** the Wide subject — the Wide series uses the generic menu above. The full archetype descriptions live here.
 
 > ⚠️ **No subscriptions required.** You threat-model these systems on paper or in Mermaid — you do not deploy them. The architectural specifics (Azure OpenAI, AWS Bedrock, Anthropic Claude, specific MCP tools) exist only so your DFD and STRIDE pass land on realistic trust boundaries. **No cloud provider account, AI provider subscription, or paid platform is required to complete any kata.** Free / OSS / free-tier alternatives for hands-on work are listed in K 9.W.5 path #1.
 
@@ -220,7 +220,7 @@ This module's Wide path produces these artifacts:
 
 | # | Artifact | Origin | Consumed by |
 |---|----------|--------|-------------|
-| 1 | `00-dfd.mmd` + `00-assets.md` | K 9.W.1 | K 9.W.2 |
+| 1 | `00-assets.md` | K 9.W.1 | K 9.W.2 |
 | 2 | `01-threats.md` | K 9.W.2 | K 9.W.3 |
 | 3 | `02-risks.xlsx` | K 9.W.3 | K 9.W.4 |
 | 4 | `03-mitigation.md` | K 9.W.4 | K 9.W.5 |
@@ -271,7 +271,7 @@ These categories are out of scope for the Wide path but expected on an L3-mature
 
 ## Deep path — sources and tools (Security specialists)
 
-*The Deep path (Chapters 1–6, Katas K 9.D.1 → K 9.D.6) draws on a strict tool whitelist and the three-system Deep reference pack. Currency baselines as of 28 May 2026: MITRE ATLAS v5.6.0, OWASP LLM Top 10 2025, OWASP Top 10 for Agentic Applications 2026, CycloneDX 1.7, SPDX 3.0.1, OpenSSF SLSA v1.2, Claude Opus 4.7 (default) / 4.6 (valid).* `🔒` marks internal-auth-required EPAM resources; the public lesson plan is coherent without following any `🔒` link.
+*The Deep path (Katas K 9.D.1 → K 9.D.7) draws on a strict tool whitelist and the three-system Deep reference pack. Currency baselines as of 28 May 2026: MITRE ATLAS v5.6.0, OWASP LLM Top 10 2025, OWASP Top 10 for Agentic Applications 2026, CycloneDX 1.7, SPDX 3.0.1, OpenSSF SLSA v1.2, Claude Opus 4.7 (default) / 4.6 (valid).* `🔒` marks internal-auth-required EPAM resources; the public lesson plan is coherent without following any `🔒` link.
 
 ### Deep reference pack
 
@@ -282,27 +282,29 @@ These categories are out of scope for the Wide path but expected on an L3-mature
 | D-RP3 | Document Triage Multi-Agent | `deep-reference-pack/S3-document-triage.md` | Agentic |
 | D-RP0 | Menu + V1–V15 coverage matrix | `deep-reference-pack/README.md` | — |
 
-### Sources by Deep chapter (R5 §D.1)
+### Sources by Deep kata (R5 §D.1)
 
-| Chapter | Pre-read 📌 (public) | Go-deeper 🔎 | Internal 🔒 |
+| Kata | Pre-read 📌 (public) | Go-deeper 🔎 | Internal 🔒 |
 |---|---|---|---|
-| Ch 1 Data Classification | OWASP LLM Top 10 2025 · OWASP Agentic 2026 · MITRE ATLAS (atlas.mitre.org) | `github.com/epam/ai-dial` · `solutionshub.epam.com/solution/ai-dial` | leap.epam.com (AI Maturity) · kb.epam.com |
-| Ch 2 Usage Policy | EU AI Act Art 5/50/53 (eur-lex) · NIST AI 600-1 · ISO/IEC 42001:2023 | `github.com/epam/ai-dial-core` | leap.epam.com (governance) |
-| Ch 3 Technical Controls | NeMo Guardrails · Presidio · Llama-Prompt-Guard-2-86M | `github.com/epam/ai-dial-interceptors-sdk` (`spacy-anonymizer`) | kb.epam.com (policy templates) |
-| Ch 4 IP & Licensing | Syft · Grype · OSV-Scanner · cosign · SLSA v1.2 · CycloneDX 1.7 | `github.com/epam-gen-ai-run/codemie-tools` · `github.com/epam/EPAM-AI-RUN-Marketplace` | kb.epam.com (SBOM standard) |
-| Ch 5 Audit Trail | Grafana Loki · Fluent Bit · Wazuh · OpenSearch | `github.com/epam/ai-dial-analytics-realtime` | kb.epam.com (SOC playbooks) |
-| Ch 6 Red-Team | OWASP Agentic 2026 · NIST AI 600-1 · MITRE ATLAS Navigator | `github.com/epam/ai-dial-helm` · `github.com/epam/ai-dial-ci` | leap.epam.com (governance module) · videoportal.epam.com |
+| K 9.D.1 Decompose | OWASP LLM Top 10 2025 · OWASP Agentic 2026 | Microsoft *Threat Modeling AI/ML Systems* | leap.epam.com (AI Maturity) · kb.epam.com |
+| K 9.D.2 DFD + STRIDE | Shostack *Threat Modeling* · MITRE ATLAS (atlas.mitre.org) · STRIDE GPT | EPAM videoportal (threat modeling) · OWASP Threat Modeling Cheat Sheet | leap.epam.com (governance) |
+| K 9.D.3 Score + mitigate | OWASP Risk Rating Methodology · NIST AI 600-1 | Archestra Security Concepts · NIST SP 800-53 r5 | kb.epam.com (policy templates) |
+| K 9.D.4 Eval + attack | Garak · Promptfoo · PyRIT · arXiv:2504.11168 | claude-code-security-review · Llama-Prompt-Guard-2 / Protect AI v2 | github.com/epam/ai-dial-* |
+| K 9.D.5 Evaluator + guardrail | NeMo Guardrails · Guardrails AI · LLM Cybersecurity & Governance Checklist | LangSmith · Promptfoo presets | kb.epam.com (policy templates) |
+| K 9.D.6 Charter | EU AI Act Art 5/6/50 · NIST AI 600-1 · ISO/IEC 42001:2023 | NTIA SBOM minimum elements · Singapore IMDA Agentic framework | leap.epam.com (governance) |
+| K 9.D.7 Agentic vuln | OWASP Agentic 2026 · MITRE ATLAS Navigator | Snyk agent-scan · modelscan · CAI framework · Sigstore cosign | github.com/epam/ai-dial-ci · videoportal.epam.com |
 
 ### Tools by Deep kata (R5 §D.2)
 
 | Kata | Whitelist tools | Awareness / flag |
 |---|---|---|
-| K 9.D.1 Data classification | Claude / DIAL · Markdown | — |
-| K 9.D.2 Usage policy | Claude / DIAL · EU AI Act Art 5 text | — |
-| K 9.D.3 Technical controls | NeMo Guardrails 0.20.0 · Llama-Prompt-Guard-2-86M · Presidio · pgvector 0.8.2 (Weaviate alt) | Pinecone (awareness) |
-| K 9.D.4 IP & licensing | ScanCode 32.5.0 · cdxgen 12.x · Syft 1.44.0 · Grype 0.112.0 · OSV-Scanner v2.3.5 · cosign 3.0.6 | FOSSA / Snyk paid / Sonatype / Black Duck (awareness) |
-| K 9.D.5 Audit trail | Presidio · Fluent Bit 3.x · Wazuh 4.x · OpenSearch / Loki · S3 Object Lock | Splunk / Datadog (awareness) |
-| K 9.D.6 Red-team | garak v0.14.0 (pinned-stable; 0.15.x pre-release per R5 §B.2.10) · PyRIT 0.13.0 · MITRE ATLAS Navigator · modelscan | promptfoo (flag: OpenAI acquisition 9 Mar 2026) · HarmBench (maintenance) |
+| K 9.D.1 Decompose the use case | Claude / DIAL · Markdown | — |
+| K 9.D.2 Model the data flow + STRIDE | Claude / DIAL · Mermaid Live Editor | Wide-path Mermaid starters |
+| K 9.D.3 Score and mitigate | Claude / DIAL · Markdown / spreadsheet | — |
+| K 9.D.4 Define eval criteria + run the attack | CodeMie Claude (`codemie-claude`) · public `claude` CLI · DIAL · Garak / Promptfoo / PyRIT | red-team agent for variant generation |
+| K 9.D.5 Build the evaluator + guardrail pack | CodeMie Claude (`codemie-claude`) · DIAL · LangSmith / Promptfoo | CI-wiring harness |
+| K 9.D.6 Write the governance charter | Claude / DIAL · Markdown · EPAM AI/Run™ charter template | — |
+| K 9.D.7 Run an agentic vulnerability analysis | coding agent w/ repo access (Claude Code via `codemie-claude`) · DIAL + scripted scan in a sandboxed CI runner | `deep-reference-pack/` sample repos |
 
 > ⚠️ **Archived / superseded — do not cite as required:** Rebuff (archived 16 May 2025; use NeMo Guardrails + Llama-Prompt-Guard-2), Prompt-Guard-86M v1 (use Llama-Prompt-Guard-2-86M), bleach (deprecated Jan 2023, still patched — cite with status flag).
 
@@ -310,12 +312,12 @@ These categories are out of scope for the Wide path but expected on an L3-mature
 
 | # | Artefact | Origin | Consumed by |
 |---|----------|--------|-------------|
-| D-1 | `00-data-classes.md` | K 9.D.1 | K 9.D.2 · K 9.D.4 · K 9.D.5 |
-| D-2 | `01-usage-policy.md` | K 9.D.2 | K 9.D.3 · K 9.D.5 · K 9.D.6 |
-| D-3 | `02-controls.md` + `02-controls-impl/` | K 9.D.3 | K 9.D.5 · K 9.D.6 |
-| D-4 | `03-ip-license.md` + `aibom.cdx.json` | K 9.D.4 | K 9.D.5 · Delivery & Project Management / Legal |
-| D-5 | `04-audit.md` | K 9.D.5 | K 9.D.6 · Infrastructure & Operations (SOC) |
-| D-6 | `05-red-team.md` | K 9.D.6 | Final Kata K 9.3 · Engineering |
-| D-7 | Governance pack (all six) | Deep series | **Delivery & Project Management** (AI-readiness gate) · **Assembly Line** (Security subagent) |
+| D-1 | `00-decomposition.md` | K 9.D.1 | K 9.D.2 |
+| D-2 | `01-dfd.mmd` + `02-stride.md` | K 9.D.2 | K 9.D.3 · K 9.D.7 |
+| D-3 | `03-risks.md` | K 9.D.3 | K 9.D.4 · K 9.D.6 · K 9.D.7 |
+| D-4 | `04-eval-criteria.md` + `05-attack-log.md` | K 9.D.4 | K 9.D.5 |
+| D-5 | `06-evaluator/` + `07-guardrail-pack.md` | K 9.D.5 | K 9.D.6 |
+| D-6 | `08-charter.md` | K 9.D.6 | K 9.D.7 · **Delivery & Project Management** (AI-readiness gate) · **Assembly Line** (Security subagent) |
+| D-7 | `09-agentic-vuln-report.md` | K 9.D.7 | Final Kata K 9.3 (specialist depth-add) |
 
 Full carry-forward edges, including the Deep-is-self-contained rationale, live in 900-index.md §4 Carry-Forward.

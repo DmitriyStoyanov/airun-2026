@@ -35,7 +35,7 @@ Tools the katas exercise. EPAM teams confirm allow-list status against the inter
 
 Read these directly — they are the canonical sources behind the patterns this module teaches:
 
-- [NN/G — Promptframes](https://www.nngroup.com/articles/promptframes/) — NN/G's term for a *wireframe with per-element prompts attached*: the Day 1 / Day 2 technique for directing generation per UI block. Name-collision warning — this is **not** the same as this module's [Promptframe](../000-glossary.md#promptframe), which is a structured prompt (Role / Context / Style / Scope / Constraints). NN/G's is a wireframe annotation; the course's is a reusable prompt artifact. Reach for NN/G's technique when directing per-block UI generation; reach for the course Promptframe for any prompt you commit to the team library.
+- [NN/G — Promptframes](https://www.nngroup.com/articles/promptframes/) — NN/G's term for a *wireframe with per-element prompts attached*: the Day 1 / Day 2 technique for directing generation per UI block. Name-collision warning — this is **not** the same as this module's **Promptframe** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#promptframe`), which is a structured prompt (Role / Context / Style / Scope / Constraints). NN/G's is a wireframe annotation; the course's is a reusable prompt artifact. Reach for NN/G's technique when directing per-block UI generation; reach for the course Promptframe for any prompt you commit to the team library.
 - [NN/G — Synthetic Users](https://www.nngroup.com/articles/synthetic-users/) — the canonical framing for synthetic-persona use and its limits.
 - [NN/G — 10 Usability Heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/) — the baseline set you load into an AI-assisted heuristic review.
 - [Microsoft HAX Toolkit](https://www.microsoft.com/en-us/haxtoolkit/) — Microsoft Research's Human-AI Interaction guidelines (the 18 Amershi et al. guidelines) + design library; pair these with Nielsen's 10 when evaluating an AI feature.
@@ -54,7 +54,7 @@ Reuse these EPAM artefacts (in the Design Outcome Templates and Design Playbooks
 
 ### Reference Cases and task menu
 
-Use a real AI feature from your current project first — it's the highest-signal practice. Otherwise run the whole module on **[Case A — Meridian](../001-reference-cases.md)** (omnichannel commerce; design-rich, customer-facing, multi-region), which also keeps your carry-forward chain intact with Product Management & BA (the spec package) and Engineering (which expects your prototype). **Case B** (Kepler migration) works but is internal/compliance-heavy and thinner on journeys; **Case C** is Data-module only. **Pick one feature and stay on it across all eight Wide katas + the Deep series.**
+Use a real AI feature from your current project first — it's the highest-signal practice. Otherwise run the whole module on **Reference Cases** — Case A (Learn portal or curriculum repo: `./modules/001-reference-cases.md`) (omnichannel commerce; design-rich, customer-facing, multi-region), which also keeps your carry-forward chain intact with Product Management & BA (the spec package) and Engineering (which expects your prototype). **Case B** (Kepler migration) works but is internal/compliance-heavy and thinner on journeys; **Case C** is Data-module only. **Pick one feature and stay on it across all eight Wide katas + the Deep series.**
 
 **Case A — Meridian design task menu** (pick one feature; the series anchor is the first):
 

@@ -31,7 +31,7 @@
 
 ### Internal Knowledge (EPAM-specific)
 
-- **CodeMie Claude** (`codemie-claude`) — the EPAM-provisioned build of Claude Code; request access via support.epam.com. Reads the same rule files and slash commands as the public `claude` CLI.
+- **CodeMie Claude** (`codemie-claude`) — the EPAM-provisioned build of Claude Code; request access via [support.epam.com](https://support.epam.com). Reads the same rule files and slash commands as the public `claude` CLI.
 - EPAM AI-tool allow-list (data-class matrix) — *"what can I paste where"* before any non-public material enters a tool.
 - The Engineering Development Registry taxonomy — the ten Deep Theory sub-sections map to it (5.1–5.10).
 - The Architecture Context Pack from the Architecture module — optional upstream input for the context bundle (K 5.D.1) and the spec NFR budget (K 5.D.4).
@@ -43,7 +43,7 @@ Pick depth, not breadth. Read at least one per cluster relevant to your work.
 **Context, rule files, and Skills**
 - [AGENTS.md specification](https://agents.md/) — tool-agnostic rule-file format.
 - [Anthropic — Equipping agents with Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills).
-- [Anthropic — Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents).
+- [Anthropic — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents).
 - [Claude Code — memory and CLAUDE.md](https://code.claude.com/docs/en/memory).
 - [Claude Code — best practices](https://code.claude.com/docs/en/best-practices) — official guide: explore-plan-implement-commit workflow, CLAUDE.md authoring, parallel sessions, headless use, and common failure patterns.
 - [EvoMap — Agent superpowers: behavior constraints that work](https://evomap.ai/blog/agent-superpowers-behavior-constraints-work) — comparative view of constraint mechanisms (CLAUDE.md, `.mdc` rules, AGENTS.md) across Claude Code, Cursor, and Codex; covers constraint drift and session-amnesia failure modes.
@@ -52,14 +52,14 @@ Pick depth, not breadth. Read at least one per cluster relevant to your work.
 **Spec-driven development**
 - [GitHub Spec-Kit](https://github.com/github/spec-kit).
 - [OpenSpec](https://github.com/Fission-AI/OpenSpec) — `openspec` CLI with `/opsx:` brownfield delta commands.
-- [BMad Method](https://github.com/bmad-code-org/bmad-method) — open-source multi-agent agile framework with 12+ agent personas (analyst, architect, developer, QA) and 34+ structured workflows covering the full delivery lifecycle; includes Party Mode for single-session multi-agent simulation.
+- [BMad Method](https://github.com/bmad-code-org/BMAD-METHOD) — open-source multi-agent agile framework with 12+ agent personas (analyst, architect, developer, QA) and 34+ structured workflows covering the full delivery lifecycle; includes Party Mode for single-session multi-agent simulation.
 - [The 19-Agent Trap](https://paddo.dev/blog/the-19-agent-trap/) — counter-argument: large agent networks often mirror waterfall phase-gating and dilute output quality due to context overhead; useful calibration before adopting complex orchestration.
 - [SDD: From Code to Contract in the Age of AI Coding Assistants](https://arxiv.org/html/2602.00180v1) — academic paper introducing three SDD rigor levels (spec-first, spec-anchored, spec-as-source), with evidence of up to 50% error reduction when AI generates code from human-refined specifications.
 - [InfoQ — Spec Driven Development: When Architecture Becomes Executable](https://www.infoq.com/articles/spec-driven-development/) — frames SDD as drift detection: architecture as a self-policing control system that continuously enforces declared intent; practical governance model for AI-native teams.
 
 **Review, verification, and independence**
 - [Anthropic — Towards understanding sycophancy](https://www.anthropic.com/research/towards-understanding-sycophancy-in-language-models) — why independent verification matters.
-- [Anthropic — Building effective agents](https://www.anthropic.com/research/building-effective-agents) — supervised vs async framing.
+- [Anthropic — Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) — supervised vs async framing.
 - [Connectory — Why AI-generated code needs different review standards](https://www.connectory.ai/blog/ai-generated-code-review-standards/) — names AI-specific failure modes (delayed detonation 30–90 days out, self-validating tests, silent dependency drift) and provides differential quality gates designed for AI-generated code rather than adapted from traditional SAST.
 - [Secure Code Warrior — Prompt injection and the security risks of agentic coding tools](https://www.securecodewarrior.com/article/prompt-injection-and-the-security-risks-of-agentic-coding-tools) — demonstrates real prompt-injection attacks against Claude 3.7 via repository files and MCP servers (~1-in-8 succeed); concrete evidence for Lens 6 (security/tool-call surface) and the trusted-vs-untrusted-data boundary.
 
@@ -74,14 +74,13 @@ Pick depth, not breadth. Read at least one per cluster relevant to your work.
 
 ### Reference Cases and task menu
 
-Practice runs against real project material. **First choice is always your own current project / repo.** This module is `learner-project`-based: the Wide series builds a self-contained **log-summariser CLI sandbox** (synthetic logs only, AI-generated on your laptop); the Deep series runs on **one real repo from your own work** — or on the sandbox the Wide series produced if you have nothing else. If you would rather work a fixed external brief, Case A (Meridian Retail Group) or Case B (Kepler Insurance) from [`reference-cases.md`](../001-reference-cases.md) both work — pick one and stay on it across every kata. (Case C is the Data module only.)
+Practice runs against real project material. **First choice is always your own current project / repo.** This module is `learner-project`-based: the Wide series builds a self-contained **log-summariser CLI sandbox** (synthetic logs only, AI-generated on your laptop); the Deep series runs on **one real repo from your own work** — or on the sandbox the Wide series produced if you have nothing else. If you would rather work a fixed external brief, Case A (Meridian Retail Group) or Case B (Kepler Insurance) from the course **Reference Cases** (curriculum repo: `modules/001-reference-cases.md`) both work — pick one and stay on it across every kata. (Case C is the Data module only.)
 
 When a kata says *"use a real, recurring task,"* pick from this menu — tasks the Engineering role would actually own:
 
 - **Bootstrap the context bundle** for a repo: generate the hot rule file, verify one warm claim against the code, record three honest cold gaps. (K 5.D.1.)
 - **Convert a re-used prompt into a portable Skill** plus its repo-rule fragment, load-tested for zero repo-fact leakage. (K 5.D.2.)
 - **Ship one server-side CI required check** (test-file deletion guard, provenance-field check, secret scan, migration-changelog check, or lint/typecheck), verified against a failing and a passing diff. (K 5.D.3.)
-- **Spec a feature and drive the implementation from it**, then stress-test the spec with a fresh-session audit. (K 5.W.2, K 5.D.4.)
-- **Produce a brownfield delta** with honest ADDED / MODIFIED / REMOVED accounting and a risk note on the highest-risk preserved behaviour. (K 5.D.5.)
+- **Spec a feature and drive the implementation from it** (greenfield) or **produce a brownfield delta** with honest ADDED / MODIFIED / REMOVED accounting and a risk note on the highest-risk preserved behaviour, then stress-test the spec or delta with a fresh-session audit. (K 5.W.2, K 5.D.4, K 5.D.5.)
 - **Generate independent tests from the spec alone** in an isolated session, then run a seven-lens review and an adversarial pre-mortem on the diff. (K 5.D.8, K 5.D.9, K 5.D.10.)
 - **Assemble a PR provenance block** that links the spec, session log, tests, and review so a stranger can merge with confidence. (K 5.D.11.)

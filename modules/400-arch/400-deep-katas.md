@@ -4,7 +4,7 @@ series_id: 4.D
 module_id: 400
 title: Deep kata series — build the architecture-automation agents and design the AI-native architecture layer
 created: 2026-05-30
-last_reviewed: 2026-06-01
+last_reviewed: 2026-06-15
 status: review
 persona: role-specialist
 reference_case: A
@@ -21,7 +21,7 @@ katas: [4.D.1, 4.D.2, 4.D.3, 4.D.4, 4.D.5]
 
 The five Deep Katas shift the work from *using AI to do architecture* to *building AI automation that does architecture work*. Each kata produces a **tool-agnostic agent specification** — a markdown contract (purpose, inputs, outputs, tools, prompts, constraints, observability) that an architect could implement in Claude Skills, Cursor rules, a custom Agent SDK harness, or as an MCP server. The portable spec is the artefact; the reference implementation is left as practical-part work.
 
-You stay on the **[Meridian Retail Group](../001-reference-cases.md#case-a--omnichannel-commerce-platform-for-a-global-retailer)** project. Each kata consumes the Meridian Architecture Pack produced by the wide katas (`00-discovery-context.md` → `06-nfrs.md`) and produces an agent that operates on it.
+You stay on the **Reference Cases** — Case A (Learn portal or curriculum repo: `./modules/001-reference-cases.md#case-a-omnichannel-commerce-platform-for-a-global-retailer`) Meridian Retail Group project. Each kata consumes the Meridian Architecture Pack produced by the wide katas (`00-discovery-context.md` → `06-nfrs.md`) and produces an agent that operates on it.
 
 The agent contract format follows Deep Theory §4.6 (Handoff & Support) — agents are components with contracts, not anthropomorphised helpers. The kata is not done until the contract has been *tested* on a concrete Meridian scenario.
 
@@ -29,7 +29,7 @@ The agent contract format follows Deep Theory §4.6 (Handoff & Support) — agen
 *Persona:* role-specialist. A Solution, Software, Technical, or Enterprise architect building the role's automation.
 *Superpower moment:* You built four architecture-automation agents and an AI-native architecture pack — so impact analysis, governance conformance, handoff, and documentation run from one grounded context, and a real AI feature is designed end to end with fallbacks.
 *Reference case:* Case A — Meridian Retail Group. Use a real architecture problem from your current project if you have one; otherwise stay on Meridian so the agents compose.
-*Artefact folder:* `artefacts/400-deep/` — every kata writes here. Each kata after the first declares a `consumes_from:` block; fallback inputs live under [`artefacts/400-deep/_fallbacks/`](artefacts/400-deep/_fallbacks/) and the wide-pack fallbacks under [`artefacts/400-wide/_fallbacks/`](artefacts/400-wide/_fallbacks/).
+*Artefact folder (curriculum repo):* `./modules/400-arch/artefacts/400-deep/` — you can find output examples there.
 
 **Series output:** `meridian-arch-agents/` with `arch-impact/`, `governance-check/`, `handoff-gen/`, `docs-gen/`, `phase3-ai-arch/`.
 
@@ -89,9 +89,9 @@ dependency_fallback: artefacts/400-wide/_fallbacks/4.W.7.sample.md
 
 `AGENT.md` + `sample-run.md`: a tool-agnostic agent contract for Architecture Impact Analysis, tested on the LLM-personalization change. An engineer with a free afternoon could implement it as a Claude Skill, an MCP server, or a Cursor rule pack. Tomás Reyes can ask the agent "does this change cost us NFR #1?" instead of scheduling three meetings.
 
-**Links**
-- [Deep Theory §4.6.1 — Agent Contracts (Agents as Components)](400-deep-theory.md)
-- [Deep Theory §4.6.2 — Validation during Delivery (Mini-ATAM)](400-deep-theory.md)
+**Links.**
+- Deep Theory §4.6.1 — Agent Contracts (Agents as Components) (**400-ARCH:Deep:Theory**, curriculum repo: `./modules/400-arch/400-deep-theory.md`)
+- Deep Theory §4.6.2 — Validation during Delivery (Mini-ATAM) (**400-ARCH:Deep:Theory**, curriculum repo: `./modules/400-arch/400-deep-theory.md`)
 
 ---
 
@@ -146,10 +146,10 @@ dependency_fallback: artefacts/400-wide/_fallbacks/4.W.5.sample.md
 
 `governance-check/`: an agent contract that catches the most common Meridian ADR violation, routes the PR to the right human reviewer, and emits structured telemetry for governance dashboards.
 
-**Links**
-- [Deep Theory §4.5 — Governance & Standards](400-deep-theory.md)
-- [Deep Theory §4.6.1 — Agent Contracts (Agents as Components)](400-deep-theory.md)
-- [Wide Theory Topic 3 — Decisions / ADRs (Agent-Readable Summary)](400-wide-theory.md)
+**Links.**
+- Deep Theory §4.5 — Governance & Standards (**400-ARCH:Deep:Theory**, curriculum repo: `./modules/400-arch/400-deep-theory.md`)
+- Deep Theory §4.6.1 — Agent Contracts (Agents as Components) (**400-ARCH:Deep:Theory**, curriculum repo: `./modules/400-arch/400-deep-theory.md`)
+- Wide Theory Block 3 — Decisions / ADRs (Agent-Readable Summary) (**400-ARCH:Wide:Theory**, curriculum repo: `./modules/400-arch/400-wide-theory.md`)
 
 ---
 
@@ -203,10 +203,10 @@ dependency_fallback: artefacts/400-wide/_fallbacks/4.W.7.sample.md
 
 `handoff-gen/`: an agent contract + a working sample bundle for the Identity squad. The agent could be re-run for the Cart, Checkout, Inventory, BFF, and POS squads in minutes — producing six tailored onboarding packs from one architecture pack. This is **engineering guidance during delivery** in its L3 form — the architect's build-time answers packaged as a constraint the squad's agents read on every session, instead of a Slack thread or a wiki nobody opens.
 
-**Links**
-- [Deep Theory §4.5 — Governance & Standards](400-deep-theory.md)
-- [Deep Theory §4.6.1 — Agent Contracts (Agents as Components)](400-deep-theory.md)
-- [Materials — Governance handoff template](400-materials-links.md)
+**Links.**
+- Deep Theory §4.5 — Governance & Standards (**400-ARCH:Deep:Theory**, curriculum repo: `./modules/400-arch/400-deep-theory.md`)
+- Deep Theory §4.6.1 — Agent Contracts (Agents as Components) (**400-ARCH:Deep:Theory**, curriculum repo: `./modules/400-arch/400-deep-theory.md`)
+- Materials — Governance handoff template (**400-ARCH:Materials**, curriculum repo: `./modules/400-arch/400-materials-links.md`)
 
 ---
 
@@ -261,8 +261,8 @@ dependency_fallback: artefacts/400-wide/_fallbacks/4.W.3.sample.md
 
 `docs-gen/`: an agent contract that produces Arc42 §1, §3, §5, §8, §9 with full traceability. Tomás's team can regenerate the architecture document weekly from the pack, with every claim sourced — and they'll notice the day a generated doc fails to compile because someone changed `02-containers.mmd` without updating the ADRs.
 
-**Links**
-- [Deep Theory §4.6.3 — Knowledge Transfer (documentation from models)](400-deep-theory.md)
+**Links.**
+- Deep Theory §4.6.3 — Knowledge Transfer (documentation from models) (**400-ARCH:Deep:Theory**, curriculum repo: `./modules/400-arch/400-deep-theory.md`)
 - [Arc42 method](https://arc42.org/overview)
 
 ---
@@ -320,10 +320,10 @@ dependency_fallback: artefacts/400-deep/_fallbacks/4.D.1.sample.md
 
 `phase3-ai-arch/`: an integrated AI-architecture pack the Impact Analysis agent (K 4.D.1), the Governance agent (K 4.D.2), the Handoff agent (K 4.D.3), and the Docs agent (K 4.D.4) can all consume. The four agents from this series plus this design pack form a complete architecture-by-agents workflow on a real Meridian feature.
 
-**Links**
-- [Deep Theory §4.7.2 — Agent Runtime Model](400-deep-theory.md)
-- [Deep Theory §4.7.5 — Orchestration Patterns](400-deep-theory.md)
-- [Deep Theory §4.7.7 — Evaluation Architecture](400-deep-theory.md)
-- [Deep Theory §4.7.8 — Cost-Aware Orchestration](400-deep-theory.md)
+**Links.**
+- Deep Theory §4.7.2 — Agent Runtime Model (**400-ARCH:Deep:Theory**, curriculum repo: `./modules/400-arch/400-deep-theory.md`)
+- Deep Theory §4.7.5 — Orchestration Patterns (**400-ARCH:Deep:Theory**, curriculum repo: `./modules/400-arch/400-deep-theory.md`)
+- Deep Theory §4.7.7 — Evaluation Architecture (**400-ARCH:Deep:Theory**, curriculum repo: `./modules/400-arch/400-deep-theory.md`)
+- Deep Theory §4.7.8 — Cost-Aware Orchestration (**400-ARCH:Deep:Theory**, curriculum repo: `./modules/400-arch/400-deep-theory.md`)
 
 ---

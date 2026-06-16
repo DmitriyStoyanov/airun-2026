@@ -4,7 +4,7 @@ series_id: 7.W
 module_id: 700
 title: Final Kata — Wide Pipeline to Governed Data Product
 created: 2026-05-26
-last_reviewed: 2026-06-01
+last_reviewed: 2026-06-15
 status: final
 persona: all-learners
 reference_case: synthetic-retail-pipeline
@@ -25,7 +25,7 @@ katas: [7.W.F.1]
 >
 > **Who it's for.** Everyone who finished the path, including people who have never written a pipeline and don't think of themselves as data engineers. If you can copy text and edit a few lines, you can do this. Budget about **60 minutes** — roughly 25 to write the file and 35 to prove it works.
 >
-> **Works with any AI tool.** We use Claude as the main example, but the same file works in Cursor, OpenAI Codex, GitHub Copilot, and even a plain AI chat. You write the content **once** — only the filename and where you save it change. The cross-tool table in Section 2 shows exactly where.
+> **Works with any AI tool.** Claude is the main example here, but the same file works in Cursor, OpenAI Codex, GitHub Copilot, and even a plain AI chat. You write the content **once** — only the filename and where you save it change. The cross-tool table in Section 2 shows exactly where.
 
 **Fastest path (the whole thing in one breath):** copy the template (Part 1) → fill the seven fields (Steps 1–5) → in a fresh chat, check it gets picked for the right task (Step 6) → run it once on a real input (Step 7) → paste the run-log (Step 9). Everything below explains each step in plain language.
 
@@ -37,17 +37,17 @@ katas: [7.W.F.1]
 **You'll learn to:** copy a template, work through nine short steps, and end with a working AI assistant you have watched pick the right task, run on a real source, and improve once.
 
 **In plain words — what you're building.** One text file that turns a raw data source into:
-- **bronze → silver → gold tables** (the course calls this the [medallion architecture](../000-glossary.md#medallion-architecture) — raw landing, cleaned, then aggregated into business numbers), with the **row-count math written down** at each layer (silver = bronze minus nulls minus duplicates),
+- **bronze → silver → gold tables** (the course calls this the **medallion architecture** — course Glossary, Learn portal or curriculum repo: `./modules/000-glossary.md#medallion-architecture` — raw landing, cleaned, then aggregated into business numbers), with the **row-count math written down** at each layer (silver = bronze minus nulls minus duplicates),
 - a **data-quality certificate** — a set of checks you have *force-tested* against a known-bad row, so a clean pass means something (the course calls these the data-quality dimensions),
 - a small lineage record (a note tracing each number back to its source and forward to who consumes it).
 
-The file works along the EPAM ADLC — [Analytics Development Life Cycle](../000-glossary.md#analytics-development-lifecycle-adlc) — phases **Learn → Plan → Validate → Build → Verify → Deploy → Operate → Observe** as its spine, so the agent runs an ordered workflow, not an ad-hoc sequence. It **drafts** the pipeline and **hands the big judgment calls back to a human** (which columns are PII, how long to keep the data, which source is the source of truth, what a metric formula means, whether a failed check blocks the pipeline). It never decides those itself.
+The file works along the EPAM ADLC — Analytics Development Life Cycle (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#analytics-development-lifecycle-adlc`) — phases **Learn → Plan → Validate → Build → Verify → Deploy → Operate → Observe** as its spine, so the agent runs an ordered workflow, not an ad-hoc sequence. It **drafts** the pipeline and **hands the big judgment calls back to a human** (which columns are PII, how long to keep the data, which source is the source of truth, what a metric formula means, whether a failed check blocks the pipeline). It never decides those itself.
 
 ---
 
 #### Section 0 — Gather these before you start (~5 min)
 
-Pull everything from **one** project, or from the **synthetic retail pipeline** (the Wide [Reference Case](../000-glossary.md#running-case)) if you don't have a live project — the synthetic pipeline is the worked example used throughout this kata, so you can copy it line by line.
+Pull everything from **one** project, or from the **synthetic retail pipeline** (the Wide **reference case** — course Glossary, Learn portal or curriculum repo: `./modules/000-glossary.md#running-case`) if you don't have a live project — the synthetic pipeline is the worked example used throughout this kata, so you can copy it line by line.
 
 - Your **Wide kata outputs**: `pipeline-kata.ipynb`, `bronze/`, `silver/transactions_clean.parquet`, `gold/daily_sales_by_category.parquet`, `gold/returns_rate.parquet`, the DQ check suite, `app.py`, and `by-hand-vs-agent.md`.
 - **Specialists only** — your Deep outputs too (`00-data-prd.md`, `contract.yaml`, the ingestion module, `scd2_loader.py`, `dq_monitor.py`, the lineage artefacts, `schema-change-runbook-v1.md`).
@@ -479,7 +479,7 @@ When you bring this Final Kata into Module 1111, adapt it into `../1111-assembly
 - **Role:** Data
 - **Reads:** `runs/<feature-slug>/400-architecture.md`
 - **Writes:** `runs/<feature-slug>/700-data-design.md`
-- **Station mode:** one pass, no background teams, no recursive calls, no live writes.
+- **Subagent mode:** one pass, no background teams, no recursive calls, no live writes.
 - **Human gates:** data classification, retention, schema breaking-change approval, source-of-truth designation, metric sign-off, and DQ blocker-vs-warning calls.
 - **Fallback-gap instruction:** this Final Kata may focus on a governed data pipeline. If it cannot produce feature data design from the architecture note, record the gap and use `fallback-specs/700-data.md` or `own+overlay`.
 - **Adapter:** follow [`SUBAGENT_ADAPTER.md`](../1111-assembly-line/factory-template/SUBAGENT_ADAPTER.md) and mark the source as `own`, `own+overlay`, or `fallback-after-gap`.

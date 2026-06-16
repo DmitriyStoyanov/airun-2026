@@ -24,7 +24,7 @@ All roles. The whole cohort reads this together — the proposal pack is where e
 
 #### Prerequisites
 
-[010 — Onboarding](../010-onboarding/010-onboarding.md) and [020 — Fundamentals](../020-fundamentals/) for the shared AI-native vocabulary and the maturity model. Because a DM/PM consumes what every prior role produced, the carry-forwards from [100 Consulting](../100-consulting-sme/), [200 PROD/BA](../200-pm-ba/), [300 Design](../300-design/), [400 Architecture](../400-arch/), [500 Engineering](../500-eng/), [600 QA](../600-qa/), [700 Data](../700-data/), [800 Infrastructure](../800-infra-oper/), and [900 Security](../900-security/) are the inputs the role assembles — read each role's Wide part first if you can.
+Onboarding (**010-ONBOARDING**, curriculum repo: `./modules/010-onboarding/010-onboarding.md`) and Fundamentals (**020-FUNDAMENTALS**, curriculum repo: `./modules/020-fundamentals/`) for the shared AI-native vocabulary and the maturity model. Because a DM/PM consumes what every prior role produced, the carry-forwards from 100 Consulting, 200 PROD/BA, 300 Design, 400 Architecture, 500 Engineering, 600 QA, 700 Data, 800 Infrastructure, and 900 Security are the inputs the role assembles — read each role's Wide part first if you can.
 
 #### Must Cover
 
@@ -72,8 +72,8 @@ A DM/PM operates three levers, and the L3 distinction is that all three are *mea
 *Source: EPAM AI Run program team*
 
 - **Direction** — the team knows where it is going and whether it is on track, on evidence rather than the manager's assurance. Three artefacts supply that evidence: the roadmap names artefacts and owners, not only phases and dates; the status report carries a go-to-green action per red item, not a RAG colour alone; the maturity roadmap names which SDLC phase sits at which level, cites the artefact behind the score, and assigns a named owner to each gap. The characteristic failure is the commitment nobody can grade — a risk register with no treatment owner, a maturity claim with no artefact behind it.
-- **Economics** — the manager knows what delivery costs, what it produces, and whether the trade-offs are defensible. [AI costs](../000-glossary.md#ai-costs) are read as a delivery metric in the dashboard, beside throughput and quality — what a maturity jump cost per team, per feature, per model — not buried in a finance sheet. The characteristic failure is [contingency disguised as margin](../000-glossary.md#contingency-reserve): conflate the two and the risk reserve becomes invisible while the profit line flatters.
-- **Conditions** — the environment that makes the other two possible: context-engineering standards (rule files, prompt libraries, reusable templates), artefact standards (what is version-controlled, who reviews it, when it is deprecated), the named [AI Champion](../000-glossary.md#ai-champion) network, and an onboarding path that reaches productive AI use in days, not weeks. The characteristic failure is mistaking access for adoption — a team where everyone holds a licence but prompts live in private chat histories is at L1, not L2, whatever the invoice says.
+- **Economics** — the manager knows what delivery costs, what it produces, and whether the trade-offs are defensible. **AI costs** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#ai-costs`) are read as a delivery metric in the dashboard, beside throughput and quality — what a maturity jump cost per team, per feature, per model — not buried in a finance sheet. The characteristic failure is **contingency reserve** disguised as margin (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#contingency-reserve`): conflate the two and the risk reserve becomes invisible while the profit line flatters.
+- **Conditions** — the environment that makes the other two possible: context-engineering standards (rule files, prompt libraries, reusable templates), artefact standards (what is version-controlled, who reviews it, when it is deprecated), the named **AI Champion** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#ai-champion`) network, and an onboarding path that reaches productive AI use in days, not weeks. The characteristic failure is mistaking access for adoption — a team where everyone holds a licence but prompts live in private chat histories is at L1, not L2, whatever the invoice says.
 
 All three depend on inputs the manager does not produce alone. Direction needs planning assumptions, honest maturity self-assessments, and capacity numbers from the roles doing the work. Economics needs role-level data — approximate timesheets turn the cost-per-feature figure into fiction. Conditions improve every time a role version-controls its prompts, acceptance criteria, and carry-forward artefacts. A manager who invents these inputs is flying blind; the [AI-SDLC Maturity Framework](https://leap.epam.com/sp/ai-maturity-program/framework) only scores honestly when the artefacts behind it exist.
 
@@ -105,7 +105,7 @@ AI now assists every recurring delivery deliverable that has a template. What it
 | Backlog clustering, defect dedup, action tracking              | Performance-management conversations                                                |
 | Onboarding-doc drafting, FAQ surfacing                         | Contract changes and client commitments                                             |
 | Dashboard commentary, weekly readout assembly                  | Risk acceptance at portfolio level                                                  |
-| RFP drafting, proposal-section writing                         | Hiring, team composition, [AI Champion](../000-glossary.md#ai-champion) designation |
+| RFP drafting, proposal-section writing                         | Hiring, team composition, **AI Champion** designation                               |
 | Anomaly detection in delivery and product metrics              | What a metric anomaly means for the client relationship                             |
 
 The right-hand column is not where AI is blocked — it is where the manager owns the outcome and signs the call. AI drafts options, surfaces precedent, and summarises context on every item there; the decision still travels through the human, because the failure mode of getting one wrong is real harm to a person, a client, or a regulatory obligation. *"The agent recommended it"* is not a defence that survives a review. And as agents take on more of the left-column sub-tasks, they run on the rest of the team's specifications, acceptance criteria, and context documents. Vague inputs produce unreliable output that needs human rework; clear, version-controlled context produces output the next agent can build on instead of redo.
@@ -125,7 +125,7 @@ Two models sit behind every maturity claim. The first is *what* gets scored: the
 Most projects should aim for L2. An assessment is not required at L1, but is required at L2 and L3 — the level a team claims has to be scored against the rubric with the artefacts behind it.
 
 The second model is *who* drives the change. Adoption needs three named roles, and it stalls when any one is missing:
-- **Enthusiast** — the [AI Champion](../000-glossary.md#ai-champion) who pilots tools and builds reusable assets; missing, and good practice never spreads past the person who found it.
+- **Enthusiast** — the **AI Champion** who pilots tools and builds reusable assets; missing, and good practice never spreads past the person who found it.
 - **Manager** — the DM/PM who runs adoption as measured delivery; missing, and adoption is a side project no one is accountable for.
 - **Executive Sponsor** — the executive or client sponsor with written authority to unblock policy or budget; missing, and the first policy question stalls the team because no one can change the rule.
 
@@ -137,7 +137,7 @@ L3 delivery runs both ways. The manager owes the team a maturity roadmap with na
 
 - **Carry-forwards in version control**, not personal drives — if the manager has to book time to recover context, the artefact does not exist yet.
 - **Clear acceptance criteria** — testable and unambiguous; the agent that drafts the next sprint backlog relies on them.
-- **Documented decisions** — a [Decision Memory](../000-glossary.md#decision-memory) entry with alternatives and rationale, not "we agreed in a chat"; a scope choice cannot be defended to a sceptical stakeholder from a private conversation.
+- **Documented decisions** — a **Decision Memory** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#decision-memory`) entry with alternatives and rationale, not "we agreed in a chat"; a scope choice cannot be defended to a sceptical stakeholder from a private conversation.
 - **Honest maturity self-reports with evidence** — the framework's dimensions can only be scored if the artefacts exist; the work is the evidence.
 - **Retros that produce artefacts** — a retro that ends with no written output does not compound; a bi-weekly cadence × ≥1 artefact is 26 reusable artefacts a year.
 
@@ -163,7 +163,7 @@ A manager cannot honestly claim L2 if no artefacts exist; a team that produces t
 - **Maturity claims without artefact evidence.** "We're at L2" with nothing in version control → the claim collapses the moment a buyer asks for proof. *Done right:* cite the artefact behind each level.
 - **One cadence for all stakeholders.** A single weekly email to everyone → the high-influence exec and the low-interest reviewer are both served badly. *Done right:* derive the cadence from the interest × influence map.
 - **Contingency absorbed into margin.** Risk reserve and profit on one line → when a risk materialises both vanish together and neither was visible beforehand. *Done right:* keep contingency and margin as separate lines.
-- **Decisions that live in chat.** Scope agreed verbally and never written down → the rationale is gone when the question resurfaces, and no record exists for anyone who was not in the room. *Done right:* capture a Decision Memory entry with alternatives and rationale.
+- **Decisions that live in chat.** Scope agreed verbally and never written down → the rationale is gone when the question resurfaces, and no record exists for anyone who was not in the room. *Done right:* capture a **Decision Memory** entry with alternatives and rationale.
 
 #### Outcomes
 

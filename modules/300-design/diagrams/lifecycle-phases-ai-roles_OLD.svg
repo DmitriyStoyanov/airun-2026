@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 954 212" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="954" height="212" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="477" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The eight delivery phases — each with its AI-role verb (SCAN → BOOST)</text>
+
+  <!-- Band headers -->
+  <rect x="20" y="38" width="454" height="22" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="247" y="53" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">DEFINING THE STRATEGIC DIRECTION</text>
+  <rect x="480" y="38" width="454" height="22" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="707" y="53" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">DELIVERING AT SPEED &amp; SCALE</text>
+
+  <!-- Phase 1 FRAME / SCAN (taught) -->
+  <rect x="20" y="72" width="109" height="92" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="74" y="89" text-anchor="middle" font-size="9" font-weight="600" fill="#1d5f8a">PHASE 1</text>
+  <text x="74" y="112" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">FRAME</text>
+  <rect x="35" y="134" width="78" height="22" fill="#5b9ec9" rx="4"/>
+  <text x="74" y="149" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">SCAN</text>
+
+  <!-- Phase 2 INVESTIGATE / ASSESS (taught) -->
+  <rect x="135" y="72" width="109" height="92" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="190" y="89" text-anchor="middle" font-size="9" font-weight="600" fill="#1d5f8a">PHASE 2</text>
+  <text x="190" y="112" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">INVESTIGATE</text>
+  <rect x="151" y="134" width="78" height="22" fill="#5b9ec9" rx="4"/>
+  <text x="190" y="149" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">ASSESS</text>
+
+  <!-- Phase 3 DEFINE & VALIDATE / SOLVE (taught) -->
+  <rect x="250" y="72" width="109" height="92" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="305" y="89" text-anchor="middle" font-size="9" font-weight="600" fill="#1d5f8a">PHASE 3</text>
+  <text x="305" y="106" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">DEFINE &amp;</text>
+  <text x="305" y="120" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">VALIDATE</text>
+  <rect x="266" y="134" width="78" height="22" fill="#5b9ec9" rx="4"/>
+  <text x="305" y="149" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">SOLVE</text>
+
+  <!-- Phase 4 PRIORITISE & PLAN / MODEL (taught) -->
+  <rect x="365" y="72" width="109" height="92" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="420" y="89" text-anchor="middle" font-size="9" font-weight="600" fill="#1d5f8a">PHASE 4</text>
+  <text x="420" y="106" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">PRIORITISE</text>
+  <text x="420" y="120" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">&amp; PLAN</text>
+  <rect x="381" y="134" width="78" height="22" fill="#5b9ec9" rx="4"/>
+  <text x="420" y="149" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">MODEL</text>
+
+  <!-- Phase 5 DESIGN / CREATE (taught) -->
+  <rect x="480" y="72" width="109" height="92" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="535" y="89" text-anchor="middle" font-size="9" font-weight="600" fill="#1d5f8a">PHASE 5</text>
+  <text x="535" y="112" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">DESIGN</text>
+  <rect x="496" y="134" width="78" height="22" fill="#5b9ec9" rx="4"/>
+  <text x="535" y="149" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">CREATE</text>
+
+  <!-- Phase 6 DEVELOP / TEST (taught) -->
+  <rect x="595" y="72" width="109" height="92" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="650" y="89" text-anchor="middle" font-size="9" font-weight="600" fill="#1d5f8a">PHASE 6</text>
+  <text x="650" y="112" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">DEVELOP</text>
+  <rect x="611" y="134" width="78" height="22" fill="#5b9ec9" rx="4"/>
+  <text x="650" y="149" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">TEST</text>
+
+  <!-- Phase 7 LAUNCH & SCALE / ADAPT (recognition) -->
+  <rect x="710" y="72" width="109" height="92" fill="#f0f0f0" stroke="#ccc" rx="4"/>
+  <text x="765" y="89" text-anchor="middle" font-size="9" font-weight="600" fill="#999">PHASE 7</text>
+  <text x="765" y="106" text-anchor="middle" font-size="11" font-weight="600" fill="#888">LAUNCH &amp;</text>
+  <text x="765" y="120" text-anchor="middle" font-size="11" font-weight="600" fill="#888">SCALE</text>
+  <rect x="726" y="134" width="78" height="22" fill="#999" rx="4"/>
+  <text x="765" y="149" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">ADAPT</text>
+
+  <!-- Phase 8 OPERATE & OPTIMISE / BOOST (recognition) -->
+  <rect x="825" y="72" width="109" height="92" fill="#f0f0f0" stroke="#ccc" rx="4"/>
+  <text x="880" y="89" text-anchor="middle" font-size="9" font-weight="600" fill="#999">PHASE 8</text>
+  <text x="880" y="106" text-anchor="middle" font-size="11" font-weight="600" fill="#888">OPERATE &amp;</text>
+  <text x="880" y="120" text-anchor="middle" font-size="11" font-weight="600" fill="#888">OPTIMISE</text>
+  <rect x="841" y="134" width="78" height="22" fill="#999" rx="4"/>
+  <text x="880" y="149" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">BOOST</text>
+
+  <!-- Arrows between phases -->
+  <line x1="129" y1="118" x2="135" y2="118" stroke="#999" stroke-width="1.5" marker-end="url(#phArrow)"/>
+  <line x1="244" y1="118" x2="250" y2="118" stroke="#999" stroke-width="1.5" marker-end="url(#phArrow)"/>
+  <line x1="359" y1="118" x2="365" y2="118" stroke="#999" stroke-width="1.5" marker-end="url(#phArrow)"/>
+  <line x1="474" y1="118" x2="480" y2="118" stroke="#999" stroke-width="1.5" marker-end="url(#phArrow)"/>
+  <line x1="589" y1="118" x2="595" y2="118" stroke="#999" stroke-width="1.5" marker-end="url(#phArrow)"/>
+  <line x1="704" y1="118" x2="710" y2="118" stroke="#ccc" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#phArrow)"/>
+  <line x1="819" y1="118" x2="825" y2="118" stroke="#ccc" stroke-width="1.5" marker-end="url(#phArrow)"/>
+
+  <!-- Footer -->
+  <rect x="20" y="178" width="914" height="24" fill="#f0f0f0" rx="4"/>
+  <text x="477" y="194" text-anchor="middle" font-size="10" fill="#666">Phases 1–6 are taught at L3 (discovery → handoff). Phases 7–8 are recognition-only (grey) — spot the work, don't perform it.</text>
+
+  <defs>
+    <marker id="phArrow" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+</svg>

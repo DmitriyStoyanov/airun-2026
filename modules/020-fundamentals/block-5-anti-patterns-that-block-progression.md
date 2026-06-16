@@ -16,17 +16,17 @@ Each anti-pattern has three properties:
 - **Why it happens** — the root cause
 - **What it blocks** — which maturity transition it prevents
 
-> 📎 The anti-patterns below map to the maturity transitions tracked by the EPAM AI Maturity Program Framework (see Block 3 and `section-1.3-materials-and-links.md`). Each one is named by the dimension it blocks.
+> 📎 The anti-patterns below map to the maturity transitions tracked by the EPAM AI Maturity Program Framework (see Block 3 and this module's **Materials and Links**). Each one is named by the dimension it blocks.
 
 ---
 
-## AP-1 — Artifact Hoarding (Prompts, Skills, Agents, Specs)
+## AP-1 — Artefact Hoarding (Prompts, Skills, Agents, Specs)
 
 > *"I have a great prompt / skill / agent for that — let me find it in my notes."*
 
-**What it looks like:** Reusable AI artifacts — prompts, skills, agent configurations, specs, evaluator definitions — live in someone's personal notes, browser bookmarks, Notion pages, local Claude/Cursor folder, or memory. They are never committed to a shared location. When someone asks "how did you do that?", the answer is a Slack message with a pasted blob — not a link to a shared resource. The artifact format does not matter; the hoarding pattern is the same.
+**What it looks like:** Reusable AI artefacts — prompts, skills, agent configurations, specs, evaluator definitions — live in someone's personal notes, browser bookmarks, Notion pages, local Claude/Cursor folder, or memory. They are never committed to a shared location. When someone asks "how did you do that?", the answer is a Slack message with a pasted blob — not a link to a shared resource. The artefact format does not matter; the hoarding pattern is the same.
 
-**Why it happens:** These artifacts feel personal. They took time to develop and tune. Sharing them feels like giving away a competitive advantage within the team. Sometimes it is simply inertia — nobody set up a shared location for skills or agents, so everyone defaulted to personal storage.
+**Why it happens:** These artefacts feel personal. They took time to develop and tune. Sharing them feels like giving away a competitive advantage within the team. Sometimes it is inertia — nobody set up a shared location for skills or agents, so everyone defaulted to personal storage.
 
 **What it blocks:**
 
@@ -35,7 +35,7 @@ Each anti-pattern has three properties:
 - Individual gains never become team gains
 - When the person leaves, the knowledge leaves
 
-**The fix:** Every AI artifact that has been used more than once — prompt, skill, agent config, spec — belongs in the team repository or a shared platform with version control. Not in a personal Google Doc, not in a Claude project only one person can see. This is a process decision, not a tooling decision.
+**The fix:** Every AI artefact that has been used more than once — prompt, skill, agent config, spec — belongs in the team repository or a shared platform with version control. Not in a personal Google Doc, not in a Claude project only one person can see. This is a process decision, not a tooling decision.
 
 ---
 
@@ -51,12 +51,12 @@ Each anti-pattern has three properties:
 
 - AI Capabilities stays at L1 (Assisted) despite tooling investment
 - DAU stays low — tools are available but not embedded in workflow
-- No artifacts are produced — tools are used for ad hoc tasks only
+- No artefacts are produced — tools are used for ad hoc tasks only
 - Leadership sees no ROI and questions the investment
 
-**The fix:** Tools are necessary but not sufficient. For every tool deployed, define: which SDLC stage does it apply to, which role owns it, what artifact does it produce, and how is that artifact reviewed. Without these four answers, the tool will not be used consistently.
+**The fix:** Tools are necessary but not sufficient. For every tool deployed, define: which SDLC stage does it apply to, which role owns it, what artefact does it produce, and how is that artefact reviewed. Without these four answers, the tool will not be used consistently.
 
-> **Companion principle — stay fluent across tools.** AP-2 is the trap of buying tools and waiting for results. The opposite trap is locking into one toolchain and missing the gains the next generation brings. The frontier shifts every 3–6 months: a model that was state of the art last quarter is a default option now, and an agent harness that was experimental is now in routine use. Effective teams are **deliberately flexible**: they keep an active "what changed recently" review, run small experiments with new tools on contained tasks, and switch defaults when the evidence is there. The skill is not allegiance to a particular tool — it is the ability to evaluate, adopt, and retire tools faster than the market does. This is also why your team's shared artifacts should be portable across tools where possible: the prompt, spec, or skill outlives any individual IDE or agent runner.
+> **Companion principle — stay fluent across tools.** AP-2 is the trap of buying tools and waiting for results. The opposite trap is locking into one toolchain and missing the gains the next generation brings. The frontier shifts every 3–6 months: a model that was state of the art last quarter is a default option now, and an agent harness that was experimental is now in routine use. Effective teams are **deliberately flexible**: they keep an active "what changed recently" review, run small experiments with new tools on contained tasks, and switch defaults when the evidence is there. The skill is not allegiance to a particular tool — it is the ability to evaluate, adopt, and retire tools faster than the market does. This is also why your team's shared artefacts should be portable across tools where possible: the prompt, spec, or skill outlives any individual IDE or agent runner.
 
 ---
 
@@ -102,18 +102,18 @@ Each anti-pattern has three properties:
 
 > *"I asked Claude and it gave me a great answer — I'll just use that."*
 
-**What it looks like:** AI output is consumed directly in the chat interface and applied without review, commitment, or documentation. A developer asks Claude Code to refactor a module and applies the output without review. A BA asks Claude to generate acceptance criteria and pastes them directly into Jira without editing. The chat session closes. The context is gone. No artifact exists.
+**What it looks like:** AI output is consumed directly in the chat interface and applied without review, commitment, or documentation. A developer asks Claude Code to refactor a module and applies the output without review. A BA asks Claude to generate acceptance criteria and pastes them directly into Jira without editing. The chat session closes. The context is gone. No artefact exists.
 
-**Why it happens:** Chat interfaces are frictionless. The output looks good. Adding a review step and committing an artifact feels like overhead — especially under sprint pressure. The team optimizes for speed in the moment at the cost of quality and traceability over time.
+**Why it happens:** Chat interfaces are frictionless. The output looks good. Adding a review step and committing an artefact feels like overhead — especially under sprint pressure. The team optimizes for speed in the moment at the cost of quality and traceability over time.
 
 **What it blocks:**
 
 - AI output is never reviewed — quality is unknown and untracked
-- No artifact is produced — the gain is invisible to the team and the client
+- No artefact is produced — the gain is invisible to the team and the client
 - Context is lost — the next person to work on the same problem starts from zero
 - Performance Tracking is impossible — there is nothing to measure
 
-**The fix:** Every AI interaction that produces something used in delivery must produce a committed artifact. The rule is simple: if you used AI output in your work, it needs to exist somewhere reviewable. This does not mean committing every chat log — it means the output that mattered gets extracted, reviewed, and stored. The review step is not overhead — it is the quality gate that makes AI output trustworthy.
+**The fix:** Every AI interaction that produces something used in delivery must produce a committed artefact. The rule is one line: if you used AI output in your work, it needs to exist somewhere reviewable. This does not mean committing every chat log — it means the output that mattered gets extracted, reviewed, and stored. The review step is not overhead — it is the quality gate that makes AI output trustworthy.
 
 ---
 
@@ -129,7 +129,7 @@ Each anti-pattern has three properties:
 
 - AI Capabilities cannot reach L3 — the operating mode is interactive, not agentic
 - Cache hit rate stays low — pauses >5 minutes invalidate the cached prefix at cache-write cost
-- Cost-per-artifact is unmeasurable — the same task costs 10× depending on developer style
+- Cost-per-artefact is unmeasurable — the same task costs 10× depending on developer style
 - Leadership cannot justify L3 tooling — bills look high without throughput to match
 
 **The fix:** Force the spec first. Use plan mode (Anthropic's "explore, plan, code, commit" pattern) or a spec-driven flow (GitHub Spec Kit: `specify` → `plan` → `tasks` → `implement`). Once a plan exists, run it non-interactively. Reserve interactive sessions for genuine exploration where the answer space is unknown — not as a substitute for specification.
@@ -159,7 +159,7 @@ Each anti-pattern has three properties:
 
 | # | Anti-pattern | Primary dimension blocked | Maturity transition prevented |
 |---|-------------|--------------------------|-------------------------------|
-| 1 | AP-1: Artifact Hoarding (Prompts, Skills, Agents, Specs) | Reusability | L1 → L2 |
+| 1 | AP-1: Artefact Hoarding (Prompts, Skills, Agents, Specs) | Reusability | L1 → L2 |
 | 2 | AP-2: Tool Cargo Cult | AI Capabilities + DAU | L1 → L2 |
 | 3 | AP-3: Individual Hero, Team Zero | AI Champions | L1 → L2 |
 | 4 | AP-4: Anecdote as Metric | Performance Tracking | L2 → L3 |
@@ -169,11 +169,13 @@ Each anti-pattern has three properties:
 
 **Notice the pattern:** AP-1, AP-2, AP-3, and AP-5 all block the L1 → L2 transition. This is where most teams are stuck. AP-4, AP-5, AP-6, and AP-7 block the L2 → L3 transition — teams that have shared tooling and a Champion but cannot prove their gains or shape their token bill. The last two are the ones that show up first in a cost review, and last in a retrospective.
 
+![The seven anti-patterns mapped to the maturity transition each blocks: AP-1, AP-2, AP-3 block L1 to L2; AP-4, AP-6, AP-7 block L2 to L3; AP-5 Chat as Delivery blocks both](diagrams/anti-patterns-map.svg)
+
 ---
 
 ## 📌 Recap & next
 
-**What you covered in Block 5:** seven anti-patterns mapped to the maturity transitions they block — AP-1 Artifact Hoarding, AP-2 Tool Cargo Cult (with the companion principle of staying fluent across tools), AP-3 Individual Hero/Team Zero, AP-4 Anecdote as Metric, AP-5 Chat as Delivery, AP-6 Babysitting the Agent, AP-7 Largest Model by Default; and the pattern that AP-1/2/3/5 block L1 → L2 while AP-4/5/6/7 block L2 → L3.
+**What you covered in Block 5:** seven anti-patterns mapped to the maturity transitions they block — AP-1 Artefact Hoarding, AP-2 Tool Cargo Cult (with the companion principle of staying fluent across tools), AP-3 Individual Hero/Team Zero, AP-4 Anecdote as Metric, AP-5 Chat as Delivery, AP-6 Babysitting the Agent, AP-7 Largest Model by Default; and the pattern that AP-1/2/3/5 block L1 → L2 while AP-4/5/6/7 block L2 → L3.
 
 **Next — Block 6:** the ten shared vocabulary terms every role on an AI-Native team needs to use precisely — the foundation for cross-role conversations and the Kata work that follows.
 

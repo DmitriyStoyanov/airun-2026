@@ -4,7 +4,7 @@ module: 100-consulting-sme
 track: wide
 prerequisites: [10, 20]
 time_minutes: 45
-last_reviewed: 2026-06-15
+last_reviewed: 2026-06-16
 ---
 
 ## What this Wide track is about
@@ -26,18 +26,18 @@ Consulting and SME work is the front door of the SDLC — the work that turns va
 
 | Term | One-line meaning |
 |---|---|
-| [Opportunity Brief](../000-glossary.md#opportunity-brief) | One-page, version-controlled artefact carrying the value hypothesis, ROI hypothesis, and risk read that downstream stages consume. |
-| [Continuous Discovery](../000-glossary.md#continuous-discovery) | Discovery run as an always-on rhythm refreshed by production signal, not frozen at kickoff. |
+| **Opportunity Brief** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#opportunity-brief`) | One-page, version-controlled artefact carrying the value hypothesis, ROI hypothesis, and risk read that downstream stages consume. |
+| **Continuous Discovery** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#continuous-discovery`) | Discovery run as an always-on rhythm refreshed by production signal, not frozen at kickoff. |
 | Vertical vs horizontal SME | Vertical SMEs know an industry (banking, pharma); horizontal SMEs know a cross-industry discipline (HR, legal); a brief naming only one has a known blind spot. |
 | Value hypothesis | A falsifiable claim — "for [segment], [solution] moves [outcome] by [amount] within [horizon] because [mechanism]; we'll know we're wrong if [signal]." |
 | ROI hypothesis | The value hypothesis in financial terms, with a named business outcome, magnitude, horizon, and sensitivity assumptions. |
-| [Risk Gates](../000-glossary.md#risk-gates) | The four pressure-tests — value, usability, feasibility, viability — that separate a real opportunity from an AI-generated mirage (Deep adds two more). |
+| **Risk Gates** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#risk-gates`) | The four pressure-tests — value, usability, feasibility, viability — that separate a real opportunity from an AI-generated mirage (Deep adds two more). |
 | Eval-shaped vs adoption-shaped metrics | Eval-shaped (versioned ground truth, treatment/control, sampled review) measures value; adoption-shaped (tokens, queries, DAU, satisfaction) measures usage and is biased upward. |
-| [Commodity vs Novel](../000-glossary.md#commodity-vs-novel) | Wardley-stage positioning: build what's novel, buy what's productised, consume what's commodity; re-evaluate quarterly. |
+| **Commodity vs Novel** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#commodity-vs-novel`) | Wardley-stage positioning: build what's novel, buy what's productised, consume what's commodity; re-evaluate quarterly. |
 | Two strategy lenses | Business lens (where to play) paired with technology lens (reachable this year, at what cost); one lens alone is the most common shallow brief. |
-| [Responsible AI](../000-glossary.md#responsible-ai) | A discovery-stage concern — opportunity-specific bias / contestability / traceability risks named here, not patched at the security stage. |
-| [Decision Memory](../000-glossary.md#decision-memory) | An append-only log of significant decisions (context, alternatives, rationale, consumers) — consensus is an entry, not a meeting feeling. |
-| [Forward Deployed Engineering](../000-glossary.md#forward-deployed-engineering) | An engineer embedded at the client site who builds and iterates alongside the customer — the prototype is the discovery artefact, not a slide about one. |
+| **Responsible AI** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#responsible-ai`) | A discovery-stage concern — opportunity-specific bias / contestability / traceability risks named here, not patched at the security stage. |
+| **Decision Memory** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#decision-memory`) | An append-only log of significant decisions (context, alternatives, rationale, consumers) — consensus is an entry, not a meeting feeling. |
+| **Forward Deployed Engineering** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#forward-deployed-engineering`) | An engineer embedded at the client site who builds and iterates alongside the customer — the prototype is the discovery artefact, not a slide about one. |
 
 ## Core claims
 

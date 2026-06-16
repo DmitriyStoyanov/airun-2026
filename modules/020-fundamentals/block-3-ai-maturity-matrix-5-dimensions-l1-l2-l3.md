@@ -58,13 +58,13 @@ Second — L2 does not mean every role uses AI for everything. Some roles (devel
 
 #### Token economy as an operational signal of AI Capabilities
 
-The Capabilities level is not just *what* AI is doing — it is *how the bill is shaped*. As the capability matures, the shape of token spend changes. Use this as a verifier of the score above, not a separate score.
+The Capabilities level is not only *what* AI is doing — it is *how the bill is shaped*. As the capability matures, the shape of token spend changes. Use this as a verifier of the score above, not a separate score.
 
 | | Level | Where the spend goes | Observable in repo / billing |
 |---|-------|----------------------|------------------------------|
 | 1 | L1 | Ad-hoc chats, full-price input on every turn, no caching, no model routing | Spiky bills with no attribution; tools default to the largest model; no `AGENTS.md` or `CLAUDE.md` |
 | 2 | L2 | Some prompt reuse, automatic caching kicks in on long prompts, one default model team-wide | `copilot-instructions.md` or equivalent exists; monthly rollups per team; some shared prompts |
-| 3 | L3 | Deliberate `cache_control` placement, model routing by task class, batch and background jobs for repeatable work, declared token budgets per workflow | `AGENTS.md` / `CLAUDE.md` / Skills under source control; cache hit rate measured; cost-per-PR or cost-per-artifact tracked |
+| 3 | L3 | Deliberate `cache_control` placement, model routing by task class, batch and background jobs for repeatable work, declared token budgets per workflow | `AGENTS.md` / `CLAUDE.md` / Skills under source control; cache hit rate measured; cost-per-PR or cost-per-artefact tracked |
 
 **Why this is a sub-signal, not its own dimension:** a team can downgrade every prompt to a cheaper model and post low bills while specs, evaluators, and reusability stay at L1. Token economy is a *consequence* of mature AI Capabilities, not a replacement for them. If your team scores L3 on token-economy signals while scoring L1 on Reusability, you are optimizing the bill, not the practice.
 
@@ -77,8 +77,8 @@ The Capabilities level is not just *what* AI is doing — it is *how the bill is
 | | Level | Label | What it looks like |
 |---|-------|-------|-------------------|
 | 1 | L1 | Siloed | Prompts live in personal notes, browser history, or someone's head. Every developer uses a different assistant or random prompts. Not transferable. |
-| 2 | L2 | Shared | Shareable artifacts exist: prompt libraries, rules files, instruction files. Onboarding materials explain which AI tools are used, how, when, and what prompts or agents are available per role. Every new team member can find and use these from day one. |
-| 3 | L3 | Codified | All shareable artifacts — agents as code, prompt libraries, workflow files, rule sets, skill definitions — exist for all core roles, are stored in version control, and are integrated into project workflows. Example: cursor rule files stored and maintained as part of the codebase, so everyone works with the latest version and artifacts are continuously improved. |
+| 2 | L2 | Shared | Shareable artefacts exist: prompt libraries, rules files, instruction files. Onboarding materials explain which AI tools are used, how, when, and what prompts or agents are available per role. Every new team member can find and use these from day one. |
+| 3 | L3 | Codified | All shareable artefacts — agents as code, prompt libraries, workflow files, rule sets, skill definitions — exist for all core roles, are stored in version control, and are integrated into project workflows. Example: cursor rule files stored and maintained as part of the codebase, so everyone works with the latest version and artefacts are continuously improved. |
 
 This dimension is where most teams underestimate their gap. Having good prompts is not enough — they need to be in the repository, under version control, accessible to every role.
 
@@ -94,13 +94,13 @@ This dimension is where most teams underestimate their gap. Having good prompts 
 | 2 | L2 | Designated | At least one Champion per team with a formal role. At L2, one Champion who covers their own role and possibly one adjacent role is enough. Accountable for AI adoption, setup, and training. |
 | 3 | L3 | Embedded | All core roles covered by at least one Champion. Core roles are defined by the PM — typically developers, QAs, and BAs on a standard project. Champions are connected through a network. The delivery manager organizes Champions and defines clear areas of responsibility. |
 
-A Champion is not just someone who likes AI tools. A Champion is a hands-on senior practitioner who:
+A Champion is more than someone who likes AI tools. A Champion is a hands-on senior practitioner who:
 
 - Keeps up with AI trends and tools
 - Understands the project context
 - Helps the delivery manager identify good use cases
 - Assists the team with setup and training
-- Can create agents for other roles — the mechanics are the same, just different context
+- Can create agents for other roles — the mechanics are the same, only the context differs
 
 > From EPAM delivery experience: the Champion is the single most critical success factor in AI adoption. Without a Champion, a project cannot realistically move from L1 to L2.
 
@@ -136,6 +136,8 @@ Metrics must be grounded in system data — Jira, Git, CI/CD telemetry. Never an
 | 3 | L3 | Prevalent | >80% daily usage across all roles. |
 
 DAU is the simplest signal of adoption health. If your team has Copilot, Cursor, Claude, or Claude Code licenses but DAU is below 50% — something is blocking adoption. It is usually one of the anti-patterns you will see in Block 5.
+
+![The AI Maturity Matrix: five dimensions (AI Capabilities, Reusability, AI Champions, Performance Tracking, DAU) each scored at L1, L2, or L3 with a label and short descriptor per cell](diagrams/ai-maturity-matrix.svg)
 
 ---
 
@@ -191,7 +193,7 @@ This team uses AI regularly (Capabilities: 2, DAU: 2) and has a Champion. But pr
 
 This team scores L2 on average. But AI Champions is at 1 — one enthusiast, no mandate. Performance Tracking is at 1 — no metrics. When that enthusiast leaves, this team drops to L1 within a sprint. This is a fragile L2, not a stable one.
 
-The matrix forces you to look at the pattern, not just the average.
+The matrix forces you to look at the pattern, not only the average.
 
 ---
 
@@ -202,7 +204,7 @@ The 5 dimensions above are your **diagnostic tool for a team**. At the organizat
 ![Enterprise-Wide AI SDLC/PDLC Scaling](assets/enterprise-ai-pdlc-scaling-matrix.png)
 *Source: EPAM AI Run Framework*
 
-In parallel, enterprise-wide capabilities mature alongside the tracks: from licenses and initial governance (L0 → L1), through a Living Library of shared artifacts and a Champion Network (L1 → L2), to a standardized enterprise library of prompts, agents, workflows, and MCP servers — and a Federated AI Agent Marketplace at L3.
+In parallel, enterprise-wide capabilities mature alongside the tracks: from licenses and initial governance (L0 → L1), through a Living Library of shared artefacts and a Champion Network (L1 → L2), to a standardized enterprise library of prompts, agents, workflows, and MCP servers — and a Federated AI Agent Marketplace at L3.
 
 **Why this matters for you:** the 5-dimension diagnostic tells you **where your team is**. Knowing **which track applies** tells you what the realistic next step looks like — and which enterprise capabilities you can lean on instead of building from scratch.
 
@@ -210,12 +212,12 @@ In parallel, enterprise-wide capabilities mature alongside the tracks: from lice
 
 ## 🤖 Useful: AI Maturity Advisor as CodeMie Agent
 
-Once you have scored your team, an assistant can translate that score into project-specific improvement steps — what to set up, which artifacts to start with, which Champions to recruit, and how to plan a systematic path toward higher maturity.
+Once you have scored your team, an assistant can translate that score into project-specific improvement steps — what to set up, which artefacts to start with, which Champions to recruit, and how to plan a systematic path toward higher maturity.
 
 > 📎 **AI Maturity Advisor** (EPAM AI/Run, on CodeMie) — analyzes AI maturity survey responses and recommends actionable improvement steps and strategies for advancing to higher levels.
 > https://codemie.lab.epam.com/#/assistants/feefc3a2-afdb-43fe-b338-1455dedf1f67
 
-**How to use it** (no extra prompt needed — just paste and send):
+**How to use it** (no extra prompt needed — paste and send):
 
 1. Paste your **project code** (e.g., `ADI-PAPS`, `SAP-WEB`). ⚠️ This does **not** work for internal projects.
 2. Or paste your **AI Maturity Survey answers** (from DC or Radar).

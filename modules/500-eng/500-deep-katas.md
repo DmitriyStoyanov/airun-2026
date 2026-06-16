@@ -4,7 +4,7 @@ series_id: 5.D
 module_id: 500
 title: Deep kata series — agent harness, spec-driven delivery, and independent review
 created: 2026-05-27
-last_reviewed: 2026-06-11
+last_reviewed: 2026-06-15
 status: review
 persona: role-specialist
 reference_case: learner-project
@@ -27,7 +27,7 @@ katas: [5.D.1, 5.D.2, 5.D.3, 5.D.4, 5.D.5, 5.D.6, 5.D.7, 5.D.8, 5.D.9, 5.D.10, 5
 
 *Reference case:* learner-project. Use one real repo and one real feature across the whole series. If you have no real repo, the K 5.W.1–5 sandbox is an acceptable substitute; record the substitution in `sessions/<task-id>/session-log.md` so the chain reads honestly. Switching repos mid-series breaks the carry-forward and forces a context reload every kata. Whatever subject you carried through the upstream modules — your own project, Meridian (Case A), or Kepler (Case B) — implement the feature you architected there, and let the Architecture Context Pack (ADRs + NFR budgets) seed your context bundle in K 5.D.1. On the Meridian case, a ready-made fit is the Phase-3 LLM-personalization panel whose architecture impact you analyzed in the Architecture module's flagship kata — that analysis becomes the spec or delta you implement here.
 
-*Artefact folder:* `artefacts/500-deep/` — fallback inputs live under [`artefacts/500-deep/_fallbacks/`](artefacts/500-deep/_fallbacks/); each kata also writes to its canonical repo path in the table below.
+*Artefact folder (curriculum repo):* `./modules/500-eng/artefacts/500-deep/` — you can find output examples there. Each kata after the first declares `consumes_from:` with a fallback under `_fallbacks/`; each kata also writes to its canonical repo path in the table below.
 
 Thirteen katas, thirty minutes each, including reading. All assume a working agentic coding setup (Claude Code, Cursor, GitHub Copilot, Codex, Goose, Junie, Kiro, or equivalent) and at least one application stack you can edit.
 
@@ -96,7 +96,7 @@ When a kata requires isolation, record the method used (A / B / C) in the kata's
 **Audience:** Engineering specialists
 **Micro-skill:** deriving a layered hot/warm/cold context bundle from a real repo by running an agent exploration pass, trimming the hot file to one screen, verifying one warm claim against the code, and recording the cold gaps the agent cannot infer.
 
-**Tools, cost, and access**
+**Tools, cost, and access:**
 - Primary tool: any agentic coding client that can read a repo (Claude Code, Cursor, Copilot, Junie, Goose). Free tier acceptable.
 - Required input: one sandbox or team repo with ≥ 10 source files and one non-trivial dependency. A freshly scaffolded `hello-world` is too shallow — the trimming step has no signal.
 - Carried-forward input: the Architecture Context Pack from the Architecture module — its ADRs and NFR budgets are the ideal seed for your warm-context layer, so the agent works inside the boundaries you set upstream. (Optional: any architecture notes your team already has.)
@@ -164,7 +164,7 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.1.sample.md
 **Audience:** Engineering specialists
 **Micro-skill:** splitting one re-used personal prompt into a portable Skill (`SKILL.md`) and a repo-specific rule fragment, then load-testing the Skill to confirm zero repo-fact leakage.
 
-**Tools, cost, and access**
+**Tools, cost, and access:**
 - Primary tool: any text editor (free). Optional: a Skill-compatible client (Claude Code, Cursor with Skills, Goose) for the native-load test.
 - Required input: one prompt you've personally used ≥ 3 times. Personal prompts are better — the leakage problem is more concrete with your own text. Fallback: the starter `pre-mortem` prompt from this module's materials.
 - Reference: any course-shipped Skill (`skills/pre-mortem/SKILL.md`) as a structural example.
@@ -239,7 +239,7 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.1.sample.md
 **Audience:** Engineering specialists
 **Micro-skill:** writing one server-side CI check that enforces a property no hook can guarantee, testing it against one failing diff and one passing diff, and documenting the admin step to make it required.
 
-**Tools, cost, and access**
+**Tools, cost, and access:**
 - Primary tool: a repo on a code-hosting platform with server-side CI (GitHub Actions, GitLab CI, Bitbucket Pipelines, Azure Pipelines).
 - Required setup: a repo where you can push a workflow file. Branch-protection access preferred; if you don't have it, document the admin step instead of executing it.
 - Optional: pre-commit and agent hooks. Hooks are convenience — CI is the enforcement floor.
@@ -316,7 +316,7 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.1.sample.md
 **Audience:** Engineering specialists (greenfield)
 **Micro-skill:** writing a feature spec that covers concurrency, error states, boundary inputs, and integration assumptions — then stress-testing it with a fresh agent session that has never seen the feature.
 
-**Tools, cost, and access**
+**Tools, cost, and access:**
 - Primary tool: any agentic coding client. Spec-Kit (`/speckit.specify`, `/speckit.plan`, `/speckit.tasks`) is convenient if installed; manual prompting works equally well.
 - Required input: one greenfield feature on your stack touching ≥ 2 modules with ≥ 1 non-trivial acceptance criterion. *"Add a `/healthz` endpoint"* is too thin. *"Add a paginated list endpoint with one filter, soft-rate-limited per user"* is the right size.
 - Optional input: K 5.D.1's context bundle, the Architecture Context Pack from the Architecture module, or a stack-specific NFR baseline.
@@ -399,7 +399,7 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.1.sample.md
 **Audience:** Engineering specialists (brownfield)
 **Micro-skill:** producing an explicit ADDED / MODIFIED / REMOVED delta for a change to existing code, spending disproportionate time on REMOVED, and writing a risk note for the highest-risk preserved behaviour.
 
-**Tools, cost, and access**
+**Tools, cost, and access:**
 - Primary tool: any agentic coding client. [OpenSpec](https://github.com/Fission-AI/OpenSpec) (`openspec` CLI / `/opsx:` slash-commands) is convenient if installed; the manual delta template below works equally well.
 - Required input: one real or representative brownfield change — rename a public field, deprecate a config flag, change a default value, split one endpoint into two, tighten a permission rule. The change must touch behaviour visible to a caller.
 - **Selection note.** Run this kata for changes to existing code. For greenfield, run K 5.D.4.
@@ -498,7 +498,7 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.4.sample.md
 **Audience:** Engineering specialists
 **Micro-skill:** breaking a spec or delta into 4–8 tasks, each producing a diff under 100 lines, each with explicit input / output / done-signal, seams between tasks named, and the smallest task marked *implement first*.
 
-**Tools, cost, and access**
+**Tools, cost, and access:**
 - Primary tool: any agentic coding client. Spec-Kit's `/speckit.plan` and `/speckit.tasks` if available; freeform prompting works equally well.
 - Required input: the spec from K 5.D.4 *or* the delta from K 5.D.5.
 - Required input: a sense of which task is the smallest — the one that produces one AC's worth of behaviour end-to-end in under 100 lines.
@@ -570,7 +570,7 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.6.sample.md
 **Audience:** Engineering specialists
 **Micro-skill:** running a supervised agent session on the smallest task, writing checkpoint notes at 15 minutes capturing rejected alternatives and discovered constraints, then composing a session log that records the verification gates run.
 
-**Tools, cost, and access**
+**Tools, cost, and access:**
 - Primary tool: any agentic coding client in supervised (interactive) mode. Async / autonomous mode is out of scope.
 - Required input: the spec/delta + plan + task list from prior katas, plus K 5.D.1's context bundle.
 - Required input: the task marked *"implement first"* from K 5.D.6.
@@ -656,7 +656,7 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.6.sample.md
 
 **Links.**
 - Deep Theory §5.10 — Maintenance & Support (checkpoints, session logs, supervised vs async).
-- [Anthropic — Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents).
+- [Anthropic — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents).
 
 ---
 
@@ -672,7 +672,7 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.7.sample.md
 **Audience:** Engineering specialists
 **Micro-skill:** generating tests in a session that has access to the spec and public interface signatures but not the implementation, then running them and adjudicating each failure as *bug / test bug / spec ambiguity*.
 
-**Tools, cost, and access**
+**Tools, cost, and access:**
 - Primary tool: an **isolated agent session** meeting the Context isolation standard. Tier A (different client or model family) or tier B (different profile / account, memory off) preferred; tier C is the floor.
 - Required input: the spec/delta from K 5.D.4 or K 5.D.5, plus the public interface signatures (function names, types, response shapes) of the code from K 5.D.7.
 - Required input: the test-harness conventions of the repo — how tests are named, where they live, how they run.
@@ -749,7 +749,7 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.8.sample.md
 **Audience:** Engineering specialists
 **Micro-skill:** running seven review lenses sequentially against an AI-generated diff — one prompt per lens — with findings ranked by severity, diff-line references, and a merge verdict driven by findings, not gut feeling.
 
-**Tools, cost, and access**
+**Tools, cost, and access:**
 - Primary tool: any agentic coding client run in an **isolated review session** meeting the Context isolation standard (tier A or B preferred) — distinct from the implementation session and the test session.
 - Required input: the diff from K 5.D.7 + the spec/delta from K 5.D.4 or K 5.D.5 + the independent tests from K 5.D.8.
 
@@ -800,6 +800,7 @@ The seven lenses, in order:
    Independent tests (read-only context):
    {{PASTE tests}}
    ```
+   *Load the four artefacts once in step 1; in a session that retains context, re-issue only the lens name and question each pass — the `{{PASTE …}}` blocks are only for a stateless tool. Seven lens passes plus the verdict fit one ~30-minute session.*
 9. Write the verdict at the top of `reviews/<pr-or-task-id>/review.md`: *approve* (no blockers, all majors documented), *request changes* (≥ 1 blocker or multiple majors), *hold* (need more evidence). The verdict must follow from the findings:
    ```
    Given all seven lens findings below, write the merge verdict
@@ -844,7 +845,7 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.9.sample.md
 **Audience:** Engineering specialists
 **Micro-skill:** running pre-mortem and edge-case-hunter adversarial moves on the implementation, picking the strongest non-obvious finding from each, and recording a resolution decision (*fix-now / accept-with-risk / defer-with-ticket*) per finding.
 
-**Tools, cost, and access**
+**Tools, cost, and access:**
 - Primary tool: any agentic coding client in a fresh session — ideally a **different model family** from the implementation session. Different model means different blind spots.
 - Required input: the diff from K 5.D.7, the spec/delta, the independent tests, and `reviews/<pr-or-task-id>/review.md` from K 5.D.9.
 - Optional input: the `pre-mortem` Skill from K 5.D.2 if you wrote one.
@@ -921,7 +922,7 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.10.sample.md
 **Audience:** Engineering specialists
 **Micro-skill:** assembling the PR evidence package — provenance block answering seven canonical questions, linked spec, linked review, linked tests, linked session log — and self-testing the PR by reading it as a stranger.
 
-**Tools, cost, and access**
+**Tools, cost, and access:**
 - Primary tool: GitHub, GitLab, or whichever PR platform the repo uses. Any agentic coding client for drafting the block.
 - Required input: every artefact from prior katas — spec or delta, plan and tasks, session log, independent tests, and the single review file with both seven-lens and adversarial sections.
 - Required input: a redaction pass — every linked artefact scanned for secrets, customer data, internal URLs, and proprietary content before push.
@@ -1018,7 +1019,7 @@ The L3 provenance block answers seven canonical questions:
 
 **Links.**
 - Deep Theory §5.10 — Maintenance & Support (provenance and PR evidence).
-- [Anthropic — Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents).
+- [Anthropic — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents).
 
 ---
 
@@ -1034,7 +1035,7 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.4.sample.md
 **Audience:** Engineering specialists (advanced extension)
 **Micro-skill:** running a structured defender/attacker debate on a real architectural fork in your own stack, marking each claim as *evidence-backed / assumption / unknown*, and writing a falsifiable decision with reversal-evidence criteria.
 
-**Tools, cost, and access**
+**Tools, cost, and access:**
 - Primary tool: **two sessions that each meet the Context isolation standard** — Claude + ChatGPT, Claude + Gemini, Cursor + Claude Code (tier A, strongly preferred), or same client with two re-authenticated accounts (tier B). Two tabs in the same client = same session.
 - Alternative tool: [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) Party Mode if available and stable in your setup.
 - Required input: one real architectural fork in your stack — a decision with two plausible options where the team has not yet committed. Sync vs async messaging, Postgres vs DynamoDB, server cache vs no cache, monorepo vs split repos.
@@ -1094,7 +1095,7 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.4.sample.md
 **Links.**
 - Deep Theory §5.4 — Code Quality & Review (structured debate framing).
 - [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) — Party Mode reference.
-- [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents).
+- [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents).
 
 ---
 
@@ -1110,7 +1111,7 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.7.sample.md
 **Audience:** Engineering specialists (advanced extension)
 **Micro-skill:** drafting a redaction-ready replay packet for one failing or risky agent run using the canonical template — sensitivity header, task/prompt, context snapshot, model and client metadata, ordered action log, output, triage note — with honest gaps where the client does not expose evidence.
 
-**Tools, cost, and access**
+**Tools, cost, and access:**
 - Primary tool: any agentic coding client where you can capture session metadata (prompt, model, time, tools called, output). Manual capture is acceptable.
 - Required input: one agent run that failed, was rejected, or produced a risky suggestion. **The run must be from your own work in the last week, or the provided scenario.** Hypothetical failures don't work — the packet must hold up against real ambiguity.
 - Optional: a second engineer willing to spend ten minutes triaging the failure using only the packet — useful for the falsifiable test, not required.

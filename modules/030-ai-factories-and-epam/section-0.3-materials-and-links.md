@@ -5,7 +5,7 @@
 | # | Material | Use it for |
 |---|----------|------------|
 | 1 | Section 0.2, Block 7 — AI Factory in Depth | Local AI Factory baseline before the network view |
-| 2 | Section 0.2 maturity gap analysis artifact | Current project maturity evidence |
+| 2 | Section 0.2 maturity gap analysis artefact | Current project maturity evidence |
 | 3 | Your current customer opportunity, proposal, RFP, or project brief | Raw material for the Factory Network Map |
 
 ## Internal knowledge to connect later

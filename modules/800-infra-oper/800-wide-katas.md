@@ -4,7 +4,7 @@ series_id: 8.W
 module_id: 800
 title: "Wide kata series — read and ready one cloud-hosted app end-to-end"
 created: 2026-05-30
-last_reviewed: 2026-06-11
+last_reviewed: 2026-06-15
 status: review
 persona: non-role-learner
 reference_case: learner-project
@@ -30,12 +30,12 @@ Six katas, ~15 min each, ~90 min total. None requires a cloud account, a credit 
 *Reference case:* **Pick one and stay on it across all six katas.**
 
 - **Your own project** (best, highest-signal) — one service your team runs and supports. Use this whenever you can; an NDA that blocks committing artefacts to a shared repo is the only reason to fall back.
-- **[Case A — Meridian Retail Group](../001-reference-cases.md)** — `cart-api`, a checkout service that calls an AI "summarise my cart" step. This is the worked illustration the six katas below run on.
-- **[Case B — Kepler Insurance](../001-reference-cases.md)** — a migrating app from the Azure cutover portfolio, e.g. the **Claims API** or a **Policy Admin** service.
+- **Reference Cases** — Case A (Learn portal or curriculum repo: `./modules/001-reference-cases.md`) — Meridian Retail Group: `cart-api`, a checkout service that calls an AI "summarise my cart" step. This is the worked illustration the six katas below run on.
+- **Reference Cases** — Case B — Kepler Insurance: a migrating app from the Azure cutover portfolio, e.g. the **Claims API** or a **Policy Admin** service.
 
 The artefacts compound into one pack, so switching subject mid-series breaks the chain. The worked inputs below use `cart-api` as the illustration; **if you picked Case B or your own project, read "`cart-api`" as your chosen service** (the Claims API, a Policy Admin app, or your own) and substitute its real shape throughout — its replicas, dependencies, and whether it has an AI step.
 
-*Artefact folder:* `artefacts/800-wide/` — every kata writes one file here. Each kata after the first names a `dependency_fallback` sample you can paste if you joined the series late.
+*Artefact folder (curriculum repo):* `./modules/800-infra-oper/artefacts/800-wide/` — you can find output examples there.
 
 ---
 
@@ -77,7 +77,7 @@ The artefacts compound into one pack, so switching subject mid-series breaks the
 **Outcome.** You can read an app's brief and produce a component map that names what operations owns versus what you own.
 
 **Links.**
-- [Wide Theory, Block 1 — What Infrastructure & Operations owns](800-wide-theory.md)
+- Wide Theory → Block 1 — What Infrastructure & Operations owns (**800-INFRA-OPER:Wide:Theory**, curriculum repo: `./modules/800-infra-oper/800-wide-theory.md`)
 - [Mermaid Live editor](https://mermaid.live)
 
 ---
@@ -102,7 +102,7 @@ dependency_fallback: artefacts/800-wide/_fallbacks/8.W.1.sample.md
 
 **Input.** The service shape from your stack map: *"`cart-api`: 3 replicas, ~512Mi memory each, listens on port 8080, has a `/healthz` endpoint, needs a `DATABASE_URL` and a `DIAL_API_KEY`."*
 
-> If you skipped Kata 8.W.1, paste the sample stack map from `artefacts/800-wide/_fallbacks/8.W.1.sample.md` for context.
+> If you skipped K 8.W.1, paste the sample stack map from `artefacts/800-wide/_fallbacks/8.W.1.sample.md` for context.
 
 **Goal.** One file, `artefacts/800-wide/02-deploy-manifest.md`, holding the generated manifest *and* a fresh-session audit table: each missing production control, why it matters, and the one-line fix.
 
@@ -125,12 +125,12 @@ dependency_fallback: artefacts/800-wide/_fallbacks/8.W.1.sample.md
 **Tips: failure modes I've actually seen.**
 - Auditing in the same session that wrote it — the model defends its own draft; open a clean session or the review is theatre.
 - "Looks fine" with no table — force the four-column gap list; an audit with no findings on a first-draft manifest missed them.
-- Treating a missing readiness probe as cosmetic — it is the difference between a rolling deploy and a customer-visible outage; that gap returns in Kata 8.W.4.
+- Treating a missing readiness probe as cosmetic — it is the difference between a rolling deploy and a customer-visible outage; that gap returns in K 8.W.4.
 
 **Outcome.** You can generate a deployment manifest and audit it in a fresh session for the controls that keep a service alive.
 
 **Links.**
-- [Wide Theory, Block 2 — Getting a released app onto the floor](800-wide-theory.md)
+- Wide Theory → Block 2 — Getting a released app onto the floor (**800-INFRA-OPER:Wide:Theory**, curriculum repo: `./modules/800-infra-oper/800-wide-theory.md`)
 
 ---
 
@@ -152,9 +152,9 @@ dependency_fallback: artefacts/800-wide/_fallbacks/8.W.2.sample.md
 
 **Challenge.** The pipeline is the only path your code takes to production, which makes it the highest-value thing for an attacker to compromise — and a first-draft workflow usually trusts unpinned third-party actions and long-lived secrets. You generate the workflow, then check it against the six controls that stop a poisoned build from shipping.
 
-**Input.** The pipeline ask: *"Build, test, security-scan, and deploy `cart-api` as a container image on every push to `main`."* Plus the manifest from Kata 8.W.2 as the deploy target.
+**Input.** The pipeline ask: *"Build, test, security-scan, and deploy `cart-api` as a container image on every push to `main`."* Plus the manifest from K 8.W.2 as the deploy target.
 
-> If you skipped Kata 8.W.2, paste the sample manifest from `artefacts/800-wide/_fallbacks/8.W.2.sample.md`.
+> If you skipped K 8.W.2, paste the sample manifest from `artefacts/800-wide/_fallbacks/8.W.2.sample.md`.
 
 **Goal.** One file, `artefacts/800-wide/03-ci-workflow.md`, holding the generated workflow *and* a fresh-session audit of the six supply-chain controls: pinned action versions, short-lived OIDC credentials (not stored long-lived secrets), image signing/provenance, dependency + image scanning, least-privilege token scope, and a rollback gate.
 
@@ -180,7 +180,7 @@ dependency_fallback: artefacts/800-wide/_fallbacks/8.W.2.sample.md
 **Outcome.** You can generate a CI/CD workflow and audit it against the six supply-chain controls that keep the build path trustworthy.
 
 **Links.**
-- [Wide Theory, Block 2 — Getting a released app onto the floor](800-wide-theory.md)
+- Wide Theory → Block 2 — Getting a released app onto the floor (**800-INFRA-OPER:Wide:Theory**, curriculum repo: `./modules/800-infra-oper/800-wide-theory.md`)
 
 ---
 
@@ -204,7 +204,7 @@ dependency_fallback: artefacts/800-wide/_fallbacks/8.W.2.sample.md
 
 **Input.** The incident: *"Half of `cart-api`'s pods are in `CrashLoopBackOff`. The events show `OOMKilled`. The crash started 20 minutes after a deploy that added the AI summarise step. Error rate is climbing; latency on healthy pods is rising as they absorb the load."*
 
-> If you skipped Kata 8.W.2, paste the sample manifest from `artefacts/800-wide/_fallbacks/8.W.2.sample.md` — its missing resource limits are a clue.
+> If you skipped K 8.W.2, paste the sample manifest from `artefacts/800-wide/_fallbacks/8.W.2.sample.md` — its missing resource limits are a clue.
 
 **Goal.** One file, `artefacts/800-wide/04-incident-runbook.md`: three ranked hypotheses with the evidence for each, the cheapest next diagnostic step, the fix, and a reusable runbook entry (detection signal → diagnosis steps → fix → rollback → which support tier owns it).
 
@@ -213,7 +213,7 @@ dependency_fallback: artefacts/800-wide/_fallbacks/8.W.2.sample.md
 **Steps.**
 1. Paste the incident into your AI tool and ask for three ranked hypotheses, each with the supporting evidence and the cheapest step to confirm or kill it.
 2. Push back on any hypothesis with no evidence — `OOMKilled` after a memory-hungry new step points hard at a missing/too-low memory limit, not a network blip.
-3. Name the immediate mitigation (roll back the deploy — the pipeline from Kata 8.W.3 should make this one step) and the durable fix (set the right resource limits — the gap Kata 8.W.2 flagged).
+3. Name the immediate mitigation (roll back the deploy — the pipeline from K 8.W.3 should make this one step) and the durable fix (set the right resource limits — the gap K 8.W.2 flagged).
 4. Write the runbook entry in five rows — detection, diagnosis, fix, rollback, owning support tier — and save to `04-incident-runbook.md`.
 
 **Tips: failure modes I've actually seen.**
@@ -224,8 +224,8 @@ dependency_fallback: artefacts/800-wide/_fallbacks/8.W.2.sample.md
 **Outcome.** You can diagnose a production incident with ranked hypotheses and leave a runbook that lets a lower support tier handle the recurrence.
 
 **Links.**
-- [Wide Theory, Block 4 — What stops it when it fails](800-wide-theory.md)
-- [Wide Theory, Block 5 — Supporting it after release](800-wide-theory.md)
+- Wide Theory → Block 4 — What stops it when it fails (**800-INFRA-OPER:Wide:Theory**, curriculum repo: `./modules/800-infra-oper/800-wide-theory.md`)
+- Wide Theory → Block 5 — Supporting it after release (**800-INFRA-OPER:Wide:Theory**, curriculum repo: `./modules/800-infra-oper/800-wide-theory.md`)
 
 ---
 
@@ -258,7 +258,7 @@ dependency_fallback: artefacts/800-wide/_fallbacks/8.W.1.sample.md
 | AI calls / month | 3,000,000 |
 | AI price | $2.50 / M input · $10 / M output (verify against the current list) |
 
-> If you skipped Kata 8.W.1, paste the sample stack map from `artefacts/800-wide/_fallbacks/8.W.1.sample.md` for the component list.
+> If you skipped K 8.W.1, paste the sample stack map from `artefacts/800-wide/_fallbacks/8.W.1.sample.md` for the component list.
 
 **Goal.** One file, `artefacts/800-wide/05-cost-estimate.md`, with line-by-line arithmetic, the monthly total split into **cloud rent** and **AI meter**, the team that owns the spend, a *ship / ship-with-mitigation / reject* line against a threshold, and the **DIAL cost-cap value** you would set.
 
@@ -278,7 +278,7 @@ dependency_fallback: artefacts/800-wide/_fallbacks/8.W.1.sample.md
 **Outcome.** You can estimate an app's monthly cost, split rent from meter, and name the gateway cap that bounds the AI spend.
 
 **Links.**
-- [Wide Theory, Block 3 — What it costs to run](800-wide-theory.md)
+- Wide Theory → Block 3 — What it costs to run (**800-INFRA-OPER:Wide:Theory**, curriculum repo: `./modules/800-infra-oper/800-wide-theory.md`)
 - [OpenAI pricing](https://openai.com/api/pricing) · [Anthropic pricing](https://claude.com/pricing)
 
 ---
@@ -303,7 +303,7 @@ dependency_fallback: artefacts/800-wide/_fallbacks/8.W.5.sample.md
 
 **Input.** Your files `01`–`05` from this series. The six readiness questions: how it deploys and rolls back · who gets paged · what's monitored · per-month cost and the cap · the kill-switch · which support tier owns the top two ticket types.
 
-> If you skipped Kata 8.W.5, paste the sample cost estimate from `artefacts/800-wide/_fallbacks/8.W.5.sample.md`.
+> If you skipped K 8.W.5, paste the sample cost estimate from `artefacts/800-wide/_fallbacks/8.W.5.sample.md`.
 
 **Goal.** One file, `artefacts/800-wide/06-readiness-brief.md` — a one-page **Cloud Operations & Support Pack** readout: the deploy/rollback path, the top failure and its runbook, the monthly cost and cap, the maturity gap, the L1–L3 support handover for the top tickets, and the six questions answered or flagged `UNKNOWN — owner needed`.
 
@@ -323,8 +323,8 @@ dependency_fallback: artefacts/800-wide/_fallbacks/8.W.5.sample.md
 **Outcome.** You can assemble a Cloud Operations & Support Pack brief and run the readiness conversation that decides whether an app is safe to operate and support.
 
 **Links.**
-- [Wide Theory, Block 6 — the per-role readiness questions](800-wide-theory.md)
-- [Security module (consumes this brief)](../900-security/900-index.md)
+- Wide Theory → Block 6 — the per-role readiness questions (**800-INFRA-OPER:Wide:Theory**, curriculum repo: `./modules/800-infra-oper/800-wide-theory.md`)
+- Security module — consumes this brief (**900-SECURITY:Index**, curriculum repo: `./modules/900-security/900-index.md`)
 
 ---
 

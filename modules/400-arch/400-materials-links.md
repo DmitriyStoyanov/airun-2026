@@ -2,8 +2,8 @@
 
 ### Required Materials
 - The Wide and Deep Theory files in this module.
-- The [Meridian Retail Group brief](../001-reference-cases.md#case-a--omnichannel-commerce-platform-for-a-global-retailer) (Case A).
-- The [glossary](../000-glossary.md) for architecture terms used in this module.
+- The Meridian Retail Group brief — **Reference Cases** — Case A (Learn portal or curriculum repo: `./modules/001-reference-cases.md#case-a-omnichannel-commerce-platform-for-a-global-retailer`).
+- The **glossary** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md`) for architecture terms used in this module.
 
 ### Internal Knowledge
 - EPAM **DIAL** and **CodeMie** as the gen-AI surfaces for diagram, ADR, and NFR generation.
@@ -16,7 +16,7 @@
 
 ### Reference Cases and task menu
 
-This module runs on **[Case A — Meridian Retail Group](../001-reference-cases.md#case-a--omnichannel-commerce-platform-for-a-global-retailer)** — the omnichannel-commerce platform whose carry-forward chain you inherit from the Design module. Use a real architecture problem from your current project if you have one; otherwise stay on Meridian across every kata so your artefacts compound. The Meridian tasks this role naturally handles:
+This module runs on **Reference Cases** — Case A — Meridian Retail Group (Learn portal or curriculum repo: `./modules/001-reference-cases.md#case-a-omnichannel-commerce-platform-for-a-global-retailer`) — the omnichannel-commerce platform whose carry-forward chain you inherit from the Design module. Use a real architecture problem from your current project if you have one; otherwise stay on Meridian across every kata so your artefacts compound. The Meridian tasks this role naturally handles:
 
 1. Mine the four-layer context from the Meridian brief and surface its implicit assumptions.
 2. Generate three conceptually different ways to bridge online and in-store inventory while SAP ECC stays the source of truth, and choose one with a trade-off matrix.

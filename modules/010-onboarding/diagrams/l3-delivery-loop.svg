@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 310" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="960" height="310" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="l3-delivery-loop--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+  <text x="480" y="26" text-anchor="middle" font-weight="700" fill="#333" font-size="14">The L3 delivery loop — humans at the checkpoints, agents do the work</text>
+
+  <!-- Lane bands -->
+  <rect x="8" y="44" width="944" height="72" fill="#eaf3fa" rx="4"/>
+  <rect x="8" y="120" width="944" height="72" fill="#f3ecfa" rx="4"/>
+  <rect x="8" y="196" width="944" height="72" fill="#fbf0e6" rx="4"/>
+  <text x="18" y="84" fill="#1d5f8a" font-size="11" font-weight="600">Human</text>
+  <text x="18" y="160" fill="#55237d" font-size="11" font-weight="600">AI agents</text>
+  <text x="18" y="236" fill="#7a4a1e" font-size="11" font-weight="600">Tests / QA</text>
+
+  <!-- Human lane -->
+  <rect x="130" y="58" width="120" height="44" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="190" y="78" text-anchor="middle" fill="#1d5f8a" font-size="12" font-weight="600">Spec</text>
+  <text x="190" y="93" text-anchor="middle" fill="#1d5f8a" font-size="9">human writes</text>
+  <rect x="290" y="58" width="130" height="44" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="355" y="78" text-anchor="middle" fill="#1d5f8a" font-size="12" font-weight="600">Human review</text>
+  <text x="355" y="93" text-anchor="middle" fill="#1d5f8a" font-size="9">&amp; approve</text>
+
+  <!-- AI lane -->
+  <rect x="470" y="134" width="120" height="44" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="530" y="161" text-anchor="middle" fill="#55237d" font-size="12" font-weight="600">Draft agent</text>
+  <rect x="620" y="134" width="120" height="44" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="680" y="161" text-anchor="middle" fill="#55237d" font-size="12" font-weight="600">Critic agent</text>
+  <rect x="770" y="134" width="170" height="44" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="855" y="154" text-anchor="middle" fill="#55237d" font-size="12" font-weight="600">Implementation</text>
+  <text x="855" y="170" text-anchor="middle" fill="#55237d" font-size="12" font-weight="600">agent</text>
+
+  <!-- Tests / QA lane -->
+  <rect x="470" y="210" width="470" height="44" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="705" y="237" text-anchor="middle" fill="#7a4a1e" font-size="12" font-weight="600">Tests / QA — parallel flow off the same spec</text>
+
+  <!-- Arrows -->
+  <line x1="250" y1="80" x2="290" y2="80" stroke="#999" stroke-width="1.5" marker-end="url(#l3-delivery-loop--arrow)"/>
+  <line x1="420" y1="92" x2="470" y2="136" stroke="#999" stroke-width="1.5" marker-end="url(#l3-delivery-loop--arrow)"/>
+  <line x1="590" y1="156" x2="620" y2="156" stroke="#999" stroke-width="1.5" marker-end="url(#l3-delivery-loop--arrow)"/>
+  <line x1="740" y1="156" x2="770" y2="156" stroke="#999" stroke-width="1.5" marker-end="url(#l3-delivery-loop--arrow)"/>
+  <line x1="340" y1="102" x2="500" y2="210" stroke="#999" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#l3-delivery-loop--arrow)"/>
+
+  <text x="480" y="294" text-anchor="middle" fill="#888" font-size="10">A spec you write and review; agents draft, critique, and implement under your checkpoints</text>
+</svg>
