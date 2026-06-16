@@ -2,8 +2,8 @@
 
 This repository holds the learner-facing modules of the AI-Native SDLC Bootcamp **and** doubles as a
 personalized **AI tutor** that teaches them. Open the folder with your coding agent and it adapts the
-course to your role, experience, and preferred tone — grounding every answer in the curriculum and
-coaching you through the hands-on katas.
+course to your role and experience — speaking in the voice that fits your role, grounding every answer
+in the curriculum, and coaching you through the hands-on katas.
 
 > **What's owned where.** `modules/` is a read-only mirror, synced from an upstream `curriculum` repo
 > and overwritten on each sync — don't edit it; curriculum changes belong upstream. This README and the
@@ -18,7 +18,7 @@ coaching you through the hands-on katas.
 
 1. **Open this folder in your coding agent** — Claude Code, Cursor, Codex, Copilot, Gemini CLI, ….
 2. **Say hi, or run `/setup`.** On a first session the tutor introduces itself and runs a short
-   interview (role, experience, tone, goal, running case), then saves your **profile** to
+   four-question interview (name, role, experience, running case), then saves your **profile** to
    `.tutor/profile.md`. It loads automatically every session afterwards, so the tutor remembers you and
    recalls where you left off.
 3. **Then just ask** — or use the commands below.
@@ -28,10 +28,9 @@ coaching you through the hands-on katas.
 | Command | What it does |
 |---------|--------------|
 | `/setup` | Interview you and create/update your learner profile. |
-| `/tutor` | Start or resume a session — recalls where you left off and suggests the next step. |
+| `/tutor` | Start or resume a session — recalls where you left off, suggests the next step, and walks you through the module's Wide and Deep stages. |
 | `/explain <topic>` | Explain theory or answer a question, grounded in the modules and cited. |
 | `/kata <which>` | Coach you through a kata — it won't solve it for you. |
-| `/progress` | Summarize your progress and recommend what's next. |
 
 Slash commands work in **Claude Code** and **Cursor**. On other agents, just ask in plain language
 ("explain the Deep theory in module 500", "coach me through the first QA kata", "where should I go
@@ -51,7 +50,7 @@ next?") — the same behaviors apply.
 1. **First time:** `/setup`.
 2. **Each module:** `/tutor` to resume → `/explain` the theory → `/kata` to practice (it coaches; you
    produce the artefact).
-3. **When unsure where to go:** `/progress`.
+3. **When unsure where to go:** `/tutor` — it picks up the in-progress module or suggests the next one.
 
 Your profile carries over between tools, so you can switch between Claude Code and Cursor freely.
 
