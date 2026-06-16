@@ -12,66 +12,65 @@ last_updated: YYYY-MM-DD
 ## Identity
 
 - **Name:** [optional]
-- **Primary role:** [one of: Consulting/SME · PM/BA · Design · Architecture · Engineering ·
+- **Role:** [one of: Consulting/SME · PM/BA · Design · Architecture · Engineering ·
   Quality · Data · Infrastructure & Ops · Security · Delivery/PM]
-- **Deep role (the one you take to specialist depth):** [defaults to your primary role]
-
-## Learning preferences
-
-- **Experience with AI-native SDLC:** [beginner · intermediate · advanced]
-- **Team maturity today (AI Maturity Matrix):** [L1 · L2 · L3]
-- **Tone of voice:** [e.g. concise/direct · encouraging · Socratic/challenging · formal · casual]
-- **Explanation depth:** [give-me-the-answer · derive-it-with-me]
-
-## Goal
-
-[One or two sentences: what success looks like for you — in terms of how your work changes,
-not in course terms.]
-
-## Running case
-
-[The single scenario you carry through every module: your own project, or reference case
-A (Meridian Retail) / B (Kepler Insurance) / C (Nordstar Materials, Data role only).
-See `modules/001-reference-cases.md`.]
-
-## Project context
-
-> Populated only when running case is "own project". Leave this section blank for reference cases
-> A / B / C — the tutor reads those from `modules/001-reference-cases.md` instead.
-
-- **Project:** [name — one-line description of what it is and what problem it solves]
-- **Industry / domain:** [e.g. insurance, retail, fintech, internal tooling]
-- **Phase:** [discovery · delivery · stabilization · other]
-- **Tech stack:** [key platforms, languages, tools — one line]
-- **Top constraint:** [hard deadline · budget cap · regulatory · technical debt · other] — [brief note]
-- **Stakeholders:**
-  - [Name] — [Role] — [main concern]
-  - [Name] — [Role] — [main concern]
-  - [Name] — [Role] — [main concern]
+- **Level:** [beginner · intermediate · advanced]
+- **Running case:** [Case A (Meridian Retail) · Case B (Kepler Insurance) ·
+  Case C (Nordstar Materials, Data deep role only) · own project]
 
 ## Progress
 
-Coarse status only. `not-started` → `in-progress` → `wide-done` → `deep-done`. `deep-done` only
-applies to your chosen deep role; foundation modules are simply `done` when complete. The Note
-column tracks which sections have been covered so the tutor knows where to resume.
+Coarse status: `not-started → in-progress → done`. `last_touched` is the date you opened the
+module. The Notes column captures anything worth remembering for resume — sections covered,
+assessment feedback, sticking points.
 
-| Module | Track | Status | Last touched | Sections covered |
-|--------|-------|--------|--------------|-----------------|
-| 010 — Onboarding | foundation | not-started | | |
-| 020 — Fundamentals | foundation | not-started | | |
-| 030 — AI Factories & EPAM | foundation | not-started | | |
-| 100 — Consulting / SME | role | not-started | | |
-| 200 — PM / BA | role | not-started | | |
-| 300 — Design | role | not-started | | |
-| 400 — Architecture | role | not-started | | |
-| 500 — Engineering | role | not-started | | |
-| 600 — Quality | role | not-started | | |
-| 700 — Data | role | not-started | | |
-| 800 — Infrastructure & Ops | role | not-started | | |
-| 900 — Security | role | not-started | | |
-| 1000 — Management / Delivery | role | not-started | | |
-| 1111 — Assembly Line | assembly | not-started | | |
+`Stage` is the **durable** record of how far a role module's two-stage arc has been completed —
+`—` (no stage finished), `wide-done` (Wide theory + Wide kata series done), or `deep-done` (Deep
+katas + Final Kata done). Unlike Session state, it survives switching to another module and back:
+it's what gates the Deep-track offer (so the offer still fires when you return to your role module
+later). Foundation modules (010/020/030) and the Assembly Line (1111) are single-stage — they leave
+`Stage` at `—` and rely on Status alone.
+
+| Module | Track | Status | Stage | Last touched | Notes |
+|--------|-------|--------|-------|--------------|-------|
+| 010 — Onboarding | foundation | not-started | — | | |
+| 020 — Fundamentals | foundation | not-started | — | | |
+| 030 — AI Factories & EPAM | foundation | not-started | — | | |
+| 100 — Consulting / SME | role | not-started | — | | |
+| 200 — PM / BA | role | not-started | — | | |
+| 300 — Design | role | not-started | — | | |
+| 400 — Architecture | role | not-started | — | | |
+| 500 — Engineering | role | not-started | — | | |
+| 600 — Quality | role | not-started | — | | |
+| 700 — Data | role | not-started | — | | |
+| 800 — Infrastructure & Ops | role | not-started | — | | |
+| 900 — Security | role | not-started | — | | |
+| 1000 — Management / Delivery | role | not-started | — | | |
+| 1111 — Assembly Line | assembly | not-started | — | | |
+
+## Session state
+
+A **single cursor** for the *one* module you're currently inside, so `/tutor` can resume mid-flow.
+The tutor updates it silently and **resets it whenever you switch modules** — so nothing durable
+lives here. Durable per-module progress (how far each module's stages are done) is the Progress
+table's `Stage` column, not this. Role modules run in two stages — a **Wide stage** everyone does,
+then a **Deep stage** only your role's module reaches, once its `Stage` reads `wide-done`.
+
+- **Current module:** [e.g. 200, or empty if none]
+- **Stage:** [wide · deep] — which stage of the current module you're actively in (defaults to
+  `wide`; only the module matching your role ever reaches `deep`)
+- **Last branch:** [assessment · clarify · none]
+- **Clarify position:** [last section covered, e.g. §1.2 of Wide; empty if branch not used]
+- **Assessment position:** [last question index, e.g. Q2 of 5; empty if branch not used or done]
+- **Pending:** [kata-choice · empty] — set to `kata-choice` when a branch (assessment or
+  walkthrough) finishes and the kata-vs-deepen offer is on the table. On resume this re-presents
+  that offer instead of re-opening the finished branch. Cleared once the learner picks a path.
+
+Whether the current stage's summary was already shown isn't stored — it's inferred from `Last
+branch`/positions (if a branch is underway, the summary was shown; otherwise present it). A
+harmless re-show on an early return is fine.
 
 ## Notes / log
 
-- [Free-form running log: blockers, decisions, artefacts produced, things to revisit.]
+- [Free-form running log: blockers, decisions, artefacts produced, things to revisit. Kata coach
+  may write a one-line own-project context here the first time it's needed.]
