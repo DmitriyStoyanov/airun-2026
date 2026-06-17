@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 390" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="900" height="390" fill="#fafafa" rx="8"/>
+  <text x="450" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">One starter template, variable depth</text>
+
+  <!-- artifact panel -->
+  <rect x="270" y="54" width="360" height="282" fill="#f0f0f0" stroke="#ccc" rx="4"/>
+  <rect x="290" y="78" width="320" height="42" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="450" y="96" text-anchor="middle" font-size="12" font-weight="600" fill="#55237d">Standard discovery starter template</text>
+  <text x="450" y="112" text-anchor="middle" font-size="9" fill="#55237d">fixed structure, right-sized content</text>
+
+  <rect x="290" y="142" width="320" height="78" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="306" y="164" font-size="11" font-weight="600" fill="#1d5f8a">Stable core fields</text>
+  <text x="306" y="184" font-size="9" fill="#333">Terminology · workflows · KPIs · failure modes</text>
+  <text x="306" y="200" font-size="9" fill="#333">Source trail · owner · refresh trigger</text>
+
+  <rect x="290" y="236" width="320" height="54" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="306" y="258" font-size="11" font-weight="600" fill="#7a4a1e">Extension sections</text>
+  <text x="306" y="278" font-size="9" fill="#333">Regulated domains · data-heavy work · unusual constraints</text>
+
+  <rect x="290" y="304" width="320" height="22" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="450" y="319" text-anchor="middle" font-size="9" font-weight="600" fill="#1e6b2a">Engagement-tier notes + what was not validated</text>
+
+  <!-- callouts -->
+  <rect x="24" y="88" width="210" height="74" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="40" y="112" font-size="11" font-weight="600" fill="#1d5f8a">Enough structure for reuse</text>
+  <text x="40" y="132" font-size="9" fill="#333">Fields stay comparable across teams</text>
+  <text x="40" y="148" font-size="9" fill="#333">and feed cross-engagement retrieval</text>
+
+  <polyline points="234,124 270,124 290,164" fill="none" stroke="#999" stroke-width="1"/>
+  <circle cx="290" cy="164" r="2.5" fill="#999"/>
+
+  <rect x="666" y="88" width="210" height="74" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="682" y="112" font-size="11" font-weight="600" fill="#7a4a1e">Enough flexibility to fit</text>
+  <text x="682" y="132" font-size="9" fill="#333">Teams shorten sections without</text>
+  <text x="682" y="148" font-size="9" fill="#333">changing the underlying structure</text>
+
+  <polyline points="666,124 630,124 610,258" fill="none" stroke="#999" stroke-width="1"/>
+  <circle cx="610" cy="258" r="2.5" fill="#999"/>
+
+  <rect x="24" y="242" width="210" height="74" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="40" y="266" font-size="11" font-weight="600" fill="#1e6b2a">Lighten deliberately</text>
+  <text x="40" y="286" font-size="9" fill="#333">Record skipped depth and</text>
+  <text x="40" y="302" font-size="9" fill="#333">unvalidated assumptions</text>
+
+  <polyline points="234,278 270,278 290,315" fill="none" stroke="#999" stroke-width="1"/>
+  <circle cx="290" cy="315" r="2.5" fill="#999"/>
+
+  <rect x="666" y="242" width="210" height="74" fill="#fde8e8" stroke="#c94a4a" rx="4"/>
+  <text x="682" y="266" font-size="11" font-weight="600" fill="#8a1d1d">Avoid two failure modes</text>
+  <text x="682" y="286" font-size="9" fill="#333">Too large becomes ceremony</text>
+  <text x="682" y="302" font-size="9" fill="#333">Too thin invites local variants</text>
+
+  <line x1="666" y1="278" x2="610" y2="278" stroke="#999" stroke-width="1"/>
+  <circle cx="610" cy="278" r="2.5" fill="#999"/>
+
+  <text x="450" y="366" text-anchor="middle" font-size="10" fill="#888">The control point is the template: common structure first, variable depth second</text>
+</svg>

@@ -25,7 +25,7 @@ katas: [7.D.1, 7.D.2, 7.D.3, 7.D.4, 7.D.5, 7.D.6, 7.D.7]
 
 *Superpower moment:* You produced the full governed-data-product pack a senior data engineer ships on a real engagement — spec, contract, ingestion, SCD2, end-to-end quality with auto-ticketing, lineage, and a schema-change runbook.
 
-*Specialist outcome:* the governed data product pack — a data product PRD/STTM, a physical schema plus ODCS contract, an ingestion module, an SCD2 dimension, a DQ end-to-end suite with auto-ticketing, lineage plus catalog plus end-user doc, and a schema-change runbook.
+*Specialist outcome:* the governed data product pack — a data product PRD/STTM, an ODCS contract, an ingestion module, an SCD2 dimension, a DQ end-to-end suite with auto-ticketing, lineage plus catalog plus end-user doc, and a schema-change runbook.
 
 *Reference case:* Case C — Customer 360 on Databricks (Nordstar Materials) (full detail in the course **Reference Cases** — Learn portal or curriculum repo: `./modules/001-reference-cases.md`) — runnable on synthetic retail / course-completion data as your training ground; re-run against Case C on a real engagement (or your own project) as extended practice.
 
@@ -34,7 +34,7 @@ katas: [7.D.1, 7.D.2, 7.D.3, 7.D.4, 7.D.5, 7.D.6, 7.D.7]
 These seven katas are for data specialists. Each kata runs ~30 minutes, including reading. All assume you have completed the Wide kata series — the Deep katas build on the retail pipeline and the course-completion pipeline established there. AI is in the loop throughout: it drafts each artefact, and you verify the business rules and sign off before it ships. Each kata maps to a phase of the EPAM ADLC (Analytics Development Life Cycle), the data-delivery lifecycle framework in this module's Materials and Links.
 
 **Tools across all katas:**
-- AI: EPAM DIAL (the EPAM-owned general-AI gateway); Claude or ChatGPT (free tier minimum) as alternatives.
+- AI: EPAM DIAL (the EPAM-owned general-AI gateway); Claude, ChatGPT, or GitHub Copilot as alternatives.
 - DuckDB + Python (local or Google Colab).
 - A GitHub account (for K 7.D.5 auto-ticketing).
 - A text editor for YAML / Markdown artefacts.
@@ -46,7 +46,7 @@ These seven katas are for data specialists. Each kata runs ~30 minutes, includin
 ##### Kata K 7.D.1 — Specify a governed data product
 
 **Time:** ~30 min | **Difficulty:** Intermediate | **Audience:** Data engineers, analytics engineers, data analysts
-**Micro-skill:** produce a complete data product PRD (STTM, KPIs, access control, retention) using AI to draft, then apply business judgment to verify every formula and rule before signing off.
+**Micro-skill:** build a reusable skill that produces a complete data product PRD (STTM, KPIs, SLA, late-data policy, DQ expectations, access control, retention), then apply business judgment to verify every formula and rule before signing off.
 
 **Tools, cost, and access**
 - Primary tool: EPAM DIAL (the EPAM-owned general-AI gateway). This kata sits in the **Learn + Plan** phase of the EPAM ADLC.
@@ -58,61 +58,61 @@ These seven katas are for data specialists. Each kata runs ~30 minutes, includin
 
 **Input.** A business requirement to specify (the regional-sales requirement folded into the prompt below) and your K 7.W.4 silver dataset for manual formula checks.
 
-**Goal.** A `00-data-prd.md` file with a verified STTM, KPI definitions whose formulas you checked by hand, an access-control specification at row and column granularity, a retention policy with business rationale, and your name and sign-off date.
+**Goal.** A `00-data-prd.md` file with a verified STTM, KPI definitions whose formulas you checked by hand, an SLA and late-data policy, a DQ expectations table per dimension, an access-control specification at row and column granularity, a retention policy with business rationale, and your name and sign-off date.
 
-**Superpower moment.** A non-engineer can read your PRD and see exactly what every number means, who is allowed to see it, and how long it lives — before a single line of pipeline code exists.
+**Superpower moment.** A non-engineer can read your PRD and see exactly what every number means, who is allowed to see it, how late the data can be before it is unfit for use, and how long it lives — before a single line of pipeline code exists.
 
 **Steps.**
-1. Draft the PRD with this prompt, then review the generated PRD before doing anything else:
+1. Before running anything, build the reusable skill that will produce this PRD. A skill file is reusable across every data product you ship; a one-off prompt is not. Ask AI to create an AI skill (for your AI tool):
    ```
-   I need to build a data product for a retail company. The business requirement is:
+   Create an AI skill file called `data-product-prd.md`.
+   The skill interviews the user to gather a data product specification,
+   then produces a complete PRD. It must ask for (and not proceed without):
+   - Business requirement (plain language)
+   - Target consumers and their roles
+   - SLA: freshness cadence (how recent must the data be) and uptime requirement
+   - Late data policy: what happens when the source arrives late —
+     wait and hold the previous version, use the last good value, or fail the load?
+   - Data quality expectations per dimension: accuracy (acceptable error rate),
+     completeness (minimum fill rate), timeliness (maximum age),
+     consistency (cross-source match tolerance), uniqueness (duplicate threshold),
+     validity (allowed value ranges or patterns)
+   - Access control: which roles exist, what each role can see
+     at row and column granularity
+   - Retention period and regulatory constraints
 
-   "{{BUSINESS_REQUIREMENT}}"  // e.g. "Build a weekly sales performance
-   report for regional managers. Each manager sees their own region's data
-   only. The report must show: revenue by product category, return rate, and
-   top 5 products by volume. Data must be fresh within 24 hours of each day's
-   close. Retain data for 3 years. The report will be used for weekly planning
-   meetings and monthly board reports."
+   The skill produces a 00-data-prd.md with these sections:
+   1. STTM (source column, transformation SQL, business rule, data type, nullable)
+   2. KPI Definitions (definition, formula, grain, cadence, dispute owner)
+   3. SLA and Late-Data Policy
+   4. DQ Expectations (one row per dimension: rule, threshold, gate-or-mark)
+   5. Access Control Specification (row-level and column-level)
+   6. Retention and Compliance
 
-   Draft a complete Data Product PRD with these sections:
-
-   1. STTM (Source-to-Target Mapping): for each target column in the gold tables, document:
-      - Source column name and source table
-      - Transformation logic (SQL expression)
-      - Business rule applied
-      - Data type and nullable flag
-
-   2. KPI Definitions (for each metric: revenue by category, return rate, top 5 by volume):
-      - Plain-language definition
-      - Formula (numerator / denominator)
-      - Grain (what level of detail)
-      - Refresh cadence
-      - Owner who adjudicates disputes
-
-   3. Access Control Specification:
-      - Which roles exist (regional manager, national director, finance, exec)
-      - What each role can see (row-level: own region only for managers;
-        column-level: margin data visible to finance/exec only)
-
-   4. Retention and Compliance:
-      - Retention period with rationale
-      - PII fields and handling
-      - Regulatory constraints (if any)
-
-   Format as Markdown with tables for STTM and KPI definitions.
+   After drafting, the skill must ask:
+   "Does this PRD reflect your business requirement?
+   Confirm each section before I finalise."
    ```
-2. Verify the STTM: for each transformation listed, confirm the business rule is correct. The most common AI error is defining "revenue" as `SUM(amount)` instead of `SUM(amount) WHERE status = 'completed'`. Check every formula that involves filtered aggregation.
-3. Verify KPI formulas: take the return-rate formula from the PRD and calculate it by hand on 3 rows from your K 7.W.4 silver dataset. If the formula result differs from your manual result, the formula is wrong. Do not proceed until it matches.
-4. Tighten access control: read the role definitions and ask "who should NOT see this?" A regional manager for the West region should not see East region data even if they know the URL. Confirm the PRD specifies row-level security by region, not role-based access alone.
-5. Review the retention period: AI commonly proposes "7 years" without reasoning. Verify the rationale matches your regulatory context (GDPR requires purpose limitation, not maximum retention). Adjust to "3 years, aligned with business requirement, reviewed annually."
-6. Save as `00-data-prd.md`. Add your name and the date as the human reviewer at the top: `*Reviewed by: [Your Name], [Date]*`.
+   Review the generated skill file — verify all six sections and interview questions are present — then save it in your team's skill library.
+
+2. Run the skill on the regional-sales requirement. Use this business requirement as input:
+   > "Build a weekly sales performance report for regional managers. Each manager sees their own region's data only. The report must show: revenue by product category, return rate, and top 5 products by volume. Data must be fresh within 24 hours of each day's close. Retain data for 3 years. The report will be used for weekly planning meetings and monthly board reports."
+
+   Answer the skill's interview questions. Confirm each section when the skill asks for review, then let it produce the final `00-<data product name>-prd.md`.
+
+3. Verify the STTM: for each transformation listed, confirm the business rule is correct. The most common AI error is defining "revenue" as `SUM(amount)` instead of `SUM(amount) WHERE status = 'completed'`. Check every formula that involves filtered aggregation.
+4. Verify KPI formulas: take the return-rate formula from the PRD and calculate it by hand on 3 rows from your K 7.W.4 silver dataset. If the formula result differs from your manual result, the formula is wrong. Do not proceed until it matches.
+5. Tighten access control: read the role definitions and ask "who should NOT see this?" A regional manager for the West region should not see East region data even if they know the URL. Confirm the PRD specifies row-level security by region, not role-based access alone.
+6. Review the retention period: AI commonly proposes "7 years" without reasoning. Verify the rationale matches your regulatory context (GDPR requires purpose limitation, not maximum retention). Adjust to "3 years, aligned with business requirement, reviewed annually."
+7. Save as `00-data-prd.md`. Add your name and the date as the human reviewer at the top: `*Reviewed by: [Your Name], [Date]*`.
 
 **Tips:**
+- *Do not write the PRD template by hand.* Ask AI to build the skill that produces the PRD — a skill file interviews you, applies the template, and asks for your review before finalising. It is faster and less likely to drop a section than writing a one-off prompt each time.
 - *AI invents KPI formulas that sound right.* Return rate as `COUNT(returned) / COUNT(all)` is plausible but wrong if "all" includes pending orders. Verify every denominator explicitly against the business requirement.
 - *STTM lists columns but not transformation logic.* An STTM entry that says `amount → total_revenue` without the filter (`WHERE status = 'completed'`) is incomplete. Force AI to add the SQL expression for every transformation row.
 - *Access control defined at the role level but not the row level.* "Managers can see sales data" is not a specification. "Regional managers see only rows where `region = manager.assigned_region`, enforced via a row-level security policy in the serving layer" is a specification.
 
-**Outcome.** You can turn a business requirement into a verified, signed-off data product PRD — STTM with every formula checked, KPI definitions checked by hand, access control at row and column granularity, and a retention policy with a business rationale.
+**Outcome.** You can turn a business requirement into a verified, signed-off data product PRD — produced by a reusable skill you can apply to any future product — covering STTM with every formula checked, KPI definitions verified by hand, SLA and late-data policy, DQ expectations per dimension, access control at row and column granularity, and a retention policy with a business rationale.
 
 **L2 method of work:** The team maintains a shared PRD template (`templates/data-prd.md`) with AI-fill prompts for each section and a review checklist (formula matches business rule, access control covers all consumer roles, retention has a business rationale). PRD sign-off is a required workflow gate before implementation begins. New engineers use the same template; PRD quality is consistent across the team regardless of seniority.
 

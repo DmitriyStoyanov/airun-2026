@@ -4,7 +4,7 @@ series_id: 1.D
 module_id: 100
 title: Deep kata series — ATX transformation pack for one bounded function
 created: 2026-05-25
-last_reviewed: 2026-06-15
+last_reviewed: 2026-06-17
 status: review
 persona: role-specialist
 reference_case: learner-project
@@ -32,6 +32,19 @@ katas: [1.D.1, 1.D.2, 1.D.3, 1.D.4, 1.D.5, 1.D.6, 1.D.7, 1.D.8]
 > *How to read every kata in this block.* The eight katas walk the EPAM Agentic Transformation Framework (ATX) Blueprint end-to-end on one function — cognitive-load mapping → delegation → viability → prototype → metrics → roadmap → business case. The output mechanic varies (Markdown, a process diagram, a spreadsheet TCO model, a slide pack). The full method for the depth moves — sigma calibration, self-financing waves, token-economics levers — lives in Deep Theory; the katas practise them on your own function.
 >
 > *Default tool.* Every drafting and analysis step runs on any general AI chat — ChatGPT or Claude (free tier), or **[EPAM CodeMie](https://codemie.lab.epam.com/chats)** on EPAM engagements. The skill is the ATX workflow, not the tool.
+>
+> *ATX skill support.* The ATX skill package lives in the curriculum repo at `./modules/100-consulting-sme/atx-skill/`; installation notes live at `./modules/100-consulting-sme/atx-skill/atx/README.md`. The skill was developed by Antonio Di Marzo. In Codex, import `atx.zip` or install the `atx/` plugin folder; in Claude Code, import `atx.skill` or copy `atx/skills/atx/` into your skills directory and call `/atx`; in Cursor or another coding agent, attach `atx/skills/atx/SKILL.md` plus the relevant `atx/skills/atx/references/atx-*.md` file as context.
+>
+> *How to use it in these katas.* Use the skill as a reference assistant and reviewer, not as the decision-maker. Give it your current kata artefact, ask for the relevant ATX structure or critique, then reconcile the output yourself. You still approve scope, human-owned gates, feasibility scores, and business-case assumptions.
+
+| # | Deep kata | ATX skill mode | Reference file | Use it for |
+|---|---|---|---|---|
+| 1 | K 1.D.1–K 1.D.2 | Assessment | `atx/skills/atx/references/atx-assessment.md` | Function scoping, lived-work discovery, pain-point inventory, cognitive-load inputs. |
+| 2 | K 1.D.3 | Assessment + Use Case Scoring | `atx/skills/atx/references/atx-assessment.md`; `atx/skills/atx/references/atx-scoring.md` | Cognitive Load Map, delegation suitability, five-archetype classification, suitability gate. |
+| 3 | K 1.D.4 | Use Case Scoring + Economics | `atx/skills/atx/references/atx-scoring.md`; `atx/skills/atx/references/atx-economics.md` | Feasibility blockers, TCO viability, pursue / defer / drop logic. |
+| 4 | K 1.D.5 | Agent Mapping | `atx/skills/atx/references/atx-agent-mapping.md` | Prototype scope, data/system inventory, autonomy boundary, governance guardrails. |
+| 5 | K 1.D.6–K 1.D.7 | Agent Mapping + Economics | `atx/skills/atx/references/atx-agent-mapping.md`; `atx/skills/atx/references/atx-economics.md` | Metrics, calibration targets, roadmap sequencing, reuse and compounding logic. |
+| 6 | K 1.D.8 | Economics | `atx/skills/atx/references/atx-economics.md` | Token economics, TCO model, sensitivity, value capture, self-financing argument. |
 
 ##### Kata K 1.D.1 — Pick and scope a bounded function with baseline KPIs
 
@@ -58,7 +71,7 @@ katas: [1.D.1, 1.D.2, 1.D.3, 1.D.4, 1.D.5, 1.D.6, 1.D.7, 1.D.8]
 4. Capture today's process in a one-paragraph narrative (no swimlane diagram yet — that's Kata K 1.D.2).
 5. Save.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - If the function is *"customer service,"* you have not bounded — narrow to *"Tier-1 IT support tickets in EMEA, voice channel, 9-to-5 weekdays."*
 - If the volume number is *"high"* or *"significant,"* you've failed the discipline — find or estimate a number, mark unverified explicitly.
 - If you can't name the baseline KPIs (FCR, AHT, NPS, SLA attainment, cost-per-ticket), you don't know the function well enough — start with the function the SME team knows best.
@@ -98,7 +111,7 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.1.sample.md
 3. For each pain point and gap, write one line naming the **specific KPI deficit** (which KPI is below benchmark, by how much, costing how much per quarter).
 4. Trim to 2 pages.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - If a gap reads *"low AI maturity"* or *"manual process,"* it's not actionable — name the specific KPI deficit it produces.
 - If every gap is *"insufficient automation,"* you've described the symptom — name the specific automated step that's missing.
 - If you skip the cost-per-quarter quantification, the CSA reads as a complaint list — the cost number is what gets attention from a CFO.
@@ -144,7 +157,7 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.2.sample.md
 5. Redesign the workflow: explicit agent-human handoffs at each transition, mark the human-owned decision gates.
 6. Save with a one-paragraph summary naming the change in delegation across all five archetypes (*"function moves from 100% human-led to: 20% Fully Agentic · 25% Agent-led + Human Oversight · 25% Human-led + Agent Support · 20% Human-led + Automation Support · 10% Human Only"*).
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - If you collapse to 3 categories (agent-led / agent-assisted / human-only), you've lost the most useful intermediate states. The 5-archetype split exists because *Human-led + Automation Support* and *Human-led + Agent Support* have very different design implications (one is RPA-shaped, the other is co-pilot-shaped); same for the two agent-led variants.
 - If more than 70% of tasks classify as *Fully Agentic* or *Agent-led + Human Oversight*, you've over-classified — cross-check against the human-owned-decisions list.
 - If you can't articulate why a task is *Human-led + Agent Support* rather than *Agent-led + Human Oversight*, your distinction is fuzzy — name the human judgment that stays load-bearing in the loop.
@@ -191,7 +204,7 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.3.sample.md
 4. Propose mitigation for each blocker — one sentence per mitigation, named owner if possible.
 5. Save with a one-line verdict at the top: *pursue / pursue with mitigation / defer / drop*, citing the binding factor.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Strategic fit and business viability live *upstream* in the opportunity brief (§1.2 Intermediate's 14-field brief), not in this feasibility rubric. If a learner tries to score them here, redirect to the brief.
 - If every score is 3 or 4, you've graded on safety — push at least two to extremes with rationale.
 - If system integration is 5 because *"APIs exist,"* check whether you mean demo-feasible or operationally-feasible. They're different scores.
@@ -239,7 +252,7 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.4.sample.md
 5. Save. The brief is done when an engineer who has never met you could build the right prototype from it — and would know which result kills the idea.
 6. *(Optional stretch — the L3 "is this framing real?" check.)* Hand your own brief to an AI coding agent (Claude Code, Cursor, Replit, v0) and vibe-code a throwaway prototype on sample data, timeboxed to 20 minutes. You are **not** shipping it — you are testing whether the brief is buildable *as written*. If the agent can't start without asking three clarifying questions, the brief has three holes. Note what broke, tighten the brief, and discard the code. The brief is good when an agent (or an engineer) can act on it without you in the room.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - If the brief has no falsification criterion, it's a demo request, not a discovery instrument — name the number that would kill the bet.
 - If the *data* field says *"a representative sample,"* you've dodged the hard part — name the actual dataset, its owner, and how you get access. Data access is usually the real timebox.
 - If you start specifying frameworks, model choice, or code structure, the role boundary broke — that's Engineering's call. The brief stops at behaviour and falsification.
@@ -286,7 +299,7 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.5.sample.md
 5. Mark which hypothesis is the dominant one for the business case.
 6. For each hypothesis, add a mock-environment calibration target before calling it testable: the required accuracy at the cost-per-case budget, and whether the operating point needs narrow sigma (regulated, high-volume structured) or wide sigma (creative, low-stakes). The full Sigma-engineering method — mock environments, the five calibration metrics, the tuning levers — is in Deep Theory (Expert — Sigma engineering / Calibration).
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - A hypothesis without a sigma calibration target is unfalsifiable in production — name the mock environment and the operating-point target before claiming the hypothesis is testable.
 - If a hypothesis has no number, it's a wish — reject any sentence without a measurable threshold.
 - If the horizon is *"long-term,"* you've ducked the question — name 30 / 60 / 90 / 180 days.
@@ -330,7 +343,7 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.6.sample.md
 5. Export the roadmap as a one-page visual (Whimsical or Miro), markdown narrative beside it.
 6. Add the self-financing logic the L3 roadmap needs: show Wave 1's highest-ROI, lowest-integration use cases funding Wave 2, and build an Integration Reuse Matrix marking each shared asset (CRM read API, RAG/KB pipeline, auth/identity, eval harness) **Build** or **Reuse** across waves. The full wave method — payback ≤ 12 months on Wave 1, Wave 2 funded by Wave 1 saving plus build-cost reduction from reuse — is in Deep Theory (Expert — self-financing roadmap / compounding).
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - A roadmap that doesn't show Wave 1 paying for Wave 2 is a wish-list, not a self-financing roadmap — the L3 cut is the explicit funding chain from one wave to the next.
 - If the Integration Reuse Matrix has no shared assets (every wave builds from scratch), the compounding thesis is broken — the same agents will keep costing the same to build.
 - If phases have no entry / exit criteria, they're slides not gates — name them.
@@ -378,7 +391,7 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.7.sample.md
 4. Render 5-slide pack: *(1)* context + problem · *(2)* ATX redesign at a glance · *(3)* TCO with change-management line · *(4)* value capture with eval-shaped metric · *(5)* sensitivity + ask.
 5. Write the 1-page summary (`07-business-case-summary.md`) for the asynchronous read.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - If the TCO model doesn't name a model tier and an expected tokens-per-case envelope, it's a guess — name them alongside the numbers; token economics is a governance instrument, not a footnote.
 - If the TCO has no change-management line, you've underestimated by 15–30% — name the cost per phase, even if rough.
 - If TCO numbers have no source, you've reproduced the Kata K 1.W.7 failure mode at higher stakes — every number gets a source.

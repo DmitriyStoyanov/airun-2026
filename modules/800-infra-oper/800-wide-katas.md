@@ -4,7 +4,7 @@ series_id: 8.W
 module_id: 800
 title: "Wide kata series — read and ready one cloud-hosted app end-to-end"
 created: 2026-05-30
-last_reviewed: 2026-06-15
+last_reviewed: 2026-06-17
 status: review
 persona: non-role-learner
 reference_case: learner-project
@@ -59,17 +59,20 @@ The artefacts compound into one pack, so switching subject mid-series breaks the
 **Superpower moment.** You can look at any app and name the moving parts the platform team keeps alive on your behalf.
 
 **Steps.**
-1. Paste the brief into your AI tool and ask it to list the components a single request touches, front to back:
+1. Paste the brief into your AI tool and ask it to list the components a single request touches, front to back. Replace `{{BRIEF}}` with the **Input** brief above (your own service's shape if you have one):
    ```
-   For this service, list the cloud components one request passes through,
-   from the user to the database/model and back. For each, say in one line what it does.
+   Here is a service brief:
+   {{BRIEF}}
+
+   List the cloud components one request passes through, from the user to the
+   database/model and back. For each, say in one line what it does.
    Then render the flow as a Mermaid flowchart.
    ```
 2. Render the Mermaid in [Mermaid Live](https://mermaid.live) and confirm it shows: load balancer → container on cluster → database + cache → gateway → model call → back to the user, with observability watching.
 3. Tag each component `[ops]` (the platform team owns it) or `[mine/Product]` (you do). The app's *behaviour* is yours; the *floor* is ops.
 4. Save the diagram and the tags to `01-stack-map.md`.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - The map stops at "the app" — push for the load balancer, the database, the cache, and the gateway, or you have a black box, not a map.
 - Everything tagged `[ops]` — the app's behaviour and the acceptance bar are yours; tag at least one box `[mine/Product]`.
 - A diagram with no observability box — add it; "what watches this?" is the question the rest of the series builds on.
@@ -122,7 +125,7 @@ dependency_fallback: artefacts/800-wide/_fallbacks/8.W.1.sample.md
 3. Confirm the audit caught the usual suspects — no `resources.limits`, no `readinessProbe`, secrets as plaintext env, no `strategy: RollingUpdate` with a rollback path.
 4. Save the manifest and the audit table to `02-deploy-manifest.md`.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Auditing in the same session that wrote it — the model defends its own draft; open a clean session or the review is theatre.
 - "Looks fine" with no table — force the four-column gap list; an audit with no findings on a first-draft manifest missed them.
 - Treating a missing readiness probe as cosmetic — it is the difference between a rolling deploy and a customer-visible outage; that gap returns in K 8.W.4.
@@ -172,7 +175,7 @@ dependency_fallback: artefacts/800-wide/_fallbacks/8.W.2.sample.md
 3. Flag the two or three the first draft almost always misses — unpinned `@v4` action tags, a long-lived registry password in a secret, no image signing.
 4. Save the workflow and the six-control audit to `03-ci-workflow.md`.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Pinning to a tag (`@v4`) and calling it pinned — a tag moves; pin to a commit SHA for a third-party action.
 - Treating "it has a secret" as secure — a long-lived registry credential is the thing OIDC exists to remove; flag it.
 - No rollback gate — a pipeline that can only roll forward turns a bad deploy into a long incident (the one you diagnose next).
@@ -211,12 +214,22 @@ dependency_fallback: artefacts/800-wide/_fallbacks/8.W.2.sample.md
 **Superpower moment.** You can take a production page, rank the likely causes against the evidence, and leave behind a runbook the next person can follow without you.
 
 **Steps.**
-1. Paste the incident into your AI tool and ask for three ranked hypotheses, each with the supporting evidence and the cheapest step to confirm or kill it.
+1. Paste **both** the incident *and* the deployment manifest from K 8.W.2 into your AI tool — the diagnosis is only as good as the evidence you give it. Replace `{{INCIDENT}}` with the **Input** above and `{{MANIFEST}}` with your `02-deploy-manifest.md` (or the fallback sample):
+   ```
+   Here is a production incident:
+   {{INCIDENT}}
+
+   And here is the deployment manifest for the affected service:
+   {{MANIFEST}}
+
+   Give three ranked hypotheses for the root cause. For each, cite the evidence
+   (from the incident or the manifest) and the cheapest next step to confirm or kill it.
+   ```
 2. Push back on any hypothesis with no evidence — `OOMKilled` after a memory-hungry new step points hard at a missing/too-low memory limit, not a network blip.
 3. Name the immediate mitigation (roll back the deploy — the pipeline from K 8.W.3 should make this one step) and the durable fix (set the right resource limits — the gap K 8.W.2 flagged).
 4. Write the runbook entry in five rows — detection, diagnosis, fix, rollback, owning support tier — and save to `04-incident-runbook.md`.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Jumping to a fix before ranking causes — write the three hypotheses first; the cheapest confirming step usually settles it.
 - A runbook with no detection signal — if it doesn't name the alert or symptom that starts it, the next person won't find it in time.
 - Assigning every step to L3 — the recovery (roll back, bump the limit) is an L2 runbook step; reserve L3 for the code change.
@@ -265,12 +278,19 @@ dependency_fallback: artefacts/800-wide/_fallbacks/8.W.1.sample.md
 **Superpower moment.** You can put a defensible monthly dollar figure on any app — and name the cap that stops the meter running away.
 
 **Steps.**
-1. Have your tool compute and show each line: cloud rent (flat), AI input (`tokens × calls × price/1M`), AI output, and the total.
+1. Paste the cost profile into your tool and have it compute and show each line. Replace `{{COST_PROFILE}}` with the **Input** table above:
+   ```
+   Here is a monthly cost profile for a cloud-hosted service:
+   {{COST_PROFILE}}
+
+   Compute and show each line: cloud rent (flat), AI input (tokens × calls × price/1M),
+   AI output, and the monthly total. Keep cloud rent and the AI meter as separate subtotals.
+   ```
 2. Check the AI math by hand on one line — `3,000,000 × 1,200 × $2.50/M` is ~$9,000 input alone, so a total under $5,000 means the volume was dropped.
 3. Split the total: how much is sticky cloud rent, how much is the AI meter that scales with traffic? Name the **attribution owner** — the feature's team and P&L, not "the platform team".
 4. Write the recommendation and set the **DIAL hard cap** (e.g. "cap AI spend at $12,000/month, alert at $9,000") so the loop that hit Team A can't recur. Save to `05-cost-estimate.md`.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - A total that "feels small" — recheck the AI volume; per-call cost hides the scale until you multiply by calls/month.
 - Lumping cloud and AI into one number — they behave differently; the split is what tells you whether an overspend is rightsizing or a runaway meter.
 - A cap with no alert below it — set the alert under the cap, or the first you hear of it is a hard refusal in production.
@@ -315,7 +335,7 @@ dependency_fallback: artefacts/800-wide/_fallbacks/8.W.5.sample.md
 3. Add an **L1–L3 support handover** line: for the top two ticket types, name the tier that should resolve each and the playbook or runbook it follows.
 4. Write a two-line verdict: is this app ready to operate and support, and what is the one blocker? Save as `06-readiness-brief.md` — this is the carry-forward into the Security and Delivery & Project Management modules.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Filling every answer with a guess — an honest `UNKNOWN — owner needed` is the most valuable line in the brief; it names the next conversation.
 - A brief that restates the five files — compress to one headline each; the reader has two minutes.
 - No verdict — end with "ready / not ready, because…"; a brief with no call is a status update.

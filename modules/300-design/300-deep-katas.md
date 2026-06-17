@@ -4,7 +4,7 @@ series_id: 3.D
 module_id: 300
 title: Deep kata series — design the AI trust / HITL surface and an AI risk register
 created: 2026-05-27
-last_reviewed: 2026-05-30
+last_reviewed: 2026-06-17
 status: review
 persona: role-specialist
 reference_case: A
@@ -29,7 +29,7 @@ katas: [3.D.1, 3.D.2, 3.D.3, 3.D.4, 3.D.5, 3.D.6]
 >
 > *Reference case:* Case A — Meridian (the cross-channel availability / click-&-collect assistant). Hold it constant across all six katas.
 >
-> *Artefact folder (curriculum repo):* `./modules/300-design/artefacts/300-deep/` — you can find output examples there.
+> *Artefact folder (curriculum repo):* `./modules/300-design/artefacts/300-deep/`. This is **your working folder** — each kata's **Goal** names a file (starting `00-mental-model.md`) that *you create here as you go*; nothing is pre-supplied to download. The `_fallbacks/` subfolder holds a short worked sample of each kata's output — read one *after* you've drafted your own to check it against "good," or drop it in as a ready-made input if you join the series mid-way.
 >
 > *Audience: designers (UX / Visual / Service / Content).* This is the Skill 6 (AI Trust UX) spine now in scope at the L3 designer floor (see [1.2 Deep Theory](300-deep-theory.md)). Each kata is hard-capped at ~30 minutes. Two katas (K 3.D.3 HITL, K 3.D.4 error states) **emit testable AI-AC clauses** so the trust surface connects to the Quality module's tests; K 3.D.5 produces a production SPEC.md slice.
 >
@@ -43,7 +43,7 @@ katas: [3.D.1, 3.D.2, 3.D.3, 3.D.4, 3.D.5, 3.D.6]
 
 **Tools, cost, and access.**
 - Primary tool: any text editor + the AI feature under design. Free.
-- Optional: a chat AI — **CodeMie Claude / DIAL** (EPAM-approved) — to surface assumptions you've gone blind to.
+- Optional: an EPAM-approved AI — **DIAL** (chat) or **CodeMie Claude** (coding agent, used conversationally) — to surface assumptions you've gone blind to.
 
 **Challenge.** Trust fails at the gap between assumed and actual capability. For the availability assistant the dangerous gap is "it said *in stock* so I assumed it was held for me." Naming these gaps in the user's own words is what tells you which trust artifact to build first.
 
@@ -63,7 +63,7 @@ katas: [3.D.1, 3.D.2, 3.D.3, 3.D.4, 3.D.5, 3.D.6]
 >
 > **L3 method of work:** A mental-model audit agent reads the feature spec and AC, generates five candidate gaps as user sentences, and opens a PR. Your job: validate each sentence sounds like a real user, reorder by disappointment impact, tag with the trust pattern that closes it. The audit becomes the input to the trust-artifact design agent.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - "Users will be confused" — not a gap; write the sentence the user would say.
 - Listing capabilities, not assumptions — the gap is the *delta*, not the feature list.
 - Ranking by frequency instead of disappointment — a rare confident-false-promise outranks a common minor confusion.
@@ -103,7 +103,7 @@ dependency_fallback: artefacts/300-deep/_fallbacks/3.D.1.sample.md
 >
 > **L3 method of work:** A trust-artifact generation agent reads the ranked gap list and generates three strategy-distinct variations per pattern as a Figma-ready spec. CI validates that the three variations have distinct strategy annotations (not only colour changes). Your job: review the strategies, pick the best fit per gap, annotate with the rationale.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Three variations that differ only in styling — vary the strategy.
 - Confidence shown as a number the user can't interpret (0.62) instead of a calibrated phrase ("Likely").
 - A "source" with no recency — stale provenance is worse than none.
@@ -143,7 +143,7 @@ dependency_fallback: artefacts/300-deep/_fallbacks/3.D.2.sample.md
 >
 > **L3 method of work:** A HITL classification agent reads the feature's action list and AI-AC, classifies each action, and opens a PR with the classification table plus one emitted AI-AC per checkpoint. CI validates that at least one action is classified agent-led (not everything confirm-then-act) and that every confirm-then-act has an emitted AC clause. Your job: review the reasoning, adjust classifications where the cost/reversibility calculus is wrong.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Everything "confirm-then-act" — at least one action must be agent-led with logging compensating for the missing confirmation.
 - Reversibility left implicit — name it per action.
 - A confirmation surface with no information to decide on — confirmation without context is only friction.
@@ -183,7 +183,7 @@ dependency_fallback: artefacts/300-deep/_fallbacks/3.D.3.sample.md
 >
 > **L3 method of work:** An error-state generation agent reads the feature spec and HITL classification, generates copy + layout for all four failure modes, and opens a PR. Each generated state includes a trigger annotation and an emitted AI-AC clause. CI validates that no error state copy contains "something went wrong" or "try again later" without a next-step affordance. Your job: review the copy for plain language and appropriate path, approve.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - "Something went wrong" copy — name the issue and the action.
 - A dead-end error with no affordance — every failure state needs a path forward.
 - Designing only the slow state — model-wrong is the one that churns customers.
@@ -223,7 +223,7 @@ dependency_fallback: artefacts/300-deep/_fallbacks/3.D.4.sample.md
 >
 > **L3 method of work:** A SPEC generation agent reads the trust artifact and HITL flow, generates the production SPEC.md slice for each trust component, and opens a PR. CI validates that the negative AC is carried verbatim and that all states referenced in the prototype have a corresponding SPEC entry. Your job: review the component prop coverage and token references, approve.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Prototype omits error states — every interactive AI demo must show at least one failure mode.
 - The SPEC slice drops the negative AC — carry it verbatim.
 - Polishing the happy path while the trust states stay sketchy — invert it.
@@ -237,7 +237,7 @@ dependency_fallback: artefacts/300-deep/_fallbacks/3.D.4.sample.md
 **Micro-skill:** producing a 1-page AI risk register (ethical / usability / accessibility) with mitigations and a single owner per risk.
 
 **Tools, cost, and access.**
-- Primary tool: a chat AI — **CodeMie Claude / DIAL** (EPAM-approved) or Claude / ChatGPT — + Sheets or Markdown. Free.
+- Primary tool: an EPAM-approved AI — **DIAL** (chat) or **CodeMie Claude** (coding agent, used conversationally) — or Claude / ChatGPT — + Sheets or Markdown. Free.
 
 **Challenge.** A risk owned by "the team" is owned by no one. The availability assistant carries real risks — a confident false promise (ethical/commercial), a confusing confidence cue (usability), a screen-reader-hostile state (accessibility). The register turns these from hand-waving into tracked, owned, mitigated items.
 
@@ -263,7 +263,7 @@ dependency_fallback: artefacts/300-deep/_fallbacks/3.D.4.sample.md
 >
 > **L3 method of work:** A risk register agent reads the mental-model audit, trust surface spec, and AC set, generates the risk register with initial likelihood × impact scores and suggested owners, and opens a PR. CI validates that every row has a single named owner role (not "the team") and that the top-3 flag is set for risks scoring ≥ 15. Your job: validate the scores, assign real owner names, approve escalation flags.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Every risk owned by "the team" — force a single owner role per risk.
 - Only usability risks — the confident-false-promise is an ethical/commercial risk, not a UI one.
 - No accessibility row — the confidence cue and error states must work for screen-reader and low-vision users.

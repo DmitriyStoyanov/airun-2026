@@ -34,7 +34,7 @@ tags: [data, medallion, data-product, ADLC, STTM, ODCS, data-contract, SCD2, dat
 Most modules in this course treat data as something your role consumes — a dashboard you read, a metric you trust, a dataset you query. This module is the exception: it shows how a data product is built from the inside, and how the work changes when AI drafts the SQL, schemas, and quality checks. The L2 data engineer uses AI to draft a cleaning query and accepts it when it runs; the L3 data engineer treats the pipeline as a governed product — a spec the agent builds against, a contract published to consumers, quality rules that fire before bad data reaches a decision, and lineage that lets anyone trace a number back to its source. The carry-forward artefact is that product: a working pipeline and served metric the Infrastructure & Operations module deploys, the Delivery & Project Management module reports against, and the Final Assembly Line assembles into the end-to-end portfolio.
 
 **Objectives**
-- **Learn to do:** build a bronze → silver → gold pipeline with data-quality checks and a served business metric, then redo it by handing the pattern to a coding agent on a fresh dataset and comparing the two runs (Wide); produce a governed data product — source-to-target mapping (STTM) and product requirements document (PRD), schema plus Open Data Contract Standard (ODCS) contract, ingestion, Slowly Changing Dimension Type 2 (SCD Type 2) transformation, end-to-end data quality with auto-ticketing, lineage, and a schema-change runbook (Deep)
+- **Learn to do:** build a bronze → silver → gold pipeline with data-quality checks and a served business metric, then redo it by handing the pattern to a coding agent on a fresh dataset and comparing the two runs (Wide); produce a governed data product — source-to-target mapping (STTM) and product requirements document (PRD), an Open Data Contract Standard (ODCS) contract, ingestion, Slowly Changing Dimension Type 2 (SCD Type 2) transformation, end-to-end data quality with auto-ticketing, lineage, and a schema-change runbook (Deep)
 - **Skills (role):** data cleaning, transformation, and aggregation to business metrics; data-quality rule design; data modelling, schema, and contracts; lineage and governance
 - **Skills (tooling):** DuckDB in Jupyter/Colab, SQL transformations, a served metric (Streamlit or FastAPI), Open Data Contract Standard (ODCS) contracts, Mermaid lineage diagrams, and directing a coding agent on a new dataset
 - **Outcome:** a working pipeline + served metric + by-hand-vs-agent comparison (Wide); a governed data product with contracts and lineage + a schema-change runbook (Deep); a Data role-agent spec (Final Kata)
@@ -126,7 +126,7 @@ At L3 the workflow restructures around specification files, contracts, and an au
 
 - **Spec before pipeline.** Each phase transition is triggered by a spec file — completing `design-spec.md` triggers a CI job where agents generate schema DDL, STTM tables, and DQ-rule skeletons. The human approves each transition, not the generation work itself.
 - **Contract as published artefact.** A schema shipped to consumers is a contract. The ODCS contract is versioned alongside the pipeline; breaking it triggers the schema-change runbook before any consumer is affected.
-- **Quality as an enforced gate, not a passing run.** DQ rules across all six dimensions fire in CI; a forced failure proves the check works before anyone trusts a passing result. On failure, an agent drafts the auto-ticket.
+- **DQ rules generated from the contract, enforcement mode chosen per use case.** The data contract is the machine-readable DQ specification: an agent generates check code from it, so the rules and the checks stay in sync as the contract evolves. Whether a failing check *blocks the load* (gate mode) or *marks the row* (annotation mode) is a business decision that belongs in the contract — both patterns are valid, and the right choice depends on how downstream consumers use the data. When a check fires, an agent drafts the ticket with rule name, expected vs actual values, affected row count, and downstream blast radius.
 - **Lineage as generated infrastructure.** Lineage is auto-generated from pipeline code on every CI run and published to the catalog. When a source schema changes, an agent detects affected downstream datasets, drafts an impact analysis, and prepares consumer notifications — with human approval before they are sent.
 - **The metric as a served product.** Gold-layer numbers are exposed through a dashboard or API endpoint that downstream roles consume directly, not a one-off export.
 
@@ -159,7 +159,7 @@ K 7.W.1 → K 7.W.7 (seven katas, ~105 min total, 15-min cap each). **Superpower
 
 ### 3.2 — [Deep kata series (role specialists only)](700-deep-katas.md)
 
-K 7.D.1 → K 7.D.7 (seven katas, ~210 min total, 30-min cap each). Specialist outcome: *a governed data product — STTM/PRD, schema plus ODCS contract, ingestion with error handling, an SCD Type 2 transformation verified idempotent, end-to-end data quality with auto-ticketing, lineage, and a schema-change runbook — that any downstream consumer can depend on and trace.*
+K 7.D.1 → K 7.D.7 (seven katas, ~210 min total, 30-min cap each). Specialist outcome: *a governed data product — STTM/PRD, an ODCS contract, ingestion with error handling, an SCD Type 2 transformation verified idempotent, end-to-end data quality with auto-ticketing, lineage, and a schema-change runbook — that any downstream consumer can depend on and trace.*
 
 ### 3.3 — [Final Kata](700-final-kata.md)
 
@@ -184,7 +184,7 @@ Three artefacts leave this module for consumption downstream.
 ### 4.2 — Governed Data Product Pack
 
 - **Artefact name:** Governed Data Product Pack.
-- **Source:** Deep kata series K 7.D.1–7 — STTM/PRD, schema plus ODCS contract, ingestion with error handling, SCD Type 2 transformation, end-to-end DQ with auto-ticketing, lineage, and a schema-change runbook. Produced on Case C (or your own project data).
+- **Source:** Deep kata series K 7.D.1–7 — STTM/PRD, an ODCS contract, ingestion with error handling, SCD Type 2 transformation, end-to-end DQ with auto-ticketing, lineage, and a schema-change runbook. Produced on Case C (or your own project data).
 - **Consuming stage(s):**
   - **Infrastructure & Operations module** — consumes the ODCS contract, DQ rules, and schema-change runbook to operate and monitor the product in production.
   - **Delivery & Project Management module** — consumes the data-product spec and lineage to plan against data dependencies and report delivery risk.

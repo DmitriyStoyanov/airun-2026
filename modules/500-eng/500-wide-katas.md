@@ -4,7 +4,7 @@ series_id: 5.W
 module_id: 500
 title: Wide kata series - set up an AI coding workspace and ship a feature with tests
 created: 2026-05-27
-last_reviewed: 2026-06-15
+last_reviewed: 2026-06-17
 status: review
 persona: non-role-learner
 reference_case: learner-project
@@ -29,6 +29,8 @@ katas: [5.W.1, 5.W.2, 5.W.3, 5.W.4, 5.W.5, 5.W.6, 5.W.7, 5.W.8, 5.W.9]
 
 *Artefact folder (curriculum repo):* `./modules/500-eng/artefacts/500-wide/` — you can find output examples there. Each kata after the first declares `consumes_from:` and has a fallback under `_fallbacks/`.
 
+> *How to read every kata in this block.* Each title starts with a verb — read it as a command. The output mechanic varies across the nine (a rule/config file, Markdown notes, Python code, a CI workflow, a comparison table) so you practise a range of formats, not only prose. One kata (K 5.W.4) requires a **fresh AI session** to write the tests — do not test code in the same session that produced it. Each kata is hard-capped at ~15 minutes.
+>
 > *Default tool.* Use CodeMie Claude on EPAM engagements, or Claude Code / Cursor / GitHub Copilot / Codex with equivalent repo-read and file-write capability. The raw terminal commands are shown so you can read what the agent is doing; you may ask the agent to run them and show output before you approve.
 >
 > *Safety boundary.* Use synthetic logs only. Do not paste production logs, names, emails, tokens, or customer records into the sandbox or an AI session.
@@ -69,7 +71,7 @@ katas: [5.W.1, 5.W.2, 5.W.3, 5.W.4, 5.W.5, 5.W.6, 5.W.7, 5.W.8, 5.W.9]
 4. Close and reopen the session. Ask: `Summarise the rule file you loaded, by section, and cite the filename.`
 5. Save the answer in `context-load-check.md`.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Rule file in the wrong folder -> the agent does not load it; place it at repo root.
 - Rule file grows into a stack guide -> keep stack detail in later docs, not in always-loaded context.
 - AI invents FastAPI, pandas, or cloud services -> remove anything outside the sandbox brief.
@@ -129,7 +131,7 @@ dependency_fallback: artefacts/500-wide/_fallbacks/5.W.1.sample.md
 4. Add one `## Signed off` line with your name or initials and date.
 5. Save.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - "Group similar events" -> define the exact key.
 - Edge cases absent -> tests will inherit the gap.
 - Spec follows generated code -> restart; the spec must precede implementation.
@@ -180,7 +182,7 @@ dependency_fallback: artefacts/500-wide/_fallbacks/5.W.2.sample.md
 4. Run the sample command or ask the AI to run it and show output.
 5. Add `## Implementation notes` to `spec.md` with one surprise or decision.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - AI adds pandas despite the rule file -> reject the diff.
 - Missing-level rows disappear -> restore the `unknown` behaviour from the spec.
 - Sample data has no duplicate rows -> the summary path was not exercised.
@@ -231,7 +233,7 @@ dependency_fallback: artefacts/500-wide/_fallbacks/5.W.3.sample.md
 4. For each failure, decide: implementation bug, test bug, or spec ambiguity.
 5. Record the isolation method and the decision for one failure in `test-notes.md`.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Test file names implementation helpers not present in the spec -> the session peeked at code.
 - All tests pass but miss the hardest edge case -> add the missing test before moving on.
 - AI weakens a failing test -> fix the correct side, not the assertion.
@@ -281,7 +283,7 @@ dependency_fallback: artefacts/500-wide/_fallbacks/5.W.4.sample.md
 4. If red, paste the failing log back to the AI and ask it to diagnose whether the bug is in code, test, or workflow.
 5. Push the correct fix. Save the CI result link or summary in `ci-notes.md`.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Workflow in the wrong folder -> CI does not run; path must be `.github/workflows/<name>.yml`.
 - Red CI fixed by deleting a test -> reject that fix unless the test is wrong and the rationale is written.
 - PR body has no evidence -> add what ran and what changed.
@@ -335,7 +337,7 @@ dependency_fallback: artefacts/500-wide/_fallbacks/5.W.5.sample.md
 4. Apply the approved refactor.
 5. Run `pytest -v`. If tests fail, restore behaviour rather than weakening tests.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - "No behaviour change" accepted without tests -> run the tests.
 - Removed guard treated as cleanup -> compare against spec edge cases.
 - Notes skipped -> the next reviewer cannot see what you checked.
@@ -385,7 +387,7 @@ dependency_fallback: artefacts/500-wide/_fallbacks/5.W.6.sample.md
 4. Before pushing, ask for a provenance note with model, context loaded, files changed, plan deviations, and untested items.
 5. Review the diff against the note. If the note omits a changed file, ask the agent to correct the note.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Task too broad -> agent opens a messy PR; shrink to one flag or one behaviour.
 - Provenance note written after review -> ask for it before you inspect.
 - Default behaviour changes -> add a regression test.
@@ -441,7 +443,7 @@ dependency_fallback: artefacts/500-wide/_fallbacks/5.W.7.sample.md
 4. Append a `## Verification` section to `questions.md`.
 5. Fix one wrong or imprecise answer if you find it.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Citation points near the claim, not at the claim -> mark off-by-N.
 - Answer cites generated docs but not source -> ask for source-code citation.
 - Verification skipped because answer sounds plausible -> open the file.
@@ -501,7 +503,7 @@ dependency_fallback: artefacts/500-wide/_fallbacks/5.W.8.sample.md
    ## What I would do differently next time
    ```
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Comparison skipped -> the kata output is missing.
 - Agent replay judged only by green tests -> compare evidence, provenance, and edge cases too.
 - "Agent did fine" with no examples -> write at least three specific deltas.
@@ -519,8 +521,7 @@ dependency_fallback: artefacts/500-wide/_fallbacks/5.W.8.sample.md
 logsum-sandbox/
 ├── CLAUDE.md
 ├── context-load-check.md
-├── spec.md
-├── implementation-notes.md or spec.md#implementation-notes
+├── spec.md   # includes the ## Implementation notes section from K 5.W.3
 ├── test-notes.md
 ├── ci-notes.md
 ├── refactor-notes.md

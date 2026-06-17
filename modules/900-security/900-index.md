@@ -3,7 +3,7 @@ type: role-module
 module_id: 900
 title: Security
 created: 2026-05-29
-last_reviewed: 2026-06-15
+last_reviewed: 2026-06-17
 status: review
 role_focus: [security-engineer, security-champion, tech-lead]
 audience_wide: all
@@ -14,10 +14,10 @@ carries_forward_to: [1000, 1111]
 wide_theory_minutes: 55
 wide_katas_minutes: 75
 final_kata_minutes: 60
-deep_theory_minutes: 195
+deep_theory_minutes: 180
 deep_katas_minutes: 210
 total_minutes_wide_only: 190
-total_minutes_with_deep: 595
+total_minutes_with_deep: 580
 tags: [security, threat-modeling, STRIDE, risk-register, secure-design-review, evidence-pack, OWASP, AI-security, guardrails, agentic-security]
 ---
 

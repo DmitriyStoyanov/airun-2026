@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 316" font-family="system-ui,sans-serif" font-size="12">
-  <rect width="720" height="316" fill="#fafafa" rx="8"/>
-  <text x="360" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Deep Theory at three depths — Intermediate is the mandatory core</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 338" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="338" fill="#fafafa" rx="8"/>
+  <text x="360" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Deep Theory at three depths — Intermediate is mandatory, depth is right-sized</text>
 
   <!-- depth arrow -->
-  <line x1="34" y1="278" x2="34" y2="52" stroke="#999" stroke-width="1.5" marker-end="url(#depthlayers--arrow)"/>
-  <text x="34" y="296" text-anchor="middle" font-size="9" fill="#888">depth</text>
+  <line x1="34" y1="298" x2="34" y2="52" stroke="#999" stroke-width="1.5" marker-end="url(#depthlayers--arrow)"/>
+  <text x="34" y="316" text-anchor="middle" font-size="9" fill="#888">depth</text>
 
   <!-- Expert (top) -->
   <rect x="60" y="48" width="640" height="70" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
@@ -19,12 +19,13 @@
   <text x="76" y="184" font-size="10" fill="#333">plus the build side — Forward-Deployed prototyping · the six agent-mapping artefacts</text>
 
   <!-- Intermediate (bottom) -->
-  <rect x="60" y="204" width="640" height="70" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <rect x="60" y="204" width="640" height="88" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
   <text x="76" y="226" font-size="13" font-weight="600" fill="#1e6b2a">Intermediate — AI-native execution  ·  mandatory core</text>
-  <text x="76" y="246" font-size="10" fill="#333">The sequential execution chain you run every engagement:</text>
-  <text x="76" y="262" font-size="10" fill="#333">vocabulary → grounded prompts → planned research → synthesis → current-state baseline → 14-field brief → six-gate eval</text>
+  <text x="76" y="246" font-size="10" fill="#333">Run the same execution chain, then scale depth by engagement constraints:</text>
+  <text x="76" y="262" font-size="10" fill="#333">vocabulary → grounded prompts → research → synthesis → baseline → 14-field brief → right-sized six-gate eval</text>
+  <text x="76" y="278" font-size="10" fill="#1e6b2a">Constraints: duration · client access · team continuity · SME capacity · AI / regulatory risk</text>
 
-  <text x="360" y="300" text-anchor="middle" font-size="10" fill="#888">Read the layer that matches your practice — but Intermediate is the baseline everyone masters</text>
+  <text x="360" y="322" text-anchor="middle" font-size="10" fill="#888">Read the layer that matches your practice — but Intermediate is the baseline everyone masters</text>
 
   <defs>
     <marker id="depthlayers--arrow" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#999"/></marker>

@@ -17,9 +17,9 @@
 
 | # | Resource | URL | Used in | Type |
 |---|----------|-----|---------|------|
-| I-1 | EPAM SDLC Maturity Framework (part of AI/Run™) | [link](https://leap.epam.com/sp/ai-maturity-program/framework) | Block 1, Block 3, Block 6, K 9.W.2 / W.3, Final Kata | 📌 Required (⏱ ~5 min) |
+| I-1 | EPAM SDLC Maturity Framework | [link](https://leap.epam.com/sp/ai-maturity-program/framework) | Block 1, Block 3, Block 6, K 9.W.2 / W.3, Final Kata | 📌 Required (⏱ ~5 min) |
 | I-2 | EPAM DIAL (multi-model LLM gateway) | [link](https://chat.lab.epam.com/) | Block 6, Block 2, Block 5, K 9.W.4, Final Kata | 📌 Required (access) |
-| I-3 | EPAM AI/Run™ — SDLC Factory bundle (*CodeMie — AI Native Delivery*, owner: CodeMie) | [link](https://leap.epam.com/ai-assets-marketplace/sdlc-factory) | Block 6, K 9.W.1, K 9.W.5, Final Kata | 📌 Required (access) |
+| I-3 | EPAM SDLC Factory bundle (*CodeMie — AI Native Delivery*, owner: CodeMie) | [link](https://leap.epam.com/ai-assets-marketplace/sdlc-factory) | Block 6, K 9.W.1, K 9.W.5, Final Kata | 📌 Required (access) |
 | I-4 | EPAM CodeMie CLI (`codemie-claude`) — runs Claude Code, including its built-in `/security-review` | [link](https://github.com/codemie-ai/codemie-code) | K 9.W.5 path #4, Final Kata | 📌 Required for path #4 (⏱ ~5 min to install) |
 | I-5 | EPAM CodeMie web UI | [link](https://codemie.lab.epam.com/) | Final Kata (deployment platform) | 🔎 Go deeper |
 | I-7 | EPAM MCP Hub (MCP gateway) — *intranet only: EPAM network / GP VPN* | [link](https://mcp.lab.epam.com/) | Block 2 (trust boundaries around MCP tools), reference systems | 🔎 Go deeper |
@@ -303,7 +303,7 @@ These categories are out of scope for the Wide path but expected on an L3-mature
 | K 9.D.3 Score and mitigate | Claude / DIAL · Markdown / spreadsheet | — |
 | K 9.D.4 Define eval criteria + run the attack | CodeMie Claude (`codemie-claude`) · public `claude` CLI · DIAL · Garak / Promptfoo / PyRIT | red-team agent for variant generation |
 | K 9.D.5 Build the evaluator + guardrail pack | CodeMie Claude (`codemie-claude`) · DIAL · LangSmith / Promptfoo | CI-wiring harness |
-| K 9.D.6 Write the governance charter | Claude / DIAL · Markdown · EPAM AI/Run™ charter template | — |
+| K 9.D.6 Write the governance charter | Claude / DIAL · Markdown · governance charter template | — |
 | K 9.D.7 Run an agentic vulnerability analysis | coding agent w/ repo access (Claude Code via `codemie-claude`) · DIAL + scripted scan in a sandboxed CI runner | `deep-reference-pack/` sample repos |
 
 > ⚠️ **Archived / superseded — do not cite as required:** Rebuff (archived 16 May 2025; use NeMo Guardrails + Llama-Prompt-Guard-2), Prompt-Guard-86M v1 (use Llama-Prompt-Guard-2-86M), bleach (deprecated Jan 2023, still patched — cite with status flag).

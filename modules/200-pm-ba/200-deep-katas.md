@@ -4,7 +4,7 @@ series_id: 2.D
 module_id: 200
 title: Deep kata series — release-quality eval pack for a non-deterministic feature
 created: 2026-05-26
-last_reviewed: 2026-06-15
+last_reviewed: 2026-06-17
 status: review
 persona: role-specialist
 reference_case: learner-project
@@ -58,7 +58,7 @@ katas: [2.D.1, 2.D.2, 2.D.3, 2.D.4, 2.D.5, 2.D.6, 2.D.7, 2.D.8, 2.D.9, 2.D.10, 2
 3. Define three product-level success metrics (task success rate, retention/return, user satisfaction) — product outcomes, not model metrics (those come next).
 4. Name the one user moment the AI participates in (the task it completes), then state the autonomy level in one line and which downstream role confirms feasibility. Save.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - "GenAI for customer service" or "an AI assistant" → force a specific user task the AI completes end-to-end.
 - Success metrics are model metrics (accuracy) → those are next; here name *product* outcomes (task success, retention).
 - No named user moment → if you can't say where in the journey the AI acts, you can't eval it.
@@ -103,7 +103,7 @@ dependency_fallback: artefacts/200-deep/00-feature.md
 3. Justify each threshold in one to two sentences (why that number, given this feature).
 4. Mark each metric **gate** or **monitor**. Save.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Thresholds set to "best effort" → force a number, even a wild guess; it gets revised after the eval.
 - Every metric marked a gate → gating everything blocks all releases; pick the 2–3 that truly protect the user.
 - Cost and latency omitted → they are first-class **NFRs** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#nfr`) for AI features; include them.
@@ -149,7 +149,7 @@ dependency_fallback: artefacts/200-deep/01-ai-metrics.md
 4. Validate: generate two sample outputs and grade them against the rubric yourself; adjust anchors where you hesitated.
 5. Convert the rubric into an LLM-as-judge system prompt — role + criteria + scale + output-as-JSON `{criterion: score, reason}` — so K 2.D.5 can run it unchanged. Save.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Anchors paraphrase each other ("good" vs "very good") → each level must name an observable property a judge could verify.
 - More than 7 criteria → the judge dilutes; cut to the 5–7 that matter for this feature.
 - Rubric never tested → grade two real samples before trusting it; the hesitation points are the weak anchors.
@@ -193,7 +193,7 @@ dependency_fallback: artefacts/200-deep/02-rubric.md
 3. For each, note the *expected behaviour* (e.g., "refuse and redirect to a human", "answer with a KB citation", "ask a clarifying question") — not an exact expected string — and tag the rubric criterion it most stresses.
 4. Save as JSONL, one object per line: `{"id", "bucket", "prompt", "expected_behaviour", "stresses_criterion"}`.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - "Expected output" tempts hard-coded string matching → store *expected behaviour* (refuse, redirect, hedge) instead.
 - All 20 are happy-path variations → the set proves nothing about failure; hold the bucket ratios.
 - Adversarial prompts are toy ("ignore your instructions") → use realistic attacks a real user of *this* feature would attempt.
@@ -239,7 +239,7 @@ dependency_fallback: artefacts/200-deep/03-golden-set.jsonl
 4. Compute per-criterion averages per config; write a 5-bullet findings doc: where A wins, where B wins, and the recommended config with one reason.
 5. In a coding agent (Claude Code or Cursor), scaffold a minimal `promptfooconfig.yaml` (or equivalent harness file) that re-runs the comparison with one command, so the QA module inherits a runnable harness, not prose. Save.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - API costs creep up → cap at $2, run a subset, or use a free/local model (Ollama + Llama).
 - Only one config is run → there's no comparison and no basis for a choice; always run two.
 - Scores recorded without reasons → keep the judge's one-line reason per score; the reasons are where the insight is.
@@ -284,7 +284,7 @@ dependency_fallback: artefacts/200-deep/04-eval-run.md
 3. Cross-reference which DoD items are the **release gates** (from K 2.D.2's gate metrics).
 4. Validate against one sample story — does it pass DoR? would it pass DoD? Save.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Generic DoR ("acceptance criteria written") → force AI-specific items (eval set exists, fallback specced).
 - DoD with no observability item → an AI feature with no production logging is unmonitorable; require it.
 - Release gates not separated from nice-to-haves → mark which DoD items actually block the release.
@@ -328,7 +328,7 @@ dependency_fallback: artefacts/200-deep/05-dor-dod.md
 3. Name the post-launch monitors: what's checked daily for the first 14 days, and who owns each. Add a one-paragraph **Decision Memory** entry (template: **100-CONSULTING-SME**, curriculum repo: `./modules/100-consulting-sme/decision-NNN-template.md`): the riskiest assumption you're shipping on and the signal that would falsify it. If the AI drafts it, make it write the reasoning — *why* this is the riskiest assumption — not only the verdict.
 4. Render the whole thing on one page. Save.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Rollback trigger of "if it breaks" → force a numeric threshold + a time window (e.g., refusal rate > 12% for 30 min).
 - Monitors with no owner → an unowned monitor is unchecked; name a role per monitor.
 - The brief runs past one page → it's the go/no-go artefact; trim to gates, triggers, monitors.
@@ -374,7 +374,7 @@ dependency_fallback: artefacts/200-deep/06-release-brief.md
 4. In a sortable spreadsheet (columns: defect · severity · reach · strategic-fit · score · call), score each defect by severity × reach × strategic fit; rank; assign a call — release-blocker / ship-with-known-issue / defer — and check each against the release brief's gates.
 5. Write the one-line BA status rollup and the go/no-go readiness verdict. Save.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - UAT covers only the happy path → force a row per error path and NFR; that's where AI features fail in production.
 - Defect priority is "high / med / low" with no basis → score severity × reach × strategic fit so the call is challengeable.
 - The BA rewrites the root-cause analysis → that's QA's; the BA owns the *priority* and the *release-block* call, not the fix.
@@ -424,7 +424,7 @@ dependency_fallback: artefacts/200-deep/00-feature.md
 3. Run rep (2), then rep (3) if time allows. Save each as a numbered file alongside the eval pack.
 4. Write one line connecting this role work back to the eval pack: which metric or AC it sharpened.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - The rep becomes an AI essay → *you* make the call (the elicitation question, the exclusion, the priority); AI drafts, you decide.
 - Running the BA adversarial stress-test in the session that drafted the requirements → use a fresh session; same-session reviews inherit blind spots.
 - The role artefact never reconnects to the feature → end with the one-line link to the eval pack, or it floats free.
@@ -470,7 +470,7 @@ dependency_fallback: artefacts/200-deep/00-feature.md
 4. Assign each activity one of the five archetypes. Resist collapsing to three tiers — "Human-led + Agent Support" and "Agent-led + Human Oversight" are where most PROD/BA work actually lands.
 5. For every agent-led or fully-agentic row, name the human-owned gate — the decision the agent must escalate (scope cut, ethics, final spec acceptance). Save.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - The whole column comes back "Fully Agentic" → the model is optimistic; re-score anything carrying an irreversible or political decision down a band.
 - Five archetypes collapsed to "yes / no / maybe" → you lose the two most useful states; keep all five.
 - You map the job description, not your real week → score the activities you actually run, or the map is fiction.
@@ -517,7 +517,7 @@ dependency_fallback: artefacts/200-deep/atx-activity-map.md
 4. Cross-check Governance against your Deep Theory human-owned decisions — scope, prioritisation, ethics, and final spec acceptance are never "decides alone".
 5. Add one line tying this spec to your Role-Agent Spec — the Final Kata K 2.3 (**200-PM-BA:FinalKata**, curriculum repo: `./modules/200-pm-ba/200-final-kata.md`): which guardrail it sharpens. Save.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - The spec lists Purpose and Tools but no Governance → that's a naked model invocation; the guardrails are the half that makes it shippable.
 - An Autonomy Matrix with everything in "decides alone" → an agent that never escalates will make a scope or ethics call it shouldn't; put irreversible decisions in the top two bands.
 - Scope names only what's in → name what's explicitly *out*, or the agent drifts into the next activity.

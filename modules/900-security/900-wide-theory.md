@@ -80,12 +80,9 @@ When you design a control, ask which of the three it protects. A control that pr
 
 ![Three ideas behind every security decision: the CIA triad (confidentiality, integrity, availability — name which one a control protects), least privilege (give a component exactly the access its job needs and nothing more), and defense in depth (layer controls — input filter, output filter, audit log, kill switch — so each catches what the previous one missed)](diagrams/security-first-principles.svg)
 
-The katas in this module give you a repeatable process for finding and closing that surface on any solution.
+The katas in this module give you a repeatable process for finding and closing that surface on any solution — producing three artefacts: a threat model, a scored risk register, and an evidence pack. These are the security deliverables your delivery team owns, produced and tracked under your program's delivery governance before a solution ships to production.
 
 > **AI does the first pass.** Throughout this module, AI drafts the work and you review it: point a model at your feature and it drafts the threat checklist, proposes controls, and drafts test cases; a coding agent can run a security review over a repository (for example, Claude Code's `/security-review`). What stays yours is the judgment — which threats are real, which control is sufficient, who accepts the residual risk. AI turns hours of blank-page work into minutes of review; it does not make the decisions.
-
-> 📎 EPAM context: these three artefacts — threat model, risk register, evidence pack — are the security deliverables your delivery team owns; on EPAM engagements they are produced and tracked under the AI/Run™ delivery program.
-> `leap.epam.com/sp/ai-maturity-program/framework`
 
 **🔍 Check your thinking**
 
@@ -277,9 +274,7 @@ The verification log proves the test was run. It contains:
 - The test output — paste the relevant lines showing the attack was blocked or the credential was flagged.
 - The date.
 
-"Tested manually" in a verification log is an audit finding. "Tested manually" tells the auditor nothing about what was tested or what the outcome was. Name the command. Paste the output.
-
-> 📎 EPAM context: Anthropic's Claude Code ships a built-in `/security-review` command that runs this bypass-case discipline against a repository — EPAM teams can reach it through the `codemie-claude` CLI for education purposes.
+"Tested manually" in a verification log is an audit finding. "Tested manually" tells the auditor nothing about what was tested or what the outcome was. Name the command. Paste the output. A coding agent can run this bypass-case discipline against a repository for you: Anthropic's Claude Code ships a built-in `/security-review` command, which EPAM teams reach through the `codemie-claude` CLI for education purposes.
 
 **🔍 Check your thinking**
 
@@ -299,7 +294,7 @@ If your evidence would say "tested manually," an auditor reads that as untested.
 
 The classic compliance failure: data leaves your control through a channel nobody reviewed — a developer pastes client source code, confidential requirements, or customer records into an unapproved third-party service (a consumer-grade model, a personal API key, a free online tool). There is no deletion mechanism, no audit trail, no Data Processing Agreement covering the transfer.
 
-The fix is to route any data leaving your boundary through an approved channel rather than a consumer endpoint. For model calls specifically, that means an approved AI gateway. On EPAM engagements that gateway is DIAL — a vendor-agnostic gateway fronting public and proprietary models, with authentication, logging, and policy enforcement built in. On a client setup it may be a different approved gateway, or none yet — in which case the controls a gateway provides must be re-acquired before the feature ships.
+The fix is to route any data leaving your boundary through an approved channel rather than a consumer endpoint. For model calls specifically, that means an approved AI gateway. One such gateway is DIAL — a vendor-agnostic gateway fronting public and proprietary models, with authentication, logging, and policy enforcement built in. On a given project it may be a different approved gateway, or none yet — in which case the controls a gateway provides must be re-acquired before the feature ships.
 
 **Usage policy**
 
@@ -337,7 +332,7 @@ Tier classification is a human decision (Block 3). AI tools can help prepare the
 
 **Intake before production**
 
-Any new third-party component — a SaaS integration, a library, or (for AI features) a model, an MCP tool, or an agent framework — goes through your account's intake review before it reaches production, not in through a personal API key or an unreviewed dependency. Operating outside that path creates a governance gap: no incident-response (IR) playbook, no escalation path when an incident lands. On EPAM engagements this intake and the standardized platforms (DIAL, CodeMie) sit under the AI/Run™ program.
+Any new third-party component — a SaaS integration, a library, or (for AI features) a model, an MCP tool, or an agent framework — goes through your account's intake review before it reaches production, not in through a personal API key or an unreviewed dependency. Operating outside that path creates a governance gap: no incident-response (IR) playbook, no escalation path when an incident lands. On a mature program this intake and the standardized platforms (for example, DIAL and CodeMie) sit under a formal governance program.
 
 **🔍 Check your thinking**
 
@@ -389,7 +384,7 @@ None of the three needs a security platform — each is one dashboard query and 
 
 ![Three production alert thresholds shown as stat cards: a block, error, or auth-fail rate above 2% in a 5-minute window pages on-call; compute or inference cost above 2× the rolling 7-day average alerts billing and security; and a 2× response-time spike signals resource exhaustion or denial of service](diagrams/monitoring-thresholds.svg)
 
-> 📎 EPAM context: these operational primitives — the kill-switch owner and test cadence, the IR playbook, and the monitoring thresholds — are what a delivery team records before a solution ships to production, and the operational evidence tracked under AI/Run™ governance.
+These operational primitives — the kill-switch owner and test cadence, the incident-response playbook, and these monitoring thresholds — are what a delivery team records before a solution ships to production — the operational evidence a governance program tracks.
 
 **🔍 Check your thinking**
 

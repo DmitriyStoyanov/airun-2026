@@ -4,7 +4,7 @@ series_id: 9.W
 module_id: 900
 title: Wide kata series — threat-model one solution end-to-end
 created: 2026-05-29
-last_reviewed: 2026-06-15
+last_reviewed: 2026-06-17
 status: review
 persona: non-role-learner
 reference_case: A
@@ -34,7 +34,7 @@ If you use your own project, describe the solution in one paragraph before K 9.W
 
 *Artefact folder (curriculum repo):* `./modules/900-security/artefacts/900-wide/` — you can find output examples there.
 
-> 📎 EPAM context: the threat model, scored risk register, and evidence pack this chain produces are the security deliverables a delivery team owns on EPAM engagements, tracked under the AI/Run™ delivery program; the OWASP LLM Top 10 and risk-rating references behind the threat work are linked in the module Materials (**900-SECURITY:Materials**, curriculum repo: `./modules/900-security/900-materials-links.md`).
+The threat model, scored risk register, and evidence pack this chain produces are the security deliverables a delivery team owns and tracks before a solution enters production; the OWASP LLM Top 10 and risk-rating references behind the threat work are linked in the module Materials (**900-SECURITY:Materials**, curriculum repo: `./modules/900-security/900-materials-links.md`).
 
 ---
 
@@ -62,7 +62,7 @@ If you use your own project, describe the solution in one paragraph before K 9.W
 3. Tag the AI surface: for each of the three properties (natural-language input, retrieved content becomes instructions, agent takes irreversible actions), write one line — present or not, and where. If none apply, write "classical only."
 4. Name the single highest-value asset; the threat list in K 9.W.2 starts there.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Asset categories instead of names ("user data, configuration, logs") → name the actual data: "customer payment tokens (HIGH); order history (MEDIUM); aggregate click counts (LOW)."
 - Skipping the AI-surface tag because "it looks like a normal service" → if a model reads input or content, or an agent acts, name which of the three properties is live; that is what K 9.W.2 checks against the OWASP LLM Top 10.
 - Stopping before you name the single highest-value asset → name it explicitly; the threat list in K 9.W.2 starts there.
@@ -103,7 +103,7 @@ dependency_fallback: artefacts/900-wide/_fallbacks/9.W.1.sample.md
 3. Add the classical threats (injection, broken access control, leaked secrets) your scanners or architect would flag; tag them "classical."
 4. Remove duplicates. Aim for 8–15 distinct threats. Save to `01-threats.md`.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Vague threats ("the model could be attacked") → name the vector: "a user pastes instructions into the chat that override the system prompt and make the assistant reveal another customer's order (LLM01; Confidentiality; order history)."
 - A finding with no OWASP category and no classical label → every row is one or the other; if it is neither, you have not finished the check.
 
@@ -124,7 +124,7 @@ dependency_fallback: artefacts/900-wide/_fallbacks/9.W.1.sample.md
 - Alternatives: a Markdown table if you have no spreadsheet
 - If you don't have access: score in a Markdown table with the same columns
 
-**Challenge.** A threat list with no scores is a worry list. Scoring on Likelihood × Impact tells you which single risk to fix first.
+**Challenge.** A threat list with no scores is a worry list. Scoring on Likelihood × Impact tells you which single risk to fix first. A scored register like this is the artefact a delivery team brings to its security intake before a solution enters production — a High-severity threat left without a named owner is what blocks the gate.
 
 **Input.** `01-threats.md` from K 9.W.2.
 ```yaml
@@ -142,13 +142,11 @@ dependency_fallback: artefacts/900-wide/_fallbacks/9.W.2.sample.md
 2. Score every threat from `01-threats.md`. Write one-sentence rationales for Likelihood and Impact. Force at least two extremes per axis — if everything lands at 3, the register is useless.
 3. Identify the top critical threat. In a `Blast radius` note next to it: what data could leak, what actions could fire, how many users or systems are at risk — as a count.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Everything scored 3 × 3 → force two extremes per axis, ≥2 threats scoring low (1–2) on Likelihood and ≥2 scoring high (4–5) on Impact, each with a rationale: "T-3 scores 1 on Likelihood — exploit needs insider write access. T-7 scores 5 — automated injection tools are publicly available."
 - Blast radius in adjectives ("many users") → replace with a count: "all ~1,400 stores' POS connections; up to 12,000 employees; 22 regional data sets."
 
 **Outcome.** You can rank a solution's threats and name the single risk worth fixing first, with its blast radius as a number.
-
-> 📎 EPAM context: a scored register like this is the artefact a delivery team brings to its security intake before a solution enters production — a High-severity threat left without a named owner is what blocks the gate.
 
 **Links.**
 - Risk scoring — Block 2 of this module (**900-SECURITY:Wide:Theory**, curriculum repo: `./modules/900-security/900-wide-theory.md`)
@@ -184,7 +182,7 @@ dependency_fallback: artefacts/900-wide/_fallbacks/9.W.3.sample.md
 3. Name one accountable individual per control and a concrete deadline within 30 days. If you cannot name an individual, the control is not mitigated.
 4. Write the residual-risk statement using the five-field contract from Block 4: Risk statement (cause / event / consequence), Named owner, Expiry date, Re-evaluation triggers, Approver.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Control-class mismatch ("encrypt at rest" against an excessive-agency threat, LLM06) → match the control to the threat: "scope the service's IAM role to one resource (Preventive) + audit log of every privileged call (Detective) + feature-flag kill switch on the action (Responsive)."
 - Residual risk written as a summary ("risk is now acceptable") → make it a contract with all five fields, including a named individual owner (not a team) and an expiry date.
 
@@ -205,7 +203,7 @@ dependency_fallback: artefacts/900-wide/_fallbacks/9.W.3.sample.md
 - Alternatives: any path on the menu; pick the one closest to your stack
 - If you don't have access to a cloud console: choose the input-validation or `gitleaks`-in-CI path, both of which run locally
 
-**Challenge.** A control that is never tested is a hypothesis. This kata closes the loop: implement one control from K 9.W.4, prove it blocks the attack (not the happy path), and write the evidence an auditor can read in two minutes.
+**Challenge.** A control that is never tested is a hypothesis. This kata closes the loop: implement one control from K 9.W.4, prove it blocks the attack (not the happy path), and write the evidence an auditor can read in two minutes. The four-block evidence pack is the deliverable a delivery team brings to its security intake, and the bypass-case verification can run via the `codemie-claude` `/security-review` path.
 
 **Input.** `03-mitigation.md` and the chosen control from K 9.W.4.
 ```yaml
@@ -214,7 +212,7 @@ consumes_from: 9.W.4
 dependency_fallback: artefacts/900-wide/_fallbacks/9.W.4.sample.md
 ```
 
-**Goal.** Produce a working control (code / config / script) committed to a branch, plus `04-evidence.md` with all four evidence blocks and a documented bypass-case test.
+**Goal.** Produce a working control (code / config / script), saved with a local commit recording it (`git init` in the artefact folder if you don't already have a repo — no push or PR), plus `04-evidence.md` with all four evidence blocks and a documented bypass-case test.
 
 **Superpower moment.** You shipped a security control and the one-page proof that it actually closes the gap — the thing a delivery team owes its security partner.
 
@@ -229,22 +227,20 @@ dependency_fallback: artefacts/900-wide/_fallbacks/9.W.4.sample.md
 
 **Steps.**
 1. Pick one path that implements a control from K 9.W.4.
-2. Implement the control and commit it to a branch.
+2. Implement the control and record it with a local commit (`git add` + `git commit`) so you have a commit SHA for the evidence pack — no push or PR needed. If you don't use git, note a timestamped file reference instead.
 3. Test the bypass case — not the happy path. Feed an input the control should block, and confirm it blocks. Record the test command and output.
 4. Write `04-evidence.md` with four blocks:
    - **Control identity** — control name, framework mapping (SOC 2 CC family or ISO Annex A control — the audit framework your client uses; ask your security champion which), plain-language description, scope, named owner from K 9.W.4.
-   - **Test method** — verbatim test procedure, commit SHA, log file path, test date.
+   - **Test method** — verbatim test procedure, commit SHA (or timestamped file reference), log file path, test date.
    - **Monitoring** — what metric you would alert on in production, what threshold, who would be paged. Label this "design intent" if not yet implemented — auditors prefer honest design intent to false claims.
    - **Audit trail** — log location, retention period and legal basis, immutability mechanism (or "none — kata artifact"), access control.
 
-**Tips: failure modes I've actually seen.**
-- Testing the happy path ("returned normal output for normal input") → exercise the threat: "fed `inject: SSN 123-45-6789`; filter replaced with `[REDACTED]`; commit SHA and output in `04-evidence.md`."
+**Tips:**
+- Testing the happy path ("returned normal output for normal input") → exercise the threat: "fed `inject: SSN 123-45-6789`; filter replaced with `[REDACTED]`; commit SHA (or timestamped file reference) and output in `04-evidence.md`."
 - Overclaiming in the evidence pack ("logs reviewed weekly by Security") → name what is not yet implemented: "weekly review is the design target; no review cycle has run yet."
-- "Tested manually" with no reference, or evidence lines that name no artifact → every line must name a specific artifact (commit SHA, log path, test output), and the Control identity block must carry the residual-risk owner from K 9.W.4.
+- "Tested manually" with no reference, or evidence lines that name no artifact → every line must name a specific artifact (commit SHA or timestamped file reference, log path, test output), and the Control identity block must carry the residual-risk owner from K 9.W.4.
 
 **Outcome.** You can implement a security control, verify it against the attack, and produce the auditor-readable evidence pack that proves it.
-
-> 📎 EPAM context: the four-block evidence pack is the deliverable a delivery team brings to its EPAM AI/Run™ security intake, and the bypass-case verification can run via the `codemie-claude` /security-review path.
 
 **Links.**
 - [gitleaks](https://github.com/gitleaks/gitleaks)

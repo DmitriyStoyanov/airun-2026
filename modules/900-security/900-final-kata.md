@@ -4,7 +4,7 @@ series_id: 9.W
 module_id: 900
 title: Final Kata — Project-grounded threat-modeling role-agent
 created: 2026-05-26
-last_reviewed: 2026-06-15
+last_reviewed: 2026-06-17
 status: review
 persona: all-learners
 reference_case: Meridian checkout service (W-1, generic solution menu)
@@ -102,7 +102,7 @@ You write the content **once** (Parts 1–2 below). The only things that change 
 
 > **No AI runtime?** You're not blocked — every step can be done by hand (routing in Step 6, the real run in Step 7). The run-log accepts that evidence.
 
-> **Security teams — one extra file.** This cross-tool table is the same for every role. *Separately*, security work has to declare which platforms it is cleared to run on and the compliance posture of each. Keep an 8-platform compatibility / governance matrix (DIAL, CodeMie, Claude Code, GitHub Copilot, Amazon Q, GitLab Duo, Cursor, Tabnine — with the data-residency, audit-logging, and compliance posture of each) as a **bundled `REFERENCE.md`** sitting next to your agent file. It is reference material the deployment team reads, **not** a field of the agent and **not** part of this table. Field 4 of the template carries a one-line runtime/platform row that points to it; field 6 carries a one-line AI-Run-policy-scope line. The matrix never holds the decision rules — those stay inline (Step 4).
+> **Security teams — one extra file.** This cross-tool table is the same for every role. *Separately*, security work has to declare which platforms it is cleared to run on and the compliance posture of each. Keep an 8-platform compatibility / governance matrix (DIAL, CodeMie, Claude Code, GitHub Copilot, Amazon Q, GitLab Duo, Cursor, Tabnine — with the data-residency, audit-logging, and compliance posture of each) as a **bundled `REFERENCE.md`** sitting next to your agent file. It is reference material the deployment team reads, **not** a field of the agent and **not** part of this table. Field 4 of the template carries a one-line runtime/platform row that points to it; field 6 carries a one-line governance-policy-scope line. The matrix never holds the decision rules — those stay inline (Step 4).
 
 ---
 
@@ -135,7 +135,7 @@ description:                            # Step 2 — the "use me when" line, ≤
 | {{a rule with a number or a yes/no test}} | {{the mistake it prevents}} |
 
 **Escalate, never decide** (these are the human's calls): {{list the human-owned decisions}}.
-**AI-Run policy scope:** {{the governance classification this agent ships under — internal-only / external-facing / regulated-data, per AI/Run™ intake}}.
+**Governance policy scope:** {{the governance classification this agent ships under — internal-only / external-facing / regulated-data, per your governance intake}}.
 Stop-and-ask when: {{3–5 conditions, each with a number or a clear test}}.
 <!-- chain:rules:end -->
 
@@ -237,7 +237,7 @@ Out: 00-dfd.mmd (Level-1 DFD, ≥2 trust boundaries), 00-assets.md (asset invent
 **What to do.** This is the block between the `<!-- chain:rules -->` markers. Three parts:
 
 1. **A DO / DON'T table** — every rule carries a **number or a yes/no test**, never an adjective. *"Draw ≥2 trust boundaries on every DFD"* works; *"good diagrams"* does not.
-2. **An "escalate, never decide" line** — paste the human-owned decisions from your §0 Role Context, then an **AI-Run-policy-scope line** naming the governance classification the agent ships under (internal-only / external-facing / regulated-data, per AI/Run™ intake).
+2. **An "escalate, never decide" line** — paste the human-owned decisions from your §0 Role Context, then a **governance-policy-scope line** naming the governance classification the agent ships under (internal-only / external-facing / regulated-data, per your governance intake).
 3. **3–5 stop-and-ask conditions** — the moments the agent must stop and ask a person.
 
 **Why it matters.** This is what stops the agent being generic — and what stops it quietly making decisions that are a human's to make (accepting risk, classifying autonomy tier). The platform/governance matrix lives in `REFERENCE.md`; the **decision rules never do** — they stay right here so the agent always loads them.
@@ -255,7 +255,7 @@ Out: 00-dfd.mmd (Level-1 DFD, ≥2 trust boundaries), 00-assets.md (asset invent
 
 **Escalate, never decide** (human-owned): risk acceptance (named owner + expiry) ·
 kill-switch ownership · autonomy-tier classification · EU AI Act Article 6 / Annex III tier.
-**AI-Run policy scope:** ships internal-only; route any external-facing or regulated-data use through AI/Run™ intake.
+**Governance policy scope:** ships internal-only; route any external-facing or regulated-data use through your governance intake.
 Stop-and-ask when: the ask is to design a mitigation, implement a control, or sign off a risk (out of scope) ·
 a threat cannot be mapped to a DFD element · two sources conflict on a trust boundary ·
 the solution has a model that reads private data, ingests untrusted content, and can call external tools (the lethal trifecta) · the autonomy tier is T3.
@@ -341,7 +341,7 @@ You've written the file. The flow is the same everywhere:
 2. Open a session or chat **in that project**.
 3. Describe your task in plain words (*"threat-model this feature description"*) — or call the agent directly using the **How to invoke** column.
 
-**On EPAM engagements, the default runtime is CodeMie Claude (Claude Code).** Everything else in the table is an alternative — none is required.
+**The default runtime is CodeMie Claude (Claude Code).** Everything else in the table is an alternative — none is required.
 
 **No runtime?** Every step works by hand — the full by-hand procedure is in Step 7.
 
@@ -403,8 +403,8 @@ inventory by sensitivity), `01-threats.md` (STRIDE-per-Element), `02-risks.xlsx`
 
 **Escalate, never decide** (human-owned): risk acceptance (named owner + expiry) ·
 kill-switch ownership · autonomy-tier classification · EU AI Act Article 6 / Annex III
-tier. **AI-Run policy scope:** ships internal-only; route any external-facing or
-regulated-data use through AI/Run™ intake. Stop-and-ask when: the ask is to design a
+tier. **Governance policy scope:** ships internal-only; route any external-facing or
+regulated-data use through your governance intake. Stop-and-ask when: the ask is to design a
 mitigation, implement a control, or sign off a risk (out of scope) · a threat cannot be
 mapped to a DFD element · two sources conflict on a trust boundary · the solution has a
 model that reads private data, ingests untrusted content, and can call external tools
@@ -476,9 +476,9 @@ re-run:   StarAssist v2 description -> row 1 now passes (app→model boundary dr
 
 ---
 
-**Outcome.** You have a runnable, project-grounded threat-modeling role-agent a teammate can load and run on a fresh AI feature without you — the automation of the first half of the K 9.W.1 → K 9.W.3 chain, and the module's contribution to the Module 1111 agent roster. Every new AI assistant deployed inside the company declares its scope, refusal cases, and eval set before it ships; the EPAM SDLC Maturity Framework (part of AI/Run™) is the L3 context the spec plugs into. The same file works whether a teammate is in Claude, Cursor, Codex, or a plain chat.
+**Outcome.** You have a runnable, project-grounded threat-modeling role-agent a teammate can load and run on a fresh AI feature without you — the automation of the first half of the K 9.W.1 → K 9.W.3 chain, and the module's contribution to the Module 1111 agent roster. Every new AI assistant deployed inside the company declares its scope, refusal cases, and eval set before it ships; the EPAM SDLC Maturity Framework is the L3 context the spec plugs into. The same file works whether a teammate is in Claude, Cursor, Codex, or a plain chat.
 
-> 🔒 EPAM SDLC Maturity Framework (part of AI/Run™) — the L3 maturity context this spec plugs into: [leap.epam.com/sp/ai-maturity-program/framework](https://leap.epam.com/sp/ai-maturity-program/framework) (EPAM SSO required)
+> 🔒 EPAM SDLC Maturity Framework — the L3 maturity context this spec plugs into: [leap.epam.com/sp/ai-maturity-program/framework](https://leap.epam.com/sp/ai-maturity-program/framework) (EPAM SSO required)
 
 #### Module 1111 subagent overlay
 

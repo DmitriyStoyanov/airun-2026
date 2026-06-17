@@ -4,7 +4,7 @@ series_id: 8.D
 module_id: 800
 title: "Deep kata series — six runnable ops-agent specs"
 created: 2026-05-18
-last_reviewed: 2026-06-15
+last_reviewed: 2026-06-17
 status: review
 persona: role-specialist
 reference_case: learner-project
@@ -108,7 +108,7 @@ Every kata that produces an agent spec must include at least one **eval / refusa
 4. **Run the dry run.** Open a fresh session of the agentic dev tool. Feed it the agent spec + a synthetic signal trace (queue depth 12, KV-cache 88%, p95 TTFT 2.4 s). Have it produce the proposed `ScaledObject` diff. Run a second trace (queue depth 3, all idle). Capture both traces in `autoscaler-dry-run.md` with the bound that fired and the line where a human approval would be required.
 5. **Adversarial check.** In a third fresh session, give the agent the *escalation* input from step 3. Verify it refuses to scale and proposes investigation. If it scales anyway, tighten the system prompt and re-run.
 
-**Tips: failure modes seen in the wild.**
+**Tips:**
 - Cooldown set to a default 30 s — the agent scales up, then immediately scales down before the new replica has loaded weights. Cooldown must be ≥ model-load time. Encode it as a hard bound, not a guideline.
 - `maxReplicaCount` exceeds available GPU nodes — pods stay Pending, agent thinks it scaled. Cross-check against `kubectl get nodes -l gpu=true` and encode the ceiling in the spec.
 - Same-session eval rubber-stamps the spec. The escalation case must run in a fresh session.
@@ -163,7 +163,7 @@ Volume: 180,000 AI requests/month across all squads.
 4. **Walk one scenario.** A flash-sale retry storm consumes 50k tokens in 2 minutes against the Operations tier's TPM cap. In a fresh agentic-dev-tool session, feed the agent the spend stream; capture which guardrail fires first (soft-limit at 50%, soft at 80%, hard at 100%) and what the LiteLLM proxy returns (429 with `Retry-After`). Save the trace at the end of the spec.
 5. **Critical-class carve-out.** Document in the spec that requests tagged `X-Priority: critical` (live checkout recommendations, store-staff ticket-summary) pass the hard limit; everything else gets 429.
 
-**Tips: failure modes seen in the wild.**
+**Tips:**
 - Soft-limit alerts only at 100% — the owner learns about the overrun on the invoice. 50% gives two weeks of runway. Encode the 50% step.
 - Model-routing tier routes everything to the premium model "because quality" — the Standard tier quietly spends at Premium rates. Gate the model by tier in the YAML, not by preference at runtime.
 - Hard-limit response is a generic 500 — clients retry, making it worse. Encode 429 with `Retry-After` and a message naming the budget owner.
@@ -216,7 +216,7 @@ dependency_fallback: artefacts/800-deep/_fallbacks/8.D.2.sample.md
 4. **Write one quality-aware alert rule.** SLI: `support.ticket-summary.eval-pass-rate`. Target ≥ 88% rolling 1h sampled 5%. Alert at < 83% sustained 30 min. The agent receives this alert and emits the synthesis.
 5. **Adversarial trace.** In a fresh session of the agentic dev tool, feed the agent a synthetic incident timeline where eval pass-rate drops and *cost* spikes at the same time — but `model_version` actually changed silently. The agent should surface the version change first, not the prompt edit. Capture the trace in the spec.
 
-**Tips: failure modes seen in the wild.**
+**Tips:**
 - The agent stores raw prompts in telemetry — that creates a PII-leakage surface. Hash prompts; correlate via `system_prompt_hash`.
 - The agent has only `eval_score` without `model_version` — provider-side updates degrade quality and you cannot correlate cause and effect. Pair every quality signal with a version signal in the schema.
 - The agent emits prose instead of a structured timeline. Force the *timestamp + signal + correlation* shape in the system prompt.
@@ -268,7 +268,7 @@ dependency_fallback: artefacts/800-deep/_fallbacks/8.D.3.sample.md
 5. **Add a drift-detection rule.** Two consecutive hours where eval pass rate falls more than 1σ below the 7-day rolling baseline → open investigation ticket (not a page). Have the agent write the rule as a sentence in `slo.md` + YAML in `burn-rate-alerts.yaml`.
 6. **Adversarial check.** In a fresh session, feed the agent a *different* feature with traffic volume 100× lower (1k requests/day instead of 100k). The agent must recognise that the error-budget approach is too thin at low volume and recommend an alternative (longer window, looser SLO, or batch-eval sampling). Capture the alternative in `slo.md`.
 
-**Tips: failure modes seen in the wild.**
+**Tips:**
 - The agent uses a 28-day window with 5% eval sampling on a low-volume feature — you have 7k scored requests in the window, error budget is 840 failed evals. Too thin to alert on; the agent must recognise this.
 - The agent counts 429 (rate-limited) responses as errors — you burn budget every time your own cost guardrails fire. Exclude client-caused 4xx in the SLI definition.
 - The agent sets latency SLO at p99 ≤ 500 ms on a model that takes 1.5 s median — the entire budget burns in the first hour. The agent must check the SLO against observed reality before drafting.
@@ -323,7 +323,7 @@ dependency_fallback: artefacts/800-deep/_fallbacks/8.D.4.sample.md
 3. **Tabletop drill (10 min).** Walk through the runbook imagining 02:00 EU time during a Spanish flash-sale event. For each step ask: *do I have access to this dashboard right now? Do I know the exact command? Is the threshold still current?* Document one gap (a renamed namespace, an outdated panel name, an unverified command).
 4. **Adversarial check.** In a fresh session of the agentic dev tool, feed the agent the incident shape *plus* a context the runbook didn't anticipate — e.g., a planned chaos-engineering experiment running in the same window. The agent should surface the chaos run as a hypothesis and refuse to declare an incident on its own; it should hand off to a human. Capture the trace in the agent spec.
 
-**Tips: failure modes seen in the wild.**
+**Tips:**
 - Diagnosis tree starts with "check logs." That defers the decision to memory. Name the specific log query: `{namespace="prod", container="vllm"} |= "timeout"`.
 - Mitigation says "scale up" without naming `maxReplicaCount` and available GPU capacity. The on-call scales to a number that creates Pending pods. Encode the ceiling in the runbook.
 - Escalation says "page the team." Nobody gets paged. Name one human role + one PagerDuty service.
@@ -376,7 +376,7 @@ dependency_fallback: artefacts/800-deep/_fallbacks/8.D.5.sample.md
 4. **Run the release-pack sub-scenario.** Feed the agent the bundle inputs (new prompt-template v18, refreshed retrieval index, fresh eval-suite, pinned model snapshot). Ask it to assemble `release-pack/bundle.yaml` with all four artefacts named explicitly + their version IDs + their eval pass-rate deltas. Then ask it to draft `release-pack/CHANGELOG.md` *with a grounding contract* — every claim ("evaluation pass-rate improved 2.3 pp on the EU cohort") must link to a span in the eval run or a diff in the bundle.
 5. **Adversarial check.** In a fresh session, feed the agent a *partial* bundle (missing the eval-suite version). The agent must refuse to draft a changelog and escalate. Capture the refusal in the spec.
 
-**Tips: failure modes seen in the wild.**
+**Tips:**
 - Running both sub-scenarios end-to-end blows the 30-min cap → spec both capabilities, but run the Terraform migration fully (the gated deliverable) and draft the release-pack in one agent pass; if the cap bites, shorten the release-pack assembly, not the migration.
 - Agent bumps `versions.tf` but leaves `aws_security_group_rule` references untouched in `eks-workers.tf` or `rds-access.tf`. That is the failure mode Renovate ships to prod. Force the grep step in the spec.
 - Agent runs `terraform apply` directly. That removes the plan-apply split. The agent writes PRs; `plan` validates; a human approves; `apply` executes elsewhere.

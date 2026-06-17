@@ -4,11 +4,11 @@ series_id: 1.W
 module_id: 100
 title: Wide kata series — ambiguous intent to an exec-ready opportunity pack
 created: 2026-05-25
-last_reviewed: 2026-06-15
+last_reviewed: 2026-06-17
 status: review
 persona: non-role-learner
 reference_case: A
-superpower_moment: In nine 15-minute katas you run a consulting engagement end-to-end with AI in the loop — narrowing a playground, sourcing a market scan, validating pain points against real signal, auditing the research for slop, scoring use cases, sketching a defensible ROI, and hardening an exec deck against a fresh-eyes pre-mortem — ending with an opportunity pack anyone on the team can read.
+superpower_moment: In nine katas (each hard-capped at ~15 minutes) you run a consulting engagement end-to-end with AI in the loop — narrowing a playground, sourcing a market scan, validating pain points against real signal, auditing the research for slop, scoring use cases, sketching a defensible ROI, and hardening an exec deck against a fresh-eyes pre-mortem — ending with an opportunity pack anyone on the team can read.
 end_to_end_artefact_folder: artefacts/100-wide/
 tool_surface: [1, 2, 8, 9]
 mechanic_surface: [markdown, spreadsheet, slide-deck, critique-deck]
@@ -23,7 +23,7 @@ katas: [1.W.1, 1.W.2, 1.W.3, 1.W.4, 1.W.5, 1.W.6, 1.W.7, 1.W.8, 1.W.9]
 
 *Persona:* non-role-learner — you've shipped work and used an AI tool, but never run a discovery from ambiguous intent to a funded opportunity.
 
-*Superpower moment:* By the end you've run a consulting engagement end-to-end with AI in the loop, ending with a pack anyone on the team can read — what the opportunity is, who it's for, what it's worth, and the risk most likely to kill it. Each kata is hard-capped at ~15 minutes.
+*Superpower moment:* By the end you've run a consulting engagement end-to-end with AI in the loop, ending with a pack anyone on the team can read — what the opportunity is, who it's for, what it's worth, and the risk most likely to kill it. Each kata is hard-capped at ~15 minutes (the first runs ~10).
 
 *Reference case:* Use a real engagement from your current project if you have one; otherwise pick **Case A — Meridian** (omnichannel retail) or **Case B — Kepler** (cloud-to-cloud migration) from the course **Reference Cases** (Learn portal or curriculum repo: `./modules/001-reference-cases.md`) and **stay on one case across all nine katas** so your artefacts compound into the carry-forward Opportunity Brief (§4) that PROD/BA picks up.
 
@@ -31,11 +31,11 @@ katas: [1.W.1, 1.W.2, 1.W.3, 1.W.4, 1.W.5, 1.W.6, 1.W.7, 1.W.8, 1.W.9]
 
 > **Module 1 runs on real Deep Research — not "I asked the AI."** This series is where you learn to drive an AI assistant's **Deep Research mode**: a planned, multi-source, *cited* investigation the assistant runs over several minutes — not a one-line chat prompt with a pasted answer. K 1.W.2 and K 1.W.3 **require** a genuine Deep Research run ([ChatGPT Deep Research](https://openai.com/index/introducing-deep-research/), [Gemini Deep Research](https://gemini.google/overview/deep-research/), or [Claude Deep Research](https://claude.com/blog/research) — with **[Perplexity](https://www.perplexity.ai/)'s free tier as the fallback** if you can't access any of those). A single casual prompt does not count — and it will not survive the K 1.W.4 audit. But **"deep" means honest, not voluminous**: three real sources you actually opened beat a forty-page AI "deep dive" nobody checked. Shallow-but-honest research is by far better than a fake deep dive — and far better than AI slop.
 
-> *How to read every kata.* Each title starts with a verb — read it as a command. The output mechanic varies across the nine (Markdown, a spreadsheet, a slide deck, an adversarial critique) so you practise a range of formats, not only prose. K 1.W.9 needs a **fresh AI session** for its pre-mortem — don't critique a deck in the session that produced it.
+> *How to read every kata in this block.* Each title starts with a verb — read it as a command. The output mechanic varies across the nine (Markdown, a spreadsheet, a slide deck, an adversarial critique) so you practise a range of formats, not only prose. One kata (K 1.W.9) requires a **fresh AI session** for its pre-mortem step — do not critique a deck in the same session that produced it.
 >
 > *Research budget — read this first.* The only open-ended research lives in K 1.W.1–K 1.W.3, capped at **~30 minutes total**. Each of those three names a hard input cap — a fixed number of sources, quotes, or minutes. **When you hit the cap, stop.** A finishable scan you can defend beats an exhaustive one you can't finish, and AI will generate plausible depth forever — the cap is what keeps research from becoming a rabbit hole. K 1.W.4 then *audits* that research for slop; K 1.W.5–K 1.W.9 add no new research, they shape what survived the audit.
 >
-> *Default tool.* Every step runs on any general AI chat — ChatGPT or Claude (free tier), or **[EPAM CodeMie](https://codemie.lab.epam.com/chats)** on EPAM engagements. The skill is the workflow, not the tool. For the fresh-session step (K 1.W.9), open a new conversation.
+> *Default tool.* This series runs on **CodeMie** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#codemie`) — EPAM's AI-powered automation platform ([codemie.lab.epam.com](https://codemie.lab.epam.com/)) — as the default surface for every drafting, scoring, and critique step. (The two Deep Research steps, K 1.W.2–K 1.W.3, run on a Deep Research tool per the callout above.) It is the EPAM-sanctioned default for discovery and opportunity-shaping work. Outside EPAM, any general AI chat works identically — DIAL, or Claude / ChatGPT on the free tier — so every kata below stays runnable; the skill is the workflow, not the tool. For the fresh-session step (K 1.W.9), open a new CodeMie conversation (or a different chat).
 
 ##### Kata K 1.W.1 — Pick a narrow industry playground in five lines
 
@@ -55,13 +55,14 @@ katas: [1.W.1, 1.W.2, 1.W.3, 1.W.4, 1.W.5, 1.W.6, 1.W.7, 1.W.8, 1.W.9]
 **Superpower moment.** In ten minutes you turn a vague industry label into a scope an AI can reason about precisely.
 
 **Steps.**
-1. Open `00-playground.md` with frontmatter: `case`, `industry`, `region`, `date`.
-2. Pick a specific industry + region + revenue band (e.g. *"mid-size EU grocery retailer, €1–5B revenue"*). On a Reference Case, narrow to a sub-segment.
+1. Create `00-playground.md` (Markdown) with frontmatter: `case`, `industry`, `region`, `date`. Fill those four from your own engagement or a Reference Case. (Alternative: paste your case context and ask the assistant to propose the 5-line structure, then edit it down.)
+2. In the body, pick a specific industry + region + revenue band (e.g. *"mid-size EU grocery retailer, €1–5B revenue"*). On a Reference Case, narrow to a sub-segment.
 3. Ask the assistant for the 3-bullet economics of that segment — one prompt, no follow-up hunt.
-4. Write the regulatory line (two named regulations, not *"varies"*) and the dominant problem as a measurable pain. Trim to 5 lines.
-5. **Cap: still deciding the segment at 5 minutes? Take the published Reference Case sub-segment and move on.**
+4. Write the regulatory line (two named regulations, not *"varies"* — it seeds the regulatory-shift scan in K 1.W.2) and the dominant problem as a measurable pain. Trim to 5 lines and save `00-playground.md`.
 
-**Tips: failure modes I've seen.**
+> **Cap.** Undecided on the segment at 5 minutes? Adopt the published Reference Case sub-segment and move on — a committed scope beats a perfect one.
+
+**Tips:**
 - Segment is *"retail"* / *"insurance"* → output reads like a vendor whitepaper. Narrow to revenue band + geography + segment.
 - Regulatory line is *"varies by jurisdiction"* → you haven't committed. Name two regulations or pick a single-jurisdiction sub-segment.
 - Problem reads as a feature wish (*"better personalisation"*) → restate as a measurable pain (*"category margin compressing 3%/year"*).
@@ -98,13 +99,13 @@ dependency_fallback: artefacts/100-wide/_fallbacks/1.W.1.sample.md
 **Superpower moment.** A one-page market read where every claim names its source — the kind a skeptic can't wave away as *"the AI made it up."*
 
 **Steps.**
-1. Paste the playground context at the top of `01-context-brief.md`.
+1. Create `01-context-brief.md`; paste the playground context from `00-playground.md` at the top.
 2. **Run exactly one Deep Research query:** *"For [playground], give the top 3 market trends, competitive moves by named players, and regulatory shifts in the past 18 months — with source citations and dates."*
 3. **Research cap: keep three named sources — one market, one competitive, one regulatory. Don't re-run for a fourth.** Read for no more than ~8 minutes, then stop.
 4. Cluster the output into 3 strategic pain points the segment feels now. For each, name the source; a claim with no source becomes a hypothesis or gets dropped.
-5. Trim to one page.
+5. Trim to one page and save `01-context-brief.md`.
 
-**Tips: failure modes I've seen.**
+**Tips:**
 - Deep Research is freemium-gated on Claude — Perplexity free tier is the fallback. Don't burn minutes fighting the gate.
 - Two of three pain points from one report → the triangulation is fake. Note the single-source risk rather than re-running endlessly.
 - A cited URL 404s → that's why provenance is mandatory. Flag the hallucination and replace the source.
@@ -142,12 +143,12 @@ dependency_fallback: artefacts/100-wide/_fallbacks/1.W.2.sample.md
 **Superpower moment.** Anyone can see which pains are backed by a real quote you captured and a competitor gap you found — not by an analyst's assertion.
 
 **Steps.**
-1. **Pull exactly 3 quotes from one source.** Don't assemble a transcript corpus — three exact quotes with their source is the cap.
+1. **Pull exactly 3 quotes from one transcript or public-text source** (see Input — interview/support call, or earnings-call / app-store reviews as fallback). Don't assemble a transcript corpus — three exact quotes with their source is the cap.
 2. **Walk one competitor's product for 5 minutes by a timer.** Note what it solves, solves partially, and leaves unsolved for your segment. Timer ends → teardown ends.
-3. Cluster the 3 quotes into themes (each theme keeps ≥1 exact quote, not a paraphrase).
-4. Re-rate the three pain points from `01-context-brief.md`: confirmed / sharpened / contradicted, citing the quote or teardown finding that moved it. Flag any the signal *contradicts* — that's the highest-value finding.
+3. Paste the 3 quotes and ask the assistant to cluster them into themes and surface candidate pain points — *"Cluster these 3 verbatims into themes; keep ≥1 exact quote per theme (no paraphrase); name the candidate pain each points to."* Review the clustering; fix any theme that drops the exact quote.
+4. **You** re-rate the three pain points from `01-context-brief.md`: confirmed / sharpened / contradicted, citing the quote or teardown finding that moved each. Flag any the signal *contradicts* — that's the highest-value finding. Save the verbatims, teardown, and re-ratings to `02-primary-signal.md`.
 
-**Tips: failure modes I've seen.**
+**Tips:**
 - "Verbatims" that are paraphrases → that's desk research again. A verbatim is an exact quote with a named source, or it doesn't count.
 - Every pain comes back *confirmed* → your primary signal isn't biting. The sharpened or contradicted one is the finding.
 - Teardown reads *"they have features X, Y, Z"* → that's a brochure. Name what it leaves *unsolved* for your segment; that gap is the opening.
@@ -188,9 +189,9 @@ dependency_fallback: artefacts/100-wide/_fallbacks/1.W.3.sample.md
 2. Open each claim's cited source. Tag it **sourced** (the source exists and says this), **unverified** (no checkable source), or **cut** (404, misattributed, or the source doesn't actually say it).
 3. Triangulation check: any pain point resting on one source wearing three hats drops to **unverified**.
 4. Fresh-prompt adversarial pass: *"Which of these claims would a skeptic call AI-generated filler, and why?"* Reconcile its list against your tags.
-5. Write the ledger: the tag table, the survival count, and the weakest claim you're keeping (flag it *"confirm before exec review"*).
+5. Write the ledger to `03-research-audit.md`: the tag table, the survival count, and the weakest claim you're keeping (flag it *"confirm before exec review"*).
 
-**Tips: failure modes I've seen.**
+**Tips:**
 - Every claim comes back **sourced** → you audited leniently. A real pass kills or flags 2–4. Find them.
 - A "source" that's a bare domain with no title, author, or date → that's **unverified**, not sourced.
 - You cut a claim but a later kata still leans on it → propagate the cut now, not in the deck.
@@ -230,9 +231,9 @@ dependency_fallback: artefacts/100-wide/_fallbacks/1.W.4.sample.md
 1. Prompt for 10 use cases against the 3 pains: one classical-ML, one generative, one agentic option per pain where plausible.
 2. **Dedup pass:** *"Which of these are duplicates or near-duplicates? Consolidate near-duplicates into one entry; flag partial overlaps for me to resolve — don't auto-merge partials."* (Idea Deduplication is a named L3 intake activity — Wide Theory Block 5.)
 3. Score each survivor value × feasibility, one line per dimension. Pick top 3 by *value × feasibility*.
-4. Commodity-check each of the top 3: *"Is this already commodity — multiple vendors, standardised, low switching cost?"* If yes, swap in the next non-commodity use case.
+4. Commodity-check each of the top 3: *"Is this already commodity — multiple vendors, standardised, low switching cost?"* If yes, swap in the next non-commodity use case. Save the 10 scored use cases + the top 3 to `04-use-cases.md`.
 
-**Tips: failure modes I've seen.**
+**Tips:**
 - Everything scores 4×4 → you graded on enthusiasm. Force at least two scores below 3, with rationale.
 - Top 3 all RAG variants → you collapsed the search space. Diversify across classical / generative / agentic.
 - Feasibility 5 because *"the model can do this"* → that's demo-feasible, not operationally feasible. Add the operational filter.
@@ -272,9 +273,9 @@ dependency_fallback: artefacts/100-wide/_fallbacks/1.W.5.sample.md
 1. Populate the five cells for the #1 use case: Problem (1 sentence, customer language), Users (named segment + sub-segments), Value (one-line falsifiable benefit), Assumptions (3 testable claims), Solution (1 paragraph).
 2. Critique in a fresh prompt: *"What are the 3 weakest cells in this canvas and why?"*
 3. Rewrite the 3 weakest. Each assumption gets a number or threshold (*"≥30% of users…"*), never a platitude.
-4. Export to one page.
+4. Save the five cells to `05-canvas.md` (one page). Optional: paste them into Whimsical for a visual canvas.
 
-**Tips: failure modes I've seen.**
+**Tips:**
 - Assumptions read *"users will love this"* → platitudes, not assumptions. Each gets a number or threshold.
 - *Value* is *"improves operational efficiency"* → a wish. Rewrite to *"reduces [outcome] by [magnitude] for [segment]."*
 - *Solution* describes implementation details → you jumped to spec. Trim back to behaviour.
@@ -311,17 +312,21 @@ dependency_fallback: artefacts/100-wide/_fallbacks/1.W.6.sample.md
 **Superpower moment.** An ROI that survives *"where did this number come from?"* — every figure carries a source or an honest *unverified* tag and a pessimistic case.
 
 **Steps.**
-1. List cost lines (build, run cost, change management, inference, monitoring) and value lines (revenue, cost saved, risk avoided, time saved).
+1. List the cost lines (build, run cost, change management, inference, monitoring) and value lines (revenue, cost saved, risk avoided, time saved) — pull each from the problem/value/solution cells of `05-canvas.md`.
 2. Ask: *"Propose pessimistic / base / optimistic ranges per driver, each with a named source benchmark."* Where no real source exists, mark it `unverified — confirm before exec review`.
-3. Build the three-scenario table; compute payback period (months until cumulative value > cumulative cost) per scenario.
-4. Find the top-2 sensitivity drivers (move each ±20%, see which moves the answer most).
+3. Have the assistant build the three-scenario table and compute payback period — *"Build a table: rows = the cost and value lines above, columns = pessimistic / base / optimistic; add a payback-period row (months until cumulative value > cumulative cost) per scenario."* Review every number against step 2's ranges before trusting it.
+4. Find the top-2 sensitivity drivers (move each ±20%, see which moves the answer most). Paste the assistant's table into Google Sheets or Excel and save as `06-roi.xlsx` (or keep it Markdown as `06-roi.md` if Sheets is unavailable).
 
-**Tips: failure modes I've seen.**
+**Tips:**
 - *"Industry average"* is not a source → name the benchmark (*"Gartner 2024 IT spend, Q3"*) or flag it `unverified`. A made-up citation is worse than an honest blank.
 - Pessimistic case pays back inside 12 months → it isn't pessimistic. Push harder.
 - Top-2 drivers come back as "cost and revenue" → you haven't decomposed. Split revenue into adoption × value-per-user × retention and the real driver appears.
 
 **Outcome.** A defensible ROI sketch with explicit ranges and sourced-or-flagged numbers — survives the *"where did this number come from?"* challenge.
+
+**Links.**
+- [Douglas Hubbard — How to Measure Anything (estimating uncertain quantities with ranges)](https://hubbardresearch.com/)
+- [Payback period — definition](https://www.investopedia.com/terms/p/paybackperiod.asp)
 
 ---
 
@@ -335,7 +340,7 @@ dependency_fallback: artefacts/100-wide/_fallbacks/1.W.7.sample.md
 
 **Time:** ~15 min | **Difficulty:** Beginner
 **Audience:** all learners
-**Micro-skill:** a 10-slide executive narrative (context → problem → opportunity → solution → value → risks → ask) at ≤30 words per slide.
+**Micro-skill:** a 10-slide executive narrative (context → problem → opportunity → solution → value → ROI → risks → ask → timeline → next steps) at ≤30 words per slide.
 
 **Tools, cost, and access**
 - Claude or ChatGPT (free tier); EPAM CodeMie on EPAM engagements · Gamma or Google Slides (free tier), Copilot 365
@@ -350,11 +355,11 @@ dependency_fallback: artefacts/100-wide/_fallbacks/1.W.7.sample.md
 
 **Steps.**
 1. Feed canvas + ROI with the outline: *"Generate a 10-slide executive narrative following [outline]. Each slide body ≤30 words. Use the canvas and ROI numbers verbatim where relevant."*
-2. Cut any slide body over 30 words.
+2. Read each slide yourself; trim any body over 30 words by hand — don't trust the generator's word count.
 3. Add a one-line speaker note per slide — what you'd say, not what's on the slide.
-4. Export to PDF.
+4. Export to PDF as `07-deck.pdf` (Gamma: *Share → Export → PDF*; Google Slides: *File → Download → PDF*). No deck tool? Ask the assistant to render the 10 slides as a Markdown deck and print/export that to PDF.
 
-**Tips: failure modes I've seen.**
+**Tips:**
 - Any slide over 30 words → the discipline broke. Cut. Slide density is what kills executive narratives.
 - ROI slide repeats the canvas → the ROI slide carries the *numbers*, the canvas slide the *narrative*.
 - *Risks* slide is *"there are risks"* → name the binding gate from the K 1.W.6 canvas critique.
@@ -393,10 +398,10 @@ dependency_fallback: artefacts/100-wide/_fallbacks/1.W.8.sample.md
 **Steps.**
 1. Open a brand-new session with no shared context. Don't reference the prior conversation.
 2. Paste the deck. Prompt: *"You're the most sceptical board member in the room. What kills this in steering committee? Top 3 weaknesses, ranked by severity, one-line rationale each."*
-3. Draft a one-line patch per weakness in `08-pre-mortem.md`.
+3. Create `08-pre-mortem.md`; record the top-3 ranked weaknesses and draft a one-line patch for each.
 4. Apply the patches into existing slide bodies or speaker notes. Re-export.
 
-**Tips: failure modes I've seen.**
+**Tips:**
 - Pre-mortem in the same session → wasted kata; the AI inherited every blind spot. Fresh session, non-negotiable.
 - Generic weaknesses (*"there might be technical risk"*) → regenerate: *"name the exact slide where the case is weakest — quote it and say why."*
 - No patch → you found problems and ignored them. The pre-mortem only counts if the deck changes.

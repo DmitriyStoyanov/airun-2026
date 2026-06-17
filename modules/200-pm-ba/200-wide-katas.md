@@ -4,7 +4,7 @@ series_id: 2.W
 module_id: 200
 title: Wide kata series — feature to developer-ready spec to release pack
 created: 2026-05-26
-last_reviewed: 2026-06-15
+last_reviewed: 2026-06-17
 status: review
 persona: non-role-learner
 reference_case: A
@@ -54,13 +54,13 @@ katas: [2.W.1, 2.W.2, 2.W.3, 2.W.4, 2.W.5, 2.W.6, 2.W.7, 2.W.8]
 **Superpower moment.** In fifteen minutes you turn "we should build something" into a single sentence anyone on the team can read and know exactly what is — and isn't — being built.
 
 **Steps.**
-1. Open `00-feature.md`. Add frontmatter: `product`, `feature`, `date`.
+1. Create `00-feature.md`. Add frontmatter: `product`, `feature`, `date`.
 2. Take your own feature, or the Meridian availability assistant from the brief above.
 3. Write the five lines: product · feature · target user (a named segment, not "users") · the single expected behaviour · the success signal (something the team could measure).
 4. Add one line naming a boundary — what is *not* in scope for this feature.
 5. Save. If the file runs past six lines, trim.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - "Anything customer-facing" or "improve the experience" → force naming a single user moment (one screen, one decision, one task).
 - Target user is "users" or a demographic → name a behavioural segment ("click-&-collect shoppers who reserve online to avoid a wasted trip").
 - Success signal is "users are happy" → name something measurable, even if you guess the number for now.
@@ -103,9 +103,9 @@ dependency_fallback: artefacts/200-wide/00-feature.md
 1. In `01-vision.md`, draft a one-paragraph vision, a one-sentence problem statement, the target user, and one outcome metric with a number (e.g., *"phantom-stock cancellations down from 7% to ≤2%"*).
 2. **Open a fresh AI session.** Paste the draft and prompt it to *attack the framing* — what's missing, what's hand-wavy, what's unfalsifiable.
 3. Capture the three sharpest critiques in the file.
-4. Revise the vision and the metric to answer them.
+4. Revise the vision and the metric to answer them. Save `01-vision.md`.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Outcome metric is "better experience" or "more engagement" → force a number and a measurement method ("phantom-stock cancellation rate, measured weekly").
 - The "attack" is run in the same session that wrote the vision → it praises its own work; use a fresh session (see the preamble note above).
 - Vision describes a feature ("add a stock badge") → restate as a future state a user would care about.
@@ -146,7 +146,7 @@ dependency_fallback: artefacts/200-wide/01-vision.md
 3. Render the journey map as a Mermaid `journey` diagram: the steps the user takes from trigger to outcome, each with a 1–5 satisfaction score so the emotional low point is visible in the chart.
 4. Name the top three unmet needs the journey exposes. Save.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Personas drift into demographics ("32-year-old marketer") → force "behaviour + motivation + current workaround" for each.
 - Both personas are the same person with different names → make them *contrast* on goal or risk tolerance.
 - AI cites research it can't actually link → mark any uncited claim "unverified" and note it needs real validation.
@@ -192,7 +192,7 @@ dependency_fallback: artefacts/200-wide/02-personas-journey.md
 4. Name the differentiator your feature must own in the final column: a verb + a specific dimension (e.g., *"tell the shopper whether it's really on the shelf, with a confidence the others don't show"*).
 5. Pick the single strongest **AI feature** a competitor ships and fold it into your feature or recommendations (for Meridian, the availability assistant is already that AI feature — sharpen it against what you found). This is the AI feature K 2.W.5 writes an AI Eval Card story for and the Deep series evaluates. Save.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - The differentiator is "better UX" or "faster" with no number → force a verb + a specific, measurable dimension.
 - All three competitors are described identically → dig until you find where they actually diverge.
 - You picked three direct clones → include at least one *adjacent* product that solves the job differently.
@@ -234,7 +234,7 @@ dependency_fallback: artefacts/200-wide/02-personas-journey.md
 3. **Open a fresh AI session.** Prompt it as an adversary: for each story, name the missing edge cases, error paths, and NFRs.
 4. Patch the ACs so each top story names at least one error path and one NFR (latency, cost, accuracy, accessibility). Save.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - The AC paraphrases the story → force "what's the error path?" and "what's the NFR?" on every story.
 - The adversary pass runs in the same session → it defends its own ACs; use a fresh session (see the preamble note above).
 - Stories specify *how* (UI details) instead of *what* (behaviour) → strip implementation back to the observable behaviour.
@@ -279,7 +279,7 @@ dependency_fallback: artefacts/200-wide/04-stories-acs.md
 3. Ask the AI to critique your lowest-confidence row and your highest-score row.
 4. Sort by RICE score; write a one-sentence rationale for each of the top five. Save.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - RICE without real Confidence becomes wish-list ranking → constrain Confidence to {10%, 50%, 80%, 100%}.
 - The framework's #1 is treated as the decision → the framework informs; *you* decide and write the rationale.
 - Effort ignores dependencies → check the highest-score rows for hidden sequencing before trusting them.
@@ -324,7 +324,7 @@ dependency_fallback: artefacts/200-wide/04-stories-acs.md
 3. Flag any story linked to no metric (unjustified) and any metric with no linked story (dead — drop it).
 4. Save both files.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - The PRD spills past one page → it's become a document, not a brief; trim to the load-bearing lines.
 - A metric has zero linked stories → it's a dead metric; drop it or add the story that moves it.
 - Multiple stories link to one metric → that's fine; a metric with *no* story is the real problem.
@@ -343,7 +343,7 @@ dependency_fallback: artefacts/200-wide/06-prd.md
 
 **Time:** ~15 min | **Difficulty:** Intermediate
 **Audience:** all learners
-**Micro-skill:** producing a release-scope confirmation, a stakeholder notification, and a release note from a **PRD** — with every external claim traced to a shipped **story**.
+**Micro-skill:** producing a five-part release pack from a **PRD** — release-scope confirmation · open risks · stakeholder notification · release note · spec-update line — with every external claim traced to a shipped **story**.
 
 **Tools, cost, and access**
 - Primary tool: CodeMie (EPAM) + a Markdown editor
@@ -360,13 +360,13 @@ dependency_fallback: artefacts/200-wide/06-prd.md
 **Superpower moment.** Anyone on the team can read your release pack and trust that every promise to a customer traces back to something that actually shipped.
 
 **Steps.**
-1. Open `07-release-comms.md`. From the PRD's stories and scope boundary, write the release-scope confirmation: what's in this release, what's deferred — tag each in-scope line with its story.
+1. Create `07-release-comms.md`. From the PRD's stories and scope boundary, write the release-scope confirmation: what's in this release, what's deferred — tag each in-scope line with its story.
 2. Name two-to-three open risks that could block or delay release; give each an owner and a one-line mitigation.
 3. Draft a stakeholder notification for two audiences — delivery leads (scope + risks + timeline) and business/external stakeholders (value + timeline, plain language).
 4. Write the "What's New" / release note (3–5 bullets). Check each bullet against the traceability matrix; cut any that doesn't trace to a shipped story.
 5. Add one line naming which spec section needs updating to reflect what shipped. Save.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - The release note promises behaviour no story delivered → cut any bullet that doesn't trace to the matrix; the matrix is the source of truth.
 - An open risk reads "it might break" → name a specific risk, an owner, and a mitigation.
 - One message is sent to every audience → split it; delivery leads need scope and risk, stakeholders need value and timeline.

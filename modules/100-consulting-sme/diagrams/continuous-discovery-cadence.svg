@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 286" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="940" height="286" fill="#fafafa" rx="8"/>
+  <text x="470" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Continuous Discovery cadence depends on ownership and context continuity</text>
+
+  <defs>
+    <marker id="cadence--arrow" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#999"/></marker>
+  </defs>
+
+  <line x1="80" y1="74" x2="860" y2="74" stroke="#999" stroke-width="1.5" marker-end="url(#cadence--arrow)"/>
+  <text x="470" y="58" text-anchor="middle" font-size="10" fill="#888">more continuity, billability, and live context</text>
+
+  <rect x="24" y="96" width="166" height="118" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="107" y="120" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Short fixed-scope</text>
+  <text x="107" y="138" text-anchor="middle" font-size="9" fill="#1d5f8a">6 weeks or less</text>
+  <text x="40" y="164" font-size="9" fill="#333">No standing loop unless scoped</text>
+  <text x="40" y="182" font-size="9" fill="#333">Document assumptions and risks</text>
+  <text x="40" y="200" font-size="9" fill="#333">Optional closeout checkpoint</text>
+
+  <rect x="206" y="96" width="166" height="118" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="289" y="120" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Medium</text>
+  <text x="289" y="138" text-anchor="middle" font-size="9" fill="#1d5f8a">1-3 months</text>
+  <text x="222" y="164" font-size="9" fill="#333">1-2 validation checkpoints</text>
+  <text x="222" y="182" font-size="9" fill="#333">only if funded</text>
+  <text x="222" y="200" font-size="9" fill="#333">Named owner keeps brief current</text>
+
+  <rect x="388" y="96" width="166" height="118" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="471" y="120" text-anchor="middle" font-size="11" font-weight="600" fill="#1e6b2a">Long-term</text>
+  <text x="471" y="138" text-anchor="middle" font-size="9" fill="#1e6b2a">3+ months</text>
+  <text x="404" y="164" font-size="9" fill="#333">Weekly customer-contact rhythm</text>
+  <text x="404" y="182" font-size="9" fill="#333">Monthly opportunity review</text>
+  <text x="404" y="200" font-size="9" fill="#333">Quarterly context-pack refresh</text>
+
+  <rect x="570" y="96" width="166" height="118" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="653" y="120" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">Implementation phase</text>
+  <text x="586" y="154" font-size="9" fill="#333">Active product or delivery team</text>
+  <text x="586" y="172" font-size="9" fill="#333">owns revalidation</text>
+  <text x="586" y="190" font-size="9" fill="#333">SME advises only if re-onboarded</text>
+
+  <rect x="752" y="96" width="166" height="118" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="835" y="120" text-anchor="middle" font-size="11" font-weight="600" fill="#55237d">Product / platform</text>
+  <text x="835" y="138" text-anchor="middle" font-size="9" fill="#55237d">partnership</text>
+  <text x="768" y="164" font-size="9" fill="#333">Telemetry-driven discovery</text>
+  <text x="768" y="182" font-size="9" fill="#333">Event-driven revalidation</text>
+  <text x="768" y="200" font-size="9" fill="#333">Eval drift or support spike triggers</text>
+
+  <rect x="158" y="238" width="624" height="28" fill="#fde8e8" stroke="#c94a4a" rx="4"/>
+  <text x="470" y="256" text-anchor="middle" font-size="10" fill="#8a1d1d">Do not rely on a detached consultant returning cold after months away from the engagement</text>
+</svg>

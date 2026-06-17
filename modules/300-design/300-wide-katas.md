@@ -4,7 +4,7 @@ series_id: 3.W
 module_id: 300
 title: Wide kata series — redesign a journey from evidence into an agent-ready handoff
 created: 2026-05-27
-last_reviewed: 2026-06-01
+last_reviewed: 2026-06-17
 status: review
 persona: non-role-learner
 reference_case: A
@@ -27,9 +27,9 @@ katas: [3.W.1, 3.W.2, 3.W.3, 3.W.4, 3.W.5, 3.W.6, 3.W.7, 3.W.8]
 >
 > *Reference case:* Case A — Meridian (the cross-channel availability / click-&-collect assistant). Hold it constant across all eight katas.
 >
-> *Artefact folder (curriculum repo):* `./modules/300-design/artefacts/300-wide/` — you can find output examples there.
+> *Artefact folder (curriculum repo):* `./modules/300-design/artefacts/300-wide/` — you create one file per kata here as you go (each kata's **Goal** names it), and you can find worked output examples there. The `_fallbacks/` subfolder holds a sample of each kata's output — read one *after* drafting your own, or drop it in as a ready-made input if you join the series mid-way.
 >
-> *How to read every kata.* Each title starts with a verb. Each kata is hard-capped at ~15 minutes — when a step runs long, stop and use the supplied template. Each kata names the artefact it consumes and a **fallback** so you can join mid-series. Two katas (K 3.W.2 heuristic review, K 3.W.4 synthesis) include an adversarial AI step — run it in a **fresh AI session**, never the one that produced the work.
+> *How to read every kata.* Each title starts with a verb. Each kata is hard-capped at ~15 minutes — when a step runs long, stop and use the supplied template. Read each kata as **produce vs consume**: the **Goal** is the file you *produce* (save it to the artefact folder above), and the **Input** is what you *consume* from the previous kata — with a **Fallback** sample so you can join mid-series without the previous file. Two katas (K 3.W.2 heuristic review, K 3.W.4 synthesis) include an adversarial AI step — run it in a **fresh AI session**, never the one that produced the work.
 >
 > *Pick your subject once.* Use a real AI feature from your project if you have one; otherwise run on **Reference Cases** — Case A (Learn portal or curriculum repo: `./modules/001-reference-cases.md`). The whole series anchors on one Meridian feature: the **cross-channel availability / click-&-collect assistant** — the AI surface that tells a shopper whether an item is really on the shelf at a nearby store before they reserve it and drive over. Stay on it across all eight katas so the artefacts compound.
 
@@ -41,7 +41,7 @@ katas: [3.W.1, 3.W.2, 3.W.3, 3.W.4, 3.W.5, 3.W.6, 3.W.7, 3.W.8]
 
 **Tools, cost, and access.**
 - Primary tool: any text / Markdown editor — free; the feasibility checklist below is pre-built (you only mark it).
-- Optional: a chat AI (CodeMie Claude / DIAL / Claude / ChatGPT) to critique your JTBD.
+- Optional: an EPAM-approved AI — DIAL (chat) or CodeMie Claude (coding agent, used conversationally) — or Claude / ChatGPT, to critique your JTBD.
 - If you have no AI access: the kata completes by hand from the brief below.
 
 **Challenge.** Two questions decide whether this feature should exist before anyone designs it: is the *job* real (an outcome, not a feature), and does AI *belong* here at all? The most common reason an AI feature fails by month 3 is that nobody asked the gate questions at month 1 — and the second most common is that the team built a faster solution to the wrong job.
@@ -75,7 +75,7 @@ Branch 2 — AI IN THE PRODUCT (the availability assistant itself)    Y / C / N
 >
 > **L3 method of work:** A feature-brief agent reads `feature-brief.md` and produces `00-jtbd-feasibility.md` as a PR. Your job: review the outcome clause for solution-masquerade, correct the verdict if needed, merge. No blank document.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - JTBD names a solution ("I want a stock widget") instead of an outcome ("…so I don't drive to the store for nothing").
 - Skipping the gate because "the client already asked for it" — they may not have asked the gate questions.
 - Conflating Branch 1 and Branch 2 — they carry separate permissions, data, and risks; mark them separately.
@@ -108,7 +108,7 @@ Branch 2 (AI in product): Conditional — stock data is 15–30 min stale, so we
 **Micro-skill:** capturing a journey map from lived evidence (with emotion) and running a Nielsen heuristic review via a vision-capable LLM.
 
 **Tools, cost, and access.**
-- Primary tools: a real comparable service (any retailer's click-&-collect) **or** the supplied journey below; a vision-capable AI — **CodeMie Claude / DIAL** (EPAM-approved) or Claude / ChatGPT — for the heuristic review; Mermaid for the map.
+- Primary tools: a real comparable service (any retailer's click-&-collect) **or** the supplied journey below; a vision-capable AI — **DIAL** (chat, with a vision model) or Claude / ChatGPT — for the heuristic review; a plain Markdown table for the map (Mermaid optional, for a visual).
 - If you can't screenshot a real service: use the supplied journey description and screen list — the mapping + heuristic discipline is the point.
 
 **Challenge.** A journey map without emotion is only a flowchart — it tells you the steps but not *where to redesign*. The phantom-stock pain doesn't live in the click; it lives in the moment of disappointment at the counter. Evidence-led mapping puts the redesign where the pain is.
@@ -123,21 +123,21 @@ dependency_fallback: artefacts/300-wide/_fallbacks/3.W.1.sample.md
 
 > **Supplied journey (click-&-collect, today):** search item online → product page shows "In stock" → reserve for store pickup → drive to store → associate checks shelf → item not there → cancellation + refund offered. Screens to review: product page (availability label), reservation confirmation, pickup-counter email.
 
-**Goal.** `01-journey-map.md` (a Mermaid journey of the click-&-collect flow, each step tagged with the user's emotion + 3 frustrations + 1 drop-off) and `01-heuristics.md` (a Nielsen heuristic review naming the heuristic violated *and* the screen element).
+**Goal.** Two files. `01-journey-map.md` — a table of the click-&-collect steps, each row tagged with the user's emotion and up to 3 frustrations, with the single drop-off step marked for the whole journey (optionally also drawn as a Mermaid `flowchart`). `01-heuristics.md` — a Nielsen heuristic review naming, for each finding, the heuristic violated *and* the screen element.
 
 **Superpower moment.** You can point to the exact moment a journey breaks and prove it with evidence, not opinion.
 
 **Steps.**
-1. Walk the journey end-to-end (a real retailer, or the supplied one). For each step record: action · emotion · up to 3 frustrations · the drop-off point.
-2. Render it as a Mermaid diagram (`journey` or `flowchart`) in `01-journey-map.md`.
+1. Walk the journey end-to-end (a real retailer, or the supplied one). For each step record: action · emotion · up to 3 frustrations. Then mark the one step where the user gives up — the drop-off for the whole journey.
+2. Capture it as a table in `01-journey-map.md` (columns: Step · Emotion · Frustrations · Drop-off?). Optionally render the flow as a Mermaid `flowchart` for a visual — Mermaid shows up in GitHub / GitLab / Obsidian / VS Code, but the table is the deliverable.
 3. In a **fresh** AI session, feed 3–5 screenshots (or the screen descriptions) with Nielsen's 10 heuristics and ask for violations.
 4. Cross-check the AI's findings against your lived friction; keep only those where you can name the heuristic violated **and** quote the screen element.
 
 > **L2 method of work:** The team's shared journey-map scaffold and Nielsen heuristic review prompt are in the prompt library. The map template enforces the five zones (actor / phases / actions / emotions / opportunities) — a missing emotion field is flagged in the PR checklist.
 >
-> **L3 method of work:** A journey-mapping agent reads the brief and generates the Mermaid journey map with emotion per step, plus a heuristic scorecard. CI validates emotion fields present for all steps. Your job: audit the findings, tag each heuristic finding as confirmed or discarded, merge.
+> **L3 method of work:** A journey-mapping agent reads the brief and generates the journey-map table (emotion + frustrations per step), plus a heuristic scorecard. CI validates emotion fields present for all steps. Your job: audit the findings, tag each heuristic finding as confirmed or discarded, merge.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Mapping the *ideal* journey instead of the real one — map what happens, including the cancellation.
 - A heuristic review that "agrees with everything" — force "name the heuristic AND quote the element," discard the rest.
 - A journey with steps but no emotion — you'll redesign the wrong moment.
@@ -151,7 +151,7 @@ dependency_fallback: artefacts/300-wide/_fallbacks/3.W.1.sample.md
 **Micro-skill:** turning journey frustrations into a runnable workshop that closes one decision, then facilitating "How Might We" framing + divergent ideation.
 
 **Tools, cost, and access.**
-- Primary tool: a chat AI — **CodeMie Claude / DIAL** (EPAM-approved) or Claude / ChatGPT — + Markdown (or Miro / FigJam free). The workshop skeleton below is pre-built — you fill the decision + the ideation.
+- Primary tool: an EPAM-approved AI — **DIAL** (chat) or **CodeMie Claude** (coding agent, used conversationally) — or Claude / ChatGPT — + Markdown (or Miro / FigJam free). The workshop skeleton below is pre-built — you fill the decision + the ideation.
 - Solo + AI is the fallback if you can't gather real teammates.
 
 **Challenge.** A workshop with no decision to make is a meeting. The fastest way to waste eight people is to "align on availability" without naming the call to be made. This kata forces a decision and then opens — not closes — the solution space around it.
@@ -182,7 +182,7 @@ dependency_fallback: artefacts/300-wide/_fallbacks/3.W.2.sample.md
 >
 > **L3 method of work:** A workshop-prep agent reads the journey frustrations and generates the HMW set + clustered workshop plan as a PR. Your job: validate that the named decision is real and the HMWs name user moments — not solutions. Merge and run.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - A workshop that closes no decision — name the call before you book the room.
 - HMWs that restate features ("how might we make the app faster") — force the "we" to name a user moment.
 - Converging during divergence — keep judging out of the ideation step.
@@ -198,7 +198,7 @@ dependency_fallback: artefacts/300-wide/_fallbacks/3.W.2.sample.md
 **Micro-skill:** converging a divergent idea set into a ranked, decided shortlist with a defensible rationale.
 
 **Tools, cost, and access.**
-- Primary tool: a chat AI — **CodeMie Claude / DIAL** (EPAM-approved) or Claude / ChatGPT — + a spreadsheet (Google Sheets / Excel). Free.
+- Primary tool: an EPAM-approved AI — **DIAL** (chat) or **CodeMie Claude** (coding agent, used conversationally) — or Claude / ChatGPT — + a spreadsheet (Google Sheets / Excel). Free.
 - If you have no sheet tool: a Markdown table works for the scoring.
 
 **Challenge.** Divergence is cheap; convergence is where teams flinch. The trap is shipping the loudest idea instead of the highest-scoring one — or scoring impact while ignoring effort. This kata makes the decision explicit and traceable.
@@ -227,7 +227,7 @@ dependency_fallback: artefacts/300-wide/_fallbacks/3.W.3.sample.md
 >
 > **L3 method of work:** A synthesis agent reads the HMW idea set, scores each on impact × effort using the project's scoring criteria, and opens a PR with the ranked matrix and a recommended top pick. Your job: challenge the top pick with the adversarial question, decide, and merge with the rationale.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Picking the loudest idea, not the highest-scoring — the score and the decision must agree, or the rationale must explain the override.
 - Scoring impact while ignoring effort — a 5-impact / 5-effort idea is not a quick win.
 - No named owner — an unowned decision doesn't ship.
@@ -242,7 +242,7 @@ dependency_fallback: artefacts/300-wide/_fallbacks/3.W.3.sample.md
 
 **Tools, cost, and access.**
 - Primary tool: any text / Markdown editor — free.
-- Optional: a chat AI — **CodeMie Claude / DIAL** (EPAM-approved) or Claude / ChatGPT — to pressure-test that each clause is falsifiable.
+- Optional: an EPAM-approved AI — **DIAL** (chat) or **CodeMie Claude** (coding agent, used conversationally) — or Claude / ChatGPT — to pressure-test that each clause is falsifiable.
 
 **Challenge.** AI features need acceptance criteria that traditional (non-AI) features don't. For the availability assistant the costliest failure is a confident false promise — so the negative AC ("must NOT guarantee a hold") and the confidence/fallback clauses are what separate a useful feature from a churn engine.
 
@@ -286,7 +286,7 @@ AI-SPECIFIC AC (fill one testable clause each)
 >
 > **L3 method of work:** An AC agent reads the user story and decided change, generates all six AI-AC clauses with thresholds, and opens a PR. CI validates each clause has a measurable threshold. Your job: tighten any clause where the threshold isn't falsifiable, run Three-Amigos, merge.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Behaviour-level AC with no testable threshold ("the estimate should be accurate").
 - Skipping the negative AC — the worst AI failures are what it does that nobody forbade.
 - AC phrased as opinions instead of observable conditions.
@@ -348,7 +348,7 @@ dependency_fallback: artefacts/300-wide/_fallbacks/3.W.5.sample.md
 >
 > **L3 method of work:** A prototype generation agent reads the SPEC.md slice and generates a 3-screen clickable prototype draft. Your job: audit against the four criteria (AC coverage, emotion-led flow, error states present, correct confidence cue), adjust, merge.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Tools add polish — keep it ugly; the point is the flow, not the finish.
 - Prototyping only the happy path — the low-confidence + fallback states are the whole feature.
 - Over-iterating past 15 min — three rough screens beat one perfect one.
@@ -363,7 +363,7 @@ dependency_fallback: artefacts/300-wide/_fallbacks/3.W.5.sample.md
 
 **Tools, cost, and access.**
 - Primary tool: any text / Markdown editor — free. Skeletons supplied below.
-- Optional: a chat AI — **CodeMie Claude / DIAL** (EPAM-approved) — to draft CONTEXT.md / SPEC.md from your inputs — then you audit.
+- Optional: an EPAM-approved AI — **CodeMie Claude** (coding agent) or **DIAL** (chat) — to draft CONTEXT.md / SPEC.md from your inputs — then you audit.
 
 **Challenge.** Behaviour-level AC tell a developer *what*; the handoff ties it to *which component, which state, which token, where*. Written for a human, the nuance is lost on an AI agent; written as structured fields, the agent builds it without a follow-up question. This is "see-and-do" at Wide depth — the full per-component pack is Deep.
 
@@ -402,7 +402,7 @@ Definition of Handoff Done (all 6 must pass):
 >
 > **L3 method of work:** A handoff agent reads the design spec and tokens, generates CONTEXT.md + SPEC.md as a PR, and runs a completeness check. Missing required fields block the merge. Your job: review, approve, and verify the AI coding agent can consume the pack without follow-up questions.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Writing for human readers, not the agent — structured fields survive, prose nuance doesn't.
 - Dropping the negative AC from SPEC.md — the agent does what's written.
 - An asset/data reference with no path or description — the agent can't build what it can't resolve.
@@ -447,7 +447,7 @@ nearby Meridian store, with confidence, a freshness label, and a no-confirm fall
 **Micro-skill:** drafting a 5-question task-based usability test plan + a 1-pager narrating benefit / cost / outcome metric.
 
 **Tools, cost, and access.**
-- Primary tool: a chat AI — **CodeMie Claude / DIAL** (EPAM-approved) or Claude / ChatGPT — + Markdown. Free.
+- Primary tool: an EPAM-approved AI — **DIAL** (chat) or **CodeMie Claude** (coding agent, used conversationally) — or Claude / ChatGPT — + Markdown. Free.
 
 **Challenge.** A redesign you can't validate is a guess with better production values. The plan has to test the *task* ("show me how you'd…"), not opinion ("do you like it?"), and the narrative has to put a single number on the outcome so the team can tell, later, whether it worked.
 
@@ -473,7 +473,7 @@ dependency_fallback: artefacts/300-wide/_fallbacks/3.W.6.sample.md
 >
 > **L3 method of work:** A validation agent reads the AC set and prototype spec, generates the validation plan (task questions, success metrics, risk list) as a PR. CI validates that all test questions are phrased as "show me how you'd…" rather than preference questions. Your job: review the tasks for real-world grounding, adjust, merge.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Test questions phrased as opinions ("do you like it?") — convert to tasks.
 - No number on the outcome — "improve the experience" can't be validated.
 - Testing only the happy path — include a low-confidence/fallback task.

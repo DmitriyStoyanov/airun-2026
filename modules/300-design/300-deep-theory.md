@@ -81,7 +81,7 @@ The floor you stand on before any AI generation begins: reproducible prompting, 
 **Concrete craft moves.**
 
 1. Convert a problem statement ("I need a tone-of-voice for the availability assistant's status messages") into a five-slot Promptframe (Role / Context / Style / Scope / Constraints) in under 5 minutes.
-2. Use chat AI (CodeMie Claude / DIAL / Claude direct) to *polish* your draft prompts before running them in a generation tool — this is the single biggest output-quality multiplier.
+2. Use an AI chat (DIAL, or CodeMie Claude used conversationally, or Claude direct) to *polish* your draft prompts before running them in a generation tool — this is the single biggest output-quality multiplier.
 3. Test the same Promptframe in two different models or tools (e.g. Claude vs GPT, Figma Make vs Lovable) and observe output drift. Document the tool's bias in a one-line note attached to the Promptframe.
 
 **Common mistakes.** Treating prompt-shopping ("generate 30 options, pick one") as a strategy — it's not. Writing prompts that describe the *output* but not the *constraints* — the AI fills the gaps with generic defaults that drift away from your brand. Keeping Promptframes in personal notes instead of the team library (see 3-3).
@@ -131,7 +131,7 @@ The floor you stand on before any AI generation begins: reproducible prompting, 
 
 ###### 8-2 Synthetic Persona Testing
 
-**Practical minimum.** You can prompt a chat AI (CodeMie Claude / DIAL) to play a persona that matches your real user segment (with caveats and constraints), walk it through your prototype, and capture friction. This catches obvious blockers in 30 minutes that would otherwise need a recruitment cycle. You DO NOT use synthetic personas as a substitute for real users on critical decisions — only as cheap pre-validation.
+**Practical minimum.** You can prompt an AI chat (DIAL, or CodeMie Claude used conversationally) to play a persona that matches your real user segment (with caveats and constraints), walk it through your prototype, and capture friction. This catches obvious blockers in 30 minutes that would otherwise need a recruitment cycle. You DO NOT use synthetic personas as a substitute for real users on critical decisions — only as cheap pre-validation.
 
 **Concrete craft moves.**
 

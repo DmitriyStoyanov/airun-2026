@@ -4,7 +4,7 @@ series_id: 10.D
 module_id: 1000
 title: Deep kata series — a 90-day AI-native adoption plan with maturity targets and an evidence framework
 created: 2026-06-01
-last_reviewed: 2026-06-11
+last_reviewed: 2026-06-17
 status: review
 persona: role-specialist
 reference_case: learner-project
@@ -66,7 +66,7 @@ katas: [10.D.1, 10.D.2, 10.D.3, 10.D.4, 10.D.5, 10.D.6, 10.D.7]
 4. Force at least one honest L1: find the phase where the evidence is "decisions still live in chat" or "prompts in private history" and score it down.
 5. Name the two weakest phases as the first targets. Save.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Every phase scored L2 → the baseline was never measured; force ≥1 evidenced L1.
 - A score with no evidence statement → it's an opinion; name the artefact or delete the score.
 - DAU read as licence count → DAU is daily *active* use cross-checked against artefact-creation, not seats sold.
@@ -113,7 +113,7 @@ dependency_fallback: artefacts/1000-deep/_fallbacks/00-baseline.md
 4. Assign **one** accountable owner role per checkpoint (not "the team", not two names).
 5. Render the table as a visual in a diagram tool; save the table as `01-operating-model.md` and embed or link the diagram.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - "The team owns it" → name one accountable role per checkpoint, or no one runs it.
 - A checkpoint with no gate → name what it must pass (a lint, a review, a threshold), or it's a meeting.
 - Two owners on one checkpoint → that's zero owners under pressure; pick one accountable, others consulted.
@@ -160,7 +160,7 @@ dependency_fallback: artefacts/1000-deep/_fallbacks/01-operating-model.md
 4. Write the deprecation policy: the trigger (unused 60 days / superseded / failed review), who decides, where the retired asset's tombstone lives.
 5. Add one worked deprecation example (a superseded prompt retired with a pointer to its replacement). Save.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - No deprecation policy → old assets compound into noise; force a kill-switch rule.
 - Owner = "the team" → assets with no named owner go stale unreviewed; name a role.
 - Assets in a shared drive, not version control → that's L2, not L3; the location must be the repo.
@@ -207,7 +207,7 @@ dependency_fallback: artefacts/1000-deep/_fallbacks/01-operating-model.md
 4. Name the escalation path when a gate fails (who decides to override or block).
 5. Add the IP / data-leakage block: data class → permitted tool tier, cross-checked against the GenAI policy and Data Classification Matrix. Save.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - A gate as a wishlist ("ensure quality") → every gate names CI, review, or signoff as its mechanism.
 - A threshold as an adjective ("high pass rate") → put a number on it.
 - No escalation path → a failed gate with no named decider stalls the release; name who calls it.
@@ -254,7 +254,7 @@ dependency_fallback: artefacts/1000-deep/_fallbacks/gateway-log-sample.md
 4. Add the AI-cost-per-feature line sourced from the Module 800 gateway logs at team / feature / model granularity.
 5. Name a reviewer and a cadence per metric. Keep adoption and outcome on separate tabs; save the workbook.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - "Adoption %" with no denominator → define it (sessions / PRs / stories) or it games itself.
 - An outcome metric with no baseline → you can't show movement without a before; name the baseline.
 - A metric with no reviewer or cadence → an unread metric is a number nobody acts on; assign both.
@@ -301,7 +301,7 @@ dependency_fallback: artefacts/1000-deep/_fallbacks/00-baseline.md
 4. Define the demo-and-collect cadence: champions demo; the programme collects assets into the shared repo.
 5. Name the recognition mechanism. Save.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Champions with no budgeted time → the network dies on the first busy sprint; fund a percentage.
 - "Anyone enthusiastic" → set criteria (DAU + builds assets + teaches), or you select for noise.
 - No demo-and-collect cadence → champions build assets nobody reuses; route them into the shared repo.
@@ -349,7 +349,7 @@ dependency_fallback: artefacts/1000-deep/_fallbacks/05-champions.md
 5. Write the one-page exec readout — targets, owners, the one biggest risk, the ask of the Executive Sponsor.
 6. Reconcile against the prior six artefacts — does every target trace to a gate and a metric? Patch gaps. Save.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - A target with no evidence statement → it's a slogan; every target gets a falsifiable proof.
 - Day-90 targets the team can't hit → fantasy targets fail the programme; stretch within real capacity.
 - No 30/60/90 milestones → a 90-day plan with one checkpoint at day 90 can't be corrected; add the milestones.

@@ -4,7 +4,7 @@ series_id: 6.W
 module_id: 600
 title: Wide kata series — risk-based test strategy and a shippable test report
 created: 2026-05-27
-last_reviewed: 2026-06-15
+last_reviewed: 2026-06-17
 status: review
 persona: non-role-learner
 reference_case: A
@@ -149,7 +149,7 @@ This gives up the speed advantage of agent execution. It does not give up the di
 6. Write the **Exit criteria** by hand — two or three measurable conditions that must hold before testing ends (pass rate ≥ 95% on critical-path, zero phantom-stock cancellations on the priority-1 test cases, named sign-off from David Park and Sarah Chen).
 7. Save. If the file is more than one page when rendered, trim — every line must support the four scope questions.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - *"In scope: the whole omnichannel platform"* — push back on yourself. Phase 1 is identity + cart + checkout; Click & Collect is one journey across that. Name the surfaces, not the platform.
 - AI lists risks that are restatements of the feature description (*"the system might lose orders"*). Force the risk to name the user impact and the business impact in one sentence.
 - Entry and exit criteria that are aspirational (*"high quality"*, *"good coverage"*). Replace with a number and a condition.
@@ -193,7 +193,7 @@ dependency_fallback: artefacts/600-wide/_fallbacks/6.W.1.sample.md
 6. **Re-tag — review the AI's category proposals rather than assigning from scratch:** smoke / regression / critical-path / edge. Smoke is "does Click & Collect load." Critical-path is "must work for the business" (reservation + SAP check + pickup confirmation + loyalty credit). Edge is "uncommon but consequential" (cross-region, multi-item partial, identity merge collision). The AI over-marks cases as critical-path — correct the ones it got wrong.
 7. **Adjust the AI's proposed priority** (1–4) against the risk score from `00-test-plan.md` — correct its proposals, don't number all twenty from a blank slate. Priority 1 = blocks the Italy pilot ship; priority 4 = nice to have.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - All 20 cases pass when the feature has a real bug — the test asserts the response shape, not the user outcome. Check: does at least half the suite name a user-visible outcome (customer leaves with the item; loyalty points appear in the app within 30s; SCA challenge surfaces correctly to the EU customer)?
 - The negatives are all "what if a field is null" — vary the negative space too. *"What if the customer arrives in a country where Click & Collect isn't live yet?"*, *"What if SAP times out at pickup confirmation?"*, *"What if two Meridian regions both claim the customer record?"*.
 - Cases that paraphrase the AC instead of exercising it — *"verify the customer can pick up the order."* Rewrite to a specific input (Milano store, Italian customer, Postepay reservation, 23h47 into the 48h window) and a specific expected behaviour (POS scans QR, SAP confirms inventory <30s stale, points credit, exit).
@@ -235,7 +235,7 @@ dependency_fallback: artefacts/600-wide/_fallbacks/6.W.2.sample.md
 4. **Obfuscate PII.** For any field that contains names, emails, phone numbers, addresses, or payment details: ask the AI to replace each value with a plausible but fully fictional equivalent — an Italian-sounding name for an Italian customer record, a German IBAN format for a German payment record, and so on. The shape must be preserved; the value must not match production. Note the GDPR Article 30 expectation: Asha Sundaram's office requires a documented record of obfuscation for any non-production data set derived from production.
 5. **Write `02-data-method.md`.** 10 lines max. Cover: tool used, fields obfuscated, variety dimensions exercised (country, payment method, identity-merge state, language), what is intentionally missing (e.g., *"no records from regions not yet onboarded to Phase 1 — out of scope per `00-test-plan.md`"*).
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - All 10 edge cases have empty fields and nothing else. Force three other categories: very long strings, multilingual content, semantic violations (the cross-region order is the high-value one for Meridian).
 - The "realistic" data is 10 records with the same shape and only the ID changing. Vary at least 3 fields per record — country, payment method, loyalty tier, order size, identity-merge state.
 - PII obfuscation that drops a field rather than replacing it. The shape must be preserved or the test data does not exercise the system end-to-end. Replace, do not drop.
@@ -284,7 +284,7 @@ dependency_fallback: artefacts/600-wide/_fallbacks/6.W.3.sample.md
 4. After the four cases run, sort the defect list by priority. Top of the file = priority 1.
 5. If you observe behaviour that is wrong but you cannot reproduce, do **not** file it as a defect. Add a "Stories" section at the bottom and note it there. Stories are leads for the next test session, not defects.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Defect titles that name the symptom (*"POS error 500"*) instead of the user impact (*"Italian customer cannot collect a Postepay-reserved order at the Milano store — leaves with no item and no refund initiated"*). Rewrite the title.
 - Severity 1 on every defect because *"it could be bad."* Severity is what the impact is *when it hits*. Most defects are 2 or 3. Reserve 1 for true blockers (data loss, identity-merge cross-customer leak, payment captured without item delivered).
 - Reproduction that says *"sometimes it fails."* Find the condition that makes it fail every time (e.g., *"SAP read returns stale stock when the order is older than 120 seconds and the store is in a region with multi-tenant inventory namespace"*), or downgrade to a Story.
@@ -330,7 +330,7 @@ dependency_fallback: artefacts/600-wide/_fallbacks/6.W.4.sample.md
 5. **Recommend a fix.** One sentence. The fix removes the condition or makes the condition observable. Example: *"Write a held-stock token to the cart when the customer reserves, expire it at the 48h window close, and enforce a 30s-max staleness on the SAP read at pickup confirmation."*
 6. Save.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Root cause: *"SAP is slow."* That is the medium, not the cause. Push deeper: what specific freshness budget was missing, what compensating state was absent, what specific moment of the customer journey allowed the race?
 - Guard test that only re-runs the exact failing input. The bug returns through a neighbouring input next sprint. The guard test exercises the *condition*, not the instance.
 - AI suggesting *"add more tests"* as the recommendation. The recommendation names a specific change to the code, the data flow, or the policy. *"Add a held-stock token at reservation and a 30s SAP freshness ceiling at pickup"* is a recommendation; *"add more tests"* is a confession.
@@ -378,7 +378,7 @@ dependency_fallback: artefacts/600-wide/_fallbacks/6.W.5.sample.md
    Rank by impact, top first.
 5. **Sanity check.** Read the report and ask yourself: would Eva Müller and David Park be able to decide whether to roll Click & Collect to the next two countries based on this report alone? If no, the report is too thin — add the missing evidence. If yes, save.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Backlog item *"more testing"* — push back on yourself. Which test, against which input, would have caught the specific defect from `03-defects.md`? Name it.
 - Pass rate without the breakdown by surface. 14/20 sounds healthy until you find out the 6 failures are all on the SAP-inventory-check critical path.
 - Problematic areas described as *"various issues"* — name the area concretely so the next sprint knows where to focus.

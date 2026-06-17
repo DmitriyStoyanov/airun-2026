@@ -2,13 +2,13 @@
 
 #### Why This Matters for You
 
-Here is how the L3 role actually works for a consultant or SME. Wide Theory established the basic concepts: the four risk gates and the distinction between commodity and novel opportunities. Deep Theory turns those concepts into an actionable playbook. You stop writing slides that decay the moment they are presented and start building **discovery-as-asset** — codified, version-controlled knowledge that compounds across engagements and retains its value long after you've closed the project.
+This is how the L3 role works for a consultant or SME. Wide Theory established the basic concepts: the four risk gates and the distinction between commodity and novel opportunities. Deep Theory turns those concepts into an actionable playbook. You stop writing slides that decay the moment they are presented and start building **discovery-as-asset** — codified, version-controlled knowledge that compounds across engagements and retains its value long after you've closed the project.
 
 The bottom of the consulting pyramid — rote research, template-filling, slide-deck production — is exactly what large language models do well. If your business model relies on selling those commoditized deliverables, your margins compress quickly. The value that survives is human-in-the-loop: **judgement**, **calibration**, **context curation**, and **building artefacts that ensure the next engagement starts at a higher baseline**. This Deep path trains you on the surviving side of that line.
 
 #### Goal
 
-To enable you to run AI-native discovery as a repeatable, ongoing capability. You will learn to produce reusable, version-controlled artefacts that build on each other, using the **Agentic Transformation (ATX)** framework as your structural spine.
+After this Deep Theory you can run AI-native discovery as a repeatable capability, produce reusable version-controlled artefacts, and use the **Agentic Transformation Framework (ATX)** as the structural spine when the engagement model supports it.
 
 #### Time
 
@@ -26,36 +26,37 @@ Completion of Wide Theory and a working familiarity with at least one discovery 
 
 > **Key Principle:** The output of L3 discovery is a reusable, version-controlled asset that compounds across engagements. It is not a slide deck that decays.
 
-Deep Theory teaches a single capability at three distinct depths, using the **Agentic Transformation Framework (ATX)** as the spine running through all of them. 
-- **Intermediate** is the mandatory core. It defines the execution chain you will run on every single engagement.
+Deep Theory teaches a single capability at three distinct depths, using the **Agentic Transformation Framework (ATX)** as the spine running through all of them.
+- **Intermediate** is the mandatory core. It defines the execution chain you always consider, then scales the depth by engagement type, duration, access, team structure, and SME capacity.
 - **Advanced** elevates those one-off outputs into compounding assets and introduces the build side.
 - **Expert** provides the tools to make both a single brief and an entire transformation programme defensible.
 
 Read the layer that matches your current practice — but remember that Intermediate is the baseline everyone must master.
 
 This section covers:
-- **Intermediate — AI-native execution:** The sequential execution chain: ATX vocabulary, context-engineered prompts, planned multi-source research, synthesis, current-state baselines, the 14-field opportunity brief, and the six-gate risk evaluation.
+- **Intermediate — AI-native execution:** The sequential execution chain: ATX vocabulary, context-engineered prompts, planned multi-source research, synthesis, current-state baselines, the 14-field opportunity brief, and tiered six-gate risk evaluation.
 - **Advanced — reusable workflows and validation:** Discovery-as-asset (context packs, Decision Memory, the Discovery-to-Backlog pipeline, and cross-engagement retrieval) along with the build side (Forward Deployed prototyping and the six agent-mapping artefacts).
 - **Expert — production readiness and governance:** What makes a brief and a transformation programme defensible (provenance, eval rubrics, Responsible-AI frameworks, governance, cost control, and self-financing economics).
 
 This is the depth that takes you from *recognizing* good discovery to *producing* it — the reusable, version-controlled assets the rest of the SDLC builds against, at a grade a CIO can act on.
 
-![Deep Theory taught at three depths — Intermediate is the mandatory core (the execution chain run on every engagement), Advanced turns one-off outputs into compounding assets and adds the build side, and Expert makes a single brief and a whole programme defensible; read the layer matching your practice but master Intermediate first](diagrams/atx-depth-layers.svg)
+![Deep Theory taught at three depths — Intermediate is the mandatory core (the execution chain scaled by engagement type and constraint), Advanced turns one-off outputs into compounding assets and adds the build side, and Expert makes a single brief and a whole programme defensible; read the layer matching your practice but master Intermediate first](diagrams/atx-depth-layers.svg)
 
 #### Key Messages / Ideas
 
 - **Discovery as a compounding asset:** version-controlled assets that compound across engagements, not slide decks that decay. Every tool and technique below serves this goal.
 - **ATX is the vocabulary of discovery:** It converts cognitive work into safe, costed, and governed digital labour. The Deep katas will walk you through its Blueprint end-to-end.
 - **Six risk gates, not four:** model risk and data/ethical risk are first-class gates, not optional appendices.
+- **Scale the operating model deliberately:** full L3 belongs on strategic, regulated, AI-heavy, or long-running work; smaller engagements get a documented floor, not silent omissions.
 - **The human-owned core:** Deciding what stays human is the hardest L3 skill. AI can handle the breadth, but you must own problem selection, ethics, and final framing.
 
 #### Structure (Intermediate → Advanced → Expert)
 
 ##### Intermediate — AI-native execution
 
-*The Thread — **Execution chain** (I1–I7): Establish vocabulary → Ground prompts → Run planned research → Synthesise into findings → Define the current-state baseline → Package the opportunity brief → Evaluate against the six gates.*
+*The Thread — **Execution chain** (I1–I7): Establish vocabulary → Ground prompts → Run planned research → Synthesise into findings → Define the current-state baseline → Package the opportunity brief → Evaluate against the right-sized gate set.*
 
-The Intermediate layer is a sequential chain. You must execute it in order: fix your vocabulary so the team speaks the same language, ground your prompts in real context, run planned research to gather material, synthesise that material into findings, establish the current-state baseline, package everything into the opportunity brief, and evaluate the brief against the six gates. Each topic below is a link in that chain, not a standalone technique.
+The Intermediate layer is a sequential chain. The order matters; the depth changes. On short fixed-scope work, run the same chain as a lean pass. On strategic, regulated, AI-heavy, or long-running work, run the full artefact set. The failure mode is skipping links silently because onboarding, system access, or stakeholder availability consumed the discovery runway.
 
 ![The seven-link Intermediate execution chain, run in order — ATX vocabulary, context-grounded prompts, planned research, synthesis, current-state baseline, the 14-field brief, and the six-gate evaluation; each link feeds the next and skipping one leaves the next with nothing to stand on](diagrams/intermediate-execution-chain.svg)
 
@@ -143,18 +144,33 @@ Findings are not a deliverable until they are packaged. The brief is the package
 
 ![The 14-field opportunity brief grouped into five clusters — frame the problem, quantify the value, pressure-test the risk, position and bound, and make it traceable; the canonical discovery artefact a downstream stage can act on without re-running discovery](diagrams/opportunity-brief-anatomy.svg)
 
+The brief starts from one standard template. Do not let ten similar teams create ten local variants and then try to reconcile them after delivery. The starter template needs enough fixed structure to support retrieval and comparison, and enough extension space to fit different project types: required fields, optional-depth fields, engagement-tier notes, and a place to record what was not validated.
+
 **Eval criteria for the brief itself — the L3 quality bar.** Could a PROD/BA write acceptance criteria from this without re-doing discovery? Could Architecture defend its build-vs-buy call against the no-AI baseline? Could Compliance find the EU AI Act risk-tier classification without asking? Could Finance pressure-test the ROI hypothesis using the assumptions named? Could a stakeholder who wasn't in the room understand the trade-offs? Does the brief name what was *not* validated on the value gate? Does the feasibility verdict name its tier? Does the viability section name the legal & procurement timeline? Does the usability section name change-management dependencies? If any answer is *no*, the brief is not done.
 
 **I7. → Six-gate risk evaluation with AI assistance.**
 
-A packaged brief is a claim, not a verdict — the six-gate evaluation is the last Intermediate step, the one that decides whether the claim survives. The AI-assisted pattern per gate: feed the AI the opportunity, the available evidence, and a prompt that takes the role of a sceptical reviewer — *"What's the strongest case that this opportunity fails [gate]? What evidence would I need to be convinced? What's the cheapest test that produces that evidence?"* The AI generates challenges; the human decides which are real, which tests to run, what the pass/fail threshold is.
+A packaged brief is a claim, not a verdict — the six-gate evaluation is the last Intermediate step, the one that decides whether the claim survives. In practice, the review is tiered. Full six-gate evaluation belongs on strategic, regulated, AI-heavy, high-investment, or long-running engagements. Shorter engagements run a prioritised gate review: identify the binding gate, pressure-test the 1–2 gates most likely to kill the opportunity, scan the others for red flags, and record what was not validated because of time, access, or scope.
+
+Use the gate-depth floor below when time or access is compressed:
+
+| # | Gate | Lightweight floor | Full L3 depth |
+|---|---|---|---|
+| 1 | **Value** | Mandatory: name the target segment, the outcome, the blind spots, and the evidence that would invalidate the bet. | Quantified value hypothesis with baseline, target, horizon, user evidence, excluded segments, and falsification signal. |
+| 2 | **Usability** | Mandatory when user behaviour changes; otherwise scan for adoption, trust, and training risks. | Journey / workflow evidence, trust-calibration risks, recovery paths, training needs, and adoption owner. |
+| 3 | **Feasibility** | Mandatory when data, integration, latency, or model quality is uncertain. | Feasibility tier (demo / POC / operational), technical spike plan, data access proof, integration path, and fallback. |
+| 4 | **Viability** | Mandatory when legal, procurement, budget, or timeline can kill the work. | Legal and procurement timeline, budget route, contracting constraints, unit economics, and delivery-date realism. |
+| 5 | **Model Risk** | Mandatory for every AI-native opportunity: name the no-AI boundary, human review point, and cheapest evaluation test. | Drift plan, hallucination threshold, gold-set owner, edge-case suite, fallback behaviour, and retirement criteria. |
+| 6 | **Data / Ethical Risk** | Mandatory for every AI-native opportunity using client, personal, regulated, or decision-affecting data. | Provenance, consent / licence basis, representativeness, affected groups, contestability, exclusion list, and mitigations. |
+
+The AI-assisted pattern per gate stays the same: feed the AI the opportunity, the available evidence, and a prompt that takes the role of a sceptical reviewer — *"What's the strongest case that this opportunity fails [gate]? What evidence would I need to be convinced? What's the cheapest test that produces that evidence?"* The AI generates challenges; the human decides which are real, which tests to run, what the pass/fail threshold is.
 
 In AI-native discovery, extend the canonical four with two more. Each gate carries a concrete checklist of what the brief must answer, not a generic principle.
 
-- **Model Risk** — drift monitoring plan (input distribution, output quality, fairness drift, cadence, alert thresholds) · hallucination tolerance threshold for *this* use case · human review workflow (sampling rate, reviewer, escalation, feedback loop) · gold-set evaluation (owner, refresh cadence, retirement criteria, treatment-vs-control method) · edge-case testing (the 5% that breaks naive systems, versioned test suite) · fallback behaviour (refuse / hand-off / degrade to non-AI) · **criteria for when AI should *not* be used at all** — named conditions disabling the AI path. A brief that does not name a *no-AI* boundary is implying there isn't one, which is almost never true. *Diagnostic: if the model is wrong, how do we know, how quickly, what's the cost, and what stops it from happening again?*
+- **Model Risk** — drift monitoring plan (input distribution, output quality, fairness drift, cadence, alert thresholds) · hallucination tolerance threshold for *this* use case · human review workflow (sampling rate, reviewer, escalation, feedback loop) · gold-set evaluation (owner, refresh cadence, retirement criteria, treatment-vs-control method) · edge-case testing (the 5% that breaks naive systems, versioned test suite) · fallback behaviour (refuse / hand-off / degrade to non-AI) · **criteria for when AI should *not* be used at all** — named conditions disabling the AI path. Even the lean review must name this no-AI boundary. *Diagnostic: if the model is wrong, how do we know, how quickly, what's the cost, and what stops it from happening again?*
 - **Data / Ethical Risk** — provenance, consent basis, licence terms · representativeness across population the system will act on · who could be harmed by errors, framed by specific group not *"users"* · contestability and recourse (can people understand decisions, challenge them, seek human review) · what data *cannot* be used (the exclusion list) · ethical risks specific to *this* opportunity (not generic fairness language).
 
-One-line discipline applies to both gates: **generic compliance paragraphs do not pass the gate; opportunity-specific named risks with named mitigations or named deferrals do.** A brief that does not examine all six is incomplete for L3.
+One-line discipline applies to both gates: **generic compliance paragraphs do not pass the gate; opportunity-specific named risks with named mitigations or named deferrals do.** A full L3 brief examines all six gates. A lightweight brief can scan some gates at lower depth, but it is incomplete unless it names the gate depth, the unvalidated assumptions, and the reason for the omission.
 
 ##### Advanced — Reusable workflows and validation
 
@@ -165,6 +181,10 @@ The Advanced layer has two halves. The first is *discovery-as-asset*: the artefa
 **A1. Discovery-as-asset: building reusable industry context packs.**
 
 An industry context pack is the SME's compounding asset. The L2 SME holds the knowledge in their head; the L3 SME has codified it into a queryable, version-controlled bundle. Anatomy of a vertical pack:
+
+Start from one published starter template. The template is the control point that prevents ten engagement teams from creating ten incompatible pack formats. It should carry a stable core — terminology, workflows, KPIs, failure modes, source trail, owner, refresh trigger — plus extension sections for regulated domains, data-heavy work, or unusual client constraints. Too much template turns into ceremony; too little invites local invention. The right shape lets teams shorten sections without changing the underlying structure.
+
+![A standard discovery starter template with a stable core, optional-depth fields, extension sections, and a place to record what was not validated so teams can right-size without creating incompatible variants](diagrams/starter-template-anatomy.svg)
 
 - **Regulatory map** — regulators, rules, enforcement patterns, recent precedents (with effective dates and refresh triggers).
 - **Canonical workflows and KPIs** — the 20–30 workflows that define how value is created, with KPIs each workflow moves and integration points each touches.
@@ -199,7 +219,7 @@ The append-only discipline matters: when a decision changes, write a *new* entry
 
 ![A Decision Memory entry — ADR-shaped and append-only, with fields for title, status, context, decision, alternatives considered, consequences, confidence, reopening triggers, downstream consumers, and sources; a changed decision is never edited but superseded by a new linked entry](diagrams/decision-memory-anatomy.svg)
 
-**A3. → Discovery → Decision Memory → Actions → Backlog as a continuous pipeline.**
+**A3. → Discovery → Decision Memory → Actions → Backlog as a traceable pipeline.**
 
 Decision Memory does not sit on its own; it is one stage of a pipeline that carries an opportunity from signal to backlog item.
 
@@ -211,16 +231,23 @@ Decision Memory does not sit on its own; it is one stage of a pipeline that carr
 
 The whole chain is auditable end-to-end.
 
+Handoff quality depends on who continues into implementation. When the same vendor or team carries discovery into delivery, the pipeline can transfer smoothly into design, technical planning, and roadmap work. When a separate implementation RFP brings in a different vendor, some context loss is structural. The pipeline still helps because another team can consume the brief, Decision Memory, source trail, and unresolved assumptions; it does not pretend that written artefacts replace the tacit context of the discovery team.
+
 ![The Discovery → Decision Memory → Actions → Backlog pipeline — discovery drafts a brief, the six-gate evaluation passes survivors to Decision Memory (failures recorded as deferred or withdrawn, never silently dropped), each entry maps to named actions (validate, prototype, defer, drop), and only validated opportunities become backlog items traceable back to the original signal](diagrams/discovery-to-backlog-pipeline.svg)
 
-**A4. → Lightweight artefact versions — minimum viable shapes for smaller engagements.**
+**A4. → Engagement tiers — minimum viable shapes for smaller engagements.**
 
-That full pipeline is the ceiling, and not every engagement has the full downstream team or runway. The L3 move is not to skip artefacts when budget is tight; it is to produce the **minimum viable version** of each and **document what was deliberately lightened**:
+That full pipeline is the ceiling, and not every engagement has the full downstream team, system access, or runway. The L3 move is not to skip artefacts when budget is tight; it is to produce the **minimum viable version** of each and **document what was deliberately lightened**.
 
-- **Opportunity brief, lightweight** — one page, four mandatory fields: problem framing, value hypothesis with blind spots, four-gate scan with binding gate, Responsible-AI one-liner. Drops the ROI metric tree (replaced with one named outcome and a rough magnitude), the full six-gate evaluation, the structured source trail, the no-AI baseline (assumed obvious). Decision Memory records the omissions.
-- **Decision Memory, lightweight** — one entry per binding decision: context, decision, one rejected alternative, reopening trigger.
-- **Context pack, lightweight** — terminology and ontology + 3–5 known failure modes + one named SME contact for follow-up.
-- **Continuous-discovery loop, lightweight** — one scheduled discovery checkpoint per cycle, no production-signal triggers.
+Choose the tier before the work starts, not after the calendar has already collapsed. The decision uses five constraints: engagement duration, client access, team continuity into implementation, available SME capacity, and AI / regulatory risk.
+
+![Decision tree for choosing the discovery operating model from engagement duration, client access, team continuity, SME capacity, and AI or regulatory risk](diagrams/engagement-tier-decision.svg)
+
+| # | Engagement shape | Use this operating model | Minimum artefact set |
+|---|---|---|---|
+| 1 | **Short fixed-scope / limited access** | Lean pass through the chain; full review only on the binding gate. | One-page brief · value hypothesis with blind spots · prioritised gate scan · Decision Memory entry for omissions · one named KPI baseline or proxy. |
+| 2 | **Medium engagement with delivery path** | Full brief for the highest-risk opportunity; lightweight context pack; 1–2 validation checkpoints if scoped. | 14-field brief with tier notes · source trail for load-bearing claims · Decision Memory entries for go/no-go and deferrals · handoff note for the active delivery owner. |
+| 3 | **Strategic, regulated, AI-heavy, or long-running** | Full L3 discovery-as-asset. | Full six-gate evaluation · versioned context pack · Decision Memory corpus · retrieval tags · eval-shaped metrics · continuous-discovery owner and cadence. |
 
 **The discipline that makes lightweight work**: every dropped field is recorded as a Decision Memory entry — never silently skipped, never silently re-introduced. Downstream readers can see at a glance what is missing because it was deliberately lightened versus what is missing because it was overlooked. That distinction is the difference between *fit-for-purpose* and *incomplete*.
 
@@ -297,7 +324,7 @@ If your agent is going to execute tasks, it needs an environment to live and run
 | **Independent agentic platform** | LangStream, CrewAI, AutoGen | You are orchestrating cross-system, cross-channel agentic workflows |
 | **AI Gateway / Proxy** | EPAM DIAL, Portkey, LiteLLM | You need a unified, governed front door to manage access, audit trails, and token cost caps |
 
-**Here is the rule of thumb: if the cognitive work spans more than one system, the agent must belong to the enterprise, not to a specific vendor.** Relying on pre-built agents from SaaS or hyperscaler "agent products" leads to *hidden outsourcing*. This creates sourcing risk, vendor lock-in, limited control, and siloed agents that cannot compound value. An enterprise typically caps human outsourcing at around 30% to preserve resilience and competitiveness. The same logic applies to digital labour: **you hire and train your agents; you don't rent them.**
+**Rule of thumb: if the cognitive work spans more than one system, the agent must belong to the enterprise, not to a specific vendor.** Relying on pre-built agents from SaaS or hyperscaler "agent products" leads to *hidden outsourcing*. This creates sourcing risk, vendor lock-in, limited control, and siloed agents that cannot compound value. An enterprise typically caps human outsourcing at around 30% to preserve resilience and competitiveness. The same logic applies to digital labour: **you hire and train your agents; you don't rent them.**
 
 **A12. → Six artefacts of agent mapping — the mandatory pre-development set.**
 
@@ -314,9 +341,9 @@ Before anyone writes a single line of code, you must specify how the agent will 
 
 ##### Expert — Production readiness and governance
 
-*The Thread — Two halves and a coda. **Defensible brief** (E1–E6): Context discipline → Provenance → Eval rubrics → Responsible-AI frames → Governance → Cost. **Defensible programme** (E7–E12): ATX Blueprint spine → Compounding → Calibration → Self-financing → Token levers → AI-native operating model. **Coda (↻):** Put discovery on a cadence.*
+*The Thread — Two halves and a coda. **Defensible brief** (E1–E6): Context discipline → Provenance → Eval rubrics → Responsible-AI frames → Governance → Cost. **Defensible programme** (E7–E12): ATX Blueprint spine → Compounding → Calibration → Self-financing → Token levers → AI-native operating model. **Coda (↻):** Put discovery on a cadence only when ownership and scope support it.*
 
-The Expert layer focuses on defensibility. The first half makes a single brief defensible to an auditor or a CFO. The second half zooms out to the entire programme: the ATX Blueprint and the economics that decide whether a transformation pays for itself. The layer closes by putting the whole system on a repeatable cadence.
+The Expert layer focuses on defensibility. The first half makes a single brief defensible to an auditor or a CFO. The second half zooms out to the entire programme: the ATX Blueprint and the economics that decide whether a transformation pays for itself. The layer closes by deciding whether discovery should keep running, who owns it, and how the owner stays close enough to the engagement to be useful.
 
 **E1. Context engineering as engineering discipline.**
 
@@ -337,7 +364,7 @@ Curated context is only as good as its audit trail. Every load-bearing claim in 
 **E3. → Eval rubrics for opportunity briefs.**
 
 The brief gets the same eval rigour as the AI capabilities it proposes. A candidate rubric evaluates:
-- Problem framing clarity, value hypothesis falsifiability, ROI hypothesis specificity, risk-gate coverage (all six gates evaluated, dominant risk identified, cheapest test defined), Responsible-AI specificity, presence of a no-AI baseline, source trail provenance, commodity-vs-novel positioning, downstream actionability, and Decision Memory link.
+- Problem framing clarity, value hypothesis falsifiability, ROI hypothesis specificity, risk-gate coverage (full brief: all six gates evaluated; lightweight brief: dominant gates tested, remaining gates scanned, omissions named), Responsible-AI specificity, presence of a no-AI baseline or recorded deferral, source trail provenance, commodity-vs-novel positioning, downstream actionability, and Decision Memory link.
 
 A score of 8/10 or better is required to proceed to the PROD/BA stage; anything lower goes back for rework.
 
@@ -380,7 +407,7 @@ Those six disciplines make a single brief defensible. ATX makes a whole *program
 
 **E7. ATX as the spine for transformation-pack work — the canonical Blueprint progression.**
 
-The Agentic Transformation Framework (ATX) is the L3 frame for Deep work in this module. The seven Deep katas walk the canonical ATX Blueprint end-to-end on a real bounded function:
+The Agentic Transformation Framework (ATX) is the L3 frame for Deep work in this module. The eight Deep katas walk the canonical ATX Blueprint end-to-end on a real bounded function:
 
 ```
 Cognitive Load Mapping
@@ -470,7 +497,7 @@ The *Economics* stage is what answers the CFO: sequence use cases so early ROI f
 
 ![The self-financing roadmap — Wave 1 (self-funding foundation, months 0–6, payback within 12 months) funds Wave 2 (compounding, months 6–12, inheriting Wave 1 integrations at lower marginal cost), which funds Wave 3+ (AI-native operations with multi-agent workflows); each wave pays for the next](diagrams/self-financing-waves.svg)
 
-**The self-financing model is the key sales argument: each wave pays for the next.** The client is not betting a large budget on a single outcome.
+**The self-financing model is the CFO argument: each wave pays for the next.** The client is not betting a large budget on a single outcome.
 
 **E11. → Token economics as a governance instrument — the 6 canonical levers.**
 
@@ -500,38 +527,45 @@ The end state is a **hybrid organisation** where humans and agents collaborate u
 
 **↻ Coda — Continuous Discovery operations: cadence by engagement type.**
 
-The programme stays an asset only if discovery keeps running after the first brief ships — so the layer closes by putting discovery on a cadence matched to the engagement:
+Continuous Discovery is useful only when the operating model can support it. A six-week discovery project usually needs clear assumptions and a clean handoff more than a standing discovery loop. A long product or platform engagement may need ongoing revalidation, but only if ownership, billability, cadence, and context continuity are explicit. A consultant who returns cold after three months is more likely to create friction than insight.
 
-- **Short fixed-scope (≤ 6 wks)** — lightweight discovery with explicit assumptions documented; one scheduled checkpoint per cycle; no production-signal triggers.
-- **Medium (1–3 mo)** — periodic checkpoints every ~2 weeks; production-signal triggers on the highest-risk opportunities only.
-- **Long-term (3+ mo)** — full continuous loop: weekly customer-contact rhythm, monthly opportunity-backlog review, quarterly context-pack refresh, annual framework revisit.
+- **Short fixed-scope (≤ 6 wks)** — lightweight discovery with explicit assumptions and risks documented; no Continuous Discovery expectation unless it is scoped; one closeout checkpoint may capture late evidence and handoff gaps.
+- **Medium (1–3 mo)** — 1–2 structured validation checkpoints if funded; production-signal triggers only on the highest-risk opportunities; one named owner keeps the brief current.
+- **Long-term (3+ mo)** — continuous loop works when someone stays contextually current: weekly customer-contact rhythm, monthly opportunity-backlog review, quarterly context-pack refresh, annual framework revisit.
+- **Implementation phase** — the active product or delivery team owns revalidation against delivery signal. The original discovery SME advises only when they remain close to the engagement or have been re-onboarded with updated context.
 - **Product / platform partnership** — telemetry-driven ongoing discovery; cadence is event-driven (eval drift, support spike, agent-trace anomaly) rather than calendar-driven.
+
+![Continuous Discovery cadence by engagement type, from short fixed-scope work with no standing loop to long-term and product-platform work with explicit owners, funded checkpoints, and event-driven revalidation](diagrams/continuous-discovery-cadence.svg)
 
 **Triggers that interrupt the cadence** — production signal · market shifts · internal shifts. **Opportunity backlog maintenance** — each opportunity carries last-touched date, next-action owner, and status (new / under evaluation / validated / in development / shipped / retired); opportunities not touched in 90 days are reviewed for retirement, not silently dropped. **Retirement of stale briefs** — an opportunity that didn't survive its dominant risk gate is recorded as a *learning*, not deleted.
 
 #### Anti-Patterns at Depth
 
-- **One giant synthesis prompt instead of decomposed research → cluster → triangulate → frame.** The fix is decomposition with explicit synthesis stages.
-- **Treating context packs as static** — without a named owner and a refresh cadence, the pack becomes a wiki nobody opens.
-- **Letting AI propose framings without challenging them through the six gates.** Every AI-proposed framing gets the six-gate treatment.
-- **Mistaking opportunity volume for opportunity quality.** AI lowers the cost of generating opportunities; it does not lower the cost of evaluating them.
-- **Failing to mark AI-synthesised vs human-validated** in the brief. Downstream readers should see at a glance which claims have been pressure-tested.
-- **Context packs that include client-confidential material without IP/NDA boundaries.** A reusable horizontal pack contaminated with one client's confidential data is a contract violation waiting to happen.
-- **Confusing fluency with accuracy.** AI-generated briefs read polished and smuggle confident wrong claims past readers who weren't asked to verify. Provenance and evals on the brief itself, not better prose.
-- **Adoption metrics dressed as outcome metrics.** Token spend, query volume, daily active users, satisfaction surveys rise without P&L movement.
-- **The Responsible-AI section as boilerplate.** Generic statements (*"we will ensure fairness"*) instead of opportunity-specific risks with named mitigations.
-- **The no-AI baseline omitted or strawman-ed.** Comparing the AI option only to *doing nothing* is not the same as comparing it to the best human-only workflow.
-- **Discovery deliverable theatre** — polished narrative with no underlying queryable artefacts.
-- **One source masquerading as three citations.** Many AI-cited claims chain back to a single original source. The expert traces the chain.
-- **Full L3 ceremony on a four-week project.** Methodology becomes the deliverable. Right-size to the engagement tier and record omissions in Decision Memory.
-- **Lightweight versions chosen silently.** Without recording omissions, downstream readers cannot tell what was deliberately lightened versus overlooked.
-- **Context pack indexed only by client folder.** The asset exists but is unreachable from any other engagement. The fix is the published tagging schema and a retrieval layer that searches across engagements without exposing client-confidential material.
+- **One giant synthesis prompt** — Wrongdoing: replace decomposed research, clustering, triangulation, and framing with one omnibus ask. Cost: the brief loses contradictions and source shape. Done right: decompose the workflow and keep explicit synthesis stages.
+- **Static context pack** — Wrongdoing: publish the pack without a named owner or refresh cadence. Cost: the pack becomes a wiki nobody opens. Done right: assign ownership, refresh triggers, and retirement criteria.
+- **AI-proposed framing accepted unchallenged** — Wrongdoing: let the model's first opportunity frame pass without gate pressure. Cost: fluent but weak opportunities enter downstream work. Done right: run every AI-proposed framing through the six gates.
+- **Opportunity volume mistaken for quality** — Wrongdoing: count generated opportunities as progress. Cost: the team spends calendar on triage without placing a defensible bet. Done right: evaluate fewer opportunities against the dominant risk.
+- **AI-synthesised and human-validated claims mixed together** — Wrongdoing: leave the brief without clear validation markings. Cost: downstream readers cannot tell which claims have been pressure-tested. Done right: mark AI-synthesised vs human-validated claims in the source trail.
+- **Client-confidential context pack contamination** — Wrongdoing: include client-confidential material in a reusable horizontal pack. Cost: the reusable asset becomes a contract risk. Done right: separate firm-IP, client-IP, and public-domain content before reuse.
+- **Fluency mistaken for accuracy** — Wrongdoing: treat polished AI prose as validated discovery. Cost: confident wrong claims pass review. Done right: evaluate the brief against provenance, source quality, and explicit eval criteria.
+- **Adoption metrics dressed as outcome metrics** — Wrongdoing: report token spend, query volume, daily active users, or satisfaction as business value. Cost: usage rises without P&L movement. Done right: pair adoption signal with eval-shaped outcome metrics.
+- **Responsible-AI boilerplate** — Wrongdoing: write generic statements such as *"we will ensure fairness"* without opportunity-specific risks. Cost: bias, contestability, and traceability gaps surface too late. Done right: name the specific risk, affected group, mitigation, and owner.
+- **No-AI baseline omitted or strawman-ed** — Wrongdoing: compare the AI option only to doing nothing. Cost: the opportunity avoids the strongest human-only alternative. Done right: state the best no-AI workflow and why the AI path is better.
+- **Discovery deliverable theatre** — Wrongdoing: ship a polished narrative with no queryable artefacts underneath. Cost: the next team has to re-run discovery. Done right: attach the brief, context pack, source trail, and Decision Memory.
+- **One source masquerading as three citations** — Wrongdoing: accept multiple citations that trace back to one original source. Cost: the evidence looks triangulated but is not. Done right: trace load-bearing claims back to independent sources.
+- **Full L3 ceremony on a four-week project** — Wrongdoing: make the methodology heavier than the engagement. Cost: process becomes the deliverable. Done right: right-size to the engagement tier and record omissions in Decision Memory.
+- **Silent lightweight version** — Wrongdoing: lighten the method without naming what changed. Cost: downstream readers cannot tell deliberate omissions from oversights. Done right: record which gates and fields were scanned, omitted, or deferred.
+- **Ten starter templates for one artefact** — Wrongdoing: let each team invent its own pack or brief format. Cost: local flexibility becomes firm-level incompatibility. Done right: publish one starter template with required fields, optional-depth fields, and extension sections.
+- **Cold quarterly revalidation by a detached SME** — Wrongdoing: bring a consultant back after months away and ask them to revalidate the project cold. Cost: the client has to re-explain the engagement and trust drops. Done right: assign revalidation to the active product or delivery owner unless the SME remains close to the work.
+- **Context pack indexed only by client folder** — Wrongdoing: store the asset where only the original team can find it. Cost: cross-engagement learning never compounds. Done right: publish tagging and retrieval rules that search across engagements without exposing client-confidential material.
 
 #### Human-Owned Decisions (non-negotiable)
 
 - **Problem selection.** What's worth solving here, given everything else going on. AI can enumerate; humans choose.
 - **Ethical boundaries — what we will not build, even if asked.** The line drawn at discovery is the one that holds when commercial pressure builds later.
 - **Go/no-go on opportunities** at stage gates with ambiguous evidence and high stakes.
+- **Right-sizing the discovery model.** Which gates receive full depth, which are scanned, and which omissions are acceptable for this engagement.
+- **Post-discovery ownership.** Who keeps the brief, context pack, and Decision Memory current after the discovery team rolls off.
 - **Stakeholder commitments and trust.** The relational work cannot be drafted.
 - **Final framing of the value hypothesis.** AI can draft; the consultant signs.
 
@@ -540,7 +574,7 @@ The programme stays an asset only if discovery keeps running after the first bri
 - **McKinsey Lilli** — internal consulting AI grounded on 100k+ proprietary documents, ~500k monthly prompts, ~30% time savings on synthesis-heavy work. The instructive cut: the *context layer* is the asset; the model is the commodity.
 - **Palantir Forward Deployed Engineering** — the canonical AI-native delivery shape. Engineer-consultants embedded against real client data; the prototype is the discovery artefact. Q1 2026: 85% YoY revenue growth, US commercial revenue +133%. Now copied explicitly by OpenAI (Frontier Alliances) and Anthropic (Blackstone JV).
 - **John Deere See & Spray AI-powered weed targeting** — up to ~70% herbicide reduction (≈50–65% on average) for participating farms. Vertical SME (agronomy) paired with prototype-as-discovery on real field data. Without the vertical SME, false-positive recommendations; without the prototype, the value hypothesis would have been a deck.
-- **Reference Cases (this module's runnable examples)** — Case A (Meridian / omnichannel retail) and Case B (Kepler / cloud-to-cloud migration). See §2 → Reference Cases for the role-specific task menu.
+- **Reference Cases (this module's runnable examples)** — Case A (Meridian / omnichannel retail) and Case B (Kepler / cloud-to-cloud migration). The role-specific task menu lives in Materials and Links → Reference Cases and task menu (**100-CONSULTING-SME:Materials**, curriculum repo: `./modules/100-consulting-sme/100-materials-links.md`).
 - **Industry context pack lifecycle** (build → use → refresh → retire) — the canonical L3 cadence.
 - **Decision Memory format** (ADR-shaped) that downstream PROD/BA can read and act on.
 
@@ -549,12 +583,13 @@ The programme stays an asset only if discovery keeps running after the first bri
 - **The output of L3 discovery is a reusable, version-controlled asset — not a slide deck that decays.**
 - **Context packs are the consulting equivalent of a rule file: they make every future agent run smarter.**
 - **The hardest L3 skill is not automating discovery — it is deciding what must stay human.**
-- **Six risk gates, not four.** Model risk and data/ethical risk are not appendices; they are gates.
+- **Six risk gates, not four.** Model risk and data/ethical risk are gates; the depth of review depends on engagement tier and must be recorded.
+- **One starter template beats ten local variants.** Reuse needs common structure before it needs more content.
 - **The prototype is the discovery artefact, not a slide about one.**
 - **Eval-shaped metrics measure value; adoption-shaped metrics measure usage.** Both go up in successful pilots; only the first justifies continued investment.
 - **Provenance is the foundation of defensibility.** Every load-bearing claim has a source trail.
 - **Governance is baked into the workflow, not bolted on at the end.**
-- **ATX is the vocabulary inside discovery-as-asset work.** The agent-led / agent-assisted / human-only classification is what makes the transformation pack actionable.
+- **ATX is the vocabulary inside discovery-as-asset work.** The five delegation archetypes are what make the transformation pack actionable.
 
 #### Outcomes
 
@@ -565,17 +600,17 @@ By the end of Deep Theory, the Consulting/SME specialist can:
 - **Define eval rubrics for opportunity briefs** and apply them consistently across the firm.
 - **Articulate which discovery decisions remain human-owned** and defend the boundaries against pressure to automate.
 - **Run multi-source synthesis** with source tracking, contradiction surfacing, freshness metadata; survive *"trace this claim to its source."*
-- **Build the *Discovery → Decision Memory → Actions → Backlog* pipeline** so each opportunity has named actions and traceable backlog entries.
+- **Build the *Discovery → Decision Memory → Actions → Backlog* pipeline** so each opportunity has named actions, traceable backlog entries, and a handoff shape that reflects team continuity.
 - **Tie each surviving opportunity to one or more business metrics** with baseline, target, eval-shaped measurement method.
 - **Produce an executive narrative** (rich-media storytelling) for the opportunity that holds up in front of sponsors without sliding into deck-theatre.
-- **Apply the six-gate risk evaluation** to any AI-native opportunity, identify the dominant residual risk, design the cheapest test.
+- **Apply a tiered six-gate risk evaluation** to any AI-native opportunity; identify the dominant residual risk, design the cheapest test, and record unvalidated gates.
 - **Structure the Responsible-AI section** around named frames (NIST AI RMF, EU AI Act risk tier, ISO/IEC 42001, IMDA where relevant, sectoral overlays).
 - **Choose models, prompts, and workflows cost-aware** — deep reasoning where judgement is at stake, commodity inference where mechanical, parallel-research where contradictions are the signal.
-- **Operate Continuous Discovery as an ongoing rhythm** scaled to engagement type.
-- **Apply ATX to a real bounded function** — classify tasks agent-led / agent-assisted / human-only with defensible rationale.
+- **Decide when Continuous Discovery is in scope** and assign ownership, cadence, billability, and context-continuity rules when it is.
+- **Apply ATX to a real bounded function** — classify tasks across the five delegation archetypes with defensible rationale.
 - **Right-size the discovery operating shape to the engagement** — full L3 for strategic / regulated / long-running; lightweight floor for short fixed-scope work, with omissions documented as Decision Memory entries.
 - **Build a cross-engagement retrieval layer** — published tagging schema, IP-aware search, explicit reuse boundaries.
 
-![Consulting/SME Deep Theory recap — the discovery-as-asset mental model with ATX as its spine, consolidated with the section's nine key messages: reusable versioned assets, context packs, what stays human, six risk gates, prototype-as-artefact, eval-shaped metrics, provenance, baked-in governance, and ATX as the vocabulary of discovery-as-asset work](diagrams/deep-theory-recap.svg)
+![Consulting/SME Deep Theory recap — the discovery-as-asset mental model with ATX as its spine, consolidated with the section's ten key messages: reusable versioned assets, context packs, what stays human, six risk gates, one starter template, prototype-as-artefact, eval-shaped metrics, provenance, baked-in governance, and ATX as the vocabulary of discovery-as-asset work](diagrams/deep-theory-recap.svg)
 
 ---

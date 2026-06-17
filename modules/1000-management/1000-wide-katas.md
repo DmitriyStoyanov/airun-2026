@@ -4,7 +4,7 @@ series_id: 10.W
 module_id: 1000
 title: Wide kata series — generate an RFP and assemble a defensible proposal pack
 created: 2026-05-28
-last_reviewed: 2026-06-08
+last_reviewed: 2026-06-17
 status: review
 persona: non-role-learner
 reference_case: learner-project
@@ -84,7 +84,7 @@ katas: [10.W.1, 10.W.2, 10.W.3, 10.W.4, 10.W.5, 10.W.6, 10.W.7, 10.W.8]
 5. Save.
 6. *(Optional, tabular mechanic.)* Add a one-row table of the **named evaluation criteria with weights**, so a bidder can compute their own pre-bid score before writing a word.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Evaluation criteria with no weights → "we'll figure it out at scoring time" loses the day in the review room. Force the weights to sum to 100.
 - "Scope" that's a one-line wish ("a customer portal") → name the in-scope features and the explicit out-of-scope items so bidders can't pad.
 - Submission rules missing → bidders send 200-page Word docs and you can't compare them. Cap pages and name the format.
@@ -136,7 +136,7 @@ dependency_fallback: artefacts/1000-wide/_fallbacks/10.W.1.sample.md
 6. Write a one-paragraph **recommendation**: bid / no-bid / bid-with-conditions. Save.
 7. *(Optional, research mechanic.)* Add a 2-row **competitive-context** table — name two likely competitors and the win theme each will hit. The mechanic is bid-room thinking, not self-assessment.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - "We can do it all" → force naming at least one deal-breaker or non-fit. There is always one; refusing to name it doesn't make it go away.
 - Win themes that are generic ("strong delivery") → name a *specific* asset (a reference customer, a named team, a pre-built component) that the buyer will recognise as differentiating.
 - Risks scored without a mitigation → an unmitigated risk is a complaint. Either you have an active mitigation or it's a deal-breaker.
@@ -206,7 +206,7 @@ dependency_fallback: artefacts/1000-wide/_fallbacks/10.W.2.sample.md
 
 Acronyms in the table: **MSA** (Master Service Agreement), **DPA** (Data Processing Agreement), **DPO** (Data Protection Officer), **PII** (personally identifiable information), **PHI** (protected health information). Cross-check the EPAM GenAI policy and the Data Classification Matrix ([Materials → Internal Knowledge](1000-materials-links.md#internal-knowledge-epam-specific)) before naming the shape in writing.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Phases without entry/exit → name the artefact or signoff that defines each boundary. "When the spec is approved" beats "when we feel ready."
 - Outsourced capability with no integration/governance plan → name the sub-vendor explicitly, the gate they ship through, and the named escalation path. A floating dependency is a buried risk.
 - Adversarial review run in the same session that produced the outline → it praises its own work; **use a fresh session**.
@@ -245,7 +245,7 @@ dependency_fallback: artefacts/1000-wide/_fallbacks/10.W.3.sample.md
 **Superpower moment.** You can put three honest options on the table — cheap-and-slow, balanced, fast-and-risky — and defend the trade-off, not only the headcount.
 
 **Steps.**
-1. Open the provided draft [`10.W.4.draft.md`](artefacts/1000-wide/_fallbacks/10.W.4.draft.md) and `03-staffing.xlsx`. **Diagnose first:** read the three variants and mark which ones differ *only* in headcount — where the "bet" line and the role mix don't actually change. A starting prompt:
+1. Open the provided draft [`10.W.4.draft.md`](artefacts/1000-wide/_fallbacks/10.W.4.draft.md) — the flawed staffing content as a Markdown stand-in for `03-staffing.xlsx` — then build the repaired version into a **new** `03-staffing.xlsx`. **Diagnose first:** read the three variants and mark which ones differ *only* in headcount — where the "bet" line and the role mix don't actually change. A starting prompt:
    ```
    Here are three staffing variants {{PASTE 10.W.4.draft.md}}. Which
    variants differ only in headcount rather than making a different
@@ -258,7 +258,7 @@ dependency_fallback: artefacts/1000-wide/_fallbacks/10.W.3.sample.md
 5. At the bottom of the workbook (or a fourth tab) write a one-paragraph **recommendation**: which variant and why.
 6. *(Optional, profile mechanic.)* Add a one-row **capacity-curve sparkline** per variant (months across, FTEs by month) so the ramp profile is visible at a glance.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Variants that differ only in headcount → each must make a different cost/speed/risk bet. Name the bet in one sentence at the top, then back-fit the role mix and ramp.
 - Ramp-up profile that assumes month-1 full productivity → it doesn't happen. Model a ramp curve — a common rule of thumb is ~30 / 60 / 100% across the first three months (full productivity realistically takes 3–6 months), a planning heuristic, not a sourced constant, so adjust it to your team.
 - "Recommend one" with no rationale → the recommendation is the artefact that gets to the steering committee. Spend the last 60 seconds writing the paragraph.
@@ -282,7 +282,7 @@ dependency_fallback: artefacts/1000-wide/_fallbacks/10.W.3.sample.md
 
 > 📎 EPAM anchor: contingency held separate from margin, plus an assumption register that bounds liability, is what EPAM's Fix Bid Deal Review validates before a price is approved — it checks that risk is managed within the contingency reserve *and* that margin stays acceptable, as two distinct things. Where the estimate carries an AI-inference line, source the unit cost from the [Module 800](../800-infra-oper/) gateway logs — the canonical [AI costs](../000-glossary.md#ai-costs) reference — not a guess.
 
-**Input.** A provided estimate draft to repair — [`10.W.5.draft.md`](artefacts/1000-wide/_fallbacks/10.W.5.draft.md) — plus `03-staffing.xlsx` from K 10.W.4 (the recommended variant) and `02-solution.md` for the phase structure. *Built on (carry-forward):* the **security risk register (M900, `02-risks.xlsx`)** seeds the risk register with already-scored threats; the **QA test report (M600)** flags the quality work the estimate must fund; the **platform cost & risk model (M800)** gives the AI-inference unit cost — so the risks and the AI-costs line are sourced, not guessed.
+**Input.** A provided estimate draft to repair — [`10.W.5.draft.md`](artefacts/1000-wide/_fallbacks/10.W.5.draft.md) — plus `02-solution.md` for the phase structure. *(`03-staffing.xlsx` from K 10.W.4 is the lineage this estimate descends from — an estimate is a staffing plan priced out — but here you repair the draft's structure, not its FTE-months, so you don't reconcile against it; that check happens at assembly in K 10.W.8.)* *Built on (carry-forward):* the **security risk register (M900, `02-risks.xlsx`)** seeds the risk register with already-scored threats; the **QA test report (M600)** flags the quality work the estimate must fund; the **platform cost & risk model (M800)** gives the AI-inference unit cost — so the risks and the AI-costs line are sourced, not guessed.
 ```yaml
 kata_id: 10.W.5
 consumes_from: 10.W.4, 10.W.3
@@ -290,12 +290,12 @@ dependency_fallback: artefacts/1000-wide/_fallbacks/10.W.4.sample.md
 ```
 > Fallback: use 4 phases × 3 roles (engineer, BA, DM) at standard EU rates; assume a 6-week ramp. (Dependency-fallback rule.) The draft to repair is [`10.W.5.draft.md`](artefacts/1000-wide/_fallbacks/10.W.5.draft.md).
 
-**Goal.** A corrected `04-estimate.xlsx` with: effort per role × phase (from the recommended variant); separate lines for delivery impacts (ramp, dependency wait, outsourced-capability coordination); **contingency as a separate line from margin**; a risk register (likelihood × impact + active mitigation, no unmitigated rows); an assumption register (each bounded); a one-line commercial recommendation (T&M / fixed / hybrid) that respects the RFP constraint.
+**Goal.** A corrected `04-estimate.xlsx` with: effort per role × phase (the draft's bottom-up lines — lineage is the recommended K 10.W.4 variant, not reconciled here); separate lines for delivery impacts (ramp, dependency wait, outsourced-capability coordination); **contingency as a separate line from margin**; a risk register (likelihood × impact + active mitigation, no unmitigated rows); an assumption register (each bounded); a one-line commercial recommendation (T&M / fixed / hybrid) that respects the RFP constraint.
 
 **Superpower moment.** You hand over a price a sceptical buyer can read line by line — the risk reserve, the profit, and the assumptions that bound your liability all named, not buried.
 
 **Steps.**
-1. Open the provided draft [`10.W.5.draft.md`](artefacts/1000-wide/_fallbacks/10.W.5.draft.md) and `04-estimate.xlsx`. **Diagnose first:** find the four planted defects. A starting prompt:
+1. Open the provided draft [`10.W.5.draft.md`](artefacts/1000-wide/_fallbacks/10.W.5.draft.md) — the flawed estimate content as a Markdown stand-in for `04-estimate.xlsx` — then build the repaired version into a **new** `04-estimate.xlsx`. **Diagnose first:** find the four planted defects. A starting prompt:
    ```
    Here is an estimate draft {{PASTE 10.W.5.draft.md}} and the RFP
    constraints {{PASTE from 00-rfp.md}}. Find: (1) where contingency is
@@ -311,7 +311,7 @@ dependency_fallback: artefacts/1000-wide/_fallbacks/10.W.4.sample.md
 6. **Fix the commercial recommendation** (T&M / fixed / hybrid) so it respects the RFP constraint and the risk profile — and add one-sentence rationale naming who carries the risk in that model.
 7. *(Optional, decision-framing mechanic.)* Add a **commercial-model decision matrix** as a 3-row table (T&M / fixed / hybrid · risk-fit · cash-flow-fit · buyer-fit) and circle the recommended row.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Contingency conflated with margin → keep them as separate lines with separate percentages. Negotiation cuts one; you need to know which.
 - An estimate with no assumption register → an unprotected price. List 3–5 assumptions, each bounded numerically or by a named condition.
 - Risks scored without active mitigations → an unmitigated risk is a complaint. Either name the mitigation or treat the risk as a deal-breaker.
@@ -369,7 +369,7 @@ dependency_fallback: artefacts/1000-wide/_fallbacks/10.W.3.sample.md
 4. Build the **stakeholder map** (3–4 rows): stakeholder · interest (what they want from this engagement) · influence (H/M/L) · key concerns · engagement signal you'll monitor (a behaviour or metric that tells you the relationship is healthy or drifting). Include at least one client *and* one internal stakeholder. Then **derive the comms plan** from it for **two contrasting audiences** in different map quadrants (e.g. a high-influence client exec vs your own delivery team) — what they get, channel, cadence, owner — and make the two cadences *differ* (the map drives the cadence, not politeness). *(3–4 rows and two audiences is the Wide scope; a real engagement maps 5–7+.)*
 5. Render the **milestone table** (step 1) as a **Mermaid timeline** and save it as `05-timeline.md` — a quick view of the dependency chain a stakeholder reads at a glance. (No diagram tool? Sketch it on paper — the artefact is the timeline, not the tool.)
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Change management that's "training" → it's also resistance handling, adoption tracking, and a Champion network with protected time. If your section is one paragraph, it's too thin.
 - Comms plan with no stakeholder map underneath, or one channel for everyone → every audience gets the same cadence because nobody analysed interest and influence. Build the map first; let it drive a differentiated cadence.
 - Stakeholder map that lists names but no engagement signal → you can't tell when a relationship is drifting. Name a behaviour or metric per row that tells you the relationship is healthy.
@@ -424,7 +424,7 @@ dependency_fallback: artefacts/1000-wide/_fallbacks/10.W.3.sample.md
 5. Save.
 6. *(Optional, telemetry mechanic.)* Add a one-sentence **measurement plan** per row: which Module 800 gateway log, which Jira label, which version-control directory is the source of truth for the metric.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - "We'll use AI" → force per-phase target, metric, tooling, and risk. The section without these is decoration.
 - Metric with no denominator → "AI use is high" is unscorable. Define the denominator (stories, PRs, sprints, sessions).
 - Tooling baseline without allow-list status → the buyer will ask. Confirm pre-bid.
@@ -477,7 +477,7 @@ dependency_fallback: artefacts/1000-wide/_fallbacks/10.W.7.sample.md
 5. Build the **open-items log** at the bottom — anything unresolved going into the bid defence.
 6. *(Optional, compose-for-a-busy-reader mechanic.)* Build the **executive summary as a separate Markdown file** (`07-exec-summary.md`) that could be sent standalone — most senior reviewers read only this.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - An assembled pack that still contradicts itself → the point of this kata is the *synchronisation*, not the stapling. Read end to end and patch every drift.
 - RFP response matrix missing → bidders that don't map to the evaluation criteria explicitly *lose to the bidders who do*, even when the underlying solution is better.
 - Executive summary that opens with "We are pleased to submit" → the reviewer skips the page. Open with the *win theme*, not the politeness.

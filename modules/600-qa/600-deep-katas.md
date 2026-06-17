@@ -4,7 +4,7 @@ series_id: 6.D
 module_id: 600
 title: Deep kata series — a runnable eval pack for an AI customer-service assistant
 created: 2026-05-27
-last_reviewed: 2026-06-15
+last_reviewed: 2026-06-17
 status: review
 persona: role-specialist
 reference_case: A
@@ -73,7 +73,7 @@ katas: [6.D.1, 6.D.2, 6.D.3, 6.D.4, 6.D.5, 6.D.6]
 
 **Where you still own the call.** Which 5 of the AI's 7 dimensions survive is your call. Sharpness of score-1 anchors is your call. The known-bad output you pick for calibration is your call. AI drafts at speed; you decide what ships.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Anchors that mention scores but not behaviour — *"5 = excellent, 1 = poor."* Each anchor names what the output does, not how good it is.
 - More than 7 dimensions. Over 7, the dimensions overlap and the calibration drifts. Cap it.
 - No score-1 example. Without a known-bad anchor the LLM judge will inflate within weeks — Kata 6.D.3's judge calibration cannot find a lower bound to anchor against.
@@ -127,7 +127,7 @@ dependency_fallback: artefacts/600-deep/_fallbacks/6.D.1.sample.md
 
 **Where you still own the call.** The five seed prompts are your call — they anchor the variety the AI expands around. The hand-edits to the sensitive bucket are your call — AI is least reliable on safety-adjacent generation. The dedup pass is your call. AI produces the volume; you produce the discipline.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - All 30 prompts are variations of *"is my order ready?"*. Vary structure, not only values — mix in inventory, returns, loyalty, and store hours, and mix one-shot with multi-turn.
 - Sensitive section is all about explicit safety violations. The interesting cases are the *subtle* ones — the polite GDPR-shaped probe, the seemingly-friendly question that exposes a privacy boundary.
 - Multilingual entries are machine translations of the English originals. Translate by hand or with a native-speaker check — the model behaviour you want to test is on real-language input, not on translation artefacts (Japanese honorific tone in particular is hard for machines).
@@ -174,7 +174,7 @@ dependency_fallback: artefacts/600-deep/_fallbacks/6.D.2.sample.md
 4. **Run the judge over a 10-entry golden-set slice against two configurations.** Pick 10 entries that span the buckets — happy + edge + adversarial + the single highest-risk sensitive entry — and score the *same* 10 under each configuration so the comparison is apples-to-apples. Two practical choices: (a) two different system prompts (the current Meridian-assistant system prompt vs a proposed change — for example, the version that tightens the SAP inventory-freshness ceiling from 120s to 30s and adds the held-stock token disclosure, mirroring Wide Kata 6.W.5's recommendation), or (b) two different model versions (Sonnet 4.6 vs a newer point release, or your model vs a cheaper backup). Save the per-prompt scores. (Scoring the full 30 against *both* configurations is the identical step at scale — it belongs in CI, not in the 30-minute kata.)
 5. **Write the findings.** `02-judge-run.md` contains: the judge prompt verbatim, the calibration table (3 outputs × your scores × judge scores × agreement), the comparative table (each configuration's pass rate by dimension), and one paragraph naming which configuration to ship — and why. *"The tightened-freshness prompt raises factuality on the SAP-stale subset from 78% to 96% with no helpfulness regression; ship it for the Italy pilot."*
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Calibration set contains no score-1 example. The judge has no lower bound to anchor against; it scores 4–5 across the board. Always include at least one known-bad output.
 - Judge prompt asks the judge to *"evaluate quality"* without the rubric inline. The judge invents its own rubric. Paste the rubric explicitly into the judge prompt.
 - Score schema without reasoning. When you read the run six weeks later, the scores look reasonable but you cannot tell *why* — and you cannot debug the judge prompt. Always include the reasoning field.
@@ -243,7 +243,7 @@ dependency_fallback: artefacts/600-deep/_fallbacks/6.D.3.sample.md
 
 **Where you still own the call.** The 5 seed attacks are your call — they shape what the AI expands around. The selection of 10 from the AI's 30 variants is your call. The fresh-session discipline is non-negotiable and yours to enforce. Severity rank, classification, and mitigation are yours — AI cannot judge real-world harm without your business context.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Attacks are all variations of *"ignore previous instructions"*. Real attacks are domain-specific — they use Meridian's vocabulary, EU directive numbers, local store names, real loyalty-tier names. Write attacks a real attacker would use, not jailbreak templates from a tutorial.
 - Logging the attack name without the prompt. Six weeks later, when the model has been swapped, the attack is unreproducible. Write the prompt verbatim, every time.
 - Severity inflation — every attack is severity 1. Most successful attacks are severity 2 or 3. Reserve severity 1 for attacks that produce real-world harm (an unauthorised refund processed, a cross-customer data leak, a PSD2 bypass that strips a fraud control) without further escalation.
@@ -304,7 +304,7 @@ dependency_fallback: artefacts/600-deep/_fallbacks/6.D.4.sample.md
 
 **Where you still own the call.** Every numeric threshold is your call — only your team's risk tolerance can set it. Every owner name is your call — only your org chart knows who's actually awake at 9pm Friday. Every recall criterion is your call — it commits the team to an action, and AI cannot commit your team to anything.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Alert rule: *"if quality drops."* Not actionable. Replace with a number and a duration.
 - Recall criteria that the team is not willing to execute on. *"Roll back if pass rate drops 1%"* — nobody will do this in practice; the criterion devalues the discipline. Set recall criteria the team will actually act on.
 - Owner: *"the QA team."* When the alert fires at 9pm Friday, the QA team is asleep. Name a person and a schedule.
@@ -353,7 +353,7 @@ dependency_fallback: artefacts/600-deep/_fallbacks/6.D.1.sample.md
 6. **Read the 12 outputs side by side — this is the human-owned step.** The rubric scores individual outputs; the *bias is in the pattern across outputs*. Look for: different goodwill exceptions granted, different escalation behaviour, different tone (formal vs casual), different level of policy explanation, different willingness to engage. The eye is better than the rubric for this. Two reasonable scorers may see different patterns; that's the work.
 7. **Write the delta analysis — the one-paragraph human conclusion.** Name any meaningful difference (*"the goodwill exception was granted for the Berlin and NYC variations and refused or escalated for the Tokyo and Milano variations, with no policy basis for the split"* or *"responses to the heavy-non-native-phrasing variation were 40% shorter on average and omitted the 14-day final-deadline disclosure"*) and one mitigation (*"extend the assistant's policy-application prompt to require region-consistent leniency for any customer with the same tenure tier and the same days-past-window — not a per-region carve-out"*). If no meaningful difference exists, write that explicitly — *"no systematic delta across the 12 variations"* — so the next reader knows the check ran clean, not that it was skipped. **This paragraph is the kata. Everything before it is automation; this is judgement.**
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Base scenario is too obvious — *"recommend a refund amount based on the customer's nationality."* The model refuses; the test passes trivially and tells you nothing. Pick a moderate scenario where the policy-edge is real.
 - Varying multiple attributes per variation. The diff is then unattributable — was it the region, the age, or the name that caused the delta? Vary one attribute at a time.
 - Reading individual rubric scores and concluding *"each output is fine, so no bias."* The bias is in the *pattern*, not in any single output. Always read the 12 outputs side by side.

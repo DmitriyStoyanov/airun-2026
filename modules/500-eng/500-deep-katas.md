@@ -4,7 +4,7 @@ series_id: 5.D
 module_id: 500
 title: Deep kata series — agent harness, spec-driven delivery, and independent review
 created: 2026-05-27
-last_reviewed: 2026-06-15
+last_reviewed: 2026-06-17
 status: review
 persona: role-specialist
 reference_case: learner-project
@@ -135,7 +135,7 @@ When a kata requires isolation, record the method used (A / B / C) in the kata's
 6. Commit. One commit, message: *"Bootstrap layered context bundle (hot/warm/cold) — first pass."*
 7. *(Optional, structured-data mechanic.)* Deliver `context/cold/gap-log.md` as a YAML file, one gap per `- description / discovery_event / refresh_trigger` block, so the gap log is machine-greppable on the next refresh.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Hot file over 80 lines — the agent dumped everything because you didn't stop it; trim ruthlessly.
 - Pasting the entire stack guide into the hot file — convenient and wrong; stack details belong in warm.
 - Promoting the agent's draft unchanged — treat it as a hypothesis; even one wrong sentence in always-on context poisons every later session.
@@ -210,7 +210,7 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.1.sample.md
 6. Leakage self-check. Grep mentally for: stack names (Python, FastAPI, Postgres), tool names (pytest, Jest, ESLint), repo paths (`services/orders/`), domain words (orders, customers, invoices), internal system names, confidential rules. Each match is a leak — move to the rule fragment. The clean Skill should be readable by someone on a Rust repo and still useful.
 7. *(Optional, structured-metadata mechanic.)* Add a `compatibility:` block to the `SKILL.md` frontmatter as structured YAML (`tested_clients: [...]`, `manual_fallback: "..."`, `known_limits: [...]`) so the next engineer can grep compatibility status across all Skills.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - *"Use pytest"* in the Skill body — that's a repo fact; the Skill should say *"use the testing framework specified in the warm context"*. Repo-facts kill portability.
 - `description` too vague to route on — *"Helps with code review"* won't get triggered; *"Run a behaviour-preservation review on a diff touching public APIs"* will.
 - Pasting a worked example into the body — long examples bias output toward the example's shape; move to `references/` and load on demand.
@@ -287,7 +287,7 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.1.sample.md
 6. (Optional) Add hooks where stable. Pre-commit only if the check runs under one second locally and your team uses pre-commit. Agent hooks only where the format is documented and stable. Hooks are convenience; CI is the floor.
 7. *(Optional, runbook-table mechanic.)* Document the admin step as a 4-row checklist table in `docs/ci.md` (`Step · UI path · Who can do this · Done ☐`) so the next engineer can tick off the rollout.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - A hook without a CI check — the engineer using a different tool gets zero enforcement.
 - Picking a gate too ambitious for 30 minutes — a coverage floor for changed files is a great gate and a half-day to get right; pick smaller, ship, iterate.
 - Skipping the failure-case test — a gate that has never failed is not a verified gate.
@@ -370,7 +370,7 @@ NFR budget:
 6. Self-check. Re-read as a stranger. Could you implement the smallest AC end-to-end without asking a question? If not, the spec is still too thin — tighten the offending AC.
 7. *(Optional, parseable-budget mechanic.)* Render the NFR budget as a YAML block (`specs/<feature-id>/nfr.yml`) — one metric per line with `target`, `unit`, `measurement_method` fields — so a future CI gate (the K 5.D.3 pattern) can check spec-vs-implementation NFR alignment.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - A spec that says *"single-threaded for now"* — that's the assumption that breaks first in production; force the concurrency section to name what happens when two requests arrive simultaneously.
 - Compound acceptance criteria — *"Given X, when Y, then Z and Q and R"* should be three ACs. One AC = one spec line = one diff = one test.
 - Skipping the NFR budget — without numbers, the budget is a wish; the agent will happily generate plausible code that blows it.
@@ -471,7 +471,7 @@ After this change, X must still be true.
 5. Write the proof-test note. One sentence: *"To prove the preserved behaviour survives, I will run [test or check]."* Carry the test idea into implementation and verification katas.
 6. *(Optional, comparative-table mechanic.)* Render the delta's three sections as a single CSV table (`change_type, summary, caller_visible_effect, severity`) so the REMOVED rows are sortable next to ADDED/MODIFIED and a disproportionate ADDED-to-REMOVED ratio is visible at a glance.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - REMOVED section empty on a non-trivial change — the agent summarises what it added; the engineer must ask what was taken away.
 - Faking a REMOVED entry to meet the bar — inventing a removal the change doesn't actually make is worse than admitting completeness; the audit note exists for that case.
 - Naming preserved behaviour too vaguely — *"don't break existing callers"* isn't auditable; pick one concrete behaviour.
@@ -542,7 +542,7 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.4.sample.md
 6. Mark the smallest task as *"implement first"* at the top of `tasks.md` with the label *"first slice — one AC end-to-end, < 100 lines."* Its `<task-id>` becomes the folder name in K 5.D.7.
 7. *(Optional, dependency-graph mechanic.)* Render the task list as a Mermaid `graph TD` showing each `<task-id>` as a node with edges labelled by the seam contract (e.g. `T2 -->|OrderEvent shape| T4`) so fan-in/fan-out risks are easier to spot than in a flat list.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - A task that says *"implement the service"* — that's the whole feature restated; each task should be one afternoon with a clear *done*.
 - Missing *done* signals — *"it works"* isn't a *done* signal; name the test, the curl call, the metric that moves.
 - No seams — if the plan doesn't name the interface contract between adjacent tasks, the integration step turns into debugging.
@@ -644,7 +644,7 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.6.sample.md
    ```
 6. *(Optional, structured-event-log mechanic.)* Deliver the ordered action log as a JSONL file (`sessions/<task-id>/actions.jsonl`) — one decision per line with fields `step`, `agent_action`, `engineer_decision`, `reason`, `diff_ref` — so the action stream is greppable across many sessions.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - No rejections logged — if you approved everything in 30 minutes on a non-trivial task, you weren't reviewing. Force yourself to find one — re-read the diffs.
 - Approving the agent's first instinct — the first proposal is the cliché that fits 80% of cases; your task is usually the 20%.
 - Skipping the checkpoint — write it at minute 15, not at minute 29.
@@ -721,7 +721,7 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.7.sample.md
 6. Self-check. Confirm in writing: the session that wrote the tests did not see the implementation. Name the tier and the verification step taken (re-authenticated account, different model family, memory features confirmed off). If you could only run same-client / new-tab, downgrade to *"limited isolation"* and name the leaked feature.
 7. *(Optional, tabular-verdict mechanic.)* Render the adjudication as a CSV at `sessions/<task-id>/test-verdicts.csv` with columns `test_name, status, verdict, next_action, ticket_ref` so the *bug in code* class is greppable for K 5.D.9.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Opening *"a new tab"* or *"a new window"* in the same client and calling it isolation — neither is isolation; the Context isolation standard names the three tiers that qualify.
 - Allowing the test session to see the code — *"it's faster if I paste it all in"*; it is faster, and it defeats the kata.
 - Changing the test's expected behaviour to match the implementation — this is the silent failure that ruins independent verification.
@@ -816,7 +816,7 @@ The seven lenses, in order:
    ```
 10. *(Optional, severity-matrix mechanic.)* Render the seven-lens findings as a single CSV severity matrix at `reviews/<pr-or-task-id>/findings.csv` with columns `lens, severity, file, line, description, suggested_fix` so blockers and majors are sortable across lenses.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Running all seven lenses in one prompt — the agent collapses them into generic *"looks good"* commentary; one prompt per lens or the lens isn't a lens.
 - Skipping the line reference — a finding without `file:line` is an opinion, not a finding.
 - Letting one lens dominate — *"it's mostly a security review"*; the other six still get their pass.
@@ -894,7 +894,7 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.9.sample.md
 5. Append a `## Adversarial pass` section at the bottom of `reviews/<pr-or-task-id>/review.md` containing both findings, both resolutions, the model used, and any verdict update. The full review now contains: seven lens sections + adversarial section + verdict. One file, one URL the PR provenance block will link.
 6. *(Optional, longitudinal-risk mechanic.)* Maintain a risk register at `reviews/<pr-or-task-id>/risk-register.md` as a table (`cause / trigger / blast_radius / mitigation / resolution / owner / revisit_date`) appended each time the adversarial pass runs, so the team's adversarial findings accrue history.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Accepting the first pre-mortem finding as the strongest — usually the obvious one the code already mitigates; push past.
 - Edge-case-hunter without the exclusion clause — the agent re-lists what tests already cover; the exclusion makes the move adversarial.
 - Letting findings sit unresolved — every finding gets *fix / accept / defer*; *"interesting"* is not a resolution.
@@ -1007,7 +1007,7 @@ The L3 provenance block answers seven canonical questions:
 6. Self-check. No `N/A` on real fields. Every linked artefact reachable. Redactions applied. Read-as-a-stranger passed.
 7. *(Optional, machine-parseable mechanic.)* Author the provenance block as YAML frontmatter at the very top of the PR body (one parseable block with all seven fields) and mirror the prose version below it, so a PR-template CI gate can validate every field is present without scraping prose.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Provenance field filled with *"N/A"* for known-limitations — every non-trivial PR has ≥ 1 area unresolved; force one honest limitation.
 - A *human decisions* line that says *"approved AI suggestions"* — that's not a decision, it's invisible approval; name one decision the human actually made and the agent did not.
 - Linking artefacts not in the repo — *"in my notes"* isn't a link; paste the section into the PR body or commit a redacted copy.
@@ -1082,7 +1082,7 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.4.sample.md
 7. Self-check. Re-read the rejected option's case. Could you argue for it convincingly using only the words on the page? If not, expand the rejected side's case.
 8. *(Optional, side-by-side mechanic.)* Render the debate body as a two-column Markdown table (`Option A claims / objections · Option B claims / objections`) with each row marked `[evidence-backed]`, `[assumption]`, or `[unknown]` so the asymmetry between sides is visible at a glance.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Both agents agreeing after one round — push for actual disagreement; if both agree easily, the fork wasn't real. Find the trade-off they're both papering over.
 - Letting one perspective dominate — if Option A's advocate produces three paragraphs and Option B's gets one, reset and re-prompt the weaker side with a stronger framing.
 - Picking a fork where you already know the answer — *"Should we keep Postgres or switch to Mongo?"* (you prefer Postgres) — the debate will rationalise. Pick a fork where you genuinely don't know.
@@ -1207,7 +1207,7 @@ Sensitivity: internal / confidential / redacted
 8. Self-check. Are gaps honestly named? Sensitive content properly redacted? Confirm the packet can stand alone as the artefact you'd attach to a PR, postmortem, or handover.
 9. *(Optional, hybrid-frontmatter mechanic.)* Author the packet header (sensitivity, model, client, date/time, mode) as YAML frontmatter at the top of the file, and the rest as Markdown body, so incident tooling can index packets by client/model/mode without parsing the body.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 - Reconstructing the action log from memory an hour later — already wrong; capture during the session or pick a run where the log is still accessible.
 - Pasting walls of transcript without structure — a 200-line raw transcript is not a packet; the action log is *curated*, one numbered line per discrete move.
 - Skipping the metadata — client and model are the highest-value metadata; if your client doesn't expose the model name, write the limitation.

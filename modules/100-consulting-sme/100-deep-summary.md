@@ -9,17 +9,18 @@ last_reviewed: 2026-06-16
 
 ## What this Deep track is about
 
-Deep Theory turns the Wide concepts into an actionable playbook for the specialist — consultants, SMEs (vertical and horizontal), principal consultants, and solution architects in discovery roles. You stop writing slides that decay the moment they are presented and start building **discovery-as-asset**: codified, version-controlled knowledge that compounds across engagements. The stakes are concrete — the bottom of the consulting pyramid (rote research, template-filling, deck production) is exactly what LLMs do well, so the value that survives is judgment, calibration, context curation, and artefacts that make the next engagement start higher. The structural spine is the **EPAM Agentic Transformation Framework (ATX)**, taught at three depths: Intermediate is the mandatory execution chain you run every engagement; Advanced turns one-off outputs into compounding assets and adds the build side; Expert makes a single brief and a whole programme defensible to an auditor or a CIO.
+Deep Theory turns the Wide concepts into an actionable playbook for the specialist — consultants, SMEs (vertical and horizontal), principal consultants, and solution architects in discovery roles. You stop writing slides that decay the moment they are presented and start building **discovery-as-asset**: codified, version-controlled knowledge that compounds across engagements. The stakes are concrete — the bottom of the consulting pyramid (rote research, template-filling, deck production) is exactly what LLMs do well, so the value that survives is judgment, calibration, context curation, and artefacts that make the next engagement start higher. The structural spine is the **EPAM Agentic Transformation Framework (ATX)**, taught at three depths: Intermediate is the mandatory execution chain you scale by engagement type, duration, access, team structure, and SME capacity; Advanced turns one-off outputs into compounding assets and adds the build side; Expert makes a single brief and a whole programme defensible to an auditor or a CIO, including when discovery should keep running after the first handoff.
 
 ## What you'll learn
 
-- Run the seven-link Intermediate execution chain: ATX vocabulary, context-grounded prompts, planned multi-source research, three-pass synthesis, current-state baseline, the 14-field opportunity brief, and the six-gate evaluation.
-- Apply the six risk gates to any AI-native opportunity — the four Wide gates plus Model Risk and Data/Ethical Risk — identify the dominant residual risk, and design the cheapest test.
-- Author a reusable industry context pack (vertical or horizontal) with a named owner, refresh cadence, and retirement criteria.
-- Build the Discovery → Decision Memory → Actions → Backlog pipeline so each opportunity has named actions and traceable backlog entries.
+- Run the seven-link Intermediate execution chain: ATX vocabulary, context-grounded prompts, planned multi-source research, three-pass synthesis, current-state baseline, the 14-field opportunity brief, and a right-sized gate review.
+- Apply a tiered six-gate evaluation to any AI-native opportunity — the four Wide gates plus Model Risk and Data/Ethical Risk — identify the dominant residual risk, design the cheapest test, and record unvalidated gates.
+- Author a reusable industry context pack (vertical or horizontal) from a common starter template, with a named owner, refresh cadence, and retirement criteria.
+- Build the Discovery → Decision Memory → Actions → Backlog pipeline so each opportunity has named actions, traceable backlog entries, and a handoff shape that reflects whether the same team continues into implementation.
 - Write a Forward-Deployed prototype brief that tests the dominant residual risk on real data against a falsification criterion.
 - Classify tasks across the eight cognitive-load dimensions and assign one of the five delegation archetypes, applying ATX to a real bounded function.
 - Structure the Responsible-AI section around named frames (NIST AI RMF, EU AI Act risk tier, ISO/IEC 42001, IMDA, sectoral overlays) and grade sources by provenance.
+- Decide when Continuous Discovery is in scope, who owns it after discovery, and how cadence, billability, and context continuity are maintained.
 - Produce a CIO-ready ATX transformation pack (the Deep kata superpower) — current-state assessment, cognitive-load map, five-archetype redesign, six-factor viability, prototype brief, falsifiable metrics, a self-financing roadmap, and a TCO-and-value-capture business case.
 
 ## Key concepts & vocabulary
@@ -45,8 +46,9 @@ Deep Theory turns the Wide concepts into an actionable playbook for the speciali
 ## Core claims
 
 1. The output of L3 discovery is a reusable, version-controlled asset that compounds across engagements — not a slide deck that decays.
-2. There are six risk gates, not four — model risk and data/ethical risk are first-class gates, and a brief that does not examine all six is incomplete for L3.
+2. There are six risk gates, not four — model risk and data/ethical risk are first-class gates. A full L3 brief examines all six; a lightweight brief is acceptable only when it records the gate depth, omissions, and unvalidated assumptions.
 3. The hardest L3 skill is not automating discovery but deciding what must stay human — problem selection, ethics, go/no-go, stakeholder trust, and final framing of the value hypothesis.
 4. The prototype is the discovery artefact, not a slide about one — consulting owns the framing (which risk, what data, what falsification), Design and Engineering own the build.
 5. ATX is built to beat the industry failure numbers — ~95% of GenAI pilots show no measurable P&L impact, 88% never reach production — by starting from business rationale, grounding every decision in economics, and compounding a platform rather than stacking isolated pilots.
-6. Defensibility rests on provenance and self-financing economics: every load-bearing claim has a dated, owned source, and each transformation wave is sequenced so its ROI funds the next.
+6. Reuse starts with common structure: one starter template for opportunity briefs and context packs prevents local variants from becoming impossible to reconcile later.
+7. Defensibility rests on provenance and self-financing economics: every load-bearing claim has a dated, owned source, and each transformation wave is sequenced so its ROI funds the next.

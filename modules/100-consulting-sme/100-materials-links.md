@@ -7,6 +7,7 @@
 - Opportunity brief template (14 fields including value hypothesis, six risk gates, ROI hypothesis with eval-shaped measurement, source trail, Responsible-AI section).
 - Industry context pack template (vertical and horizontal variants).
 - Decision Memory format — ADR shape adapted for discovery decisions; copy-paste skeleton and worked example in [`decision-NNN-template.md`](curriculum repo: `./modules/100-consulting-sme/decision-NNN-template.md`).
+- ATX skill package — local package at `./modules/100-consulting-sme/atx-skill/`, developed by Antonio Di Marzo. Use `atx.zip` for Codex plugin import, `atx.skill` for Claude Code skill import, or `atx/skills/atx/SKILL.md` plus the relevant `atx/skills/atx/references/atx-*.md` file as attached context in another coding agent. The Deep kata series setup maps each kata to the right ATX mode and reference file.
 - Eval rubric for opportunity briefs.
 - NIST AI RMF *Govern / Map / Measure / Manage* cheat-sheet.
 - EU AI Act risk-tier quick reference.
@@ -24,6 +25,7 @@
 | Wardley & strategic mapping | OnlineWardleyMaps; Miro; Lucidchart; ArcKit | Strategy-lens framing; build-vs-buy and commodity-vs-novel mapping |
 | Context-pack & decision-memory storage | Atlan; Guru; Document360; Confluence | Discovery-as-asset storage with refresh discipline and provenance |
 | Eval platforms | Confident AI; Braintrust; LangSmith; Galileo | Scoring opportunity briefs against the rubric; monitoring discovery-agent outputs |
+| ATX reference assistant | Local ATX skill package (`./modules/100-consulting-sme/atx-skill/`) | Deep Katas K 1.D.1–K 1.D.8: reference assistant and reviewer for assessment, use-case scoring, agent mapping, and economics |
 | Continuous-discovery orchestration | n8n; Make; LangGraph | Scheduled refresh of context packs, production-signal triggers |
 | Role-agent build (for the Final Kata role-agent) | Claude Skills; OpenAI Agents SDK; Anthropic Computer Use; Cursor / Claude Code subagents | Building the Consulting/SME role-agent the Final Kata specs out; Deep Kata K 1.D.5 optional vibe-code prototype |
 | Spreadsheet / ROI modelling | Google Sheets; Excel | Wide Kata K 1.W.7 ROI sketch; Deep Kata K 1.D.8 business case |

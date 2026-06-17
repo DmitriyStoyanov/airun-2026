@@ -4,7 +4,7 @@ series_id: 4.W
 module_id: 400
 title: Wide kata series — take an ambiguous problem to a defensible, stress-tested architecture
 created: 2026-05-30
-last_reviewed: 2026-06-15
+last_reviewed: 2026-06-17
 status: review
 persona: non-role-learner
 reference_case: A
@@ -65,7 +65,7 @@ The Meridian brief. Read it once end-to-end before opening the AI. Note the stak
 3. Prompt: "What are five architecturally significant assumptions in this brief that the text never states? For each: quote the sentence that hints at it, name the assumption, name what breaks if the assumption is wrong." Push back if the AI hands you generic risks ("scope creep"); force assumptions specific to Meridian.
 4. Copy the AI output into `00-discovery-context.md`. Edit: tighten layer-mixing (the AI often puts PSD2 under business — move it to regulatory), and delete any layer item that paraphrases another.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 
 - AI lumps every regulation into one line ("complies with regulations"). Force it to list each one — GDPR, CCPA, PCI-DSS, PSD2 SCA, local payment-methods — with the concrete implication (PSD2 SCA = strong customer auth flow on the EU checkout path, with latency cost).
 - AI invents engineering items not in the brief ("microservices on Kubernetes"). The brief says AWS EKS — keep it; do not extrapolate to a service mesh or to specific languages.
@@ -121,7 +121,7 @@ dependency_fallback: artefacts/400-wide/_fallbacks/4.W.1.sample.md
 3. For each surviving option, add the one Meridian constraint that pressures it hardest (PSD2 SCA latency, SAP batch-update reality, junior team operability, strangler-fig coexistence).
 4. Save `00-options.md`. Do **not** choose yet — that is the next kata's job. Leave all three on the table.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 
 - AI offers three microservice variants and calls them "alternatives." Force genuinely different paradigms; name the dimension they must diverge on.
 - Every option optimises for the same thing (usually "scalability"). Make each optimise for a *different* property — one for latency, one for team operability, one for cost.
@@ -178,7 +178,7 @@ Two rendered Mermaid C4 diagrams: `01-context.mmd` (L1) and `02-containers.mmd` 
 5. Add inbound webhook `Rel()` from Stripe and any regional CRM that pushes back.
 6. Save both `.mmd` files in `meridian-arch-pack/`.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 
 - AI generates a single `System(meridian, "Meridian")` at L1 and then dumps Apollo + Identity + Cart inside the same node. That is L1/L2 contamination — at L1, Meridian is one opaque box.
 - AI labels Rels with `"uses"` everywhere. Force a verb: `"places order via"`, `"authorises payment via"`, `"reads stock from"`. `"Uses"` is acceptable only when the relationship is truly symmetric — almost never.
@@ -236,7 +236,7 @@ dependency_fallback: artefacts/400-wide/_fallbacks/4.W.3.sample.md
 5. Specify a contract *skeleton* for the single most critical integration in this flow — the POS Client → Apollo Gateway cart-lookup call. Prompt: "Write a contract skeleton for this call: API style (REST/GraphQL/gRPC), auth method, request/response payload shape, and the error-code-to-user-state mapping for the inventory-cache-miss case." Save as `03-integrations.md`. Force a named resource, verb, auth header, and the one explicit error-state mapping — reject "returns an error." (One failure case is enough to fix the shape here; add the rest when you specialise.)
 6. Sum the latency on the happy path. Compare against your PSD2 SCA latency budget (or use 1500ms as a working target for in-store cart hydration). Note the worst stage — almost always the SAP inline fallback. Write one sentence at the bottom of `03-flow-instore-cart.mmd`: "Bottleneck: SAP ECC inline lookup at ~400ms p95 dominates when the inventory cache misses. Primary mitigation lever: cache warm-up on Kafka stock events; secondary: degrade to 'stock unknown — confirm with floor staff' on cache miss."
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 
 - AI puts SAP ECC on the synchronous hot path for every line item. That is the antipattern Meridian is trying to escape. Force the cache-first pattern, with SAP only as inline fallback for cache misses.
 - Sequence diagram with only the happy path — add at least one `alt` block (cache miss is the realistic one).
@@ -324,7 +324,7 @@ We will [specific, actionable statement].
 4. For each ADR, rewrite the Agent-Readable Summary until it contains a constraint, not a label. "We use Kafka" is a label. "All cross-service ordering/inventory events transit Kafka with the Outbox pattern; do not introduce direct synchronous calls between Order, Cart, and Inventory services" is a constraint.
 5. Verify the rejected alternatives are Meridian-specific (e.g., "unified Shopify Plus — rejected because Shopify's checkout cannot be customised enough to meet Italian Postepay and Japanese PayPay flows"), not generic ("more expensive"), and that ADR-001 traces back to the scoring in step 1.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 
 - Trade-off scores that all cluster, so the "winner" is arbitrary. Force at least one constraint where the options genuinely diverge (PSD2 SCA latency usually splits synchronous from event-driven).
 - AI's Agent-Readable Summary is only the heading rephrased. Reject. Force a constraint with a "do not" clause.
@@ -393,7 +393,7 @@ dependency_fallback: artefacts/400-wide/_fallbacks/4.W.5.sample.md
 
 5. If the AI recommended any pattern you don't see on your L2 today, flag it: "Pattern recommended but not yet placed — open question for review."
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 
 - AI recommends a service mesh (Istio/Linkerd) "for resilience." Service mesh is a deployment-level concern, not a design pattern, and adds operational cost the junior MRG team will struggle to absorb. Reject for Phase 1; revisit in Phase 3.
 - AI recommends CQRS for the inventory view "to scale reads." But the read side is already a Redis cache hydrated from Kafka — that *is* read/write segregation by another name. Recognise pattern overlap.
@@ -462,7 +462,7 @@ dependency_fallback: artefacts/400-wide/_fallbacks/4.W.3.sample.md
 4. For each row, name an anti-pattern that would silently violate it. Example for NFR #3: "anti-pattern: hydrating the inventory cache lazily on first request — guarantees phantom stock during peak."
 5. Export the table to `06-nfrs.yaml` — one list item per NFR with `id`, `family`, `containers`, `target`, `test_approach`, and `justification` keys. Prompt: "Convert this NFR table to YAML, one list item per row, with keys id, family, containers, target, test_approach, justification." This is the machine-readable form a CI fitness function reads to fail a build when a budget is breached (Deep Theory §4.7.4 — NFR Encoding and Fitness Functions).
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 
 - AI proposes `99.999%` for availability without checking the budget. Five-nines is for emergency services. Meridian's brief implies 99.95% is the realistic target — about 22 minutes of downtime per month (~66 minutes per quarter); commit to a number you can actually defend.
 - Quality NFR omitted because "the team will know quality when they see it." Force a number — even a rough one. 2% phantom-stock target. 95% inventory cache freshness. < 0.5% checkout abandonment due to platform errors.
@@ -519,7 +519,7 @@ dependency_fallback: artefacts/400-wide/_fallbacks/4.W.7.sample.md
 3. Triage the nine findings. For each, decide: patch now (name the diagram, ADR, or NFR it changes) or accept the risk (name the owner — Tomás for architecture risk, David Park for store-ops impact, Asha Sundaram for compliance).
 4. Apply the patches you chose. Re-render any diagram you changed; add an ADR if a finding forces a new decision. Record the accepted risks with their owners.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 
 - Same-session review. The AI praises the design it helped build. A fresh session is non-negotiable for this kata.
 - Generic findings ("the database might be a bottleneck"). Force Meridian specifics — "the SAP inline fallback on the POS hot path turns a 2-hour SAP outage into store-wide cart-lookup failure" beats "external dependency risk."

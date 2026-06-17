@@ -3,7 +3,7 @@ type: role-module
 module_id: 100
 title: Consulting & SME
 created: 2026-05-25
-last_reviewed: 2026-06-16
+last_reviewed: 2026-06-17
 status: review
 role_focus: [consultant, sme-vertical, sme-horizontal, principal-consultant, solution-architect-discovery]
 audience_wide: all
@@ -129,7 +129,7 @@ At L3 the work is restructured around agents and reusable assets. The role doesn
 
 - **SME-as-platform.** The vertical or horizontal SME stops being *"the person who knows"* and starts being *"the source of an artefact, context every downstream agent consumes."* Their domain knowledge is codified into a queryable, version-controlled industry context pack and dataset.
 - **Discovery agents in the loop.** Continuous-discovery agents monitor production signal (usage patterns and statistics, data and metrics, agent traces, NPS) between engagements and surface candidate opportunities for human review — the consultant validates and frames, the agent does the watch.
-- **Agentic Capabilities for Business.** The Agentic Transformation Framework by EPAM (ATX) — which you'll learn in this role's Deep katas, and which applies to *client* functions — also applies to the discovery function itself. Tasks classify as agent-led (multi-source aggregation, deduplication, draft synthesis), agent-assisted (canvas drafting, ROI sketching, narrative drafting), or human-only (problem selection, ethical go/no-go, stakeholder commitments).
+- **Agentic Capabilities for Business.** The Agentic Transformation Framework by EPAM (ATX) — which you'll learn in this role's Deep katas, and which applies to *client* functions — also applies to the discovery function itself. Discovery tasks classify across the five delegation archetypes: from agent-led work such as multi-source aggregation and deduplication, through human-led agent support for canvas and ROI drafting, to human-only decisions such as problem selection, ethical go/no-go, and stakeholder commitments.
 - **New artefacts the role produces:**
   - A native-format role-agent (a Claude Skill or sub-agent) — the L3 cut on *"the SME's approach, written down and runnable."* When the SME is unavailable, the agent runs the discovery loop in their style.
   - A version-controlled context pack with named owner, refresh cadence, and retirement criteria.

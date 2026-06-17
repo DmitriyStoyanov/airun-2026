@@ -4,7 +4,7 @@ series_id: 4.D
 module_id: 400
 title: Deep kata series — build the architecture-automation agents and design the AI-native architecture layer
 created: 2026-05-30
-last_reviewed: 2026-06-15
+last_reviewed: 2026-06-17
 status: review
 persona: role-specialist
 reference_case: A
@@ -76,7 +76,7 @@ dependency_fallback: artefacts/400-wide/_fallbacks/4.W.7.sample.md
 5. Write the **Constraints** (what the agent must not do) and **Observability** sections. Constraints: do not generate ADR revisions itself (that is a separate agent); do not approve the change; do not silently omit NFRs whose impact is unclear (force `unknown — needs benchmark`). Observability: log the utility tree, log every ADR lookup, log the NFR matrix as structured JSON for the eval pipeline.
 6. Run the agent manually against the LLM-personalization change. Follow your own instructions step by step, using only the tools you specified. Write the output into `sample-run.md`. Time yourself — if the manual run takes more than 10 minutes, your instruction is too vague (good agents finish in 2–3 minutes when run by an LLM).
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 
 - Agent contract that says "the agent should analyse the change." That is not a contract; that is a wish. Force phase-by-phase instructions with named tool calls.
 - Output schema that says "produce a report." Force named sections with structure (markdown headings or JSON schema). Reports without schemas drift across runs.
@@ -135,7 +135,7 @@ dependency_fallback: artefacts/400-wide/_fallbacks/4.W.5.sample.md
 5. Write **Constraints** and **Observability**. Constraints: agent never auto-approves; agent never modifies the diff; agent never invents an ADR ID. Observability: log every rule that was evaluated (yes — even the ones that didn't fire — because absence of a fire is signal); log the diff parse output; emit Prometheus-style counters for `governance_violations_total{adr_id, severity}` so trends are visible.
 6. Run the agent manually against the test PR. Expected verdict: `blocking-violation` citing ADR-002. The agent's suggested fix should be "publish a `stock-requested` event to Kafka and consume from Cart Service" — *not* "rewrite Inventory Service."
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 
 - Agent that auto-approves "minor" violations. There is no such thing as a minor ADR violation; either it is the rule or it is not. The agent's job is to flag, not to grant exceptions.
 - Rule matching that depends on file-name conventions ("if the file is in `payment/`, run PCI rules"). Force the rules to match the *semantic* of the change (call into Identity Service, modify checkout flow) — file paths drift.
@@ -192,7 +192,7 @@ dependency_fallback: artefacts/400-wide/_fallbacks/4.W.7.sample.md
 5. Write **Constraints** and **Observability**. Constraints: never invent rules not in the source pack; never widen the squad's scope beyond what the brief lists; flag missing context (if a squad owns Checkout but the pack has no checkout-specific NFR, emit a `coverage-gap`). Observability: log which pack items were filtered in vs out, and why; emit `handoff_coverage_total{squad, item_type}`.
 6. Run manually for this Identity squad brief: **Squad: Identity. Owned containers: Identity Service, Auth0 (managed config), session-cache layer. In-flight: Phase 1 unified-identity migration from 6 regional CRMs. Recipient seniority: mixed (2 seniors, 4 juniors).** Expected output: a `CLAUDE.md` mentioning Auth0 as the IdP, ADR-003 (Auth0 vs in-house) in escalation gates, GDPR consent NFR scoped in, no cost NFR (the squad doesn't own that container).
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 
 - Agent dumps the entire pack into every squad's bundle. The point is *scoping* — if the bundle is the same for every squad, it is no better than handing them the wiki link.
 - Rule files generated with no `escalation gates` section. The AI tools the squad uses will then merrily edit anything; the team only discovers the architect-review requirement at PR time.
@@ -249,7 +249,7 @@ dependency_fallback: artefacts/400-wide/_fallbacks/4.W.3.sample.md
 5. Write **Constraints** and **Observability**. Constraints: never write a sentence without a source; never paraphrase an ADR's Decision (reproduce verbatim) — paraphrase loses constraint specificity; never include §4, §6, §10–12 in the auto-generated section list. Observability: emit `docs_citations_total{section}` so coverage is measurable; log any *uncited* claim as a hard failure.
 6. Run manually for the Meridian arch pack. Generate the five sections. Verify: every paragraph in §3 cites L1, every container paragraph in §5 cites its row in `02-containers.mmd`, every ADR summary in §9 quotes the ARS verbatim.
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 
 - Agent paraphrases ADR Decision statements. The Decision is a constraint — paraphrasing softens it. Reproduce verbatim, even if it reads stilted.
 - Agent invents a crosscutting concept that is not in the pack ("Observability is a crosscutting concern"). Reject — if observability is not in `05-patterns.md`, do not introduce it here.
@@ -307,7 +307,7 @@ dependency_fallback: artefacts/400-deep/_fallbacks/4.D.1.sample.md
 6. **`06-observability.md`** — what you watch in production and what pages a human. Name the four signal families and their source in this design: **metrics** (per-stage latency from `02-request-flow.mmd`, cost/request from `04-cost.md`, daily eval score from the 5% Eval Plane, output-guardrail block rate, fallback-tier hit rate); **traces** (one span per Pipe-and-Filter stage — input guard, retrieve, memory load, prompt assembly, Haiku call, output guard — so a slow request shows which stage spent the time); **logs** (every fallback activation with its trip reason, every guardrail block with the pattern matched, every PII-scrub action — these feed the replay store for post-incident analysis); **alerts** (p95 added latency > 800ms budget → page; daily spend > 110% forecast → page + activate routing-to-cheaper; eval score < 0.80 → model-review queue; fallback tier-2 rate > 5% → investigate Anthropic API health). Wire each signal to a consumer: the eval-score metric feeds the quality fitness function; the latency and block-rate metrics feed the circuit-breaker trip conditions (the content-validation trip from §4.7.9); the spend metric feeds the budget controller. No new dashboard tooling — these ride the platform's existing metrics/trace/log stack.
 7. Cross-reference pass. Each file links to the others where they intersect: `03-fallback.md` references `02-request-flow.mmd` latency budget for the tier-1 SLA; `04-cost.md` references `03-fallback.md` (rate-limit fallback also reduces cost in spikes); `05-security.md` references `01-component-map.mmd` (guardrail placements); `06-observability.md` references `02-request-flow.mmd` (per-stage traces), `03-fallback.md` (tier-hit-rate alerts), and `04-cost.md` (spend alert feeding the budget controller).
 
-**Tips: failure modes I've actually seen.**
+**Tips:**
 
 - Component map collapses retrieval + prompt assembly + LLM into one "AI" node. That hides the SPOF and the optimisation levers. Force the 7 components even when some are trivially small.
 - Request flow runs guardrails sequentially. Parallelise input-guardrail with retrieval + memory load — they don't depend on each other. Sequential adds 100–200ms unnecessarily.

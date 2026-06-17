@@ -1,0 +1,32 @@
+{
+  "name": "atx",
+  "version": "1.0.0",
+  "description": "EPAM Agentic Transformation Framework (ATX) — structured methodology for converting real cognitive work into safe, reliable, cost-effective digital labour. Covers ATX concepts, business assessment, use case scoring, agent mapping, and economics/ROI modelling.",
+  "author": {
+    "name": "Antonio Di Marzo"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "atx",
+    "agentic-transformation",
+    "digital-labour",
+    "agent-mapping",
+    "epam",
+    "ai-strategy"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "EPAM ATX",
+    "shortDescription": "EPAM Agentic Transformation Framework practitioner",
+    "longDescription": "Applies EPAM's Agentic Transformation Framework to real business problems — from cognitive load mapping and delegation suitability through agent design, platform strategy, token economics, and governed AI operations.",
+    "developerName": "Antonio Di Marzo",
+    "category": "AI Strategy",
+    "capabilities": [
+      "Read"
+    ],
+    "defaultPrompt": [
+      "Help me apply the Agentic Transformation Framework to assess, design, or build the business case for AI agents."
+    ],
+    "brandColor": "#0072CE"
+  }
+}
