@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="system-ui,sans-serif" font-size="12">
+  <defs>
+    <marker id="dsom-arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#4a78b0"/>
+    </marker>
+  </defs>
+  <rect width="720" height="300" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="360" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The four-block PROD/BA operating model — the spine of the role</text>
+
+  <!-- L3 hinge banner -->
+  <rect x="195" y="50" width="329" height="24" rx="4" fill="#d4edd8" stroke="#4a9e58"/>
+  <text x="359" y="66" text-anchor="middle" font-size="11" font-weight="600" fill="#1e6b2a">Write the eval before the feature — the L3 hinge</text>
+  <path d="M270,74 L270,88" stroke="#4a9e58" stroke-width="1.5" marker-end="url(#dsom-arrow)"/>
+
+  <!-- Block 1 -->
+  <rect x="16" y="92" width="150" height="90" rx="6" fill="#e7f0fb" stroke="#c2d6ee"/>
+  <text x="91" y="118" text-anchor="middle" font-size="11" font-weight="600" fill="#2b4d73">Context</text>
+  <text x="91" y="132" text-anchor="middle" font-size="11" font-weight="600" fill="#2b4d73">Engineering</text>
+  <text x="91" y="152" text-anchor="middle" font-size="9" fill="#6b86a3">curate the inputs</text>
+  <text x="91" y="167" text-anchor="middle" font-size="9" fill="#6b86a3">context pack · constraints</text>
+
+  <!-- Block 2 -->
+  <rect x="195" y="92" width="150" height="90" rx="6" fill="#e7f0fb" stroke="#c2d6ee"/>
+  <text x="270" y="118" text-anchor="middle" font-size="11" font-weight="600" fill="#2b4d73">Spec</text>
+  <text x="270" y="132" text-anchor="middle" font-size="11" font-weight="600" fill="#2b4d73">Co-Creation</text>
+  <text x="270" y="152" text-anchor="middle" font-size="9" fill="#6b86a3">AI challenges, not ghost-writes</text>
+  <text x="270" y="167" text-anchor="middle" font-size="9" fill="#6b86a3">spec · ACs · eval criteria</text>
+
+  <!-- Block 3 -->
+  <rect x="374" y="92" width="150" height="90" rx="6" fill="#e7f0fb" stroke="#c2d6ee"/>
+  <text x="449" y="118" text-anchor="middle" font-size="11" font-weight="600" fill="#2b4d73">Agentic</text>
+  <text x="449" y="132" text-anchor="middle" font-size="11" font-weight="600" fill="#2b4d73">Prototyping</text>
+  <text x="449" y="152" text-anchor="middle" font-size="9" fill="#6b86a3">throwaway prototypes</text>
+  <text x="449" y="167" text-anchor="middle" font-size="9" fill="#6b86a3">prototype · validation brief</text>
+
+  <!-- Block 4 -->
+  <rect x="553" y="92" width="150" height="90" rx="6" fill="#e7f0fb" stroke="#c2d6ee"/>
+  <text x="628" y="118" text-anchor="middle" font-size="11" font-weight="600" fill="#2b4d73">Outcome</text>
+  <text x="628" y="132" text-anchor="middle" font-size="11" font-weight="600" fill="#2b4d73">Auditing</text>
+  <text x="628" y="152" text-anchor="middle" font-size="9" fill="#6b86a3">close the loop to spec</text>
+  <text x="628" y="167" text-anchor="middle" font-size="9" fill="#6b86a3">Decision Memory · traceability</text>
+
+  <!-- Arrows between blocks -->
+  <path d="M168,137 L191,137" stroke="#4a78b0" stroke-width="1.5" marker-end="url(#dsom-arrow)"/>
+  <path d="M347,137 L370,137" stroke="#4a78b0" stroke-width="1.5" marker-end="url(#dsom-arrow)"/>
+  <path d="M526,137 L549,137" stroke="#4a78b0" stroke-width="1.5" marker-end="url(#dsom-arrow)"/>
+
+  <!-- Loop back -->
+  <path d="M628,182 C628,238 91,238 91,184" fill="none" stroke="#4a78b0" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#dsom-arrow)"/>
+  <text x="360" y="231" text-anchor="middle" font-size="10" fill="#6b86a3">production signal reopens the spec</text>
+
+  <!-- Human-owned footer -->
+  <text x="360" y="262" text-anchor="middle" font-size="11" fill="#888">AI drafts and challenges; the human owns scope, prioritisation, ethics, and what a metric movement means.</text>
+</svg>

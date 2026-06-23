@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 354" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="820" height="354" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="410" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">SPEC cargo-cult test - looks complete vs builds correctly</text>
+  <text x="410" y="42" text-anchor="middle" font-size="10" fill="#777">Audit the trust surface hardest: it is where vague prose most often becomes wrong code.</text>
+
+  <!-- Headers -->
+  <rect x="20" y="62" width="150" height="34" fill="#f0f0f0" stroke="#ccc" rx="4"/>
+  <text x="95" y="83" text-anchor="middle" font-size="11" font-weight="600" fill="#555">Check</text>
+  <rect x="180" y="62" width="290" height="34" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="325" y="83" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">Cargo-cult SPEC</text>
+  <rect x="480" y="62" width="320" height="34" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="640" y="83" text-anchor="middle" font-size="11" font-weight="600" fill="#1e6b2a">Working SPEC</text>
+
+  <!-- Rows -->
+  <rect x="20" y="106" width="150" height="38" fill="#fff" stroke="#ddd" rx="4"/>
+  <text x="95" y="129" text-anchor="middle" font-size="10" font-weight="600" fill="#333">State model</text>
+  <rect x="180" y="106" width="290" height="38" fill="#fff8f0" stroke="#c9956a" rx="4"/>
+  <text x="325" y="129" text-anchor="middle" font-size="10" fill="#333">"shows the AI summary"</text>
+  <rect x="480" y="106" width="320" height="38" fill="#eef8f0" stroke="#4a9e58" rx="4"/>
+  <text x="640" y="122" text-anchor="middle" font-size="10" fill="#333">empty, loading, streaming, success,</text>
+  <text x="640" y="136" text-anchor="middle" font-size="10" fill="#333">low-confidence, refusal, error</text>
+
+  <rect x="20" y="152" width="150" height="38" fill="#fff" stroke="#ddd" rx="4"/>
+  <text x="95" y="175" text-anchor="middle" font-size="10" font-weight="600" fill="#333">Edge states</text>
+  <rect x="180" y="152" width="290" height="38" fill="#fff8f0" stroke="#c9956a" rx="4"/>
+  <text x="325" y="175" text-anchor="middle" font-size="10" fill="#333">happy path only</text>
+  <rect x="480" y="152" width="320" height="38" fill="#eef8f0" stroke="#4a9e58" rx="4"/>
+  <text x="640" y="168" text-anchor="middle" font-size="10" fill="#333">timeout, empty data, model refusal,</text>
+  <text x="640" y="182" text-anchor="middle" font-size="10" fill="#333">partial response with fallback UI</text>
+
+  <rect x="20" y="198" width="150" height="38" fill="#fff" stroke="#ddd" rx="4"/>
+  <text x="95" y="221" text-anchor="middle" font-size="10" font-weight="600" fill="#333">Latency / cost</text>
+  <rect x="180" y="198" width="290" height="38" fill="#fff8f0" stroke="#c9956a" rx="4"/>
+  <text x="325" y="221" text-anchor="middle" font-size="10" fill="#333">absent</text>
+  <rect x="480" y="198" width="320" height="38" fill="#eef8f0" stroke="#4a9e58" rx="4"/>
+  <text x="640" y="214" text-anchor="middle" font-size="10" fill="#333">latency ceiling, skeleton, timeout,</text>
+  <text x="640" y="228" text-anchor="middle" font-size="10" fill="#333">worst-case cost-per-call ceiling</text>
+
+  <rect x="20" y="244" width="150" height="38" fill="#fff" stroke="#ddd" rx="4"/>
+  <text x="95" y="267" text-anchor="middle" font-size="10" font-weight="600" fill="#333">Fallback</text>
+  <rect x="180" y="244" width="290" height="38" fill="#fff8f0" stroke="#c9956a" rx="4"/>
+  <text x="325" y="267" text-anchor="middle" font-size="10" fill="#333">"handle errors gracefully"</text>
+  <rect x="480" y="244" width="320" height="38" fill="#eef8f0" stroke="#4a9e58" rx="4"/>
+  <text x="640" y="260" text-anchor="middle" font-size="10" fill="#333">exact message, component, retry,</text>
+  <text x="640" y="274" text-anchor="middle" font-size="10" fill="#333">and escalation path</text>
+
+  <rect x="20" y="290" width="150" height="38" fill="#fff" stroke="#ddd" rx="4"/>
+  <text x="95" y="313" text-anchor="middle" font-size="10" font-weight="600" fill="#333">Binding</text>
+  <rect x="180" y="290" width="290" height="38" fill="#fff8f0" stroke="#c9956a" rx="4"/>
+  <text x="325" y="313" text-anchor="middle" font-size="10" fill="#333">"primary button"</text>
+  <rect x="480" y="290" width="320" height="38" fill="#eef8f0" stroke="#4a9e58" rx="4"/>
+  <text x="640" y="306" text-anchor="middle" font-size="10" fill="#333">real UUI component, variant,</text>
+  <text x="640" y="320" text-anchor="middle" font-size="10" fill="#333">and shipped token names</text>
+</svg>

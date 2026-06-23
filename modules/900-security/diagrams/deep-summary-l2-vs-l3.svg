@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="300" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="360" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Security as a document per feature vs. security as a system you engineer</text>
+
+  <!-- Column headers -->
+  <rect x="16" y="42" width="178" height="28" rx="4" fill="#f0f0f0" stroke="#ccc"/>
+  <text x="105" y="61" text-anchor="middle" font-size="12" font-weight="600" fill="#555">Dimension</text>
+  <rect x="200" y="42" width="240" height="28" rx="4" fill="#f5e6d3" stroke="#c9956a"/>
+  <text x="320" y="61" text-anchor="middle" font-size="13" font-weight="600" fill="#7a4a1e">L2 — a document per feature</text>
+  <rect x="446" y="42" width="258" height="28" rx="4" fill="#d4edd8" stroke="#4a9e58"/>
+  <text x="575" y="61" text-anchor="middle" font-size="13" font-weight="600" fill="#1e6b2a">L3 — a system you engineer</text>
+
+  <!-- Row 1 -->
+  <text x="24" y="93" font-size="10" font-weight="600" fill="#555">Threat model</text>
+  <text x="208" y="93" font-size="10" fill="#333">Drafted with AI, written and read by hand</text>
+  <text x="454" y="93" font-size="10" fill="#333">Regenerated from architecture, reviewed as a PR diff</text>
+  <line x1="16" y1="107" x2="704" y2="107" stroke="#eee" stroke-width="1"/>
+
+  <!-- Row 2 -->
+  <text x="24" y="130" font-size="10" font-weight="600" fill="#555">Controls</text>
+  <text x="208" y="130" font-size="10" fill="#333">Described in prose in a design doc</text>
+  <text x="454" y="130" font-size="10" fill="#333">Policy-as-code + guardrails versioned with the app</text>
+  <line x1="16" y1="144" x2="704" y2="144" stroke="#eee" stroke-width="1"/>
+
+  <!-- Row 3 -->
+  <text x="24" y="167" font-size="10" font-weight="600" fill="#555">Security evals</text>
+  <text x="208" y="167" font-size="10" fill="#333">Run by hand before a release</text>
+  <text x="454" y="167" font-size="10" fill="#333">Adversarial suite in CI, fails closed on every change</text>
+  <line x1="16" y1="181" x2="704" y2="181" stroke="#eee" stroke-width="1"/>
+
+  <!-- Row 4 -->
+  <text x="24" y="204" font-size="10" font-weight="600" fill="#555">Audit trail</text>
+  <text x="208" y="204" font-size="10" fill="#333">Evidence pack assembled by hand for the audit</text>
+  <text x="454" y="204" font-size="10" fill="#333">System register auto-populated, owner + tier per entry</text>
+  <line x1="16" y1="218" x2="704" y2="218" stroke="#eee" stroke-width="1"/>
+
+  <!-- Row 5 -->
+  <text x="24" y="241" font-size="10" font-weight="600" fill="#555">In production</text>
+  <text x="208" y="241" font-size="10" fill="#333">Nothing — the review ran before ship</text>
+  <text x="454" y="241" font-size="10" fill="#333">Scoped security agent triages within a fixed boundary</text>
+
+  <!-- Footer -->
+  <text x="360" y="278" text-anchor="middle" font-size="11" fill="#888">Same feature on both sides — at L3 the security artefact is regenerated, enforced, and monitored continuously, not written once.</text>
+</svg>

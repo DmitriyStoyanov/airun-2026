@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="800" height="300" fill="#fafafa" rx="8"/>
+  <text x="400" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Metric tree &amp; driver map — name the AI-addressable driver, not the top-line KPI</text>
+
+  <defs>
+    <marker id="metric--arrow" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#999"/></marker>
+  </defs>
+
+  <!-- KPI node -->
+  <rect x="300" y="44" width="200" height="48" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="400" y="66" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Top-line KPI</text>
+  <text x="400" y="83" text-anchor="middle" font-size="9" fill="#666">e.g. cost-to-serve</text>
+
+  <!-- connectors KPI -> drivers -->
+  <line x1="400" y1="92" x2="109" y2="150" stroke="#999" stroke-width="1.5" marker-end="url(#metric--arrow)"/>
+  <line x1="400" y1="92" x2="302" y2="150" stroke="#999" stroke-width="1.5" marker-end="url(#metric--arrow)"/>
+  <line x1="400" y1="92" x2="495" y2="150" stroke="#999" stroke-width="1.5" marker-end="url(#metric--arrow)"/>
+  <line x1="400" y1="92" x2="688" y2="150" stroke="#999" stroke-width="1.5" marker-end="url(#metric--arrow)"/>
+
+  <!-- drivers -->
+  <rect x="20" y="150" width="178" height="84" fill="#eef2f6" stroke="#9bb4c4" rx="4"/>
+  <text x="109" y="176" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3d5a6c">Ticket volume</text>
+  <text x="109" y="196" text-anchor="middle" font-size="8.5" fill="#666">demand-driven</text>
+  <text x="109" y="220" text-anchor="middle" font-size="8.5" fill="#888">structural — not AI-addressable</text>
+
+  <rect x="213" y="150" width="178" height="84" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="302" y="176" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e6b2a">Handle time</text>
+  <text x="302" y="196" text-anchor="middle" font-size="8.5" fill="#1e6b2a">draft assist · summarisation</text>
+  <text x="302" y="220" text-anchor="middle" font-size="8.5" font-weight="600" fill="#1e6b2a">▸ AI-addressable</text>
+
+  <rect x="406" y="150" width="178" height="84" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="495" y="176" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e6b2a">Rework rate</text>
+  <text x="495" y="196" text-anchor="middle" font-size="8.5" fill="#1e6b2a">AI check / QA gate</text>
+  <text x="495" y="220" text-anchor="middle" font-size="8.5" font-weight="600" fill="#1e6b2a">▸ AI-addressable</text>
+
+  <rect x="599" y="150" width="178" height="84" fill="#eef2f6" stroke="#9bb4c4" rx="4"/>
+  <text x="688" y="176" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3d5a6c">Escalation rate</text>
+  <text x="688" y="196" text-anchor="middle" font-size="8.5" fill="#666">policy-bound</text>
+  <text x="688" y="220" text-anchor="middle" font-size="8.5" fill="#888">structural — not AI-addressable</text>
+
+  <text x="400" y="272" text-anchor="middle" font-size="10" fill="#888">Top-line attribution is rarely causal — the L3 brief names the specific AI-addressable driver the capability moves</text>
+</svg>

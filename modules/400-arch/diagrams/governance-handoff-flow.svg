@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 392" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="920" height="392" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="gov-handoff--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+
+  <text x="460" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Governance becomes operational only in a rule file — the dead path vs the live handoff</text>
+
+  <!-- decision -->
+  <rect x="28" y="158" width="150" height="74" fill="#d8eaf6" stroke="#5b9ec9" rx="6"/>
+  <text x="103" y="190" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Architecture</text>
+  <text x="103" y="206" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">decision /</text>
+  <text x="103" y="222" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">standard</text>
+
+  <!-- dead path -->
+  <line x1="178" y1="178" x2="246" y2="120" stroke="#999" stroke-width="1.5" marker-end="url(#gov-handoff--arrow)"/>
+  <rect x="250" y="64" width="186" height="54" fill="#f0f0f0" stroke="#ccc" rx="6"/>
+  <text x="343" y="88" text-anchor="middle" font-size="10.5" font-weight="600" fill="#555">12-page PDF</text>
+  <text x="343" y="104" text-anchor="middle" font-size="10" fill="#666">in SharePoint</text>
+  <line x1="436" y1="91" x2="468" y2="91" stroke="#999" stroke-width="1.5" marker-end="url(#gov-handoff--arrow)"/>
+  <rect x="472" y="64" width="240" height="54" fill="#fde8e8" stroke="#c94a4a" rx="6"/>
+  <text x="592" y="88" text-anchor="middle" font-size="10.5" font-weight="600" fill="#8a1d1d">Read by nobody</text>
+  <text x="592" y="104" text-anchor="middle" font-size="10" fill="#8a1d1d">enforced by hope</text>
+
+  <!-- live path -->
+  <line x1="178" y1="212" x2="246" y2="206" stroke="#999" stroke-width="1.5" marker-end="url(#gov-handoff--arrow)"/>
+  <rect x="250" y="172" width="186" height="72" fill="#d4edd8" stroke="#4a9e58" rx="6"/>
+  <text x="343" y="200" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e6b2a">Governance handoff</text>
+  <text x="343" y="218" text-anchor="middle" font-size="10" fill="#555">1-paragraph markdown</text>
+  <text x="343" y="232" text-anchor="middle" font-size="10" fill="#555">in the repo</text>
+
+  <!-- fan-out to agent rule files -->
+  <text x="700" y="150" text-anchor="middle" font-size="10" fill="#888">each loaded on every invocation</text>
+
+  <rect x="560" y="158" width="300" height="30" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="572" y="178" font-size="10.5" fill="#1d5f8a">AI Engineer rule file &#160;&#160;<tspan fill="#1e6b2a" font-weight="600">required</tspan></text>
+  <rect x="560" y="194" width="300" height="30" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="572" y="214" font-size="10.5" fill="#1d5f8a">AI QA rule file &#160;&#160;<tspan fill="#1e6b2a" font-weight="600">required</tspan></text>
+  <rect x="560" y="230" width="300" height="30" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="572" y="250" font-size="10.5" fill="#1d5f8a">AI DevOps rule file &#160;&#160;<tspan fill="#1e6b2a" font-weight="600">required</tspan></text>
+
+  <line x1="560" y1="276" x2="860" y2="276" stroke="#ddd" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <rect x="560" y="284" width="300" height="30" fill="#f4f7fb" stroke="#9fc1da" stroke-dasharray="4,3" rx="4"/>
+  <text x="572" y="304" font-size="10.5" fill="#1d5f8a">AI BA rule file &#160;&#160;<tspan fill="#888">optional</tspan></text>
+  <rect x="560" y="320" width="300" height="30" fill="#f4f7fb" stroke="#9fc1da" stroke-dasharray="4,3" rx="4"/>
+  <text x="572" y="340" font-size="10.5" fill="#1d5f8a">AI Security rule file &#160;&#160;<tspan fill="#888">optional</tspan></text>
+
+  <!-- arrows handoff -> rule files -->
+  <line x1="436" y1="200" x2="556" y2="173" stroke="#999" stroke-width="1.5" marker-end="url(#gov-handoff--arrow)"/>
+  <line x1="436" y1="208" x2="556" y2="209" stroke="#999" stroke-width="1.5" marker-end="url(#gov-handoff--arrow)"/>
+  <line x1="436" y1="216" x2="556" y2="245" stroke="#999" stroke-width="1.5" marker-end="url(#gov-handoff--arrow)"/>
+  <line x1="436" y1="224" x2="556" y2="299" stroke="#bbb" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#gov-handoff--arrow)"/>
+  <line x1="436" y1="232" x2="556" y2="335" stroke="#bbb" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#gov-handoff--arrow)"/>
+
+  <!-- footer -->
+  <rect x="28" y="362" width="832" height="22" fill="#fff8e8" stroke="#e6c200" rx="4"/>
+  <text x="444" y="377" text-anchor="middle" font-size="10.5" fill="#7a5b00">The fix for a governance PDF no agent reads: one paragraph pasted into the agent's CLAUDE.md, read every time it generates code.</text>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 178" font-family="system-ui,sans-serif" font-size="12">
+  <defs>
+    <marker id="wide-summary-loop--arrow" viewBox="0 0 8 6" refX="8" refY="3"
+            markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+  <rect width="940" height="178" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="470" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The AI-assisted engineering loop — and what the Wide path asks at each step</text>
+
+  <!-- 1 Context -->
+  <rect x="16" y="50" width="118" height="56" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="75" y="74" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Context</text>
+  <text x="75" y="91" text-anchor="middle" font-size="9" fill="#555">loaded first</text>
+  <text x="75" y="126" text-anchor="middle" font-size="9" fill="#7a4a1e">loaded what?</text>
+
+  <!-- 2 Spec -->
+  <rect x="146" y="50" width="118" height="56" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="205" y="74" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Spec</text>
+  <text x="205" y="91" text-anchor="middle" font-size="9" fill="#555">the contract</text>
+  <text x="205" y="126" text-anchor="middle" font-size="9" fill="#7a4a1e">a real contract?</text>
+
+  <!-- 3 Implement -->
+  <rect x="276" y="50" width="118" height="56" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="335" y="74" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Implement</text>
+  <text x="335" y="91" text-anchor="middle" font-size="9" fill="#555">AI generates</text>
+  <text x="335" y="126" text-anchor="middle" font-size="9" fill="#7a4a1e">supervised?</text>
+
+  <!-- 4 Independent tests -->
+  <rect x="406" y="50" width="118" height="56" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="465" y="74" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Independent tests</text>
+  <text x="465" y="91" text-anchor="middle" font-size="9" fill="#555">separate session</text>
+  <text x="465" y="126" text-anchor="middle" font-size="9" fill="#7a4a1e">fresh session?</text>
+
+  <!-- 5 Four-lens review -->
+  <rect x="536" y="50" width="118" height="56" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="595" y="74" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Four-lens review</text>
+  <text x="595" y="91" text-anchor="middle" font-size="9" fill="#555">challenge the diff</text>
+  <text x="595" y="126" text-anchor="middle" font-size="9" fill="#7a4a1e">by whom?</text>
+
+  <!-- 6 CI required check -->
+  <rect x="666" y="50" width="118" height="56" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="725" y="74" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">CI required check</text>
+  <text x="725" y="91" text-anchor="middle" font-size="9" fill="#555">server-side gate</text>
+  <text x="725" y="126" text-anchor="middle" font-size="9" fill="#7a4a1e">server-side?</text>
+
+  <!-- 7 PR provenance -->
+  <rect x="796" y="50" width="118" height="56" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="855" y="74" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">PR provenance</text>
+  <text x="855" y="91" text-anchor="middle" font-size="9" fill="#555">the evidence pack</text>
+  <text x="855" y="126" text-anchor="middle" font-size="9" fill="#7a4a1e">reconstructable?</text>
+
+  <!-- Arrows -->
+  <line x1="134" y1="78" x2="146" y2="78" stroke="#999" stroke-width="1.5" marker-end="url(#wide-summary-loop--arrow)"/>
+  <line x1="264" y1="78" x2="276" y2="78" stroke="#999" stroke-width="1.5" marker-end="url(#wide-summary-loop--arrow)"/>
+  <line x1="394" y1="78" x2="406" y2="78" stroke="#999" stroke-width="1.5" marker-end="url(#wide-summary-loop--arrow)"/>
+  <line x1="524" y1="78" x2="536" y2="78" stroke="#999" stroke-width="1.5" marker-end="url(#wide-summary-loop--arrow)"/>
+  <line x1="654" y1="78" x2="666" y2="78" stroke="#999" stroke-width="1.5" marker-end="url(#wide-summary-loop--arrow)"/>
+  <line x1="784" y1="78" x2="796" y2="78" stroke="#999" stroke-width="1.5" marker-end="url(#wide-summary-loop--arrow)"/>
+
+  <!-- Footer -->
+  <text x="470" y="160" text-anchor="middle" font-size="11" fill="#888">You don't run these steps — you recognise the evidence each leaves, and ask the question when it's missing.</text>
+</svg>

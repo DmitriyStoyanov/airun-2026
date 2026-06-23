@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 338" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="820" height="338" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="410" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">AI feedback loop - make shipped behaviour observable before launch</text>
+  <text x="410" y="42" text-anchor="middle" font-size="10" fill="#777">Telemetry, feedback, thresholds, and intervention rules keep the model accountable after release.</text>
+
+  <!-- Signal strip -->
+  <rect x="24" y="64" width="772" height="38" fill="#eef5fc" stroke="#5b9ec9" rx="4"/>
+  <text x="44" y="80" font-size="10" font-weight="600" fill="#1d5f8a">Log trust signals:</text>
+  <text x="166" y="80" font-size="10" fill="#333">confidence distribution</text>
+  <text x="296" y="80" font-size="10" fill="#333">refusal rate</text>
+  <text x="382" y="80" font-size="10" fill="#333">fallback hits</text>
+  <text x="472" y="80" font-size="10" fill="#333">thumbs-down</text>
+  <text x="570" y="80" font-size="10" fill="#333">over-reliance</text>
+  <text x="670" y="80" font-size="10" fill="#333">latency p95</text>
+  <text x="44" y="95" font-size="10" fill="#333">Also track cost per interaction so UX quality and operating cost are visible together.</text>
+
+  <!-- Cycle cards -->
+  <rect x="72" y="142" width="144" height="54" fill="#eef5fc" stroke="#5b9ec9" rx="4"/>
+  <text x="144" y="162" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">1. Capture</text>
+  <text x="144" y="180" text-anchor="middle" font-size="10" fill="#333">Telemetry and</text>
+  <text x="144" y="193" text-anchor="middle" font-size="10" fill="#333">in-product feedback</text>
+
+  <line x1="216" y1="169" x2="266" y2="169" stroke="#5b9ec9" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <rect x="266" y="142" width="144" height="54" fill="#eef5fc" stroke="#5b9ec9" rx="4"/>
+  <text x="338" y="162" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">2. Dashboard</text>
+  <text x="338" y="180" text-anchor="middle" font-size="10" fill="#333">Drift, cost, flags,</text>
+  <text x="338" y="193" text-anchor="middle" font-size="10" fill="#333">intervention metrics</text>
+
+  <line x1="410" y1="169" x2="460" y2="169" stroke="#c9956a" stroke-width="1.5" marker-end="url(#arrowOrange)"/>
+  <rect x="460" y="142" width="144" height="54" fill="#fff8f0" stroke="#c9956a" rx="4"/>
+  <text x="532" y="162" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">3. Threshold</text>
+  <text x="532" y="180" text-anchor="middle" font-size="10" fill="#333">Name the signal</text>
+  <text x="532" y="193" text-anchor="middle" font-size="10" fill="#333">that triggers action</text>
+
+  <line x1="604" y1="169" x2="654" y2="169" stroke="#c9956a" stroke-width="1.5" marker-end="url(#arrowOrange)"/>
+  <rect x="654" y="142" width="144" height="54" fill="#fff8f0" stroke="#c9956a" rx="4"/>
+  <text x="726" y="162" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">4. Intervene</text>
+  <text x="726" y="180" text-anchor="middle" font-size="10" fill="#333">Rollback, revise,</text>
+  <text x="726" y="193" text-anchor="middle" font-size="10" fill="#333">or escalate owner</text>
+
+  <!-- Return loop -->
+  <path d="M726 196 L726 258 L144 258 L144 196" fill="none" stroke="#4a9e58" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+  <rect x="250" y="240" width="370" height="36" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="435" y="255" text-anchor="middle" font-size="10" font-weight="600" fill="#1e6b2a">5. Update the product contract</text>
+  <text x="435" y="269" text-anchor="middle" font-size="10" fill="#1e6b2a">Prompt, AI-AC, trust copy, SPEC field, or risk mitigation</text>
+
+  <!-- Bottom rule -->
+  <rect x="24" y="300" width="772" height="24" fill="#f0f0f0" rx="4"/>
+  <text x="410" y="316" text-anchor="middle" font-size="10" fill="#666">A feedback affordance nobody reviews is decoration; tie each signal to an owner and intervention threshold.</text>
+
+  <defs>
+    <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#5b9ec9"/>
+    </marker>
+    <marker id="arrowOrange" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#c9956a"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#4a9e58"/>
+    </marker>
+  </defs>
+</svg>

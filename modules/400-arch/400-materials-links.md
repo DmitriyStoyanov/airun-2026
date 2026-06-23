@@ -13,6 +13,11 @@
 - [c4model.com](https://c4model.com/) — the C4 notation.
 - [Michael Nygard — Documenting Architecture Decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) — the ADR pattern.
 - [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) — the seed for the AI security kata.
+- [Model Context Protocol — Authorization](https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization) — OAuth, Protected Resource Metadata, PKCE, and consent boundaries for MCP servers.
+- [Anthropic — Introducing Skills](https://claude.com/blog/skills) — Agent Skills as portable folders with instructions, scripts, and resources loaded when relevant.
+- [Anthropic — Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) — cache lifetime and cache-read pricing model for prompt-prefix caching decisions.
+- [OWASP LLM01 — Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) — direct and indirect prompt-injection risk framing.
+- [MSRC — CVE-2025-32711](https://msrc.microsoft.com/update-guide/en-US/vulnerability/CVE-2025-32711) — public Microsoft vulnerability record referenced by the EchoLeak case.
 
 ### Reference Cases and task menu
 

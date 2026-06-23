@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="210" fill="#fafafa" rx="8"/>
+
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#7a8a99"/>
+    </marker>
+  </defs>
+
+  <text x="360" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The spec's journey — inherited context becomes a contract that ships</text>
+
+  <!-- Box 1 — Inherit -->
+  <rect x="16" y="48" width="128" height="74" rx="6" fill="#eaf2fb" stroke="#1565c0"/>
+  <text x="80" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="#0d47a1">1 · Inherit context</text>
+  <text x="80" y="92" text-anchor="middle" font-size="10" fill="#333">opportunity brief,</text>
+  <text x="80" y="106" text-anchor="middle" font-size="10" fill="#333">stakeholders</text>
+
+  <!-- Box 2 — Frame -->
+  <rect x="159" y="48" width="128" height="74" rx="6" fill="#eaf2fb" stroke="#1565c0"/>
+  <text x="223" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="#0d47a1">2 · Frame product</text>
+  <text x="223" y="92" text-anchor="middle" font-size="10" fill="#333">persona, JTBD,</text>
+  <text x="223" y="106" text-anchor="middle" font-size="10" fill="#333">vision above spec</text>
+
+  <!-- Box 3 — Spec -->
+  <rect x="302" y="48" width="128" height="74" rx="6" fill="#eaf2fb" stroke="#1565c0"/>
+  <text x="366" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="#0d47a1">3 · Executable spec</text>
+  <text x="366" y="92" text-anchor="middle" font-size="10" fill="#333">behaviour ACs +</text>
+  <text x="366" y="106" text-anchor="middle" font-size="10" fill="#333">evals + traceability</text>
+
+  <!-- Box 4 — Clear risks -->
+  <rect x="445" y="48" width="128" height="74" rx="6" fill="#eaf2fb" stroke="#1565c0"/>
+  <text x="509" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="#0d47a1">4 · Clear 4 risks</text>
+  <text x="509" y="92" text-anchor="middle" font-size="10" fill="#333">value, usability,</text>
+  <text x="509" y="106" text-anchor="middle" font-size="10" fill="#333">feasibility, viability</text>
+
+  <!-- Box 5 — Build & ship -->
+  <rect x="588" y="48" width="116" height="74" rx="6" fill="#eaf2fb" stroke="#1565c0"/>
+  <text x="646" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="#0d47a1">5 · Build &amp; ship</text>
+  <text x="646" y="92" text-anchor="middle" font-size="10" fill="#333">DoR, UAT review,</text>
+  <text x="646" y="106" text-anchor="middle" font-size="10" fill="#333">release comms</text>
+
+  <!-- Arrows between boxes -->
+  <line x1="145" y1="85" x2="157" y2="85" stroke="#7a8a99" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="288" y1="85" x2="300" y2="85" stroke="#7a8a99" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="431" y1="85" x2="443" y2="85" stroke="#7a8a99" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="574" y1="85" x2="586" y2="85" stroke="#7a8a99" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Validate band -->
+  <rect x="16" y="142" width="688" height="34" rx="6" fill="#e6f4e9" stroke="#4a9e58"/>
+  <text x="360" y="164" text-anchor="middle" font-size="12" font-weight="600" fill="#1e6b2a">AI drafts each artefact; you validate — fluent output is not correct output</text>
+
+  <!-- Footer -->
+  <text x="360" y="197" text-anchor="middle" font-size="11" fill="#555">Escalate to a specialist on one-way doors, stakeholder conflict, regulated domains, or a non-trivial safety contract.</text>
+</svg>

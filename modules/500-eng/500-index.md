@@ -3,7 +3,7 @@ type: role-module
 module_id: 500
 title: Engineering
 created: 2026-05-27
-last_reviewed: 2026-06-16
+last_reviewed: 2026-06-19
 status: review
 role_focus: [software-engineer, frontend-developer, backend-developer, full-stack-developer]
 audience_wide: all
@@ -15,9 +15,9 @@ wide_theory_minutes: 60
 wide_katas_minutes: 135
 final_kata_minutes: 60
 deep_theory_minutes: 265
-deep_katas_minutes: 300
+deep_katas_minutes: 330
 total_minutes_wide_only: 255
-total_minutes_with_deep: 820
+total_minutes_with_deep: 850
 tags: [engineering, rule-file, context-engineering, layered-context, hot-warm-cold, agents-as-code, skills, MCP-server, hooks, CI-required-checks, spec-driven-development, greenfield-spec, brownfield-delta, REMOVED-accounting, seven-lenses, adversarial-review, pre-mortem, edge-case-hunter, independent-tests, context-isolation, session-log, PR-provenance, replay-packet, session-observability, model-tiers, subagents, CLAUDE-md, AGENTS-md, reference-cases]
 ---
 
@@ -29,7 +29,7 @@ tags: [engineering, rule-file, context-engineering, layered-context, hot-warm-co
 
 **Total time per learner:**
 - Wide path: 60 min Theory + 135 min Katas (9 × 15) + 60 min Final Kata ≈ 4h15
-- Deep path (own role): + 265 min Theory + 300 min Katas (10 × 30, core path) ≈ +9.5h (Final Kata is universal — done once)
+- Deep path (own role): + 265 min Theory + 330 min Katas (11 × 30, core path) ≈ +10h (Final Kata is universal — done once)
 
 Every role on an AI-native team ends up acting on code that AI helped write — you schedule it, sell it, secure it, test it, deploy it, or build the next feature on top of it. To do that well you don't need to write the code, but you do need to recognise what reliable AI-assisted engineering looks like and ask for the evidence when it's missing. That is what the Wide path teaches every team member, whatever your role.
 
@@ -145,7 +145,7 @@ The Wide path teaches you to *recognise and evaluate* this evidence. The Deep pa
 | Path | File | Time |
 |------|------|------|
 | Wide (all learners) | [500-wide-theory.md](500-wide-theory.md) | ~60 min |
-| Deep (engineers) | [500-deep-theory.md](500-deep-theory.md) | ~190 min (ten sub-sections, each Intermediate → Advanced → Expert) |
+| Deep (engineers) | [500-deep-theory.md](500-deep-theory.md) | ~265 min (ten sub-sections, most layered Intermediate → Advanced → Expert) |
 
 ---
 
@@ -167,7 +167,7 @@ K 5.W.1 → K 5.W.9 (nine katas, ~135 min total; the Engineering onboarding bloc
 
 ### 3.2 — [Deep Katas](500-deep-katas.md)
 
-K 5.D.1 → K 5.D.13 (core path: K 5.D.1–11, ~10 katas; advanced extension: K 5.D.12–13). Specialist outcome: *a feature evidence chain — context bundle + spec or delta + plan + session log + independent tests + seven-lens review + adversarial findings + CI gate + PR provenance block — that any downstream role can audit cold.*
+K 5.D.1 → K 5.D.13 (core path: K 5.D.1–11, 11 katas; advanced extension: K 5.D.12–13). Specialist outcome: *a feature evidence chain — context bundle + spec or delta + plan + session log + independent tests + seven-lens review + adversarial findings + CI gate + PR provenance block — that any downstream role can audit cold.*
 
 > **Scope of the Deep series.** Thirteen katas compose in five phases: infrastructure (context bundle, portable Skill, CI gate), specification (greenfield spec or brownfield delta, then task decomposition), implementation (supervised session + session log), verification (seven-lens review + adversarial pre-mortem and edge-case-hunter), and delivery (PR provenance block). Katas K 5.D.12–13 are an advanced extension covering architectural debate and replay-packet authoring.
 

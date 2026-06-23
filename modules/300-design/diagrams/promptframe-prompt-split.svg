@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="820" height="330" fill="#fafafa" rx="8"/>
+
+  <text x="410" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Promptframe vs. structured prompt - two different artefacts</text>
+
+  <rect x="24" y="54" width="360" height="216" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="204" y="80" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5f8a">Structured prompt</text>
+  <text x="48" y="110" font-size="11" fill="#333">Text discipline for reusable instructions</text>
+  <text x="48" y="138" font-size="10.5" fill="#333">Slot 1: Role</text>
+  <text x="48" y="160" font-size="10.5" fill="#333">Slot 2: Context</text>
+  <text x="48" y="182" font-size="10.5" fill="#333">Slot 3: Style</text>
+  <text x="48" y="204" font-size="10.5" fill="#333">Slot 4: Scope</text>
+  <text x="48" y="226" font-size="10.5" fill="#333">Slot 5: Constraints</text>
+  <rect x="48" y="242" width="312" height="18" fill="#eef5fc" stroke="#5b9ec9" rx="4"/>
+  <text x="204" y="255" text-anchor="middle" font-size="9.5" fill="#1d5f8a">Review question: is this a prompt-writing artefact?</text>
+
+  <line x1="410" y1="60" x2="410" y2="270" stroke="#ccc" stroke-width="1" stroke-dasharray="4,4"/>
+
+  <rect x="436" y="54" width="360" height="216" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="616" y="80" text-anchor="middle" font-size="13" font-weight="600" fill="#7a4a1e">Promptframe</text>
+  <text x="460" y="110" font-size="11" fill="#333">Visual UI-generation technique</text>
+  <rect x="468" y="132" width="116" height="46" fill="#fff8f0" stroke="#c9956a" rx="4"/>
+  <text x="526" y="152" text-anchor="middle" font-size="10" fill="#333">wireframe</text>
+  <text x="526" y="166" text-anchor="middle" font-size="9" fill="#666">region A</text>
+  <rect x="604" y="132" width="160" height="46" fill="#fff8f0" stroke="#c9956a" rx="4"/>
+  <text x="684" y="152" text-anchor="middle" font-size="10" fill="#333">per-region prompt</text>
+  <text x="684" y="166" text-anchor="middle" font-size="9" fill="#666">content + behaviour</text>
+  <rect x="468" y="194" width="296" height="32" fill="#fff8f0" stroke="#c9956a" rx="4"/>
+  <text x="616" y="214" text-anchor="middle" font-size="10" fill="#333">low-fidelity screen regions annotated for generation</text>
+  <rect x="460" y="242" width="312" height="18" fill="#fff8f0" stroke="#c9956a" rx="4"/>
+  <text x="616" y="255" text-anchor="middle" font-size="9.5" fill="#7a4a1e">Review question: is this a screen-generation artefact?</text>
+
+  <rect x="24" y="290" width="772" height="22" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="410" y="305" text-anchor="middle" font-size="10.5" fill="#55237d">Keep the meanings separate so the team knows what it is reviewing.</text>
+</svg>

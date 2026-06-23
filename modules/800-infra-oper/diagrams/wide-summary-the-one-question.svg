@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="290" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="360" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The one operations question, asked of any app your team runs</text>
+  <text x="360" y="46" text-anchor="middle" font-size="11" fill="#777" font-style="italic">"Where does it run, what does it cost, what stops it when it breaks, and who supports it after release?"</text>
+
+  <!-- Four columns -->
+  <!-- Col 1 -->
+  <rect x="16" y="62" width="166" height="30" rx="4" fill="#dbe7f3" stroke="#6a93c0"/>
+  <text x="99" y="82" text-anchor="middle" font-size="12" font-weight="600" fill="#1e466b">Where does it run?</text>
+  <rect x="16" y="98" width="166" height="120" rx="4" fill="#fff" stroke="#ccc"/>
+  <text x="26" y="120" font-size="10" font-weight="600" fill="#555">The floor it lands on</text>
+  <text x="26" y="140" font-size="10" fill="#333">Containers + cluster</text>
+  <text x="26" y="158" font-size="10" fill="#333">Deployment manifest</text>
+  <text x="26" y="176" font-size="10" fill="#333">CI/CD pipeline</text>
+  <text x="26" y="194" font-size="10" fill="#333">One-click rollback</text>
+  <text x="26" y="212" font-size="9" fill="#888" font-style="italic">"machine" vs "recoverable"?</text>
+
+  <!-- Col 2 -->
+  <rect x="190" y="62" width="166" height="30" rx="4" fill="#f5e6d3" stroke="#c9956a"/>
+  <text x="273" y="82" text-anchor="middle" font-size="12" font-weight="600" fill="#7a4a1e">What does it cost?</text>
+  <rect x="190" y="98" width="166" height="120" rx="4" fill="#fff" stroke="#ccc"/>
+  <text x="200" y="120" font-size="10" font-weight="600" fill="#555">Rent + an AI meter</text>
+  <text x="200" y="140" font-size="10" fill="#333">Cloud rent (~flat)</text>
+  <text x="200" y="158" font-size="10" fill="#333">AI = per-token meter</text>
+  <text x="200" y="176" font-size="10" fill="#333">Gateway (DIAL) caps it</text>
+  <text x="200" y="194" font-size="10" fill="#333">Attributed per team</text>
+  <text x="200" y="212" font-size="9" fill="#888" font-style="italic">signal, not an invoice?</text>
+
+  <!-- Col 3 -->
+  <rect x="364" y="62" width="166" height="30" rx="4" fill="#f3dada" stroke="#c08080"/>
+  <text x="447" y="82" text-anchor="middle" font-size="12" font-weight="600" fill="#7a1e1e">What stops it breaking?</text>
+  <rect x="364" y="98" width="166" height="120" rx="4" fill="#fff" stroke="#ccc"/>
+  <text x="374" y="120" font-size="10" font-weight="600" fill="#555">Guardrails + signals</text>
+  <text x="374" y="140" font-size="10" fill="#333">7 runtime guardrails</text>
+  <text x="374" y="158" font-size="10" fill="#333">Kill-switch</text>
+  <text x="374" y="176" font-size="10" fill="#333">Metrics, logs, traces</text>
+  <text x="374" y="194" font-size="10" fill="#333">+ cost &amp; response signals</text>
+  <text x="374" y="212" font-size="9" fill="#888" font-style="italic">green ≠ healthy</text>
+
+  <!-- Col 4 -->
+  <rect x="538" y="62" width="166" height="30" rx="4" fill="#d4edd8" stroke="#4a9e58"/>
+  <text x="621" y="82" text-anchor="middle" font-size="12" font-weight="600" fill="#1e6b2a">Who supports it?</text>
+  <rect x="538" y="98" width="166" height="120" rx="4" fill="#fff" stroke="#ccc"/>
+  <text x="548" y="120" font-size="10" font-weight="600" fill="#555">A triage desk</text>
+  <text x="548" y="140" font-size="10" fill="#333">L1 → L1.5 → L2 → L3</text>
+  <text x="548" y="158" font-size="10" fill="#333">Hypercare after launch</text>
+  <text x="548" y="176" font-size="10" fill="#333">Improvement loop</text>
+  <text x="548" y="194" font-size="10" fill="#333">Agents draft the notes</text>
+  <text x="548" y="212" font-size="9" fill="#888" font-style="italic">right tier, not L3 for all?</text>
+
+  <!-- Footer -->
+  <text x="360" y="252" text-anchor="middle" font-size="11" fill="#555">A real cloud deploy moves a team <tspan font-weight="600">nowhere</tspan> on the maturity ladder.</text>
+  <text x="360" y="272" text-anchor="middle" font-size="11" fill="#888">What counts: governed cost tracking · agentic ops &amp; support · codified runbooks.</text>
+</svg>

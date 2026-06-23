@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="920" height="420" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="arc42-doc-maintenance-flow--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+
+  <text x="460" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Documentation as code - Arc42 draft from maintained architecture sources</text>
+
+  <rect x="32" y="58" width="156" height="72" fill="#ede0f5" stroke="#8b5db8" rx="5"/>
+  <text x="110" y="82" text-anchor="middle" font-size="11" font-weight="600" fill="#55237d">Discovery context</text>
+  <text x="110" y="100" text-anchor="middle" font-size="9.5" fill="#555">and pattern catalog</text>
+  <text x="110" y="116" text-anchor="middle" font-size="9" fill="#666">Sec. 1, 8</text>
+
+  <rect x="208" y="58" width="156" height="72" fill="#d8eaf6" stroke="#5b9ec9" rx="5"/>
+  <text x="286" y="82" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">C4 diagrams</text>
+  <text x="286" y="100" text-anchor="middle" font-size="9.5" fill="#555">context and containers</text>
+  <text x="286" y="116" text-anchor="middle" font-size="9" fill="#666">Sec. 3, 5</text>
+
+  <rect x="384" y="58" width="156" height="72" fill="#f5e6d3" stroke="#c9956a" rx="5"/>
+  <text x="462" y="82" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">ADR files</text>
+  <text x="462" y="100" text-anchor="middle" font-size="9.5" fill="#555">MADR decisions</text>
+  <text x="462" y="116" text-anchor="middle" font-size="9" fill="#666">Sec. 9</text>
+
+  <rect x="560" y="58" width="156" height="72" fill="#d4edd8" stroke="#4a9e58" rx="5"/>
+  <text x="638" y="82" text-anchor="middle" font-size="11" font-weight="600" fill="#1e6b2a">NFR specs</text>
+  <text x="638" y="100" text-anchor="middle" font-size="9.5" fill="#555">fitness functions</text>
+  <text x="638" y="116" text-anchor="middle" font-size="9" fill="#666">Sec. 10 partial</text>
+
+  <rect x="736" y="58" width="152" height="72" fill="#f6e4ec" stroke="#c06a8a" rx="5"/>
+  <text x="812" y="82" text-anchor="middle" font-size="11" font-weight="600" fill="#8a3153">Codebase map</text>
+  <text x="812" y="100" text-anchor="middle" font-size="9.5" fill="#555">modules and terms</text>
+  <text x="812" y="116" text-anchor="middle" font-size="9" fill="#666">Sec. 11, 12</text>
+
+  <rect x="252" y="194" width="294" height="96" fill="#e8eaf6" stroke="#6c74b8" rx="6"/>
+  <text x="399" y="218" text-anchor="middle" font-size="12" font-weight="600" fill="#343b82">Generated Arc42 draft</text>
+  <text x="399" y="238" text-anchor="middle" font-size="10" fill="#555">stable sections are drafted from sources</text>
+  <rect x="284" y="256" width="50" height="20" fill="#ffffff" stroke="#c7c9dd" rx="3"/>
+  <text x="309" y="270" text-anchor="middle" font-size="9" fill="#555">1</text>
+  <rect x="344" y="256" width="50" height="20" fill="#ffffff" stroke="#c7c9dd" rx="3"/>
+  <text x="369" y="270" text-anchor="middle" font-size="9" fill="#555">3</text>
+  <rect x="404" y="256" width="50" height="20" fill="#ffffff" stroke="#c7c9dd" rx="3"/>
+  <text x="429" y="270" text-anchor="middle" font-size="9" fill="#555">5</text>
+  <rect x="464" y="256" width="50" height="20" fill="#ffffff" stroke="#c7c9dd" rx="3"/>
+  <text x="489" y="270" text-anchor="middle" font-size="9" fill="#555">8/9</text>
+
+  <rect x="592" y="202" width="132" height="80" fill="#fde8e8" stroke="#c94a4a" rx="6"/>
+  <text x="658" y="226" text-anchor="middle" font-size="11" font-weight="600" fill="#8a1d1d">Human review</text>
+  <text x="658" y="244" text-anchor="middle" font-size="9.5" fill="#555">solution strategy</text>
+  <text x="658" y="260" text-anchor="middle" font-size="9.5" fill="#555">runtime scenarios</text>
+
+  <rect x="764" y="202" width="124" height="80" fill="#d4edd8" stroke="#4a9e58" rx="6"/>
+  <text x="826" y="226" text-anchor="middle" font-size="11" font-weight="600" fill="#1e6b2a">Trusted Arc42</text>
+  <text x="826" y="244" text-anchor="middle" font-size="9.5" fill="#555">ready for</text>
+  <text x="826" y="260" text-anchor="middle" font-size="9.5" fill="#555">onboarding</text>
+
+  <line x1="110" y1="130" x2="322" y2="194" stroke="#999" stroke-width="1.3" marker-end="url(#arc42-doc-maintenance-flow--arrow)"/>
+  <line x1="286" y1="130" x2="354" y2="194" stroke="#999" stroke-width="1.3" marker-end="url(#arc42-doc-maintenance-flow--arrow)"/>
+  <line x1="462" y1="130" x2="444" y2="194" stroke="#999" stroke-width="1.3" marker-end="url(#arc42-doc-maintenance-flow--arrow)"/>
+  <line x1="638" y1="130" x2="500" y2="194" stroke="#999" stroke-width="1.3" marker-end="url(#arc42-doc-maintenance-flow--arrow)"/>
+  <line x1="812" y1="130" x2="544" y2="210" stroke="#999" stroke-width="1.3" marker-end="url(#arc42-doc-maintenance-flow--arrow)"/>
+
+  <line x1="546" y1="242" x2="592" y2="242" stroke="#999" stroke-width="1.5" marker-end="url(#arc42-doc-maintenance-flow--arrow)"/>
+  <line x1="724" y1="242" x2="764" y2="242" stroke="#999" stroke-width="1.5" marker-end="url(#arc42-doc-maintenance-flow--arrow)"/>
+
+  <rect x="70" y="338" width="780" height="42" fill="#ffffff" stroke="#ddd" rx="5"/>
+  <text x="460" y="362" text-anchor="middle" font-size="11" fill="#555">AI drafts from maintained models. The architect supplies the rationale, key scenarios, and final trust decision.</text>
+</svg>

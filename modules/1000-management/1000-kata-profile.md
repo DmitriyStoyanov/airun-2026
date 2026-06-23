@@ -24,7 +24,7 @@ source_files: [1000-wide-katas.md, 1000-deep-katas.md, 1000-final-kata.md]
 | Property | Wide profile | Deep profile |
 |---|---|---|
 | Real trigger | Presales needs a proposal that a delivery lead can defend. | Delivery lead must shift team practices from ad hoc AI use to AI-native operating model. |
-| Bounded AI move | Generate, qualify, draft, vary, estimate, plan, or assemble one proposal artefact. | Score, design, govern, gate, instrument, organise, or package one adoption artefact. |
+| Bounded AI move | Generate, qualify, draft, vary, estimate, plan, or assemble one proposal artefact. | Score, design, govern, gate, instrument, organize, or package one adoption artefact. |
 | Kept artefact | Proposal pack with AI-native delivery section. | 90-day adoption plan. |
 | Verification move | Fresh-session proposal review and risk / assumptions pass. | Gate-enforcement review and telemetry validation. |
 | Fallback | Sample files under `artefacts/1000-*/_fallbacks/`. | Sample files under `artefacts/1000-*/_fallbacks/`. |
@@ -35,7 +35,7 @@ source_files: [1000-wide-katas.md, 1000-deep-katas.md, 1000-final-kata.md]
 
 **Wide:** K 10.W.1 generate RFP; K 10.W.2 qualify opportunity; K 10.W.3 solution outline; K 10.W.4 staffing variants; K 10.W.5 estimate; K 10.W.6 rollout plan; K 10.W.7 AI-native delivery section; K 10.W.8 proposal pack.
 
-**Deep:** K 10.D.1 maturity baseline; K 10.D.2 operating model; K 10.D.3 asset governance; K 10.D.4 quality and risk gates; K 10.D.5 adoption telemetry; K 10.D.6 champion network; K 10.D.7 90-day adoption plan.
+**Deep:** K 10.D.1 project context & results; K 10.D.2 stakeholder map; K 10.D.3 staffing scenarios; K 10.D.4 project second brain & status loop; K 10.D.5 maturity baseline; K 10.D.6 outcome-tied AI checkpoints; K 10.D.7 Safe Harbor quality & risk gates; K 10.D.8 adoption telemetry & status report; K 10.D.9 90-day adoption plan.
 
 ## Module 1111 Contract
 

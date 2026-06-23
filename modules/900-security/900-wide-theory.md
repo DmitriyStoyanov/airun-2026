@@ -228,6 +228,8 @@ After your three controls are deployed, some risk remains. That remaining risk i
 
 A risk acceptance without all five fields is not an acceptance — it is a deferred decision with no owner.
 
+![The five-field residual-risk acceptance contract — risk statement, named owner, expiry date, re-evaluation triggers, and approver; missing any one field makes it a deferred decision with no owner, not an acceptance](diagrams/residual-risk-contract.svg)
+
 **🔍 Check your thinking**
 
 Take the top threat for your solution. Design:

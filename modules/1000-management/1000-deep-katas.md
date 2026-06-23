@@ -2,265 +2,430 @@
 type: kata-series
 series_id: 10.D
 module_id: 1000
-title: Deep kata series — a 90-day AI-native adoption plan with maturity targets and an evidence framework
+title: Deep kata series — project command system and 90-day customer-benefit AI adoption plan
 created: 2026-06-01
-last_reviewed: 2026-06-17
+last_reviewed: 2026-06-18
 status: review
 persona: role-specialist
 reference_case: learner-project
-superpower_moment: In seven 30-minute katas you build the 90-day adoption plan a delivery lead uses to move a team up the L1–L3 ladder — an evidenced maturity baseline, an operating model with one named owner per AI checkpoint, asset governance with a deprecation kill-switch, enforced quality and risk gates, adoption and outcome telemetry with real denominators, a funded champion network, and target maturity per phase where every target carries a falsifiable evidence statement.
+superpower_moment: In nine 30-minute katas you build the project command system and the 90-day customer-benefit adoption plan a delivery lead uses to improve client outcomes — project context, stakeholder goals, staffing, a governed second brain and status loop, maturity baseline, operating model, Safe Harbor gates, telemetry, champion enablement, and customer-benefit evidence.
 end_to_end_artefact_folder: artefacts/1000-deep/
 tool_surface: [1, 7, 13]
-mechanic_surface: [markdown, eval-table, diagram, runbook]
-input_surface: [text, table, code]
-output_surface: [markdown, spreadsheet, diagram]
-katas: [10.D.1, 10.D.2, 10.D.3, 10.D.4, 10.D.5, 10.D.6, 10.D.7]
+mechanic_surface: [markdown, spreadsheet, diagram, runbook, eval-table]
+input_surface: [text, table, transcript, code, diagram]
+output_surface: [markdown, spreadsheet, diagram, json]
+katas: [10.D.1, 10.D.2, 10.D.3, 10.D.4, 10.D.5, 10.D.6, 10.D.7, 10.D.8, 10.D.9]
 ---
 
 ### 3.2 — Deep kata series (role specialists only)
 
-*Goal:* Build a 90-day AI-native adoption plan with maturity targets and an evidence framework — an evidenced L1–L3 baseline, a per-phase operating model, asset governance, enforced quality and risk gates, adoption-and-outcome telemetry, a funded champion network, and target maturity per phase — the artefact a delivery lead uses to move a team up the ladder.
+*Goal:* Build a project command system first, then use it to assemble a 90-day customer-benefit AI adoption plan tied to client outcomes and bootcamp win evidence.
 
-*Persona:* role-specialist. A practising Delivery Manager or Project Manager who owns one or more teams' delivery commitment and is accountable for the adoption of AI-native working practices.
+*Persona:* role-specialist. A practising Delivery Manager or Project Manager who owns one or more teams' delivery commitment and is accountable for project results, stakeholder reporting, staffing, and adoption of AI-native working practices.
 
-*Superpower moment:* By the end of the Deep series you hold the 90-day adoption plan a delivery lead runs to move a team up the L1–L3 ladder — maturity targets per phase where every target carries a falsifiable evidence statement, so a programme lead can grade the team in 90 days instead of taking your word for it. Each kata is hard-capped at ~30 minutes.
+*Superpower moment:* By the end of the Deep series you hold a project command system and a customer-benefit adoption plan a delivery lead can run: every AI-maturity target traces to a project goal, stakeholder need, delivery metric, Safe Harbor gate, and customer benefit. Each kata is hard-capped at ~30 minutes.
 
-*Reference case:* learner-project — score and plan for your **own** team or engagement. No live team? Use the **ERP-modernisation engagement** (the 14-person blended team on the manufacturing scenario from the Wide series Materials), supplied in [`artefacts/1000-deep/_fallbacks/`](artefacts/1000-deep/_fallbacks/). Stay on one team across all seven katas so the plan assembles cleanly.
+*Reference case:* learner-project — run this against your **own** project, team, or engagement. No live project? Use the **ERP-modernization engagement** (the 14-person blended team on the manufacturing scenario from the Wide series Materials), supplied in `./modules/1000-management/artefacts/1000-deep/_fallbacks/`. Stay on one project/team across all nine katas so the plan assembles cleanly.
 
-*Artefact folder:* `artefacts/1000-deep/` — every kata writes here. Each kata after the first declares a `consumes_from:` block; fallback inputs live under [`artefacts/1000-deep/_fallbacks/`](artefacts/1000-deep/_fallbacks/).
+*Artefact folder (curriculum repo):* `./modules/1000-management/artefacts/1000-deep/` — you can find output examples there.
 
-> *Hard cap ~30 min each, including reading the inputs.* Overflow trims (a 4-row table where 6 would be ideal) or carries to the next kata — never raise the cap.
+> *Hard cap ~30 min each, including reading the inputs.* Overflow trims to the smallest useful artefact — a 4-row stakeholder map, a 2-scenario staffing sheet, or a 5-line status report — or moves to the next kata. The cap does not move.
 >
-> *This series operationalises the Wide proposal's AI-native delivery section.* The Wide path commits a team to target maturity per phase; this series is the specialist who runs the programme that gets there — it deepens the Conditions lever and the maturity-grading model.
+> *This series operationalises the Wide proposal.* The Wide path commits to a proposal pack and an AI-native delivery section. This Deep series turns that commitment into a project command system and then into adoption work that improves delivery outcomes.
 >
-> 📎 **EPAM anchor (series-level).** Baseline against the **AI-SDLC Maturity Framework** rubric, run the operating model and telemetry against the **Delivery Manager Playbook**, and fund the network against the **AI Champion Playbook** — all in [Materials → Internal Knowledge](1000-materials-links.md#internal-knowledge-epam-specific).
-
-> *A note on what this series is, and isn't.* This is the specialist tier of Module 1000. The Wide path is for everyone and produces the proposal pack that *commits* a team to a maturity future state. This Deep series is for the seat that *runs* the programme behind that commitment — a Delivery Manager or Project Manager accountable for a team's adoption. It does not change the module's downstream edge to the assembly line; the 90-day plan is the specialist deliverable that operationalises the Wide proposal's AI-native section.
+> 📎 **EPAM anchor (series-level).** Use DIAL or another approved AI assistant for drafting, EPAM knowledge sources and approved Model Context Protocol (MCP) servers where available, the AI-SDLC Maturity Framework for scoring, the Delivery Manager Playbook for reporting and metrics, and the AI Governance at EPAM Advisory pack for Safe Harbor authorization — all in Materials → Internal Knowledge (**1000-MANAGEMENT:Materials**, curriculum repo: `./modules/1000-management/1000-materials-links.md`).
 
 ---
 
-##### Kata K 10.D.1 — Score the team's AI-SDLC maturity baseline with evidence
+##### Kata K 10.D.1 — Capture the project context and client results
 
 **Time:** ~30 min | **Difficulty:** Intermediate
 **Audience:** Delivery Manager / Project Manager specialists
-**Micro-skill:** scoring a team L1–L3 across the six SDLC phases with a concrete evidence statement per phase.
+**Micro-skill:** writing a project context brief that names client outcomes, delivery constraints, and bootcamp win evidence.
 
-**Tools, cost, and access**
-- Primary tool: [EPAM DIAL](https://chat.lab.epam.com/) (or Claude / ChatGPT, free tier) + a Markdown editor — DIAL drafts the rubric fill; you set the score
-- Alternatives: the [AI-SDLC Maturity Framework](https://leap.epam.com/sp/ai-maturity-program/framework) rubric page as a structure reference; a spreadsheet for the table
-- If you don't have access: pull the L1–L3 bands from the framework page and score by hand — the judgement is the artefact
+**Tools, cost, and access:**
+- Primary tool: DIAL or Claude / ChatGPT + a Markdown editor — free or approved internal access
+- Alternatives: your proposal pack, Jira/Confluence project space, meeting notes, and the RFP scenario fallback
+- If you don't have access: use the ERP-modernization fallback context and fill the brief by hand
 
-**Challenge.** Every downstream target is only as honest as the baseline under it. A baseline scored from memory drifts to a comfortable all-L2, the two phases that actually need work stay hidden, and the first programme-lead review exposes a maturity claim with nothing behind it. The discipline is forcing an evidence statement per score and at least one honest L1 (At Risk).
+**Challenge.** AI adoption starts badly when the project result is vague. If the team cannot state what the client needs delivered, which constraints bind it, and what evidence proves success, maturity targets become generic. The first move is a project context brief that every later kata can point back to.
 
-**Input.** Your team / engagement and its artefacts — the rule-file repo, prompt library, retro outputs, and gateway-log access.
-> If you have no live team, use the ERP-modernisation team context: [`artefacts/1000-deep/_fallbacks/team-context.md`](artefacts/1000-deep/_fallbacks/team-context.md) (the 14-person blended team from the Wide series). (Dependency-fallback rule.)
+**Input.** Your project proposal, charter, delivery plan, RFP response, or kickoff notes.
+> If you have no live project, use the project context section of `./modules/1000-management/artefacts/1000-deep/_fallbacks/fallback-chain-pack.md`. (Dependency-fallback rule.)
 
-**Goal.** A `00-baseline.md` containing a rubric table: rows = the six SDLC phases (intake / plan / build / validate / handoff / learn); columns = L1–L3 score (L0 for a phase using no AI) · the five-dimension read (AI Capabilities / Reusability / AI Champions / Performance Tracking / Daily Active Usage (DAU)) · a concrete evidence statement (the artefact, repo path, or telemetry line behind the score). It names the **two weakest phases** as the programme's first targets and includes **at least one phase scored L1 (or L0)** with evidence.
+**Goal.** A `00-project-context.md` brief containing: client objective · expected business/result outcomes · scope boundaries · top constraints · delivery milestones · quality/risk gates already known · bootcamp win evidence · first hypothesis for how AI adoption could improve the project.
 
-**Superpower moment.** Anyone reads your baseline and sees exactly where the team sits on the ladder and *why* — the evidenced starting line a 90-day plan can be graded against.
+**Superpower moment.** Anyone can read one page and see what the project is trying to deliver, why it matters to the client, and what adoption must improve.
+
+**AI speed/scale moment.** AI compresses the proposal, notes, and prior artefacts into a first context brief; you spend the saved time correcting the outcome, constraints, and evidence.
 
 **Steps.**
-1. List the six SDLC phases as rows; pull the five-dimension L1–L3 bands from the AI-SDLC Maturity Framework as the column rubric.
-2. For each phase, draft a candidate score with AI as a first-pass reader of your evidence, then *you* set the score against the rubric.
-3. For each score, write a one-line evidence statement naming the artefact / repo path / telemetry line — no statement, no score.
-4. Force at least one honest L1: find the phase where the evidence is "decisions still live in chat" or "prompts in private history" and score it down.
-5. Name the two weakest phases as the first targets. Save.
+1. Paste or summarize the project source material into an approved AI tool.
+2. Ask for a one-page context brief with the exact fields in the Goal line.
+3. Replace generic outcomes with measurable client results: cycle time, go-live readiness, defect escape, cost per feature, stakeholder confidence, or another project-specific signal.
+4. Add the bootcamp win evidence: what artefact or metric would prove AI-native delivery worked on this project.
+5. Save `00-project-context.md`.
+
+**Human-owned call.** You own the project success definition and the evidence that counts; AI can draft wording, but it cannot decide what the client will grade.
 
 **Tips:**
-- Every phase scored L2 → the baseline was never measured; force ≥1 evidenced L1.
-- A score with no evidence statement → it's an opinion; name the artefact or delete the score.
-- DAU read as licence count → DAU is daily *active* use cross-checked against artefact-creation, not seats sold.
-- One number scored for the team → maturity is a profile across five dimensions per phase, not a single grade.
+- Outcome says "improve delivery" → name the measurable result and the baseline you need.
+- Constraint list misses commercial, regulatory, staffing, or timeline limits → add the constraint before adoption planning.
+- Bootcamp evidence is absent → name the artefact or metric the learner will show.
+- AI-use hypothesis is generic → tie it to one project pain point.
 
-**Outcome.** You can score a team L1–L3 across the six SDLC phases with a concrete evidence statement per score and name the two weakest phases — the evidenced starting line the rest of the plan builds on.
+**Outcome.** You can write the project context and result brief that anchors every later adoption decision.
 
 **Links.**
-- [AI-SDLC Maturity Framework — the L1–L3 rubric](https://leap.epam.com/sp/ai-maturity-program/framework)
 - [Delivery Manager Playbook](https://leap.epam.com/ai-maturity-program/delivery-manager-playbook)
 
 ---
 
-##### Kata K 10.D.2 — Design the per-phase operating model
+##### Kata K 10.D.2 — Map stakeholders and their goals
 
 ```yaml
 kata_id: 10.D.2
 consumes_from: 10.D.1
-dependency_fallback: artefacts/1000-deep/_fallbacks/00-baseline.md
+dependency_fallback: artefacts/1000-deep/_fallbacks/fallback-chain-pack.md
 ```
 
 **Time:** ~30 min | **Difficulty:** Intermediate
 **Audience:** Delivery Manager / Project Manager specialists
-**Micro-skill:** naming, per SDLC phase, the ritual + cadence + AI checkpoint + single accountable owner, and rendering it as a visual.
+**Micro-skill:** mapping stakeholders by goal, influence, concern, evidence need, and escalation trigger.
 
-**Tools, cost, and access**
-- Primary tool: a diagram tool — [Mermaid Live](https://mermaid.live/), [draw.io](https://app.diagrams.net/), or Miro (free tiers) — to render the phase flow; a Markdown editor for the table
-- Alternatives: EPAM DIAL to draft the table and generate the Mermaid source; FigJam / Lucidchart
-- If you don't have access to a diagram tool: write the Mermaid source as a fenced code block and render it later — the named owners are the artefact
+**Tools, cost, and access:**
+- Primary tool: DIAL or Claude / ChatGPT + Markdown table — free or approved internal access
+- Alternatives: Miro / FigJam / spreadsheet for a stakeholder matrix
+- If you don't have access: draft the table manually from the project context brief and meeting notes
 
-**Challenge.** A maturity gain that isn't wired into how a phase actually runs decays by the next sprint. The operating model is what makes "build is L2" durable: a named ritual, a named AI checkpoint, and one accountable owner per checkpoint. The failure that hollows it out is "the team owns it" — diffuse accountability that means no one runs the checkpoint.
+**Challenge.** A delivery plan fails quietly when stakeholder expectations live in meeting memory. The adoption plan must know who needs speed, who needs risk control, who can block the release, and what evidence each stakeholder trusts.
 
-**Input.** `00-baseline.md` (the two weak phases are the priority).
-> If you skipped K 10.D.1, use the ERP-team baseline sample (build L2, handoff L1, validate L1): [`artefacts/1000-deep/_fallbacks/00-baseline.md`](artefacts/1000-deep/_fallbacks/00-baseline.md). (Dependency-fallback rule.)
+**Input.** `00-project-context.md` plus stakeholder notes, steering deck, RFP buyer list, or meeting transcript.
+> If you skipped K 10.D.1, use the stakeholder section of `./modules/1000-management/artefacts/1000-deep/_fallbacks/fallback-chain-pack.md`. (Dependency-fallback rule.)
 
-**Goal.** A `01-operating-model.md` with a per-phase table (rows = the six phases; columns = **ritual** · **cadence** · **AI checkpoint** and the gate it passes · **inputs** · **outputs** · **single accountable owner role**) plus a **rendered visual** (Mermaid / draw.io / Miro) showing the phase flow with each owner named. Every checkpoint names exactly one accountable role.
+**Goal.** A `01-stakeholders.md` map with rows for 5–8 stakeholders and columns for role · goal · influence · concern · decision they own · evidence they trust · reporting cadence · escalation trigger.
 
-**Superpower moment.** The team can see how every phase runs, where AI participates, and who is accountable when the checkpoint fires — the operating model that keeps a maturity gain from decaying.
+**Superpower moment.** Your status report and adoption plan now know which stakeholder needs which evidence, instead of broadcasting the same update to everyone.
+
+**AI speed/scale moment.** AI clusters notes into likely stakeholder goals and concerns; you spend the saved time resolving conflicts and deciding which expectations bind the project.
 
 **Steps.**
-1. For each phase, name the ritual and cadence (intake = triage, weekly; build = sprint, biweekly; learn = retro, biweekly).
-2. Name the AI checkpoint per phase — the point an agent / AI step participates — and the gate it must pass.
-3. Name the inputs and outputs per phase so the handoff is explicit.
-4. Assign **one** accountable owner role per checkpoint (not "the team", not two names).
-5. Render the table as a visual in a diagram tool; save the table as `01-operating-model.md` and embed or link the diagram.
+1. List the stakeholders named in the project context and source notes.
+2. Ask AI to draft a stakeholder matrix with the Goal fields.
+3. Mark influence as high / medium / low and name the decision each stakeholder owns.
+4. Add one reporting cadence and one escalation trigger per high-influence stakeholder.
+5. Save `01-stakeholders.md`.
+
+**Human-owned call.** You own which stakeholder expectation is binding and which conflict needs escalation; AI can infer patterns, but it cannot negotiate commitment.
 
 **Tips:**
-- "The team owns it" → name one accountable role per checkpoint, or no one runs it.
-- A checkpoint with no gate → name what it must pass (a lint, a review, a threshold), or it's a meeting.
-- Two owners on one checkpoint → that's zero owners under pressure; pick one accountable, others consulted.
-- Inputs / outputs left implicit → the handoff breaks at the phase boundary; name both.
+- Stakeholder list has names but no goals → the map will not guide delivery; add the goal.
+- Influence is the same for everyone → separate decision power from interest.
+- Evidence need is vague → name the signal: metric, demo, gate result, risk burndown, or status line.
+- Escalation trigger missing → the first conflict will be handled too late.
 
-**Outcome.** You can design a per-phase operating model that names the ritual, cadence, AI checkpoint, and single accountable owner — the spine the rest of the governance hangs off.
+**Outcome.** You can map stakeholders so delivery reporting and adoption decisions answer the right audience.
 
 **Links.**
 - [Delivery Manager Playbook](https://leap.epam.com/ai-maturity-program/delivery-manager-playbook)
-- [Mermaid Live — render the phase flow](https://mermaid.live/)
 
 ---
 
-##### Kata K 10.D.3 — Write the asset-governance policy
+##### Kata K 10.D.3 — Build staffing and capability scenarios
 
 ```yaml
 kata_id: 10.D.3
-consumes_from: 10.D.2
-dependency_fallback: artefacts/1000-deep/_fallbacks/01-operating-model.md
+consumes_from: 10.D.1, 10.D.2
+dependency_fallback: artefacts/1000-deep/_fallbacks/fallback-chain-pack.md
 ```
 
-**Time:** ~30 min | **Difficulty:** Advanced
+**Time:** ~30 min | **Difficulty:** Intermediate
 **Audience:** Delivery Manager / Project Manager specialists
-**Micro-skill:** defining ownership + review cadence + a deprecation kill-switch for Skills / prompts / rule files / playbooks.
+**Micro-skill:** comparing staffing scenarios by cost / speed / risk, capability gap, and AI-assisted work assumption.
 
-**Tools, cost, and access**
-- Primary tool: a Markdown editor + a Git repo (the version-control location is part of the policy) — free
-- Alternatives: EPAM DIAL to draft the policy table and the worked deprecation example; your team's wiki for the human-readable copy
-- If you don't have access: draft the four-class table on paper and transcribe — the deprecation rule is the artefact
+**Tools, cost, and access:**
+- Primary tool: Excel / Google Sheets + DIAL or Claude / ChatGPT — free or approved internal access
+- Alternatives: staffing sheet from the Wide path; EPAM people-search sources or Radar MCP server if available
+- If you don't have access: create a two-scenario Markdown table and mark unknown availability as a risk
 
-**Challenge.** Reusable assets are how the Reusability dimension climbs from L2 (a shared folder) to L3 (codified, reviewed). The part every team skips is deprecation — and without a kill-switch, retired prompts and stale rule files compound into noise the next agent cites as current truth, and the dimension stalls at L2 forever.
+**Challenge.** A staffing plan that changes only headcount does not help a manager decide. A real scenario changes the delivery bet: cost, speed, risk, capability coverage, ramp, and what AI-assisted work changes.
 
-**Input.** `01-operating-model.md` (the assets each checkpoint depends on).
-> If you skipped K 10.D.2, use the ERP-team operating model: [`artefacts/1000-deep/_fallbacks/01-operating-model.md`](artefacts/1000-deep/_fallbacks/01-operating-model.md). (Dependency-fallback rule.)
+**Input.** `00-project-context.md`, `01-stakeholders.md`, the Wide staffing sheet if available, and known team availability.
+> If you skipped earlier katas, use the staffing section of `./modules/1000-management/artefacts/1000-deep/_fallbacks/fallback-chain-pack.md`. (Dependency-fallback rule.)
 
-**Goal.** A `02-asset-governance.md` with a row per asset class ([Skills](../000-glossary.md#skill) · prompts · rule files · playbooks) naming: a named **owner** role, a **review cadence**, a **deprecation policy** with an explicit kill-switch rule (the trigger, who decides, where the tombstone lives), and the version-control location. It includes at least one concrete deprecation example.
+**Goal.** A `02-staffing-scenario.xlsx` or `02-staffing-scenario.md` with 2–3 variants: roles · level / seniority · ramp · capacity · capability gap · AI-assisted work assumption · cost / speed / risk bet · recommendation.
 
-**Superpower moment.** The team's reusable assets stop rotting — every Skill, prompt, and rule file has an owner, a review date, and a defined way to die — the Conditions lever made operational.
+**Superpower moment.** You can show the sponsor why one staffing option is faster, cheaper, or safer, and where AI changes the capacity plan.
+
+**AI speed/scale moment.** AI drafts candidate staffing variants from scope and constraints; you spend the saved time testing whether the trade-off is real and whether capability gaps are covered.
 
 **Steps.**
-1. List the four asset classes as rows; for each, name the version-control location.
-2. Assign a named owner role per asset class.
-3. Set a review cadence per class (rule files monthly; playbooks quarterly).
-4. Write the deprecation policy: the trigger (unused 60 days / superseded / failed review), who decides, where the retired asset's tombstone lives.
-5. Add one worked deprecation example (a superseded prompt retired with a pointer to its replacement). Save.
+1. Start from the project milestones and required capabilities.
+2. Draft two or three staffing scenarios: lean, balanced, and fast, or the closest meaningful options for your project.
+3. For each scenario, name the capability gap and the AI-assisted work assumption.
+4. If approved EPAM people-search or Radar MCP access exists, search for relevant capability signals or adjacent teams; record search terms and validation status.
+5. Recommend one scenario and state the risk you accept. Save.
+
+**Human-owned call.** You own the staffing recommendation, trade-off, and people-fit decision; AI and MCP search can surface options, but they cannot commit people or budget.
 
 **Tips:**
-- No deprecation policy → old assets compound into noise; force a kill-switch rule.
-- Owner = "the team" → assets with no named owner go stale unreviewed; name a role.
-- Assets in a shared drive, not version control → that's L2, not L3; the location must be the repo.
-- A review cadence with no trigger to retire → reviewing without retiring only grows the pile.
+- Variants differ only by headcount → each scenario needs a different cost / speed / risk bet.
+- Capability gaps hidden in notes → put them in the table.
+- AI-assisted work assumption has no owner → name who validates the assumption.
+- Radar/MCP result treated as staffed capacity → mark it as candidate evidence until availability is confirmed.
 
-**Outcome.** You can write an asset-governance policy with ownership, a review cadence, and a deprecation kill-switch for Skills / prompts / rule files / playbooks — the rule that moves Reusability from L2 to L3.
+**Outcome.** You can compare staffing scenarios that expose delivery trade-offs instead of hiding them inside a single plan.
 
 **Links.**
-- [AI Champion Playbook](https://leap.epam.com/ai-maturity-program/ai-champion-playbook)
-- [AI-SDLC Maturity Framework — Reusability dimension](https://leap.epam.com/sp/ai-maturity-program/framework)
+- [EPAM AI Tools Catalog](https://telescope.epam.com/ai/search)
 
 ---
 
-##### Kata K 10.D.4 — Define quality and risk gates with enforcement
+##### Kata K 10.D.4 — Build the project second brain and status loop
 
 ```yaml
 kata_id: 10.D.4
-consumes_from: 10.D.2, 10.D.1
-dependency_fallback: artefacts/1000-deep/_fallbacks/01-operating-model.md
+consumes_from: 10.D.1, 10.D.2, 10.D.3
+dependency_fallback: artefacts/1000-deep/_fallbacks/fallback-chain-pack.md
 ```
 
-**Time:** ~30 min | **Difficulty:** Advanced
+**Time:** ~30 min | **Difficulty:** Intermediate
 **Audience:** Delivery Manager / Project Manager specialists
-**Micro-skill:** defining required checks + eval gates with numeric thresholds + escalation path + IP/data-leakage rules per phase, each naming its enforcement mechanism.
+**Micro-skill:** creating a governed project knowledge map and weekly status-report loop, with MCP-assisted search where available.
 
-**Tools, cost, and access**
-- Primary tool: a Markdown editor + EPAM DIAL to draft the gate table — free
-- Alternatives: a spreadsheet for the gate table; the [EPAM GenAI policy](https://policy.epam.com/pages/policies/epam-acceptable-use-of-ai) and Data Classification Matrix as the source for the data-leakage block
-- If you don't have access: build the gate table by hand against the GenAI policy — the enforcement mechanism per gate is the artefact
+**Tools, cost, and access:**
+- Primary tool: DIAL or Claude / ChatGPT + Markdown; approved MCP server access if available
+- Alternatives: Confluence, SharePoint, Git repo, Jira, Teams transcript export, manual people/knowledge search
+- If you don't have MCP access: document the manual source path and the owner who can validate it
 
-**Challenge.** A gate written as "we'll check quality" stops nothing — bad AI work ships because no system actually blocked it. The discipline that makes a gate real is naming its enforcement mechanism (CI, review, or signoff) alongside a numeric threshold. For AI work the gates also carry IP and data-leakage rules — which tool tier handles which data class. The DM/PM does not author the evals; the DM/PM gates the release on them.
+**Challenge.** A second brain becomes useful only when the project can trust it. A folder of notes becomes stale. A status report written from memory misses risk movement. The PM/DM needs a governed knowledge map and a weekly status loop that can answer: what changed, what is blocked, who needs a decision, and what customer benefit is moving.
 
-**Input.** `01-operating-model.md` (the checkpoints to gate) and `00-baseline.md` (the weak phases that most need gating).
-> If you skipped the earlier katas, gate the build and validate phases of the ERP-team sample: [`artefacts/1000-deep/_fallbacks/01-operating-model.md`](artefacts/1000-deep/_fallbacks/01-operating-model.md). (Dependency-fallback rule.)
+**Input.** `00-project-context.md`, `01-stakeholders.md`, `02-staffing-scenario.*`, source locations, meeting notes, risk log, and status history.
+> If you skipped earlier katas, use the command-center section of `./modules/1000-management/artefacts/1000-deep/_fallbacks/fallback-chain-pack.md`. (Dependency-fallback rule.)
 
-**Goal.** A `03-gates.md` with a gate table (rows = per-phase gates; columns = **required check** · **numeric threshold** · **enforcement mechanism** (CI / review / signoff) · **escalation path**) plus an **IP / data-leakage rules** block (data class → permitted tool tier, against the EPAM GenAI policy and Data Classification Matrix). Every gate row names an enforcement mechanism.
+**Goal.** A `03-command-center.md` containing: source map · owner and freshness rule per source · privacy/Safe Harbor boundary · MCP/Radar search notes if used · weekly status-report skeleton · prompt for generating the first draft from approved sources.
 
-**Superpower moment.** Every gate in the programme actually stops something — a number to clear and a system that enforces it — so "we gate AI work" is a mechanism, not a slogan.
+**Superpower moment.** The project can produce a current status report and retrieve trusted context without rebuilding the story from scattered chats.
+
+**AI speed/scale moment.** AI turns scattered notes into a source map and status-report skeleton; you spend the saved time deciding source trust, freshness, and what cannot enter an AI tool.
 
 **Steps.**
-1. For each phase (start with the two weak phases), name the required check.
-2. Attach a numeric threshold to each (eval pass-rate ≥ X%; lint = 0 errors; coverage ≥ Y%).
-3. Name the enforcement mechanism per gate: CI check, human review, or signoff — no mechanism, no gate.
-4. Name the escalation path when a gate fails (who decides to override or block).
-5. Add the IP / data-leakage block: data class → permitted tool tier, cross-checked against the GenAI policy and Data Classification Matrix. Save.
+1. List the source locations: charter, backlog, risk log, decisions, meeting notes, staffing plan, telemetry, and stakeholder map.
+2. Add owner, freshness rule, and privacy/Safe Harbor boundary per source.
+3. If MCP/Radar search is available, run one people or knowledge search relevant to a staffing/capability gap; record query, result, and validation status.
+4. Write the weekly status-report skeleton: delivery health, milestone movement, risks/issues, decisions needed, staffing/capability notes, AI-adoption signal, customer-benefit evidence.
+5. Add a short approved-source prompt for drafting the report. Save.
+
+**Human-owned call.** You own source trust, status truth, and sharing boundaries; AI can draft the report, but the manager signs what is current, safe, and action-worthy.
 
 **Tips:**
-- A gate as a wishlist ("ensure quality") → every gate names CI, review, or signoff as its mechanism.
-- A threshold as an adjective ("high pass rate") → put a number on it.
-- No escalation path → a failed gate with no named decider stalls the release; name who calls it.
-- Data-leakage rules omitted → an AI gate with no data-class-to-tool-tier rule leaks; add the block.
+- Second brain has no owner or freshness rule → it will become stale; add both.
+- MCP search output has no validation status → mark it candidate-only.
+- Status report has activity but no decision needed → add the ask or remove the line.
+- Client-sensitive data source has no boundary → do not feed it to AI until authorization is explicit.
 
-**Outcome.** You can define quality and risk gates per phase, each naming a numeric threshold and an enforcement mechanism, with an escalation path and IP/data-leakage rules — gates that block, not gates that hope.
+**Outcome.** You can build a project second brain and status loop that make delivery knowledge reusable, current, and safe.
 
 **Links.**
-- [EPAM GenAI policy and Data Classification Matrix](https://policy.epam.com/pages/policies/epam-acceptable-use-of-ai)
-- [AI-SDLC Maturity Framework](https://leap.epam.com/sp/ai-maturity-program/framework)
+- [EPAM Gen AI policy and Data Classification Matrix](https://policy.epam.com/pages/policies/epam-acceptable-use-of-ai)
 
 ---
 
-##### Kata K 10.D.5 — Specify the adoption and outcome telemetry
+##### Kata K 10.D.5 — Score maturity against project outcomes
 
 ```yaml
 kata_id: 10.D.5
-consumes_from: 10.D.2
-dependency_fallback: artefacts/1000-deep/_fallbacks/gateway-log-sample.md
+consumes_from: 10.D.1, 10.D.4
+dependency_fallback: artefacts/1000-deep/_fallbacks/fallback-chain-pack.md
 ```
 
 **Time:** ~30 min | **Difficulty:** Advanced
 **Audience:** Delivery Manager / Project Manager specialists
-**Micro-skill:** defining per-phase adoption and outcome metrics, each with a denominator, a collection method, a reviewer, and a cadence.
+**Micro-skill:** scoring AI-SDLC maturity with evidence and linking weak phases to project outcomes.
 
-**Tools, cost, and access**
-- Primary tool: a spreadsheet (Google Sheets / Excel — the adoption and outcome metric families are separate tabs) + the Module 800 gateway logs (the usage / cost export) — free
-- Alternatives: an evaluation/observability tool — [LangSmith](https://www.langchain.com/langsmith), Arize Phoenix, or W&B Weave — to ground the "tool telemetry vs manual" collection-method choice; EPAM DIAL to draft the metric tables
-- If you don't have access to gateway logs: use the sample export below and set denominators against it
+**Tools, cost, and access:**
+- Primary tool: DIAL + the AI-SDLC Maturity Framework rubric + Markdown table — approved internal access
+- Alternatives: spreadsheet for the rubric; manual scoring from the framework page
+- If you don't have access: use the fallback baseline and score by hand
 
-**Challenge.** Maturity is measured, not asserted — and "adoption is high" with no denominator is the vanity metric that games itself. The discipline is specifying, per phase, an adoption metric (is the team using AI?) and an outcome metric (is it paying off?), each with a defined denominator, a collection method (tool telemetry vs manual), a reviewer, and a cadence.
+**Challenge.** A maturity baseline is useful only when it explains which project result is at risk. An all-L2 baseline hides weak phases. A baseline disconnected from client outcomes cannot guide adoption.
 
-**Input.** `01-operating-model.md` (the phases to instrument) and the **Module 800 gateway logs / tool-usage export** (the log input for real denominators).
-> If you skipped K 10.D.2 or have no gateway access, use the sample usage / cost export: [`artefacts/1000-deep/_fallbacks/gateway-log-sample.md`](artefacts/1000-deep/_fallbacks/gateway-log-sample.md). (Dependency-fallback rule.)
+**Input.** `00-project-context.md` and `03-command-center.md`, plus real artefacts, telemetry, and evidence from the team.
+> If you skipped earlier katas, use the maturity-baseline section of `./modules/1000-management/artefacts/1000-deep/_fallbacks/fallback-chain-pack.md`. (Dependency-fallback rule.)
 
-**Goal.** A `04-telemetry.xlsx` with two tabs (adoption and outcome): rows = per-phase metrics; columns = **metric** · **denominator** · **collection method** (tool telemetry / manual) · **reviewer** · **cadence**. Adoption metrics define what the percentage is *of* (sessions / PRs / stories); outcome metrics name a baseline. It includes the AI-cost-per-feature line sourced from the gateway logs.
+**Goal.** A `04-maturity-baseline.md` table: rows = six SDLC phases; columns = L0–L3 score · evidence statement · weak/strong signal · project outcome affected · first adoption hypothesis. It names the two weakest phases and includes at least one L0 or L1 unless evidence proves otherwise.
 
-**Superpower moment.** The programme reads off real numbers, not assertions — every metric has a denominator, a source, a reviewer, and a clock — so the maturity claim is defensible.
+**Superpower moment.** The baseline shows not only where the team sits, but which project result each weak phase threatens.
+
+**AI speed/scale moment.** AI drafts the rubric fill from project evidence; you spend the saved time challenging weak evidence and tying scores to outcomes.
 
 **Steps.**
-1. For each phase, name one adoption metric (sessions, AI-assisted PRs, stories with AI-drafted ACs).
-2. Define the denominator for each — the thing the percentage is computed against — and the collection method (tool telemetry vs manual).
-3. For each phase, name one outcome metric (cycle time, defect-escape rate, cost per feature) with a baseline.
-4. Add the AI-cost-per-feature line sourced from the Module 800 gateway logs at team / feature / model granularity.
-5. Name a reviewer and a cadence per metric. Keep adoption and outcome on separate tabs; save the workbook.
+1. List intake, plan, build, validate, handoff, and learn as rows.
+2. Score each phase L0–L3 against the AI-SDLC Maturity Framework.
+3. Add one evidence statement per score: artefact, repo path, telemetry line, or observed behaviour.
+4. Link each weak phase to a project result from `00-project-context.md`.
+5. Name the two weakest phases and one adoption hypothesis for each. Save.
+
+**Human-owned call.** You own the final maturity score and the outcome link; AI can summarize evidence, but it cannot sign the baseline.
 
 **Tips:**
-- "Adoption %" with no denominator → define it (sessions / PRs / stories) or it games itself.
-- An outcome metric with no baseline → you can't show movement without a before; name the baseline.
-- A metric with no reviewer or cadence → an unread metric is a number nobody acts on; assign both.
-- AI cost guessed → source it from the gateway logs, not a finance estimate.
+- Every phase scored L2 → force one evidenced low score or explain the evidence.
+- Score has no evidence statement → delete or downgrade the score.
+- Outcome link says "delivery" → name the concrete result.
+- Adoption hypothesis does not address the weak phase → rewrite it.
 
-**Outcome.** You can specify an adoption- and outcome-telemetry set per phase, each metric with a denominator, a collection method, a reviewer, and a cadence — the evidence that separates real adoption from a licence count.
+**Outcome.** You can score maturity as a delivery diagnosis, not a generic AI-readiness exercise.
+
+**Links.**
+- [AI-SDLC Maturity Framework — the L1–L3 rubric](https://leap.epam.com/sp/ai-maturity-program/framework)
+
+---
+
+##### Kata K 10.D.6 — Design outcome-tied AI checkpoints
+
+```yaml
+kata_id: 10.D.6
+consumes_from: 10.D.4, 10.D.5
+dependency_fallback: artefacts/1000-deep/_fallbacks/fallback-chain-pack.md
+```
+
+**Time:** ~30 min | **Difficulty:** Advanced
+**Audience:** Delivery Manager / Project Manager specialists
+**Micro-skill:** designing the per-phase operating model with AI checkpoints, owners, rollout stage, and exit gate.
+
+**Tools, cost, and access:**
+- Primary tool: DIAL + Mermaid Live / draw.io / Miro + Markdown — free or approved internal access
+- Alternatives: spreadsheet operating model; FigJam / Lucidchart
+- If you don't have access to a diagram tool: save the Mermaid source as a fenced code block
+
+**Challenge.** A maturity gain that is not wired into project rituals decays by the next sprint. The operating model makes adoption visible: where AI participates, who owns the checkpoint, what gate it passes, and which project result it improves.
+
+**Input.** `03-command-center.md` and `04-maturity-baseline.md`.
+> If you skipped earlier katas, use the operating-model section of `./modules/1000-management/artefacts/1000-deep/_fallbacks/fallback-chain-pack.md`. (Dependency-fallback rule.)
+
+**Goal.** A `05-operating-model.md` with a per-phase table: ritual · cadence · AI checkpoint · inputs · outputs · single accountable owner · rollout stage · exit gate · project outcome improved, plus a rendered or source-form diagram.
+
+**Superpower moment.** The team can see where AI participates in delivery, who owns it, and why that checkpoint exists.
+
+**AI speed/scale moment.** AI drafts the phase grid and Mermaid source; you spend the saved time checking ownership, exit gates, and outcome fit.
+
+**Steps.**
+1. For each phase, name the existing ritual and cadence.
+2. Add the AI checkpoint and the gate it must pass.
+3. Name inputs, outputs, and one accountable owner.
+4. Add rollout stage (pilot / expand / standardize) and exit gate.
+5. Link the checkpoint to a project outcome from the baseline. Save the table and diagram.
+
+**Human-owned call.** You own accountability assignment and readiness to move from pilot to expand or standardize.
+
+**Tips:**
+- Owner says "team" → name one accountable role.
+- Checkpoint has no outcome link → it is adoption theatre; tie it to a project result.
+- Exit gate is subjective → put a number, artefact, or signoff on it.
+- Inputs/outputs missing → the handoff will fail at the phase boundary.
+
+**Outcome.** You can design an AI operating model where every checkpoint has an owner, gate, rollout stage, and project reason.
+
+**Links.**
+- [Delivery Manager Playbook](https://leap.epam.com/ai-maturity-program/delivery-manager-playbook)
+
+---
+
+##### Kata K 10.D.7 — Define Safe Harbor quality and risk gates
+
+```yaml
+kata_id: 10.D.7
+consumes_from: 10.D.5, 10.D.6
+dependency_fallback: artefacts/1000-deep/_fallbacks/fallback-chain-pack.md
+```
+
+**Time:** ~30 min | **Difficulty:** Advanced
+**Audience:** Delivery Manager / Project Manager specialists
+**Micro-skill:** defining required checks, thresholds, enforcement, escalation, and AI-use authorization per phase.
+
+**Tools, cost, and access:**
+- Primary tool: Markdown editor + DIAL to draft the gate table — free or approved internal access
+- Alternatives: spreadsheet gate table; AI Governance at EPAM Advisory pack; EPAM GenAI policy and Data Classification Matrix
+- If you don't have access: build the gate table by hand against the Safe Harbor summary in Materials
+
+**Challenge.** A gate written as "check quality" stops nothing. For AI work, a gate must also answer whether the tool, data class, client authorization, and Legal trigger are clear before the work proceeds.
+
+**Input.** `04-maturity-baseline.md` and `05-operating-model.md`.
+> If you skipped earlier katas, use the gates section of `./modules/1000-management/artefacts/1000-deep/_fallbacks/fallback-chain-pack.md`. (Dependency-fallback rule.)
+
+**Goal.** A `06-gates.md` table with rows for the highest-risk phase gates and columns for required check · numeric threshold · enforcement mechanism · escalation path · AI-use authorization row · customer-risk prevented, plus a Safe Harbor block.
+
+**Superpower moment.** The adoption plan has gates that stop unsafe or low-quality AI work before it reaches the client.
+
+**AI speed/scale moment.** AI drafts likely gate rows and data-class mappings; you spend the saved time checking policy fit, contract authorization, and escalation.
+
+**Steps.**
+1. Pick the highest-risk phases from the baseline.
+2. Name the required check and numeric threshold per gate.
+3. Name enforcement mechanism: CI, review, or signoff.
+4. Name escalation path and customer risk prevented.
+5. Add the authorization row: approved tool, data class, permitted tier, client authorization source, Legal trigger.
+6. Add Safe Harbor handling for Public/Internal, Confidential, Strictly Confidential, PII, credentials/secrets, and source code. Save.
+
+**Human-owned call.** You own the gate threshold, override/escalation decision, and authorization signoff; AI cannot decide contract scope or Legal sufficiency.
+
+**Tips:**
+- Threshold says "high" → replace with a number.
+- Gate has no enforcement mechanism → it cannot block anything.
+- Authorization row omitted → the gate can pass quality while failing policy.
+- Customer risk prevented is blank → the gate is not tied to delivery value.
+
+**Outcome.** You can define delivery gates that protect quality, policy, and customer outcomes.
+
+**Links.**
+- [EPAM GenAI policy and Data Classification Matrix](https://policy.epam.com/pages/policies/epam-acceptable-use-of-ai)
+
+---
+
+##### Kata K 10.D.8 — Specify telemetry and the status report
+
+```yaml
+kata_id: 10.D.8
+consumes_from: 10.D.1, 10.D.2, 10.D.4, 10.D.6, 10.D.7
+dependency_fallback: artefacts/1000-deep/_fallbacks/fallback-chain-pack.md
+```
+
+**Time:** ~30 min | **Difficulty:** Advanced
+**Audience:** Delivery Manager / Project Manager specialists
+**Micro-skill:** defining adoption and outcome telemetry that feeds a weekly status report and customer-benefit narrative.
+
+**Tools, cost, and access:**
+- Primary tool: Excel / Google Sheets + DIAL + Jira/Confluence or gateway logs — free or approved internal access
+- Alternatives: Power BI / Looker / Tableau; manual status table for small teams
+- If you don't have telemetry access: use the fallback sample and mark each missing source as an action
+
+**Challenge.** Adoption metrics are weak unless they change what the manager reports and does. The status report needs both families: adoption signals that show the team is using AI, and outcome signals that show whether the client benefits.
+
+**Input.** `00-project-context.md`, `01-stakeholders.md`, `03-command-center.md`, `05-operating-model.md`, and `06-gates.md`.
+> If you skipped earlier katas, use the telemetry-status section of `./modules/1000-management/artefacts/1000-deep/_fallbacks/fallback-chain-pack.md`; if you have no gateway access, use `./modules/1000-management/artefacts/1000-deep/_fallbacks/gateway-log-sample.md`. (Dependency-fallback rule.)
+
+**Goal.** A `07-telemetry-status.md` or workbook containing adoption metrics, outcome metrics, denominator/source/reviewer/cadence per metric, and a one-page weekly status report skeleton for the top stakeholders.
+
+**Superpower moment.** Your status report stops being a narrative recap and becomes a decision surface tied to adoption and customer benefit.
+
+**AI speed/scale moment.** AI proposes metric candidates and drafts the status skeleton; you spend the saved time rejecting vanity metrics and choosing stakeholder-ready evidence.
+
+**Steps.**
+1. Pick 2–3 adoption metrics and define denominator, source, reviewer, and cadence.
+2. Pick 2–3 outcome metrics from the project context and define baseline, source, reviewer, and cadence.
+3. Add AI cost per feature or equivalent cost denominator if gateway logs exist.
+4. Map each metric to the stakeholder who needs it.
+5. Draft the weekly status skeleton: health, movement, risks, decisions needed, AI adoption signal, customer benefit, next action. Save.
+
+**Human-owned call.** You own which metric is decision-grade and what status the sponsor sees; AI can draft candidates, but the manager signs the report.
+
+**Tips:**
+- Adoption percentage has no denominator → define what the percentage is computed against.
+- Outcome metric has no baseline → you cannot show movement.
+- Status report has no decision needed → add the ask or remove the section.
+- Metric has no stakeholder → it may be telemetry clutter.
+
+**Outcome.** You can specify telemetry that feeds reporting and proves whether adoption changes customer outcomes.
 
 **Links.**
 - [AI Tools Cost Tracking — Delivery Manager Playbook](https://leap.epam.com/ai-maturity-program/delivery-manager-playbook/ai-tools-cost-tracking)
@@ -268,95 +433,54 @@ dependency_fallback: artefacts/1000-deep/_fallbacks/gateway-log-sample.md
 
 ---
 
-##### Kata K 10.D.6 — Build the champion network
+##### Kata K 10.D.9 — Assemble the 90-day customer-benefit adoption plan
 
 ```yaml
-kata_id: 10.D.6
-consumes_from: 10.D.1, 10.D.3
-dependency_fallback: artefacts/1000-deep/_fallbacks/00-baseline.md
+kata_id: 10.D.9
+consumes_from: 10.D.1, 10.D.2, 10.D.3, 10.D.4, 10.D.5, 10.D.6, 10.D.7, 10.D.8
+dependency_fallback: artefacts/1000-deep/_fallbacks/fallback-chain-pack.md
 ```
 
 **Time:** ~30 min | **Difficulty:** Advanced
 **Audience:** Delivery Manager / Project Manager specialists
-**Micro-skill:** defining champion identification criteria + an enablement plan + a demo-and-collect cadence + recognition, with budgeted protected time.
+**Micro-skill:** assembling a 90-day customer-benefit adoption plan with champion enablement, evidence, status cadence, and bootcamp win criteria.
 
-**Tools, cost, and access**
-- Primary tool: a Markdown editor + EPAM DIAL to draft the criteria and the network table — free
-- Alternatives: your staffing sheet (the protected-time percentage is a staffing line); a spreadsheet for the network table
-- If you don't have access: draft the criteria and the per-role table on paper — the budgeted time percentage is the artefact
+**Tools, cost, and access:**
+- Primary tool: Markdown editor + DIAL to reconcile the artefact chain — free or approved internal access
+- Alternatives: spreadsheet for the target table; Google Docs for the exec readout
+- If you don't have access: assemble the plan by hand from the fallback chain pack
 
-**Challenge.** Good practice that lives in one person's head never spreads — the [AI Champion](../000-glossary.md#ai-champion) (the Enthusiast lever from Wide), missing in fact. A champion network spreads it, but only if the time is funded: a champion with no budgeted time dies on the first busy sprint, and the network becomes a decorative list of names.
+**Challenge.** The final plan must not say "raise maturity" and stop there. It must say what the customer gets, who owns the change, how the sponsor sees progress, and what evidence proves the bootcamp win.
 
-**Input.** `00-baseline.md` (where the team is weak) and `02-asset-governance.md` (the assets champions collect into).
-> If you skipped the earlier katas, use the ERP-team baseline: [`artefacts/1000-deep/_fallbacks/00-baseline.md`](artefacts/1000-deep/_fallbacks/00-baseline.md). (Dependency-fallback rule.)
+**Input.** Everything: `00-project-context.md` · `01-stakeholders.md` · `02-staffing-scenario.*` · `03-command-center.md` · `04-maturity-baseline.md` · `05-operating-model.md` · `06-gates.md` · `07-telemetry-status.md`.
+> If any prior kata was skipped, use the complete fallback chain pack: `./modules/1000-management/artefacts/1000-deep/_fallbacks/fallback-chain-pack.md`. (Dependency-fallback rule.)
 
-**Goal.** A `05-champions.md` naming: **identification criteria** (high DAU + builds reusable assets + teaches), the **enablement plan**, a **demo-and-collect cadence** (champions surface assets; the programme collects them into the shared repo per the asset-governance policy), **recognition**, and a **budgeted protected-time percentage** per champion. One champion per core role.
+**Goal.** An `08-90day-benefits-plan.md` with: target maturity by phase · customer benefit per target · falsifiable evidence statement · owner · gate/telemetry proof · Champion or enablement support · status-report audience · 30/60/90 cadence · bootcamp win evidence · sponsor ask.
 
-**Superpower moment.** Good practice stops living in one person's head — a funded network with criteria, a demo-and-collect cadence, and recognition spreads it across the team.
+**Superpower moment.** You can hand a sponsor one plan that connects AI adoption to project outcomes, customer benefit, and evidence the bootcamp can grade.
 
-**Steps.**
-1. Write the identification criteria — what makes someone a champion (not "volunteers").
-2. Name one champion per core role on the team.
-3. Set the budgeted protected-time percentage per champion — the non-negotiable line.
-4. Define the demo-and-collect cadence: champions demo; the programme collects assets into the shared repo.
-5. Name the recognition mechanism. Save.
-
-**Tips:**
-- Champions with no budgeted time → the network dies on the first busy sprint; fund a percentage.
-- "Anyone enthusiastic" → set criteria (DAU + builds assets + teaches), or you select for noise.
-- No demo-and-collect cadence → champions build assets nobody reuses; route them into the shared repo.
-- No recognition → unrewarded extra work stops; name how champions are recognised.
-
-**Outcome.** You can build a champion network with identification criteria, budgeted protected time, and a demo-and-collect cadence — the funded mechanism that spreads good practice past the person who found it.
-
-**Links.**
-- [AI Champion Playbook](https://leap.epam.com/ai-maturity-program/ai-champion-playbook)
-- [Delivery Manager Playbook](https://leap.epam.com/ai-maturity-program/delivery-manager-playbook)
-
----
-
-##### Kata K 10.D.7 — Assemble the 90-day adoption plan
-
-```yaml
-kata_id: 10.D.7
-consumes_from: 10.D.1, 10.D.2, 10.D.3, 10.D.4, 10.D.5, 10.D.6
-dependency_fallback: artefacts/1000-deep/_fallbacks/05-champions.md
-```
-
-**Time:** ~30 min | **Difficulty:** Advanced
-**Audience:** Delivery Manager / Project Manager specialists
-**Micro-skill:** assembling target maturity per phase by day-90 with a falsifiable evidence statement per target, a review cadence, and an exec readout.
-
-**Tools, cost, and access**
-- Primary tool: a Markdown editor + EPAM DIAL to assemble and reconcile the plan — free
-- Alternatives: a spreadsheet for the per-phase target table; Google Docs for the one-page exec readout
-- If you don't have access: assemble the plan by hand from your prior six artefacts — the falsifiable evidence statement per target is the skill
-
-**Challenge.** This is the payload the whole series builds toward — the plan a delivery lead runs and a programme lead grades. An ambitious target with no evidence is a slogan: "build reaches L3" means nothing without the statement that would prove it. The discipline is a falsifiable evidence statement on every target, plus a review cadence and an exec readout the [Executive Sponsor](../000-glossary.md#executive-sponsor) acts on.
-
-**Input.** Everything: `00-baseline.md` · `01-operating-model.md` · `02-asset-governance.md` · `03-gates.md` · `04-telemetry.xlsx` · `05-champions.md`.
-> If any prior kata was skipped, paste a one-line placeholder for the missing input and proceed — the evidence-statement check still catches the gap. Fallback for the most recent input: [`artefacts/1000-deep/_fallbacks/05-champions.md`](artefacts/1000-deep/_fallbacks/05-champions.md). (Dependency-fallback rule.)
-
-**Goal.** A `06-90day-plan.md` with: a per-phase table of **target maturity by day-90** · **the falsifiable evidence statement** required for each target · the **owner** · the gate and telemetry that prove it (from D.4/D.5); a **review cadence** (biweekly working reviews + **30/60/90 milestones**); and a one-page **exec readout** for the Executive Sponsor. Every target carries a falsifiable evidence statement.
-
-**Superpower moment.** You hand a delivery lead one plan that moves a team up the ladder on evidence — every target falsifiable, every gain owned, gated, and measured — gradeable in 90 days, not taken on faith.
+**AI speed/scale moment.** AI assembles and cross-checks the eight prior artefacts into one plan; you spend the saved time rejecting fantasy targets and deciding the sponsor ask.
 
 **Steps.**
-1. Pull each phase's current score from `00-baseline.md`; set a day-90 target (a stretch the team can hit, not a fantasy).
-2. For each target, write the falsifiable evidence statement that proves it (the artefact + the telemetry threshold from D.5 + the gate from D.4).
-3. Name the owner per target (from the operating model).
-4. Set the review cadence: biweekly working reviews plus 30/60/90 milestone checkpoints.
-5. Write the one-page exec readout — targets, owners, the one biggest risk, the ask of the Executive Sponsor.
-6. Reconcile against the prior six artefacts — does every target trace to a gate and a metric? Patch gaps. Save.
+1. Pull the two weakest phases and adoption hypotheses from `04-maturity-baseline.md`.
+2. For each target, write the customer benefit and falsifiable evidence statement.
+3. Name the owner, gate, telemetry, and status-report audience.
+4. Add Champion/enablement support and protected-time needs where the target requires behaviour change.
+5. Set 30/60/90 review milestones and the sponsor ask.
+6. Add the bootcamp win evidence: artefact, metric, or demo that proves the learning outcome.
+7. Reconcile the plan against the project context and stakeholder map. Save.
+
+**Human-owned call.** You own the day-90 commitment, customer-benefit claim, protected-time ask, and sponsor escalation; AI can reconcile the plan, but the delivery commitment is yours.
 
 **Tips:**
-- A target with no evidence statement → it's a slogan; every target gets a falsifiable proof.
-- Day-90 targets the team can't hit → fantasy targets fail the programme; stretch within real capacity.
-- No 30/60/90 milestones → a 90-day plan with one checkpoint at day 90 can't be corrected; add the milestones.
-- An exec readout that's the full plan → the sponsor reads one page; trim to targets, risk, and the ask.
+- Target says "L3" but no customer benefit → add the benefit or drop the target.
+- Evidence statement cannot be disproved → make it falsifiable with an artefact or metric.
+- Champion support missing → the behaviour change has no owner.
+- Sponsor ask is absent → the plan cannot clear funding or policy blockers.
+- Bootcamp evidence is vague → name what will be shown.
 
-**Outcome.** You can assemble a 90-day adoption plan with target maturity per phase, a falsifiable evidence statement per target, a review cadence with 30/60/90 milestones, and an exec readout — the plan a delivery lead runs to move a team up the L1–L3 ladder.
+**Outcome.** You can assemble a 90-day AI adoption plan that proves what the customer receives from the adoption work.
 
 **Links.**
 - [AI-SDLC Maturity Framework](https://leap.epam.com/sp/ai-maturity-program/framework)
-- [Delivery Manager Playbook](https://leap.epam.com/ai-maturity-program/delivery-manager-playbook)
+- [AI Champion Playbook](https://leap.epam.com/ai-maturity-program/ai-champion-playbook)

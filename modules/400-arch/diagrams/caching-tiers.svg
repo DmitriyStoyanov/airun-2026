@@ -1,50 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 326" font-family="system-ui,sans-serif" font-size="12">
-  <rect width="880" height="326" fill="#fafafa" rx="8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 320" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="840" height="320" fill="#fafafa" rx="8"/>
 
-  <text x="440" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">"The cache" is three architectural decisions — split by correctness model</text>
+  <text x="420" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Three caching tiers — different keys, different correctness models</text>
+  <text x="420" y="48" text-anchor="middle" font-size="11" fill="#666">"The cache" is not one box. Pick by the failure mode you can tolerate.</text>
 
-  <!-- Exact (green, lossless) -->
-  <rect x="20" y="44" width="272" height="236" fill="#f3faf4" stroke="#4a9e58" rx="6"/>
-  <rect x="20" y="44" width="272" height="28" fill="#d4edd8" stroke="#4a9e58" rx="6"/>
-  <text x="156" y="63" text-anchor="middle" font-size="13" font-weight="600" fill="#1e6b2a">Exact</text>
-  <rect x="52" y="82" width="208" height="22" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
-  <text x="156" y="97" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e6b2a">Lossless ✓</text>
-  <text x="34" y="128" font-size="10.5" font-weight="600" fill="#1e6b2a">Key</text>
-  <text x="34" y="143" font-size="10" fill="#333">hash of the full request</text>
-  <text x="34" y="182" font-size="10.5" font-weight="600" fill="#1e6b2a">When to use</text>
-  <text x="34" y="197" font-size="10" fill="#333">idempotent calls with stable inputs</text>
-  <text x="34" y="234" font-size="10.5" font-weight="600" fill="#1e6b2a">Failure mode</text>
-  <text x="34" y="249" font-size="10" fill="#555">low hit rate — small input</text>
-  <text x="34" y="263" font-size="10" fill="#555">changes miss the cache</text>
+  <!-- Exact -->
+  <rect x="24" y="66" width="256" height="226" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="152" y="92" text-anchor="middle" font-size="13" font-weight="600" fill="#1e6b2a">Exact</text>
+  <text x="152" y="112" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e6b2a">Lossless</text>
+  <line x1="40" y1="124" x2="264" y2="124" stroke="#bcdcc2" stroke-width="1"/>
+  <text x="40" y="146" font-size="10" fill="#333">Key: hash of full request</text>
+  <text x="40" y="166" font-size="10" fill="#333">TTL: hours–days</text>
+  <text x="40" y="190" font-size="10" fill="#555" font-weight="600">Use when:</text>
+  <text x="40" y="206" font-size="9.5" fill="#666">idempotent calls, stable inputs</text>
+  <text x="40" y="220" font-size="9.5" fill="#666">(system prompt + fixed question)</text>
+  <text x="40" y="252" font-size="10" fill="#8a1d1d" font-weight="600">Failure mode:</text>
+  <text x="40" y="268" font-size="9.5" fill="#666">low hit rate — small input</text>
+  <text x="40" y="282" font-size="9.5" fill="#666">changes miss the cache</text>
 
-  <!-- Prompt-prefix (blue, lossless) -->
-  <rect x="304" y="44" width="272" height="236" fill="#eef5fc" stroke="#5b9ec9" rx="6"/>
-  <rect x="304" y="44" width="272" height="28" fill="#d8eaf6" stroke="#5b9ec9" rx="6"/>
-  <text x="440" y="63" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5f8a">Prompt-prefix</text>
-  <rect x="336" y="82" width="208" height="22" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
-  <text x="440" y="97" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5f8a">Lossless ✓ (cost: partial)</text>
-  <text x="318" y="128" font-size="10.5" font-weight="600" fill="#1d5f8a">Key</text>
-  <text x="318" y="143" font-size="10" fill="#333">provider-managed prefix marker</text>
-  <text x="318" y="182" font-size="10.5" font-weight="600" fill="#1d5f8a">When to use</text>
-  <text x="318" y="197" font-size="10" fill="#333">stable system prompt +</text>
-  <text x="318" y="211" font-size="10" fill="#333">variable user message</text>
-  <text x="318" y="234" font-size="10.5" font-weight="600" fill="#1d5f8a">Failure mode</text>
-  <text x="318" y="249" font-size="10" fill="#555">invalidates when the prefix</text>
-  <text x="318" y="263" font-size="10" fill="#555">changes — structure stable-first</text>
+  <!-- Prompt-prefix -->
+  <rect x="292" y="66" width="256" height="226" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="420" y="92" text-anchor="middle" font-size="13" font-weight="600" fill="#1e6b2a">Prompt-prefix</text>
+  <text x="420" y="112" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e6b2a">Lossless on output (partial on cost)</text>
+  <line x1="308" y1="124" x2="532" y2="124" stroke="#bcdcc2" stroke-width="1"/>
+  <text x="308" y="146" font-size="10" fill="#333">Key: provider prefix marker</text>
+  <text x="308" y="166" font-size="10" fill="#333">TTL: 5 min default / 1 hr premium</text>
+  <text x="308" y="190" font-size="10" fill="#555" font-weight="600">Use when:</text>
+  <text x="308" y="206" font-size="9.5" fill="#666">stable system prompt +</text>
+  <text x="308" y="220" font-size="9.5" fill="#666">variable user message (chat)</text>
+  <text x="308" y="252" font-size="10" fill="#8a1d1d" font-weight="600">Failure mode:</text>
+  <text x="308" y="268" font-size="9.5" fill="#666">invalidates when prefix changes —</text>
+  <text x="308" y="282" font-size="9.5" fill="#666">must put stable parts first</text>
 
-  <!-- Semantic (red, lossy) -->
-  <rect x="588" y="44" width="272" height="236" fill="#fdf2f2" stroke="#c94a4a" rx="6"/>
-  <rect x="588" y="44" width="272" height="28" fill="#fde8e8" stroke="#c94a4a" rx="6"/>
-  <text x="724" y="63" text-anchor="middle" font-size="13" font-weight="600" fill="#8a1d1d">Semantic</text>
-  <rect x="620" y="82" width="208" height="22" fill="#fde8e8" stroke="#c94a4a" rx="4"/>
-  <text x="724" y="97" text-anchor="middle" font-size="10.5" font-weight="600" fill="#8a1d1d">Lossy ✗</text>
-  <text x="602" y="128" font-size="10.5" font-weight="600" fill="#8a1d1d">Key</text>
-  <text x="602" y="143" font-size="10" fill="#333">embedding similarity (0.85–0.95)</text>
-  <text x="602" y="182" font-size="10.5" font-weight="600" fill="#8a1d1d">When to use</text>
-  <text x="602" y="197" font-size="10" fill="#333">repetitive FAQ-style queries</text>
-  <text x="602" y="234" font-size="10.5" font-weight="600" fill="#8a1d1d">Failure mode</text>
-  <text x="602" y="249" font-size="10" fill="#555">stale / near-miss answer;</text>
-  <text x="602" y="263" font-size="10" fill="#555">PII bleed if not partitioned</text>
-
-  <text x="440" y="306" text-anchor="middle" font-size="11" fill="#555">Lossless tiers (exact, prefix) are near-free wins; semantic is lossy — it needs partitioning, a staleness signal, and review.</text>
+  <!-- Semantic -->
+  <rect x="560" y="66" width="256" height="226" fill="#fde8e8" stroke="#c94a4a" rx="4"/>
+  <text x="688" y="92" text-anchor="middle" font-size="13" font-weight="600" fill="#8a1d1d">Semantic</text>
+  <text x="688" y="112" text-anchor="middle" font-size="10.5" font-weight="600" fill="#8a1d1d">Lossy — returns a prior answer</text>
+  <line x1="576" y1="124" x2="800" y2="124" stroke="#f0caca" stroke-width="1"/>
+  <text x="576" y="146" font-size="10" fill="#333">Key: embedding similarity 0.85–0.95</text>
+  <text x="576" y="166" font-size="10" fill="#333">TTL: hours + drift monitoring</text>
+  <text x="576" y="190" font-size="10" fill="#555" font-weight="600">Use when:</text>
+  <text x="576" y="206" font-size="9.5" fill="#666">repetitive FAQ-style queries,</text>
+  <text x="576" y="220" font-size="9.5" fill="#666">tolerant to "good enough" matches</text>
+  <text x="576" y="252" font-size="10" fill="#8a1d1d" font-weight="600">Failure mode:</text>
+  <text x="576" y="268" font-size="9.5" fill="#666">stale / near-miss answer;</text>
+  <text x="576" y="282" font-size="9.5" fill="#666">PII bleed if not partitioned</text>
 </svg>

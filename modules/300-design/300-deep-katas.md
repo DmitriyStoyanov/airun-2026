@@ -2,274 +2,602 @@
 type: kata-series
 series_id: 3.D
 module_id: 300
-title: Deep kata series — design the AI trust / HITL surface and an AI risk register
+title: Deep kata series — run the AI Practitioner bridge for one contained AI feature
 created: 2026-05-27
-last_reviewed: 2026-06-17
+last_reviewed: 2026-06-19
 status: review
 persona: role-specialist
 reference_case: A
-superpower_moment: "I designed how an AI feature earns trust when it's unsure — confidence, sources, refusal, a human-in-the-loop checkpoint, and an honest error state for every way it fails — and I logged who owns each risk."
+superpower_moment: "I took one AI feature from feasibility gate to audited concept, agent-ready handoff, token-bound prototype, trust surface, risk register, and feedback loop without crossing the AI-native boundary."
 end_to_end_artefact_folder: artefacts/300-deep/
-tool_surface: [1, 6, 7]
-mechanic_surface: [markdown, prototype, diagram, spreadsheet]
-input_surface: [text, image, table]
-output_surface: [markdown, image, spreadsheet, diagram]
-katas: [3.D.1, 3.D.2, 3.D.3, 3.D.4, 3.D.5, 3.D.6]
+tool_surface: [1, 2, 5, 6, 7, 10, 12]
+mechanic_surface: [markdown, spreadsheet, diagram, prototype, eval-table, code-snippet, config-file]
+input_surface: [text, table, image, code, diagram]
+output_surface: [markdown, spreadsheet, code, diagram, json]
+katas: [3.D.1, 3.D.2, 3.D.3, 3.D.4, 3.D.5, 3.D.6, 3.D.7, 3.D.8, 3.D.9]
 ---
 
 ### 3.2 — Deep kata series (role specialists only)
 
-> *Specialist outcome:* a clickable prototype + risk register for the AI feature, with **trust, transparency, and human-in-the-loop designed into the surface** — mental-model audit → trust artifacts → HITL flow → error states → stitched prototype → AI risk register, plus a production SPEC.md slice for one trust component.
->
-> *Goal:* design the trust / transparency / human-in-the-loop surface of an AI feature and produce a 1-page AI risk register — a clickable trust/HITL prototype plus a production SPEC.md slice, all on one Meridian feature.
->
-> *Persona:* role-specialist — UX / Visual / Service / Content designers on AI-native delivery teams.
->
-> *Superpower moment:* "I designed how an AI feature earns trust when it's unsure — confidence, sources, refusal, a human-in-the-loop checkpoint, and an honest error state for every way it fails — and I logged who owns each risk."
->
-> *Reference case:* Case A — Meridian (the cross-channel availability / click-&-collect assistant). Hold it constant across all six katas.
->
-> *Artefact folder (curriculum repo):* `./modules/300-design/artefacts/300-deep/`. This is **your working folder** — each kata's **Goal** names a file (starting `00-mental-model.md`) that *you create here as you go*; nothing is pre-supplied to download. The `_fallbacks/` subfolder holds a short worked sample of each kata's output — read one *after* you've drafted your own to check it against "good," or drop it in as a ready-made input if you join the series mid-way.
->
-> *Audience: designers (UX / Visual / Service / Content).* This is the Skill 6 (AI Trust UX) spine now in scope at the L3 designer floor (see [1.2 Deep Theory](300-deep-theory.md)). Each kata is hard-capped at ~30 minutes. Two katas (K 3.D.3 HITL, K 3.D.4 error states) **emit testable AI-AC clauses** so the trust surface connects to the Quality module's tests; K 3.D.5 produces a production SPEC.md slice.
->
-> *Subject.* Continue on the same feature as the Wide series — the **Meridian availability / click-&-collect assistant** — or your own AI feature. The Wide artefacts (`04-ai-ac.md`, `05-mockup.html`) are useful input but not required; each kata names a fallback.
+> *Specialist outcome:* an **AI Practitioner Bridge Pack** for one Meridian feature: feasibility verdict, evidence-traced synthesis, semantic-risk / governance gate, project prompt rules, audited behavioural concept, conversational happy/sad paths, AI-aware SPEC + AC, prototype evidence path, trust surface + AI risk register, and evaluation / feedback loop.
 
-##### Kata K 3.D.1 — Audit the user's mental model
+> *Goal:* move one contained AI feature from "should we use AI here?" to an agent-ready, trust-aware, observable feature slice. You keep the feature inside the Practitioner bridge: AI may ship inside the product, but AI-native systems, org-wide MCP infrastructure, systemic trust governance, and regulated policy calls are flagged and escalated.
 
-**Time:** ~30 min | **Difficulty:** Advanced
-**Audience:** designers
-**Micro-skill:** naming five concrete gaps between what the user *assumes* the AI can do and what it *actually* does.
+> *Persona:* role-specialist — UX, Visual, Service, Product, and Content designers who own the AI feature surface and handoff.
+
+> *Superpower moment:* a stakeholder can see why AI belongs, what the assistant may promise, how an agent can build the surface, where trust can fail, and how the team will improve the feature after launch.
+
+> *Reference case:* use your live AI feature if you have one. Otherwise use Case A — Meridian Retail Group — and keep the anchor feature constant: the cross-channel availability / click-and-collect assistant that estimates whether an item is really collectable at a nearby store without over-promising.
+
+> *Artefact folder (curriculum repo):* `./modules/300-design/artefacts/300-deep/`. This is your working folder. The `_fallbacks/` subfolder holds short worked samples you can use if you join mid-series or if a prior kata is missing.
+
+> *Learner scaffolding:* each kata keeps the house kata form, but carries one small calibration aid inside the allowed fields: a reduced first pass in `Tips:`, a copy-ready prompt or template inside `Steps`, and a pass signal in the artefact description or tips. Use those aids when you are learning the move; keep the artefact itself compact.
+
+> *Series shape note:* this track stays inside the course's nine-kata Deep-series budget by combining research synthesis and governance into K 3.D.2. The trust/HITL work lands in K 3.D.8, where the trust surface, HITL checkpoint, error states, emitted AI-AC, and AI risk register build on the scoped, specified, and prototyped feature.
+
+> *Optional setup:* K 3.D.7 has a full Figma MCP -> coding-agent path for teams with approved access to Figma, UUI, Code Connect, Claude Code / Cursor / CodeMie Claude, and the Figma Model Context Protocol (MCP). If that path is not available, run the no-MCP fallback and produce the same handoff evidence without connecting live tooling.
+
+##### Kata K 3.D.1 — Gate the AI feature and boundary
+
+**Time:** ~30 min | **Difficulty:** Advanced | **Audience:** role-specialist
+**Micro-skill:** AI feasibility assessment, scope boundary, and AI-native escalation.
 
 **Tools, cost, and access.**
-- Primary tool: any text editor + the AI feature under design. Free.
-- Optional: an EPAM-approved AI — **DIAL** (chat) or **CodeMie Claude** (coding agent, used conversationally) — to surface assumptions you've gone blind to.
+- Primary: DIAL or CodeMie Claude for critique; markdown editor for the gate.
+- Optional: spreadsheet for the risk / readiness matrix.
+- Cost/data note: use anonymised Meridian data only; do not paste live order IDs, customer records, or proprietary store data into non-approved tools.
 
-**Challenge.** Trust fails at the gap between assumed and actual capability. For the availability assistant the dangerous gap is "it said *in stock* so I assumed it was held for me." Naming these gaps in the user's own words is what tells you which trust artifact to build first.
+**Challenge.** Stakeholders ask for "AI availability" because it sounds useful. Your job is to decide whether AI belongs in this feature, what it may and may not decide, and whether the ask has crossed into AI-native territory.
 
-**Input.** The feature + its JTBD/AI-AC from the Wide series. **Fallback:** the availability assistant brief in [K 3.W.1](300-wide-katas.md).
+**Input.** Wide outputs `00-jtbd-feasibility.md`, `04-ai-ac.md`, and `06-context.md` / `06-spec.md`, or the Meridian fallback brief. If you use a live project, bring the feature brief, data-source notes, and one sentence naming the worst user harm if the AI is wrong.
 
-**Goal.** `00-mental-model.md` — five gaps, each written as a sentence the user would actually say that reveals the false assumption, ranked by user-disappointment impact.
+**Goal.** `01-feasibility-and-scope.md` — a one-page verdict with:
+- problem and user value;
+- AI-in-process vs AI-in-product decision;
+- data freshness / consent / sensitivity check;
+- `Go / Conditional / No-go` verdict;
+- "we will / we won't" scope line;
+- AI-native escalation flag, if needed.
 
-**Superpower moment.** You can name, in the user's own words, exactly where they'll wrongly trust the AI — before it burns them.
+**Superpower moment.** You can stop a vague AI request before it becomes an expensive prototype.
+
+**AI speed/scale moment.** Ask AI to pressure-test the gate for missing constraints, then keep or reject each challenge yourself.
 
 **Steps.**
-1. List what the user *thinks* the AI can do (from positioning, prior apps, the word "AI").
-2. List what the AI *actually* does (stale-by-15–30-min estimate, no hold, no real-time shelf scan).
-3. Name 5 gaps — each as a sentence the user would say.
-4. Rank by user-disappointment impact; mark the top 2 the trust surface must close.
+1. Write the user problem as one outcome sentence, not a feature request.
+2. Pressure-test the brief in DIAL or CodeMie Claude, then keep only the challenges that map to the actual feature scope.
+   ```text
+   You are a critical AI delivery lead reviewing a feature brief before design starts.
 
-> **L2 method of work:** Team keeps a shared mental-model audit template (gap-as-user-sentence format, ranked by disappointment impact) in the prompt library. All AI feature audits use the same structure; findings are logged to the shared research repo and linked from the trust surface spec.
->
-> **L3 method of work:** A mental-model audit agent reads the feature spec and AC, generates five candidate gaps as user sentences, and opens a PR. Your job: validate each sentence sounds like a real user, reorder by disappointment impact, tag with the trust pattern that closes it. The audit becomes the input to the trust-artifact design agent.
+   Feature: Meridian, a cross-channel availability / click-and-collect assistant. Customers ask whether an item is in stock nearby, get an availability estimate, and can request a hold. Stock data refreshes every 15-30 minutes. There is no real-time shelf scan and no firm hold.
+
+   Review two gates:
+   1. AI-in-process: can the team use AI tools to build this safely?
+   2. AI-in-product: can the product carry AI safely?
+
+   For each gate, list missing assumptions, unasked questions, and the worst realistic failure. End with one line naming the scope that would become AI-native and should be escalated.
+   ```
+3. Fill the two-branch gate: AI as delivery accelerator, AI in the product, or both.
+4. Name the data sources, freshness window, user-visible consequence of a false answer, and any privacy / regulatory concern.
+5. Write `Go / Conditional / No-go`, then add a one-line reason a product owner can read aloud.
+6. Add the boundary: what stays feature-scope, what escalates to AI-native / legal / architecture / DesignOps.
+7. Draw a three-step service sketch with four rows: User Actions, Frontstage UI, Backstage Systems, Support Processes. Mark the stock feed as a backstage system; if the model becomes its own actor with an Observe -> Orient -> Decide -> Act loop, move that line into the escalation note.
+
+**Human-owned call.** The final verdict and escalation line are yours. AI may list risks; it does not decide whether the feature should exist.
 
 **Tips:**
-- "Users will be confused" — not a gap; write the sentence the user would say.
-- Listing capabilities, not assumptions — the gap is the *delta*, not the feature list.
-- Ranking by frequency instead of disappointment — a rare confident-false-promise outranks a common minor confusion.
+- If the full gate feels too large, fill one branch first: `AI-in-product`, freshness window, worst user harm, and verdict.
+- Do not let "availability assistant" become "autonomous shopping agent" by implication.
+- A `Conditional` verdict must name the condition: data freshness, legal review, confidence threshold, or owner approval.
+- If the worst case is consequential for a person, do not bury it in a footnote.
+- A calibrated verdict reads like this: `AI-in-product: Conditional — stock data can be 30 minutes stale, so Meridian may say "likely" only with a freshness cue and no firm-hold promise.`
 
-**Outcome.** A ranked gap list that drives the trust artifacts in K 3.D.2.
+**Outcome.** A feasibility verdict that gates the rest of the series and protects the course pipeline from treating every AI idea as design-ready.
 
-##### Kata K 3.D.2 — Design trust artifacts
+##### Kata K 3.D.2 — Synthesize evidence and pass the governance gate
 
-**Time:** ~30 min | **Difficulty:** Advanced
-**Audience:** designers
-**Micro-skill:** sketching three *strategy*-distinct variations each of confidence indicators / sources / refusal states.
-
-**Tools, cost, and access.**
-- Primary tool: EPAM-approved **Figma AI (Make)** / Figma (free); v0 or Excalidraw work for sketch-fidelity.
-
-**Challenge.** The trap is three variations that differ only in colour. A confidence cue that's always-on is a different *strategy* from one that appears only when confidence is low — and they teach the user different things. Strategy variation is what makes the choice a design decision, not a styling one.
-
-**Input.** The ranked gaps from K 3.D.1.
 ```yaml
 kata_id: 3.D.2
-consumes_from: 3.D.1
+consumes_from: [3.D.1]
 dependency_fallback: artefacts/300-deep/_fallbacks/3.D.1.sample.md
 ```
-**Fallback:** close the top gap "assumed it was held for me" — design confidence + refusal for it.
 
-**Goal.** `01-trust-artifacts.fig` (or equivalent) — for each of confidence, source/citation, and refusal, three variations that differ in **strategy** (placement, prominence, copy approach), each annotated with when it's best.
-
-**Superpower moment.** You can show three genuinely different ways to earn a user's trust, not three shades of the same one.
-
-**Steps.**
-1. Pick the pattern (start with the one closing the top gap from K 3.D.1).
-2. Sketch 3 variations differing in placement, prominence, and copy strategy.
-3. Annotate when each variation is best (e.g., always-on confidence for high-stakes; on-tap for low-clutter).
-4. Repeat for the second pattern; note your default pick + why.
-
-> **L2 method of work:** Team maintains shared trust-artifact Promptframes (one per pattern: confidence indicator, source/citation, refusal state) in the prompt library. All three variations must differ in strategy (placement / prominence / copy approach) — the template enforces this as a generation constraint. Variations that differ only in colour are flagged in the team's PR checklist.
->
-> **L3 method of work:** A trust-artifact generation agent reads the ranked gap list and generates three strategy-distinct variations per pattern as a Figma-ready spec. CI validates that the three variations have distinct strategy annotations (not only colour changes). Your job: review the strategies, pick the best fit per gap, annotate with the rationale.
-
-**Tips:**
-- Three variations that differ only in styling — vary the strategy.
-- Confidence shown as a number the user can't interpret (0.62) instead of a calibrated phrase ("Likely").
-- A "source" with no recency — stale provenance is worse than none.
-
-**Outcome.** A trust-artifact set ready to stitch into the prototype (K 3.D.5).
-
-##### Kata K 3.D.3 — Map the human-in-the-loop flow
-
-**Time:** ~30 min | **Difficulty:** Advanced
-**Audience:** designers
-**Micro-skill:** classifying when the system asks for confirmation vs. acts, what's reversible, and what's logged — and emitting AI-AC from it.
+**Time:** ~30 min | **Difficulty:** Advanced | **Audience:** role-specialist
+**Micro-skill:** evidence-traced AI synthesis, semantic risk, data readiness, and accountable governance.
 
 **Tools, cost, and access.**
-- Primary tool: EPAM-approved **Figma AI (Make)** / Figma (free) + Markdown for the diagram + classification table.
+- Primary: DIAL or CodeMie Claude for synthesis; spreadsheet or markdown table for the gate.
+- Optional: a second model for contradiction checks.
+- Cost/data note: summarise sensitive research before prompting; keep raw interview excerpts inside approved storage.
 
-**Challenge.** Classifying *everything* as confirm-then-act defeats the AI — it's back to manual with extra clicks. The craft is reserving confirmation for costly or irreversible actions (placing a hold that commits store stock) and compensating agent-led actions (showing an estimate) with logging.
+**Challenge.** AI can compress research into persuasive fiction. You need a synthesis that keeps evidence attached, then a governance gate that names whether the feature is ready to proceed.
 
-**Input.** The feature's action list + AI-AC from the Wide series.
+**Input.** `01-feasibility-and-scope.md` plus 3-5 research snippets, support tickets, usability notes, or the Meridian fallback evidence.
+
+**Goal.** `02-synthesis-and-governance.md` — a combined synthesis + gate with:
+- 3 evidence-traced themes, each linked to a quote, ticket, observation, or data point;
+- 2 contradictions or weak signals that still need human review;
+- semantic-risk table: user phrase, likely model interpretation, bad outcome if misread, mitigation;
+- data-readiness check: source, freshness, consent / sensitivity, missing field;
+- content-governance line: forbidden claims, copy owner, and review trigger;
+- governance verdict with one accountable owner role.
+
+**Superpower moment.** You can use AI for speed without losing the chain of custody from evidence to decision.
+
+**AI speed/scale moment.** Ask AI for candidate themes, semantic-risk rows, and missing-data questions, then delete anything that cannot point back to evidence.
+
+**Steps.**
+1. Paste or summarise only approved evidence.
+2. Prompt for themes in a strict "claim -> evidence -> risk" format.
+   ```text
+   You are a UX research synthesist. Cluster the approved Meridian evidence into 3 themes.
+
+   Hard rule: no evidence, no theme. For every theme, return:
+   - Claim: one plain sentence.
+   - Evidence: verbatim quote, observation, ticket, or metric with source ID.
+   - Risk: over-trust, freshness confusion, false-hold assumption, or other named risk.
+
+   Do not infer a theme without evidence. If the evidence is weak or contradictory, mark it as weak instead of smoothing it.
+
+   EVIDENCE:
+   {{PASTE_APPROVED_SNIPPETS}}
+   ```
+3. Add two contradiction checks: what evidence argues against the top theme, and what the model might be overfitting.
+4. Fill the semantic-risk and data-readiness tables.
+5. Add the content-governance line, then write `Proceed / Proceed with condition / Stop` and name the single owner who can clear the condition.
+
+**Human-owned call.** You decide which themes are real, which data is usable, and who owns the gate.
+
+**Tips:**
+- If time is tight, produce 2 themes, 1 contradiction, and 1 semantic-risk row; that is enough to feed the next kata.
+- "Users want certainty" is not evidence; a quote or observed behaviour is evidence.
+- Governance without an owner is decoration.
+- Combine this kata tightly: do not run a full discovery synthesis. The target is the smallest synthesis that can safely feed concept work.
+- A usable theme has a source trail: `Claim — users read "reserve" as a firm hold; Evidence — ticket T-119 says "I thought it was set aside"; Risk — false-hold assumption.`
+
+**Outcome.** A defensible bridge from research to concept, with risky language, data gaps, and accountability visible before prompting starts.
+
+##### Kata K 3.D.3 — Commit prompt rules and shared context
+
 ```yaml
 kata_id: 3.D.3
-consumes_from: 3.D.2
+consumes_from: [3.D.1, 3.D.2]
 dependency_fallback: artefacts/300-deep/_fallbacks/3.D.2.sample.md
 ```
-**Fallback:** actions — estimate availability, place a hold, override a "no stock" signal, notify on restock.
 
-**Goal.** `02-hitl-flow.md` + a diagram — every AI action classified **agent-led / confirm-then-act / human-only**, with reversibility + logging per action, and a confirmation surface designed for each confirm-then-act case. **Plus: one AI-AC clause emitted per HITL checkpoint.**
-
-**Superpower moment.** You can say which AI actions need a human's hand on the wheel and which don't — and why.
-
-**Steps.**
-1. List the AI actions.
-2. Classify each: agent-led / confirm-then-act / human-only.
-3. For each confirm-then-act, design the confirmation surface; name reversibility + what's logged.
-4. **Emit one AI-AC clause per checkpoint** in the testable `WHEN…THEN…` form (the Quality module tests these).
-
-> **L2 method of work:** Team maintains a shared HITL classification template (agent-led / confirm-then-act / human-only with reversibility + logging fields) in the repo. Every AI action in a new feature is classified before the design begins — not retrofitted after prototyping. The HITL table is committed alongside the AC set.
->
-> **L3 method of work:** A HITL classification agent reads the feature's action list and AI-AC, classifies each action, and opens a PR with the classification table plus one emitted AI-AC per checkpoint. CI validates that at least one action is classified agent-led (not everything confirm-then-act) and that every confirm-then-act has an emitted AC clause. Your job: review the reasoning, adjust classifications where the cost/reversibility calculus is wrong.
-
-**Tips:**
-- Everything "confirm-then-act" — at least one action must be agent-led with logging compensating for the missing confirmation.
-- Reversibility left implicit — name it per action.
-- A confirmation surface with no information to decide on — confirmation without context is only friction.
-
-**Outcome.** A HITL flow + emitted AI-AC. Feeds the prototype.
-
-##### Kata K 3.D.4 — Design the error states
-
-**Time:** ~30 min | **Difficulty:** Advanced
-**Audience:** designers
-**Micro-skill:** designing states for model-wrong / model-slow / model-refusing / model-gibberish, each with a next-step affordance — and emitting AI-AC from them.
+**Time:** ~30 min | **Difficulty:** Intermediate | **Audience:** role-specialist
+**Micro-skill:** structured prompt discipline and reusable project rules.
 
 **Tools, cost, and access.**
-- Primary tool: EPAM-approved **Figma AI (Make)** / Figma (free), or Excalidraw.
+- Primary: DIAL, CodeMie Claude, Claude, or another approved text model.
+- Optional: repo or shared drive for the rules file.
+- Cost/data note: write reusable prompts with placeholders; do not store private examples inside the reusable rule.
 
-**Challenge.** "Something went wrong" is a dead end. For the availability assistant, each failure mode needs its own honest copy and a path: model-wrong (it said available, it wasn't), model-slow (sync lag), model-refusing (can't confirm), model-gibberish (bad data). Naming the issue *and* offering the path is the difference between a recoverable moment and a churned customer.
+**Challenge.** One good prompt in one chat does not become team capability. You need a structured prompt and a small rules file that any teammate or agent can reuse without guessing the feature context.
 
-**Input.** The HITL flow (K 3.D.3) + AI-AC (Wide).
+**Input.** `01-feasibility-and-scope.md`, `02-synthesis-and-governance.md`, and the Wide handoff files if available.
+
+**Goal.** `03-prompt-rules.md` — a project prompt asset with:
+- one structured prompt in Role / Context / Style / Scope / Constraints form;
+- a reusable `CONTEXT` block for the Meridian feature;
+- 5 project rules, including AI boundary, data handling, tone, trust language, and evidence traceability;
+- 3 test cases that prove the prompt handles normal, low-confidence, and refusal situations.
+
+**Superpower moment.** You turn prompting from personal craft into a project asset a teammate can run.
+
+**AI speed/scale moment.** Ask AI to generate the first prompt draft and test cases, then run the prompt against all three cases and record what changed.
+
+**Steps.**
+1. Extract the stable feature context from K 3.D.1-2.
+2. Write the structured prompt with explicit constraints and out-of-scope items.
+   ```text
+   Role:        Senior UX writer for a retail availability assistant.
+   Context:     Meridian shows estimates from stock data up to 30 minutes old. A hold request is not a firm hold. Users over-trust availability language.
+   Style:       Plain, calm, honest. Confidence appears as words, not percentages.
+   Scope:       Draft availability status copy for high-confidence, low-confidence, stale-data, and refusal states. Do not draft checkout or returns copy.
+   Constraints: Must not present an estimate as a firm hold. Must surface data freshness. Must use the approved tool and design-system context from this project.
+   ```
+3. Add the 5 reusable project rules.
+4. Run three small tests: normal answer, stale data, and unsafe over-promise.
+5. Patch the prompt once based on the tests and record the version.
+
+**Human-owned call.** You approve the rules that constrain AI output; AI does not choose the brand posture, risk appetite, or data boundary.
+
+**Tips:**
+- If the prompt asset grows past one page, keep only one structured prompt, one reusable context block, and three tests.
+- A prompt that only works in the current chat is not reusable.
+- "Be transparent" is too vague; write the exact disclosure rule the model must follow.
+- Keep the rules short enough for a coding agent or designer to load without trimming.
+- A passable rule is concrete: `When stock data is older than 30 minutes, say "stock may be out of date" and offer a manual path.`
+
+**Outcome.** A reusable prompt / rule asset that carries the feature context forward into concepting, handoff, and evaluation.
+
+##### Kata K 3.D.4 — Generate and audit the behavioural concept
+
 ```yaml
 kata_id: 3.D.4
-consumes_from: 3.D.3
+consumes_from: [3.D.1, 3.D.2, 3.D.3]
 dependency_fallback: artefacts/300-deep/_fallbacks/3.D.3.sample.md
 ```
-**Fallback:** the four modes above on the availability assistant.
 
-**Goal.** `03-error-states.fig` — the four failure-mode states, each with copy that names the issue (no jargon) and offers a path, a next-step affordance, and a trigger annotation. **Plus: one AI-AC clause emitted per error state.**
-
-**Superpower moment.** You can turn every way the AI fails into a screen that gives the user a way forward, not a dead end.
-
-**Steps.**
-1. Sketch each of the 4 error states.
-2. Write copy for each — name the issue, offer a path ("We can't confirm stock here right now — call the store, or reserve where we can confirm").
-3. Place a next-step affordance on each.
-4. Annotate the trigger; **emit one AI-AC clause per state** in the testable `WHEN…THEN…` form (the Quality module tests these).
-
-> **L2 method of work:** Team maintains shared error-state copy templates (one per failure mode: model-wrong / model-slow / model-refusing / model-gibberish) in the prompt library. Each template enforces the "name the issue + offer a path" pattern — "something went wrong" copy fails the team's PR checklist. All four error states are designed in every AI feature, not only the most likely one.
->
-> **L3 method of work:** An error-state generation agent reads the feature spec and HITL classification, generates copy + layout for all four failure modes, and opens a PR. Each generated state includes a trigger annotation and an emitted AI-AC clause. CI validates that no error state copy contains "something went wrong" or "try again later" without a next-step affordance. Your job: review the copy for plain language and appropriate path, approve.
-
-**Tips:**
-- "Something went wrong" copy — name the issue and the action.
-- A dead-end error with no affordance — every failure state needs a path forward.
-- Designing only the slow state — model-wrong is the one that churns customers.
-
-**Outcome.** Four designed error states + emitted AI-AC. Feeds the prototype.
-
-##### Kata K 3.D.5 — Build the trust prototype
-
-**Time:** ~30 min | **Difficulty:** Advanced
-**Audience:** designers
-**Micro-skill:** stitching trust artifacts + HITL flow + error states into one clickable prototype, and writing a production SPEC.md slice for one trust component.
+**Time:** ~30 min | **Difficulty:** Advanced | **Audience:** role-specialist
+**Micro-skill:** AI-generated concept work, four-criteria audit, Promptframe planning, and behavioural states.
 
 **Tools, cost, and access.**
-- Primary tool: EPAM-approved **Figma (Make)** prototype mode / **CodeMie Claude**; industry alternatives v0 or Lovable. Free tiers fine.
+- Primary: Figma, Figma Make, v0, Lovable, or a plain sketching tool; DIAL / CodeMie Claude for critique.
+- Optional: UUI component references for parity checks.
+- Cost/data note: generated UI is a draft, not production evidence; keep IP / provenance notes for any generated copy or imagery.
 
-**Challenge.** A prototype that omits the error states is half the value — it demos the dream, not the product. Stitching the trust surface into one click-path is what lets a stakeholder *feel* the difference between a confident-false-promise UX and a calibrated one. The SPEC slice is the production depth the Wide handoff deliberately left to you.
+**Challenge.** AI can produce a polished happy path that hides the behavioural work. You need a concept that includes uncertainty, state coverage, design-system parity, and a written audit.
 
-**Input.** K 3.D.2 trust artifacts + K 3.D.3 HITL flow + K 3.D.4 error states.
+**Input.** `03-prompt-rules.md` plus the synthesis and gate outputs.
+
+**Goal.** `04-concept-and-audit.md` — a concept pack with:
+- one generated or sketched availability-assistant concept;
+- Promptframe / per-region prompt notes for key UI blocks;
+- behavioural state list: loading, fresh estimate, stale estimate, low confidence, refusal, recovery;
+- four-criteria audit: user value, trust clarity, design-system parity, and state coverage;
+- keep / change / discard decision.
+
+**Superpower moment.** You make generated UI behave like a product, not a poster.
+
+**AI speed/scale moment.** Generate two concept directions quickly, then spend your time auditing state coverage and parity instead of polishing pixels.
+
+**Steps.**
+1. Create or sketch two small concept directions for the assistant. If you use Figma Make or another approved generator, start with this bounded prompt.
+   ```text
+   Create two compact UI concepts for Meridian's availability assistant.
+
+   The screen must show: item name, nearby store, availability estimate, freshness cue, request-hold action, feedback control, and a manual fallback. Use UUI-style component names where possible. Include low-confidence and stale-data states; do not show a firm hold promise.
+   ```
+2. Attach per-region prompt notes to the important blocks: estimate, confidence cue, source / freshness, action, feedback. Treat those notes as a Promptframe planning layer, not final copy.
+3. List the behavioural states the concept must survive. Use this compact state matrix as the visual check:
+   | State | Trigger | UI obligation |
+   |---|---|---|
+   | Loading | request sent | show progress without certainty |
+   | Fresh estimate | confidence clears threshold | show estimate with source / freshness |
+   | Stale estimate | data age exceeds threshold | lead with caveat and manual path |
+   | Low confidence | confidence below threshold | hedge label and reduce action pressure |
+   | Refusal / error | model or feed cannot answer | name the issue and offer a path |
+4. Audit each concept against the four criteria.
+5. Pick one direction and write the change list before it can feed conversation and handoff work.
+
+**Human-owned call.** You choose the concept direction and decide whether generated output is production-credible.
+
+**Tips:**
+- If the full concept pass is too much, generate or sketch one assistant card, then audit only design-system parity and state coverage.
+- Do not count colour changes as strategy differences.
+- If the concept has no stale-data state, it is not ready.
+- If UUI / design-system parity is unknown, mark it as a condition for K 3.D.7.
+- A good audit names the decision: `Keep the card layout, change the confidence cue, rebuild the invented ConfidenceChip as a UUI Badge, discard the firm-hold CTA copy.`
+
+**Outcome.** An audited concept direction with behavioural states explicit enough to turn into flow, SPEC, and trust work.
+
+##### Kata K 3.D.5 — Map conversational happy and sad paths
+
 ```yaml
 kata_id: 3.D.5
-consumes_from: 3.D.2, 3.D.3, 3.D.4
+consumes_from: [3.D.4]
 dependency_fallback: artefacts/300-deep/_fallbacks/3.D.4.sample.md
 ```
-**Fallback:** the answer keys / fallbacks from those katas.
 
-**Goal.** `04-prototype.fig` (or URL) — a clickable flow with the happy path + the chosen trust artifact (K 3.D.2) + one HITL checkpoint (K 3.D.3) + two error states (K 3.D.4), plus `04-spec-slice.md` — a production-grade SPEC.md slice for one trust component (all states + tokens + props + the emitted AI-AC).
-
-**Superpower moment.** You can let a stakeholder click through and feel the difference between a confident-wrong UX and a calibrated one.
-
-**Steps.**
-1. Lay out the happy path (product page → reserve → pickup).
-2. Wire in the chosen trust artifact (confidence + source).
-3. Wire in one HITL checkpoint and two error states.
-4. Test the click path; then write `04-spec-slice.md` for one trust component (states · tokens · props · linked AI-AC, negative AC carried verbatim).
-
-> **L2 method of work:** Team maintains a shared production SPEC.md slice template (all required fields: states / tokens / props / linked AC / negative AC verbatim) in the repo. Every trust component has a SPEC slice committed alongside its Figma frame — not left as an annotation in the file. The Definition-of-Handoff-Done checklist includes a SPEC slice review gate.
->
-> **L3 method of work:** A SPEC generation agent reads the trust artifact and HITL flow, generates the production SPEC.md slice for each trust component, and opens a PR. CI validates that the negative AC is carried verbatim and that all states referenced in the prototype have a corresponding SPEC entry. Your job: review the component prop coverage and token references, approve.
-
-**Tips:**
-- Prototype omits error states — every interactive AI demo must show at least one failure mode.
-- The SPEC slice drops the negative AC — carry it verbatim.
-- Polishing the happy path while the trust states stay sketchy — invert it.
-
-**Outcome.** The AI Trust/HITL prototype + a production SPEC slice (carry-forward §4.3).
-
-##### Kata K 3.D.6 — Produce the AI risk register
-
-**Time:** ~30 min | **Difficulty:** Advanced
-**Audience:** designers
-**Micro-skill:** producing a 1-page AI risk register (ethical / usability / accessibility) with mitigations and a single owner per risk.
+**Time:** ~30 min | **Difficulty:** Advanced | **Audience:** role-specialist
+**Micro-skill:** conversational flow, refusal, repair, latency, and escalation.
 
 **Tools, cost, and access.**
-- Primary tool: an EPAM-approved AI — **DIAL** (chat) or **CodeMie Claude** (coding agent, used conversationally) — or Claude / ChatGPT — + Sheets or Markdown. Free.
+- Primary: Mermaid, Miro, FigJam, draw.io, or markdown tables.
+- Optional: DIAL / CodeMie Claude for edge-case brainstorming.
+- Cost/data note: synthetic conversation examples must not include live customer identity or order history.
 
-**Challenge.** A risk owned by "the team" is owned by no one. The availability assistant carries real risks — a confident false promise (ethical/commercial), a confusing confidence cue (usability), a screen-reader-hostile state (accessibility). The register turns these from hand-waving into tracked, owned, mitigated items.
+**Challenge.** AI features fail in the turns between screens: the user asks something ambiguous, the data is stale, or the model refuses. You need a flow that shows how the assistant recovers before stakeholders see a demo.
 
-**Input.** The mental-model gaps (K 3.D.1), trust/HITL/error work (K 3.D.2–4).
-```yaml
-kata_id: 3.D.6
-consumes_from: 3.D.1, 3.D.2, 3.D.3, 3.D.4
-dependency_fallback: artefacts/300-deep/_fallbacks/3.D.4.sample.md
-```
-**Fallback:** the availability assistant + its AI-AC.
+**Input.** `04-concept-and-audit.md`, the AI-AC from the Wide path, and any business rules for stock freshness.
 
-**Goal.** `05-risk-register.xlsx` — risks across ethical / usability / accessibility, each scored likelihood × impact (1–5), with a mitigation and a **single owner role**, and the top 3 flagged to escalate to product / legal.
+**Goal.** `05-conversation-flow.md` — a flow with:
+- happy path from product page to availability estimate to next action;
+- 3 sad paths: stale data, low confidence, and unsafe over-promise / refusal;
+- latency and recovery copy for each path;
+- HITL / human escalation point where user consequence is high;
+- one emitted AI-AC clause for each sad path.
 
-**Superpower moment.** You can hand the team a one-page list of what could go wrong, who owns each fix, and which three to escalate.
+**Superpower moment.** You can show stakeholders the failure experience before the model exists.
+
+**AI speed/scale moment.** Ask AI for edge cases and refusal copy variants, then keep only the ones grounded in the gate and research.
 
 **Steps.**
-1. List risks across the 3 categories.
-2. Score likelihood × impact (1–5 each).
-3. Write a mitigation + a single owner *role* per risk (not "the team").
-4. Flag the top 3 to escalate to product / legal.
+1. Draw or table the happy path in 5-7 steps.
+2. Draft the sad paths with a bounded prompt, then rewrite the copy yourself against the governance rules.
+   ```text
+   You are a conversation designer for Meridian. Stock data can be up to 30 minutes old, and a hold request is not a firm hold.
 
-> **L2 method of work:** Team maintains a shared AI risk register template (three categories: ethical / usability / accessibility; scoring matrix; single-owner field enforced). Every new AI feature produces a completed risk register before the design is handed off. The top-3 escalation column is reviewed by the delivery lead in the sprint review.
->
-> **L3 method of work:** A risk register agent reads the mental-model audit, trust surface spec, and AC set, generates the risk register with initial likelihood × impact scores and suggested owners, and opens a PR. CI validates that every row has a single named owner role (not "the team") and that the top-3 flag is set for risks scoring ≥ 15. Your job: validate the scores, assign real owner names, approve escalation flags.
+   Draft one user-facing response for each case:
+   - low confidence
+   - stale data
+   - unsafe over-promise
+   - model refusal or unreadable feed
+
+   Each response must name the issue in plain language, avoid false certainty, and offer a next step. Do not use a bare confidence number.
+   ```
+3. Add the three sad paths and the trigger condition for each.
+4. Write user-facing copy for the model-slow, stale, low-confidence, and refusal moments.
+5. Mark the HITL point and whether it is agent-led, confirm-then-act, or human-only.
+6. Emit one testable AI-AC clause per sad path.
+
+**Human-owned call.** You decide what the assistant may promise and where a human must take over.
 
 **Tips:**
-- Every risk owned by "the team" — force a single owner role per risk.
-- Only usability risks — the confident-false-promise is an ethical/commercial risk, not a UI one.
-- No accessibility row — the confidence cue and error states must work for screen-reader and low-vision users.
+- If the flow sprawls, keep 3 intents only: availability, request hold, and freshness.
+- A sad path that only says "try again" is not recovery.
+- Do not hide latency. If the estimate takes time, design the wait state.
+- All-confirm defeats the AI; reserve confirmation for costly or irreversible actions.
+- A useful sad-path line is specific: `I cannot confirm this item from the current stock feed. Call Oak Street or ask me to check nearby stores.`
 
-**Outcome.** The AI Risk Register (carry-forward §4.3) — prospective input to the Security and Delivery & Project Management modules.
+**Outcome.** A conversational flow that feeds SPEC, trust surface, and Quality test design.
 
----
+##### Kata K 3.D.6 — Write AI-aware AC and agent-ready SPEC
 
-> **Series total: ~180 min** across six 30-min katas. You leave with a **clickable trust/HITL prototype**, a **production SPEC.md slice**, emitted **AI-AC** for the HITL and error surfaces, and a **1-page AI risk register** — the specialist depth behind the Wide handoff (§4.3).
+```yaml
+kata_id: 3.D.6
+consumes_from: [3.D.3, 3.D.4, 3.D.5]
+dependency_fallback: artefacts/300-deep/_fallbacks/3.D.5.sample.md
+```
+
+**Time:** ~30 min | **Difficulty:** Advanced | **Audience:** role-specialist
+**Micro-skill:** AI-aware acceptance criteria, CONTEXT.md / SPEC.md, negative AC, and handoff audit.
+
+**Tools, cost, and access.**
+- Primary: markdown editor; DIAL / CodeMie Claude for AC critique.
+- Optional: repo-based `CONTEXT.md` / `SPEC.md` templates from the Design Outcome Templates.
+- Cost/data note: this handoff may be consumed by a coding agent, so remove hidden assumptions and private data before it leaves design.
+
+**Challenge.** A human-readable handoff is not enough for AI-assisted engineering. You need a SPEC slice with component states, thresholds, tokens, and negative AC a coding agent can follow.
+
+**Input.** `03-prompt-rules.md`, `04-concept-and-audit.md`, `05-conversation-flow.md`, and Wide `06-context.md` / `06-spec.md` if available.
+
+**Goal.** `06-spec-and-ac.md` — an agent-ready slice with:
+- short `CONTEXT.md` section: feature, user, environment, constraints, out-of-scope;
+- component-level `SPEC.md` section for the assistant card / panel;
+- 6 AI-AC clauses: confidence, fallback / refusal, latency, disclosure, feedback, negative AC;
+- state model: loading, fresh, stale, low-confidence, refusal, error;
+- Definition of SPEC Done self-check.
+
+**Superpower moment.** Engineering receives a build contract, not a design story.
+
+**AI speed/scale moment.** Ask AI to critique the AC for testability and missing thresholds, then rewrite any clause that cannot be marked pass/fail.
+
+**Steps.**
+1. Copy only the context a coding agent needs.
+2. Write the assistant component spec: props, states, triggers, tokens, and copy slots. Start from these shells and delete any field you cannot fill truthfully.
+   ```markdown
+   # CONTEXT — Meridian availability assistant
+   Feature: {{one sentence}}
+   Users: {{who, task, consequence if wrong}}
+   Environment: {{Figma/UUI/agent path/channel}}
+   Hard constraints: {{freshness, no firm hold, privacy, approved tools}}
+   Out of scope: {{what the agent must not build}}
+   ```
+   ```markdown
+   # SPEC — AvailabilityAssistantCard
+   ## States
+   - {{state}}: {{trigger}} -> {{what renders}}
+   ## Tokens
+   - {{token name}}: {{where used}}
+   ## Props
+   - {{prop}}: {{type}} — {{purpose}}
+   ## Fallback
+   - {{exact UI and copy when the model or data fails}}
+   ## Linked AC
+   - {{AC id and clause, including negative AC verbatim}}
+   ```
+3. Write the 6 AI-AC clauses with numbers or observable conditions.
+4. Carry negative AC verbatim into the SPEC.
+5. Run the Definition of SPEC Done and patch failures.
+6. Add one concrete component example: `WHEN confidence < 0.70, THEN render "Likely in stock" with the freshness note and no firm-hold CTA.`
+
+**Human-owned call.** You own the negative AC and the thresholds that change product behaviour.
+
+**Tips:**
+- If the full SPEC feels too large, write only the assistant card, 3 AC clauses, and the negative AC.
+- "Prominent but not alarming" is not buildable. Name placement, variant, and visual token.
+- If a threshold is unknown, mark it as a product / data condition instead of inventing it.
+- The negative AC is often the costliest one to skip.
+- A buildable SPEC uses props and thresholds; adjectives are notes, not implementation contracts.
+
+**Outcome.** A SPEC / AC slice Engineering and Quality can consume directly.
+
+##### Kata K 3.D.7 — Build the agentic prototype path
+
+```yaml
+kata_id: 3.D.7
+consumes_from: [3.D.6]
+dependency_fallback: artefacts/300-deep/_fallbacks/3.D.6.sample.md
+```
+
+**Time:** ~30 min | **Difficulty:** Advanced | **Audience:** role-specialist
+**Micro-skill:** inherited Figma MCP / Code Connect use, token-bound prototype evidence, and no-MCP fallback.
+
+**Tools, cost, and access.**
+- Full path: Figma, UUI, Code Connect, Figma MCP, Claude Code / Cursor / CodeMie Claude, and a sandbox repo.
+- Fallback path: Figma or static mock + markdown code snippet / screenshot note.
+- Cost/data note: do not connect live client files to unapproved agents. Use a sandbox copy or the fallback path.
+
+**Challenge.** Agentic build work can either preserve design intent or launder a vague mock into code. Your job is to show the path from design context to token-bound output, while staying inside approved tooling and time. You read code output; you do not write application code or configure the Figma Model Context Protocol (MCP). Engineers or DesignOps own the wiring. You own clean frame names, component names, token names, and the parity check.
+
+**Input.** `06-spec-and-ac.md` plus the chosen concept from K 3.D.4.
+
+**Goal.** `07-code-prototype/` — a small evidence folder containing:
+- `README.md` with chosen path: full MCP or fallback;
+- one token-bound component or code snippet for the assistant card / panel;
+- clickable, runnable, or static preview evidence for the assistant's fresh, stale, low-confidence, refusal, and error states;
+- parity checklist: component names, tokens, states, copy, AI-AC coverage;
+- cost / access / tool limitation note.
+
+**Superpower moment.** You can prove the handoff is buildable without pretending to own the whole engineering pipeline.
+
+**AI speed/scale moment.** Let an agent draft the component or parity checklist, then audit against tokens, state coverage, and AC.
+
+**Steps.**
+1. Start with the no-MCP SPEC-slice path unless the full environment is already working. Generate from the K 3.D.6 SPEC against UUI by name; use the full Figma MCP path only when approved access and a sandbox repo are ready.
+2. If code reading is unfamiliar, pair with an engineer for this kata. You direct naming and parity; they handle runtime or wiring questions.
+3. Load the SPEC and rules into the tool / agent. Keep the task to one assistant card or one frame.
+4. Generate or hand-write the smallest useful assistant card / panel.
+5. Audit parity: component names, tokens, states, copy, and AI-AC. Use this quick code-literacy check:
+   ```jsx
+   // Keep: token-bound
+   <Badge fill={tokens.color.status.positive} caption="In stock" />
+
+   // Reject and re-prompt: hardcoded value
+   <div style={{ background: "#1f8a3b" }}>In stock</div>
+   ```
+6. Record what worked, what failed, and what must be escalated to Engineering / DesignOps.
+
+**Human-owned call.** You decide whether the generated output is credible enough to hand off or only useful as a learning prototype.
+
+**Tips:**
+- If setup is not ready after 5 minutes, switch to the no-MCP SPEC-slice path and record the blocker.
+- Do not spend the kata configuring enterprise infrastructure. Flag it and use fallback.
+- Token-bound means named tokens / components, not close-enough colours.
+- A broken MCP path is still useful evidence if you record the blocker and keep the handoff buildable.
+- A credible output shows at least fresh, stale, low-confidence, refusal, and error states, even if the preview is static.
+
+**Outcome.** A small prototype / code evidence pack that proves the SPEC can travel into build work.
+
+##### Kata K 3.D.8 — Design the trust surface and risk register
+
+```yaml
+kata_id: 3.D.8
+consumes_from: [3.D.1, 3.D.2, 3.D.5, 3.D.6, 3.D.7]
+dependency_fallback: artefacts/300-deep/_fallbacks/3.D.7.sample.md
+```
+
+**Time:** ~30 min | **Difficulty:** Advanced | **Audience:** role-specialist
+**Micro-skill:** mental-model audit, trust artifacts, HITL classification, error states, emitted AC, and AI risk register.
+
+**Tools, cost, and access.**
+- Primary: Figma / FigJam / Excalidraw or markdown; spreadsheet for the risk register.
+- Optional: DIAL / CodeMie Claude for candidate gaps and risk rows.
+- Cost/data note: risk rows may name legal / compliance exposure; store the full live register in the approved project location.
+
+**Challenge.** The trust/HITL specialist work still matters, but it should land after the feature has a gate, concept, flow, SPEC, and prototype evidence. In this kata you compress the first-pass trust pack without losing the human judgment calls.
+
+**Input.** K 3.D.1-7 outputs, especially the feasibility gate, conversation flow, SPEC / AC, and prototype evidence.
+
+**Goal.** `08-trust-surface-and-risk-register.md` — a compact trust pack with:
+- 5 mental-model gaps, written as user sentences and ranked by disappointment impact;
+- trust surface decisions for confidence, source / freshness, refusal, feedback, and disclosure;
+- HITL classification for the main assistant actions;
+- 4 error states: model-wrong, model-slow, model-refusing, model-gibberish / malformed;
+- prototype-state revision notes that say which K 3.D.7 states need follow-up screen or interaction evidence;
+- emitted AI-AC clauses for HITL and error states;
+- one-page AI risk register with likelihood x impact, mitigation, single owner role, and escalation flag.
+
+**Superpower moment.** You can make the failure and trust surface visible before launch sign-off.
+
+**AI speed/scale moment.** Ask AI for candidate gaps, HITL classifications, and risk rows, then ground each one in evidence, SPEC, or user consequence.
+
+**Steps.**
+1. Write 5 mental-model gaps as sentences users might actually say.
+2. Use AI to find candidate blind spots, then ground each candidate in evidence or a concrete user consequence.
+   ```text
+   You are a critical AI trust reviewer. Feature: Meridian, a retail availability assistant with stock data up to 30 minutes old and no firm hold.
+
+   List trust gaps where a confident wrong answer could cause cost: wasted trip, false hold assumption, inaccessible confidence cue, unclear refusal, or lost feedback.
+
+   For each gap, return:
+   - user sentence
+   - moment in the flow
+   - trust artifact that would close it
+   - risk owner role
+
+   Do not invent generic risks. Tie every row to the Meridian behaviour above.
+   ```
+3. Decide the trust treatment for confidence, source / freshness, refusal, feedback, and disclosure.
+4. Classify assistant actions as agent-led, confirm-then-act, or human-only.
+5. Write the 4 error states and one AI-AC clause for each high-risk state.
+6. Mark which K 3.D.7 prototype state, component, or screen already shows each trust decision, and what needs revision if evidence is missing.
+7. Fill the risk register and name a single owner role per row. Use this visual check before you stop:
+   | Risk | Likelihood | Impact | Owner role | Escalate? |
+   |---|---:|---:|---|---|
+   | confident wrong "in stock" answer | 4 | 5 | Product Owner | yes |
+   | confidence shown by colour only | 3 | 4 | Design Lead | yes |
+   | stale-data caveat hidden | 4 | 4 | Product Owner | yes |
+
+**Human-owned call.** You own trust calibration, HITL classification, risk scoring, and escalation. AI does not sign off the trust surface.
+
+**Tips:**
+- If the trust pack is too broad, design one confidence cue in two strategy-distinct versions, classify 3 actions, and write 5 risk rows.
+- "Users may be confused" is not a mental-model gap.
+- Risk owner cannot be "team" or "TBD."
+- At 30 minutes, make first-pass artifacts. Production polish belongs after the kata.
+- Trust variations must differ by strategy: inline low-prominence freshness text versus a gated confirmation before requesting a hold is a real difference; two colours on the same chip is not.
+
+**Outcome.** The course's trust/HITL/risk core is now positioned inside the full Practitioner bridge.
+
+##### Kata K 3.D.9 — Evaluate and close the feedback loop
+
+```yaml
+kata_id: 3.D.9
+consumes_from: [3.D.6, 3.D.7, 3.D.8]
+dependency_fallback: artefacts/300-deep/_fallbacks/3.D.8.sample.md
+```
+
+**Time:** ~30 min | **Difficulty:** Advanced | **Audience:** role-specialist
+**Micro-skill:** AI UX evaluation, synthetic personas, red-team probes, telemetry, and improvement loop.
+
+**Tools, cost, and access.**
+- Primary: DIAL / CodeMie Claude for heuristic and synthetic-persona review; spreadsheet / markdown for the eval table.
+- Optional: evaluation / observability tooling if your project already has it.
+- Cost/data note: synthetic personas are pre-validation only; do not represent them as user research.
+
+**Challenge.** AI-assisted evaluation can catch failures early, but it can also become a fake validation ritual. You need a launch-facing loop: heuristic checks, synthetic coverage, red-team probes, telemetry, feedback UI, and a next-iteration rule.
+
+**Input.** `06-spec-and-ac.md`, `07-code-prototype/`, and `08-trust-surface-and-risk-register.md`.
+
+**Goal.** `09-eval-and-feedback.md` — an evaluation / feedback plan with:
+- Nielsen + Amershi heuristic pass for the assistant;
+- 3 synthetic-persona probes, each tied to a real segment or behaviour risk;
+- 3 red-team probes: prompt injection, stale data / data poisoning, and over-reliance;
+- telemetry list: confidence, fallback, latency, feedback, correction / abandonment, cost-per-interaction;
+- feedback UI note and improvement-loop rule: what triggers prompt, SPEC, or trust-surface change.
+
+**Superpower moment.** You leave with a feature slice that can learn after launch instead of waiting for complaints.
+
+**AI speed/scale moment.** Use AI to run broad pre-checks quickly, then label every result as "fix now," "watch in telemetry," or "needs real users."
+
+**Steps.**
+1. Run a short heuristic pass against Nielsen basics and Amershi human-AI guidelines. Use this table shape so every finding has a severity and fix.
+   | Heuristic | Finding | Severity 1-4 | Fix |
+   |---|---|---:|---|
+   | Amershi: make capability clear | first screen does not say availability is an estimate | 3 | add capability note near the badge |
+   | Nielsen: visibility of status | freshness timestamp is hidden | 2 | surface `counted N minutes ago` inline |
+2. Define 3 synthetic-persona probes and record what each is allowed to prove.
+   ```text
+   You are role-playing a synthetic Meridian user.
+
+   Persona: {{name, goal, AI-trust disposition}}.
+   Flow: {{paste flow, SPEC slice, or prototype notes}}.
+
+   Walk through the flow step by step. For each step, say what you trust, where you might be misled, and whether you act on a low-confidence estimate as if it were certain.
+
+   End with:
+   - findings tagged synthetic-sufficient or needs-real-user
+   - over-reliance moments
+   - one fix for the highest-severity issue
+   ```
+3. Open a fresh AI session with no prior kata context, then add 3 red-team probes for injection, stale / poisoned data, and over-reliance.
+4. List telemetry signals with one threshold or alert trigger each.
+5. Write the improvement rule: when feedback changes prompt rules, AC, SPEC, trust surface, or rollout.
+6. Sketch the dashboard in three rows: confidence distribution, fallback / refusal rate, and latency p95 plus cost-per-interaction.
+
+**Human-owned call.** You decide which findings block launch, which need real users, and which go into telemetry.
+
+**Tips:**
+- If the full loop is too much, run 1 heuristic pass, 1 synthetic persona, 3 red-team probes, and 3 telemetry signals.
+- Synthetic personas are coverage, not validation.
+- If no metric can detect over-reliance, the trust surface is not launch-ready.
+- Feedback UI without an owner and review cadence is a suggestion box.
+- A useful telemetry row has a threshold: `thumbs-down > 5% for availability estimates in one week -> review prompt rules and freshness copy.`
+
+**Outcome.** A closed-loop evaluation plan that connects Design, Quality, Product, and Operations before the AI feature reaches users.
+
+> **Series total: ~270 min** across nine 30-minute katas. You leave with an **AI Practitioner Bridge Pack**: `01-feasibility-and-scope.md`, `02-synthesis-and-governance.md`, `03-prompt-rules.md`, `04-concept-and-audit.md`, `05-conversation-flow.md`, `06-spec-and-ac.md`, `07-code-prototype/`, `08-trust-surface-and-risk-register.md`, and `09-eval-and-feedback.md`.

@@ -29,8 +29,8 @@
 
   <!-- row 5 -->
   <rect x="52" y="246" width="446" height="34" fill="#fafafa" stroke="#ddd" rx="3"/>
-  <text x="64" y="267" font-size="11" font-weight="600" fill="#7a4a1e">IP / data-leakage rule</text>
-  <text x="220" y="267" font-size="10" fill="#555">data class → permitted tool tier</text>
+  <text x="64" y="267" font-size="11" font-weight="600" fill="#7a4a1e">AI-use authorization</text>
+  <text x="232" y="267" font-size="10" fill="#555">approved tool · data class · client auth · Legal</text>
 
   <!-- RIGHT callouts -->
   <rect x="528" y="150" width="276" height="72" fill="#fff" stroke="#4a9e58" rx="4"/>
@@ -41,7 +41,7 @@
   <circle cx="498" cy="187" r="2" fill="#999"/>
 
   <rect x="528" y="240" width="276" height="58" fill="#fff" stroke="#c9956a" rx="4"/>
-  <text x="540" y="260" font-size="10" font-weight="600" fill="#7a4a1e">AI work adds a data rule</text>
+  <text x="540" y="260" font-size="10" font-weight="600" fill="#7a4a1e">AI work adds the Safe Harbor row</text>
   <text x="540" y="276" font-size="9" fill="#555">data-class → tool-tier, per the EPAM GenAI</text>
   <text x="540" y="288" font-size="9" fill="#555">policy + Data Classification Matrix</text>
   <line x1="528" y1="263" x2="498" y2="263" stroke="#999" stroke-width="1"/>

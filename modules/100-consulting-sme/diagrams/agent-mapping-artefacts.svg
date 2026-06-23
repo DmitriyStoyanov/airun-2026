@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="880" height="300" fill="#fafafa" rx="8"/>
+  <text x="440" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Six agent-mapping artefacts — the mandatory pre-development set</text>
+
+  <!-- Row 1 -->
+  <rect x="20" y="48" width="270" height="96" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <circle cx="40" cy="70" r="10" fill="#5b9ec9"/><text x="40" y="74" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">1</text>
+  <text x="58" y="74" font-size="10.5" font-weight="600" fill="#1d5f8a">Agent Purpose Document</text>
+  <text x="36" y="98" font-size="8.5" fill="#555">JTBD · business context · objectives</text>
+  <text x="36" y="114" font-size="8.5" fill="#555">KPIs (accuracy, coverage, cost-per-case,</text>
+  <text x="36" y="130" font-size="8.5" fill="#555">HITL rate) · failure modes · archetype</text>
+
+  <rect x="305" y="48" width="270" height="96" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <circle cx="325" cy="70" r="10" fill="#5b9ec9"/><text x="325" y="74" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">2</text>
+  <text x="343" y="74" font-size="10.5" font-weight="600" fill="#1d5f8a">Agent Activity Catalog</text>
+  <text x="321" y="98" font-size="8.5" fill="#555">every micro-task, typed: Reasoning ·</text>
+  <text x="321" y="114" font-size="8.5" fill="#555">Retrieval · Decision · Action · Generation</text>
+  <text x="321" y="130" font-size="8.5" fill="#555">+ archetype, data, tools, risk</text>
+
+  <rect x="590" y="48" width="270" height="96" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <circle cx="610" cy="70" r="10" fill="#5b9ec9"/><text x="610" y="74" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">3</text>
+  <text x="628" y="74" font-size="10.5" font-weight="600" fill="#1d5f8a">Autonomy Matrix</text>
+  <text x="606" y="98" font-size="8.5" fill="#555">four authority bands: decide alone ·</text>
+  <text x="606" y="114" font-size="8.5" fill="#555">act &amp; notify · propose &amp; await approval ·</text>
+  <text x="606" y="130" font-size="8.5" fill="#555">human takes over (agent supports)</text>
+
+  <!-- Row 2 -->
+  <rect x="20" y="160" width="270" height="96" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <circle cx="40" cy="182" r="10" fill="#5b9ec9"/><text x="40" y="186" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">4</text>
+  <text x="58" y="186" font-size="10.5" font-weight="600" fill="#1d5f8a">System &amp; Data Inventory</text>
+  <text x="36" y="210" font-size="8.5" fill="#555">every system &amp; data source it touches</text>
+  <text x="36" y="226" font-size="8.5" fill="#555">access type (read vs read-write),</text>
+  <text x="36" y="242" font-size="8.5" fill="#555">availability, gaps &amp; risks</text>
+
+  <rect x="305" y="160" width="270" height="96" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <circle cx="325" cy="182" r="10" fill="#5b9ec9"/><text x="325" y="186" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">5</text>
+  <text x="343" y="186" font-size="10.5" font-weight="600" fill="#1d5f8a">Context Engineering Design</text>
+  <text x="321" y="210" font-size="8.5" fill="#555">memory architecture (in-context,</text>
+  <text x="321" y="226" font-size="8.5" fill="#555">episodic, semantic, procedural),</text>
+  <text x="321" y="242" font-size="8.5" fill="#555">retrieval strategy, prompt principles</text>
+
+  <rect x="590" y="160" width="270" height="96" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <circle cx="610" cy="182" r="10" fill="#5b9ec9"/><text x="610" y="186" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">6</text>
+  <text x="628" y="186" font-size="10.5" font-weight="600" fill="#1d5f8a">Compounding Roadmap + Reuse Matrix</text>
+  <text x="606" y="210" font-size="8.5" fill="#555">agent waves: foundation → compounding</text>
+  <text x="606" y="226" font-size="8.5" fill="#555">→ multi-agent; + build-or-reuse table</text>
+  <text x="606" y="242" font-size="8.5" fill="#555">across integrations × agents</text>
+
+  <text x="440" y="282" text-anchor="middle" font-size="10" fill="#888">Start without all six → scope creep, missed integrations, and an agent that passes the demo but fails in production</text>
+</svg>

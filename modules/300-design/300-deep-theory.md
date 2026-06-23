@@ -1,519 +1,513 @@
-### 1.2 — Deep Theory (~180 min)
+### 1.2 — Deep Theory · AI Practitioner Bridge (~180 min)
 
-*Audience: designers. Scope: the same L3 perimeter shown in [1.1 Wide Theory](300-wide-theory.md) above.*
+*Audience: designers with delivery-engagement experience — written at a Senior / Lead altitude, but usable earlier. Scope: the AI Practitioner profile floor — AI as an accelerator on a conventional project, and AI as a contained feature inside a product. AI-native products are out of scope; you recognise the boundary and escalate to an AI-Native Designer.*
+
+*Earlier-career designers: use this as a bridge. Study the hands-on skills that connect to the Deep kata series, produce first passes for worked-example skills, and flag awareness-only skills. You are not expected to own every line from day one; the depth-tier map below tells you what you own, what you draft, and what you escalate.*
+
+*First read: do not try to absorb every group at full depth. Skim the depth-tier map, find the [Hands-on] skills that match the Deep katas, and recognise the [Worked example] and [Awareness] skills well enough to brief the right owner.*
 
 #### Why This Matters for You
 
-For a designer who's worked delivery engagements for years, AI changes WHAT lands on your plate, WHEN it lands, and WHO consumes your output. A team engagement that used to look like "discovery → wireframes → mocks → handoff" now interleaves AI-augmented activities at every phase: feasibility decisions where you have to push back on "let's add AI" suggestions; concept generation in Figma Make / Lovable that takes 20 minutes instead of 4 hours but needs 4 hours of audit; handoff packs that AI coding agents read directly so the SPEC.md becomes load-bearing, not only a reference document.
+If you have run delivery engagements before — discovery, wireframes, mocks, handoff — you already know the spine. AI changes what lands on your plate, when it lands, and who consumes your output. The same engagement now interleaves feasibility decisions where you push back on "add AI"; concept generation that can be fast but needs audit; handoff packs that AI coding agents read directly; and, when a model ships in the product, a trust surface, telemetry plan, and risk register that design can no longer treat as someone else's work.
 
-This section moves you from L1 (you tried AI tools once, output was mixed) to L3 — **AI accelerating the design process**. The practical minimum to run a designer role on a real team engagement, with AI as a multiplier without losing craft control. Not Practitioner-grade depth on AI-native products (that's a separate growth track); enough to deliver with confidence.
-
-If at any point you want to go deeper than this section allows — each sub-skill below has a full Novice → Intermediate → Advanced → Expert card in the [AI Design Skill Matrix](300-materials-links.md#internal-knowledge). This section gives you the practical floor; the matrix gives you the ceiling.
+This is the Practitioner bridge, not the accelerator-only floor. It widens the perimeter from "AI helps me work faster" to "AI may be part of the product I deliver, and I own how users calibrate trust, recover from failure, see when a human must stay in control, and keep cost and observability visible." It is a structured introduction at feature scope, not mastery; real Practitioner depth still takes months on a live AI project. The practical floor is enough to run the designer seat on an AI-augmented engagement with confidence, and enough to recognise when the work has crossed into AI-native territory.
 
 #### Goal
 
-practical minimum AI competency to run a designer role on a team engagement where AI accelerates the process (and possibly appears in the product). After this section, you can decide where AI fits, write AI-aware AC, generate-and-audit visual assets and UI concepts, produce a handoff pack an AI coding agent consumes without follow-up, evaluate AI features without slowing the team, and — when AI ships in the product — **design the trust, confidence, refusal, and human-in-the-loop surface and produce an AI risk register.**
+After this Deep Theory, you can run the designer seat on a feature-scope AI engagement: gate whether AI belongs, generate and audit design work, govern prompts and acceptance criteria, package an agent-ready handoff, design the trust / **Human-in-the-Loop (HITL)** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#human-in-the-loop-hitl`) / error surface, set the telemetry and cost signals, and produce an AI risk register with named owners.
 
 #### Time
 
-~180 min reading + ~180 min [Deep Kata](300-deep-katas.md).
+~180 min reading + ~270 min current Deep kata series. If your engagement uses UUI, EPAM's design system, and the Figma Model Context Protocol (MCP) path, schedule 0.5-1 hour outside kata time to connect the approved design-system and agent tooling; the Deep kata fallbacks keep the practice runnable without that setup.
 
 #### Audience
 
-UX / Visual / Service / Content designers with delivery-engagement experience. Prerequisite: comfortable with the standard design discovery → delivery flow.
+User experience (UX), visual, service, product, and content designers who already understand the standard discovery-to-delivery flow and now need to operate on AI-augmented teams.
 
 #### Prerequisites
 
-bootcamp modules 010 / 020 (Wide foundation) + section [1.1 Wide Theory](300-wide-theory.md) of this module (designer's work per phase + where AI accelerates it).
+The Foundations and Prompting modules, plus this module's Wide Theory (**300-DESIGN:Wide:Theory**, curriculum repo: `./modules/300-design/300-wide-theory.md`). Keep the Materials and Links catalogue open for tool and template pointers (**300-DESIGN:Materials**, curriculum repo: `./modules/300-design/300-materials-links.md`).
 
-**EPAM platform anchors**
+**EPAM platform anchors.** You will see DIAL for multi-model drafting and review, CodeMie / CodeMie Claude for agent-based work, LEAP for AI Run delivery framing, the EPAM Prompts Library for reusable approved prompts, and UUI as the design-system baseline.
 
-Bookmark these before reading further:
-
-- [CodeMie](https://codemie.lab.epam.com/) — EPAM's agent-based dev environment (e.g. **CodeMie Claude**); the [CodeMie CLI](https://github.com/codemie-ai/codemie-code) (`codemie-claude`) runs Claude Code and other coding agents from the terminal.
-- [DIAL](https://chat.lab.epam.com/) — multi-LLM platform; access to Claude / GPT / proprietary models from one interface.
-- [LEAP](https://leap.epam.com/) — AI/Run framework portal; SDLC tooling + methodology hub for generative AI delivery.
-- [EPAM Prompts Library](https://prompt.lab.epam.com/explore-prompts) — reusable prompts approved for EPAM use.
-
-**Tool tiers** referenced throughout:
-
-- **EPAM-approved:** Figma AI (Make), Cursor, VS Code, Claude Code, CodeMie.
-- **Industry alternatives** (use only if your engagement explicitly approves them): Lovable, Builder.io, Midjourney, Adobe Firefly, v0, Perplexity.
+**Tool tiers.** EPAM-approved surfaces are the default: Figma AI / Figma Make, Figma, UUI, DIAL, CodeMie, CodeMie Claude, Claude Code, Cursor, and VS Code. Industry alternatives such as Lovable, Builder.io, v0, Midjourney, Adobe Firefly, and Perplexity appear only where the engagement explicitly approves them.
 
 #### Must Cover
 
-> **At L3 the designer architects intent and the AI executes it — so the trust surface, the handoff, and the risk register are only as good as the context and the judgment you put into them.**
+> **Practitioner bridge rule** — A designer at feature scope owns the user's trust surface and the handoff contract, but escalates AI-native systems, org-wide infrastructure, and regulated policy decisions.
 
-The practical floor for running a designer role on an AI-accelerated engagement — the twelve sub-skills below, grouped Intermediate → Advanced → Expert, the twelfth being the in-product trust surface for when AI ships inside the product:
+This section covers six things:
 
-- **Prompt discipline & governance** — reproducible Promptframes and a versioned, project-scoped prompt library (3-1, 3-3).
-- **Feasibility gating** — the two-branch gate at kickoff, and the input filter you apply to the brief (1-1).
-- **Cheap pre-validation** — synthetic-persona walkthroughs, and the line where they stop being enough (8-2).
-- **Generation + audit** — service blueprints, visual assets, and full-UI Day 1 concepts, each paired with its audit (9-1, 2-1, 2-2).
-- **AI-accelerated evaluation** — heuristic and usability review, Nielsen paired with Amershi (8-1).
-- **AI-aware acceptance criteria** — the six testable clauses, refined to design specifics (4-2).
-- **Production handoff & pipeline** — a CONTEXT.md + SPEC.md an agent builds from, and the Day-2 agent-driven loop you inherit and run (4-1, 4-3).
-- **In-product trust surface** — confidence, citation, refusal, HITL, and error states, plus an owned AI risk register (Skill 6) — the spine of the Deep kata series.
+1. **Two project shapes.** On a No-AI project, AI accelerates your process: research synthesis, generation, evaluation, and handoff. On an AI-augmented product, AI also ships inside the product, so you design trust, refusal, HITL, telemetry, and risk ownership.
+2. **Depth tiers.** Some skills are yours to execute, some are first-pass artefacts, and some are awareness-only boundary signals.
+3. **Lifecycle spine.** The familiar flow still holds — Frame -> Investigate -> Define & Validate -> Prioritise & Plan -> Design -> Develop -> Evaluate & Operate — but AI activity threads through every phase.
+4. **Agent-ready delivery.** **CONTEXT.md** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#contextmd`), **SPEC.md** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#specmd`), AI-aware acceptance criteria (AI-AC), component names, tokens, and negative AC become implementation inputs, not documentation afterthoughts.
+5. **Trust and safety UX.** Confidence, source, refusal, error, human override, and feedback are designed in the first pass, not patched after launch.
+6. **Escalation boundary.** Multimodal-first products, autonomous-agent oversight, enterprise feedback architecture, systemic trust governance, and multi-agent orchestration are AI-native work; your floor is recognise, brief, and integrate the specialist output.
+
+**Depth-tier tags.** Every sub-skill below carries one of three operating depths:
+
+| Tag | What it means |
+|---|---|
+| **[Hands-on]** | You can do it from one feature seat without supervision; the Deep kata series drills the feature-scope Practitioner bridge. |
+| **[Worked example]** | You can recognise good output and produce a competent first pass for review. |
+| **[Awareness]** | You recognise the need, write the brief, and escalate instead of owning it from one seat. |
+
+The AI-native boundary expectation is explicit even at the floor: detect-and-escalate is a Day-1 requirement. Building across that boundary is not a floor requirement at any tier.
+
+**Depth-tier map.**
+
+| Area | Own hands-on | Produce a first pass | Recognise and escalate |
+|---|---|---|---|
+| Frame / Investigate | AI feasibility, input filter, audited research synthesis | user-AI interaction research note | AI-native boundary, high-risk regulatory exposure |
+| Define / Validate | structured prompts, project prompt library, semantic risk, data readiness, AI-aware AC | content gate, accountability line | org-wide prompt governance, systemic content policy |
+| Design / Develop | generated assets and UI audit, behavioural states, agent-ready handoff, inherited Figma MCP / Code Connect use | explanation panel, dashboard sketch, hybrid-workflow diagram | MCP / token infrastructure architecture |
+| Trust / Operate | mental-model audit, trust patterns, HITL classification, four AI error states, telemetry plan, AI risk register | over-reliance measurement, performance / compliance dashboard | enterprise feedback architecture, systemic trust standards |
+| Service / Strategy | audited service blueprint at feature scope | human-AI workflow diagram | process modernization, human-agent teaming strategy |
+
+**Sub-skill coverage matrix.**
+
+| Sub-skill | Tier | Project shape |
+|---|---|---|
+| AI Feasibility Assessment | [Hands-on] | Both |
+| AI Research Synthesis | [Hands-on] | Both |
+| User-AI Interaction Research | [Worked example] | AI-featured |
+| AI-Generated Assets | [Hands-on] | Both |
+| Generative UI Design | [Hands-on] | Both |
+| AI Behavioral Prototyping | [Hands-on] | AI-featured |
+| AI Prompt Engineering | [Hands-on] | Both |
+| Prompt Library Governance | [Hands-on] | Both |
+| AI Semantic Risk Assessment | [Hands-on] | AI-featured |
+| AI Data Readiness for UX | [Hands-on] | AI-featured |
+| AI Content Governance | [Worked example] | AI-featured |
+| AI Governance & Accountability | [Worked example] | AI-featured |
+| AI Bypass Policies | [Awareness] | AI-featured |
+| AI Information Architecture / Design-System AI Automation / AI-UX Workflow Debt | [Awareness] | Both |
+| Agent-Ready Handoff | [Hands-on] | Both |
+| AI User Stories & Acceptance Criteria | [Hands-on] | AI-featured |
+| Agentic UI Design | [Hands-on] | Both |
+| AI-augmented CI/CD Workflow | [Awareness] | Both |
+| Conversational Happy-Path Design | [Hands-on] | AI-featured |
+| Conversational Sad-Path Design | [Hands-on] | AI-featured |
+| AI Trust UI Patterns | [Hands-on] | AI-featured |
+| AI Risk & Compliance Audit | [Hands-on] | AI-featured |
+| AI Safety, Guardrails & Defensive Design | [Hands-on] | AI-featured |
+| Explainable & Predictive AI UX | [Worked example] | AI-featured |
+| Experience Telemetry & AI Feedback | [Hands-on] | AI-featured |
+| AI Performance & Compliance Dashboards | [Worked example] | AI-featured |
+| AI UX Evaluation Methods | [Hands-on] | Both |
+| Synthetic Persona Testing | [Hands-on] | Both |
+| AI Red-Teaming & Edge-Case Analysis | [Hands-on] | AI-featured |
+| AI Trust & Over-Reliance Measurement | [Worked example] | AI-featured |
+| AI Service Blueprinting | [Hands-on] | Both |
+| Human-AI Hybrid Workflow Design | [Worked example] | AI-featured |
+| AI-Driven Process Modernization | [Awareness] | Both |
+| Human-Agent Teaming Strategy | [Awareness] | AI-featured |
+
+*Both* means the skill applies whether or not a model ships in the product. *AI-featured* means a model reaches users and the designer owns the in-product trust, safety, telemetry, and accountability surface.
+
+**Maturity mini-ladder.** **L1 (AI Aware)** means you use AI as an accelerator in your own process and recognise when a feature needs a trust surface. **L2 (AI Augmented)** means you ship a contained AI feature with its trust surface, cost ceiling, and telemetry designed in. **L3 (AI Orchestrator)** means AI accelerates delivery and a trustworthy AI feature ships inside the product, with cost, observability, and a feedback loop designed in. This section carries you to a confident L2 for feature scope and names the L3 contribution of each skill group.
+
+**Terms you'll meet.**
+
+| Term | One-line definition |
+|---|---|
+| **structured prompt** | A reproducible text prompt written in slots: Role / Context / Style / Scope / Constraints. |
+| **Promptframe** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#promptframe`) | A visual UI-generation artifact: a wireframe whose regions are annotated with prompts for a generation tool. |
+| **Model Context Protocol (MCP)** | A protocol path that lets an AI tool read structured context such as a Figma file; engineers / DesignOps configure it. |
+| **Code Connect** | The mapping between Figma components and real code components, so generated code references the right implementation. |
+| **UUI** | EPAM's design system: the component and token library your production-connected concepts must match. |
+| **trust surface** | The UI patterns that make AI behaviour legible: disclosure, citation, confidence, consent, refusal, and error states. |
+| **CONTEXT.md** | A one-page orientation file an AI coding agent reads: feature, users, environment, constraints, and out-of-scope. |
+| **SPEC.md** | The implementation contract an AI coding agent builds from: components, states, tokens, linked acceptance criteria. |
+| **Input Filter** | The check before design or prompting: goal, constraints, success metric, data freshness, and worst-case cost. |
+| **design tokens** | Named reusable style values that the codebase ships; the agent references token names, not raw values. |
+| **p95 latency** | The response-time ceiling that 95% of users stay under; `p95 <= 2s` means at most 5% wait longer. |
+| **EU AI Act exposure** | Risk-tiered regulatory exposure when a feature scores, ranks, or makes consequential decisions about people. |
+| **Amershi 18 Guidelines** | Microsoft's 18 Guidelines for Human-AI Interaction, used as the AI-specific complement to Nielsen's heuristics. |
+| **OODA loop** | Observe -> Orient -> Decide -> Act; a way to model an AI agent's service behaviour when it becomes a participant. |
+| **prompt injection** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#prompt-injection`) | A prompt attack where user input or retrieved content tries to override the system's instructions; validate with a fresh-session red-team probe. |
+| **data poisoning** | Corrupting the data a model learns from or reads so its output is manipulated; flag it as a security risk. |
+
+**Scope line.** In scope: AI as accelerator on a No-AI project, and AI as a contained feature inside a conventional product, such as a recommendation panel, availability assistant, summariser, or search rewriter. Out of scope: AI-native products where the model is the core engine, such as multimodal-first interfaces, agentic-oversight consoles, enterprise feedback architecture, systemic trust governance, and multi-agent orchestration.
+
+**Designer value shift.**
+
+| Question | Deep answer |
+|---|---|
+| What changes in the role? | You move from producing artefacts to architecting intent and auditing AI execution. Generation is cheaper; judgment becomes scarcer. |
+| How do you create value? | You turn vague AI ambition into a scoped, trustworthy, affordable feature and keep craft control while the team moves faster. |
+| What do you create / own / review / improve? | You create gates, prompts, AC, handoff, trust surfaces, telemetry, and risk registers; you own the trust surface, AC set, risk register, and project prompt library; you review generated work and improve prompts after drift. |
+| Which decisions remain human-owned? | Brand voice, ethical and commercial tradeoffs, controversial UX patterns, strategic IA, sensitive copy, accessibility from lived experience, and saying no. |
+| What concerns do you detect? | Quality debt, confident-wrong output, EU AI Act exposure, unbounded cost, stale or non-consented data, prompt injection, and ungoverned prompts. |
+| How do you contribute after launch? | You design telemetry into the feature, read dashboards, spot drift, and feed findings back into prompts, acceptance criteria, and the trust surface. |
+| What is the L3 target? | AI accelerates delivery and a trustworthy AI feature ships with cost, observability, and a feedback loop designed in. |
+
+**Live practice chain.** The current Deep kata series turns the broader theory into one feature-scope Practitioner bridge. The trust/HITL core still lands, but after feasibility, governance, prompt rules, concept audit, conversation design, SPEC / AC, and prototype evidence have established the delivery path.
+
+| Kata | Lifecycle phase | What it produces |
+|---|---|---|
+| K 3.D.1 — Gate the AI feature and boundary | Frame | `01-feasibility-and-scope.md` — AI-in-process / AI-in-product decision, verdict, and escalation line |
+| K 3.D.2 — Synthesize evidence and pass the governance gate | Investigate / Define | `02-synthesis-and-governance.md` — evidence-traced themes, semantic-risk table, data-readiness check, owner |
+| K 3.D.3 — Commit prompt rules and shared context | Define | `03-prompt-rules.md` — structured prompt, reusable context, project rules, test cases |
+| K 3.D.4 — Generate and audit the behavioural concept | Design | `04-concept-and-audit.md` — generated / sketched concept, Promptframe notes, behavioural states, audit |
+| K 3.D.5 — Map conversational happy and sad paths | Design / Validate | `05-conversation-flow.md` — happy path, three sad paths, HITL point, emitted AI-AC |
+| K 3.D.6 — Write AI-aware AC and agent-ready SPEC | Develop / Handoff | `06-spec-and-ac.md` — CONTEXT / SPEC slice, six AI-AC clauses, state model, SPEC Done check |
+| K 3.D.7 — Build the agentic prototype path | Develop | `07-code-prototype/` — MCP or fallback path, token-bound prototype evidence, parity checklist |
+| K 3.D.8 — Design the trust surface and risk register | Trust / Govern | `08-trust-surface-and-risk-register.md` — mental-model gaps, trust surface, HITL, error states, risk register |
+| K 3.D.9 — Evaluate and close the feedback loop | Evaluate / Operate | `09-eval-and-feedback.md` — heuristic pass, synthetic probes, red-team probes, telemetry, improvement loop |
+
+The spine below is the learner-facing route through the katas: discover and gate the feature, turn it into buildable context and prototype evidence, then finish with trust, risk, and evaluation signals that downstream Engineering and Quality can consume.
+
+![Deep kata spine - nine connected katas from feasibility gate to feedback loop](diagrams/deep-kata-spine.svg)
+
+The skill map below zooms out from the kata spine to show which work the designer owns hands-on, which work they draft for review, and which work they escalate beyond feature scope.
+
+![Deep practitioner bridge - what the designer owns hands-on, drafts, and escalates](diagrams/deep-skill-map.svg)
 
 #### Key Messages / Ideas
 
-The ideas this section will prove across the sub-skills below:
-
-- **Context and judgment are the job.** The tool is interchangeable; the context you hand it and the calls you keep are what make the output trustworthy.
-- **Every generation step pairs with an audit.** Unaudited AI output enters production as silent UX debt — assets, UI, blueprints, and SPECs each carry their own audit.
-- **Trust is designed, not bolted on.** The confidence / refusal / HITL / error surface belongs in the first pass alongside the happy path, never as a post-launch patch.
-- **Know your ceiling.** Project scope is L3; org-scale infrastructure is Tier 2 — flag and brief, don't try to own it from one seat.
+- **Feature scope is the floor.** You can run the design seat for one contained AI feature; AI-native systems still need specialist ownership.
+- **Context quality controls output quality.** A thin brief produces confident nonsense faster; the input filter is design craft, not admin.
+- **Generation always pairs with audit.** Assets, UI, blueprints, prompts, acceptance criteria, SPECs, and dashboards all need a named audit step.
+- **Trust is a product surface.** Confidence, citation, refusal, HITL, error states, and feedback are part of the first design pass.
+- **The handoff is executable context.** CONTEXT.md, SPEC.md, tokens, components, and negative AC are what the coding agent consumes.
+- **Operation starts before launch.** Telemetry, cost visibility, feedback, intervention thresholds, and risk ownership are designed before users meet the feature.
 
 #### Structure (Intermediate → Advanced → Expert)
 
-Twelve sub-skills land on your plate as a designer running AI-accelerated work on a team engagement. They are grouped here into three maturity tiers — **Intermediate** (the discipline and gating you apply on every AI-touched project), **Advanced** (the generative and analytical depth that produces and validates the work), and **Expert** (the production handoff, agent-driven pipeline, and in-product trust surface). The tiers track the delivery phases they touch: Intermediate spans FRAME and early INVESTIGATE, Advanced runs INVESTIGATE → PRIORITISE & PLAN, and Expert covers DESIGN and DEVELOP plus the trust & interaction layer when AI ships *in the product* — where the twelfth sub-skill, **Skill 6 (AI Trust UX Patterns)**, is the spine of the Deep kata series. For each sub-skill: what the practical minimum looks like, the concrete craft moves you must be able to do, the common mistakes that cost teams sprint-time, and when to escalate beyond your competency to a Practitioner or Tier 2 specialist.
+##### Intermediate — Scope gates and AI-accelerated production
 
-![Deep path — 12 sub-skills across Intermediate / Advanced / Expert tiers](diagrams/deep-skill-map.svg)
+At this level you separate "AI in how the team works" from "AI in what users touch," then use AI to accelerate familiar design tasks without lowering the audit bar.
 
-##### Intermediate — Prompt discipline, feasibility gating, and cheap validation
+- Gate the project shape before concept work starts.
+- Use AI for synthesis and generation, then audit the output against evidence, brand, accessibility, and design-system fit.
+- Keep the first-pass artefacts small enough for a designer to own from one seat.
 
-The floor you stand on before any AI generation begins: reproducible prompting, a governed prompt library, the two-branch feasibility gate at kickoff, and synthetic-persona pre-validation. Skip these and every later tier inherits unreproducible prompts and ungated features.
+###### Frame — AI-driven discovery
 
-###### 3-1 AI Prompt Engineering
+*Both project shapes start here: No-AI project means AI accelerates your work; AI-augmented product means the model also becomes part of the user experience.*
 
-**Practical minimum.** You write **Promptframes** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#promptframe`) (Role / Context / Style / Scope / Constraints) for any design task you delegate to AI — never ad-hoc one-line prompts in production work. A Promptframe is reproducible: you can hand it to a colleague and they'll get a similar-quality output. Without this discipline, every prompt is a snowflake and the team can't share velocity.
+**AI Feasibility Assessment [Hands-on].** Run the two-branch gate at kickoff: can the team use AI in delivery, and can the product carry AI? The first branch checks permissions, sensitive data, contract gates, and approved tools. The second checks data readiness, regulatory framing, worst-case user harm, and worst-case cost. Produce a Yes / Conditional / No verdict per branch with a one-line rationale and an approved-tools list.
 
-**Concrete craft moves.**
+**Input Filter [Hands-on].** Before prompting, check whether the brief has a goal, hard constraints, success metric, data freshness, and worst-case cost. If one is missing, push the brief back. AI does not fix missing context; it hides it under fluent output.
 
-1. Convert a problem statement ("I need a tone-of-voice for the availability assistant's status messages") into a five-slot Promptframe (Role / Context / Style / Scope / Constraints) in under 5 minutes.
-2. Use an AI chat (DIAL, or CodeMie Claude used conversationally, or Claude direct) to *polish* your draft prompts before running them in a generation tool — this is the single biggest output-quality multiplier.
-3. Test the same Promptframe in two different models or tools (e.g. Claude vs GPT, Figma Make vs Lovable) and observe output drift. Document the tool's bias in a one-line note attached to the Promptframe.
+**AI Research Synthesis [Hands-on].** Use DIAL or CodeMie Claude to cluster and summarise research, then audit every claim against a source quote. Tag findings as "evidence-backed" or "AI-inferred — verify." The synthesis is not evidence until the quote trail exists.
 
-**Common mistakes.** Treating prompt-shopping ("generate 30 options, pick one") as a strategy — it's not. Writing prompts that describe the *output* but not the *constraints* — the AI fills the gaps with generic defaults that drift away from your brand. Keeping Promptframes in personal notes instead of the team library (see 3-3).
+**User-AI Interaction Research [Worked example].** Draft a short note naming how users will approach the AI feature: over-trusting, ignoring, fighting, or delegating to it. Name two behaviours to watch in testing. Population-scale modelling and trust segmentation escalate.
 
-**Tools + escalation.** EPAM-approved primary: CodeMie Claude for polishing, [EPAM Prompts Library](https://prompt.lab.epam.com/explore-prompts) for templates. If you find yourself reverse-engineering RAG-grounded prompts or building agent-orchestration prompt chains — that's Practitioner / Skill 3 Expert territory, escalate.
+- *Practical minimum:* feasibility verdict, input-filter decision, audited synthesis brief, and one-page interaction-research note.
+- *Craft moves:* separate AI-in-process from AI-in-product; reject thin briefs; trace every synthesis claim to a quote; name the expected trust posture before concept work.
+- *What to detect:* missing success metric, stale data, personally identifiable information (PII) in prompts, unbounded per-call cost, hallucinated research themes.
+- **L3 target-state contribution:** no AI feature enters Design on a thin brief, unapproved tool path, or hallucinated evidence trail.
 
-> **L2 method of work:** Promptframes are committed to the project's shared prompt library (Confluence / Notion / [EPAM Prompts Library](https://prompt.lab.epam.com/explore-prompts)) with a one-line review before any prompt enters production use. All team members start from the same Promptframe templates; personal prompt notes don't exist in the team workflow. The library is referenced in onboarding.
->
-> **L3 method of work:** A prompt-governance agent watches the model-version field in the team repo's `config.yaml`. When the field changes (Claude Sonnet 4.6 → 4.7), the agent re-tests the top-5 prompts automatically, diffs the outputs against the last approved run, and opens a PR with the results. Designer reviews the diff, decides what to update, merges. No prompt degrades silently after a model upgrade.
+###### Design — AI-augmented production
 
-###### 3-3 Prompt Library Governance
+*On a No-AI project, this is process acceleration. On an AI-augmented product, generated screens also carry the trust surface, so audit behaviour and states, not only pixels.*
 
-**Practical minimum.** Your project has a single prompt library — not five designers each keeping prompts in personal Notion pages. The library has structure (one folder per use case), versioning (you can roll back a prompt that started producing bad output after a model upgrade), and a one-line "what this is for" note per prompt. At project scope, that's enough.
+**AI-Generated Assets [Hands-on].** Generate icons, illustrations, mood images, and dummy copy, then audit each against brand fit, technical quality, accessibility, and intellectual property (IP) / provenance risk. Keep a one-row provenance log per asset: prompt, tool, verdict, decision.
 
-**Concrete craft moves.**
+**Generative UI Design [Hands-on].** Generate Day-1 concepts in Figma Make, Lovable, Builder.io, or v0 only where the tool is approved. Audit each concept against design-system fit, acceptance-criteria coverage, accessibility, state coverage, and content edge cases. Expect the first concept to cost more time than a sketch; the savings usually arrive on iterations 2-4. Run a production design-system parity check before handoff: component names, token names, states, and Code Connect mappings must match what UUI actually ships. Bridge only the parts that pass into the real Figma file.
 
-1. Create a folder structure in the project's shared workspace on day one (or co-opt the [EPAM Prompts Library](https://prompt.lab.epam.com/explore-prompts) for project-scoped prompts). Folders by use case: discovery, generation, evaluation, handoff.
-2. Establish a one-line PR-style review rule: any new prompt that hits production output needs a second designer's eye. Catches half of prompt failures before they reach the AI tool.
-3. When a model version changes (Claude 4.6 → 4.7, GPT family rotation) — re-test the top 5 prompts in the library, log drift, update Promptframes if needed.
+**Promptframe vs. structured prompt.** Use **structured prompt** for the text discipline: Role / Context / Style / Scope / Constraints. Use **Promptframe** for the visual UI-generation technique: a low-fidelity wireframe whose regions are annotated with per-region prompts. NN/g's [Promptframes](https://www.nngroup.com/articles/promptframes/) are about directing UI generation by region, not governing reusable text prompts. Keep the two meanings separate so the team knows whether it is reviewing a prompt-writing artifact or a screen-generation artifact.
 
-**Common mistakes.** "It works on my machine" — designer keeps prompts locally, never commits to the library. New designer joins, has no starting point, generates worse output for two weeks. Or: library exists but nobody versions; a model upgrade silently breaks production output and the team can't roll back.
+![Promptframe versus structured prompt showing reusable text instructions versus annotated screen regions for UI generation](diagrams/promptframe-prompt-split.svg)
 
-**Tools + escalation.** EPAM-approved primary: the project's prompt library (in Confluence / Notion / [EPAM Prompts Library](https://prompt.lab.epam.com/explore-prompts) — pick one and stick). Org-wide governance — versioning policies, deprecation rules, cross-team reuse — is Tier 2 DesignOps territory; you flag and brief, you don't own.
+**AI Behavioral Prototyping [Hands-on].** Prototype loading, streaming, low-confidence, refusal, recovery, and error states so stakeholders feel how the feature behaves when the model is unsure. A static happy path hides the moments where trust is won or lost.
 
-> **L2 method of work:** The project prompt library is structured by use case (discovery / generation / evaluation / handoff), versioned in the repo, with a required "what this is for" note per file. New entries need one other designer's review before merging — the same lightweight PR gate used for code. The library is the single source; personal Notion pages don't replace it.
->
-> **L3 method of work:** Library structure is enforced by CI (YAML schema check on each prompt file at commit time). When a model version changes, an agent re-runs all prompts against the new model, diffs the outputs, and opens a PR with a pass/fail per prompt. Designer's job: review the diff, decide what needs updating, merge. Prompt drift is detected in hours, not discovered months later in production output.
+- *Practical minimum:* audited assets, an audited UI concept bridged to UUI, and a behavioural prototype showing at least one non-happy state.
+- *Craft moves:* run the four-criteria asset audit; check component-name parity against UUI / Code Connect; prototype streaming and low-confidence states explicitly.
+- *What to detect:* generated component names that do not exist, decorative accessibility labels, IP echo in imagery, one-shot generation treated as final.
+- **L3 target-state contribution:** generation buys iteration speed without importing silent UX, accessibility, or engineering debt.
 
-###### 1-1 AI Feasibility Assessment
+##### Advanced — Governance, handoff, and evaluation
 
-**Practical minimum.** You can run the two-branch feasibility check from [Kata K 3.W.1](300-wide-katas.md) on any AI-touched engagement: (1) can the team use AI in delivery? (permissions, sensitive data, contractual gates, approved tools); (2) can the product carry AI? (data readiness, regulatory framework, worst-case scenario). You do this once at kickoff and re-check whenever something significant changes (new regulatory finding, new data scope, etc.).
+At this level you make AI output reproducible, testable, and buildable. The designer's work becomes a set of contracts: prompts, data-readiness verdicts, AI-aware acceptance criteria, CONTEXT.md, SPEC.md, evaluation scorecards, and telemetry requirements.
 
-**Concrete craft moves.**
+- Govern the prompts and data assumptions that shape the feature.
+- Turn design intent into machine-readable acceptance criteria and SPEC fields.
+- Evaluate generated work before it crosses into production handoff.
 
-1. Push back on "let's add AI" suggestions from PM / client / your own team that haven't passed the feasibility check. The most common reason an AI feature fails by month 3 is that nobody asked the gate questions at month 1.
-2. Distinguish "AI in process" (you using Claude / CodeMie / Figma AI) from "AI in product" (end-users see model output). These are separate decisions with separate permissions, separate constraints, separate risks. Conflating them is a junior mistake.
-3. Produce a Yes / Conditional / No verdict per branch with a one-line rationale and an approved-tools list. Hand to PM / engineering lead as the project's AI scope document.
-4. Apply an **Input Filter** to the brief the BA hands you. A thin or contradictory brief produces a confident, plausible, wrong design the same minute — output quality tracks context quality. Name exactly what's missing (goal, hard constraints, success metric; for an AI-in-product feature, also data freshness and the worst-case cost) and push it back for rework rather than filling the gaps with guesses.
+###### Define & Validate — AI context engineering and governance
 
-**Common mistakes.** Skipping feasibility because "the client already decided" — you still have to check, the client may not have asked the gate questions. Treating "permission granted" as final without re-checking when scope changes mid-engagement.
+*No-AI baseline: governance keeps accelerated work reproducible. AI-augmented product adds semantic risk, data readiness, content policy, and accountability because model output now reaches users.*
 
-**Tools + escalation.** EPAM-approved primary: the Kata K 3.W.1 questionnaire as your repeatable tool. If the case is high-risk under the EU AI Act (e.g. credit scoring of natural persons — Annex III; AI diagnosis, regulated as a medical device — Annex I) — escalate to AI Practitioner / 6-2 AI Risk & Compliance Audit for deeper analysis.
+**AI Prompt Engineering [Hands-on].** Write structured prompts for any task you delegate. Use Role / Context / Style / Scope / Constraints as the minimum. Polish prompts in DIAL or CodeMie Claude before running them in generation tools.
 
-> **L2 method of work:** Team maintains a shared feasibility questionnaire template in the repo — both branches (AI in process / AI in product), pre-filled with the project's standard constraints (GDPR/CCPA flags, approved toolset, known data-freshness limits). Any new AI feature request generates a feasibility draft from the template in under 10 minutes. Verdicts are documented and linked from the feature brief.
->
-> **L3 method of work:** An agent reads the `feature-brief.md` and produces a completed two-branch feasibility checklist as a PR, inferring constraints from the project's `constraints.yaml`. If a branch returns Conditional or No, the agent annotates the specific gate that failed and the minimum condition to flip it. Designer reviews the reasoning, approves or edits the verdict, merges. Feature briefs with missing feasibility gates are blocked by CI.
+Example structured prompt for Meridian availability status messages:
 
-###### 8-2 Synthetic Persona Testing
+> - **Role:** You are a UX writer for a calm, factual retail availability assistant.
+> - **Context:** Cross-channel click-and-collect. Stock figures can be up to 30 minutes stale; the assistant must never imply a guaranteed hold.
+> - **Style:** Plain, honest, <= 14 words per message, no exclamation marks.
+> - **Scope:** Three messages only: in-stock-likely, low-confidence, out-of-stock-at-this-store. No reservation copy.
+> - **Constraints:** Surface the freshness caveat in the low-confidence message. Do not present an estimate as a hold. Do not invent store names or quantities.
 
-**Practical minimum.** You can prompt an AI chat (DIAL, or CodeMie Claude used conversationally) to play a persona that matches your real user segment (with caveats and constraints), walk it through your prototype, and capture friction. This catches obvious blockers in 30 minutes that would otherwise need a recruitment cycle. You DO NOT use synthetic personas as a substitute for real users on critical decisions — only as cheap pre-validation.
+**Prompt Library Governance [Hands-on].** Keep one project prompt library, structured by use case, versioned, and reviewed by a second designer before a prompt influences production output. When a model changes, re-test the top prompts and log drift.
 
-**Concrete craft moves.**
+**AI Semantic Risk Assessment [Hands-on].** Name where the model's meaning can go wrong: confident false promise, biased phrasing, unsafe interpretation, or unverifiable claim. Build the feature-level table as term -> user reading -> system meaning -> mitigation. Map material exposure, including possible EU AI Act exposure, to product, legal, or compliance owners. Formal EU AI Act risk classification escalates to Risk & Compliance; the designer's floor is to spot the exposure and brief it.
 
-1. Build a Persona Promptframe with at least these fields: role + tenure, key job, what they know / don't know, attitude to AI, specific worries (regulatory, time pressure, etc.). Vague personas produce vague output.
-2. Walk the persona through the prototype turn-by-turn — "you're now on screen X, what's your first action?" — and log every moment of friction. This is structured, not free-form.
-3. Tag every finding as either "synthetic-sufficient" (cosmetic, layout, copy clarity) or "needs real user" (trust, edge-case interpretation, ethically sensitive decisions). Never deploy on synthetic-only validation when the second tag fires.
+**AI Data Readiness for UX [Hands-on].** Check whether the data is fresh, complete, representative, consistent, and consented before designing around it. The availability assistant is only as honest as its stock-freshness window; design the UX to the data's real limits, not the ideal demo. Data-pipeline fixes, model retraining, or source-system remediation escalate to engineering / DesignOps.
 
-**Where synthetic is *not* enough.** A synthetic persona is grounded only in the model's training data plus the prompt you give it — never in your real users — so its output is a hypothesis to check, not evidence. When the decision turns on value judgments, persuasive or controversial UX patterns, cultural nuance, or sensitive contexts (health, finance, vulnerable users), a real-user round is non-negotiable; synthetic pre-validation only narrows the question first.
+**AI Content Governance [Worked example].** Apply a content-policy gate to AI-generated user-facing text: tone, claim boundaries, disclosure, prohibited statements, and review owner. The first-pass artifact is a one-page content-gate checklist the team runs before AI copy ships.
 
-**Common mistakes.** Copy-pasting persona prompts between projects without re-grounding to the new domain. Treating "synthetic users approved this design" as equivalent to "real users approved." Sampling one persona instead of 3–5 variations across the segment.
+**AI Governance & Accountability [Worked example].** Name one accountable owner for the AI feature's behaviour and decision log. The artifact is the accountability line: who answers if the model is wrong in production. "The team" is not an owner.
 
-**Tools + escalation.** EPAM-approved primary: CodeMie Claude / DIAL for persona simulation. If you need population-scale modelling (50+ synthetic personas, statistical confidence intervals) — that's Practitioner / Tier 2 Skill 8 AI Experience Evaluation territory.
+**AI Bypass Policies [Awareness].** Recognise when users or operators need a sanctioned route around the AI: manual override, escalation path, or human confirmation. A bypass is not a loophole; it is a safety feature when the model reaches its limit. Name the need and brief the policy owner.
 
-> **L2 method of work:** Team maintains shared Persona Promptframe templates per user segment (grounded to the project's research brief, not carried over from prior projects). All persona walkthroughs use the same three-tag tagging protocol (synthetic-sufficient / needs-real-user / blocked). Findings from synthetic walkthroughs are logged to the shared research repo alongside real-user findings, clearly labelled as synthetic.
->
-> **L3 method of work:** A persona simulation agent reads the segment definition from `research-brief.md` and runs a structured walkthrough against the prototype, generating a tagged finding list as a PR. CI validates that every finding is tagged and that any "needs-real-user" tag blocks automatic acceptance. Designer reviews the list, triages by tag, and schedules real-user sessions only for the findings that require them.
+**AI Information Architecture / Design-System AI Automation / AI-UX Workflow Debt [Awareness].** These are infrastructure concerns: org-scale IA reshaped by AI, automated design-system maintenance, and accumulated workflow debt from unaudited AI shortcuts. Flag and brief DesignOps or the AI-native specialist; do not build them from one feature seat.
 
-##### Advanced — Generation, blueprinting, evaluation, and AI-aware AC
+- *Practical minimum:* governed prompt library, semantic-risk + data-readiness verdict, content gate, and accountability line before the feature ships.
+- *Craft moves:* version prompts; check data freshness before designing to it; name one accountable owner; treat bypass as a safety feature.
+- *What to detect:* prompts in personal notes, unreviewed model upgrade, PII in prompts, feature designed past the data's real limits, AI copy making unverifiable claims, possible EU AI Act exposure, sanctioned bypass need.
+- **L3 target-state contribution:** prompts, data, content, and ownership are reproducible and auditable at project scope.
 
-The generative and analytical depth: drafting service blueprints, generating assets and full-UI concepts, AI-accelerated evaluation, and the six-clause AI-aware acceptance criteria — each paired with the audit that keeps AI output honest before it enters production work.
+![Governance gate stack showing prompts, semantic risk, data readiness, content gate, accountability, bypass need, and escalation boundary](diagrams/governance-gate-stack.svg)
 
-###### 9-1 AI Service Blueprinting
+###### Develop — AI design orchestration
 
-**Practical minimum.** Scenario A only — you use AI as a drafting tool to generate a standard **service blueprint** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#service-blueprint`) (4 swimlanes: User Actions / Frontstage UI / Backstage Systems / Support Processes) from a one-paragraph business description, then audit and correct it. You're not (yet) designing services where AI is a participant with its own swimlane — that's Scenario B and Practitioner territory.
+*No-AI baseline: a SPEC.md an AI coding agent builds from. AI-augmented product adds trust states, refusal states, negative AC, and cost / latency constraints to the same handoff.*
 
-**Concrete craft moves.**
+**Agent-Ready Handoff [Hands-on].** Produce **CONTEXT.md** and **SPEC.md** that a coding agent can consume without follow-up. CONTEXT.md orients the agent: feature, users, environment, hard constraints, out-of-scope items, and related artefacts. SPEC.md gives the implementation contract: components, states, tokens, linked AC, asset references, and negative AC.
 
-1. Write a one-paragraph "what this service does, who uses it, what triggers it" — feed it to CodeMie Claude or DIAL with a Promptframe asking for a 4-swimlane blueprint table.
-2. Audit the AI's blueprint: is every step in the right swimlane? Are critical handoffs visible? Are dependencies between swimlanes explicit? AI will produce a plausible-looking blueprint that's missing two critical steps — your audit catches them.
-3. Use the AI-drafted blueprint as the starting point for a stakeholder review session. The team iterates on a concrete artifact instead of starting from a blank board.
+**AI User Stories & Acceptance Criteria [Hands-on].** Extend any AI feature's user story with six clauses: confidence, refusal / fallback, latency, disclosure, feedback, and negative AC. Each clause needs a threshold or observable condition, then a design-specific refinement once the concept is chosen: component, variant, token, placement, and visual gate.
 
-**Common mistakes.** Accepting the AI's blueprint as-is and presenting it to the client without audit — exposes you when stakeholders spot the missing steps. Trying Scenario B (AI as service participant with OODA-structured swimlane) without the Practitioner-level grounding — produces beautiful but unbuildable diagrams.
+**Agentic UI Design [Hands-on].** Consume an existing Figma MCP + Code Connect + token pipeline. You can direct Claude Code, CodeMie Claude, Cursor, or an approved agent against a scoped Figma frame, then verify output uses tokens and Code Connect mappings instead of hardcoded values. You do not program or configure MCP / Code Connect from scratch; engineers or DesignOps own that. Your contribution is clean Figma layer names, component names, tokens, and frame boundaries so the pipeline resolves correctly. Garbage names break the pipeline silently.
 
-**Tools + escalation.** EPAM-approved primary: CodeMie Claude / DIAL for drafting; Miro / FigJam for the audited final. Scenario B (AI as participant) — escalate to Practitioner / full 9-1 card.
+**AI-augmented continuous integration / continuous delivery (CI/CD) workflow [Awareness].** Know that the handoff can plug into parity checks, AC-threshold gates, and token-propagation jobs that run on commit. Know what the pipeline gates; pipeline architecture escalates to DevOps / DesignOps.
 
-> **L2 method of work:** Team maintains a proven blueprint Promptframe (4-swimlane structure, business-description input format, audit checklist) in the prompt library. Any new service blueprint starts from the AI draft — never a blank board. The swimlane audit checklist is documented in team onboarding: every blueprint passes the "is every step in the right swimlane?" and "are critical handoffs visible?" checks before stakeholder presentation.
->
-> **L3 method of work:** A blueprinting agent reads a `service-description.md` and generates the 4-swimlane blueprint as a Mermaid diagram in a PR. An audit agent runs the checklist (swimlane correctness, handoff visibility, dependency explicitness) automatically. Audit failures block the PR. Designer reviews the structure for business correctness — not the formatting or swimlane mechanics.
+![Day 1 to Day 2 bridge — where generated concepts become production-connected design](diagrams/day1-day2-bridge.svg)
 
-###### 2-1 AI-Generated Assets
+- *Practical minimum:* handoff pack an agent can build from, six-clause AI-AC set refined to design specifics, and competent use of an inherited MCP pipeline.
+- *Craft moves:* write SPEC.md as fields; carry negative AC verbatim; give every AC a measurable signal; verify generated code binds to real tokens.
+- *What to detect:* prose intent the agent cannot parse, AC with no threshold, hardcoded values, missing negative AC, stale Code Connect mapping.
+- **L3 target-state contribution:** Develop runs at agent speed because the design handoff is executable context, not a follow-up meeting.
 
-**Practical minimum.** You can generate visual assets (icons, illustrations, mood-board images, dummy copy) using AI image / asset tools and audit each output against four criteria — brand fit, technical quality, accessibility, IP / provenance risk — before it enters a design file. You skip the audit nowhere; "looks fine" is not an audit.
+###### Evaluate & Operate — AI UX evaluation and measurement
 
-**Concrete craft moves.**
+*No-AI project: AI-accelerated evaluation speeds your usual review. AI-augmented product adds red-teaming and over-reliance measurement because the model itself can fail or be gamed.*
 
-1. Use Figma AI (Make) for in-Figma asset generation when you can — keeps assets inside the design system. For richer image work outside Figma, use industry-tier tools (Adobe Firefly for commercially safe output, Midjourney for breadth) only if your engagement explicitly approves them.
-2. Run the four-criteria audit on every generated asset before placing it in a design file. Most failures: brand-colour drift (AI added a saturated accent), accessibility fail (low-contrast text inside the asset), IP echo (the asset looks suspiciously like a recognisable mark).
-3. Keep a one-row log per asset: prompt used + tool + audit verdict + decision (kept / edited / discarded). Over an engagement this log becomes your provenance trail when the client asks "where did this image come from?"
+**AI UX Evaluation Methods [Hands-on].** Run AI-accelerated heuristic and usability evaluation. Pair Nielsen's 10 heuristics with Amershi et al.'s 18 Guidelines for Human-AI Interaction when the feature includes AI output. Score each finding on a 1-4 severity scale calibrated by worst plausible outcome, then audit the AI's scorecard before sharing it; AI review produces confident false positives and silent false negatives.
 
-**Common mistakes.** Generating 50 variants, picking the prettiest, no audit — the prettiest is often the most generic and the least brand-fitting. Treating Midjourney output as commercial-safe — it isn't by default; check licensing.
+**Synthetic Persona Testing [Hands-on].** Prompt an AI to play a grounded persona, walk it through the prototype turn by turn, and log friction. Tag every finding as "synthetic-sufficient" or "needs real user." Trust, sensitive context, value judgment, and consequence-heavy findings need real users.
 
-**Tools + escalation.** EPAM-approved primary: Figma AI (Make). Industry alternatives (only with engagement approval): Adobe Firefly, Midjourney. If you need a full team asset-governance policy with org-wide review cadence — that's Tier 2 DesignOps / Skill 2 Expert level.
+**AI Red-Teaming & Edge-Case Analysis [Hands-on].** Probe prompt injection, hostile input, confident-wrong output, stale data, data-poisoning-shaped failure, and policy edge cases. Produce a list with trigger, expected safe behaviour, and escalation owner.
 
-> **L2 method of work:** Team maintains shared asset-generation Promptframe templates (one folder per asset type: icons, illustrations, copy) with brand baseline and constraint fields pre-filled for the project. The four-criteria audit (brand fit, accessibility, IP risk, technical quality) is documented in team onboarding — no AI asset enters a design file without a logged audit verdict. Asset provenance log is maintained per project.
->
-> **L3 method of work:** An asset review agent receives each generated asset, runs automated accessibility checks (contrast ratio, ARIA-compatible SVG structure) and an IP-echo check against a known-marks database, and returns a pass/fail per criterion. Designer reviews brand-fit and technical quality manually; the agent handles the mechanical criteria. Asset + audit verdict are committed together — provenance is automatic.
+**AI Trust & Over-Reliance Measurement [Worked example].** Name whether users trust the feature too much, too little, or appropriately. Define a signal such as acting on a low-confidence estimate without checking, then show how the dashboard would surface it.
 
-###### 2-2 AI-Generated UI Design
+- *Practical minimum:* heuristic + usability scorecard, synthetic-persona pass, red-team edge-case list, and one over-reliance signal.
+- *Craft moves:* tag synthetic findings; red-team prompt injection and confident-wrong output; calibrate severity by worst plausible outcome.
+- *What to detect:* AI eval trusted without audit, synthetic personas replacing real users, unprobed injection surface, overconfident UI that trains over-reliance.
+- **L3 target-state contribution:** AI-specific failure modes are found in test and operation instead of arriving as user complaints.
 
-**Practical minimum.** Day 1 design — you generate full UI / screens / multi-screen flows in greenfield mode using Figma Make / Lovable / Builder.io / v0, audit the output against design system + accessibility + state coverage + content edge cases, and bridge the bridgeable parts into your real Figma file. You don't yet drive Day 2 production-connected iteration via MCP — that's 4-3 (escalation territory at Practitioner level for full execution).
+![Evaluation filter stack showing heuristic review, synthetic personas, red-team probes, over-reliance signals, and real-user validation decisions](diagrams/evaluation-filter-stack.svg)
 
-**Concrete craft moves.**
+###### Tool fit checks before you commit a workflow
 
-1. Write a polished prompt (per 3-1 Promptframe discipline) that includes: user story + AI-AC + tone-of-voice + brand baseline + AI source marker. Generate concept #1.
-2. Generate concept #2 and #3 in different tools (Figma Make vs Lovable vs v0) using the same prompt — see how tool aesthetic biases shift output (an extension of the [Kata K 3.W.6](300-wide-katas.md) prototype-build, run across tools in real engagements).
-3. Audit the chosen concept against four criteria: design system fit, AC coverage, accessibility, brand fit. Bridge only the parts that pass — discard the rest and rebuild manually.
-4. Audit each part of the Day 1 concept for **production-DS parity** — does it use the exact components and design tokens your team ships in Storybook? Parts that match flow into Day 2 unchanged; parts built against an external library (Material, generic web components) or invented names must be rebuilt against real production components before MCP handoff, or the Day 2 agent emits code referencing components that don't exist.
-5. Expect the **first generated concept to cost *more* time than a Figma sketch**, not less — the first pass is often generic or ignores half the brief. The savings come on iterations 2–4. Budget concept work as generate-audit-refine cycles, not one-shot generation.
+Treat AI design tools as engagement-specific. Before you make one the team's default, run a small fit check:
 
-**Common mistakes.** "Final" UI directly from the generator — production UI always needs designer composition after generation. Skipping the audit because the visual "looks great." Treating Day 1 concepts as ready for Day 2 handoff without bridging into the real design system.
+- **Generation tools are concept tools first.** Figma Make, Lovable, Builder.io, and v0 can speed exploration, but dense data tables, multi-state forms, and production design-system parity still need deliberate audit.
+- **MCP work needs scoping.** Large Figma files and broad prompts waste context. Scope the agent to one page, flow, or frame and name the exact output you expect.
+- **Mappings need maintenance.** Code Connect bindings and token names drift when components or tokens are renamed. Treat renames as migrations, not edits.
+- **Accessibility output needs meaning, not labels.** `aria-label="button"` is a linter-shaped success and a user-shaped failure. Audit whether assistive technology receives useful information.
+- **Pick the entry point honestly.** CodeMie gives a designer a more guided start; Claude Code gives more control but assumes comfort with terminal, git, and repo structure.
 
-**Tools + escalation.** EPAM-approved primary: Figma AI (Make). Industry alternatives (with engagement approval): Lovable, Builder.io, v0. Day 2 production-connected iteration via MCP / Code Connect / Figma Skills — Practitioner / 4-3 Agent-Driven Design territory; you flag the need but don't own the full pipeline at L3.
+##### Expert — Trust, operation, and boundary control
 
-> **L2 method of work:** Team keeps a shared Figma AI Promptframe per component type (one prompt per: card, list, form, confirmation screen). >70% of initial UI concept screens are AI-generated before designer composition. The four-criteria audit (design system fit, AC coverage, accessibility, brand fit) is a documented gate in team onboarding — concepts that don't pass aren't bridged into the production Figma file.
->
-> **L3 method of work:** A UI generation agent reads the SPEC.md and generates component candidates; CI runs a component-name parity check against Code Connect mappings. Designer audits against the four criteria, marks passed components for bridging, and triggers the handoff. No initial component screens are designed manually from scratch — the agent drafts, the designer judges and corrects.
+At this level you design the feature's trust surface, production feedback loop, and service context, then recognise where the feature-scope seat must hand work to an AI-native or DesignOps owner.
 
-###### 8-1 AI UX Evaluation Methods
+- Design trust for failure, uncertainty, and recovery.
+- Make production behaviour observable before launch.
+- Keep one feature connected to its service without trying to own enterprise-scale infrastructure.
 
-**Practical minimum.** You can run AI-accelerated heuristic evaluation, AI-assisted usability analysis, and evaluation of AI-generated UI against synthetic users — all without a recruitment cycle. That means evaluation cycles in days, not weeks; you can hit two evaluation rounds where you'd otherwise hit one.
+###### Design — conversational design
 
-**Concrete craft moves.**
+*Mostly AI-augmented product work: if the product has a conversational AI surface, both happy and sad paths are yours. On a No-AI project this group rarely applies.*
 
-1. Prompt CodeMie Claude / DIAL with the design + the relevant heuristic set (Nielsen, Amershi for AI features) → get a first-pass scorecard. Audit it before sharing with the team; the AI catches obvious violations and misses subtle ones.
-2. Use synthetic persona walkthroughs (per 8-2) on the generated UI for cheap pre-real-user validation. Tag findings as synthetic-sufficient vs needs-real-user before deciding what to fix and what to test live.
-3. Run AI eval on Day 1 concepts BEFORE bridging them into the design system — catches structural failures cheaply, saves bridging work.
-4. Score every finding on a **1–4 severity scale calibrated by worst plausible outcome** — (1) cosmetic · (2) minor (user recovers) · (3) major (task failure or trust erosion) · (4) critical (harm / data loss) — a house adaptation of [NN/g's 0–4 severity ratings](https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/), which also weigh frequency and persistence. Pair Nielsen's 10 heuristics with **Amershi et al.'s 18 Guidelines for Human-AI Interaction** (the Initially / During / When-wrong / Over-time phases): Nielsen catches generic usability, Amershi catches the AI-specific failures it misses.
+**Conversational Happy-Path Design [Hands-on].** Design the turn-by-turn flow when the model behaves: prompt, response, confirmation, completion, disclosure, and feedback affordance.
 
-**Common mistakes.** Trusting AI heuristic eval without human audit — it produces confident-looking false positives and silent false negatives. Using AI eval as a substitute for real user testing on critical flows — it isn't.
+**Conversational Sad-Path Design [Hands-on].** Design misunderstanding, low confidence, refusal, repair, and escalation. Name the issue plainly, offer a path, and avoid dead ends.
 
-**Tools + escalation.** EPAM-approved primary: CodeMie Claude / DIAL for eval prompting. If you need continuous post-launch AI UX monitoring infrastructure — that's Tier 2 DesignOps / 8-5 Continuous AI UX Evaluation.
+![Conversational path states showing happy path, misunderstanding, low confidence, refusal, repair, and escalation](diagrams/conversation-path-states.svg)
 
-> **L2 method of work:** Team maintains shared eval Promptframes for Nielsen heuristics and Amershi's AI-specific guidelines. All evaluation runs use the same prompt structure; findings are tagged with the heuristic violated AND the screen element (findings that fail this test are discarded, per team norm). AI eval is run as a required step before real-user testing — not as a replacement, as a filter.
->
-> **L3 method of work:** A UX eval agent runs heuristic review on every new design release and opens a PR with a structured scorecard (heuristic ID, severity, element, screenshot crop). CI validates that every finding includes the heuristic ID and element reference — vague findings fail the gate. Designer reviews findings, tags each as confirmed or discarded, and schedules real-user sessions only for confirmed critical findings.
+- *Practical minimum:* happy-path flow and sad-path flow for the primary conversation, each with repair and escalation.
+- *Craft moves:* design the repair turn before the polished demo; give every refusal a next step; place the human-escalation door explicitly.
+- *What to detect:* success-only flow, refusal with no path, no human route for a sensitive turn.
+- **L3 target-state contribution:** the conversation degrades gracefully under real input, not only in the stakeholder demo.
 
-###### 4-2 AI User Stories & Acceptance Criteria
+###### Design / Operate — AI trust and safety UX patterns
 
-**Practical minimum.** You can extend any user story for an AI feature with six AI-specific AC clauses — confidence, refusal / fallback, latency, disclosure, feedback, negative AC — each testable (specific threshold, observable condition). This is the difference between a working AI feature and a regulatory / reputational incident. You write these alongside the BA, not after the BA hands off.
+*AI-augmented product only: this is the in-product trust surface. On a No-AI project there is nothing here to build.*
 
-**Concrete craft moves.**
+**AI Trust UI Patterns [Hands-on].** Design the four trust-UI families deliberately: disclosure / labelling, provenance / citation, consent / transparency, and confidence calibration. Provenance needs source, recency, and enough excerpt or context for the user to act; stale provenance is worse than no provenance. Translate raw confidence into language such as "Likely" or "based on limited data"; never surface a bare `0.62` and call it clarity. Ground the patterns in a mental-model audit: five gaps between what the user assumes and what the AI does, each as a sentence the user would say. Feature-scope trust patterns are yours; org-wide trust-pattern libraries and trust telemetry escalate.
 
-1. Take any AI feature's base AC and add the six AI-specific layers using the template from [Kata K 3.W.5](300-wide-katas.md) — confidence prefix, fallback message, latency budget + skeleton + timeout, disclosure badge + tooltip, feedback control, must-NOT list.
-2. Refine each AI-AC with design specifics (component name, variant, token, placement, visual gate) once the concept is chosen — this is the [Kata K 3.W.7](300-wide-katas.md) refinement step.
-3. Run a Three-Amigos review with BA + QA on the AC set before handoff. Designer's AI-specific knowledge usually adds 3–5 clauses the BA missed.
+**AI Risk & Compliance Audit [Hands-on].** Compile a one-page **AI risk register** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#ai-risk-register`) with ethical, usability, and accessibility rows. Score likelihood x impact on a 1-5 scale, name a mitigation, name a single owner role, and flag the top rows for product / legal review. Map possible EU AI Act exposure here; legal sign-off and portfolio-scale bias audits escalate.
 
-**Common mistakes.** Behaviour-level AC without design refinement — engineering implements something that satisfies the AC literally but doesn't look right. Skipping negative AC (must NOT do X) — the most expensive failure mode of AI features is what they DO that nobody told them not to.
+**AI Safety, Guardrails & Defensive Design [Hands-on].** Classify every AI action as agent-led, confirm-then-act, or human-only. Reserve confirmation for costly or irreversible actions; compensate agent-led actions with logging. Design model-wrong, model-slow, model-refusing, and model-gibberish states, each with a path. Model-level guardrail configuration and safety thresholds escalate to engineering.
 
-**Tools + escalation.** EPAM-approved primary: CodeMie Claude / DIAL for AC drafting + review. The AC layer is your handoff to engineering; full handoff packaging is 4-1.
+![HITL classification - agent-led, confirm-then-act, and human-only actions](diagrams/hitl-classification.svg)
 
-> **L2 method of work:** Team maintains a shared six-clause AI-AC template in the repo. Every AI feature story receives an AI-AC draft generated from the user story before Three-Amigos review. The template enforces structure (clause ID + dimension + threshold/observable condition) — clauses without a testable signal are flagged in the team's PR checklist. Designer, BA, and QA sign off on the AC set together.
->
-> **L3 method of work:** An AC generation agent reads the user story and decided change, generates the six AI-specific clauses with thresholds, and opens a PR against the design spec. CI validates that each clause contains a measurable threshold or observable condition — missing thresholds block the merge. QA's job is to review testability, not to draft from scratch.
-
-##### Expert — Agent-ready handoff, production pipeline, and in-product trust
-
-Production depth and the trust surface: a handoff pack an AI coding agent consumes without follow-up, the Day-2 agent-driven pipeline you inherit and run, and — when AI ships in the product — the confidence / refusal / HITL / error surface and AI risk register that the Deep kata series builds.
-
-###### 4-1 Agent-Ready Handoff
-
-**Practical minimum.** You can produce a handoff pack — CONTEXT.md + SPEC.md + design tokens + asset references — that an AI coding agent (Cursor, Claude Code, CodeMie Claude) reads directly and uses to generate code without follow-up questions. The handoff is no longer a static drop of a Figma file; it's a live, queryable surface.
-
-**Concrete craft moves.**
-
-1. Write a CONTEXT.md that orients the agent: feature in one sentence, who uses it, technical environment, hard constraints (regulatory + brand + data), out-of-scope items, related artifacts. ≤ 1 page.
-2. Write a SPEC.md that lists components + states + design tokens + linked AC + asset references. The agent reads this as the implementation contract.
-3. Run the Definition of Handoff Done checklist (per [Kata K 3.W.7](300-wide-katas.md)) before shipping the pack. If any item fails, fix before the dev team starts.
-
-**Common mistakes.** Writing for human readers, not for the AI agent — natural-language nuance is lost on the agent; structured fields aren't. Skipping the negative AC carry-forward — the agent does what's written; if "must not" isn't there, it might do it.
-
-**Tools + escalation.** EPAM-approved primary: CodeMie Claude as the agent that consumes the pack; Cursor / Claude Code / VS Code as the dev-side editors. If your engagement needs MCP-connected Figma → agent → code real-time sync — that's 4-3 territory.
-
-> **L2 method of work:** Team maintains shared CONTEXT.md and SPEC.md templates in the repo. Every handoff follows the same structure; the Definition-of-Handoff-Done checklist is a documented gate in team onboarding. Design tokens are versioned in a machine-readable format in the repo. >70% of CONTEXT.md and SPEC.md content is AI-generated from the design spec before designer review — no handoff starts from a blank document.
->
-> **L3 method of work:** A handoff agent reads the design spec and tokens, generates CONTEXT.md + SPEC.md as a PR, and runs a completeness check (all required fields, no missing token references, negative AC carried verbatim, CONTEXT.md ≤ 1 page). Completeness failures block the merge. AI coding agents (Cursor, Claude Code, CodeMie Claude) are triggered from the PR and consume the handoff directly. Designer's job: review and approve, not produce.
-
-###### 4-3 Agent-Driven Design
-
-**Practical minimum.** You can consume an existing Figma MCP + Code Connect + design tokens pipeline that someone else configured. You direct Claude Code / CodeMie Claude / Cursor against your Figma file via MCP and get production-connected code edits. You don't yet set up the full pipeline from scratch — that's Practitioner / Tier 2 DesignOps. On most team engagements you inherit a pipeline; the practical minimum is using it competently.
-
-![Day 1 → Day 2 — the bridge step most teams skip](diagrams/day1-day2-bridge.svg)
-
-**Concrete craft moves.**
-
-1. Run an AI agent (Claude Code / CodeMie Claude / Cursor) against a Figma frame via MCP to generate React code; verify the output uses your design tokens (not hardcoded values) and that components reference Code Connect mappings.
-2. Update tokens in Figma → verify they propagate through the project's pipeline → audit AI-generated UI against the updated tokens. This is the Day 2 loop.
-3. Document the project's token + MCP + Skills setup for the team (where credentials live, how to onboard a new designer). On any multi-month engagement you'll need to onboard someone — be ready.
-
-**Common mistakes.** Treating Day 1 (Figma Make / Lovable greenfield concepts) and Day 2 (MCP-connected production iteration) as the same thing — they're not. The Day 1 → Day 2 bridge is where most teams lose velocity. Trying to design org-wide MCP infrastructure at L3 — escalate.
-
-**Tools + escalation.** EPAM-approved primary: Claude Code / CodeMie Claude + Cursor + VS Code, connected to Figma via MCP. Full pipeline architecture (token system + MCP infrastructure + Figma Skills library at org scope) — Tier 2 DesignOps / full 4-3 card Expert level.
-
-> **L2 method of work:** The project's Figma MCP + Code Connect + token pipeline is documented in onboarding materials (credentials, how to onboard a new designer, how to verify token propagation). The Day 2 loop (tokens update → verify propagation → audit AI output) is a documented ritual, not ad-hoc. All team members know the boundary between Day 1 (greenfield generation) and Day 2 (production-connected iteration).
->
-> **L3 method of work:** Token changes in Figma trigger a CI job that invokes the agent to verify propagation across all MCP-connected components and opens a PR with a diff of the affected surfaces. Designer reviews the diff and approves or reverts. No token change silently breaks production components — propagation is automated and verified before merge.
-
-###### Skill 6 — AI Trust UX Patterns
-
-**Practical minimum.** When AI ships *in the product* (not only in your process), you design the surface that lets a user calibrate trust: a confidence indicator, a source / citation, a refusal or "I'm not sure" state, a human-in-the-loop (HITL) checkpoint, and an error state for each way the model fails. This is the L3 designer floor for Skill 6 — enough to design the trust surface of one AI feature competently. It is the spine of the Deep kata series (K 3.D.1 → K 3.D.6).
-
-**Concrete craft moves.**
-
-1. **Run a mental-model audit (K 3.D.1).** Name five concrete gaps between what the user *assumes* the AI can do and what it *actually* does — each as a sentence the user would say ("It said *in stock* so I assumed it was held for me"). Rank by user-disappointment impact.
-2. **Design trust artifacts that differ in strategy, not styling (K 3.D.2).** For each pattern — confidence, citation/source, refusal — sketch three variations that differ in placement, prominence, and copy strategy (e.g. always-on confidence vs only-when-low), and annotate when each is best.
-3. **Classify actions for HITL (K 3.D.3).** Tag every AI action as agent-led / confirm-then-act / human-only; design the confirmation surface for confirm-then-act; name reversibility + what's logged. Classifying *everything* as confirm-then-act defeats the AI — reserve confirmation for costly or irreversible actions and compensate agent-led actions with logging.
-4. **Design the four error states (K 3.D.4).** model-wrong / model-slow / model-refusing / model-gibberish — each names the issue in plain language and offers a next step ("We can't confirm stock here — call the store, or reserve where we can confirm"), never "something went wrong."
-5. **Emit testable AC from the trust surface.** Each HITL checkpoint and error state should produce an AI-AC clause in the [4-2](#4-2-ai-user-stories--acceptance-criteria) format (`WHEN stock-confidence < 0.7, THEN label "Likely in stock"…`) so the Quality module can test it.
-6. **Compile the AI risk register (K 3.D.6).** Derive the rows from the artefacts the series already produced — every mental-model gap, agent-led action, and error state is a candidate risk. Classify each as ethical (the confident false promise), usability (a confidence cue the user can't interpret), or accessibility (an error state a screen reader can't surface); score likelihood × impact (1–5 each); write a mitigation and a **single owner role** per row — never "the team"; flag the top 3 by score for escalation to product / legal (at L3 the CI gate flags any row scoring ≥ 15).
-
-![HITL — classify each AI action by stakes; reserve confirmation for the costly ones](diagrams/hitl-classification.svg)
-
-**The four trust-UI families to work deliberately.** *Disclosure / labelling* (an "AI-estimated" badge so the user knows the source). *Provenance / citation* — a source needs title + source + date + a one-line excerpt; recency is mandatory, stale provenance is worse than none. *Consent / transparency* — what data the AI sees, and an opt-out. *Confidence calibration* — translate the raw score into language ("Likely", "based on limited data"), never a bare `0.62`; a simple cue at a glance, detail on demand.
-
-**Common mistakes.** Three trust variations that differ only in colour (must differ in *strategy*). "Users will be confused" passed off as a mental-model gap (name the sentence the user would say). A prototype that demos only the happy path — an interactive AI demo that omits error states is half the value. Treating a confident wrong answer as a visual problem rather than a trust-and-liability one.
-
-**Tools + escalation.** EPAM-approved primary: Figma AI (Make) / Figma (free) for trust artifacts / error states; CodeMie Claude / DIAL for the mental-model audit and AC drafting. Industry alternatives (with engagement approval): v0 / Lovable for the stitched prototype. Multimodal trust systems, org-wide trust-pattern libraries, and trust telemetry are Practitioner / Tier 2 — flag and brief, don't own.
+**Explainable & Predictive AI UX [Worked example].** Show why the AI said what it said at a level the user can act on: source, recency, confidence band, and uncertainty. Where the feature predicts, make the prediction's basis and uncertainty legible. Produce one worked explanation panel for the feature.
 
 ![AI trust surface — components every AI feature needs](diagrams/trust-surface-components.svg)
 
-> **L2 method of work:** Team maintains shared trust-surface Promptframes (one per pattern: confidence, refusal, HITL, error state) and the Amershi heuristic checklist for AI features. All trust surface designs go through the mental-model audit and the four error-state review before the design is handed off. AC clauses from trust checkpoints are committed to the AC set alongside functional AC.
->
-> **L3 method of work:** A trust-surface review agent runs Amershi's AI-specific heuristics on the trust surface prototype, generates a scorecard as a PR, and validates that every HITL checkpoint has an emitted AI-AC clause. Missing clauses block the merge. Designer reviews the heuristic findings and the AC mapping — audit is automated, judgment stays human.
+- *Practical minimum:* mental-model audit, trust surface, HITL classification, four error states, and a one-page risk register for one feature.
+- *Craft moves:* vary trust artifacts by strategy, not colour; classify HITL by stakes; single-owner every risk row; emit AC from every checkpoint and error state.
+- *What to detect:* confident-wrong answer treated as a visual bug, confirmation on everything, inaccessible error state, risk owned by "the team."
+- **L3 target-state contribution:** users can calibrate trust when the model is unsure, and the team knows who owns each failure mode.
 
-#### Production-grade SPEC discipline — the cargo-cult test
+###### Evaluate & Operate — AI feedback loop design
 
-Behaviour-level AC tell a developer *what*; a production SPEC pins down what an AI coding agent **cannot guess**. The failure mode that costs the most sprint time is not a missing SPEC — it's one that *looks* done and carries no decisions ("user clicks → AI responds"). Run the **Definition of SPEC Done** on every screen-level SPEC before handoff; if any answer sits in the middle column, the SPEC is cargo-cult — fix it before the dev team (or its agent) starts, or you have only moved the ambiguity downstream where it costs an order of magnitude more.
+*AI-augmented product: telemetry, feedback, and dashboards hold the shipped model accountable. On a No-AI project this collapses to ordinary product analytics.*
 
-| Check | Cargo-cult SPEC (looks done) | Working SPEC (is done) |
+**Experience Telemetry & AI Feedback [Hands-on].** Decide what to log before launch: confidence distribution, refusal rate, fallback hits, thumbs-down, over-reliance signals, latency p95, and cost per interaction. Design the in-product feedback affordance that feeds those signals. Telemetry is a design decision, not an engineering afterthought.
+
+**AI Performance & Compliance Dashboards [Worked example].** Lay out the dashboard that turns telemetry into action: drift, cost trend, compliance flags, and intervention thresholds. Produce one sketch naming the three metrics that would make you intervene.
+
+- *Practical minimum:* telemetry plan, feedback affordance, and dashboard sketch with intervention thresholds.
+- *Craft moves:* log trust signals, not only usage; name the rollback metric; put cost per interaction on the dashboard.
+- *What to detect:* feature with no observability, drift invisible until users complain, cost trend missing, feedback control nobody reviews.
+- **L3 target-state contribution:** the feature ships observable and improvable, with behaviour, cost, and trust signals visible.
+
+![AI feedback loop - telemetry, dashboard thresholds, intervention, and product-contract updates](diagrams/feedback-loop-signals.svg)
+
+###### Frame / Operate — AI business strategy and service design
+
+*No-AI baseline: the blueprint maps your accelerated workflow. AI-augmented product adds the model as a service participant, but full AI-native service architecture still escalates.*
+
+**AI Service Blueprinting [Hands-on].** Draft a standard **Service Blueprint** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#service-blueprint`) with four swimlanes: User Actions, Frontstage UI, Backstage Systems, Support Processes. Use AI to draft, then audit missing steps and invisible handoffs. Scenario A, the classic four-swimlane blueprint, is the floor. Scenario B, where the model becomes a service participant with its own Observe -> Orient -> Decide -> Act loop, is escalation territory.
+
+**Human-AI Hybrid Workflow Design [Worked example].** Draw who does what when human and AI share the task. Name the human role at each AI step and where override lives.
+
+**AI-Driven Process Modernization [Awareness].** Recognise when a "feature" is actually a broader business-process redesign. Name the scope and brief the service-strategy owner.
+
+**Human-Agent Teaming Strategy [Awareness].** Recognise when multiple agents and humans coordinate as a team with routing, handoff, and conflict resolution. That is the AI-native frontier; escalate.
+
+- *Practical minimum:* audited service blueprint and hybrid-workflow diagram for the feature; process-scale and multi-agent asks are flagged.
+- *Craft moves:* audit AI blueprints for missing steps; name the human's role at each handoff; write a one-page boundary brief.
+- *What to detect:* plausible blueprint missing a critical handoff, workflow with no override, feature request that is really a process redesign.
+- **L3 target-state contribution:** the feature sits inside an audited service and human-AI workflow without pretending one designer owns the whole operating model.
+
+###### The AI-native boundary — recognise and escalate
+
+This bridge covers AI as accelerator and AI as a contained feature. It excludes AI-native products where the model is the core engine, but it requires you to detect the boundary and brief it cleanly.
+
+You cross the line when the work becomes:
+
+- **The model is the product.** Removing the model removes the product's value proposition.
+- **Multimodal-first interface.** Voice, vision, or mixed modality is the primary interaction, not a small assistive layer.
+- **Agentic oversight.** The user's job is supervising an autonomous system that acts continuously, not confirming discrete actions.
+- **Enterprise feedback architecture.** Telemetry, evaluation pipelines, and model-improvement loops become a system across products.
+- **Systemic trust governance.** Consent, disclosure, compliance, and trust patterns need a cross-product standard.
+- **Multi-agent orchestration.** Multiple agents and humans coordinate with routing, handoff, and conflict resolution.
+
+**The flag-and-brief move.** Write one page: what capability gap you hit, why it matters, what breaks if it remains unowned, and who should own it. Then integrate the specialist output back into your feature work.
+
+![AI-native boundary - signals that trigger flag-and-brief escalation](diagrams/ai-native-boundary.svg)
+
+###### Production-grade SPEC discipline — the cargo-cult test
+
+Behaviour-level AC tell a developer what; a production SPEC pins down what an AI coding agent cannot guess. The expensive failure is not a missing SPEC. It is one that looks done and carries no decisions. Run the Definition of SPEC Done on every screen-level SPEC before handoff; if any answer sits in the cargo-cult column, you have moved ambiguity downstream where it costs more.
+
+| Check | Cargo-cult SPEC | Working SPEC |
 |---|---|---|
-| **State model** | "shows the AI summary" | Every state named — empty / loading / streaming / success / low-confidence / refusal / error — each with its UI |
-| **Error & edge states** | happy path only | Timeout, empty data, model refusal, partial response — each with a defined fallback UI |
-| **Latency budget** | absent | Explicit ceiling (e.g. p95 ≤ 2 s) + skeleton treatment + timeout behaviour |
-| **Fallback contract** | "handle errors gracefully" | The exact fallback message + which component renders it + whether the user can retry |
-| **Token & component binding** | "primary button" | Real component name + variant + the design tokens the codebase actually ships |
+| **State model** | "shows the AI summary" | Every state named: empty, loading, streaming, success, low-confidence, refusal, error |
+| **Error and edge states** | happy path only | Timeout, empty data, model refusal, partial response, each with fallback UI |
+| **Latency and cost budget** | absent | Explicit latency ceiling (for example, p95 <= 2s), skeleton, timeout, and worst-case cost-per-call ceiling |
+| **Fallback contract** | "handle errors gracefully" | Exact fallback message, component, retry path, and escalation path |
+| **Token and component binding** | "primary button" | Real UUI component name, variant, and shipped design token names |
 
-Audit any SPEC against the five checks with this prompt (run it in CodeMie Claude / DIAL):
+Audit any SPEC before handoff. If any answer lands in the middle column, fix it before a coding agent starts. The trust surface is the most likely surface to be specced loosely because it feels soft; audit it hardest.
 
-```
-You are a senior design-engineering reviewer. Audit the SPEC.md below against the
-Definition of SPEC Done. For each of the five checks, answer PASS or FAIL with one line
-of evidence quoted from the SPEC (or "missing"):
-1. State model — all states named (empty/loading/streaming/success/low-confidence/refusal/error), each with its UI?
-2. Error & edge states — timeout, empty data, model refusal, partial response, each with a defined fallback UI?
-3. Latency budget — an explicit ceiling (e.g. p95), a loading treatment, and timeout behaviour?
-4. Fallback contract — the exact fallback message, which component renders it, and the retry path?
-5. Token & component binding — real component names + variants + tokens that ship in the codebase (no invented names)?
-Then give a verdict — WORKING SPEC (all five pass) or CARGO-CULT SPEC (any fail) — and
-a bullet list of exactly what to add to reach a working SPEC.
+![SPEC cargo-cult test - looks complete versus builds correctly](diagrams/spec-cargo-cult-test.svg)
 
-SPEC.md:
-<paste your SPEC here>
-```
+###### Confidence bands — calibrating the trust surface
 
-This is the depth behind K 3.W.7's six-point Definition of Handoff Done and K 3.D.5's production SPEC slice.
-
-#### Confidence bands — calibrating the trust surface
-
-A confidence cue earns its place only when the band drives a concrete UI treatment. A workable default for an estimate-style feature:
+A confidence cue earns space only when the band drives a concrete UI treatment. A workable starting point for an estimate-style feature:
 
 | Confidence | UI treatment |
 |---|---|
-| **≥ 0.85** | Show the result plainly; no hedge |
-| **0.65–0.84** | Show it with a calibrated label ("Likely…") + a freshness / last-confirmed cue |
-| **0.40–0.64** | Lead with the caveat; offer the manual path ("check with the store") alongside |
-| **< 0.40** | Suppress the confident state; show the fallback only |
+| **>= 0.85** | Show the result plainly; no hedge. |
+| **0.65-0.84** | Show a calibrated label such as "Likely" plus freshness / last-confirmed cue. |
+| **0.40-0.64** | Lead with the caveat; offer the manual path alongside. |
+| **< 0.40** | Suppress the confident state; show fallback only. |
 
-Translate the raw score into language — never surface a bare `0.62`. Tune the thresholds per feature against the worst-case cost of a confident wrong answer; the bands are a starting point, not a constant. The Wide series' single 0.7 cutoff (`WHEN stock-confidence < 0.7 → "Likely in stock"`) is the two-band simplification of this table — if you adopt all four bands in the SPEC slice, update the thresholds in `04-ai-ac.md` to match, so the Deep artefacts and the Wide AC don't disagree.
+Tune thresholds against the worst-case cost of a confident wrong answer. If the Deep SPEC adopts four bands, update the Wide AI-AC threshold so the artefacts do not disagree.
 
-#### Tool reality-check (2026)
-
-The sub-skills above name tools at face value. On a real 2026 engagement each has a failure mode that bites anyone who trusts the demo — know them before you commit a workflow to one:
-
-- **Figma Make degrades on data-heavy UI.** Fine for marketing pages, simple forms, and concept exploration; it falls apart on dense tables, multi-state forms, and data grids. Use it where it's strong; hand-craft from components where it isn't.
-- **Lovable output resists integration.** Great for standalone prototypes, but the code rarely drops into an existing design system without a rewrite. Treat it as a throwaway concept, not a production head-start.
-- **The Figma MCP Server context cuts off on large files.** In practice it chokes past ~200 frames. Scope the agent to one flow / one page; expect to split large libraries.
-- **Code Connect bindings go stale.** A component rename without a published migration silently breaks the mapping within ~two weeks, so the agent emits code against names that no longer exist. Bindings need a maintenance ritual, not set-and-forget.
-- **Token sync breaks on rename.** Rename a token without a published migration and generations keep applying the old name. Treat token renames as migrations, not edits.
-- **AI-generated accessibility tags are often decorative.** `aria-label="button"` passes a linter and means nothing to a screen reader. Audit accessibility output for *meaning*, not presence.
-- **CodeMie vs Claude Code — pick your entry point honestly.** For a designer who isn't a developer, CodeMie (web UI) is the gentler start; Claude Code (CLI) gives more control but assumes terminal + git fluency. Start where you'll actually keep going.
+![Confidence bands - score ranges mapped to UI treatment](diagrams/confidence-bands.svg)
 
 #### Anti-Patterns at Depth
 
-Ten failure modes that show up consistently when designers attempt L3 work without practical grounding. Each is a "you've crossed the line" signal — when you see it in your own work or someone else's, intervene.
-
-**1. Prompt-shopping instead of Promptframe authoring.**
-
-*Wrongdoing:* Designer generates 20 variants of a prompt, picks the one that "feels right," ships it. No structure, no reproducibility, no governance, no learning. The next designer can't reuse the win. Next sprint, the same task takes the same time from scratch
-
-*Cost:* 2–3 hours of rework per recurrence; inconsistent output quality that QA catches late
-
-*Done right:* the team's prompt library is structured on engagement day one with one folder per use case. Any prompt that produces a production design artifact is committed as a Promptframe — Role, Context, Style, Scope, Constraints — before the sprint ends. The review rule: a new Promptframe needs a second designer's eye before merging, the same lightweight gate as code. When a model version changes, the team re-tests the top-5 prompts in the library and logs any drift. The next designer starts from the library; personal prompt notes don't accumulate in Notion
-
-**2. Copy-pasted synthetic personas without re-grounding.**
-
-*Wrongdoing:* Designer reuses a persona prompt from a previous engagement — different industry, different user segment, different stakes. The output looks plausible because language models are good at sounding confident about domains they don't know. Findings are subtly wrong; the team trusts them anyway
-
-*Cost:* design decisions anchored to the wrong user segment ship and fail in real usability testing
-
-*Done right:* every new engagement, the persona Promptframe is re-written from the current domain brief. The Promptframe includes at minimum: role and tenure in this domain, key job they're trying to do, what they know and don't know about AI, attitude toward the specific feature, and the specific constraints that matter in this context (time pressure, regulatory awareness, risk tolerance). A persona copied from a prior project is deleted from the working folder and archived. If the domain has changed, the persona has changed
-
-**3. Hallucination-blind UI shipping.**
-
-*Wrongdoing:* AI generates a UI with components named `PrimaryButton`, `CardSurface`, and `ActionChip`. The designer's production design system has `Button variant="primary"`, `Card`, and `Chip`. Visual output looks correct. No component-name parity audit is run. Engineering tries to build, spends hours asking "where is CardSurface in Storybook?", escalates, gets a two-week reconciliation sprint
-
-*Cost:* a gap between generated component names and design-system names typically costs 8–16 engineering hours per screen to reconcile, plus a delayed handoff
-
-*Done right:* every AI-generated screen goes through a component-name parity audit before entering the design file. The audit is a checklist: list every UI element in the generated output, find it in Code Connect by its exact identifier, mark it as matched or unmatched. Unmatched elements are rebuilt from the design system — not renamed to match. The audit takes 15–30 minutes per screen; reconciling it post-handoff takes days
-
-**4. Skipping AC-level refinement before handoff.**
-
-*Wrongdoing:* Designer ships behaviour-level AC ("confidence prefix appears when confidence is low") without the design refinement layer (component name, variant, token reference, placement, visual gate threshold). Engineering implements something that satisfies the clause literally — a label, somewhere, somehow — but it doesn't match the design intent
-
-*Cost:* two-week round-trip of reviews, mark-ups, and rebuilds
-
-*Done right:* before any AI feature handoff, every AI-AC clause has four fields completed: component name (design-system identifier), variant, threshold or trigger condition, and a testable visual gate ("the label `Likely in stock` appears, in `caption-muted` variant, at 14px below the price, when `stock-confidence < 0.7`"). The Definition-of-Handoff-Done checklist includes an AC-refinement gate. A SPEC.md that references "the confidence prefix" without the component name and variant is returned for completion
-
-**5. Treating Day 1 GenUI as ready for Day 2 production.**
-
-*Wrongdoing:* Designer accepts a Figma Make / Lovable / v0 concept as the handoff baseline without bridging it into the actual design system and MCP pipeline. Components are named wrong, tokens are hardcoded, and the concept is a disconnected artifact. Engineering can't iterate on it
-
-*Cost:* loss of the entire Day 2 velocity benefit — the concept can't be connected to the production pipeline without a rebuild
-
-*Done right:* after every concept generation session, the designer runs an explicit Day 1 → Day 2 bridge step. Each generated component is evaluated against the production design system: does it exist by name in Code Connect? Does it use the correct tokens? If no: either rebuild it from the system before bridging, or discard it and design from the system directly. The bridge step is documented in the design handoff notes with a list of bridged, rebuilt, and discarded components
-
-**6. AI eval substituting for real users.**
-
-*Wrongdoing:* Designer runs AI heuristic eval and synthetic persona walkthrough, logs findings, and declares the feature validated. Real-user testing is scheduled for "a later sprint" that never happens. The first real users hit failure modes synthetic personas didn't predict — especially around trust, error recovery, and low-confidence AI output
-
-*Cost:* failures caught in real-user testing before ship cost 1×; failures caught post-launch cost 5–10× and damage user trust in ways that are hard to reverse
-
-*Done right:* AI heuristic eval and synthetic persona walkthroughs are used as a pre-validation filter — they reduce the set of unknowns before real-user testing, they do not replace it. Every finding from AI eval is tagged: "synthetic-sufficient" (layout, copy clarity, navigation logic) or "needs real-user validation" (trust, error recovery, consequence). Real-user testing sessions are scheduled for the "needs real-user" findings before the feature ships. The AI eval produces the test plan; real users validate it
-
-**7. Org-wide infrastructure work at L3.**
-
-*Wrongdoing:* Designer tries to architect the company's token system, design the org-wide MCP infrastructure, or own the prompt governance policy from a single engagement seat. Burns weeks producing proposals that don't ship because they require cross-team buy-in, procurement decisions, and DesignOps resourcing the designer doesn't have authority over
-
-*Cost:* weeks of design time on work that doesn't ship; the actual engagement work falls behind
-
-*Done right:* the designer recognises the boundary — project-scope = L3; org-scope = Tier 2 DesignOps. When infrastructure questions arise (token system architecture, org-wide MCP pipeline, cross-team prompt governance), the designer writes a one-page flag-and-brief: what the gap is, why it matters, what the downstream impact is if not addressed. The brief goes to DesignOps leadership. The designer does not own the solution; they surface the need and move on
-
-**8. Delegating the mental-model audit to AI.**
-
-*Wrongdoing:* Designer asks Claude or a similar tool to identify the gaps between user expectations and AI system behavior. The AI produces a list of generic trust issues — "users may not understand AI limitations," "confidence thresholds may confuse users" — that don't map to the specific feature's actual failure modes. The availability assistant tells a customer an item is "likely in stock" and the customer drives to the store and it isn't there. That specific promise/capability gap never appeared in the AI-generated audit
-
-*Cost:* the mental-model audit is the foundation of the trust surface design. A generic audit produces a generic trust surface that misses the moments that matter
-
-*Done right:* the mental-model audit is grounded in two sources the designer brings together: what this specific AI system actually does (from the technical spec, the model card, and conversations with engineering), and what this specific user segment actually assumes (from user research, support tickets, and prior usability findings). AI can structure the output as a gap table — "users assume X, system does Y, gap is Z" — but the content requires a human who knows both sides. The audit is reviewed by engineering for accuracy before the trust surface is designed
-
-**9. SPEC.md written for human readers.**
-
-*Wrongdoing:* Designer writes SPEC.md with prose descriptions instead of structured fields. "The confidence indicator should be prominent but not alarming." "The button should feel responsive." "The error state should reassure the user." These are intentions, not specifications
-
-*Cost:* the AI coding agent (Cursor, Claude Code, CodeMie Claude) cannot parse intent from prose. "Prominent" maps to whatever default styling the agent was trained on — usually a large font size and primary brand color, which may be exactly wrong for a confidence indicator that should be subtle. The generated code doesn't match the design
-
-*Done right:* SPEC.md is structured data. Every component entry has: exact design-system identifier, variant, design token references by token name (not hex value), state trigger conditions written as observable conditions (not prose descriptions), and the linked AI-AC ID. The description field is used for one thing: edge cases and constraints that don't fit a structured field. If an entry reads like a paragraph of intent, it's rewritten into fields. The AI coding agent reads structured fields; prose descriptions are interpreted or ignored
-
-**10. AI risk register with no named owners.**
-
-*Wrongdoing:* Designer produces an AI risk register for the Meridian availability assistant: risks like "model may surface biased stock availability," "low-confidence responses may erode trust," "HITL checkpoint may frustrate power users." Each risk has a mitigation. The owner column says "team" or "TBD." Nobody acts on mitigations. At launch, an edge case the register flagged — low-confidence responses with no confidence indicator — produces a surge in customer service contacts. The retrospective asks who was responsible for mitigating it. "The team" means nobody acted
-
-*Cost:* a risk register where every risk is owned by "the team" is a documentation exercise, not a risk management tool. The mitigations don't happen
-
-*Done right:* every row in the AI risk register has a single named role-owner — one person, not a team. The owner is the person who can be asked "is the mitigation done?" at project end. The top 3 risks by likelihood × impact are escalated to product and legal before launch, with a named escalation contact for each. The risk register is reviewed in the sprint before go-live; any risk without a completed mitigation and a named owner blocks the launch sign-off
-> **L2 method of work:** These anti-patterns are documented in a team onboarding checklist, not a wiki page nobody reads. Each has a brief "how we catch it" column: component-name parity check in the PR review, mandatory AC-refinement gate before handoff, explicit synthetic-vs-real labelling rule in the research template, single-owner requirement in the risk-register template. New team members review the checklist in their first week. Code reviewers reference it during design review.
->
-> **L3 method of work:** The high-frequency, automatable patterns are enforced by CI: a component-name parity check runs on every SPEC.md commit and fails if any component name doesn't exist in the Code Connect mapping; AC clauses without a measurable threshold block the PR; the risk register template enforces a non-empty owner field per row. The judgment-dependent patterns — mental-model audit quality, Promptframe completeness, Day 1 → Day 2 bridge decisions — are enforced through the peer-review gate, not through automation.
+| # | Anti-pattern | Wrongdoing | Cost | Done right |
+|---|---|---|---|---|
+| 1 | Prompt-shopping instead of structured-prompt authoring | Generate variants, pick the one that feels right, and leave no reusable structured prompt. | The next designer re-pays the task cost and output quality drifts. | Commit the structured prompt to the project library with purpose, owner, version, and second-designer review. |
+| 2 | Copy-pasted synthetic personas | Reuse a persona prompt from a different domain or risk profile. | Findings anchor to the wrong user and fail in real testing. | Rewrite the persona from the current research brief and tag findings that need real users. |
+| 3 | Hallucination-blind UI shipping | Accept generated components, names, and states without design-system parity audit. | Engineering spends days reconciling invented names and hardcoded values. | Match every component and token to UUI / Code Connect; rebuild unmatched parts before handoff. |
+| 4 | Behaviour-level AC handed off as design | Ship "show confidence when low" without component, variant, token, placement, or threshold. | Engineering satisfies the words and misses the design intent. | Refine each AI-AC into testable design specifics before SPEC.md leaves design. |
+| 5 | Day-1 GenUI treated as Day-2 production | Treat a greenfield generated concept as production-connected design. | The team loses the agent loop because the artefact cannot connect to tokens or MCP. | Run the Day-1 -> Day-2 bridge: parity-check, rebuild, discard, or connect each part deliberately. |
+| 6 | AI eval replacing real users | Run heuristic review and synthetic personas, then call the feature validated. | Trust and consequence failures arrive post-launch. | Use AI eval as a pre-real-user filter; schedule real users for trust, recovery, sensitive, or value-judgment findings. |
+| 7 | Org-wide infrastructure work from one seat | Try to design the token system, MCP architecture, or prompt governance policy for the organisation. | Weeks go into work that needs authority and resourcing the feature team lacks. | Write the flag-and-brief and keep the feature moving while DesignOps / AI-native owners take the system work. |
+| 8 | Delegating the mental-model audit to AI | Ask an AI to invent generic trust gaps without grounding in the real model and real users. | The trust surface misses the specific false promise that causes churn. | Ground the audit in system behaviour plus user evidence; use AI for formatting, not judgment. |
+| 9 | SPEC.md written for human readers | Describe intent in prose: "prominent but not alarming," "responsive," "reassuring." | The coding agent guesses defaults and builds the wrong surface. | Write structured fields: component ID, variant, token, trigger, state, linked AC, and negative AC. |
+| 10 | AI risk register with no owners | Set owner to "team" or "TBD." | Mitigations do not happen, and launch sign-off cannot ask one person for status. | Assign one role-owner per row and escalate the top risks to product / legal before go-live. |
+| 11 | Happy-path-only prototype | Demo the perfect answer and skip refusal, low-confidence, or model-slow states. | Trust and recovery stay untested until users hit the failure. | Prototype at least one refusal and one error state every time. |
+| 12 | Feature shipped with no telemetry or cost ceiling | Launch the AI feature without confidence, fallback, latency, cost, or feedback signals. | Drift and cost creep stay invisible until users complain or the bill spikes. | Design telemetry, dashboard thresholds, and worst-case cost-per-call before launch. |
 
 #### Human-Owned Decisions (non-negotiable)
 
-Some design decisions don't delegate to AI — not at L3, not at Practitioner, not at any level. Recognise the list and protect it. When you see a teammate trying to AI-shortcut any of these, intervene.
+Some design decisions do not delegate to AI at any maturity level. Protect them explicitly:
 
-**1. Brand judgment.** Whether the availability assistant should sound "calm and factual" or "reassuring" or "briskly helpful" is a brand decision, not a prompt optimisation. AI can help you write copy that fits a chosen voice; it cannot choose the voice for you.
-
-**2. Accessibility from lived experience.** AI catches WCAG-mechanical issues (contrast ratios, ARIA labels, focus order). It does NOT catch experience-of-disability issues — does the screen-reader flow actually make sense to someone who relies on it? Does the cognitive load on a low-vision user under stress hold up? For those, you need real-user research with people who live the constraint.
-
-**3. Ethical tradeoffs.** Whether to show a confident in-stock estimate that sends a customer driving to a store on stale data — or to nudge them toward a higher-margin store — is an ethical + commercial call. The AI can map the tradeoffs; humans choose which to take. Same for surveillance defaults, dark patterns, consent UX, vulnerable-user contexts.
-
-**4. Controversial UX patterns.** Anything where the design might be perceived as manipulative or coercive (urgency timers, hidden costs, opt-out-by-default flows) needs human judgment about context and consent. Don't ask AI "is this a dark pattern?" — ask yourself.
-
-**5. Strategic IA decisions.** How the availability assistant relates to the product page's overall information hierarchy — does it sit above price? compete with the "add to cart" call to action? — is a product-strategy decision that ripples across the whole UX. AI can produce IA proposals; the final structure is human-owned because the tradeoffs touch product strategy, not only craft.
-
-**6. Sensitive copy.** Anything where the wrong word could harm a user (medical, financial, legal, mental-health adjacent) needs human composition + review. AI-drafted is fine; AI-final is not.
-
-**7. Saying no.** When the PM / client / engineering lead pushes for an AI feature that fails the feasibility check — the decision to push back is yours. AI doesn't have a stake in the team's reputation; you do.
+- **Brand judgment.** AI writes to a chosen voice; it does not choose the brand posture.
+- **Ethical and commercial tradeoffs.** AI maps options; a human decides whether stale data, nudging, surveillance, or consent tradeoffs are acceptable.
+- **Controversial UX patterns.** Urgency timers, hidden costs, opt-out defaults, and manipulative flows need human judgment about context and consent.
+- **Strategic IA.** The placement of an AI feature inside the product hierarchy is a product strategy decision, not a prompt result.
+- **Sensitive copy.** Medical, financial, legal, mental-health-adjacent, and vulnerable-user copy can be drafted with AI, but not finalised by AI.
+- **Accessibility from lived experience.** AI catches mechanical WCAG issues; real users catch whether the experience works under actual constraints.
+- **Saying no.** When a feature fails feasibility, safety, or trust checks, the decision to push back is yours.
 
 #### Real Delivery Examples to Reference
 
-Concrete artefacts shipped inside this module — real outputs a specialist produces during the Deep kata series. These serve as calibration: if your version of these artefacts looks structurally different, review the kata and check the acceptance criteria.
+Concrete artefacts shipped inside the Deep kata series calibrate what "good" looks like:
 
-- **Mental-model audit (`00-mental-model.md`)** — five gaps written as user sentences ("it said *in stock* so I assumed it was held for me"), ranked by user-disappointment impact, with the top 2 the trust surface must close marked. Lives in the Deep kata series, K 3.D.1.
-- **Trust-artifact variations (`01-trust-artifacts.fig`)** — three strategy-distinct variations of confidence indicator, source/citation, and refusal state for the availability assistant. Annotated with when each variation is best. Lives in K 3.D.2.
-- **HITL classification table (`02-hitl-flow.md`)** — every AI action classified as agent-led / confirm-then-act / human-only, with reversibility, logging, and one emitted `WHEN…THEN…` AI-AC per checkpoint. Lives in K 3.D.3.
-- **Error state designs (`03-error-states.fig`)** — four failure-mode screens (model-wrong / model-slow / model-refusing / model-gibberish), each with copy naming the issue and offering a path, a next-step affordance, and a trigger annotation. Lives in K 3.D.4.
-- **Trust/HITL prototype (`04-prototype.fig` or URL)** — a clickable flow stitching the happy path, the chosen trust artifact, one HITL checkpoint, and two error states into one click-path a stakeholder can feel. Lives in K 3.D.5.
-- **Production SPEC.md slice (`04-spec-slice.md`)** — a production-grade component spec for one trust component (all states, token references, props, linked AI-AC, negative AC carried verbatim). This is the depth K 3.W.7 leaves to the specialist. Also lives in K 3.D.5.
-- **AI risk register (`05-risk-register.xlsx`)** — ethical / usability / accessibility risks scored likelihood × impact, each with a mitigation, a single owner role, and the top 3 flagged for escalation to product/legal. Lives in K 3.D.6.
+- **Feasibility and scope gate (`01-feasibility-and-scope.md`).** AI-in-process / AI-in-product decision, data and user-harm check, `Go / Conditional / No-go` verdict, and AI-native escalation line. Lives in K 3.D.1.
+- **Synthesis and governance gate (`02-synthesis-and-governance.md`).** Evidence-traced themes, contradictions, semantic-risk table, data-readiness check, and one accountable owner. Lives in K 3.D.2.
+- **Prompt rules (`03-prompt-rules.md`).** Structured prompt, reusable context, project rules, and test cases for normal, low-confidence, and refusal situations. Lives in K 3.D.3.
+- **Audited behavioural concept (`04-concept-and-audit.md`).** Generated / sketched concept, Promptframe notes, behavioural states, and keep / change / discard decision. Lives in K 3.D.4.
+- **Conversation flow (`05-conversation-flow.md`).** Happy path, stale-data path, low-confidence path, refusal path, HITL point, and emitted AI-AC. Lives in K 3.D.5.
+- **AI-aware SPEC and AC (`06-spec-and-ac.md`).** CONTEXT / SPEC slice, six AI-AC clauses, state model, negative AC, and Definition of SPEC Done check. Lives in K 3.D.6.
+- **Agentic prototype evidence (`07-code-prototype/`).** Full Figma MCP path or no-MCP fallback, token-bound component / preview evidence, parity checklist, and tooling limitation note. Lives in K 3.D.7.
+- **Trust surface and risk register (`08-trust-surface-and-risk-register.md`).** Mental-model gaps, confidence / source / refusal / feedback / disclosure decisions, HITL classification, four error states, emitted AI-AC, and one-page AI risk register. Lives in K 3.D.8.
+- **Evaluation and feedback loop (`09-eval-and-feedback.md`).** Nielsen + Amershi pass, synthetic-persona probes, red-team probes, telemetry thresholds, feedback UI note, and improvement rule. Lives in K 3.D.9.
 
 #### Key Messages / Ideas
 
-These are the specialist takeaways — distinct from the Wide list. A designer who has read this section and done the Deep katas should be able to defend each one.
-
-- **Trust fails at the gap between assumed and actual capability.** The mental-model audit is not a UX exercise — it's a liability mapping exercise. The sentence "it said *in stock* so I assumed it was held for me" is a churn event waiting to happen. Name it before a customer says it.
-- **Three trust variations must differ in strategy, not styling.** Placement, prominence, and copy approach are three different strategies; colour palette is not. A confidence cue that only appears when confidence is *low* teaches the user a different mental model than one that is always-on — and both are valid, for different contexts.
-- **Classifying everything as "confirm-then-act" defeats the AI.** The value of an agent is that it acts. Reserve confirmation for costly or irreversible actions and compensate agent-led actions with logging — that is the design of trust, not the removal of it.
-- **Every AI error state needs a path, not an apology.** "Something went wrong" is a dead end. "We can't confirm stock at this store right now — call the store, or reserve where we *can* confirm" is a recoverable moment. The copy pattern: name the issue plainly → offer a next step → never use technical jargon.
-- **The production SPEC.md slice is load-bearing, not decorative.** When the SPEC lists component states, token references, and the negative AC verbatim, the AI coding agent builds it once. When it doesn't, engineering iterates for a week. The trust surface is the most likely surface to be specced loosely — because it's the one that feels "soft."
-- **An AI risk register with no named owner is a wish list.** "The team" owns nothing. Every ethical, usability, and accessibility risk must have a single role-owner who can be asked "is the mitigation done?" The top 3 escalate to product/legal — not to "the team," not to "everyone."
+- **Gate before generating.** A `Conditional` or `No-go` verdict protects users and keeps the team from prototyping the wrong AI feature faster.
+- **Evidence stays attached.** AI synthesis is usable only when every load-bearing claim points to a quote, observation, ticket, or metric.
+- **The trust gap is specific.** "Users will be confused" is not a finding; "it said in stock, so I assumed it was held for me" is.
+- **All-confirm defeats the AI.** Reserve confirmation for costly or irreversible actions and compensate agent-led actions with logging.
+- **Every AI error state needs a path.** Name the issue, offer the next step, and avoid technical jargon.
+- **SPEC.md is load-bearing.** Component states, token references, and negative AC determine what the coding agent builds.
+- **Risk without an owner is documentation.** Every row needs one role-owner and the top risks need escalation before launch.
+- **Feedback closes the bridge.** Telemetry, red-team probes, synthetic coverage, and owner review make the feature improvable after launch.
 
 #### Outcomes
 
 After this section, you can:
 
-- Run the two-branch feasibility check on any AI-touched engagement and produce a Yes / Conditional / No verdict with an approved-tools list.
-- Write Promptframes (Role / Context / Style / Scope / Constraints) for any design task you delegate to AI, and commit them to the project's prompt library.
-- Generate visual assets and full-UI concepts with AI tools, and audit each output against brand / technical / accessibility / IP criteria before it enters production work.
-- Extend any AI feature's user story with the six AI-specific AC layers (confidence / refusal / latency / disclosure / feedback / negative AC), each testable.
-- Refine AC with design-specific details (component / variant / token / placement / visual gate) once the concept is chosen.
-- Design the trust surface of an AI feature — mental-model audit, trust artifacts (confidence / citations / refusal), a human-in-the-loop flow, and the four error states — and emit a testable AC clause from each, and produce a 1-page AI risk register with a single owner per risk.
-- Produce a handoff pack (CONTEXT.md + SPEC.md + tokens + asset refs) that an AI coding agent consumes without follow-up questions.
-- Consume an existing Figma MCP + Code Connect + tokens pipeline to drive Day 2 production iteration via Claude Code / CodeMie Claude / Cursor.
-- Run AI-accelerated heuristic evaluation and synthetic persona walkthroughs as cheap pre-validation — and recognise when a finding needs real-user follow-up instead.
-- Recognise and intervene on the ten anti-patterns at depth in your own or others' work.
-- Protect the seven human-owned decisions from AI-shortcutting on your engagements.
-- Recognise the L3 → Practitioner / Tier 2 escalation boundary on each sub-skill — flag and brief instead of trying to own infrastructure-scale work from a single seat.
+- Run the two-branch feasibility check and input filter on an AI-touched design brief.
+- Synthesize research with AI and audit every load-bearing claim against source evidence.
+- Distinguish AI-in-process from AI-in-product and name what each demands from design.
+- Write structured prompts, govern a project prompt library, and re-test prompts when model behaviour changes.
+- Assess semantic risk, data readiness, content-governance needs, and possible EU AI Act exposure before user-facing AI output ships.
+- Generate assets and UI concepts, then audit them for brand, accessibility, IP / provenance, state coverage, and production design-system parity.
+- Extend an AI feature story with six testable AI-AC clauses and refine them to component / variant / token / placement / threshold.
+- Package CONTEXT.md and SPEC.md so a coding agent has the context, states, tokens, and negative AC it needs.
+- Use an inherited Figma MCP + Code Connect + tokens pipeline to produce token-bound output without pretending to own its infrastructure.
+- Design conversational happy and sad paths with repair and escalation.
+- Design a trust surface: mental-model audit, confidence, source, refusal, HITL classification, four error states, and emitted AC.
+- Produce an AI risk register with likelihood x impact, mitigation, single owner, and escalation flags.
+- Define telemetry, feedback, dashboard thresholds, p95 latency, cost-per-interaction, and over-reliance signals before launch.
+- Run AI-assisted evaluation, synthetic-persona testing, prompt-injection / data-poisoning red-team probing, and over-reliance measurement as filters before real-user validation.
+- Draft and audit a service blueprint and human-AI workflow for one feature, and recognise when an AI-as-participant OODA blueprint needs escalation.
+- Recognise AI-native boundaries and write a flag-and-brief instead of owning infrastructure-scale work from one feature seat.
 
+![Deep theory recap - feature-scope trust, SPEC, and ownership takeaways](diagrams/deep-theory-recap.svg)

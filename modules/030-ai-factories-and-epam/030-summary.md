@@ -2,51 +2,60 @@
 type: module-summary
 module: 030-ai-factories-and-epam
 track: foundation
-prerequisites: []
-time_minutes: 45
-last_reviewed: 2026-06-16
+prerequisites: [10, 20]
+time_minutes: 44
+page_budget: 1.5-2-a4
+last_reviewed: 2026-06-18
 ---
 
-# Module 030 — AI Factories and EPAM — Summary
+# Section 0.3 — AI Factories and EPAM · Summary
 
-## What this section is about
+## In a nutshell
 
-Module 020 gave you the AI Factory as a team operating model — one team, one repository, one reviewed-artefact loop. That picture is correct and incomplete. In real EPAM delivery, a customer opportunity crosses domains, client systems, accelerators, security boundaries, and people who own different pieces of the work, and the result is not one Factory but a network of AI Factories connected through direct integrations, human-reviewed artefact handoffs, or full isolation. The durable anchor of this section is the supply-chain framing: *a team builds an AI Factory; EPAM delivers through a supply chain of AI Factories*. Read it once with all ten roles in the room before you enter your role module, so the rest of the course reads as ten Factory perspectives composing into one customer outcome rather than ten isolated discipline tracks. The section closes with three optional cross-cutting kata series (Case A Meridian Retail / Case B Kepler Insurance / Case C Nordstar Materials) that each run an AI-Native discovery loop end-to-end in six 15-minute katas.
+Section 0.2 showed you the [AI Factory](modules/000-glossary.md#ai-factory) as one team's operating model. This section adds the layer above it. In real EPAM delivery a customer opportunity crosses domains, client systems, accelerators, and security boundaries, so it rarely maps to one team, one repository, or one tool stack. The anchor to carry: **a team builds an AI Factory, but EPAM delivers through a supply chain of AI Factories** — some found and reused, some built from scratch, some isolated, all orchestrated by humans into one customer outcome. It is a short bridge for every delivery role, read after Section 0.2 and before the ten role modules.
 
-## What you'll learn
+## Where this sits
 
-- Place a customer opportunity onto the AI Factory network and identify which of the five Factory types — Industry, Solution, Technology, Role, Delivery — must be assembled around it.
-- Decide for each Factory whether to **find** it inside EPAM (validate fit before reuse) or **create** it from scratch (adapt for the customer's domain, infrastructure, and roles).
-- Fill the 8-field Factory passport (Specialization, Owner, Location, Inputs, Outputs, Constraints, Interaction mode, Reuse status) for one Factory on your current project.
-- Choose the right interaction mode for each handoff — direct integration, human-reviewed artefact, or full isolation — given client data and security constraints.
-- Pick the correct ownership mode for a role (EPAM-owned, Client-owned, Joint, Advisory, Capability-building) when EPAM and client share the team.
-- Map the 10 delivery roles onto the customer-signal-to-delivery flow and identify which role keeps the Factory network coherent on your project today.
-- Run the AI-Native discovery loop end-to-end on Case A, B, or C — produce a six-artefact discovery pack from one stakeholder voice memo, with no PM, architect, or data engineer in the seat.
+- **What it covers.** Why EPAM delivery is a network of specialized AI Factories; the supply-chain analogy; the two ways a Factory is sourced (found inside EPAM, or built from scratch); how client infrastructure and mixed EPAM/client teams change the setup; and how the 10 delivery roles each contribute a Factory perspective.
+- **Who it's for.** All delivery roles, taken after Section 0.2.
+- **Where it sits.** An operating-model bridge between the foundation onboarding (Section 0.2's team-level Factory) and the ten role modules that follow. You read it to see where your role sits when delivery depends on several factories at once, not one.
 
-## Key concepts & vocabulary
+## Why this matters for you
 
-| Term | One-line meaning |
-|------|--------------------------|
-| **Local [AI Factory](../000-glossary.md#ai-factory)** | The team-level view from Module 020 — how one team uses AI to produce reviewed, committed delivery artefacts. |
-| **[Factory network](../000-glossary.md#factory-supply-chain-network-of-ai-factories)** | EPAM's delivery view — the set of specialized AI Factories assembled around one customer opportunity, contributing different parts of the same outcome. |
-| **[Factory supply chain](../000-glossary.md#factory-supply-chain-network-of-ai-factories)** | The handoff layer between factories: who feeds whom, which artefacts move, where direct integration is blocked, and which gates remain human. |
-| **[Industry Factory](../000-glossary.md#factory-types)** | Specializes in domain patterns, regulatory context, market language, and reusable industry scenarios. |
-| **[Solution Factory](../000-glossary.md#factory-types)** | Specializes in business-relevant solution patterns, reusable capabilities, and value propositions. |
-| **[Technology Factory](../000-glossary.md#factory-types)** | Specializes in platform, framework, cloud, data, or integration patterns. |
-| **[Role Factory](../000-glossary.md#factory-types)** | Specializes in the repeatable work of one role — BA, Design, Engineering, QA, Data, Security, Management. |
-| **[Delivery and Project Work Factory](../000-glossary.md#factory-types)** | Specializes in the opportunity-specific workflows that orchestrate the downstream delivery and project work. |
-| **Sourcing pattern** | How a Factory enters the chain: *Found inside EPAM* (existing accelerator validated for fit) or *Created from scratch* (built new, then adapted to client context). |
-| **Factory passport** | The 8-field lightweight description that must be answered before a Factory is reused, connected, or built — Specialization, Owner, Location, Inputs, Outputs, Constraints, Interaction mode, Reuse status. |
-| **Interaction mode** | How two factories exchange work — direct integration, human handoff, artefact-only exchange, or full isolation. |
-| **Ownership mode** | Who owns a role on a mixed team — EPAM-owned, Client-owned, Joint, Advisory, or Capability-building. |
-| **Capability transfer** | The explicit part of the operating model that lets the client retain competence rather than treating the Factory as a supplier black box. |
-| **Ten delivery roles** | The role spine of the course: Consulting/SME, Product/BA, Design, Architecture, Engineering, QA, Data, Infrastructure, Security, Management — each contributes one Factory perspective from customer signal to successful delivery. |
+On a real engagement you won't own the whole chain — you'll own one piece of it, hand artefacts to other factories, and depend on theirs. Seeing the network before the role modules stops you from reading each module as isolated discipline training; instead you read it as one Factory perspective inside a larger system. And because the chain only produces a coherent customer outcome when people stay on the critical path, knowing where the human decisions sit is what keeps your part of it honest.
 
-## Core claims
+![Before and after: the team-level view of one AI Factory producing reviewed artefacts, set against EPAM's delivery view of a network of specialized factories assembled around a single customer opportunity.](diagrams/summary-one-factory-vs-network.svg)
 
-1. **A local AI Factory is the team view; EPAM delivery is a Factory network.** One team, one repository, one tool stack rarely matches a real customer opportunity that crosses domains, client systems, EPAM accelerators, and security boundaries — so EPAM's delivery question is not *what is our Factory* but *which factories must be assembled around this opportunity*.
-2. **Specialization is the point — and the model is five Factory types.** Industry, Solution, Technology, Role, and Delivery Factories each have a specific input, output, owner, and review logic; a Factory that tries to do everything has no review gate and no reuse path.
-3. **The supply-chain analogy fits because the hard part is the space between factories.** Some factories integrate directly, some hand off through humans, some stay isolated and exchange only sanitized artefacts — the operating-model work is deciding which mode each handoff uses, not naming the factories.
-4. **Every Factory is either found or created — and both demand the same passport.** Reusing an EPAM accelerator is not copy-paste, and creating a new Factory is not a heroic blank-page exercise; both require declaring Specialization, Owner, Location, Inputs, Outputs, Constraints, Interaction mode, and Reuse status before the Factory enters the chain.
-5. **Client infrastructure and mixed-team ownership reshape Factory setup, not weaken it.** When the client owns the repos, identity provider, data platforms, and approved AI tools, the Factory must become portable — prompts, artefact formats, gates, evidence, and orchestration all survive tool substitution; capability transfer is part of the outcome, not an afterthought.
-6. **The 10 delivery roles are 10 Factory perspectives, and the professional-services skill is composing them.** Consulting frames opportunity, Product turns it into requirements, Design makes experience concrete, Architecture shapes the system, Engineering through Management each create their own role-specific Factory view — optimizing one role in isolation does not produce a customer outcome; making the factories compose does.
+## Topic recap
+
+The section runs in five short blocks plus a reference appendix — here's each in brief.
+
+- **Why this matters right now (Block 0).** The team-level Factory picture is real but too small: a customer opportunity crosses domains, client systems, accelerators, and security limits, so the result is a network of factories, not one. The frame for everything that follows is people-first, AI-empowered, customer-centric — people own the decisions, AI compresses the work between them, and the human relationship with the customer is what keeps the chain honest.
+- **EPAM as a network of AI Factories (Block 1).** The local question ("how does this team use AI?") gives way to EPAM's bigger one ("which factories do we assemble around this opportunity?"). Five Factory types specialize the work — Industry, Solution, Technology, Role, and Delivery & Project Work — and the hard part is the space between them: who decides which Factory is used, which artefacts move, which data stays inside the client boundary, and who approves the output.
+- **The Factory supply chain (Block 2).** Like a real supply chain, no single factory makes the whole product — one drafts the opportunity brief, another the requirements, another the tests — and the customer still sees one outcome. Every Factory is sourced one of two ways: found inside EPAM and validated for fit, or created from scratch and adapted. Before reusing or connecting one, you give it a lightweight passport: specialization, owner, location, inputs, outputs, constraints, interaction mode, and reuse status.
+- **Client infrastructure and mixed teams (Block 3).** Most setups run inside the client's environment, not an ideal EPAM one, so the Factory must be portable — prompts, artefact formats, gates, and evidence all have to survive tool and platform substitution. Ownership is rarely all-EPAM: a role can be EPAM-owned, client-owned, joint, advisory, or capability-building, so the real question is "who owns each artefact and decision?" Making capability transfer visible is part of the outcome — a Factory that hides too much loses the client's trust.
+- **Wrap-up and bridge to role modules (Block 4).** Pulls the six ideas together and resets the picture before the role modules: read each one as a Factory perspective, not isolated training. Every role module answers what the role contributes to the network, which agentic workflows it creates or governs, and which reviewed artefacts make its work usable by the next role or the client.
+- **Appendix: roles, definitions, and activities (Block 5).** A reference taxonomy of the 10 roles, 88 activity groups, and 645 sub-activities used to design the course. You don't read it end to end; you pull from it as context when building your Final Kata, since the katas train only a selected subset of these activities.
+
+![The Factory supply chain: a customer opportunity feeds specialized factories that each produce one reviewed artefact, connected by direct integrations where allowed and human-reviewed handoffs where data can't be shared, composing into one customer outcome.](diagrams/summary-supply-chain-flow.svg)
+
+## Key terms
+
+| Term | Plain meaning |
+|---|---|
+| [AI Factory](modules/000-glossary.md#ai-factory) | A team's AI-native operating model that produces reviewed, committed delivery artefacts. |
+| [Factory supply chain](modules/000-glossary.md#factory-supply-chain-network-of-ai-factories) | The set of specialized factories EPAM assembles around one customer opportunity. |
+| [Factory types](modules/000-glossary.md#factory-types) | The five specializations a network draws on: Industry, Solution, Technology, Role, Delivery & Project Work. |
+| Accelerator | A reusable EPAM asset — prompt pack, workflow, agent pattern, template — you reuse instead of building from scratch. |
+| Factory passport | The eight fields you record before reusing or connecting a Factory (owner, location, inputs, outputs, constraints, and so on). |
+| [Agentic workflow](modules/000-glossary.md#agentic-development) | A repeatable role process that AI agents run, with a named human owner and a review gate. |
+| [RFP](modules/000-glossary.md#rfp-request-for-proposal) | Request for Proposal — the customer signal a network is often assembled around. |
+| [Orchestration](modules/000-glossary.md#orchestrator) | Coordinating the handoffs between factories so they produce one coherent outcome. |
+
+## Key takeaways
+
+1. When delivery crosses a domain, a client boundary, or a security limit, stop designing one Factory and start assembling a network of specialized ones.
+2. Source every Factory deliberately — reuse and validate an existing EPAM accelerator, or build and adapt a new one — and capture its passport before you connect it.
+3. When two factories can't share data or tools directly, the handoff becomes a human-reviewed artefact: design that boundary on purpose rather than treating it as a failure.
+4. In a mixed team the real question is never "who's on the team?" but "who owns each artefact and decision?" — and making the Factory's practices visible is what keeps the client's trust.
+5. AI compresses the work between decisions; the decisions — what to build, what ships, who owns what, where the chain breaks — stay human, and that is what makes the network self-improving.

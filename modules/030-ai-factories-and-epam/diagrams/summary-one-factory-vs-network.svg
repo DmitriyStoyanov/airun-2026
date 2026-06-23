@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="230" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="one-factory-vs-network--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#4a9e58"/>
+    </marker>
+  </defs>
+  <text x="360" y="24" text-anchor="middle" font-weight="700" fill="#333" font-size="14">A team builds an AI Factory; EPAM delivers a supply chain of them</text>
+
+  <!-- Before: team view -->
+  <rect x="20" y="42" width="300" height="150" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="170" y="63" text-anchor="middle" fill="#1d5f8a" font-size="13" font-weight="600">Team view: one AI Factory</text>
+  <line x1="36" y1="72" x2="304" y2="72" stroke="#5b9ec9" stroke-width="1"/>
+  <text x="38" y="94" fill="#1d5f8a" font-size="10">▸ One team, one repo, one tool stack</text>
+  <text x="38" y="116" fill="#1d5f8a" font-size="10">▸ Uses AI to produce reviewed,</text>
+  <text x="38" y="131" fill="#1d5f8a" font-size="10">   committed delivery artefacts</text>
+  <text x="38" y="153" fill="#1d5f8a" font-size="10">▸ Answers a local question:</text>
+  <text x="38" y="168" fill="#1d5f8a" font-size="10">   “how does this team use AI?”</text>
+
+  <!-- Transformation arrow -->
+  <text x="360" y="108" text-anchor="middle" fill="#1e6b2a" font-size="9" font-weight="600">scales to</text>
+  <line x1="326" y1="117" x2="394" y2="117" stroke="#4a9e58" stroke-width="2" marker-end="url(#one-factory-vs-network--arrow)"/>
+
+  <!-- After: EPAM view -->
+  <rect x="400" y="42" width="300" height="150" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="550" y="63" text-anchor="middle" fill="#1e6b2a" font-size="13" font-weight="600">EPAM view: a Factory network</text>
+  <line x1="416" y1="72" x2="684" y2="72" stroke="#4a9e58" stroke-width="1"/>
+  <text x="418" y="94" fill="#1e6b2a" font-size="10">▸ Specialized factories assembled</text>
+  <text x="418" y="109" fill="#1e6b2a" font-size="10">   around one customer opportunity</text>
+  <text x="418" y="131" fill="#1e6b2a" font-size="10">▸ Found, created, isolated, or</text>
+  <text x="418" y="146" fill="#1e6b2a" font-size="10">   orchestrated — by humans</text>
+  <text x="418" y="168" fill="#1e6b2a" font-size="10">▸ Compose into one customer outcome</text>
+</svg>

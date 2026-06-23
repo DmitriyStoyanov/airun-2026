@@ -1,0 +1,68 @@
+<svg viewBox="0 0 940 330" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="940" height="330" fill="#f8f9fa" rx="10"/>
+
+  <defs>
+    <marker id="grounded-doc--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="940" height="44" rx="10" fill="#1a1a2e"/>
+  <rect x="0" y="34" width="940" height="10" fill="#1a1a2e"/>
+  <text x="470" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Grounding the AI-drafted release doc — the AI is a compiler, not an author</text>
+
+  <!-- Happy path label -->
+  <text x="16" y="66" font-size="11" font-weight="700" fill="#1e6b2a">✓ The grounded pipeline — diff-then-summarise</text>
+
+  <!-- Stage 1 -->
+  <rect x="16" y="78" width="128" height="64" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="80" y="100" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Ground truth</text>
+  <text x="80" y="116" text-anchor="middle" font-size="9" fill="#555">git log · tf plan ·</text>
+  <text x="80" y="128" text-anchor="middle" font-size="9" fill="#555">kubectl snapshot</text>
+
+  <!-- Stage 2 -->
+  <rect x="172" y="78" width="128" height="64" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="236" y="100" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Diff in code</text>
+  <text x="236" y="116" text-anchor="middle" font-size="9" fill="#555">git / tf / kubectl diff</text>
+  <text x="236" y="128" text-anchor="middle" font-size="9" fill="#555">(the structured change)</text>
+
+  <!-- Stage 3 -->
+  <rect x="328" y="78" width="128" height="64" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="392" y="100" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">AI groups + explains</text>
+  <text x="392" y="116" text-anchor="middle" font-size="9" fill="#555">the diff — never the</text>
+  <text x="392" y="128" text-anchor="middle" font-size="9" fill="#555">two raw states</text>
+
+  <!-- Stage 4 — draft -->
+  <rect x="484" y="78" width="128" height="64" rx="4" fill="#f5e6d3" stroke="#c9956a"/>
+  <text x="548" y="104" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">draft</text>
+  <text x="548" y="120" text-anchor="middle" font-size="9" fill="#555">grounded + valid</text>
+
+  <!-- Stage 5 — SME gate -->
+  <rect x="640" y="78" width="128" height="64" rx="4" fill="#ede0f5" stroke="#8b5db8"/>
+  <text x="704" y="104" text-anchor="middle" font-size="11" font-weight="600" fill="#55237d">SME review</text>
+  <text x="704" y="120" text-anchor="middle" font-size="9" fill="#555">named human signs</text>
+
+  <!-- Stage 6 — published -->
+  <rect x="796" y="78" width="128" height="64" rx="4" fill="#d4edd8" stroke="#4a9e58"/>
+  <text x="860" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#1e6b2a">published</text>
+
+  <!-- Arrows -->
+  <line x1="144" y1="110" x2="172" y2="110" stroke="#999" stroke-width="1.5" marker-end="url(#grounded-doc--arrow)"/>
+  <line x1="300" y1="110" x2="328" y2="110" stroke="#999" stroke-width="1.5" marker-end="url(#grounded-doc--arrow)"/>
+  <line x1="456" y1="110" x2="484" y2="110" stroke="#999" stroke-width="1.5" marker-end="url(#grounded-doc--arrow)"/>
+  <line x1="612" y1="110" x2="640" y2="110" stroke="#999" stroke-width="1.5" marker-end="url(#grounded-doc--arrow)"/>
+  <line x1="768" y1="110" x2="796" y2="110" stroke="#999" stroke-width="1.5" marker-end="url(#grounded-doc--arrow)"/>
+
+  <!-- Grounding note -->
+  <text x="16" y="166" font-size="10" fill="#555">Grounding contract: every claim cites a SHA / plan / snapshot — un-cited claims are dropped. The platform refuses to publish a draft no SME has signed.</text>
+
+  <!-- Anti-pattern lane -->
+  <text x="16" y="196" font-size="11" font-weight="700" fill="#8a1d1d">✗ The broken way — summarise-then-diff</text>
+  <rect x="16" y="206" width="908" height="56" rx="4" fill="#fde8e8" stroke="#c94a4a"/>
+  <text x="32" y="230" font-size="10" fill="#8a1d1d">Hand the AI two raw snapshots and ask “what changed?” → it invents differences it half-remembers → fiction.</text>
+  <text x="32" y="248" font-size="10" fill="#8a1d1d">A compiler that invents source code is broken; an AI that invents commits, services, or dependencies is broken the same way.</text>
+
+  <!-- Footer takeaway -->
+  <text x="470" y="296" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1a2e">If the input isn’t linked, the output is fiction.</text>
+</svg>

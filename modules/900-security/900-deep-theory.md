@@ -365,7 +365,7 @@ Every agentic system must have a human-owned kill-switch: a mechanism that stops
 
 Security policies stated in documents are aspirational; expressed as code they are enforceable. Policy-as-code translates governance decisions — which models are approved, which data sources permitted, what outputs acceptable — into machine-readable rules that run in CI. Security eval rubrics extend this to model behaviour: instead of reviewing outputs by hand, define evaluation criteria that run automatically on every change. Together they turn security from a gate into a continuous feedback loop.
 
-> **L2 method of work:** Draft policy documents and eval rubrics in human-readable form, then work with engineering to translate them into code (OPA rules, CI steps). AI drafts the first eval criteria from threat-model entries; the specialist checks each is observable, specific, and linked to a named threat. The rubric is reviewed by hand before each production deploy; CI integration covers model-config changes but not yet all artifact changes.
+> **L2 method of work:** Draft policy documents and eval rubrics in human-readable form, then work with engineering to translate them into code (OPA rules, CI steps). AI drafts the first eval criteria from threat-model entries; the specialist checks each is observable, specific, and linked to a named threat. The rubric is reviewed by hand before each production deploy; CI integration covers model-config changes but not yet all artefact changes.
 
 > **L3 method of work:** Policy validation and eval execution are automated end-to-end. Every PR touching model config, system prompts, guardrail prompts, or tool definitions triggers the full eval suite; policy-as-code checks run on every commit. If the eval pipeline fails (infrastructure error, model API unavailable), the deploy is blocked by default — fail closed, not open. The specialist maintains the criteria and thresholds; they do not run evals by hand.
 
@@ -426,7 +426,7 @@ Every AI system depends on components it did not build — foundation models, tr
 
 > **L2 method of work:** Keep a component inventory per AI system — model versions, dataset sources, MCP tools, agent frameworks — updated each sprint. SBOM generation is automated at build time (Syft or CycloneDX); the specialist reviews the SBOM diff each release for new components or version changes. AI drafts dataset provenance summaries from source metadata; the specialist validates usage rights and PII scan results before approving the component for production.
 
-> **L3 method of work:** Provenance verification is automated at deploy time: every model artifact is signed with Sigstore cosign and the signature verified before the model loads. SBOM generation runs on every build; Grype scans it against CISA KEV and EPSS automatically. Any component version change auto-re-evaluates the affected threat-model entries. The specialist reviews flagged changes rather than tracking versions by hand.
+> **L3 method of work:** Provenance verification is automated at deploy time: every model artefact is signed with Sigstore cosign and the signature verified before the model loads. SBOM generation runs on every build; Grype scans it against CISA KEV and EPSS automatically. Any component version change auto-re-evaluates the affected threat-model entries. The specialist reviews flagged changes rather than tracking versions by hand.
 
 The approved-model, approved-dataset, and approved-tool registry this provenance tracking checks against is your organization's approved-component intake list — a foundation model, agent framework, or MCP tool not registered there is an unapproved component, regardless of how it was scanned.
 
@@ -553,12 +553,14 @@ Five non-negotiable constraints for any autonomous security agent:
 4. **Out-of-band kill-switch** — the agent's kill-switch does not route through the agent itself or its tool chain.
 5. **Explicit scope definition** — the agent's permitted tools and actions are defined as a positive allowlist, reviewed by a human, and version-controlled.
 
+![The five non-negotiable constraints for an autonomous security agent — read-before-write asymmetry, human ownership of all sign-offs, immutable audit trail, out-of-band kill-switch, and explicit allowlist scope](diagrams/autonomous-agent-constraints.svg)
+
 ###### 8.2 Scoping an Autonomous Security Agent
 
 Before building or deploying an autonomous security agent, define:
 
 - **What it monitors** — specific data sources (log streams, alert queues, ticket systems). Not "everything."
-- **What it can create** — specific artifact types it may produce autonomously (draft tickets, summary reports). Not "any artifact."
+- **What it can create** — specific artefact types it may produce autonomously (draft tickets, summary reports). Not "any artefact."
 - **What it must escalate** — the threshold above which it must stop and ask a human. Defined as specific conditions, not vague guidance.
 - **Who it reports to** — a named human owner with authority to act on escalations.
 - **How it is tested** — a defined test cadence (red-team quarterly, regression on every model update).
@@ -589,7 +591,7 @@ Governance is the structures and processes that keep AI systems accountable. Wit
 
 > **L2 method of work:** Maintain the AI system register by hand, updating it at each sprint review when a system changes. AI drafts register entries from architecture descriptions and existing threat models; the specialist validates each field and flags any entry where the autonomy tier looks understated. Teams fill in governance-charter templates; the specialist reviews and approves them before production.
 
-> **L3 method of work:** The AI system register is maintained automatically — populated from deployment pipelines as systems deploy or update, and refreshed when model versions, tools, or HITL thresholds change. The specialist is alerted on each register change, reviews the diff, and approves or rejects it. The governance charter auto-updates from the K 9.D.1–K 9.D.6 artifacts; the specialist signs the final version.
+> **L3 method of work:** The AI system register is maintained automatically — populated from deployment pipelines as systems deploy or update, and refreshed when model versions, tools, or HITL thresholds change. The specialist is alerted on each register change, reviews the diff, and approves or rejects it. The governance charter auto-updates from the K 9.D.1–K 9.D.6 artefacts; the specialist signs the final version.
 
 The AI system register, autonomy-tier, and framework-alignment building blocks map onto a standard AI system register and governance-charter template — the same artefacts the Deep katas (K 9.D.6) assemble; a production AI system without a register entry and a tier is an unmanaged system under any governance regime.
 
@@ -640,7 +642,7 @@ When aligning your AI system with external standards and legal regimes, you must
 
 ###### 9.4 Anti-Patterns
 
-* **Register as a one-time audit artifact:** Creating the system register for a compliance review and then letting it gather dust. An out-of-date register creates a false sense of security.
+* **Register as a one-time audit artefact:** Creating the system register for a compliance review and then letting it gather dust. An out-of-date register creates a false sense of security.
 * **Autonomy tier assigned too low:** Purposely classifying a Tier 3 system as Tier 2 to dodge governance overhead. The classification must reflect the actual runtime autonomy, not your desired paperwork level.
 * **Framework compliance as a substitute for security:** Believing that a SOC 2 Type II certification means your AI system is secure. The criteria these frameworks audit predate production LLM systems and do not cover prompt injection or supply-chain poisoning. You must map to compliance, then add AI-specific controls on top.
 
@@ -677,7 +679,7 @@ The Champion reduces load on the central Security function by handling triage an
 
 The Champion's role changes at each maturity level:
 
-| Maturity | Champion's primary activity | Key artifact |
+| Maturity | Champion's primary activity | Key artefact |
 |----------|-----------------------------|-------------|
 | **L1 → L2** | Introducing intake forms and threat model templates; building the habit of involving Security early | Security Intake Form |
 | **L2 → L2.5** | Establishing eval rubrics and guardrail prompts as shared reusable assets; connecting security review to CI | Eval Rubric + Guardrail Context Pack |

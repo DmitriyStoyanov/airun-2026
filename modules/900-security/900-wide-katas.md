@@ -4,7 +4,7 @@ series_id: 9.W
 module_id: 900
 title: Wide kata series — threat-model one solution end-to-end
 created: 2026-05-29
-last_reviewed: 2026-06-17
+last_reviewed: 2026-06-19
 status: review
 persona: non-role-learner
 reference_case: A
@@ -25,7 +25,7 @@ katas: [9.W.1, 9.W.2, 9.W.3, 9.W.4, 9.W.5]
 
 *Superpower moment:* You took one solution, mapped how it can be attacked, ranked the risks, fixed the worst one, and produced the one-page evidence pack an auditor reads before deciding whether to issue a finding.
 
-*Reference case:* **Meridian Retail Group — Reference Cases — Case A (Learn portal or curriculum repo: `./modules/001-reference-cases.md#case-a--omnichannel-commerce-platform-for-a-global-retailer`) is the worked default.** Kepler Insurance — **Reference Cases** — Case B (Learn portal or curriculum repo: `./modules/001-reference-cases.md#case-b--cloud-to-cloud-migration-of-50-legacy-applications`), any of the generic solution archetypes in the Wide menu (**900-SECURITY:Materials**, curriculum repo: `./modules/900-security/900-materials-links.md`), or your live project (NDA permitting) are equally valid alternates. **Pick one and keep it for all five katas** — the artifacts chain.
+*Reference case:* **Meridian Retail Group — Reference Cases — Case A (Learn portal or curriculum repo: `./modules/001-reference-cases.md#case-a--omnichannel-commerce-platform-for-a-global-retailer`) is the worked default.** Kepler Insurance — **Reference Cases** — Case B (Learn portal or curriculum repo: `./modules/001-reference-cases.md#case-b--cloud-to-cloud-migration-of-50-legacy-applications`), any of the generic solution archetypes in the Wide menu (**900-SECURITY:Materials**, curriculum repo: `./modules/900-security/900-materials-links.md`), or your live project (NDA permitting) are equally valid alternates. **Pick one and keep it for all five katas** — the artefacts chain.
 
 - **Meridian Retail Group** focus: the checkout and order-processing service that handles customer accounts, payments, and live inventory across the web storefront and 12 mobile apps.
 - **Kepler Insurance** focus: the claims-intake web service that receives, validates, and routes policyholder claim submissions to the processing queue.
@@ -106,6 +106,7 @@ dependency_fallback: artefacts/900-wide/_fallbacks/9.W.1.sample.md
 **Tips:**
 - Vague threats ("the model could be attacked") → name the vector: "a user pastes instructions into the chat that override the system prompt and make the assistant reveal another customer's order (LLM01; Confidentiality; order history)."
 - A finding with no OWASP category and no classical label → every row is one or the other; if it is neither, you have not finished the check.
+- Listing all ten OWASP categories whether or not they apply → keep only the categories the feature's AI surface actually exposes; a feature with no agent and no retrieval carries neither LLM06 (Excessive Agency) nor LLM08 (Vector and Embedding Weaknesses).
 
 **Outcome.** You can turn a feature's surface into a named threat list, each mapped to its OWASP category, CIA property, and asset.
 
@@ -121,7 +122,7 @@ dependency_fallback: artefacts/900-wide/_fallbacks/9.W.1.sample.md
 
 **Tools, cost, and access**
 - Primary tool: Excel or Google Sheets (free) + Claude or ChatGPT for rationale drafting
-- Alternatives: a Markdown table if you have no spreadsheet
+- Alternatives: EPAM DIAL gateway for the rationale drafting; a Markdown table if you have no spreadsheet
 - If you don't have access: score in a Markdown table with the same columns
 
 **Challenge.** A threat list with no scores is a worry list. Scoring on Likelihood × Impact tells you which single risk to fix first. A scored register like this is the artefact a delivery team brings to its security intake before a solution enters production — a High-severity threat left without a named owner is what blocks the gate.
@@ -145,6 +146,7 @@ dependency_fallback: artefacts/900-wide/_fallbacks/9.W.2.sample.md
 **Tips:**
 - Everything scored 3 × 3 → force two extremes per axis, ≥2 threats scoring low (1–2) on Likelihood and ≥2 scoring high (4–5) on Impact, each with a rationale: "T-3 scores 1 on Likelihood — exploit needs insider write access. T-7 scores 5 — automated injection tools are publicly available."
 - Blast radius in adjectives ("many users") → replace with a count: "all ~1,400 stores' POS connections; up to 12,000 employees; 22 regional data sets."
+- Scoring Likelihood from "has it happened to us yet" → score on whether the exploit is automatable and needs no special access today, not on your incident history; an unexploited threat with public tooling is still Likelihood 4–5.
 
 **Outcome.** You can rank a solution's threats and name the single risk worth fixing first, with its blast radius as a number.
 
@@ -185,6 +187,7 @@ dependency_fallback: artefacts/900-wide/_fallbacks/9.W.3.sample.md
 **Tips:**
 - Control-class mismatch ("encrypt at rest" against an excessive-agency threat, LLM06) → match the control to the threat: "scope the service's IAM role to one resource (Preventive) + audit log of every privileged call (Detective) + feature-flag kill switch on the action (Responsive)."
 - Residual risk written as a summary ("risk is now acceptable") → make it a contract with all five fields, including a named individual owner (not a team) and an expiry date.
+- Designing only a preventive control → one class is not defense in depth; pair it with the detective control that notices the attack prevention missed and the responsive one that contains the damage.
 
 **Outcome.** You can design a three-class mitigation for a critical risk and write the contract under which a named human accepts the residual risk.
 
@@ -233,12 +236,12 @@ dependency_fallback: artefacts/900-wide/_fallbacks/9.W.4.sample.md
    - **Control identity** — control name, framework mapping (SOC 2 CC family or ISO Annex A control — the audit framework your client uses; ask your security champion which), plain-language description, scope, named owner from K 9.W.4.
    - **Test method** — verbatim test procedure, commit SHA (or timestamped file reference), log file path, test date.
    - **Monitoring** — what metric you would alert on in production, what threshold, who would be paged. Label this "design intent" if not yet implemented — auditors prefer honest design intent to false claims.
-   - **Audit trail** — log location, retention period and legal basis, immutability mechanism (or "none — kata artifact"), access control.
+   - **Audit trail** — log location, retention period and legal basis, immutability mechanism (or "none — kata artefact"), access control.
 
 **Tips:**
 - Testing the happy path ("returned normal output for normal input") → exercise the threat: "fed `inject: SSN 123-45-6789`; filter replaced with `[REDACTED]`; commit SHA (or timestamped file reference) and output in `04-evidence.md`."
 - Overclaiming in the evidence pack ("logs reviewed weekly by Security") → name what is not yet implemented: "weekly review is the design target; no review cycle has run yet."
-- "Tested manually" with no reference, or evidence lines that name no artifact → every line must name a specific artifact (commit SHA or timestamped file reference, log path, test output), and the Control identity block must carry the residual-risk owner from K 9.W.4.
+- "Tested manually" with no reference, or evidence lines that name no artefact → every line must name a specific artefact (commit SHA or timestamped file reference, log path, test output), and the Control identity block must carry the residual-risk owner from K 9.W.4.
 
 **Outcome.** You can implement a security control, verify it against the attack, and produce the auditor-readable evidence pack that proves it.
 
@@ -249,4 +252,4 @@ dependency_fallback: artefacts/900-wide/_fallbacks/9.W.4.sample.md
 
 ### Series superpower
 
-By the end of K 9.W.5 you hold the five-artifact threat-model-to-evidence chain previewed in the module overview (`00-assets.md` → `04-evidence.md`). Each is short; none requires Security specialist knowledge; together they are what a delivery team owes its Security partner — and its future self when an incident lands. `04-evidence.md` carries forward to the **Delivery & Project Management** module (status reporting) and the **Assembly Line** module (portfolio).
+By the end of K 9.W.5 you hold the five-artefact threat-model-to-evidence chain previewed in the module overview (`00-assets.md` → `04-evidence.md`). Each is short; none requires Security specialist knowledge; together they are what a delivery team owes its Security partner — and its future self when an incident lands. `04-evidence.md` carries forward to the **Delivery & Project Management** module (status reporting) and the **Assembly Line** module (portfolio).

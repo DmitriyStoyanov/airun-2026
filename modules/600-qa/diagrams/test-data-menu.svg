@@ -15,8 +15,8 @@
 
   <rect x="602" y="54" width="260" height="72" fill="#fde8e8" stroke="#c94a4a" rx="4"/>
   <text x="620" y="78" font-size="12" font-weight="600" fill="#8a1d1d">Security test data</text>
-  <text x="620" y="101" font-size="10" fill="#444">SQL injection, XSS, command</text>
-  <text x="620" y="116" font-size="10" fill="#444">injection, prompt injection.</text>
+  <text x="620" y="101" font-size="10" fill="#444">SQL/XSS/command injection;</text>
+  <text x="620" y="116" font-size="10" fill="#444">prompt injection, OWASP LLM.</text>
 
   <rect x="38" y="148" width="260" height="72" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
   <text x="56" y="172" font-size="12" font-weight="600" fill="#1e6b2a">Performance test data</text>

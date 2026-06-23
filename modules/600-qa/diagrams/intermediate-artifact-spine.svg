@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="900" height="220" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="intermediate-artifact-spine--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+
+  <text x="450" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Intermediate artefact spine — what the QA chains consume and produce</text>
+
+  <rect x="36" y="54" width="828" height="96" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <rect x="58" y="68" width="122" height="68" fill="#eef4f8" stroke="#5b9ec9" rx="4"/>
+  <text x="119" y="92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5f8a">Plan + Strategy</text>
+  <text x="76" y="113" font-size="9.5" fill="#444">scope, standards,</text>
+  <text x="76" y="128" font-size="9.5" fill="#444">AI sections</text>
+
+  <line x1="188" y1="102" x2="224" y2="102" stroke="#999" stroke-width="1.5" marker-end="url(#intermediate-artifact-spine--arrow)"/>
+
+  <rect x="226" y="68" width="122" height="68" fill="#eef4f8" stroke="#5b9ec9" rx="4"/>
+  <text x="287" y="92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5f8a">Risk table</text>
+  <text x="244" y="113" font-size="9.5" fill="#444">surface risk sets</text>
+  <text x="244" y="128" font-size="9.5" fill="#444">QA control knobs</text>
+
+  <line x1="348" y1="102" x2="384" y2="102" stroke="#999" stroke-width="1.5" marker-end="url(#intermediate-artifact-spine--arrow)"/>
+
+  <rect x="386" y="62" width="134" height="80" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="453" y="88" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7a4a1e">RTM + BDD</text>
+  <text x="404" y="110" font-size="9.5" fill="#444">requirements, cases,</text>
+  <text x="404" y="125" font-size="9.5" fill="#444">rubrics, entries</text>
+
+  <line x1="520" y1="102" x2="556" y2="102" stroke="#999" stroke-width="1.5" marker-end="url(#intermediate-artifact-spine--arrow)"/>
+
+  <rect x="558" y="68" width="122" height="68" fill="#eef4f8" stroke="#5b9ec9" rx="4"/>
+  <text x="619" y="92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5f8a">Test data</text>
+  <text x="576" y="113" font-size="9.5" fill="#444">fixtures and</text>
+  <text x="576" y="128" font-size="9.5" fill="#444">golden entries</text>
+
+  <line x1="680" y1="102" x2="716" y2="102" stroke="#999" stroke-width="1.5" marker-end="url(#intermediate-artifact-spine--arrow)"/>
+
+  <rect x="718" y="68" width="122" height="68" fill="#eef4f8" stroke="#5b9ec9" rx="4"/>
+  <text x="779" y="92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5f8a">Change reviews</text>
+  <text x="736" y="113" font-size="9.5" fill="#444">status-change and</text>
+  <text x="736" y="128" font-size="9.5" fill="#444">MR replay checks</text>
+
+  <line x1="453" y1="142" x2="453" y2="164" stroke="#999" stroke-width="1.5" marker-end="url(#intermediate-artifact-spine--arrow)"/>
+  <line x1="619" y1="136" x2="619" y2="164" stroke="#999" stroke-width="1.5" marker-end="url(#intermediate-artifact-spine--arrow)"/>
+
+  <rect x="280" y="166" width="260" height="34" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="410" y="188" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e6b2a">Feeds Chain #1 — test design</text>
+
+  <rect x="568" y="166" width="236" height="34" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="686" y="188" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e6b2a">Feeds Chain #3 — automation</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="680" height="300" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="340" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Confidence bands - score ranges must change the UI treatment</text>
+  <text x="340" y="42" text-anchor="middle" font-size="10" fill="#777">Tune thresholds against the worst-case cost of a confident wrong answer.</text>
+
+  <!-- Band rows -->
+  <rect x="24" y="64" width="132" height="40" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="90" y="81" text-anchor="middle" font-size="12" font-weight="600" fill="#1e6b2a">&gt;= 0.85</text>
+  <text x="90" y="96" text-anchor="middle" font-size="9" fill="#1e6b2a">high confidence</text>
+  <rect x="170" y="64" width="486" height="40" fill="#eef8f0" stroke="#4a9e58" rx="4"/>
+  <text x="190" y="88" font-size="11" fill="#333">Show the result plainly. No hedge.</text>
+
+  <rect x="24" y="114" width="132" height="40" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="90" y="131" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">0.65-0.84</text>
+  <text x="90" y="146" text-anchor="middle" font-size="9" fill="#1d5f8a">likely</text>
+  <rect x="170" y="114" width="486" height="40" fill="#eef5fc" stroke="#5b9ec9" rx="4"/>
+  <text x="190" y="131" font-size="11" fill="#333">Use calibrated language such as "Likely".</text>
+  <text x="190" y="146" font-size="10" fill="#666">Add freshness or last-confirmed cue.</text>
+
+  <rect x="24" y="164" width="132" height="40" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="90" y="181" text-anchor="middle" font-size="12" font-weight="600" fill="#7a4a1e">0.40-0.64</text>
+  <text x="90" y="196" text-anchor="middle" font-size="9" fill="#7a4a1e">uncertain</text>
+  <rect x="170" y="164" width="486" height="40" fill="#fff8f0" stroke="#c9956a" rx="4"/>
+  <text x="190" y="181" font-size="11" fill="#333">Lead with the caveat.</text>
+  <text x="190" y="196" font-size="10" fill="#666">Offer the manual path alongside.</text>
+
+  <rect x="24" y="214" width="132" height="40" fill="#f5d8d8" stroke="#c96a6a" rx="4"/>
+  <text x="90" y="231" text-anchor="middle" font-size="12" font-weight="600" fill="#7a1e1e">&lt; 0.40</text>
+  <text x="90" y="246" text-anchor="middle" font-size="9" fill="#7a1e1e">too low</text>
+  <rect x="170" y="214" width="486" height="40" fill="#fff4f4" stroke="#c96a6a" rx="4"/>
+  <text x="190" y="231" font-size="11" fill="#333">Suppress the confident state.</text>
+  <text x="190" y="246" font-size="10" fill="#666">Show fallback only.</text>
+
+  <!-- Footer -->
+  <rect x="24" y="270" width="632" height="18" fill="#f0f0f0" rx="4"/>
+  <text x="340" y="283" text-anchor="middle" font-size="9" fill="#666">If Deep uses four bands, update Wide AI-AC thresholds so the artefacts do not disagree.</text>
+</svg>

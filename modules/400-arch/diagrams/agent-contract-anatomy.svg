@@ -1,51 +1,69 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" font-family="system-ui,sans-serif" font-size="12">
-  <rect width="960" height="420" fill="#fafafa" rx="8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="960" height="440" fill="#fafafa" rx="8"/>
 
-  <text x="480" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Anatomy of an agent contract — an agent is a component with a contract</text>
+  <text x="480" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Anatomy of an agent contract — six sections, and the three lines reviewers forget</text>
 
-  <!-- left artifact panel -->
-  <rect x="24" y="48" width="420" height="352" fill="#f0f0f0" stroke="#ccc" rx="6"/>
-  <text x="40" y="74" font-size="11" font-weight="600" fill="#333"># Agent: {name}</text>
-  <line x1="36" y1="84" x2="432" y2="84" stroke="#ddd" stroke-width="1"/>
+  <!-- Artifact panel -->
+  <rect x="24" y="48" width="448" height="372" fill="#f0f0f0" stroke="#ccc" rx="6"/>
+  <text x="40" y="72" font-size="11" font-weight="600" fill="#333">Agent: code-review-agent</text>
+  <line x1="36" y1="82" x2="460" y2="82" stroke="#ddd" stroke-width="1"/>
 
-  <text x="40" y="108" font-size="11" font-weight="600" fill="#1d5f8a">Purpose</text>
-  <text x="40" y="124" font-size="10" fill="#555">one sentence: what it does and why it exists</text>
+  <text x="40" y="104" font-size="11" font-weight="600" fill="#1d5f8a">Purpose</text>
+  <text x="124" y="104" font-size="10" fill="#555">what it does and why it exists</text>
 
-  <text x="40" y="152" font-size="11" font-weight="600" fill="#1d5f8a">Inputs</text>
-  <text x="40" y="168" font-size="10" fill="#555">context layers · trigger · input schema</text>
+  <text x="40" y="130" font-size="11" font-weight="600" fill="#1d5f8a">Inputs</text>
+  <text x="124" y="130" font-size="10" fill="#555">context layers · trigger · input schema</text>
 
-  <text x="40" y="196" font-size="11" font-weight="600" fill="#1d5f8a">Outputs</text>
-  <text x="40" y="212" font-size="10" fill="#555">primary output · side effects · output schema</text>
+  <text x="40" y="156" font-size="11" font-weight="600" fill="#1d5f8a">Outputs</text>
+  <text x="124" y="156" font-size="10" fill="#555">primary output · side effects · schema</text>
 
-  <text x="40" y="240" font-size="11" font-weight="600" fill="#1d5f8a">Constraints</text>
-  <text x="40" y="256" font-size="10" fill="#555">latency budget · quality threshold</text>
-  <rect x="36" y="264" width="400" height="20" fill="#fde8e8" rx="3"/>
-  <text x="44" y="278" font-size="10" fill="#8a1d1d">▸ cost ceiling     ▸ scope boundary (MUST NOT)</text>
+  <text x="40" y="182" font-size="11" font-weight="600" fill="#1d5f8a">Constraints</text>
+  <rect x="52" y="190" width="408" height="18" fill="#fde8e8" stroke="#c94a4a" rx="3"/>
+  <text x="60" y="203" font-size="10" fill="#8a1d1d">⚠ Cost ceiling — max spend per invocation</text>
+  <text x="60" y="226" font-size="10" fill="#555">▸ Latency budget · Quality threshold</text>
+  <rect x="52" y="234" width="408" height="18" fill="#fde8e8" stroke="#c94a4a" rx="3"/>
+  <text x="60" y="247" font-size="10" fill="#8a1d1d">⚠ Scope boundary — what the agent MUST NOT do</text>
 
-  <text x="40" y="312" font-size="11" font-weight="600" fill="#1d5f8a">Observability</text>
-  <text x="40" y="328" font-size="10" fill="#555">traces · metrics · <tspan fill="#8a1d1d" font-weight="600">alerts</tspan></text>
+  <text x="40" y="276" font-size="11" font-weight="600" fill="#1d5f8a">Observability</text>
+  <text x="60" y="298" font-size="10" fill="#555">▸ Traces · Metrics</text>
+  <rect x="52" y="306" width="408" height="18" fill="#fde8e8" stroke="#c94a4a" rx="3"/>
+  <text x="60" y="319" font-size="10" fill="#8a1d1d">⚠ Alerts — what gets a human's attention</text>
 
-  <text x="40" y="360" font-size="11" font-weight="600" fill="#1d5f8a">Dependencies</text>
-  <text x="40" y="376" font-size="10" fill="#555">tools (MCP) · models + fallback · up / downstream</text>
+  <text x="40" y="348" font-size="11" font-weight="600" fill="#1d5f8a">Dependencies</text>
+  <text x="148" y="348" font-size="10" fill="#555">tools · models · upstream · downstream</text>
 
-  <!-- right: green context band -->
-  <rect x="464" y="48" width="472" height="74" fill="#e6f4e9" stroke="#4a9e58" rx="6"/>
-  <text x="480" y="72" font-size="11" font-weight="600" fill="#1e6b2a">Same discipline as a microservice</text>
-  <text x="480" y="92" font-size="10.5" fill="#333">— but with variable cost, non-deterministic output, and the</text>
-  <text x="480" y="108" font-size="10.5" fill="#333">ability to "go rogue" without the right constraints.</text>
+  <text x="40" y="392" font-size="10" fill="#888">An agent is a component with a contract — same</text>
+  <text x="40" y="406" font-size="10" fill="#888">discipline as a microservice, harder consequences.</text>
 
-  <!-- right: red failure modes -->
-  <rect x="464" y="138" width="472" height="220" fill="#fde8e8" stroke="#c94a4a" rx="6"/>
-  <text x="480" y="162" font-size="11" font-weight="600" fill="#8a1d1d">The three lines reviews miss</text>
-  <text x="480" y="190" font-size="10.5" fill="#333">▸ <tspan font-weight="600">Cost ceiling</tspan> — no self-terminate; a $400 bill on one PR</text>
-  <text x="480" y="220" font-size="10.5" fill="#333">▸ <tspan font-weight="600">Scope boundary</tspan> — the MUST-NOT line is empty, so the</text>
-  <text x="494" y="236" font-size="10.5" fill="#333">agent eventually does something irreversible</text>
-  <text x="480" y="266" font-size="10.5" fill="#333">▸ <tspan font-weight="600">Alerts</tspan> — observability logs everything but pages no one;</text>
-  <text x="494" y="282" font-size="10.5" fill="#333">nobody sees the failure until a user reports it</text>
-  <line x1="472" y1="306" x2="928" y2="306" stroke="#e3b5b5" stroke-width="1"/>
-  <text x="480" y="326" font-size="10" fill="#555">Cost ceiling + scope boundary are human-owned, never AI-</text>
-  <text x="480" y="341" font-size="10" fill="#555">defaulted. The fix lives in the contract, not the code.</text>
+  <!-- Right: the two-lines headline -->
+  <rect x="500" y="56" width="436" height="58" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="516" y="80" font-size="11" font-weight="600" fill="#7a4a1e">Two lines nobody writes — everybody regrets</text>
+  <text x="516" y="100" font-size="10" fill="#555">The cost ceiling and the scope boundary are the two most-omitted lines in review.</text>
 
-  <!-- leader line linking the highlighted constraint to the failure box -->
-  <line x1="436" y1="274" x2="464" y2="200" stroke="#c94a4a" stroke-width="1" stroke-dasharray="3,2"/>
+  <!-- leader + callout: cost ceiling -->
+  <circle cx="460" cy="199" r="2.5" fill="#c94a4a"/>
+  <line x1="460" y1="199" x2="500" y2="170" stroke="#c94a4a" stroke-width="1"/>
+  <rect x="500" y="144" width="436" height="40" fill="#ffffff" stroke="#e3b7b7" rx="4"/>
+  <text x="512" y="162" font-size="10" font-weight="600" fill="#8a1d1d">No cost ceiling</text>
+  <text x="512" y="178" font-size="10" fill="#555">no self-terminate — one run can bill $400 on a single PR</text>
+
+  <!-- leader + callout: scope boundary -->
+  <circle cx="460" cy="243" r="2.5" fill="#c94a4a"/>
+  <line x1="460" y1="243" x2="500" y2="222" stroke="#c94a4a" stroke-width="1"/>
+  <rect x="500" y="196" width="436" height="40" fill="#ffffff" stroke="#e3b7b7" rx="4"/>
+  <text x="512" y="214" font-size="10" font-weight="600" fill="#8a1d1d">No scope boundary</text>
+  <text x="512" y="230" font-size="10" fill="#555">the agent eventually does something irreversible</text>
+
+  <!-- leader + callout: alerts -->
+  <circle cx="460" cy="315" r="2.5" fill="#c94a4a"/>
+  <line x1="460" y1="315" x2="500" y2="270" stroke="#c94a4a" stroke-width="1"/>
+  <rect x="500" y="248" width="436" height="40" fill="#ffffff" stroke="#e3b7b7" rx="4"/>
+  <text x="512" y="266" font-size="10" font-weight="600" fill="#8a1d1d">No alerts</text>
+  <text x="512" y="282" font-size="10" fill="#555">nobody sees the failure until a user reports it</text>
+
+  <!-- human-owned note -->
+  <rect x="500" y="306" width="436" height="58" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="516" y="328" font-size="11" font-weight="600" fill="#1e6b2a">Human decides / commits</text>
+  <text x="516" y="346" font-size="10" fill="#555">the scope boundary, the cost ceiling, and the conditions that</text>
+  <text x="516" y="360" font-size="10" fill="#555">page a human. AI drafts the schemas, telemetry, consumer list.</text>
 </svg>

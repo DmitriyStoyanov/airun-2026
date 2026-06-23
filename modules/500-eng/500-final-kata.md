@@ -4,7 +4,7 @@ series_id: 5.W
 module_id: 500
 title: Final Kata — Wide Spec to Evidence-Chain Agent
 created: 2026-05-27
-last_reviewed: 2026-06-15
+last_reviewed: 2026-06-19
 status: review
 persona: all-learners
 reference_case: log-summariser sandbox
@@ -491,7 +491,7 @@ When you bring this Final Kata into Module 1111, adapt it into `../1111-assembly
 - **Subagent mode:** one pass, no background teams, no recursive calls, no live writes.
 - **Human gates:** architecture approvals, merge decisions, security-sensitive decisions, scope/spec changes, verification-gate exceptions, and database schema changes.
 - **Fallback-gap instruction:** if this spec cannot produce an implementation plan for one vertical slice from the architecture note, record the gap and use `fallback-specs/500-engineering.md`.
-- **Adapter:** follow [`SUBAGENT_ADAPTER.md`](../1111-assembly-line/factory-template/SUBAGENT_ADAPTER.md) and mark the source as `own` or `own+overlay`.
+- **Adapter:** follow the **Subagent Adapter** guide (`../1111-assembly-line/factory-template/SUBAGENT_ADAPTER.md`) and mark the source as `own` or `own+overlay`.
 
 **Links.**
 - [Anthropic — Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)

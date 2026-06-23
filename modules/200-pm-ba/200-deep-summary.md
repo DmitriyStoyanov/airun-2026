@@ -4,49 +4,76 @@ module: 200-pm-ba
 track: deep
 prerequisites: [10, 20, 100]
 time_minutes: 180
-last_reviewed: 2026-06-16
+page_budget: 2-3-a4
+last_reviewed: 2026-06-18
 ---
 
-## What this Deep track is about
+# Module 200 — Product Management & BA · Deep summary
 
-The Deep track turns spec-writing from a personal skill into a reusable team capability for Product Managers, Product Owners, and Business Analysts. Before L3, "working" for a feature was a judgement call made after the build; here you make it a number written *before* the build and gate the release on it. The durable anchor is the **four-block PROD/BA operating model** — Context Engineering, Spec Co-Creation, Agentic Prototyping, Outcome Auditing — with every framework taught as vocabulary inside one of those blocks, not a competing model. The single hinge that reorders the role is **evaluator-driven requirement definition**: write the eval rubric before the feature spec, then structure the spec so the rubric applies. The track runs three depths — Intermediate (~90 min, mandatory), Advanced (~60 min, selective), Expert (~30 min, selective) — so you complete the layer matching your current practice.
+## In a nutshell
 
-## What you'll learn
+At L2 the PROD/BA still owns the spec by hand; AI is a copilot that drafts stories and matrices faster. This Deep track is for the specialists who turn a validated opportunity into the executable spec the whole SDLC builds against — Product Managers, Product Owners, and Business Analysts. The durable anchor: **the four-block operating model — Context Engineering → Spec Co-Creation → Agentic Prototyping → Outcome Auditing — is the spine, and every framework is vocabulary inside one block; the L3 hinge is evaluator-driven requirement definition, where you write the eval before the feature so "working" is a number a release can be gated on.** It sits downstream of Consulting/SME and upstream of every build role: you receive the Opportunity Brief and hand back the spec package. The theory is one workflow taught at three depths — Intermediate (mandatory), Advanced, and Expert (both selective by maturity).
 
-- Write an executable spec with falsifiable acceptance criteria and embedded eval criteria an LLM-as-judge can score.
-- Build a release-quality eval pack: AI-specific metrics with thresholds, a graded anchored rubric, a 20-prompt golden set, a two-config eval run, AI-specific DoR/DoD, and a one-page release-readiness brief.
-- Apply the gates-vs-monitors split (2–3 gates that block release; many monitors that don't) and build a golden set bucketed 6 happy / 6 edge / 4 adversarial / 2 multilingual / 2 sensitive.
-- Run the three-stage validation loop (synthetic pre-validation → prototype → metrics) and map a feature's assumptions by impact × uncertainty to pick discovery priorities.
-- Reverse-engineer a legacy module into a requirements document with intent and traceability, not a line-by-line transcription.
-- Run elicitation as a prepare / conduct / confirm discipline with a defined AI/BA split, and formalise complex business rules as decision tables.
-- Pick the right prioritisation framework (MoSCoW / Kano / RICE / ICE / Opportunity Scoring) for a scenario, draft an OKR set, and classify each Decision Memory entry as a 2-way or 1-way door.
-- Design the system that produces specs — spec-quality gates, a PM Context Pack, a shared team context repo, and continuous (not episodic) discovery.
+## Role Context
 
-## Key concepts & vocabulary
+- **Who it's for.** Product Managers, Product Owners, Business Analysts (and the expanded BA roles).
+- **What the role does (plain verbs).** Frames the product and solution; specifies the executable spec — stories, acceptance criteria, embedded eval criteria, business rules, NFRs; validates against synthetic and real signal before engineering invests; prioritises the backlog and maintains the traceability matrix; records scope decisions and rationale in Decision Memory.
+- **Where it sits.** Downstream of Consulting/SME, upstream of every build role. You receive the Opportunity Brief (value hypothesis, ROI, risk-gate verdict); you hand back JTBD and scope to Design, the behavioural spec and NFRs to Architecture, LLM-judgeable acceptance criteria to Engineering, and the embedded eval rubric to QA.
+- **What you do not own.** Implementation, the UI visual design (Design owns the pixels; you own the usability *requirements*), the technical architecture (you state the requirements *of* it), and production sign-off.
+- **The L2 → L3 shift.** At L2 the human owns the spec and AI assists with drafting; what stays human is scope, prioritisation, ethics, and "good enough to ship." At L3 the work restructures around reusable assets and a continuous loop — spec libraries, the eval written before the feature, continuous discovery, and a shared context repo every agent reads — and the role gains reach without disappearing.
 
-| Term | One-line meaning |
+## Why this matters for you
+
+You are the highest-impact role in an L3 SDLC: spec quality compounds downstream, and AI amplifies whatever clarity — or ambiguity — you ship. A falsifiable acceptance criterion downstreams cleanly into a design, a test, and an eval; an ambiguous one downstreams into three different guesses, built fast and confidently. This track teaches you what an L3 spec looks like and how to produce specs as a reusable *team capability*, not one-off documents.
+
+![AI as spec copilot at L2 versus spec-as-contract at L3 — the same PROD/BA role compared across the spec, what "working" means, eval timing, discovery cadence, and where decision rationale lives.](diagrams/deep-summary-l2-vs-l3.svg)
+
+## Topic recap
+
+The track is one workflow taught at three depths — Intermediate (mandatory, ~90 min) → Advanced (~60 min) → Expert (~30 min), both selective by maturity. Here is each discipline in brief, in theory order.
+
+- **The 4-block operating model (Intermediate).** The spine: Context Engineering (curate the inputs that make spec-drafting agents accurate) → Spec Co-Creation (draft executable specs with AI as a synthesis-and-challenge partner, not a ghost-writer) → Agentic Prototyping (throwaway prototypes that validate the spec before engineering invests) → Outcome Auditing (close the loop from production signal back to spec). Every framework below is vocabulary inside one of these four blocks.
+- **Writing specs that can be tested and graded (Intermediate).** An agent reads a spec literally, so specify *behaviour* — distributions and contracts — not exact outputs. The eval-pack vocabulary is gates vs monitors (2–3 release-blocking gates, many non-blocking monitors), a bucketed golden set (6 happy / 6 edge / 4 adversarial / 2 multilingual / 2 sensitive, storing expected behaviour not exact strings), and an anchored rubric (an observable property per level — when two graders disagree, fix the rubric, not the grader).
+- **Prioritisation and product sensing (Intermediate).** RICE / ICE / Opportunity Scoring rank a backlog but never make the call — the framework informs, the PM decides. Data literacy is reading the AARRR funnel for the biggest drop and a North-Star-plus-guardrails set; UX literacy is a 20-minute Nielsen heuristic pass that turns into usability ACs.
+- **Before the spec — elicit, confirm, formalize (Intermediate).** Elicitation as a three-phase discipline (prepare / conduct / confirm) with a defined AI/BA split per phase, the prior-art passes (documentation analysis + technical analysis of the existing solution) most teams skip, and formalising the 1–2 riskiest business rules as decision tables before engineering inherits them.
+- **Closing the silent handoff gap (Intermediate).** When both PM and BA are on a project the risk isn't duplication — it's a silent gap; the per-phase ownership split names who owns what across framing, discovery, validation, spec, and carry-forward. When only one role is present, you run the other's challenge against your own draft.
+- **PM strategic discipline (Intermediate).** OKRs as a decision filter (outcome KRs not output KRs; ≤3–4 per quarter), naming the 3–5 explicit exclusions you will *not* build, the vision hierarchy that paces change, and Decision Memory classified by reversibility (2-way vs 1-way door, with a pre-mortem on any 3+ month bet).
+- **Sprint cadence — decompose, refine, hand off (Intermediate).** Work decomposition (epic → INVEST story → task, split by user or workflow, never by technical layer), the BA-owned "ready for sprint" checklist as the Definition of Ready, estimation the team owns (AI suggests ranges from *your* past velocity; AI does not estimate), and dependency mapping that finds the critical path before the sprint, not after.
+- **Write the eval before the spec (Advanced).** Evaluator-driven requirement definition is the L3 hinge: author the eval rubric first, then structure the spec so the rubric applies — the eval *is* the acceptance criterion for a non-deterministic feature, and the whole Deep kata series practises it end-to-end.
+- **Validation discipline (Advanced).** The three-stage loop — synthetic pre-validation → prototype plus 3–5 real user sessions → live metrics — kills weak hypotheses in hours instead of a six-week build. Assumption mapping ranks unproven claims by impact-if-wrong × uncertainty; synthetic research has hard boundaries (it confirms your prompt's biases if you let it, and never replaces real interviews).
+- **Discovery workflows, traceability, legacy code (Advanced).** Reusable discovery workflows (interview synthesis, competitive review mining, the weekly rhythm), forward and backward traceability with no orphaned requirements, reverse-engineering legacy code into *intent* (not a line-by-line transcription — the highest-ROI workflow most teams overlook), and current → future → gap as the engine that produces transformation requirements.
+- **Strategy, roadmapping and release (Advanced).** Falsifiable strategic bets and an outcome roadmap (NOW / NEXT / LATER as behavioural changes, not features), the four-part release-comms contract (scope confirmation, two-audience split, traceable release notes, spec update), and ATX to scope which requirements activities go agent-first.
+- **Specify, assess options, recommend (Advanced).** The BA solution-design work between "spec is ready" and "Architecture takes over": specify the requirements *of* the architecture (not the architecture), score at least three options in a weighted decision matrix with weights agreed before scoring, and produce a recommendation artefact with falsifiable financial assumptions.
+- **Spec quality infrastructure (Expert).** A spec doesn't reach engineering without passing a spec-quality eval — LLM-as-judge on the spec itself is real and useful. Eval-gated handoff sends a failing spec back, not forward, paired with spec versioning / drift detection and operational metrics for PROD/BA work (spec-to-merge time, rework rate, eval pass rate).
+- **Context architecture (Expert).** The PM Context Pack becomes a reusable system prompt (product · discovery · delivery · constraints), and the version-controlled team context repo (`/context`, `/specs`, `/decisions`, `/design`, `/research`) has named owners — the PM is the editorial gate, publishing only validated hypotheses so agents don't cite half-baked ones as decisions.
+- **From episodic to continuous discovery (Expert).** The biggest L2→L3 gap is whether discovery runs continuously or restarts each project. A minimal Discovery Agent batches app-store reviews, support tickets, NPS/CSAT, and usage data into a weekly 30-minute signal review that tells you where to point interview capacity — a filter, not a replacement for interviews.
+- **Owning the system beyond the features (Expert).** Killing unused features with evidence and a migration path, designing the discovery-to-delivery system itself (artifact-chain, AI-handoff, and feedback-loop design), and holding spec coherence *across* products, not only within one feature.
+
+![The four-block PROD/BA operating model — Context Engineering, Spec Co-Creation, Agentic Prototyping, Outcome Auditing — as a loop, with the evaluator-driven hinge (write the eval before the feature) feeding Spec Co-Creation and production signal reopening the spec.](diagrams/deep-summary-operating-model.svg)
+
+## Key terms
+
+| Term | Plain meaning |
 |---|---|
-| Four-block operating model | Context Engineering · Spec Co-Creation · Agentic Prototyping · Outcome Auditing — the spine of the L3 daily workflow. |
-| Evaluator-driven requirement definition | Write the eval rubric before the feature spec, then structure the spec so the rubric applies — the L3 hinge. |
-| **AI Eval Card** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#ai-eval-card`) | The canonical artefact for probabilistic acceptance criteria; this module owns it, Design co-authors UI-surface conditions. |
-| Gates vs. monitors | A gate must pass to release (safety/core capability, 2–3 of them); a monitor is tracked but never blocks (performance/cost, many). |
-| **Golden set** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#golden-dataset`) | A test set covering failure as well as success — the canonical 20-prompt mix of 6 happy / 6 edge / 4 adversarial / 2 multilingual / 2 sensitive, each storing expected *behaviour*. |
-| Anchored rubric | A grading rubric whose levels attach an observable property plus one example each — when two graders disagree, you fix the rubric, not the grader. |
-| **INVEST** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#invest`) | The test a user story must pass; stories split by user role, workflow step, or data variant — never by technical layer. |
-| **RICE** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#rice`) / **ICE** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#ice`) / **Opportunity Scoring** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#opportunity-scoring`) | Prioritisation frameworks for large backlogs / thin-data MVPs / finding underserved needs — each informs, the human decides. |
-| Three-stage validation loop | Synthetic pre-validation → prototype validation → metrics validation, run before committing to delivery. |
-| Assumption mapping | Rank each unproven claim by impact-if-wrong × uncertainty; the high-impact, high-uncertainty quadrant is the discovery priority. |
-| **OKR** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#okr`) + **north star metric** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#north-star-metric`) | A decision filter (Objective + Key Result + Initiative) and the one slow-moving metric that captures core value. |
-| **Decision Memory** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#decision-memory`) | A structured log of decisions, options, and rationale, each tagged 2-way (reversible) or 1-way (hard to reverse) door. |
-| **Definition of Ready / Done** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#definition-of-ready`) | The "ready for sprint" gate and the jointly-owned "done" contract; AI features add eval coverage and fallback behaviour on top. |
-| **PM Context Pack** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#context-pack`) | Product / discovery / delivery / constraints context as a system prompt, so every AI interaction starts from the right place. |
-| **Spec-Driven Development** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#spec-driven-development`) | Structuring the spec for an agent reader — clear sections, falsifiable criteria, explicit pointers to context. |
+| [AI Eval Card](../000-glossary.md#ai-eval-card) | The canonical artefact carrying the eval criteria for a probabilistic acceptance criterion. |
+| [SVPG four-risks](../000-glossary.md#risk-gates) | The four product risks — value, usability, feasibility, viability — every spec must address. |
+| [LLM-as-judge](../000-glossary.md#llm-as-judge) | A model used to score an output (or a spec) against a rubric. |
+| [JTBD](../000-glossary.md#jobs-to-be-done) | Jobs to be Done — the outcome a user hires the product to achieve. |
+| [INVEST](../000-glossary.md#invest) | The six-property test (Independent, Negotiable, Valuable, Estimable, Small, Testable) for a good user story. |
+| [MoSCoW](../000-glossary.md#moscow) | A scope-boundary framework: Must / Should / Could / Won't have. |
+| [RICE](../000-glossary.md#rice) | A prioritisation score — Reach × Impact × Confidence ÷ Effort. |
+| [OKR](../000-glossary.md#okr) | Objective + Key Result — a goal-setting frame used as a decision filter. |
+| [RACI](../000-glossary.md#raci) | A responsibility matrix — Responsible, Accountable, Consulted, Informed. |
+| Decision table | A grid that externalises complex business rules: condition rows, rule-path columns, action cells. |
+| [DoR / DoD](../000-glossary.md#definition-of-ready) | Definition of Ready / Definition of Done — the entry and exit contracts for a story. |
+| [ATX](../000-glossary.md#atx) | The Agentic Transformation framework for scoping which activities go agent-first. |
 
-## Core claims
+## Key takeaways
 
-1. The four-block operating model is the spine; every framework (SVPG, RICE, OKRs, Kano, AARRR, HEART) is vocabulary inside one block, not a competing model.
-2. "Working" for a non-deterministic feature is a number, not a vibe — defined by 2–3 gates, an anchored rubric, and a bucketed golden set, with the eval written before the feature.
-3. Evaluator-driven requirement definition is the L3 hinge: define the eval before the feature, not after, and the entire Deep kata series practises it end-to-end.
-4. Reverse-engineering legacy code into requirements is one of the highest-ROI L3 workflows and most teams overlook it — the discipline extracts intent and implicit policy, not a line-by-line transcription.
-5. Decision Memory and spec libraries are what turn individual skill into team capability — the PROD/BA equivalent of an engineer's rule files.
-6. The Expert move is from doing PROD/BA work well to designing the system that does it: spec-quality gates that stop a bad spec reaching engineering, a shared context repo every agent reads, and discovery that runs continuously rather than per-project.
+1. A bad spec produces fast garbage — AI amplifies clarity and ambiguity equally, and the PROD/BA station amplifies hardest because everything downstream builds on it.
+2. Make "working" a number, not a vibe — for a non-deterministic feature, gates, monitors, a bucketed golden set, and an anchored rubric turn "works well" into something a release can be gated on.
+3. Write the eval before the feature — the eval is the acceptance criterion, so the rubric precedes the spec; an evaluator loop that grades output but not the *spec* produces reliably bad output.
+4. The framework ranks; the human decides — prioritisation, scope, ethics, and what a metric movement *means* stay human-owned, and the reasoning goes in Decision Memory so it compounds instead of evaporating.
+5. Reverse-engineering legacy code into requirements is the highest-ROI workflow most teams skip — extract intent and business rules, never a line-by-line transcription.
+6. Spec libraries are to PROD/BA what rule files are to engineers — the asset that turns one person's spec skill into team capability, alongside a shared context repo every agent reads from.
+7. The Expert move is from doing the work well to designing the system that does it — spec-quality gates, continuous discovery, and cross-product coherence, not only better individual artefacts.

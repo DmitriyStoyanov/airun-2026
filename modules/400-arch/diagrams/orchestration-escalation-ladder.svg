@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 370" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="900" height="370" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="orchestration-escalation-ladder--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+
+  <text x="450" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Orchestration escalation - start simple, add autonomy only when evidence requires it</text>
+
+  <line x1="42" y1="300" x2="42" y2="70" stroke="#bbb" stroke-width="1.5" marker-end="url(#orchestration-escalation-ladder--arrow)"/>
+  <text x="22" y="195" text-anchor="middle" transform="rotate(-90 22 195)" font-size="10" fill="#666">cost and debugging load rise</text>
+
+  <rect x="72" y="72" width="180" height="72" fill="#d4edd8" stroke="#4a9e58" rx="6"/>
+  <text x="162" y="98" text-anchor="middle" font-size="11" font-weight="600" fill="#1e6b2a">Level 1</text>
+  <text x="162" y="116" text-anchor="middle" font-size="10" fill="#333">Single agent + tools</text>
+  <text x="162" y="132" text-anchor="middle" font-size="9" fill="#555">one trace, one scope</text>
+
+  <rect x="284" y="122" width="180" height="72" fill="#d8eaf6" stroke="#5b9ec9" rx="6"/>
+  <text x="374" y="148" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Level 2</text>
+  <text x="374" y="166" text-anchor="middle" font-size="10" fill="#333">Single agent + workflow</text>
+  <text x="374" y="182" text-anchor="middle" font-size="9" fill="#555">deterministic steps</text>
+
+  <rect x="496" y="172" width="180" height="72" fill="#f5e6d3" stroke="#c9956a" rx="6"/>
+  <text x="586" y="198" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">Level 3</text>
+  <text x="586" y="216" text-anchor="middle" font-size="10" fill="#333">Orchestrator + workers</text>
+  <text x="586" y="232" text-anchor="middle" font-size="9" fill="#555">dynamic decomposition</text>
+
+  <rect x="708" y="222" width="160" height="72" fill="#fde8e8" stroke="#c94a4a" rx="6"/>
+  <text x="788" y="248" text-anchor="middle" font-size="11" font-weight="600" fill="#8a1d1d">Level 4</text>
+  <text x="788" y="266" text-anchor="middle" font-size="10" fill="#333">Multi-agent collaboration</text>
+  <text x="788" y="282" text-anchor="middle" font-size="9" fill="#555">autonomous state</text>
+
+  <line x1="252" y1="120" x2="284" y2="144" stroke="#999" stroke-width="1.5" marker-end="url(#orchestration-escalation-ladder--arrow)"/>
+  <text x="268" y="108" text-anchor="middle" font-size="9" fill="#666">task too broad</text>
+  <line x1="464" y1="174" x2="496" y2="194" stroke="#999" stroke-width="1.5" marker-end="url(#orchestration-escalation-ladder--arrow)"/>
+  <text x="480" y="160" text-anchor="middle" font-size="9" fill="#666">needs branching</text>
+  <line x1="676" y1="224" x2="708" y2="244" stroke="#999" stroke-width="1.5" marker-end="url(#orchestration-escalation-ladder--arrow)"/>
+  <text x="692" y="210" text-anchor="middle" font-size="9" fill="#666">needs autonomy</text>
+
+  <rect x="90" y="312" width="720" height="34" fill="#ffffff" stroke="#ddd" rx="5"/>
+  <text x="450" y="334" text-anchor="middle" font-size="11" fill="#555">Escalate only after traces, failures, or evals show the current pattern cannot meet scope, latency, quality, or ownership needs.</text>
+</svg>

@@ -3,7 +3,7 @@ type: role-module
 module_id: 400
 title: Architecture
 created: 2026-05-30
-last_reviewed: 2026-06-15
+last_reviewed: 2026-06-19
 status: review
 role_focus: [solution-architect, software-architect, technical-architect, enterprise-architect]
 audience_wide: all
@@ -44,7 +44,7 @@ The architect produces the materials the rest of the team — and its AI tools �
 
 | Your role | Track | Time |
 | --------- | ----- | ---- |
-| Architect | **Deep** | ~9.25h (Wide foundation + Deep on your role) |
+| Architect | **Deep** | ~9.3h (Wide foundation + Deep on your role) |
 | Anyone else | **Wide** | ~3.8h |
 
 ---
@@ -133,7 +133,7 @@ The Wide path teaches you to *recognise and consume* these artefacts. The Deep p
 
 ## 2 — [Materials and Links](400-materials-links.md)
 
-Required materials, internal EPAM knowledge, external references, and the Meridian reference-case task menu live in **400-ARCH:Materials**, curriculum repo: `./modules/400-arch/400-materials-links.md`).
+Required materials, internal EPAM knowledge, external references, and the Meridian reference-case task menu live in **400-ARCH:Materials**, curriculum repo: `./modules/400-arch/400-materials-links.md`.
 
 ---
 
@@ -199,14 +199,14 @@ A short knowledge check + self-reflection. Run it after you finish reading and p
 ### Knowledge Check (3 retrieval-practice questions)
 
 1. **(Options before diagrams — Wide Theory)** Why does this module generate options *before* drawing any C4 — what does the architect lose by drawing the first idea the AI suggests? Name one load-bearing dimension on which three Meridian inventory-bridge options could genuinely diverge.
-2. **(Agent as component — Deep Theory)** Name the six sections of an agent contract and the two that most often fail review. Why does a missing cost ceiling matter more for an agent than for a microservice?
+2. **(Agent as component + Fast PoC — Deep Theory)** Name the six sections of an agent contract and the two that most often fail review. Why does a missing cost ceiling matter more for an agent than for a microservice? Then name two gates that stop a 40-minute Fast PoC output from being treated as production-ready architecture.
 3. **(Budgets & stress-test — kata chain)** Name the five NFR families and write one testable budget for Meridian's EU checkout; then explain why the adversarial review (K 4.W.8) must run in a *fresh* AI session.
 
 <details>
 <summary><b>Answer hints</b></summary>
 
 - **(Options before diagrams)** Drawing the first idea skips the actual architectural job — comparing genuinely different shapes and choosing one with evidence; you inherit the AI's default instead of a defended decision. A real divergence dimension: synchronous SAP reads vs an event-driven read model hydrated via Kafka vs a bought cross-channel inventory service (they differ on latency, operability, and cost).
-- **(Agent as component)** Purpose, Inputs, Outputs, Constraints, Observability, Dependencies. The two that fail: a missing cost ceiling and a missing scope boundary. An agent has variable, non-deterministic cost — without a ceiling a single invocation can run up an unbounded bill a microservice never would.
+- **(Agent as component + Fast PoC)** Purpose, Inputs, Outputs, Constraints, Observability, Dependencies. The two that fail: a missing cost ceiling and a missing scope boundary. An agent has variable, non-deterministic cost — without a ceiling a single invocation can run up an unbounded bill a microservice never would. Fast PoC gates: a human must approve the authoritative context source and architecture option; the SDD starter must pass the agent-readable test by naming which downstream agent can consume it directly and what still blocks it.
 - **(Budgets & stress-test)** Latency, cost, quality, reliability, security & compliance. e.g. "Cart-to-checkout p95 < 1500ms in the EU including PSD2 SCA, tested by a nightly synthetic checkout per region." A fresh session has not seen the design rationale, so it breaks the artefacts instead of defending them.
 
 </details>

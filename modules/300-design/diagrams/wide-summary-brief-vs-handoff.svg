@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 254" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="254" fill="#fafafa" rx="8"/>
+
+  <text x="360" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Same feature, two ways to hand it over</text>
+
+  <!-- Header row -->
+  <rect x="16" y="42" width="688" height="28" fill="#2c3e50" rx="4"/>
+  <text x="91" y="61" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">Aspect</text>
+  <text x="300" y="61" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">Feature drop — it breaks downstream</text>
+  <text x="569" y="61" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">Problem + handoff — it builds</text>
+
+  <!-- Column cell fills -->
+  <rect x="16" y="72" width="150" height="160" fill="#f4f4f4"/>
+  <rect x="166" y="72" width="269" height="160" fill="#fdecec"/>
+  <rect x="435" y="72" width="269" height="160" fill="#e6f4e9"/>
+
+  <!-- Row dividers -->
+  <line x1="16" y1="112" x2="704" y2="112" stroke="#e0e0e0" stroke-width="1"/>
+  <line x1="16" y1="152" x2="704" y2="152" stroke="#e0e0e0" stroke-width="1"/>
+  <line x1="16" y1="192" x2="704" y2="192" stroke="#e0e0e0" stroke-width="1"/>
+  <!-- Column dividers -->
+  <line x1="166" y1="72" x2="166" y2="232" stroke="#d8d8d8" stroke-width="1"/>
+  <line x1="435" y1="72" x2="435" y2="232" stroke="#d8d8d8" stroke-width="1"/>
+
+  <!-- Row 1 — You hand in -->
+  <text x="28" y="97" font-size="12" font-weight="600" fill="#333">You hand in</text>
+  <text x="178" y="97" font-size="11" fill="#8a1d1d">"Add an AI assistant here"</text>
+  <text x="447" y="97" font-size="11" fill="#1e6b2a">The user's real job + a feasibility verdict</text>
+
+  <!-- Row 2 — The spec -->
+  <text x="28" y="137" font-size="12" font-weight="600" fill="#333">The spec</text>
+  <text x="178" y="137" font-size="11" fill="#8a1d1d">A Figma link, nothing machine-readable</text>
+  <text x="447" y="137" font-size="11" fill="#1e6b2a">CONTEXT.md + SPEC.md + design tokens</text>
+
+  <!-- Row 3 — The states -->
+  <text x="28" y="177" font-size="12" font-weight="600" fill="#333">The states</text>
+  <text x="178" y="177" font-size="11" fill="#8a1d1d">Happy path only</text>
+  <text x="447" y="171" font-size="11" fill="#1e6b2a">Empty · loading · error ·</text>
+  <text x="447" y="187" font-size="11" fill="#1e6b2a">low-confidence, plus a negative AC</text>
+
+  <!-- Row 4 — What comes back -->
+  <text x="28" y="217" font-size="12" font-weight="600" fill="#333">What comes back</text>
+  <text x="178" y="217" font-size="11" fill="#8a1d1d">Agent guesses; breaks after launch</text>
+  <text x="447" y="217" font-size="11" fill="#1e6b2a">Agent builds without follow-up</text>
+
+  <!-- Footer -->
+  <text x="360" y="248" text-anchor="middle" font-size="11" fill="#555">The design that ships is only as good as the context you hand in — not the tool.</text>
+</svg>

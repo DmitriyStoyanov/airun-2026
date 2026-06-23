@@ -3,7 +3,7 @@ type: role-module
 module_id: 900
 title: Security
 created: 2026-05-29
-last_reviewed: 2026-06-17
+last_reviewed: 2026-06-19
 status: review
 role_focus: [security-engineer, security-champion, tech-lead]
 audience_wide: all
@@ -29,7 +29,7 @@ tags: [security, threat-modeling, STRIDE, risk-register, secure-design-review, e
 
 *Total time per learner:*
 - *Wide path: 55 min Theory + 75 min kata series + 60 min Final Kata ≈ 3.2h*
-- *Deep path (own role): + 195 min Theory + 210 min, 7-kata Deep series ≈ +6.75h*
+- *Deep path (own role): + 180 min Theory + 210 min, 7-kata Deep series ≈ +6.5h*
 
 *(Per-role times are firm; the program-wide ~40h total is under recomputation.)*
 
@@ -39,7 +39,7 @@ Security decisions are made in every sprint, by every role, on every solution �
 - **Learn to do:** Build and deliver a complete threat model → risk register → mitigation → evidence pack for any solution or feature your team ships.
 - **Skills (role):** Tell AI-specific threats from classical ones and run the OWASP LLM Top 10 checklist; score, mitigate, and accept one critical risk with a residual-risk contract; compile a SOC-2-ready evidence pack.
 - **Skills (tooling):** OWASP LLM Top 10 and risk-rating references; static/secret scanners (Semgrep, gitleaks); control implementation + verification.
-- **Outcome:** Five chained artifacts (`00-assets.md` through `04-evidence.md`) plus a project-grounded threat-modeling role-agent (a Claude Skill or sub-agent under `.claude/`). Deep adds a production-grade AI-security / governance pack (`00-decomposition.md` → `08-charter.md`) and an agentic vulnerability-analysis report.
+- **Outcome:** Five chained artefacts (`00-assets.md` through `04-evidence.md`) plus a project-grounded threat-modeling role-agent (a Claude Skill or sub-agent under `.claude/`). Deep adds a production-grade AI-security / governance pack (`00-decomposition.md` → `08-charter.md`) and an agentic vulnerability-analysis report.
 - **Tested by:** The K 9.W.1 → K 9.W.5 chain and the Final Kata (K 9.3); Deep is tested by the K 9.D.1 → K 9.D.7 governance + vuln-analysis pack.
 
 No security background is required for the Wide path. The Wide katas run on a solution you pick — your own project, a **Reference Cases** (Learn portal or curriculum repo: `./modules/001-reference-cases.md`), or one of the generic solution archetypes in the Wide menu — so nobody stalls on choosing a system.
@@ -118,7 +118,7 @@ As the work becomes more automated, it is restructured around agents and policy-
 
 | Section | Learning Outcome | What it covers |
 |---|---|---|
-| **Block 1 — Security Planning** | Score a threat on Likelihood × Impact; name which CIA property a design decision violates | CIA Triad; Least Privilege; Defense in Depth; the three artifacts any secure solution ships with |
+| **Block 1 — Security Planning** | Score a threat on Likelihood × Impact; name which CIA property a design decision violates | CIA Triad; Least Privilege; Defense in Depth; the three artefacts any secure solution ships with |
 | **Block 2 — Threats & Risk** | Tell AI-specific threats from classical ones; run the OWASP LLM Top 10 checklist; map each to a CIA property and asset; score on Likelihood × Impact (1–5) | Classical vs AI-specific threats; the OWASP LLM Top 10; CIA + asset mapping; 1–5 / 1–25 risk scoring |
 | **Block 3 — Reviewing the Design** | Bring the access-scope and blast-radius lens to the architect's design; quantify blast radius as a count | Reading the architect's trust boundaries; access-scope review; blast radius as a count; the AI/human decision split (what AI drafts, what a human must decide) |
 | **Block 4 — Secure Engineering Support** | Design a preventive/detective/responsive control triple; write a residual-risk contract | Threat-class (CIA / OWASP) → control-class mapping; three control classes and the control stack; five-field residual-risk acceptance contract |
@@ -199,7 +199,7 @@ See the Deep Theory (**900-SECURITY:Deep:Theory**, curriculum repo: `./modules/9
 
 ## 4 — Carry-Forward
 
-This module **consumes from** the Product Management & BA, Engineering, and Infrastructure & Operations modules, and **carries forward to** the Delivery & Project Management and Assembly Line modules. The full per-artefact edges, fallbacks, and the Deep governance-pack chain live in the module Materials (**900-SECURITY:Materials**, curriculum repo: `./modules/900-security/900-materials-links.md`), Carry-Forward Catalog.
+This module **consumes from** the Product Management & BA, Engineering, and Infrastructure & Operations modules — the agentic vulnerability analysis (K 9.D.7) runs over the Engineering **Feature Evidence Chain** (the implementation and its test evidence), and the threat model secures the feature and the infrastructure defined upstream — and **carries forward to** the Delivery & Project Management and Assembly Line modules. The full per-artefact edges, fallbacks, and the Deep governance-pack chain live in the module Materials (**900-SECURITY:Materials**, curriculum repo: `./modules/900-security/900-materials-links.md`), Carry-Forward Catalog.
 
 ### 4.1 — Evidence pack and governance pack
 
@@ -231,7 +231,7 @@ The Wide kata chain (`00-assets.md` → `01-threats.md` → `02-risks.xlsx` → 
 
 2. Name the three legs of the lethal trifecta, and explain why removing any one leg contains the blast radius of a successful prompt injection. Which kind of system has all three legs live almost by definition? *(Deep Theory — D1)*
 
-3. An auditor asks for evidence that your output PII filter operated during the last quarter. Your K 9.W.5 evidence pack says "tested manually." What is missing, and what two artifacts would make this finding go away? *(Kata — K 9.W.5)*
+3. An auditor asks for evidence that your output PII filter operated during the last quarter. Your K 9.W.5 evidence pack says "tested manually." What is missing, and what two artefacts would make this finding go away? *(Kata — K 9.W.5)*
 
 ### Self-Reflection
 

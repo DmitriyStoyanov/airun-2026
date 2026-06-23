@@ -3,7 +3,7 @@ type: role-module
 module_id: 1000
 title: Delivery & Project Management
 created: 2026-05-28
-last_reviewed: 2026-06-11
+last_reviewed: 2026-06-18
 status: review
 role_focus: [delivery-manager, project-manager]
 audience_wide: all
@@ -14,10 +14,10 @@ carries_forward_to: [1111]
 wide_theory_minutes: 45
 wide_katas_minutes: 120
 final_kata_minutes: 60
-deep_theory_minutes: 105
-deep_katas_minutes: 210
+deep_theory_minutes: 180
+deep_katas_minutes: 270
 total_minutes_wide_only: 225
-total_minutes_with_deep: 540
+total_minutes_with_deep: 675
 tags: [delivery-management, project-management, presales, rfp, proposal, estimation, staffing, governance, risk, rollout, change-management, ai-native-delivery, carry-forward]
 ---
 
@@ -27,22 +27,22 @@ tags: [delivery-management, project-management, presales, rfp, proposal, estimat
 
 **Covers the role:** Delivery Managers, Project Managers. The Wide path is for the whole cohort — the proposal pack is where every role's work meets, and anyone may cover the delivery-lead role with AI when no dedicated manager is in the room.
 
-**Deep for:** the Delivery Manager / Project Manager specialist who runs the adoption programme the proposal commits to.
+**Deep for:** the Delivery Manager / Project Manager specialist who runs the project command system and the adoption programme the proposal commits to.
 
 **Total time per learner:**
 - *Wide path (all learners):* 45 min Theory + 120 min Katas (8 × 15) + 60 min Final Kata ≈ 3.75h
-- *Deep path (DM/PM specialists):* + ~105 min Theory + ~210 min Katas (7 × 30) ≈ +5.25h (the Final Kata is universal — done once)
+- *Deep path (DM/PM specialists):* + ~180 min Theory + ~270 min Katas (9 × 30) ≈ +7.5h (the Final Kata is universal — done once)
 
 In a real engagement, Delivery & PM bookends the lifecycle: the manager shapes and wins the bid before any other role starts, then carries the commitment and cadence through to rollout. That is why this module sits at the end of the course — it owns the frame the whole team delivers inside. You work the front of that arc: turn the carried-forward artefacts into an RFP, then assemble the proposal pack that wins it.
 
-The L2 distinction is "AI drafts the status memo and the estimate"; the **L3 distinction is that the proposal commits the team to a measured future state** — [AI costs](../000-glossary.md#ai-costs) named as a delivery metric, per-phase maturity targets a buyer can grade in six months, and the human-owned decisions named rather than implied. On the Wide path you leave able to assemble that proposal and pressure-test the maturity claim inside it; the Deep path takes the specialist one step further — running the adoption programme behind the claim and shipping the 90-day adoption plan that moves a team up the maturity ladder.
+The L2 distinction is "AI drafts the status memo and the estimate"; the **L3 distinction is that the proposal commits the team to a measured future state** — **AI costs** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#ai-costs`) named as a delivery metric, per-phase maturity targets a buyer can grade in six months, and the human-owned decisions named rather than implied. On the Wide path you leave able to assemble that proposal and pressure-test the maturity claim inside it; the Deep path takes the specialist one step further — running the project with AI first, then using adoption to improve client outcomes rather than maturity for its own sake.
 
 **Objectives**
 - **Learn to do:** generate an RFP and build the full proposal pack a delivery lead would defend in a bid review.
 - **Skills (role):** qualification & solution outline (with outsourcing + fresh-session review); staffing variants & estimation (risks/assumptions); rollout & change-management planning; AI-native delivery section & artefact assembly.
 - **Skills (tooling):** Sheets staffing/estimate, Markdown proposal, fresh-session review.
-- **Outcome:** a synchronised proposal pack (RFP → solution → staffing → estimate → plan → AI-native section), assembled from the artefacts carried forward by Modules 100–900; **the Deep path adds a 90-day adoption plan with maturity targets and an evidence framework.**
-- **Tested by:** the Wide artefact chain + the Deep adoption plan + the Final Kata.
+- **Outcome:** a synchronised proposal pack (RFP → solution → staffing → estimate → plan → AI-native section), assembled from the artefacts carried forward by Modules 100–900; **the Deep path adds a project command system and a 90-day customer-benefit adoption plan.**
+- **Tested by:** the Wide artefact chain + the Deep project command system / customer-benefit adoption plan + the Final Kata.
 
 ---
 
@@ -64,8 +64,8 @@ The DM/PM owns the surface between *"we should do this engagement"* and *"the en
 
 - **Qualifies** opportunities — fit, win themes, deal-breakers, top risks — and recommends bid / no-bid / bid-with-conditions.
 - **Shapes** the proposal — solution outline (with deliberate outsourcing where capability is missing), staffing variants, estimate with separate contingency and margin, rollout plan, AI-native delivery section.
-- **Commits** delivery dates and budgets; runs the governance and reporting cycle; manages [scope](../000-glossary.md#scope-change-management), risk, and change against the baseline.
-- **Owns adoption** of AI-native delivery practices on the team: conducts evidence-based [maturity](../000-glossary.md#ai-sdlc-maturity-framework) assessment, defines targets per SDLC phase, protects the Champion network, tracks AI costs.
+- **Commits** delivery dates and budgets; runs the governance and reporting cycle; manages **scope** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#scope-change-management`), risk, and change against the baseline.
+- **Owns adoption** of AI-native delivery practices on the team: conducts evidence-based **maturity** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#ai-sdlc-maturity-framework`) assessment, defines targets per SDLC phase, protects the Champion network, tracks AI costs.
 - **Runs lessons-learned** that produce version-controlled artefacts (the L3 retro standard — not "we discussed it").
 - **Escalates** when delivery, quality, scope, cost, or governance moves off track — to the client, to the executive sponsor, to legal/compliance as required.
 
@@ -92,8 +92,8 @@ DM/PM sits beside every phase rather than inside one. The DM/PM does not own imp
 
 | From module | Carry-forward consumed |
 | --- | --- |
-| [100 Consulting](../100-consulting-sme/100-index.md) | [Opportunity Brief](../000-glossary.md#opportunity-brief) |
-| [200 PROD/BA](../200-pm-ba/200-index.md) | Spec Package (PRD, [Acceptance Criteria](../000-glossary.md#acceptance-criteria), [AI Eval Card](../000-glossary.md#ai-eval-card), traceability) |
+| [100 Consulting](../100-consulting-sme/100-index.md) | **Opportunity Brief** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#opportunity-brief`) |
+| [200 PROD/BA](../200-pm-ba/200-index.md) | Spec Package (PRD, **Acceptance Criteria** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#acceptance-criteria`), **AI Eval Card** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#ai-eval-card`), traceability) |
 | [300 Design](../300-design/300-index.md) | Journey Redesign Pack (design system + flows + usability requirements) |
 | [400 Arch](../400-arch/) | Architecture Pack (decision records + capability map) |
 | [500 Eng](../500-eng/) | Feature Evidence Chain (engineering feature pack + repo conventions) |
@@ -112,13 +112,13 @@ What did *not* change: the commitment, the accountability, the escalation call, 
 
 ### 0.6 — What changed at L2 (AI-assistant)
 
-AI is a copilot. The manager uses AI to draft status updates, summarise meetings, draft estimates, cluster and dedupe incoming risks, draft retro analysis, populate dashboard commentary, draft client emails. The team has at least one [AI Champion](../000-glossary.md#ai-champion), reusable prompts and rules are shared (often in a folder, not yet always in version control), and productivity and adoption metrics are defined and measured. More than half of the team's main role deliverables are AI-assisted; daily active AI usage is above 70%.
+AI is a copilot. The manager uses AI to draft status updates, summarise meetings, draft estimates, cluster and dedupe incoming risks, draft retro analysis, populate dashboard commentary, draft client emails. The team has at least one **AI Champion** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#ai-champion`), reusable prompts and rules are shared (often in a folder, not yet always in version control), and productivity and adoption metrics are defined and measured. More than half of the team's main role deliverables are AI-assisted; daily active AI usage is above 70%.
 
 The manager owns the **commitment, escalation, client trust, and the call on what the AI draft actually says before it goes out.** AI does not yet handle documented sub-tasks end-to-end at L2 — the team is consistent, not autonomous.
 
 ### 0.7 — What changed at L3 (AI-native)
 
-The team operates as an AI Factory: reusable context, prompts, playbooks, rules, and agent instructions live under **version control as code**, are reviewed on a cadence, and are deprecated on a policy. **Every core role has an AI Champion.** Daily active AI usage is above 80% and the metric is read alongside artefact-creation and cross-team-consumption rates so it can't be gamed. [AI costs](../000-glossary.md#ai-costs) is a **delivery metric** — attributed at team and feature level, read alongside throughput and quality. Agents handle named sub-tasks with documented gates: intake triage, dependency surfacing, draft-status assembly, retro clustering. Every retro produces ≥1 version-controlled artefact. [Decision Memory](../000-glossary.md#decision-memory) operates at portfolio scale — the manager can answer *"why are we doing it this way?"* months later, with the rationale and the rejected alternatives.
+The team operates as an AI Factory: reusable context, prompts, playbooks, rules, and agent instructions live under **version control as code**, are reviewed on a cadence, and are deprecated on a policy. **Every core role has an AI Champion.** Daily active AI usage is above 80% and the metric is read alongside artefact-creation and cross-team-consumption rates so it can't be gamed. **AI costs** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#ai-costs`) is a **delivery metric** — attributed at team and feature level, read alongside throughput and quality. Agents handle named sub-tasks with documented gates: intake triage, dependency surfacing, draft-status assembly, retro clustering. Every retro produces ≥1 version-controlled artefact. **Decision Memory** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#decision-memory`) operates at portfolio scale — the manager can answer *"why are we doing it this way?"* months later, with the rationale and the rejected alternatives.
 
 The manager's job restructures from *doing the work* to **specifying the work, reviewing the agent's output, and governing the system.** The bid is shaped to that future state — the proposal pack names target maturity per SDLC phase and how adoption will be measured, not "we'll use AI."
 
@@ -130,9 +130,9 @@ The manager's job restructures from *doing the work* to **specifying the work, r
 
 What the DM/PM role does · the three delivery levers (Direction, Economics, Conditions) and the evidence each needs · reading the stakeholder field · where AI helps vs. where humans stay in charge · how the team is graded (the five maturity dimensions and the three change-management roles) · the two-way contract with every role. Opens with a "before you start" recommendation for managers with beginner-level AI experience.
 
-### 1.2 — [Deep Theory](1000-deep-theory.md) (~105 min, DM/PM specialists)
+### 1.2 — [Deep Theory](1000-deep-theory.md) (~180 min, DM/PM specialists)
 
-For the role-holder who runs the adoption programme the Wide proposal commits to: baselining maturity with evidence · the per-phase operating model with one named owner per AI checkpoint · asset governance with a deprecation kill-switch · enforced quality & risk gates · adoption and outcome telemetry · tool rollout and new-joiner onboarding that survive team change · the Champion network · the 90-day adoption plan at portfolio scale. Layered Intermediate → Advanced → Expert.
+For the role-holder who runs the project and adoption programme the Wide proposal commits to: project context and client outcomes · stakeholder goals · staffing and capability scenarios · project second brain and status loop with EPAM MCP/Radar-style search where available · maturity baselining tied to project outcomes · per-phase operating model · enforced quality & risk gates, including AI-use authorization and Safe Harbor data-tiering · telemetry · Champion enablement · the 90-day customer-benefit adoption plan. Layered Intermediate → Advanced → Expert.
 
 ---
 
@@ -148,9 +148,9 @@ Required templates · tools by capability · internal knowledge (LEAP, AI-SDLC M
 
 Eight katas, each ~15 min, that chain into one synchronised proposal pack, assembled from the artefacts carried forward by Modules 100–900. *Goal:* generate an RFP, then build the full proposal pack a delivery lead would defend in a bid review.
 
-### 3.2 — [Deep kata series](1000-deep-katas.md) — K 10.D.1–7 (~210 min, DM/PM specialists)
+### 3.2 — [Deep kata series](1000-deep-katas.md) — K 10.D.1–9 (~270 min, DM/PM specialists)
 
-Seven katas, each ~30 min, that chain into the **90-day adoption plan**: maturity baseline → operating model → asset governance → quality & risk gates → telemetry → Champion network → 90-day plan. *Specialist outcome:* the adoption plan a delivery lead uses to move a team up the L1–L3 ladder.
+Nine katas, each ~30 min, that chain into the **project command system and 90-day customer-benefit adoption plan**: project context → stakeholder map → staffing scenario → second brain and status loop → maturity baseline → operating model → Safe Harbor gates → telemetry/status → 90-day benefits plan. *Specialist outcome:* adoption that improves project outcomes a customer or sponsor can grade.
 
 ### 3.3 — [Final Kata](1000-final-kata.md) — K 10.3 (~60 min)
 
@@ -164,9 +164,9 @@ After completing this module you'll hold the artefacts below — the ones the as
 
 - **Artefact name:**
   - **Proposal Pack** — `07-proposal-pack.md` plus `03-staffing.xlsx` and `04-estimate.xlsx`, all assembled into one synchronised directory, built on the carried-forward artefacts of Modules 100–900.
-  - **90-day Adoption Plan** (Deep path) — `06-90day-plan.md` with its `00-baseline.md` → `05-champions.md` chain (maturity baseline · operating model · asset governance · quality & risk gates · telemetry · Champion network), in `artefacts/1000-deep/`. The artefact a delivery lead uses to move a team up the L1–L3 ladder.
+  - **Project Command System + 90-day Benefits Plan** (Deep path) — `08-90day-benefits-plan.md` with its `00-project-context.md` → `07-telemetry-status.md` chain (project context · stakeholder map · staffing scenario · second brain and status loop · maturity baseline · operating model · Safe Harbor gates · telemetry/status), in `artefacts/1000-deep/`. The artefact a delivery lead uses to improve client outcomes through AI adoption.
   - **Final Kata:** Delivery PM agent spec — a runnable Claude Skill at `.claude/skills/delivery-pm-status/SKILL.md` or a Claude Code sub-agent at `.claude/agents/delivery-pm.md`.
-- **Source:** the **Proposal Pack** is assembled by the Wide kata series (K 10.W.1–8, reconciled in K 10.W.8); the **90-day Adoption Plan** by the Deep kata series (K 10.D.1–7, assembled in K 10.D.7); the **Delivery PM agent spec** in the Final Kata (K 10.3).
+- **Source:** the **Proposal Pack** is assembled by the Wide kata series (K 10.W.1–8, reconciled in K 10.W.8); the **Project Command System + 90-day Benefits Plan** by the Deep kata series (K 10.D.1–9, assembled in K 10.D.9); the **Delivery PM agent spec** in the Final Kata (K 10.3).
 - **Consuming stage(s):** [Module 1111 — Assembly Line](../1111-assembly-line/) subagent 10. The agent reads the upstream artefacts and produces the weekly delivery-health + AI-adoption memo; the proposal pack is the contract frame.
 - **Format:** Version-controlled directory with Markdown proposal pack, `.xlsx` staffing and estimate, and the agent/skill spec. One reference case (or one real opportunity / team) across every kata so the chain holds.
 - **Engine guide target:** none ships — delivery/PR rules integrate via the `mr-creator` skill + project-local configuration (a documented gap, not a failure). The Final-Kata spec's `<!-- chain:rules:start guide="project-local" topic="Delivery + PR rules" -->` delimiter keeps the engine-consumable pattern consistent; until a dedicated guide ships, Module 1111 copies the rule sections by hand and records the one-line gap. This line is the authoritative chain mapping; the spec's delimiter attributes mirror it, and on any disagreement this line wins.

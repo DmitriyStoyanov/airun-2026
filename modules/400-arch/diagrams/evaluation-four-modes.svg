@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="880" height="300" fill="#fafafa" rx="8"/>
+
+  <text x="440" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Four evaluation modes — where evaluators fire and what it costs the request path</text>
+
+  <!-- Offline -->
+  <rect x="24" y="52" width="200" height="210" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="124" y="78" text-anchor="middle" font-size="13" font-weight="600" fill="#1e6b2a">Offline</text>
+  <line x1="40" y1="90" x2="208" y2="90" stroke="#bcdcc2" stroke-width="1"/>
+  <text x="124" y="112" text-anchor="middle" font-size="10" fill="#555">Fires: batch</text>
+  <text x="124" y="128" text-anchor="middle" font-size="9.5" fill="#888">nightly / weekly / on model change</text>
+  <text x="124" y="158" text-anchor="middle" font-size="10.5" font-weight="600" fill="#333">Regression detection,</text>
+  <text x="124" y="174" text-anchor="middle" font-size="10.5" font-weight="600" fill="#333">benchmark maintenance</text>
+  <text x="124" y="214" text-anchor="middle" font-size="10" fill="#1e6b2a" font-weight="600">Latency: none (async)</text>
+  <text x="124" y="240" text-anchor="middle" font-size="9" fill="#888">e.g. golden-dataset eval</text>
+  <text x="124" y="252" text-anchor="middle" font-size="9" fill="#888">after a model upgrade</text>
+
+  <!-- Online -->
+  <rect x="232" y="52" width="200" height="210" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="332" y="78" text-anchor="middle" font-size="13" font-weight="600" fill="#1e6b2a">Online</text>
+  <line x1="248" y1="90" x2="416" y2="90" stroke="#bcdcc2" stroke-width="1"/>
+  <text x="332" y="112" text-anchor="middle" font-size="10" fill="#555">Fires: continuous</text>
+  <text x="332" y="128" text-anchor="middle" font-size="9.5" fill="#888">in production</text>
+  <text x="332" y="158" text-anchor="middle" font-size="10.5" font-weight="600" fill="#333">Drift detection,</text>
+  <text x="332" y="174" text-anchor="middle" font-size="10.5" font-weight="600" fill="#333">real-time monitoring</text>
+  <text x="332" y="214" text-anchor="middle" font-size="10" fill="#1e6b2a" font-weight="600">Latency: none (shadow)</text>
+  <text x="332" y="240" text-anchor="middle" font-size="9" fill="#888">e.g. sample 5% of outputs,</text>
+  <text x="332" y="252" text-anchor="middle" font-size="9" fill="#888">evaluate async</text>
+
+  <!-- In-flight -->
+  <rect x="440" y="52" width="200" height="210" fill="#fde8e8" stroke="#c94a4a" rx="4"/>
+  <text x="540" y="78" text-anchor="middle" font-size="13" font-weight="600" fill="#8a1d1d">In-flight</text>
+  <line x1="456" y1="90" x2="624" y2="90" stroke="#f0caca" stroke-width="1"/>
+  <text x="540" y="112" text-anchor="middle" font-size="10" fill="#555">Fires: per request</text>
+  <text x="540" y="128" text-anchor="middle" font-size="9.5" fill="#888">before response delivery</text>
+  <text x="540" y="158" text-anchor="middle" font-size="10.5" font-weight="600" fill="#333">Quality gate —</text>
+  <text x="540" y="174" text-anchor="middle" font-size="10.5" font-weight="600" fill="#333">block bad outputs</text>
+  <text x="540" y="214" text-anchor="middle" font-size="10" fill="#8a1d1d" font-weight="600">Latency: +100ms–2s</text>
+  <text x="540" y="240" text-anchor="middle" font-size="9" fill="#888">e.g. LLM-as-judge checks</text>
+  <text x="540" y="252" text-anchor="middle" font-size="9" fill="#888">before the user sees it</text>
+
+  <!-- Replay -->
+  <rect x="648" y="52" width="208" height="210" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="752" y="78" text-anchor="middle" font-size="13" font-weight="600" fill="#55237d">Replay</text>
+  <line x1="664" y1="90" x2="840" y2="90" stroke="#dccaec" stroke-width="1"/>
+  <text x="752" y="112" text-anchor="middle" font-size="10" fill="#555">Fires: post-incident</text>
+  <text x="752" y="128" text-anchor="middle" font-size="9.5" fill="#888">on-demand from a saved trace</text>
+  <text x="752" y="158" text-anchor="middle" font-size="10.5" font-weight="600" fill="#333">Reproduce a failure;</text>
+  <text x="752" y="174" text-anchor="middle" font-size="10.5" font-weight="600" fill="#333">trajectory-tolerant scoring</text>
+  <text x="752" y="214" text-anchor="middle" font-size="10" fill="#55237d" font-weight="600">Latency: none (async)</text>
+  <text x="752" y="240" text-anchor="middle" font-size="9" fill="#888">e.g. re-run a 3am trace</text>
+  <text x="752" y="252" text-anchor="middle" font-size="9" fill="#888">in CI to validate the fix</text>
+</svg>

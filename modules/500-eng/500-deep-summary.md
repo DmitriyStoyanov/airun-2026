@@ -3,56 +3,70 @@ type: module-summary
 module: 500-eng
 track: deep
 prerequisites: [10, 20, 100, 200, 300, 400]
-time_minutes: 180
-last_reviewed: 2026-06-15
+time_minutes: 265
+page_budget: 1.5-a4
+last_reviewed: 2026-06-18
 ---
 
-## What this Deep track is about
+# Module 500 — Engineering · Deep summary
 
-The L2 engineer can use an AI tool inside an IDE — that produces individual velocity, but not team-level reliability. The L3 engineer treats the AI workflow as a system: layered context that stays fresh, agents-as-code primitives any engineer on the team can load, specs that remain living contracts through the delivery lifecycle, modernization changes that account explicitly for what they add and remove, verification that is genuinely independent, review that applies adversarial lenses rather than rubber-stamping green tests, and PRs that carry enough evidence for downstream roles — QA, Security, Infrastructure, Delivery — to pick up the work without asking the engineer to reconstruct the session. The one durable anchor: *the AI workflow is infrastructure you version, not a habit you keep.* This track is for software engineers, backend developers, frontend developers, full-stack developers, and platform engineers — anyone whose primary work product is shipped code.
+## In a nutshell
 
-## What you'll learn
+The L2 engineer uses an AI tool inside the IDE — real individual velocity, no team-level reliability. This Deep track is for the engineers who write, modify, or ship code as their primary product (software, backend, frontend, full-stack, platform). The durable anchor: **at L3 the AI workflow is a system you version, not a tool you reach for** — layered context that stays fresh, agents-as-code primitives any engineer can load, specs that stay living contracts, verification that is genuinely independent, and PRs that carry enough evidence for any downstream role to act without reconstructing the session. It sits where Consulting → Product → Design → Architecture (modules 100–400) become running code: you implement against the Architecture Context Pack you carried forward. Ten disciplines, on an Intermediate → Advanced → Expert arc.
 
-- Build and maintain a layered hot/warm/cold context bundle versioned alongside the code, with refresh triggers coupled to the engineering events that change repo reality.
-- Author agents-as-code primitives at the right scope — rule file (repo), Skill (engineer), MCP server, accelerator (team), slash-command — without leaking repo-specific facts into portable assets.
-- Write a greenfield spec that survives a fresh-session audit, or a brownfield delta with honest ADDED / MODIFIED / REMOVED accounting (the section automated generators consistently miss).
-- Decompose a spec into independently reviewable tasks, then run a supervised implementation with 15-minute checkpoints and a session log that captures rejected alternatives.
-- Generate independent tests in a context that has not seen the implementation — using one of three isolation tiers — so the test surface does not share the implementation's blind spots.
-- Apply seven structured review lenses to an AI diff and run a pre-mortem and edge-case-hunter adversarial pass before opening a PR.
-- Configure server-side CI required checks that survive a tool change, and identify what belongs in a hook versus what belongs in a gate.
-- Assemble a PR provenance block that links the spec, plan, tasks, session log, independent tests, seven-lens review, adversarial findings, and CI gate config — the full ten-artefact evidence chain.
-- Apply the irreversibility boundary to schema migrations and validate any DDL before it runs against non-test data.
-- Draft a replay packet that makes a failing agent run reproducible long after the session ends.
+## Role Context
 
-## Key concepts & vocabulary
+- **Who it's for.** Software engineers, full-stack developers, backend developers, frontend developers.
+- **What the role does (plain verbs).** Builds the layered context bundle; specifies before implementing (greenfield spec or brownfield delta); implements supervised or async with a session log; generates independent tests from the spec; reviews with seven lenses plus an adversarial pass; enforces at the CI layer; ships PRs with a provenance block; packages workflows as portable Skills.
+- **Where it sits.** Downstream of Architecture and Design, upstream of Quality. You receive the Spec Package, the design handoff, and the Architecture Context Pack; you hand back code, independent tests, seven-lens findings, a CI gate, and a provenance block tracing any sensitive decision.
+- **What you do not own.** Product scope (PROD/BA owns the spec), the architecture record (Architects own the ADRs), QA sign-off, and deployment scheduling.
+- **The L2 → L3 shift.** From "accept the output when tests turn green" to owning the evidence. A change you typed carries implicit provenance; a change the agent generated has none unless you build it — spec, context, session log, review, and a PR that links them all.
 
-| Term | One-line meaning |
+## Why this matters for you
+
+Individual velocity inside an IDE is not the same thing as a workflow your team can rely on, hand off, and audit. Every discipline in this track exists because something specific breaks when it is absent: context drifts from repo reality, specs go stale, tests inherit the implementation's blind spots, reviews rubber-stamp green tests, controls live in hooks that not every workstation runs, and provenance evaporates the moment the session closes. The Deep theory is the playbook to prevent each of those breaks before it reaches production.
+
+![AI as a tool vs. the AI workflow as a system — the same tool used at L2 and L3, compared across context, spec, tests, review, enforcement, and evidence.](diagrams/deep-summary-tool-vs-system.svg)
+
+## Topic recap
+
+The track runs in ten disciplines on an Intermediate → Advanced → Expert arc — here is each in brief.
+
+- **Setup & onboarding (5.1).** The hot / warm / cold layered context bundle. Hot is the always-loaded rule file (kept small — over-specification is the failure mode); warm is the stack, architecture, and pattern reference that does the most work, loaded by relevance; cold is the on-demand ADR and incident archive. Each layer has a distinct staleness risk and refresh trigger, and you bootstrap the bundle from a supervised codebase-exploration pass.
+- **Agents-as-code harnesses (5.2).** Six toolchain layers — rule file, Skill, MCP server, slash-command, hook, CI required check — each version-controlled alongside the code and chosen by the scope at which the control must apply. A Skill travels with the engineer, a rule file with the repo, an accelerator with the team; conflating any two produces an artefact that breaks on transfer. Also covers session observability and the human-owned decision boundary.
+- **Feature development & prototyping (5.3).** Spec-Driven Development: a spec the agent implements against, not a ticket it interprets — the single source of truth review checks against. Three approach families: four-phase greenfield, delta-spec brownfield (detailed in 5.5), and multi-agent orchestration. A living spec is one a reviewer who was not in the session can use to judge the PR.
+- **Code quality & review (5.4).** AI-generated code has specific failure patterns, and the seven lenses make them visible: behaviour preservation, hidden assumptions, spec/ADR drift, test independence, edge cases, security and tool-call surface, over-engineering. Adds a pre-implementation business-requirements review, adversarial pre-mortem and edge-case-hunter passes, and multi-agent debate for genuine architectural forks.
+- **Modernization & reverse engineering (5.5).** Most engineering work is brownfield; AI accelerates reading, refactoring, and migration but silently destroys behaviour the engineer did not know existed. The delta-spec's ADDED / MODIFIED / REMOVED accounting is the structural defense — REMOVED is the section automated generators consistently miss and where teams quietly lose behaviour.
+- **Engineering testing (5.6).** The three test-quality disciplines AI-assisted teams most commonly get wrong: TDD's red-green-refactor as a design instrument rather than a retrospective check, test-data synthesis that exercises the real invariants at the right model tier, and independent test generation from the spec alone in a context that never saw the implementation.
+- **Build, integration & dependencies (5.7).** Hooks give local, deterministic, out-of-band guardrails; CI required checks are the server-side enforcement floor that survives a tool change. The property the team actually requires belongs in a required check, not a workstation hook. MCP servers provide audited integration between the agent and the team's build infrastructure.
+- **Database engineering (5.8).** The cost-blindness trap: agent SQL is correct for the test fixture in front of it, not for the production query plan. Four review lenses — cost, index, cardinality, locking — plus the irreversibility boundary and a validation protocol (run `EXPLAIN ANALYZE` at production scale) before any DDL runs against non-test data.
+- **Application knowledge & log mining (5.9).** Six techniques (documentation generation, dependency mapping, impact analysis, defect localisation, release-risk scoring) share one shape: the agent reads a body of evidence and produces an authoritative-looking inference. Treat every output as a hypothesis built from untrusted inputs, and verify against runtime before acting on it.
+- **Maintenance & support (5.10).** The supervised → async spectrum: as you watch less, review shifts from per-step to per-result and the PR must carry more evidence. Covers session checkpointing, per-task model-tier choice, the PR provenance block, and the five-element replay packet that makes a failing run reproducible in under ten minutes.
+
+![The L3 AI-assisted delivery loop — layered context, spec or delta, supervised or async implementation, independent tests, seven-lens review, and PR-provenance evidence, with a merged change looping back to update the context.](diagrams/ai-delivery-loop.svg)
+
+## Key terms
+
+| Term | Plain meaning |
 |---|---|
-| [Layered context bundle](../000-glossary.md#layered-context) | Hot (always-loaded rule file), warm (`docs/context/stack.md`, architecture, pattern catalog), cold (ADR archive, incident notes) — each owned, versioned, and refreshed by different triggers. |
-| [Context drift](../000-glossary.md#context-drift) | The systematic risk where context stays accurate when written, then drifts from repo reality as the code changes; defended by coupling updates to engineering events, not periodic review. |
-| [Trusted instructions vs untrusted data](../000-glossary.md#trusted-vs-untrusted) | Rule files, Skills, and reviewed specs are policy; issue text, logs, third-party docs, and MCP outputs are data the engineer interprets — the prompt-injection boundary. |
-| [Agents-as-code](../000-glossary.md#agents-as-code) | Treating rule files, Skills, MCP servers, slash-commands, and observability as versioned repo assets reviewed at the standard of service code. |
-| [Skill](../000-glossary.md#skill) | A packaged, portable procedure (e.g. a Claude Skill or Cursor rule pack) — describes the steps; lives in warm context. |
-| [Accelerator](../000-glossary.md#accelerator) | A reusable building block a workflow uses (retrieval helper, schema pack, scaffolder) — distinct from a Skill, which describes the procedure. |
-| [Spec-driven development](../000-glossary.md#spec-driven-development) | Four-phase greenfield flow (spec → plan → tasks → implementation) with the spec as the living contract the review checks against. |
-| [Brownfield delta](../000-glossary.md#brownfield-delta) | A change description with explicit ADDED / MODIFIED / REMOVED accounting; the REMOVED audit is where teams silently lose behaviour. |
-| [Independent test generation](../000-glossary.md#independent-test-generation) | Tests produced in a session that has not seen the implementation, from the spec alone — a structurally different starting point from "same agent writes code and tests." |
-| [Context isolation tiers (A/B/C)](../000-glossary.md#context-isolation) | Tier A different client or model family; Tier B same client, different account or profile; Tier C same client, fresh conversation with memory disabled — required for tests, audits, reviews, and adversarial passes. |
-| [Seven-lens review](../000-glossary.md#seven-lens-review) | Seven structured passes over an AI diff — behaviour preservation, hidden assumptions, spec drift, test independence, edge cases, security, over-engineering. |
-| [Adversarial review](../000-glossary.md#adversarial-review) | Pre-mortem and edge-case-hunter passes that try to refute the implementation rather than confirm it. |
-| [CI required check](../000-glossary.md#ci-required-check) | A server-side gate that blocks merge regardless of tool or workstation — distinct from a workstation hook, which is convenience, not enforcement. |
-| [Session log](../000-glossary.md#session-log) | A per-task record of context loaded, ordered actions, rejected alternatives, verification gates run, and outcome — the basis of provenance. |
-| [PR provenance block](../000-glossary.md#pr-provenance) | The PR-body section linking spec/delta, plan, tasks, session log, independent tests, review, adversarial findings, and CI gate — the evidence package downstream roles consume. |
-| [Replay packet](../000-glossary.md#replay-packet) | The artefact that makes a failing agent run reproducible: task, context snapshot, model and client metadata, ordered action log, output, redactions, triage note. |
-| [Human-owned decision boundary](../000-glossary.md#human-owned-decisions) | The catalog of decisions the engineer owns by name regardless of agent confidence — architecture approvals, security paths, irreversible migrations, gate overrides, the merge button. |
-| [Irreversibility boundary](../000-glossary.md#irreversibility-boundary) | The line database changes cross into human-owned territory — any DDL that runs against non-test data, any migration without a rollback. |
+| [Acceptance criteria (AC)](../000-glossary.md#acceptance-criteria) | The conditions a feature must meet to be accepted as done. |
+| [NFR](../000-glossary.md#nfr) | Non-functional requirement — a budget for latency, throughput, security, or similar. |
+| [ADR](../000-glossary.md#adr-architecture-decision-record) | Architecture Decision Record — the written record of a design choice and its reasoning. |
+| [Spec Package](../000-glossary.md#spec-package) | The contract PROD/BA hands Engineering: acceptance criteria, eval rubric, NFRs. |
+| [PR provenance block](../000-glossary.md#pr-provenance-block) | The PR field linking spec, tests, review, and session log so a change can be audited cold. |
+| CLAUDE.md / AGENTS.md | Hot rule-file formats an AI tool loads automatically at session start. |
+| [MCP server](../000-glossary.md#mcp-server) | A tool server that exposes a live external capability (tracker, database, CI) to the agent. |
+| CI required check | A server-side check that blocks merge — enforcement that survives a tool change. |
+| DDL | Data-definition language — schema-changing SQL (`CREATE`, `ALTER`, `DROP`). |
+| Model tier | The capability/cost level of the model picked for a task (e.g. `/model` switching). |
+| [Subagent](../000-glossary.md#subagent) | A scoped agent dispatched for an isolated sub-task within a session. |
 
-## Core claims
+## Key takeaways
 
-1. The AI workflow is infrastructure you version, not a habit you keep — context bundles, Skills, rule files, and CI checks are repo artefacts reviewed at the standard of service code, and drift in any of them is drift in agent behaviour.
-2. Separate the scopes that travel differently — a Skill travels with the engineer, a rule file travels with the repo, an accelerator travels with the team; conflating any two produces an artefact that breaks on transfer.
-3. The spec is a living contract, not a one-time brief — greenfield specs and brownfield delta-specs both exist so the review has something independent to check against, and the brownfield REMOVED section is where teams silently lose behaviour.
-4. Verification only counts when it is independent — tests, reviews, and adversarial passes run in the implementation's own session inherit its blind spots; the value comes from a separate context, not a different framework.
-5. Enforce server-side, not on the workstation — hooks help locally, the property the team actually requires belongs in a CI required check that survives a tool change.
-6. Evidence is the deliverable, not the code alone — session logs, PR provenance blocks, and replay packets are what let a downstream role, or the engineer on the opposite shift, act on an agent-assisted change without reconstructing the session.
-7. The boundary stays human — merge decisions, security paths, irreversible migrations, and gate overrides are the engineer's to own; agent confidence is not accountability.
+1. The AI workflow is infrastructure you version, not a habit you keep — context bundles, Skills, rule files, and CI checks are repo artefacts reviewed at the standard of service code; drift in any one is drift in agent behaviour.
+2. Separate the scopes that travel differently — a Skill travels with the engineer, a rule file with the repo, an accelerator with the team; conflate any two and the artefact breaks on transfer.
+3. Verification counts only when it is independent — tests, reviews, and adversarial passes run in the implementation's own session inherit its blind spots; the value comes from a separate context, not a different framework.
+4. The brownfield REMOVED section is where behaviour is silently lost — delta-spec accounting is the structural defense, and no modernization ships without a verified REMOVED list the team has authorised.
+5. Enforce server-side — hooks help locally, but the property the team actually requires belongs in a CI required check that survives a workstation or tool change.
+6. Evidence is the deliverable, not the code alone — session logs, provenance blocks, and the five-element replay packet let a downstream role or the opposite-shift engineer act without reconstructing the session; async runs need more evidence, not less.
+7. The boundary stays human — merge and release, security paths, irreversible migrations, the REMOVED call, architectural forks, and gate overrides are the engineer's to own; agent confidence is not accountability.

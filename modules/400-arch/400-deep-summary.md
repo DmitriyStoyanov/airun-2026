@@ -4,68 +4,78 @@ module: 400-arch
 track: deep
 prerequisites: [10, 20, 100, 200, 300]
 time_minutes: 180
-last_reviewed: 2026-06-15
+page_budget: 1.5-a4
+last_reviewed: 2026-06-18
 ---
 
-# Module 400 — Architecture (Deep) — Summary
+# Module 400 — Architecture · Deep summary
 
-## What this Deep track is about
+## In a nutshell
 
-For Solution, Software, Technical, and Enterprise architects, the L3 shift is twofold: decisions stop being PDFs and become agent-readable constraints downstream coding agents read on every invocation, and the architect stops producing one-off reports and starts shipping automation that runs the role's recurring work. This Deep track is the specialist playbook for both — three sections that build from the day-one moves (governance handoffs and agent contracts), through the validation and knowledge-transfer workflows that keep architecture honest, into the dominant block: designing the AI-native architecture layer itself, where the product *contains* AI features and the architect owns the runtime, MCP boundaries, fitness functions, orchestration choice, knowledge layer, evaluation, cost routing, design patterns, and security-as-defense-in-depth. The durable anchor: *deliverables become agent-readable artefacts and shippable automation; the superpower is choosing the simplest pattern that fits, not the most sophisticated*. Audience: architects on AI-native delivery teams and the most senior engineers who fill that seat when no architect is on the project.
+At L2 the architect uses AI as a diagram generator — real materials, no team-level reach. This Deep track is for the architects who own the shape of a system and the decisions that are expensive to reverse. The durable anchor: **at L3 the architect's core skill is mining and structuring the four contexts — Business, Product, Architecture, Engineering — so every downstream AI agent produces accurate output; the deliverables become agent-readable constraints plus working automation, and the craft is choosing the simplest pattern that fits, not the most advanced one.** It sits where the Design handoff and the requirements become a build contract: you structure what Engineering, QA, DevOps, and Security agents run against. The theory runs across three sections — Governance (4.5), Architecture Handoff & Support (4.6), and the AI Architecture focus block (4.7) — on an Intermediate → Advanced → Expert arc.
 
-## What you'll learn
+## Role Context
 
-- Produce governance handoffs as one-paragraph markdown in the repo that downstream Engineer, QA, and DevOps agents read as constraints, not as a 12-page SharePoint PDF nobody opens.
-- Specify an agent contract with the six sections (purpose, inputs, outputs, constraints, observability, dependencies) and write the cost ceiling, scope boundary, and alert lines that reviews most often miss.
-- Run a 30-minute Mini-ATAM and emit a trade-off matrix plus an accept / accept-with-mitigations / reject recommendation before a change lands.
-- Generate Arc42 sections §1, 3, 5, 8, 9 from C4 diagrams, a placed pattern catalog, and ADRs, and identify the sections (4 and 6) that always need human authorship.
-- Design an agent runtime with explicit checkpoints, HITL triggers, idempotency requirements, failure budget, and cost ceiling.
-- Scope a custom MCP server using the six boundary criteria, choose between OAuth 2.1 delegated identity and workload identity per server, and decide between an Agent Skill, an MCP server, and prompt content as the right packaging primitive.
-- Encode NFR budgets as fitness functions (atomic / holistic / triggered / continuous) with a measurement query, threshold, breach consequence, and named owner.
-- Architect a knowledge layer as a platform capability with provenance, refresh strategy, and quality metrics — owning *what to decide*, deferring chunking and retrieval *implementation* to Module 700.
-- Design an evaluation architecture across four modes — offline, online, in-flight, replay — including the seven replay-store fields without which a trace is a log entry, not a reproducible failure.
-- Architect an AI Gateway with model routing as the dominant cost lever and three caching tiers (exact, prompt-prefix, semantic) chosen by their correctness model.
-- Apply the three baseline AI design patterns (Pipe-and-Filter, Circuit Breaker with three trip conditions, Output Validator) and the OWASP LLM01 defense-in-depth controls (data/instruction separation, least-privilege scopes, egress filter, content-safety pipelines, HITL gate) as architectural patterns, not as prompt-wording fixes.
-- Build four architecture-automation agent contracts (impact analysis, governance conformance, handoff-pack generator, documentation-from-models) plus an end-to-end AI-system architecture pack for an LLM personalization feature.
+- **Who it's for.** Solution, Software, Technical, and Enterprise architects on AI-native delivery teams — anyone who owns the shape of a system, its boundaries, and the decisions that are expensive to reverse.
+- **What the role does (plain verbs).** Mines four contexts and structures each as a repo artefact an agent can read; generates options and records decisions as ADRs that survive a fresh AI session; structures the solution (C4, integration contracts, patterns); budgets the non-functionals and encodes them as fitness functions; stress-tests with a fresh-session pre-mortem; and ships automation — impact-analysis, conformance, handoff, and documentation agents — plus an AI-native architecture layer designed with fallbacks.
+- **Where it sits.** Downstream of Design and PROD/BA, upstream of Engineering. You receive the redesigned journey, the agent-ready handoff, and the requirements; you hand back C4 + ADRs + NFR budgets + governance handoffs an AI coding agent can build against, plus the automation agents and the AI-native pack.
+- **What you do not own.** Final ownership of the production code, the sprint backlog, and production sign-off — those sit downstream in Engineering. The carve-out is about where accountability lands, not about staying out of the codebase.
+- **The L2 → L3 shift.** From AI as a diagram generator to AI-native architecture: decisions become agent-readable constraints that stop a coding agent quietly reversing them, the architect ships role-agents instead of one-off reports, and — when AI ships inside the product — designs the architecture layer (component map, request flow, fallback, cost, observability, security) with failure-mode design as first-class.
 
-## Key concepts & vocabulary
+## Why this matters for you
 
-| Term | One-line meaning |
-|------|--------------------------|
-| **[Governance Handoff](../000-glossary.md#governance-handoff)** | A one-paragraph markdown constraint addressed to a specific downstream agent (Engineer, QA, DevOps, BA, Security) and read on every invocation — the AI-native replacement for the 47-page governance PDF. |
-| **Agent contract** | A six-section component spec (purpose, inputs, outputs, constraints, observability, dependencies) that treats an agent as a microservice with variable cost and non-deterministic output. |
-| **Cost ceiling** | The max-spend-per-invocation line in an agent's constraints; without it, a single run can produce an unbounded bill a deterministic service never would. |
-| **Scope boundary** | The "MUST NOT do" line in an agent contract; without it, the agent eventually does something irreversible "through ignorance, not malice." |
-| **ATAM / Mini-ATAM** | A structured trade-off analysis (30-minute, sprint-scale variant) that asks "what does this change trade away?" and emits a trade-off matrix, sensitivity points, and a recommendation. |
-| **Utility tree** | The decomposition of quality goals into measurable scenarios rated by priority and difficulty — high-priority + high-difficulty cells are where analysis time goes first. |
-| **Arc42** | The 12-section structured architecture-documentation template; for a pack with discovery context, C4 L1+L2, a placed pattern catalog, and ADRs, sections §1, 3, 5, 8, 9 are reliably AI-generatable. |
-| **[Agent Runtime](../000-glossary.md#agent-runtime)** | A long-lived, checkpointed process with low determinism, variable cost, thought traces, and human-in-the-loop placement — fundamentally different from a REST API or an event-driven service. |
-| **[HITL gate](../000-glossary.md#hitl-gate)** | A human-in-the-loop trigger wired to *categories of action* (irreversible writes, external sends, financial actions above a threshold, confidential-or-higher data) — not to specific tools. |
-| **[MCP Server](../000-glossary.md#mcp-server) boundary** | A scoping decision driven by six criteria (domain, security, lifecycle, scale, team ownership, data source) — never by org chart. |
-| **Delegated vs [workload identity](../000-glossary.md#workload-identity)** | The OAuth 2.1 + PKCE choice per MCP server — delegated when the action needs user consent and per-user audit, workload when a background agent acts as a service principal. |
-| **[Agent Skill](../000-glossary.md#agent-skill) (vs MCP server vs prompt)** | The three-way packaging choice — capabilities + data go in an MCP server, procedures + instructions go in a Skill, one-off framing goes in prompt content; the architect owns the call. |
-| **[Fitness Function](../000-glossary.md#fitness-function)** | A CI-enforced or runtime-monitored check that an architectural property still holds; an NFR without one is an aspiration, not a constraint. |
-| **Orchestration levels** | The four-rung escalation — single agent + tools (1× cost), single agent + workflow (1–2×), orchestrator + workers (3–5×), multi-agent collaboration (5–20×) — climbed only when the level below demonstrably fails. |
-| **[Knowledge Layer](../000-glossary.md#knowledge-layer)** | A platform-grade capability owning sources, schema, refresh strategy, provenance, and quality metrics for retrieval; centralised once instead of three teams building three RAG systems. |
-| **Evaluation modes** | The four-mode split — offline, online, in-flight, replay — with only in-flight adding latency and only replay reproducing a specific failure. |
-| **[Replay store](../000-glossary.md#replay-store)** | The seven-field trace store (model id, decode params, full input, retrieved-context hash, system-prompt + skill-version hash, tool calls + results, timestamps + trace IDs) that makes a production failure reproducible in CI. |
-| **[AI Gateway](../000-glossary.md#ai-gateway)** | The platform boundary that centralises routing, caching tiers, fallback, per-tenant rate limits, key vaulting, cost attribution, audit logging, and guardrails — the alternative to scattering them across every feature. |
-| **[Model Routing](../000-glossary.md#model-routing)** | A classifier-then-tier pattern (small / medium / large) that's the biggest cost lever in L3 architecture; reasoning models cost 30–100× a small model. |
-| **Caching tiers** | The three correctness-distinct patterns — exact (lossless, hash-keyed), prompt-prefix (lossless, provider-keyed, requires stable-first prompt structure), semantic (lossy, embedding-keyed, needs partitioning + staleness signal). |
-| **[Pipe-and-Filter](../000-glossary.md#pipe-and-filter)** | The canonical LLM request pipeline (Input Guard → Retriever → Assembler → LLM → Output Validator → Output Guard) with per-stage metrics and bypass logic — non-optional for production. |
-| **LLM Circuit Breaker** | A circuit breaker with three trip conditions — HTTP 5xx/timeout, 429 with wait > SLA, and content-validation failure (HTTP 200 garbage). |
-| **[Indirect prompt injection](../000-glossary.md#indirect-prompt-injection)** | The OWASP LLM01 attack where untrusted content the agent reads (a RAG document, a tool output, an email, a screenshot) carries instructions — the EchoLeak pattern, and the highest-impact attack class. |
-| **Defense-in-depth controls (LLM01)** | Five layered architectural controls — data/instruction separation, MCP tool least-privilege, output egress filter, content-safety pipelines, HITL gate on high-impact actions — replacing the single-prompt-suffix anti-pattern. |
+This is where delivery decisions become concrete. The through-line is context: you mine four contexts, structure each as an artefact an agent can read, and hand each to the agents that depend on it. Every section produces a reusable deliverable — context packs, governance handoffs, agent contracts, MCP boundary specs, fitness-function specs, orchestration decisions, trade-off matrices, documentation pipelines — context-as-artefact that scales across the team, plus a Fast PoC skill that turns unstructured requirements into a Spec-Driven Development starter in about 40 minutes. A missing or stale context shows up as a weak agent downstream: a QA agent writing thin tests is usually missing the Business and Product context the architect never structured.
 
-## Core claims
+![AI as a diagram generator (L2) versus AI-native architecture (L3) — the same role compared across deliverable, the day's work, automation, the AI architecture layer, and how constraints are enforced.](diagrams/deep-summary-l2-vs-l3.svg)
 
-1. **Architecture deliverables become agent-readable artefacts and shippable automation at L3.** Context packs, governance handoffs, and agent contracts replace slide decks; impact-analysis, conformance-check, handoff-pack, and documentation-from-models agents replace one-off reports.
-2. **An agent is a component with a contract.** Same discipline as a microservice and harder consequences when ignored — the cost ceiling, the scope boundary, and the alert conditions are the three lines reviews most often miss.
-3. **Multi-agent is a last resort, not a starting point.** The escalation ladder runs single agent + tools (1× cost) → single agent + workflow (1–2×) → orchestrator + workers (3–5×) → multi-agent (5–20×); climb only when the level below demonstrably fails.
-4. **An NFR budget that isn't enforced as a fitness function is an aspiration, not a constraint.** The transformation chain runs prose → measurable budget → executable check; without the third step, the budget is fiction.
-5. **Knowledge-layer quality determines agent quality.** Architecture that treats knowledge as a platform capability with sources, provenance, refresh, and metrics owned in one place wins; three teams building three independent RAG systems is the loss condition.
-6. **A trace store that can't replay a failure is a logging system, not a debugging system.** Without model id, decode params, retrieved-context hash, system-prompt hash, and tool-call records, root-cause analysis stops at "the model hallucinated."
-7. **Model routing is the biggest cost lever in L3 architecture.** Reasoning models cost 30–100× small models; using one for every interaction is the most common cost pathology in production AI, and the AI Gateway is where routing, caching, fallback, rate limits, and cost attribution centralise.
-8. **"The cache" is three architectural decisions, not one box.** Exact, prompt-prefix (lossless, requires stable-first prompt structure), and semantic (lossy, requires partitioning and a staleness signal) demand different reviews and different correctness contracts.
-9. **Security is an architectural pattern, not a prompt suffix.** OWASP LLM01 is defended in depth: data/instruction separation, MCP least-privilege scopes, output egress filter, content-safety pipelines, and a HITL gate on high-impact actions — and the EchoLeak case shows that any one of the upper four would have blocked the exfiltration the system prompt did not.
-10. **Three baseline patterns are non-optional for production AI.** Pipe-and-Filter (so you can instrument, test, and bypass per stage), Circuit Breaker with all three trip conditions (so HTTP-200 garbage doesn't reach users), and Output Validator (so the LLM stage's output is checked before it leaves the pipeline).
+## Topic recap
+
+The track runs across three sections on an Intermediate → Advanced → Expert arc — Governance (4.5), Handoff & Support (4.6), and the AI Architecture focus block (4.7). Here is each block in brief.
+
+- **Governance & Standards (4.5).** Turn architecture decisions into operational constraints that land in a downstream agent's rule file (`CLAUDE.md`), not a SharePoint PDF — a one-paragraph markdown constraint is read on every agent run; a PDF is read by nobody. One handoff per downstream agent (Engineer, QA, DevOps required; BA, Security optional); standards definition and design review stay human-led.
+- **Agent contracts (4.6.1).** An agent is a component with a contract — same discipline as a microservice, harder consequences when ignored. Six sections (Purpose, Inputs, Outputs, Constraints, Observability, Dependencies); the cost ceiling and the scope boundary are the two lines teams forget and regret.
+- **Validation during delivery (4.6.2).** A 30-minute Mini-ATAM answers "what does this change trade away?", not only "does it work?" — a utility tree, a trade-off matrix, and a recommendation before a change lands. Fitness functions are the automated form; a PII/trust-boundary regression is a hard gate, not a trade-off you accept in a review.
+- **Knowledge transfer (4.6.3).** Generate Arc42 documentation continuously from the C4 diagrams, ADRs, NFRs, and placed pattern catalog you already maintain. Five sections generate reliably (§1, §3, §5, §8, §9); §4 and §6 always need human judgment — plan for a review pass, not only generation.
+- **The four contexts and the handoff matrix (4.7.1).** The spine of the role: each context is mined once from distinct sources, structured as repo markdown, and read by named agents — Business and Product feed BA and QA; Product + Architecture + Engineering feed the Engineer; Architecture feeds DevOps; Security reads all four. If it isn't in the repo, it isn't real; an ownerless context goes stale and teaches every downstream agent the wrong patterns.
+- **Agent runtime model (4.7.2).** An agent is a long-lived, checkpointed, low-determinism process, not an API call — so the architect specifies checkpoint placement, the resumability contract, HITL triggers, the failure budget, idempotency, the observability contract, and a cost ceiling.
+- **MCP boundaries as integration contracts (4.7.3).** Scope MCP servers by architectural concern (domain, security, lifecycle, scale, ownership, data source) — never by org chart. Lock identity per server (OAuth 2.1 delegated for consent-bearing actions, workload identity for background services) with one revocable token per agent-MCP pair, and choose the right packaging primitive: capabilities + data → MCP server, procedures → Agent Skill, one-off framing → prompt content.
+- **NFR encoding and fitness functions (4.7.4).** An NFR budget that isn't enforced as a fitness function is an aspiration, not a constraint. Encode each as what-is-checked / when-it-fires / threshold / breach-consequence / owner; types run atomic, holistic, triggered, continuous.
+- **Orchestration patterns (4.7.5).** Multi-agent is a last resort, not a starting point — start at single-agent-plus-tools and escalate only when a named failure mode appears. Cost climbs 1× → 5–20× across the ladder, and the cheapest, most-skipped option is no agent at all.
+- **Knowledge layer architecture (4.7.6).** RAG is an architectural decision, not the data team's problem: own sources, schema, refresh, provenance, quality metrics, and locus. Default to a platform capability so three teams don't build three RAG systems; go per-team only when one consumer and sharp freshness differences make it the simplest fit.
+- **Evaluation architecture (4.7.7).** Decide where evaluators live, when they fire, and what a low score triggers — across four modes (offline, online, in-flight, replay). Replay is the separate mode that reproduces a *specific* failure; without the seven replay-store fields a trace is a log entry, not a replayable artefact.
+- **Cost-aware orchestration (4.7.8).** The biggest cost lever is model routing — a reasoning model runs 30–100× a small model per task, so route simple traffic to the cheap tier. Centralise routing, the three caching tiers (exact, prompt-prefix lossless, semantic lossy), budgets, fallback, and audit logging behind one AI Gateway rather than scattering them per feature.
+- **Design patterns in AI-native systems (4.7.9).** Classic patterns mutate: the Circuit Breaker gains a content-validation trip condition (LLMs return HTTP 200 for garbage), Pipe-and-Filter becomes the standard request pipeline, Event Sourcing is the decision audit trail. Three are non-optional for any user-facing or side-effecting feature: Pipe-and-Filter, Circuit Breaker (all three trips), and an output validator.
+- **Security & safety architecture (4.7.10).** Prompt injection is OWASP LLM01; the defense is structural — five layered controls (data/instruction separation, least-privilege MCP scopes, output egress filter, content-safety pipelines, HITL gate on high-impact actions), not a system-prompt wording fix. Indirect injection has the highest impact because the agent lends the attacker its permissions (the EchoLeak pattern).
+- **The AI SDLC pipeline as architecture (4.7.11).** The pipeline has a portable shape (discovery → spec → design → architecture → implementation → quality → deploy → operate → feedback) over the four shared contexts; tool choice is implementation. Architecture and production sign-off are almost always human-gated; design around the stage shape, not one vendor's features, or pay a migration tax.
+- **Production-readiness & reusable AI-Factory components (4.7.12).** A shipped AI feature must be debuggable at 3am, stable under 10× load, and affordable at peak — a six-line sign-off gate (telemetry, replay, cost, fallback, security, governance) where a "no" on any line is a blocker. Build each capability once as a platform component (role agents, MCP servers, knowledge layers, evaluators, gateway) instead of per project.
+- **Fast PoC (4.7.13).** The L3 velocity test: turn a raw RFP or transcript into a Spec-Driven Development starter — four contexts, draft ADRs, governance handoffs, agent-ready bundle — in about 40 minutes. It produces a *starter*, not a finished architecture; the architect reviews and commits the drafted contexts and ADRs before the bundle runs.
+
+![The four-context handoff matrix — the spine of the role: each context is mined once and read by named downstream agents, with Security reading all four.](diagrams/deep-summary-context-handoff.svg)
+
+## Key terms
+
+| Term | Plain meaning |
+|---|---|
+| [Governance handoff](../000-glossary.md#governance-handoff) | A one-paragraph constraint written into a downstream agent's rule file so it is read on every run. |
+| Rule file | A repo markdown file (`CLAUDE.md`, `.cursorrules`) an agentic tool loads automatically every run. |
+| Agent contract | The spec for an agent — purpose, I/O, constraints, observability, dependencies — the architect authors. |
+| [Mini-ATAM](../000-glossary.md#adr-architecture-decision-record) | A 30-minute trade-off analysis producing a matrix and an accept/reject recommendation before a change lands. |
+| Arc42 | The 12-section structured architecture-documentation template; five sections generate from the pack. |
+| [Fitness function](../000-glossary.md#fitness-function) | An automated check that fails when an architectural property (latency, cost, quality) stops holding. |
+| [MCP server](../000-glossary.md#mcp-server) | A service that exposes tools, resources, and prompts to an agent over the Model Context Protocol. |
+| OAuth 2.1 / workload identity | The two identity modes for an MCP server: delegated user consent vs the agent as a service principal. |
+| [Agent Skill](../000-glossary.md#agent-skill) | A `SKILL.md` folder packaging a reusable procedure, loaded by name then body on demand. |
+| [Model routing](../000-glossary.md#model-routing) | Classifying a request to send it to the cheapest model tier that can handle it. |
+| [AI Gateway](../000-glossary.md#ai-gateway) | The one proxy that centralises routing, caching, budgets, fallback, and audit logging. |
+| [Replay store](../000-glossary.md#replay-store) | The trace store holding the seven fields needed to reproduce a production failure in CI. |
+
+## Key takeaways
+
+1. Context is the deliverable — mine the four contexts (Business, Product, Architecture, Engineering) once, structure each as repo markdown a named agent reads, and assign an owner; if it isn't in the repo it isn't real, and a stale or ownerless context is worse than none.
+2. The L3 deliverables are agent-readable artefacts and automation, not slide decks — governance lands in a rule file read every run; a PDF in SharePoint has zero operational effect.
+3. Choose the simplest pattern that fits — multi-agent is a last resort, a per-team knowledge layer beats a platform when one team consumes it, and the cheapest agent is often no agent at all.
+4. An agent is a component with a contract — the cost ceiling and the scope boundary are the two lines teams forget and the ones that turn into incident reports.
+5. Unenforced budgets are aspirations — an NFR is a constraint only when it is a fitness function with a threshold, a breach consequence, and an owner.
+6. Cost is an architectural property — model routing is the biggest lever (30–100× per task), and routing, caching tiers, budgets, and audit logging belong behind one AI Gateway, not scattered per feature.
+7. Security is defense-in-depth, not a prompt suffix — layer data/instruction separation, least-privilege scopes, egress filters, content-safety pipelines, and HITL gates; indirect injection lends the attacker the agent's permissions.
+8. The boundary stays human — irreversible architectural decisions, trust-boundary placement, trade-off arbitration, HITL placement, and final acceptance of a pack or a Fast PoC are the architect's to commit; the tool drafts, the human signs.

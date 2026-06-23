@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 372" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="800" height="372" fill="#fafafa" rx="8"/>
+  <text x="400" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Anatomy of the project context brief — the one page every later kata points back to</text>
+
+  <!-- document panel -->
+  <rect x="40" y="58" width="410" height="262" fill="#f0f0f0" stroke="#ccc" rx="4"/>
+  <rect x="40" y="58" width="410" height="26" fill="#1a1a2e"/>
+  <text x="56" y="76" font-size="11" font-weight="600" fill="#fff">00-project-context.md</text>
+
+  <text x="56" y="108" font-size="10" fill="#333">▸ Client objective — what the client needs delivered</text>
+  <text x="56" y="136" font-size="10" fill="#333">▸ Business / result outcomes — the measurable win</text>
+  <text x="56" y="164" font-size="10" fill="#7a4a1e">▸ Scope boundaries — in scope · out of scope</text>
+  <text x="56" y="192" font-size="10" fill="#333">▸ Top constraints — commercial · regulatory · staffing · time</text>
+  <text x="56" y="220" font-size="10" fill="#333">▸ Delivery milestones + quality / risk gates</text>
+  <text x="56" y="248" font-size="10" font-weight="600" fill="#1e6b2a">▸ Bootcamp win evidence — artefact or metric</text>
+  <text x="56" y="276" font-size="10" font-weight="600" fill="#55237d">▸ First AI-adoption hypothesis — one pain point</text>
+
+  <!-- callout A: scope -->
+  <circle cx="450" cy="164" r="2.5" fill="#999"/>
+  <polyline points="450,164 480,150 500,150" fill="none" stroke="#999" stroke-width="1"/>
+  <rect x="500" y="132" width="284" height="34" fill="#fff" stroke="#c9956a" rx="4"/>
+  <text x="512" y="153" font-size="9.5" fill="#7a4a1e">Out-of-scope is what stops unpriced creep</text>
+
+  <!-- callout B: bootcamp evidence -->
+  <circle cx="450" cy="248" r="2.5" fill="#999"/>
+  <polyline points="450,248 480,224 500,224" fill="none" stroke="#999" stroke-width="1"/>
+  <rect x="500" y="206" width="284" height="34" fill="#fff" stroke="#4a9e58" rx="4"/>
+  <text x="512" y="227" font-size="9.5" fill="#1e6b2a">Proves AI-native delivery to the course bar</text>
+
+  <!-- callout C: AI-adoption hypothesis -->
+  <circle cx="450" cy="276" r="2.5" fill="#999"/>
+  <polyline points="450,276 480,290 500,290" fill="none" stroke="#999" stroke-width="1"/>
+  <rect x="500" y="272" width="284" height="36" fill="#fff" stroke="#8b5db8" rx="4"/>
+  <text x="512" y="294" font-size="9.5" fill="#55237d">Ties adoption to one real pain — not generic</text>
+
+  <!-- footer -->
+  <text x="400" y="350" text-anchor="middle" font-size="10" fill="#888">Without this brief, every later adoption target becomes generic.</text>
+</svg>

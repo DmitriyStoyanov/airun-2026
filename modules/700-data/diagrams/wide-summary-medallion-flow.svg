@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 190" font-family="system-ui,sans-serif" font-size="12">
+  <defs>
+    <marker id="wide-summary-medallion--arrow" viewBox="0 0 8 6" refX="8" refY="3"
+            markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+  <rect width="940" height="190" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="470" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The medallion pipeline — three layers, three places to diagnose a wrong number</text>
+
+  <!-- SOURCE -->
+  <rect x="16" y="54" width="110" height="56" rx="4" fill="#ececec" stroke="#aaa" stroke-width="1.5"/>
+  <text x="71" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="#555">SOURCE</text>
+  <text x="71" y="97" text-anchor="middle" font-size="9" fill="#777">orders, tickets, clicks</text>
+
+  <!-- BRONZE -->
+  <rect x="166" y="54" width="150" height="56" rx="4" fill="#f3e2cf" stroke="#c9956a" stroke-width="1.5"/>
+  <text x="241" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">BRONZE</text>
+  <text x="241" y="94" text-anchor="middle" font-size="9" fill="#555">raw as-received —</text>
+  <text x="241" y="105" text-anchor="middle" font-size="9" fill="#555">an audit log</text>
+
+  <!-- SILVER -->
+  <rect x="356" y="54" width="150" height="56" rx="4" fill="#e6e8eb" stroke="#9aa3ad" stroke-width="1.5"/>
+  <text x="431" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#4a5560">SILVER</text>
+  <text x="431" y="94" text-anchor="middle" font-size="9" fill="#555">cleaned, standardised —</text>
+  <text x="431" y="105" text-anchor="middle" font-size="9" fill="#555">point-in-time-trustworthy</text>
+
+  <!-- GOLD -->
+  <rect x="546" y="54" width="150" height="56" rx="4" fill="#f5e9c4" stroke="#c9a93a" stroke-width="1.5"/>
+  <text x="621" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#8a6d10">GOLD</text>
+  <text x="621" y="94" text-anchor="middle" font-size="9" fill="#555">business metrics —</text>
+  <text x="621" y="105" text-anchor="middle" font-size="9" fill="#555">the tables consumers read</text>
+
+  <!-- CONSUMERS -->
+  <rect x="736" y="54" width="188" height="56" rx="4" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.5"/>
+  <text x="830" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#1e6b2a">CONSUMERS</text>
+  <text x="830" y="94" text-anchor="middle" font-size="9" fill="#555">dashboard, metric, API —</text>
+  <text x="830" y="105" text-anchor="middle" font-size="9" fill="#555">an answer to act on</text>
+
+  <!-- Arrows -->
+  <line x1="126" y1="82" x2="166" y2="82" stroke="#999" stroke-width="1.5" marker-end="url(#wide-summary-medallion--arrow)"/>
+  <line x1="316" y1="82" x2="356" y2="82" stroke="#999" stroke-width="1.5" marker-end="url(#wide-summary-medallion--arrow)"/>
+  <line x1="506" y1="82" x2="546" y2="82" stroke="#999" stroke-width="1.5" marker-end="url(#wide-summary-medallion--arrow)"/>
+  <line x1="696" y1="82" x2="736" y2="82" stroke="#999" stroke-width="1.5" marker-end="url(#wide-summary-medallion--arrow)"/>
+
+  <!-- Audit-boundary note -->
+  <text x="470" y="142" text-anchor="middle" font-size="10" fill="#7a4a1e">Each boundary is an audit point: a wrong gold number is diagnosed by checking silver, then bronze.</text>
+
+  <!-- Footer -->
+  <text x="470" y="170" text-anchor="middle" font-size="11" fill="#888">AI drafts the SQL for every layer — a human still owns what the numbers mean.</text>
+</svg>

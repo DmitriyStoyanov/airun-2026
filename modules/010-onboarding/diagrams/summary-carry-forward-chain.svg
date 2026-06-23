@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 196" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="196" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="360" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">One delivery system, one artefact at a time</text>
+
+  <!-- Stage 1: Foundation -->
+  <rect x="20" y="48" width="170" height="100" rx="6" fill="#e8e4f0" stroke="#8a72b8"/>
+  <text x="105" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#4a3a7a">Foundation</text>
+  <text x="105" y="90" text-anchor="middle" font-size="10" fill="#333">010 Onboarding</text>
+  <text x="105" y="108" text-anchor="middle" font-size="10" fill="#333">020 Fundamentals</text>
+  <text x="105" y="126" text-anchor="middle" font-size="10" fill="#333">030 AI Factories</text>
+  <text x="105" y="143" text-anchor="middle" font-size="9" fill="#666" font-style="italic">goal · tools · running case</text>
+
+  <!-- Arrow 1 -->
+  <line x1="194" y1="98" x2="244" y2="98" stroke="#999" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Stage 2: Role modules -->
+  <rect x="248" y="48" width="224" height="100" rx="6" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="360" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#1d5f8a">10 Role Modules (100–1000)</text>
+  <text x="360" y="90" text-anchor="middle" font-size="10" fill="#333">Wide for every role, Deep for one</text>
+  <text x="360" y="110" text-anchor="middle" font-size="10" fill="#333">each ends in a role-agent spec</text>
+  <text x="360" y="131" text-anchor="middle" font-size="9" fill="#666" font-style="italic">each artefact feeds the next module</text>
+
+  <!-- Arrow 2 -->
+  <line x1="476" y1="98" x2="526" y2="98" stroke="#999" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Stage 3: Assembly -->
+  <rect x="530" y="48" width="170" height="100" rx="6" fill="#d4edd8" stroke="#4a9e58"/>
+  <text x="615" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#1e6b2a">Assembly Line</text>
+  <text x="615" y="90" text-anchor="middle" font-size="10" fill="#333">1111</text>
+  <text x="615" y="112" text-anchor="middle" font-size="10" fill="#333">wire the 10 specs into</text>
+  <text x="615" y="128" text-anchor="middle" font-size="10" fill="#333">one AI Factory and run it</text>
+
+  <!-- Footer note -->
+  <text x="360" y="178" text-anchor="middle" font-size="10" fill="#555">The running case you pick in 010 is the shared scenario across every box</text>
+
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#999"/>
+    </marker>
+  </defs>
+</svg>

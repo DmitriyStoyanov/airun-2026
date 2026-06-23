@@ -79,7 +79,7 @@ When a kata says *"use a real, recurring task,"* pick from this menu — tasks Q
 - Expand a seed list into a risk-driven test suite for the pickup flow with ≥5 explicit negatives (PSD2 SCA failure, identity-merge collision, SAP timeout, phantom-stock cancellation).
 - Author and calibrate the eval **rubric** for the customer-service assistant (answers order, inventory, store-availability, returns/refund, and loyalty questions across 22 countries), with a known-bad anchor.
 - Build the 30-prompt **golden set** for the assistant — happy / edge / adversarial / multilingual / sensitive — sourced from requirements and past incidents.
-- Red-team the assistant against the OWASP LLM Top 10 using Security-provided seed payloads, and log each attack with verbatim prompt, classification, and required mitigation.
+- Red-team the assistant against the OWASP LLM Top 10 (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#owasp-llm-top-10`) using Security-provided seed payloads, and log each attack with verbatim prompt, classification, and required mitigation.
 - Write the **drift-monitor plan**: daily eval on a golden-set slice, numeric alert and recall thresholds per locale, named owner, and escalation path.
 
 **Case B — Kepler (QA):**

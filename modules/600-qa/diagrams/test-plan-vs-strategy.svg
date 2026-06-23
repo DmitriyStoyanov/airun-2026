@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 336" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="880" height="336" fill="#fafafa" rx="8"/>
+
+  <text x="440" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Test Plan vs Test Strategy — two artefacts, two scopes</text>
+
+  <rect x="44" y="56" width="370" height="232" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <rect x="44" y="56" width="370" height="32" fill="#1d5f8a" rx="4"/>
+  <text x="229" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">Test Plan</text>
+  <text x="66" y="112" font-size="10.5" fill="#444">Per-release or per-feature.</text>
+  <text x="66" y="137" font-size="10.5" fill="#444">Holds objectives, approach, resources, schedule,</text>
+  <text x="66" y="153" font-size="10.5" fill="#444">environment, risk management, entry/exit criteria.</text>
+  <text x="66" y="178" font-size="10.5" fill="#444">Changes every release.</text>
+  <text x="66" y="203" font-size="10.5" font-weight="600" fill="#1d5f8a">AI-feature additions</text>
+  <text x="66" y="224" font-size="10.5" fill="#444">eval scope, drift-monitor plan, red-team posture.</text>
+  <text x="66" y="249" font-size="10.5" fill="#444">Human edits scope and signs off.</text>
+
+  <line x1="440" y1="62" x2="440" y2="284" stroke="#ccc" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <rect x="466" y="56" width="370" height="232" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <rect x="466" y="56" width="370" height="32" fill="#7a4a1e" rx="4"/>
+  <text x="651" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">Test Strategy</text>
+  <text x="488" y="112" font-size="10.5" fill="#444">Per-product or per-team.</text>
+  <text x="488" y="137" font-size="10.5" fill="#444">Holds the overall quality approach, standards,</text>
+  <text x="488" y="153" font-size="10.5" fill="#444">and reusable templates.</text>
+  <text x="488" y="178" font-size="10.5" fill="#444">Changes every quarter.</text>
+  <text x="488" y="203" font-size="10.5" font-weight="600" fill="#7a4a1e">AI-assisted update</text>
+  <text x="488" y="224" font-size="10.5" fill="#444">drafts the strategy delta when standards shift.</text>
+  <text x="488" y="249" font-size="10.5" fill="#444">Human approves the standards change.</text>
+
+  <text x="440" y="316" text-anchor="middle" font-size="10" fill="#888">Keep release scope in the plan; keep durable standards in the strategy.</text>
+</svg>

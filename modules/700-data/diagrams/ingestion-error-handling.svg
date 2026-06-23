@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 360" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="780" height="360" fill="#fafafa" rx="8"/>
+  <text x="390" y="22" text-anchor="middle" font-weight="700" fill="#333" font-size="14">Ingestion Error Handling — Validate at Ingress, Fail Loudly</text>
+
+  <!-- Source -->
+  <rect x="24" y="150" width="124" height="56" fill="#f5e6d3" stroke="#c9956a" stroke-width="1.5" rx="5"/>
+  <text x="86" y="174" text-anchor="middle" font-weight="600" fill="#7a4a1e" font-size="12">Source</text>
+  <text x="86" y="190" text-anchor="middle" fill="#7a4a1e" font-size="10">batch · API · file</text>
+
+  <!-- Ingress validation -->
+  <rect x="196" y="128" width="190" height="100" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5" rx="5"/>
+  <text x="291" y="150" text-anchor="middle" font-weight="600" fill="#1d5f8a" font-size="12">Ingress validation</text>
+  <text x="291" y="168" text-anchor="middle" fill="#555" font-size="10">validate before persisting:</text>
+  <text x="216" y="186" fill="#1d5f8a" font-size="10">▸ schema check</text>
+  <text x="216" y="203" fill="#1d5f8a" font-size="10">▸ volume check (≥ 1 row)</text>
+  <text x="216" y="220" fill="#1d5f8a" font-size="10">▸ freshness check</text>
+
+  <line x1="148" y1="178" x2="194" y2="178" stroke="#888" stroke-width="1.5" marker-end="url(#ing-eh--arr)"/>
+
+  <!-- Success path: Bronze + Checkpoint -->
+  <rect x="470" y="44" width="130" height="46" fill="#e8e8e8" stroke="#888" stroke-width="1.5" rx="5"/>
+  <text x="535" y="64" text-anchor="middle" font-weight="600" fill="#333" font-size="12">Bronze</text>
+  <text x="535" y="80" text-anchor="middle" fill="#888" font-size="10">raw landing — persisted</text>
+
+  <rect x="636" y="44" width="130" height="46" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.5" rx="5"/>
+  <text x="701" y="64" text-anchor="middle" font-weight="600" fill="#1e6b2a" font-size="12">Checkpoint</text>
+  <text x="701" y="80" text-anchor="middle" fill="#1e6b2a" font-size="10">last offset + hash</text>
+
+  <line x1="386" y1="150" x2="468" y2="78" stroke="#888" stroke-width="1.5" marker-end="url(#ing-eh--arr)"/>
+  <text x="420" y="118" text-anchor="middle" fill="#1e6b2a" font-size="9">valid ✓</text>
+  <line x1="600" y1="67" x2="634" y2="67" stroke="#888" stroke-width="1.5" marker-end="url(#ing-eh--arr)"/>
+  <text x="701" y="106" text-anchor="middle" fill="#555" font-size="9">↻ replay: restart resumes</text>
+  <text x="701" y="118" text-anchor="middle" fill="#555" font-size="9">from the last offset</text>
+
+  <!-- Permanent error: Dead-letter -->
+  <rect x="470" y="150" width="214" height="56" fill="#fde8e8" stroke="#c94a4a" stroke-width="1.5" rx="5"/>
+  <text x="577" y="170" text-anchor="middle" font-weight="600" fill="#8a1d1d" font-size="11">Dead-letter queue</text>
+  <text x="577" y="186" text-anchor="middle" fill="#8a1d1d" font-size="10">permanent: schema mismatch ·</text>
+  <text x="577" y="200" text-anchor="middle" fill="#8a1d1d" font-size="10">malformed → quarantine + reason</text>
+
+  <line x1="386" y1="186" x2="468" y2="178" stroke="#c94a4a" stroke-width="1.5" marker-end="url(#ing-eh--arr-red)"/>
+  <text x="427" y="164" text-anchor="middle" fill="#8a1d1d" font-size="9">permanent ✗</text>
+
+  <!-- Transient error: Retry -->
+  <rect x="196" y="276" width="210" height="60" fill="#fdf3ea" stroke="#c9956a" stroke-width="1.5" rx="5"/>
+  <text x="301" y="296" text-anchor="middle" font-weight="600" fill="#7a4a1e" font-size="11">Retry — transient errors</text>
+  <text x="301" y="312" text-anchor="middle" fill="#7a4a1e" font-size="10">network timeout · rate limit</text>
+  <text x="301" y="326" text-anchor="middle" fill="#7a4a1e" font-size="10">wait 2ⁿ s · ≤ 3, then raise</text>
+
+  <line x1="291" y1="228" x2="291" y2="274" stroke="#c9956a" stroke-width="1.5" marker-end="url(#ing-eh--arr-amber)"/>
+  <text x="322" y="255" text-anchor="middle" fill="#7a4a1e" font-size="9">transient</text>
+
+  <!-- Re-attempt loop back to source -->
+  <line x1="196" y1="300" x2="92" y2="208" stroke="#c9956a" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#ing-eh--arr-amber)"/>
+  <text x="120" y="250" text-anchor="middle" fill="#7a4a1e" font-size="9">re-attempt</text>
+
+  <!-- Footer -->
+  <text x="390" y="352" text-anchor="middle" fill="#888" font-size="10">Validate before you persist — a zero-row load is a broken source, not valid data.</text>
+
+  <defs>
+    <marker id="ing-eh--arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#888"/></marker>
+    <marker id="ing-eh--arr-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#c94a4a"/></marker>
+    <marker id="ing-eh--arr-amber" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#c9956a"/></marker>
+  </defs>
+</svg>

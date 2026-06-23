@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 270" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="900" height="270" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="fast-poc-timeline--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+
+  <text x="450" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Fast PoC — unstructured requirement to SDD starter in 40 minutes</text>
+
+  <line x1="58" y1="74" x2="842" y2="74" stroke="#999" stroke-width="2" marker-end="url(#fast-poc-timeline--arrow)"/>
+  <text x="58" y="56" text-anchor="middle" font-size="10" fill="#666">0</text>
+  <text x="842" y="56" text-anchor="middle" font-size="10" fill="#666">40 min</text>
+
+  <!-- Phase cards -->
+  <rect x="36" y="96" width="126" height="104" fill="#d8eaf6" stroke="#5b9ec9" rx="6"/>
+  <text x="99" y="120" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">0-8</text>
+  <text x="99" y="142" text-anchor="middle" font-size="10" fill="#333">Mine requirement</text>
+  <text x="99" y="158" text-anchor="middle" font-size="9.5" fill="#555">driver, scope,</text>
+  <text x="99" y="172" text-anchor="middle" font-size="9.5" fill="#555">constraints, questions</text>
+  <text x="99" y="190" text-anchor="middle" font-size="9.5" fill="#1d5f8a">Context sketch</text>
+
+  <rect x="178" y="96" width="126" height="104" fill="#f5e6d3" stroke="#c9956a" rx="6"/>
+  <text x="241" y="120" text-anchor="middle" font-size="12" font-weight="600" fill="#7a4a1e">8-15</text>
+  <text x="241" y="142" text-anchor="middle" font-size="10" fill="#333">Choose shape</text>
+  <text x="241" y="158" text-anchor="middle" font-size="9.5" fill="#555">service, automation,</text>
+  <text x="241" y="172" text-anchor="middle" font-size="9.5" fill="#555">workflow, or agent</text>
+  <text x="241" y="190" text-anchor="middle" font-size="9.5" fill="#7a4a1e">Decision note</text>
+
+  <rect x="320" y="96" width="126" height="104" fill="#d8eaf6" stroke="#5b9ec9" rx="6"/>
+  <text x="383" y="120" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">15-25</text>
+  <text x="383" y="142" text-anchor="middle" font-size="10" fill="#333">Draft ADR</text>
+  <text x="383" y="158" text-anchor="middle" font-size="9.5" fill="#555">alternatives,</text>
+  <text x="383" y="172" text-anchor="middle" font-size="9.5" fill="#555">consequence, budget</text>
+  <text x="383" y="190" text-anchor="middle" font-size="9.5" fill="#1d5f8a">ADR seed</text>
+
+  <rect x="462" y="96" width="126" height="104" fill="#d8eaf6" stroke="#5b9ec9" rx="6"/>
+  <text x="525" y="120" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">25-32</text>
+  <text x="525" y="142" text-anchor="middle" font-size="10" fill="#333">Write handoffs</text>
+  <text x="525" y="158" text-anchor="middle" font-size="9.5" fill="#555">Engineer, QA,</text>
+  <text x="525" y="172" text-anchor="middle" font-size="9.5" fill="#555">DevOps, Security</text>
+  <text x="525" y="190" text-anchor="middle" font-size="9.5" fill="#1d5f8a">Constraints</text>
+
+  <rect x="604" y="96" width="126" height="104" fill="#ede0f5" stroke="#8b5db8" rx="6"/>
+  <text x="667" y="120" text-anchor="middle" font-size="12" font-weight="600" fill="#55237d">32-38</text>
+  <text x="667" y="142" text-anchor="middle" font-size="10" fill="#333">Create starter</text>
+  <text x="667" y="158" text-anchor="middle" font-size="9.5" fill="#555">context files, bundle,</text>
+  <text x="667" y="172" text-anchor="middle" font-size="9.5" fill="#555">repo placement</text>
+  <text x="667" y="190" text-anchor="middle" font-size="9.5" fill="#55237d">SDD starter</text>
+
+  <rect x="746" y="96" width="118" height="104" fill="#d4edd8" stroke="#4a9e58" rx="6"/>
+  <text x="805" y="120" text-anchor="middle" font-size="12" font-weight="600" fill="#1e6b2a">38-40</text>
+  <text x="805" y="142" text-anchor="middle" font-size="10" fill="#333">Agent-readable</text>
+  <text x="805" y="158" text-anchor="middle" font-size="10" fill="#333">test</text>
+  <text x="805" y="176" text-anchor="middle" font-size="9.5" fill="#555">who can consume it?</text>
+  <text x="805" y="194" text-anchor="middle" font-size="9.5" fill="#1e6b2a">go / fix / stop</text>
+
+  <rect x="150" y="222" width="600" height="30" fill="#fde8e8" stroke="#c94a4a" rx="5"/>
+  <text x="450" y="242" text-anchor="middle" font-size="11" fill="#8a1d1d">The output is discovery evidence. It becomes architecture only after human review and promotion into the normal pack.</text>
+</svg>

@@ -13,7 +13,7 @@ Three EPAM repositories anchor everything referenced in this module. Bookmark al
 
 ### Internal Knowledge
 
-- **[AI Design Skill Matrix](https://git.epam.com/epmc-uxd/ai_design_skills/-/tree/publish/_ready_to_levelup?ref_type=heads)** — the full 9-skill / 45-sub-skill matrix with Novice → Intermediate → Advanced → Expert cards. Every sub-skill linked in [1.2 Deep Theory](300-deep-theory.md) has its full card here. Go here when you want to push past the L3 floor this module gives you.
+- **[AI Design Skill Matrix](https://git.epam.com/epmc-uxd/ai_design_skills/-/tree/publish/_ready_to_levelup?ref_type=heads)** — the full 9-skill / 45-sub-skill matrix with Novice → Intermediate → Advanced → Expert cards. Every sub-skill named in Deep Theory (**300-DESIGN:Deep:Theory**, curriculum repo: `./modules/300-design/300-deep-theory.md`) has its full card here. Go here when you want to push past the L3 floor this module gives you.
 - **[Design Playbooks](https://git.epam.com/epmc-uxd/ai_design_skills/-/tree/publish/_documents/04_Playbooks?ref_type=heads)** — operational guides for project delivery (first week on an AI project, AI toolset by designer profile, classic / regulated project playbook, AI project discovery questions, requirements-to-artifacts mapping). Read the one that matches your next engagement's shape.
 
 ### External References (Optional)
@@ -26,16 +26,17 @@ Tools the katas exercise. EPAM teams confirm allow-list status against the inter
 | Vision heuristic review | Claude (vision) · ChatGPT (vision) | K 3.W.2 |
 | Workshop / HMW / synthesis | CodeMie Claude · [DIAL](https://chat.lab.epam.com/) · Claude · ChatGPT · Google Sheets / Excel | K 3.W.3–4 |
 | Lo-fi prototype (vibe-coding) | [v0](https://v0.dev) · [Lovable](https://lovable.dev) · Claude Artifacts · pen + paper | K 3.W.6 |
-| Trust artifacts / error states | Figma (free) · Excalidraw · v0 | K 3.D.2 / K 3.D.4 |
+| Trust surface / AI risk register | Figma (free) · Excalidraw · spreadsheet | K 3.D.8 |
 | UI concept generation | [Figma Make](https://www.figma.com/make/) · Lovable · v0 · Builder.io | Deep craft |
 | Visual asset generation | Figma AI · Adobe Firefly · Midjourney · DALL·E | Deep craft |
-| Agent-driven design (Day 2) | Claude Code · CodeMie Claude · Cursor (via Figma MCP + Code Connect) | Deep / 4-3 |
+| Agent-driven design (Day 2) | Claude Code · CodeMie Claude · Cursor (via Figma MCP + Code Connect) | K 3.D.7 |
+| AI UX evaluation / feedback loop | DIAL · CodeMie Claude · spreadsheet · eval / observability tooling if already approved | K 3.D.9 |
 
 ### Methodology & primary sources
 
 Read these directly — they are the canonical sources behind the patterns this module teaches:
 
-- [NN/G — Promptframes](https://www.nngroup.com/articles/promptframes/) — NN/G's term for a *wireframe with per-element prompts attached*: the Day 1 / Day 2 technique for directing generation per UI block. Name-collision warning — this is **not** the same as this module's **Promptframe** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#promptframe`), which is a structured prompt (Role / Context / Style / Scope / Constraints). NN/G's is a wireframe annotation; the course's is a reusable prompt artifact. Reach for NN/G's technique when directing per-block UI generation; reach for the course Promptframe for any prompt you commit to the team library.
+- [NN/G — Promptframes](https://www.nngroup.com/articles/promptframes/) — the canonical source for this module's **Promptframe** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#promptframe`): a wireframe with per-element prompts attached. Use it when directing UI generation by block; use a structured prompt when committing reusable text prompt rules to the project library.
 - [NN/G — Synthetic Users](https://www.nngroup.com/articles/synthetic-users/) — the canonical framing for synthetic-persona use and its limits.
 - [NN/G — 10 Usability Heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/) — the baseline set you load into an AI-assisted heuristic review.
 - [Microsoft HAX Toolkit](https://www.microsoft.com/en-us/haxtoolkit/) — Microsoft Research's Human-AI Interaction guidelines (the 18 Amershi et al. guidelines) + design library; pair these with Nielsen's 10 when evaluating an AI feature.

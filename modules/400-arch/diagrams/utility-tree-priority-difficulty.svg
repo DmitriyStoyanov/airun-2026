@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 360" font-family="system-ui,sans-serif" font-size="11">
+  <rect width="620" height="360" fill="#fafafa" rx="8"/>
+
+  <text x="310" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Mini-ATAM utility tree — priority × difficulty</text>
+  <text x="310" y="42" text-anchor="middle" font-size="11" fill="#666">High priority + high difficulty = riskiest. Spend analysis time there first.</text>
+
+  <!-- axis labels -->
+  <text x="28" y="180" text-anchor="middle" font-size="12" font-weight="600" fill="#333" transform="rotate(-90 28 180)">Priority →</text>
+  <text x="340" y="345" text-anchor="middle" font-size="12" font-weight="600" fill="#333">Difficulty →</text>
+
+  <!-- row labels -->
+  <text x="108" y="104" text-anchor="end" font-size="10" fill="#777">High</text>
+  <text x="108" y="184" text-anchor="end" font-size="10" fill="#777">Med</text>
+  <text x="108" y="264" text-anchor="end" font-size="10" fill="#777">Low</text>
+  <!-- col labels -->
+  <text x="193" y="318" text-anchor="middle" font-size="10" fill="#777">Low</text>
+  <text x="339" y="318" text-anchor="middle" font-size="10" fill="#777">Med</text>
+  <text x="486" y="318" text-anchor="middle" font-size="10" fill="#777">High</text>
+
+  <!-- grid cells -->
+  <rect x="120" y="60" width="146" height="80" fill="#ffffff" stroke="#dddddd"/>
+  <rect x="266" y="60" width="146" height="80" fill="#ffffff" stroke="#dddddd"/>
+  <rect x="413" y="60" width="146" height="80" fill="#fde8e8" stroke="#e57373"/>
+  <rect x="120" y="140" width="146" height="80" fill="#ffffff" stroke="#dddddd"/>
+  <rect x="266" y="140" width="146" height="80" fill="#ffffff" stroke="#dddddd"/>
+  <rect x="413" y="140" width="146" height="80" fill="#ffffff" stroke="#dddddd"/>
+  <rect x="120" y="220" width="146" height="80" fill="#ffffff" stroke="#dddddd"/>
+  <rect x="266" y="220" width="146" height="80" fill="#ffffff" stroke="#dddddd"/>
+  <rect x="413" y="220" width="146" height="80" fill="#ffffff" stroke="#dddddd"/>
+
+  <!-- riskiest cell tag -->
+  <text x="486" y="74" text-anchor="middle" font-size="9" font-weight="700" fill="#c62828">ANALYSE FIRST</text>
+
+  <!-- scenarios: High priority row -->
+  <text x="193" y="104" text-anchor="middle" font-size="9" fill="#1d5f8a">Uptime 99.95%/mo</text>
+  <text x="339" y="98" text-anchor="middle" font-size="9" fill="#1d5f8a">Search &lt;200ms p95</text>
+  <text x="339" y="114" text-anchor="middle" font-size="9" fill="#1d5f8a">Model swap &lt;1 day</text>
+  <text x="486" y="98" text-anchor="middle" font-size="9" font-weight="600" fill="#c62828">Checkout 10× peak</text>
+  <text x="486" y="114" text-anchor="middle" font-size="9" font-weight="600" fill="#c62828">Cost $0.008/session</text>
+
+  <!-- Med priority row -->
+  <text x="339" y="184" text-anchor="middle" font-size="9" fill="#2e7d32">Graceful degradation</text>
+</svg>

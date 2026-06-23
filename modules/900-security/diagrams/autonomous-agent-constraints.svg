@@ -1,0 +1,46 @@
+<svg viewBox="0 0 760 380" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="760" height="380" fill="#f8f9fa" rx="10"/>
+
+  <rect x="0" y="0" width="760" height="46" rx="10" fill="#1a1a2e"/>
+  <rect x="0" y="34" width="760" height="12" fill="#1a1a2e"/>
+  <text x="380" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Autonomous Security Agent — Five Non-Negotiable Constraints</text>
+  <text x="380" y="64" text-anchor="middle" font-size="10" fill="#555">Any autonomous security agent is a Tier 3 system — all five, or it does not ship.</text>
+
+  <rect x="20" y="78" width="720" height="46" rx="4" fill="#f0f0f0"/>
+  <rect x="20" y="78" width="6" height="46" fill="#c0392b"/>
+  <circle cx="52" cy="101" r="13" fill="#1a1a2e"/>
+  <text x="52" y="105" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text>
+  <text x="78" y="97" font-size="11" font-weight="700" fill="#7b241c">Read-before-write asymmetry</text>
+  <text x="78" y="114" font-size="10" fill="#333">Read broadly (logs, tickets, alerts); write narrowly. No autonomous change to controls, logs, or policies.</text>
+
+  <rect x="20" y="128" width="720" height="46" rx="4" fill="#f8f9fa" stroke="#eee"/>
+  <rect x="20" y="128" width="6" height="46" fill="#c0392b"/>
+  <circle cx="52" cy="151" r="13" fill="#1a1a2e"/>
+  <text x="52" y="155" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">2</text>
+  <text x="78" y="147" font-size="11" font-weight="700" fill="#7b241c">Human ownership of all sign-offs</text>
+  <text x="78" y="164" font-size="10" fill="#333">The agent recommends; a named human owns classification, risk acceptance, and policy change.</text>
+
+  <rect x="20" y="178" width="720" height="46" rx="4" fill="#f0f0f0"/>
+  <rect x="20" y="178" width="6" height="46" fill="#c0392b"/>
+  <circle cx="52" cy="201" r="13" fill="#1a1a2e"/>
+  <text x="52" y="205" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">3</text>
+  <text x="78" y="197" font-size="11" font-weight="700" fill="#7b241c">Immutable audit trail</text>
+  <text x="78" y="214" font-size="10" fill="#333">Every action logged append-only; the agent cannot alter or delete its own logs.</text>
+
+  <rect x="20" y="228" width="720" height="46" rx="4" fill="#f8f9fa" stroke="#eee"/>
+  <rect x="20" y="228" width="6" height="46" fill="#c0392b"/>
+  <circle cx="52" cy="251" r="13" fill="#1a1a2e"/>
+  <text x="52" y="255" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">4</text>
+  <text x="78" y="247" font-size="11" font-weight="700" fill="#7b241c">Out-of-band kill-switch</text>
+  <text x="78" y="264" font-size="10" fill="#333">Operable without routing through the agent or its tool chain.</text>
+
+  <rect x="20" y="278" width="720" height="46" rx="4" fill="#f0f0f0"/>
+  <rect x="20" y="278" width="6" height="46" fill="#c0392b"/>
+  <circle cx="52" cy="301" r="13" fill="#1a1a2e"/>
+  <text x="52" y="305" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">5</text>
+  <text x="78" y="297" font-size="11" font-weight="700" fill="#7b241c">Explicit scope definition</text>
+  <text x="78" y="314" font-size="10" fill="#333">Permitted tools and actions as a human-reviewed, version-controlled allowlist.</text>
+
+  <rect x="20" y="336" width="720" height="30" rx="4" fill="#eef3f8" stroke="#5b9ec9"/>
+  <text x="380" y="355" text-anchor="middle" font-size="10" font-weight="600" fill="#1d5f8a">Read-before-write · human sign-off · immutable logs · out-of-band stop · allowlist scope.</text>
+</svg>

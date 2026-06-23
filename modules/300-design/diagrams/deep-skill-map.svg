@@ -1,71 +1,93 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" font-family="system-ui,sans-serif" font-size="12">
-  <rect width="680" height="300" fill="#fafafa" rx="8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 406" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="820" height="406" fill="#fafafa" rx="8"/>
 
   <!-- Title -->
-  <text x="340" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Deep path map — 12 sub-skills, three tiers, building left to right</text>
+  <text x="410" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Deep practitioner bridge - what you own, draft, and escalate</text>
+  <text x="410" y="42" text-anchor="middle" font-size="10" fill="#777">Feature-scope AI work stays in the designer seat; AI-native systems move to specialist ownership.</text>
 
-  <!-- Tier headers -->
-  <rect x="16" y="42" width="204" height="48" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
-  <text x="118" y="60" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">INTERMEDIATE</text>
-  <text x="118" y="76" text-anchor="middle" font-size="9" fill="#1d5f8a">discipline &amp; gating</text>
-  <text x="118" y="87" text-anchor="middle" font-size="9" fill="#1d5f8a">FRAME → INVESTIGATE</text>
+  <!-- Column headers -->
+  <rect x="20" y="62" width="126" height="34" fill="#f0f0f0" stroke="#ccc" rx="4"/>
+  <text x="83" y="83" text-anchor="middle" font-size="11" font-weight="600" fill="#555">Lifecycle area</text>
 
-  <rect x="238" y="42" width="204" height="48" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
-  <text x="340" y="60" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">ADVANCED</text>
-  <text x="340" y="76" text-anchor="middle" font-size="9" fill="#1d5f8a">generate · evaluate · AI-AC</text>
-  <text x="340" y="87" text-anchor="middle" font-size="9" fill="#1d5f8a">INVESTIGATE → PRIORITISE &amp; PLAN</text>
+  <rect x="156" y="62" width="208" height="34" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="260" y="77" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Own hands-on</text>
+  <text x="260" y="90" text-anchor="middle" font-size="9" fill="#1d5f8a">execute and audit</text>
 
-  <rect x="460" y="42" width="204" height="48" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
-  <text x="562" y="60" text-anchor="middle" font-size="12" font-weight="600" fill="#7a4a1e">EXPERT</text>
-  <text x="562" y="76" text-anchor="middle" font-size="9" fill="#7a4a1e">handoff · pipeline · trust</text>
-  <text x="562" y="87" text-anchor="middle" font-size="9" fill="#7a4a1e">DESIGN → DEVELOP</text>
+  <rect x="374" y="62" width="208" height="34" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="478" y="77" text-anchor="middle" font-size="11" font-weight="600" fill="#1e6b2a">Produce first pass</text>
+  <text x="478" y="90" text-anchor="middle" font-size="9" fill="#1e6b2a">draft for review</text>
 
-  <!-- Progression arrows -->
-  <line x1="220" y1="66" x2="238" y2="66" stroke="#5b9ec9" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
-  <line x1="442" y1="66" x2="460" y2="66" stroke="#c9956a" stroke-width="1.5" marker-end="url(#arrowOrange)"/>
+  <rect x="592" y="62" width="208" height="34" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="696" y="77" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">Recognise and escalate</text>
+  <text x="696" y="90" text-anchor="middle" font-size="9" fill="#7a4a1e">brief specialist owner</text>
 
-  <!-- Intermediate chips (4) -->
-  <rect x="22" y="98" width="192" height="30" fill="#eef5fc" stroke="#5b9ec9" rx="3"/>
-  <text x="118" y="117" text-anchor="middle" font-size="11" fill="#333">3-1 AI Prompt Engineering</text>
-  <rect x="22" y="134" width="192" height="30" fill="#eef5fc" stroke="#5b9ec9" rx="3"/>
-  <text x="118" y="153" text-anchor="middle" font-size="11" fill="#333">3-3 Prompt Library Governance</text>
-  <rect x="22" y="170" width="192" height="30" fill="#eef5fc" stroke="#5b9ec9" rx="3"/>
-  <text x="118" y="189" text-anchor="middle" font-size="11" fill="#333">1-1 AI Feasibility Assessment</text>
-  <rect x="22" y="206" width="192" height="30" fill="#eef5fc" stroke="#5b9ec9" rx="3"/>
-  <text x="118" y="225" text-anchor="middle" font-size="11" fill="#333">8-2 Synthetic Persona Testing</text>
+  <!-- Row 1 -->
+  <rect x="20" y="106" width="126" height="48" fill="#f7f7f7" stroke="#ddd" rx="4"/>
+  <text x="83" y="125" text-anchor="middle" font-size="10" font-weight="600" fill="#555">Frame /</text>
+  <text x="83" y="139" text-anchor="middle" font-size="10" font-weight="600" fill="#555">Investigate</text>
+  <rect x="156" y="106" width="208" height="48" fill="#eef5fc" stroke="#5b9ec9" rx="4"/>
+  <text x="260" y="124" text-anchor="middle" font-size="10" fill="#333">Feasibility gate, input filter,</text>
+  <text x="260" y="139" text-anchor="middle" font-size="10" fill="#333">audited research synthesis</text>
+  <rect x="374" y="106" width="208" height="48" fill="#eef8f0" stroke="#4a9e58" rx="4"/>
+  <text x="478" y="124" text-anchor="middle" font-size="10" fill="#333">User-AI interaction</text>
+  <text x="478" y="139" text-anchor="middle" font-size="10" fill="#333">research note</text>
+  <rect x="592" y="106" width="208" height="48" fill="#fff8f0" stroke="#c9956a" rx="4"/>
+  <text x="696" y="124" text-anchor="middle" font-size="10" fill="#333">High-risk regulation,</text>
+  <text x="696" y="139" text-anchor="middle" font-size="10" fill="#333">AI-native boundary</text>
 
-  <!-- Advanced chips (5) -->
-  <rect x="244" y="98" width="192" height="26" fill="#eef5fc" stroke="#5b9ec9" rx="3"/>
-  <text x="340" y="115" text-anchor="middle" font-size="11" fill="#333">9-1 AI Service Blueprinting</text>
-  <rect x="244" y="128" width="192" height="26" fill="#eef5fc" stroke="#5b9ec9" rx="3"/>
-  <text x="340" y="145" text-anchor="middle" font-size="11" fill="#333">2-1 AI-Generated Assets</text>
-  <rect x="244" y="158" width="192" height="26" fill="#eef5fc" stroke="#5b9ec9" rx="3"/>
-  <text x="340" y="175" text-anchor="middle" font-size="11" fill="#333">2-2 AI-Generated UI Design</text>
-  <rect x="244" y="188" width="192" height="26" fill="#eef5fc" stroke="#5b9ec9" rx="3"/>
-  <text x="340" y="205" text-anchor="middle" font-size="11" fill="#333">8-1 AI UX Evaluation</text>
-  <rect x="244" y="218" width="192" height="26" fill="#eef5fc" stroke="#5b9ec9" rx="3"/>
-  <text x="340" y="235" text-anchor="middle" font-size="11" fill="#333">4-2 AI Stories &amp; AC</text>
+  <!-- Row 2 -->
+  <rect x="20" y="164" width="126" height="48" fill="#f7f7f7" stroke="#ddd" rx="4"/>
+  <text x="83" y="183" text-anchor="middle" font-size="10" font-weight="600" fill="#555">Define /</text>
+  <text x="83" y="197" text-anchor="middle" font-size="10" font-weight="600" fill="#555">Validate</text>
+  <rect x="156" y="164" width="208" height="48" fill="#eef5fc" stroke="#5b9ec9" rx="4"/>
+  <text x="260" y="182" text-anchor="middle" font-size="10" fill="#333">Structured prompts, AI-AC,</text>
+  <text x="260" y="197" text-anchor="middle" font-size="10" fill="#333">semantic and data checks</text>
+  <rect x="374" y="164" width="208" height="48" fill="#eef8f0" stroke="#4a9e58" rx="4"/>
+  <text x="478" y="182" text-anchor="middle" font-size="10" fill="#333">Content gate and</text>
+  <text x="478" y="197" text-anchor="middle" font-size="10" fill="#333">accountability line</text>
+  <rect x="592" y="164" width="208" height="48" fill="#fff8f0" stroke="#c9956a" rx="4"/>
+  <text x="696" y="182" text-anchor="middle" font-size="10" fill="#333">Org-wide prompt governance</text>
+  <text x="696" y="197" text-anchor="middle" font-size="10" fill="#333">or content policy</text>
 
-  <!-- Expert chips (3; Skill 6 is the highlighted spine) -->
-  <rect x="466" y="98" width="192" height="32" fill="#fff8f0" stroke="#c9956a" rx="3"/>
-  <text x="562" y="118" text-anchor="middle" font-size="11" fill="#333">4-1 Agent-Ready Handoff</text>
-  <rect x="466" y="138" width="192" height="32" fill="#fff8f0" stroke="#c9956a" rx="3"/>
-  <text x="562" y="158" text-anchor="middle" font-size="11" fill="#333">4-3 Agent-Driven Design</text>
-  <rect x="466" y="178" width="192" height="44" fill="#f5e6d3" stroke="#c9956a" stroke-width="2" rx="3"/>
-  <text x="562" y="199" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">★ Skill 6 — AI Trust UX</text>
-  <text x="562" y="213" text-anchor="middle" font-size="9" fill="#7a4a1e">spine of the Deep katas (D.1 → D.6)</text>
+  <!-- Row 3 -->
+  <rect x="20" y="222" width="126" height="48" fill="#f7f7f7" stroke="#ddd" rx="4"/>
+  <text x="83" y="241" text-anchor="middle" font-size="10" font-weight="600" fill="#555">Design /</text>
+  <text x="83" y="255" text-anchor="middle" font-size="10" font-weight="600" fill="#555">Develop</text>
+  <rect x="156" y="222" width="208" height="48" fill="#eef5fc" stroke="#5b9ec9" rx="4"/>
+  <text x="260" y="240" text-anchor="middle" font-size="10" fill="#333">Generated UI audit, states,</text>
+  <text x="260" y="255" text-anchor="middle" font-size="10" fill="#333">agent-ready handoff</text>
+  <rect x="374" y="222" width="208" height="48" fill="#eef8f0" stroke="#4a9e58" rx="4"/>
+  <text x="478" y="240" text-anchor="middle" font-size="10" fill="#333">Explanation panel and</text>
+  <text x="478" y="255" text-anchor="middle" font-size="10" fill="#333">dashboard sketch</text>
+  <rect x="592" y="222" width="208" height="48" fill="#fff8f0" stroke="#c9956a" rx="4"/>
+  <text x="696" y="240" text-anchor="middle" font-size="10" fill="#333">MCP, token, or Code Connect</text>
+  <text x="696" y="255" text-anchor="middle" font-size="10" fill="#333">infrastructure architecture</text>
 
-  <!-- Footer note -->
-  <rect x="16" y="260" width="648" height="26" fill="#f0f0f0" rx="4"/>
-  <text x="340" y="277" text-anchor="middle" font-size="10" fill="#666">Each tier is the practical L3 floor — the AI Skill Matrix holds the Novice → Expert ceiling for every sub-skill.</text>
+  <!-- Row 4 -->
+  <rect x="20" y="280" width="126" height="48" fill="#f7f7f7" stroke="#ddd" rx="4"/>
+  <text x="83" y="299" text-anchor="middle" font-size="10" font-weight="600" fill="#555">Trust /</text>
+  <text x="83" y="313" text-anchor="middle" font-size="10" font-weight="600" fill="#555">Operate</text>
+  <rect x="156" y="280" width="208" height="48" fill="#eef5fc" stroke="#5b9ec9" rx="4"/>
+  <text x="260" y="298" text-anchor="middle" font-size="10" fill="#333">Mental model, trust surface,</text>
+  <text x="260" y="313" text-anchor="middle" font-size="10" fill="#333">HITL, errors, risk register</text>
+  <rect x="374" y="280" width="208" height="48" fill="#eef8f0" stroke="#4a9e58" rx="4"/>
+  <text x="478" y="298" text-anchor="middle" font-size="10" fill="#333">Over-reliance signal and</text>
+  <text x="478" y="313" text-anchor="middle" font-size="10" fill="#333">performance dashboard</text>
+  <rect x="592" y="280" width="208" height="48" fill="#fff8f0" stroke="#c9956a" rx="4"/>
+  <text x="696" y="298" text-anchor="middle" font-size="10" fill="#333">Enterprise feedback and</text>
+  <text x="696" y="313" text-anchor="middle" font-size="10" fill="#333">systemic trust standards</text>
 
-  <!-- Arrow markers -->
-  <defs>
-    <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#5b9ec9"/>
-    </marker>
-    <marker id="arrowOrange" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#c9956a"/>
-    </marker>
-  </defs>
+  <!-- Row 5 -->
+  <rect x="20" y="338" width="126" height="48" fill="#f7f7f7" stroke="#ddd" rx="4"/>
+  <text x="83" y="357" text-anchor="middle" font-size="10" font-weight="600" fill="#555">Service /</text>
+  <text x="83" y="371" text-anchor="middle" font-size="10" font-weight="600" fill="#555">Strategy</text>
+  <rect x="156" y="338" width="208" height="48" fill="#eef5fc" stroke="#5b9ec9" rx="4"/>
+  <text x="260" y="356" text-anchor="middle" font-size="10" fill="#333">Audited service blueprint</text>
+  <text x="260" y="371" text-anchor="middle" font-size="10" fill="#333">at feature scope</text>
+  <rect x="374" y="338" width="208" height="48" fill="#eef8f0" stroke="#4a9e58" rx="4"/>
+  <text x="478" y="356" text-anchor="middle" font-size="10" fill="#333">Human-AI workflow</text>
+  <text x="478" y="371" text-anchor="middle" font-size="10" fill="#333">diagram</text>
+  <rect x="592" y="338" width="208" height="48" fill="#fff8f0" stroke="#c9956a" rx="4"/>
+  <text x="696" y="356" text-anchor="middle" font-size="10" fill="#333">Process modernization or</text>
+  <text x="696" y="371" text-anchor="middle" font-size="10" fill="#333">human-agent teaming strategy</text>
 </svg>

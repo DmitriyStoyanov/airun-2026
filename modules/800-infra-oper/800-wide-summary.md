@@ -4,44 +4,59 @@ module: 800-infra-oper
 track: wide
 prerequisites: [10, 20, 100, 200, 300, 400, 500, 600, 700]
 time_minutes: 50
-last_reviewed: 2026-06-15
+page_budget: 1.5-2-a4
+last_reviewed: 2026-06-18
 ---
 
-## What this Wide track is about
+# Module 800 — Infrastructure & Operations · Wide Summary
 
-Two teams ship the same cloud app in the same week; thirty days later one is firefighting a $18,000 surprise AI bill it found on Twitter, and the other is watching a daily cost line and a one-click rollback do their job. The difference wasn't the code or the cloud provider — it was whether anyone *operated and supported* the app after the applause stopped. This Wide track gives every role the vocabulary and questions to read an app from the operations side: where it runs, what it costs, what stops it when it breaks, and who supports it after release. The durable anchor: an application isn't finished when it ships — shipping is where its cost, its risk, and its support burden begin. It's for everyone — no infrastructure background assumed; you won't become the platform engineer, but you'll stop taking their word on faith.
+## In a nutshell
 
-## What you'll learn
+Two teams ship the same app the same week — same code, same cloud, same demo that made the room clap. Thirty days later one found its first incident from a customer on Twitter, fixed a bad release forward for three hours, and discovered an **$18,000** AI bill on the invoice; the other caught the problem from an alert, rolled back in one click, and watched cost as a capped daily line. The difference wasn't the cloud or the framework — it was whether anyone *ran and supported* the app after launch. That is the durable anchor here: **an application isn't finished when it ships — that's when its cost, its risk, and its support burden begin.** This is the last role module, after every building role; the Wide path is for everyone, no infrastructure background assumed.
 
-- Read the cloud platform an app runs on and name which parts the operations team owns versus what you and Product own.
-- Describe how a release reaches production and gets rolled back, and tell "works on my machine" from "deployed, monitored, recoverable."
-- Estimate an app's monthly running cost — flat cloud rent plus the metered AI bill — and explain where a cost cap belongs.
-- Name how an app is supported after release across the L1–L3 tiers, and what the operational-improvement loop prevents.
-- Score a team against the five dimensions of the EPAM AI SDLC Maturity framework and name the operations gap.
-- Produce a **Cloud Operations & Support Pack** for one app your team runs: a stack/ownership map, an audited deployment manifest and CI/CD workflow, an incident diagnosis with a drafted runbook, a monthly cost estimate, and a one-page readiness-and-support brief.
+## Role Context
 
-## Key concepts & vocabulary
+- **Who it's for.** Everyone — no infrastructure background assumed. The Deep path is for the specialists: DevOps engineers, SREs, platform engineers, build/release engineers, support engineers.
+- **What the role does.** Provisions the cloud substrate (compute, network, the cluster, the gateway), ships changes through the CI/CD pipeline, operates what's running (capacity, scaling, on-call, incidents), supports the released app across the L1–L3 tiers, attributes and caps cost across cloud and AI, and at L3 ships ops agents with kill-switches and evals.
+- **Where it sits.** At deploy-and-after. It receives built artefacts from upstream roles — Architecture's pack, Engineering's code, Data's products — and owns everything after launch: running them, paying for them, and answering the phone when they break. It hands SLO reports, cost estimates, and post-incident reviews to Security and Delivery.
+- **The L2 → L3 shift.** The L2 engineer drafts the Terraform with AI but reads every line and gates every apply; the L3 engineer becomes the *agent specifier and reviewer* — agents do the routine ops work (autoscaling, cost guarding, triage, runbook drafting) within bounds the human sets, while the human keeps the irreversible calls.
+- **What they don't own.** Whether a feature is worth its cost or worth building (Product), the release calendar (Product and Delivery), the platform threat model (Security), and the cost narrative for management (Delivery). Operations produces the artefacts those roles consume; it doesn't set the business's tolerance.
 
-| Term | One-line meaning |
+## Why this matters for you
+
+You will almost certainly never become the platform engineer. But your team will ship apps that run on this floor, and you'll be asked to act on them — schedule, sell, secure, test, or design around them. This 50 minutes gives you the vocabulary and the questions to do real operations thinking on an app your team runs: read where it lives, judge what it costs and how it's supported, and place your team honestly on the maturity ladder — all without taking a specialist's word for any of it.
+
+![Same app, same cloud, same demo, 30 days later: a five-row comparison of Team A (treats "it deploys" as done — incident found by a customer, fix-forward for three hours, an $18,000 invoice surprise, a green "is it up?" dashboard) against Team B (treats launch as the start — alert before customer, one-click rollback, a capped daily cost line, cost and response signals).](diagrams/wide-summary-deploy-vs-operate.svg)
+
+## Topic recap
+
+The track runs in six short blocks — here's each in brief.
+
+- **What Infrastructure & Operations owns (Block 1).** Every other role produces something — a spec, a design, code, a dataset; operations owns the *floor* it all runs on: the cloud machines, the CI/CD line, the gateway for AI calls, the observability instruments, and the support desk. The role sits at deploy-and-after, with six recurring duties — provision, ship, operate, support, attribute-and-cap cost, and keep the instruments honest. What the app is *for* stays with Product.
+- **Getting a released app onto the floor (Block 2).** Four things turn code into a running, recoverable service: a **container** (runs the same everywhere), a **deployment manifest** (declares what should run, as code), a **CI/CD pipeline** (build → test → scan → deploy, with gates that fail the change not the customer), and a **rollback path** (last good version back in one step). The skill for a non-specialist is telling "works on my machine" from "deployed, monitored, recoverable" before promising a date.
+- **What it costs to run (Block 3).** Cloud cost is rent plus a taxi meter: most of it is flat **rent** (compute, storage, network by the hour), but the AI part is a **meter** — priced per token in and out on every call, so it scales with usage and hides because each call costs a fraction of a cent. Routing every model call through one gateway (DIAL) turns AI spend from a month-end surprise into a live, capped, per-team signal.
+- **What stops it when it fails (Block 4).** A running service needs bounded, automatic safety like a circuit breaker in a house — seven guardrails (time budget, cost cap, retry cap, checkpointing, fallback path, circuit breaker, kill-switch) that a non-specialist checks exist rather than configures. A green dashboard answers only "is it up?"; it misses cost runaway and silent wrongness, which is why the gateway's per-request cost and response signals matter on top of the classical metrics, logs, and traces.
+- **Supporting it after release (Block 5).** A released app generates a steady stream of incidents and requests; post-release support catches that stream at the right tier (L1 first line → L1.5 enriched → L2 application → L3 engineering) and escalates only what truly needs code. Two practices make it more than a complaints queue — **hypercare** (intense watch right after launch) and the **operational-improvement loop** (every recurring incident becomes a fix, automation, or playbook) — and this is exactly where L3 agents earn their place, drafting the support note and ranking causes.
+- **Where your team stands: the maturity ladder (Block 6).** The EPAM AI SDLC Maturity framework scores a team across five dimensions from L1 to L3; operations makes the top of two real — **AI Capabilities** (ops/support agents *are* the agentic tier) and **Performance Tracking** (the governed cost discipline). A real cloud deploy moves a team on none of them — the ladder measures AI *adoption*, so the useful skill is reading an app's cost, risk, and support posture and scoring the team honestly.
+
+![The one operations question — "where does it run, what does it cost, what stops it when it breaks, and who supports it after release?" — split into four columns mapped to the floor: where it runs (containers, manifest, pipeline, rollback), what it costs (rent plus an AI meter capped at the gateway), what stops it breaking (seven guardrails and the kill-switch, plus cost and response signals), and who supports it (the L1–L3 tiers, hypercare, the improvement loop); a footer notes a deploy moves a team nowhere on the maturity ladder.](diagrams/wide-summary-the-one-question.svg)
+
+## Key terms
+
+| Term | Plain meaning |
 |---|---|
-| Container / image / registry | A sealed box holding an app and all it needs; the image is the saved template, the registry the library you push and pull it from. |
-| Cluster / Kubernetes | Many machines pooled into one, with software that places containers, restarts crashed ones, and adds copies under load. |
-| [Pipeline (CI/CD)](../000-glossary.md#pipeline) | The automated assembly line a change rides from commit to running: build → test → scan → deploy. |
-| [Rollback](../000-glossary.md#rollback) | Putting the previous known-good version back in production fast when a release goes wrong. |
-| [AI gateway](../000-glossary.md#ai-gateway) | One front door every model call passes through, where you attribute cost, set limits, and keep an audit trail — at EPAM this is [DIAL](../000-glossary.md#epam-ai-dial). |
-| Token | The unit AI calls are metered in — you pay per token in and per token out, on every call. |
-| Observability | Telling what a running system is doing from the signals it emits — metrics, logs, traces. |
-| SLO / error budget | The target for "good" requests (e.g. 99.5% under 500 ms); the error budget is the slice of failure you're allowed before you stop shipping. |
-| Incident / runbook | An incident is an unplanned interruption; a runbook is the written step-by-step procedure for a known one. |
-| [Support tiers (L1–L3)](../000-glossary.md#support-tiers-l1l3) | The post-release escalation ladder: first-line (L1), enriched first-line (L1.5), application investigation (L2), engineering (L3). |
-| [Kill-switch](../000-glossary.md#kill-switch) | One toggle that disables a feature in seconds — no code change, no deploy. |
-| [EPAM AI SDLC Maturity ladder](../000-glossary.md#ai-sdlc-maturity-framework) | Scores a team L1→L3 on five dimensions; operations owns the AI Capabilities and Performance Tracking rows. |
+| container | A sealed box holding an app plus everything it needs, so it behaves the same on any machine. |
+| image / registry | The image is the saved container template; the registry is the library you push it to and pull it from. |
+| Kubernetes / cluster | Many machines pooled into one, with software that places containers, restarts crashed ones, and adds copies under load. |
+| SLO / error budget | The target for "good" requests ("99.5% under 500 ms"); the error budget is the small slice of failure allowed before you stop shipping and stabilise. |
+| token | The unit an AI call is metered and billed in — counted on the way in (prompt + input + anything retrieved) and on the way out (the answer). |
+| runbook | The written, step-by-step procedure for handling a known incident. |
+| [DIAL](modules/000-glossary.md#epam-ai-dial) | EPAM's open-source, vendor-agnostic [AI gateway](modules/000-glossary.md#ai-gateway) — the one front door every model call routes through for cost attribution, limits, and an audit trail. |
 
-## Core claims
+## Key takeaways
 
-1. "It works on my machine" and "it is deployed, monitored, and rollback-able" are different claims; the pipeline and the rollback path are what make a release safe and reversible.
-2. Cloud cost is rent plus a meter — flat compute/storage you pay by the hour, plus a per-token AI bill that scales with usage; a struggling feature's retries make the meter *more* than double under load.
-3. Routing every AI call through one gateway turns cost from a per-invoice surprise into a per-request signal you can cap and attribute — a $18,000 month-end shock becomes a daily line with a limit.
-4. A green "is it up?" dashboard misses cost runaway and silent wrongness; the gateway adds the per-request cost and response signals the classical three (metrics, logs, traces) lack.
-5. Post-release support runs in tiers; cheap teams catch problems at L1, feed each recurring incident into the operational-improvement loop, and reserve the expensive L3 tier for genuinely new problems.
-6. A real cloud deploy moves a team on none of the five maturity dimensions — the ladder rewards governed cost tracking, agentic ops and support, and codified runbooks, not the ability to stand up a cluster.
+1. "It deploys" is not "it's shipped" — before you promise a date, ask the readiness questions: how it rolls back, who's on call, what's monitored, and who supports it after launch.
+2. A green uptime dashboard misses cost runaway and silent wrongness; ask for the cost and response signals — through the gateway for AI calls — on top of metrics, logs, and traces.
+3. AI cost is a per-token meter, not flat rent — route model calls through one gateway so spend is capped and attributed *before* the invoice, not discovered after it.
+4. Tier the support and feed every recurring incident into the operational-improvement loop, so the same problem doesn't pay full price twice.
+5. A real cloud deploy moves a team nowhere on the maturity ladder — what counts is governed cost tracking, agentic ops and support, and codified runbooks.

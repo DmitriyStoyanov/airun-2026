@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="330" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="360" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Deep Theory — one workflow taught at three depths</text>
+
+  <defs>
+    <marker id="ladder--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#888"/>
+    </marker>
+  </defs>
+
+  <!-- Expert (top, narrowest, purple) -->
+  <rect x="210" y="54" width="300" height="64" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="360" y="82" text-anchor="middle" font-size="12" font-weight="600" fill="#55237d">Expert · ~30 min · selective</text>
+  <text x="360" y="102" text-anchor="middle" font-size="10" fill="#555">Governable &amp; systemic work</text>
+
+  <!-- Advanced (mid, blue) -->
+  <rect x="140" y="130" width="440" height="64" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="360" y="158" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">Advanced · ~60 min · selective</text>
+  <text x="360" y="178" text-anchor="middle" font-size="10" fill="#555">Reusable &amp; validated workflows</text>
+
+  <!-- Intermediate (bottom, widest, green) -->
+  <rect x="60" y="206" width="600" height="72" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="360" y="236" text-anchor="middle" font-size="12" font-weight="600" fill="#1e6b2a">Intermediate · ~90 min · mandatory core</text>
+  <text x="360" y="256" text-anchor="middle" font-size="10" fill="#555">AI-native daily execution — the L3 PROD/BA workflow</text>
+
+  <!-- Maturity arrow (left margin) -->
+  <line x1="32" y1="278" x2="32" y2="58" stroke="#888" stroke-width="1.5" marker-end="url(#ladder--arrow)"/>
+  <text x="18" y="168" text-anchor="middle" font-size="10" fill="#888" transform="rotate(-90 18 168)">increasing maturity &amp; scope</text>
+
+  <!-- Footer -->
+  <text x="360" y="306" text-anchor="middle" font-size="10" fill="#888">Intermediate is mandatory; complete the Advanced and Expert layers that match your current practice.</text>
+</svg>

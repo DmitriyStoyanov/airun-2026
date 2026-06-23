@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 312" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="760" height="312" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Anatomy of an OKR — outcomes, not outputs</text>
+
+  <defs>
+    <marker id="okr--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+
+  <!-- Left: anatomy -->
+  <text x="190" y="50" text-anchor="middle" font-size="11" font-weight="600" fill="#666">The structure</text>
+
+  <rect x="60" y="60" width="260" height="52" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="190" y="82" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">Objective</text>
+  <text x="190" y="100" text-anchor="middle" font-size="10" fill="#555">qualitative · direction-setting</text>
+
+  <line x1="190" y1="113" x2="190" y2="127" stroke="#999" stroke-width="1.5" marker-end="url(#okr--arrow)"/>
+
+  <rect x="60" y="128" width="260" height="52" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="190" y="150" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">Key Result</text>
+  <text x="190" y="168" text-anchor="middle" font-size="10" fill="#555">quantitative · time-bound</text>
+
+  <line x1="190" y1="181" x2="190" y2="195" stroke="#999" stroke-width="1.5" marker-end="url(#okr--arrow)"/>
+
+  <rect x="60" y="196" width="260" height="52" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="190" y="218" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">Initiative</text>
+  <text x="190" y="236" text-anchor="middle" font-size="10" fill="#555">what you build · features live here</text>
+
+  <!-- Divider -->
+  <line x1="392" y1="48" x2="392" y2="260" stroke="#ccc" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- Right: output vs outcome KR -->
+  <text x="576" y="50" text-anchor="middle" font-size="11" font-weight="600" fill="#666">The KR is where teams go wrong</text>
+
+  <rect x="430" y="62" width="296" height="74" fill="#fde8e8" stroke="#c94a4a" rx="4"/>
+  <text x="446" y="84" font-size="12" font-weight="600" fill="#8a1d1d">✗ Output KR</text>
+  <text x="446" y="104" font-size="11" fill="#444">"ship 3 features"</text>
+  <text x="446" y="122" font-size="10" fill="#666">counts work done, not value</text>
+
+  <rect x="430" y="148" width="296" height="74" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="446" y="170" font-size="12" font-weight="600" fill="#1e6b2a">✓ Outcome KR</text>
+  <text x="446" y="190" font-size="11" fill="#444">"reduce churn by 10%"</text>
+  <text x="446" y="208" font-size="10" fill="#666">measures value moved</text>
+
+  <!-- Footer -->
+  <text x="380" y="286" text-anchor="middle" font-size="10" fill="#888">Decision filter: "which KR does this move?" If none, it doesn't belong this quarter. Cap: 3–4 KRs per quarter.</text>
+</svg>

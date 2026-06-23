@@ -701,6 +701,8 @@ Interactions sit on a spectrum:
 
 The non-negotiable across all three: **AI proposes, human confirms, platform executes, and every step is logged.** The agent never holds the credential — the harness does.
 
+![The talk-to-your-infrastructure confirmation ladder — read-only (no prompt, log the query), reversible non-prod write (show the diff, one approver), destructive or prod write (blast-radius preview, two approvers, dry-run first), and multi-step plan (stepwise approval, each destructive step re-confirms), with confirmation rising with blast radius; AI proposes, human confirms, platform executes, and the agent never holds the credential](diagrams/conversational-infra-ladder.svg)
+
 | Action class | Example | Confirmation pattern |
 |---|---|---|
 | Read-only | `get pods`, `describe deployment` | No prompt; log the query |
@@ -927,6 +929,8 @@ User guide creation and distribution sit downstream of KB authoring. The pattern
 
 **The structuring rule: Diátaxis.** Diátaxis splits technical documentation into four modes — **tutorial** (learning-oriented, a guided first run), **how-to** (task-oriented, the recipe for one job), **reference** (information-oriented, the lookup), **explanation** (understanding-oriented, the *why*). The value for AI KB authoring is not the labels — it is that the framework forces the AI drafter to commit to one mode per article. A prompt of "draft a KB page on backup restoration" produces a documentation paragraph that satisfies none of the four; "draft the how-to for restoring an RDS snapshot, assuming the reader already knows what RDS is" produces a usable page.
 
+![The Diátaxis 2x2 — tutorial (learning-oriented, a guided first run) and how-to guide (task-oriented, the recipe for one job) on the practical row; explanation (understanding-oriented, the why) and reference (information-oriented, the lookup) on the theoretical row; studying/acquisition versus working/application across the columns — the framework forces the AI drafter to commit to one mode per article](diagrams/diataxis-quadrant.svg)
+
 **Tooling — pick where the team already reads.** Notion AI drafts pages from prompts and synthesises across linked workspace pages. Confluence AI (Atlassian Intelligence) drafts KB articles directly from resolved Jira tickets. Glean indexes the org's full source set (Slack, Drive, Confluence, GitHub) and answers with citations across all of them. GitBook AI is the developer-doc-shaped option.
 
 **Ranking watch-out.** Articles flagged `ai_drafted: true` must never outrank a human-authored article on the same topic. Rank by `last_sme_review_date`, not recency — otherwise a fresh AI draft buries a vetted runbook the day it ships.
@@ -987,6 +991,8 @@ If the agent cannot cite a SHA, a plan, or a snapshot for a claim, that claim do
 ###### Diff-then-summarise, not summarise-then-diff
 
 The naive pattern is: feed the agent two snapshots, ask "what changed?", publish. The agent invents differences it half-remembers. The correct pattern is: compute the diff in code (git, terraform, kubectl diff), feed the agent the diff, ask it to *group and explain* — not to discover. The agent never sees the two states independently. It only ever sees the structured change.
+
+![The grounded release-doc pipeline — ground truth (git log, terraform plan, kubectl snapshot) is diffed in code, the AI groups and explains only the structured diff and never the raw states, every claim cites a SHA/plan/snapshot, and a draft reaches published only after a named SME signs; the broken summarise-then-diff path hands the AI two raw snapshots and it invents differences](diagrams/grounded-release-doc.svg)
 
 ###### Changelog audience segmentation
 
@@ -1297,6 +1303,8 @@ A hosted API (OpenAI, Anthropic, Google, Azure, Bedrock — reached through the 
 
 A generation request has two latency numbers, not one. **TTFT** (time-to-first-token) is dominated by *prefill* — processing the whole prompt in one pass to build the KV-cache. **ITL** (inter-token-latency) is dominated by *decode* — generating one token at a time. A 4,000-token retrieval-augmented prompt that returns 100 tokens spends most of its wall-clock in prefill, so a long retrieved context hurts TTFT far more than a long answer does. Budget the two separately: a chat UI cares about TTFT (the user waits for the first word); a batch summariser cares about total ITL.
 
+![A generation request's two latency numbers — prefill processes the whole prompt to build the KV-cache and ends at the first token (TTFT), then decode emits one token at a time with each gap being ITL; a long retrieved context inflates prefill and hurts TTFT, so a chat UI budgets TTFT while a batch summariser budgets total ITL](diagrams/ttft-itl-latency.svg)
+
 ###### Cold start is a failure mode, not an afterthought
 
 A model replica is slow to start: pulling a 10–40 GB image, loading weights to host RAM, transferring them to GPU memory, and warming the cache can take 30 s to 5 min — versus 1–5 s for a stateless container. The default that handles steady state is `minReplicaCount ≥ 2` and never scale-to-zero on a user-facing route; a sentinel warm-up prompt before the readiness gate opens covers the rest. Reactive autoscaling on queue depth lags a predictable spike by 1–3 minutes, so pre-warm on a schedule ahead of a known peak.
@@ -1473,6 +1481,8 @@ For AI features, the metric the rollout gate watches is the **eval pass rate**, 
 | **Shadow / Mirror** | New version receives a *copy* of prod traffic; response discarded | Stop mirroring | Mesh or gateway mirror support; offline eval to compare |
 
 **Decision rule.** Default to **rolling** when observability is incomplete (most teams); **canary** when RED metrics + feature flags exist; **blue-green** when rollback must be one operation (regulated systems, payment paths); **shadow** when comparing behaviour offline is the cheapest signal (model upgrades, regex changes, ranker changes).
+
+![Five deployment strategies ordered by blast radius — recreate (full outage), rolling (subset of pods, the default when observability is incomplete), blue-green (instant cut-over, one router flip), canary (1 to 100% gradual), and shadow or mirror (a copy of prod traffic with the response discarded, no user impact); pick by observability maturity and how fast rollback must be](diagrams/deployment-strategy-ladder.svg)
 
 ###### Feature flag rollout patterns for AI features
 

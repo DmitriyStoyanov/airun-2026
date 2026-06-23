@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 430" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="940" height="430" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="ai-gateway-reference--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+
+  <text x="470" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">AI Gateway reference architecture — routing, caching, budgets, fallback, audit, guardrails</text>
+
+  <rect x="24" y="178" width="104" height="54" fill="#d8eaf6" stroke="#5b9ec9" rx="5"/>
+  <text x="76" y="201" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Request</text>
+  <text x="76" y="218" text-anchor="middle" font-size="9.5" fill="#555">from feature</text>
+
+  <rect x="162" y="48" width="644" height="320" fill="#ede0f5" stroke="#8b5db8" rx="8"/>
+  <text x="484" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#55237d">AI Gateway (platform capability)</text>
+
+  <rect x="196" y="100" width="138" height="54" fill="#d8eaf6" stroke="#5b9ec9" rx="5"/>
+  <text x="265" y="122" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Classifier</text>
+  <text x="265" y="139" text-anchor="middle" font-size="9.5" fill="#555">cheap model</text>
+
+  <rect x="392" y="86" width="124" height="42" fill="#d4edd8" stroke="#4a9e58" rx="5"/>
+  <text x="454" y="112" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e6b2a">Small model</text>
+  <rect x="392" y="144" width="124" height="42" fill="#f5e6d3" stroke="#c9956a" rx="5"/>
+  <text x="454" y="170" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7a4a1e">Medium model</text>
+  <rect x="392" y="202" width="124" height="42" fill="#fde8e8" stroke="#c94a4a" rx="5"/>
+  <text x="454" y="228" text-anchor="middle" font-size="10.5" font-weight="600" fill="#8a1d1d">Large model</text>
+
+  <rect x="578" y="144" width="160" height="62" fill="#fce4ec" stroke="#d18aa6" rx="5"/>
+  <text x="658" y="166" text-anchor="middle" font-size="11" font-weight="600" fill="#a1325c">Budget controller</text>
+  <text x="658" y="184" text-anchor="middle" font-size="9.5" fill="#555">per-tenant rate limits</text>
+
+  <rect x="826" y="178" width="88" height="54" fill="#d4edd8" stroke="#4a9e58" rx="5"/>
+  <text x="870" y="201" text-anchor="middle" font-size="11" font-weight="600" fill="#1e6b2a">Output</text>
+  <text x="870" y="218" text-anchor="middle" font-size="9.5" fill="#555">response</text>
+
+  <!-- Caches -->
+  <rect x="196" y="270" width="138" height="42" fill="#d4edd8" stroke="#4a9e58" rx="5"/>
+  <text x="265" y="296" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e6b2a">Exact cache</text>
+  <rect x="352" y="270" width="138" height="42" fill="#d8eaf6" stroke="#5b9ec9" rx="5"/>
+  <text x="421" y="296" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5f8a">Prompt-prefix</text>
+  <rect x="508" y="270" width="138" height="42" fill="#fde8e8" stroke="#c94a4a" rx="5"/>
+  <text x="577" y="296" text-anchor="middle" font-size="10.5" font-weight="600" fill="#8a1d1d">Semantic cache</text>
+
+  <!-- Side platform capabilities -->
+  <rect x="668" y="254" width="108" height="28" fill="#f0f0f0" stroke="#ccc" rx="4"/>
+  <text x="722" y="272" text-anchor="middle" font-size="9.5" fill="#555">key vaulting</text>
+  <rect x="668" y="288" width="108" height="28" fill="#f0f0f0" stroke="#ccc" rx="4"/>
+  <text x="722" y="306" text-anchor="middle" font-size="9.5" fill="#555">audit logging</text>
+  <rect x="668" y="322" width="108" height="28" fill="#f0f0f0" stroke="#ccc" rx="4"/>
+  <text x="722" y="340" text-anchor="middle" font-size="9.5" fill="#555">guardrails</text>
+
+  <rect x="578" y="82" width="160" height="38" fill="#fff8f0" stroke="#c9956a" rx="5"/>
+  <text x="658" y="106" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7a4a1e">Alert + fallback</text>
+
+  <!-- Arrows -->
+  <line x1="128" y1="205" x2="162" y2="205" stroke="#999" stroke-width="1.5" marker-end="url(#ai-gateway-reference--arrow)"/>
+  <line x1="162" y1="205" x2="196" y2="127" stroke="#999" stroke-width="1.5" marker-end="url(#ai-gateway-reference--arrow)"/>
+  <line x1="334" y1="127" x2="392" y2="107" stroke="#999" stroke-width="1.5" marker-end="url(#ai-gateway-reference--arrow)"/>
+  <line x1="334" y1="127" x2="392" y2="165" stroke="#999" stroke-width="1.5" marker-end="url(#ai-gateway-reference--arrow)"/>
+  <line x1="334" y1="127" x2="392" y2="223" stroke="#999" stroke-width="1.5" marker-end="url(#ai-gateway-reference--arrow)"/>
+  <text x="346" y="96" font-size="9" fill="#555">simple</text>
+  <text x="344" y="158" font-size="9" fill="#555">standard</text>
+  <text x="344" y="216" font-size="9" fill="#555">complex</text>
+
+  <line x1="516" y1="107" x2="578" y2="166" stroke="#999" stroke-width="1.5" marker-end="url(#ai-gateway-reference--arrow)"/>
+  <line x1="516" y1="165" x2="578" y2="175" stroke="#999" stroke-width="1.5" marker-end="url(#ai-gateway-reference--arrow)"/>
+  <line x1="516" y1="223" x2="578" y2="184" stroke="#999" stroke-width="1.5" marker-end="url(#ai-gateway-reference--arrow)"/>
+  <line x1="738" y1="175" x2="826" y2="205" stroke="#999" stroke-width="1.5" marker-end="url(#ai-gateway-reference--arrow)"/>
+  <line x1="658" y1="144" x2="658" y2="120" stroke="#999" stroke-width="1.5" marker-end="url(#ai-gateway-reference--arrow)"/>
+  <text x="674" y="136" font-size="9" fill="#666">budget exceeded</text>
+
+  <path d="M265 270 C290 238, 330 220, 826 205" fill="none" stroke="#4a9e58" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#ai-gateway-reference--arrow)"/>
+  <text x="284" y="248" font-size="9" fill="#1e6b2a">hit</text>
+  <path d="M421 270 C420 240, 430 206, 440 128" fill="none" stroke="#5b9ec9" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#ai-gateway-reference--arrow)"/>
+  <text x="434" y="250" font-size="9" fill="#1d5f8a">hit (partial)</text>
+  <path d="M577 270 C616 236, 718 218, 826 205" fill="none" stroke="#c94a4a" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#ai-gateway-reference--arrow)"/>
+  <text x="610" y="250" font-size="9" fill="#8a1d1d">hit (lossy)</text>
+
+  <text x="470" y="398" text-anchor="middle" font-size="11" fill="#555">Centralise routing, caching, fallback, rate limits, key vaulting, cost attribution, audit logging, and guardrails behind one boundary.</text>
+</svg>

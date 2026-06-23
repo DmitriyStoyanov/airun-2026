@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="920" height="400" fill="#fafafa" rx="8"/>
+
+  <text x="460" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Deep path — nine-kata Practitioner bridge for one AI feature</text>
+
+  <!-- Phase ribbon -->
+  <rect x="18" y="46" width="126" height="40" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="81" y="70" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Frame</text>
+  <rect x="144" y="46" width="126" height="40" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="207" y="70" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Investigate</text>
+  <rect x="270" y="46" width="126" height="40" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="333" y="64" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5f8a">Define &amp;</text>
+  <text x="333" y="78" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5f8a">Validate</text>
+  <rect x="396" y="46" width="126" height="40" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="459" y="64" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7a4a1e">Prioritise &amp;</text>
+  <text x="459" y="78" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7a4a1e">Plan</text>
+  <rect x="522" y="46" width="126" height="40" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="585" y="70" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">Design</text>
+  <rect x="648" y="46" width="126" height="40" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="711" y="70" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">Develop</text>
+  <rect x="774" y="46" width="126" height="40" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="837" y="64" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e6b2a">Evaluate &amp;</text>
+  <text x="837" y="78" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e6b2a">Operate</text>
+
+  <!-- Row 1: K 3.D.1 through K 3.D.5 -->
+  <rect x="22" y="112" width="166" height="76" fill="#eef5fc" stroke="#5b9ec9" rx="4"/>
+  <text x="105" y="132" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">K 3.D.1</text>
+  <text x="105" y="149" text-anchor="middle" font-size="10" fill="#333">Gate feature</text>
+  <text x="105" y="162" text-anchor="middle" font-size="10" fill="#333">and boundary</text>
+  <text x="105" y="179" text-anchor="middle" font-size="9" fill="#666">01-feasibility-and-scope.md</text>
+
+  <rect x="198" y="112" width="166" height="76" fill="#eef5fc" stroke="#5b9ec9" rx="4"/>
+  <text x="281" y="132" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">K 3.D.2</text>
+  <text x="281" y="149" text-anchor="middle" font-size="10" fill="#333">Synthesize evidence</text>
+  <text x="281" y="162" text-anchor="middle" font-size="10" fill="#333">and governance</text>
+  <text x="281" y="179" text-anchor="middle" font-size="9" fill="#666">02-synthesis-and-governance.md</text>
+
+  <rect x="374" y="112" width="166" height="76" fill="#eef5fc" stroke="#5b9ec9" rx="4"/>
+  <text x="457" y="132" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">K 3.D.3</text>
+  <text x="457" y="149" text-anchor="middle" font-size="10" fill="#333">Commit prompt rules</text>
+  <text x="457" y="162" text-anchor="middle" font-size="10" fill="#333">and context</text>
+  <text x="457" y="179" text-anchor="middle" font-size="9" fill="#666">03-prompt-rules.md</text>
+
+  <rect x="550" y="112" width="166" height="76" fill="#fbf3e9" stroke="#c9956a" rx="4"/>
+  <text x="633" y="132" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">K 3.D.4</text>
+  <text x="633" y="149" text-anchor="middle" font-size="10" fill="#333">Generate and audit</text>
+  <text x="633" y="162" text-anchor="middle" font-size="10" fill="#333">behavioural concept</text>
+  <text x="633" y="179" text-anchor="middle" font-size="9" fill="#666">04-concept-and-audit.md</text>
+
+  <rect x="726" y="112" width="166" height="76" fill="#fbf3e9" stroke="#c9956a" rx="4"/>
+  <text x="809" y="132" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">K 3.D.5</text>
+  <text x="809" y="149" text-anchor="middle" font-size="10" fill="#333">Map happy and</text>
+  <text x="809" y="162" text-anchor="middle" font-size="10" fill="#333">sad paths</text>
+  <text x="809" y="179" text-anchor="middle" font-size="9" fill="#666">05-conversation-flow.md</text>
+
+  <line x1="188" y1="150" x2="198" y2="150" stroke="#999" stroke-width="1.5" marker-end="url(#deep-kata-spine--arrow)"/>
+  <line x1="364" y1="150" x2="374" y2="150" stroke="#999" stroke-width="1.5" marker-end="url(#deep-kata-spine--arrow)"/>
+  <line x1="540" y1="150" x2="550" y2="150" stroke="#999" stroke-width="1.5" marker-end="url(#deep-kata-spine--arrow)"/>
+  <line x1="716" y1="150" x2="726" y2="150" stroke="#999" stroke-width="1.5" marker-end="url(#deep-kata-spine--arrow)"/>
+  <line x1="809" y1="188" x2="809" y2="232" stroke="#999" stroke-width="1.5" marker-end="url(#deep-kata-spine--arrow)"/>
+
+  <!-- Row 2: K 3.D.6 through K 3.D.9, right to left -->
+  <rect x="638" y="232" width="254" height="76" fill="#fbf3e9" stroke="#c9956a" rx="4"/>
+  <text x="765" y="252" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">K 3.D.6</text>
+  <text x="765" y="269" text-anchor="middle" font-size="10" fill="#333">Write AI-aware AC and agent-ready SPEC</text>
+  <text x="765" y="286" text-anchor="middle" font-size="9" fill="#666">06-spec-and-ac.md</text>
+
+  <rect x="374" y="232" width="254" height="76" fill="#fbf3e9" stroke="#c9956a" rx="4"/>
+  <text x="501" y="252" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">K 3.D.7</text>
+  <text x="501" y="269" text-anchor="middle" font-size="10" fill="#333">Build the prototype evidence path</text>
+  <text x="501" y="286" text-anchor="middle" font-size="9" fill="#666">07-code-prototype/</text>
+
+  <rect x="198" y="232" width="166" height="76" fill="#fbf3e9" stroke="#c9956a" rx="4"/>
+  <text x="281" y="252" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">K 3.D.8</text>
+  <text x="281" y="269" text-anchor="middle" font-size="10" fill="#333">Design trust surface</text>
+  <text x="281" y="282" text-anchor="middle" font-size="10" fill="#333">and risk register</text>
+  <text x="281" y="299" text-anchor="middle" font-size="9" fill="#666">08-trust-surface...</text>
+
+  <rect x="22" y="232" width="166" height="76" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="105" y="252" text-anchor="middle" font-size="11" font-weight="600" fill="#1e6b2a">K 3.D.9</text>
+  <text x="105" y="269" text-anchor="middle" font-size="10" fill="#333">Evaluate and close</text>
+  <text x="105" y="282" text-anchor="middle" font-size="10" fill="#333">feedback loop</text>
+  <text x="105" y="299" text-anchor="middle" font-size="9" fill="#666">09-eval-and-feedback.md</text>
+
+  <line x1="638" y1="270" x2="628" y2="270" stroke="#999" stroke-width="1.5" marker-end="url(#deep-kata-spine--arrow)"/>
+  <line x1="374" y1="270" x2="364" y2="270" stroke="#999" stroke-width="1.5" marker-end="url(#deep-kata-spine--arrow)"/>
+  <line x1="198" y1="270" x2="188" y2="270" stroke="#999" stroke-width="1.5" marker-end="url(#deep-kata-spine--arrow)"/>
+
+  <!-- Core handoff emphasis -->
+  <rect x="368" y="318" width="524" height="34" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="630" y="339" text-anchor="middle" font-size="11" fill="#55237d">Core downstream handoff: SPEC + prototype evidence + trust/risk pack + evaluation signals</text>
+  <line x1="765" y1="308" x2="765" y2="318" stroke="#8b5db8" stroke-width="1.2"/>
+  <line x1="501" y1="308" x2="501" y2="318" stroke="#8b5db8" stroke-width="1.2"/>
+  <line x1="281" y1="308" x2="281" y2="336" stroke="#8b5db8" stroke-width="1.2"/>
+  <line x1="105" y1="308" x2="368" y2="336" stroke="#8b5db8" stroke-width="1.2"/>
+
+  <!-- Legend -->
+  <rect x="18" y="360" width="14" height="14" rx="2" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="38" y="371" font-size="10" fill="#666">Discover / define</text>
+  <rect x="160" y="360" width="14" height="14" rx="2" fill="#f5e6d3" stroke="#c9956a"/>
+  <text x="180" y="371" font-size="10" fill="#666">Design / develop</text>
+  <rect x="296" y="360" width="14" height="14" rx="2" fill="#d4edd8" stroke="#4a9e58"/>
+  <text x="316" y="371" font-size="10" fill="#666">Evaluate / operate</text>
+  <text x="460" y="390" text-anchor="middle" font-size="10" fill="#888">Nine connected katas · one Meridian feature · Practitioner bridge, not AI-native system ownership.</text>
+
+  <defs>
+    <marker id="deep-kata-spine--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+</svg>

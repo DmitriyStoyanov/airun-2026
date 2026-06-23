@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 382" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="900" height="382" fill="#fafafa" rx="8"/>
+
+  <text x="450" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Affected-area map for the refund decisioner change</text>
+
+  <rect x="332" y="142" width="236" height="82" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="450" y="168" text-anchor="middle" font-size="12" font-weight="600" fill="#55237d">Spoiled-item complaints</text>
+  <text x="450" y="190" text-anchor="middle" font-size="10.5" fill="#444">Refund decisioner story</text>
+  <text x="450" y="207" text-anchor="middle" font-size="10.5" fill="#444">Scope every touched surface.</text>
+
+  <line x1="365" y1="142" x2="207" y2="84" stroke="#999" stroke-width="1.2"/>
+  <line x1="450" y1="142" x2="450" y2="84" stroke="#999" stroke-width="1.2"/>
+  <line x1="535" y1="142" x2="693" y2="84" stroke="#999" stroke-width="1.2"/>
+  <line x1="385" y1="224" x2="210" y2="285" stroke="#999" stroke-width="1.2"/>
+  <line x1="515" y1="224" x2="690" y2="285" stroke="#999" stroke-width="1.2"/>
+
+  <rect x="58" y="56" width="238" height="58" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="177" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Classifier prompt</text>
+  <text x="76" y="100" font-size="9.5" fill="#444">Persona and intent handling.</text>
+
+  <rect x="331" y="56" width="238" height="58" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="450" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Policy-lookup tool</text>
+  <text x="349" y="100" font-size="9.5" fill="#444">Policy clauses and tool result shape.</text>
+
+  <rect x="604" y="56" width="238" height="58" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="723" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">Payments API</text>
+  <text x="622" y="100" font-size="9.5" fill="#444">Refund amount and approval path.</text>
+
+  <rect x="58" y="256" width="238" height="58" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="177" y="280" text-anchor="middle" font-size="11" font-weight="600" fill="#1e6b2a">Customer-service handoff</text>
+  <text x="76" y="300" font-size="9.5" fill="#444">Queue routing and agent context.</text>
+
+  <rect x="604" y="256" width="238" height="58" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="723" y="280" text-anchor="middle" font-size="11" font-weight="600" fill="#1e6b2a">Financial-controls dashboard</text>
+  <text x="622" y="300" font-size="9.5" fill="#444">Audit visibility for refund decisions.</text>
+
+  <rect x="236" y="332" width="428" height="32" fill="#f0f0f0" stroke="#ccc" rx="4"/>
+  <text x="450" y="353" text-anchor="middle" font-size="10.5" fill="#555">Each spoke needs: test or skip, why, and who owns the answer.</text>
+</svg>

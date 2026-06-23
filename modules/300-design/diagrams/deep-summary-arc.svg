@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="760" height="300" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Deep theory arc — Intermediate → Advanced → Expert</text>
+  <text x="380" y="42" text-anchor="middle" font-size="10" fill="#777">AI threads through the Frame → Investigate → Define &amp; Validate → Develop → Evaluate spine.</text>
+
+  <!-- Column 1 — Intermediate -->
+  <rect x="16" y="56" width="224" height="34" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="128" y="72" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">Intermediate</text>
+  <text x="128" y="85" text-anchor="middle" font-size="9" fill="#1d5f8a">scope gates &amp; AI-accelerated production</text>
+  <rect x="16" y="96" width="224" height="164" fill="#eef5fc" stroke="#5b9ec9" rx="4"/>
+  <rect x="28" y="120" width="200" height="30" fill="#fff" stroke="#9cc3de" rx="3"/>
+  <text x="128" y="139" text-anchor="middle" font-size="10" fill="#333">Frame — AI-driven discovery</text>
+  <rect x="28" y="160" width="200" height="30" fill="#fff" stroke="#9cc3de" rx="3"/>
+  <text x="128" y="179" text-anchor="middle" font-size="10" fill="#333">Design — AI-augmented production</text>
+
+  <!-- Column 2 — Advanced -->
+  <rect x="268" y="56" width="224" height="34" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="380" y="72" text-anchor="middle" font-size="12" font-weight="600" fill="#7a4a1e">Advanced</text>
+  <text x="380" y="85" text-anchor="middle" font-size="9" fill="#7a4a1e">governance, handoff &amp; evaluation</text>
+  <rect x="268" y="96" width="224" height="164" fill="#fbf3e9" stroke="#c9956a" rx="4"/>
+  <rect x="280" y="110" width="200" height="30" fill="#fff" stroke="#dcb78e" rx="3"/>
+  <text x="380" y="129" text-anchor="middle" font-size="10" fill="#333">Define &amp; Validate — governance</text>
+  <rect x="280" y="148" width="200" height="30" fill="#fff" stroke="#dcb78e" rx="3"/>
+  <text x="380" y="167" text-anchor="middle" font-size="10" fill="#333">Develop — design orchestration</text>
+  <rect x="280" y="186" width="200" height="30" fill="#fff" stroke="#dcb78e" rx="3"/>
+  <text x="380" y="205" text-anchor="middle" font-size="10" fill="#333">Evaluate — AI UX evaluation</text>
+
+  <!-- Column 3 — Expert -->
+  <rect x="520" y="56" width="224" height="34" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="632" y="72" text-anchor="middle" font-size="12" font-weight="600" fill="#1e6b2a">Expert</text>
+  <text x="632" y="85" text-anchor="middle" font-size="9" fill="#1e6b2a">trust, operation &amp; boundary control</text>
+  <rect x="520" y="96" width="224" height="164" fill="#eef8f0" stroke="#4a9e58" rx="4"/>
+  <rect x="532" y="104" width="200" height="26" fill="#fff" stroke="#9ccfa8" rx="3"/>
+  <text x="632" y="121" text-anchor="middle" font-size="10" fill="#333">Conversational design</text>
+  <rect x="532" y="135" width="200" height="26" fill="#fff" stroke="#9ccfa8" rx="3"/>
+  <text x="632" y="152" text-anchor="middle" font-size="10" fill="#333">Trust &amp; safety UX patterns</text>
+  <rect x="532" y="166" width="200" height="26" fill="#fff" stroke="#9ccfa8" rx="3"/>
+  <text x="632" y="183" text-anchor="middle" font-size="10" fill="#333">Feedback loop design</text>
+  <rect x="532" y="197" width="200" height="26" fill="#fff" stroke="#9ccfa8" rx="3"/>
+  <text x="632" y="214" text-anchor="middle" font-size="10" fill="#333">Service &amp; strategy</text>
+  <rect x="532" y="228" width="200" height="26" fill="#fff" stroke="#9ccfa8" rx="3"/>
+  <text x="632" y="245" text-anchor="middle" font-size="10" fill="#333">AI-native boundary → escalate</text>
+
+  <!-- Arrows between tiers -->
+  <line x1="244" y1="73" x2="264" y2="73" stroke="#999" stroke-width="1.5" marker-end="url(#deep-summary-arc--arrow)"/>
+  <line x1="496" y1="73" x2="516" y2="73" stroke="#999" stroke-width="1.5" marker-end="url(#deep-summary-arc--arrow)"/>
+
+  <!-- Footer -->
+  <text x="380" y="284" text-anchor="middle" font-size="10" fill="#888">Feature-scope Practitioner bridge: gate → generate-and-audit → contract → trust, operate, and escalate.</text>
+
+  <defs>
+    <marker id="deep-summary-arc--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+</svg>

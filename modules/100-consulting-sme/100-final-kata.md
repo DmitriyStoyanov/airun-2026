@@ -4,7 +4,7 @@ series_id: 1.W
 module_id: 100
 title: Final Kata — Author a project-grounded Consulting/SME role-agent
 created: 2026-05-25
-last_reviewed: 2026-06-15
+last_reviewed: 2026-06-19
 status: review
 persona: all-learners
 reference_case: Meridian

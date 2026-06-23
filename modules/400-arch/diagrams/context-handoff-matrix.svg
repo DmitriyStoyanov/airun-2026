@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="700" height="300" fill="#fafafa" rx="8"/>
+
+  <text x="350" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The handoff matrix — which agent reads which context</text>
+  <text x="350" y="44" text-anchor="middle" font-size="11" fill="#666">a dot means that agent consumes that context</text>
+
+  <!-- matrix background -->
+  <rect x="200" y="86" width="480" height="192" fill="#ffffff" stroke="#dddddd" rx="4"/>
+
+  <!-- agent column headers -->
+  <text x="248" y="74" text-anchor="middle" font-size="12" font-weight="600" fill="#333">AI BA</text>
+  <text x="344" y="74" text-anchor="middle" font-size="12" font-weight="600" fill="#333">AI QA</text>
+  <text x="440" y="74" text-anchor="middle" font-size="12" font-weight="600" fill="#333">AI Engineer</text>
+  <text x="536" y="74" text-anchor="middle" font-size="12" font-weight="600" fill="#333">AI DevOps</text>
+  <text x="632" y="74" text-anchor="middle" font-size="12" font-weight="600" fill="#333">AI Security</text>
+
+  <!-- column dividers -->
+  <line x1="296" y1="86" x2="296" y2="278" stroke="#eeeeee"/>
+  <line x1="392" y1="86" x2="392" y2="278" stroke="#eeeeee"/>
+  <line x1="488" y1="86" x2="488" y2="278" stroke="#eeeeee"/>
+  <line x1="584" y1="86" x2="584" y2="278" stroke="#eeeeee"/>
+  <!-- row dividers -->
+  <line x1="200" y1="134" x2="680" y2="134" stroke="#eeeeee"/>
+  <line x1="200" y1="182" x2="680" y2="182" stroke="#eeeeee"/>
+  <line x1="200" y1="230" x2="680" y2="230" stroke="#eeeeee"/>
+
+  <!-- context row labels -->
+  <rect x="20" y="88" width="176" height="44" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="108" y="114" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">Business</text>
+  <rect x="20" y="136" width="176" height="44" fill="#d6ead7" stroke="#66a36b" rx="4"/>
+  <text x="108" y="162" text-anchor="middle" font-size="12" font-weight="600" fill="#2e7d32">Product</text>
+  <rect x="20" y="184" width="176" height="44" fill="#ffe7c2" stroke="#d79a4e" rx="4"/>
+  <text x="108" y="210" text-anchor="middle" font-size="12" font-weight="600" fill="#b25e00">Architecture</text>
+  <rect x="20" y="232" width="176" height="44" fill="#ead9f5" stroke="#a875c9" rx="4"/>
+  <text x="108" y="258" text-anchor="middle" font-size="12" font-weight="600" fill="#6a1b9a">Engineering</text>
+
+  <!-- Business row (cy=110): BA, QA, Security -->
+  <circle cx="248" cy="110" r="9" fill="#1d5f8a"/>
+  <circle cx="344" cy="110" r="9" fill="#1d5f8a"/>
+  <circle cx="632" cy="110" r="9" fill="#1d5f8a"/>
+
+  <!-- Product row (cy=158): BA, QA, Engineer, Security -->
+  <circle cx="248" cy="158" r="9" fill="#2e7d32"/>
+  <circle cx="344" cy="158" r="9" fill="#2e7d32"/>
+  <circle cx="440" cy="158" r="9" fill="#2e7d32"/>
+  <circle cx="632" cy="158" r="9" fill="#2e7d32"/>
+
+  <!-- Architecture row (cy=206): Engineer, DevOps, Security -->
+  <circle cx="440" cy="206" r="9" fill="#b25e00"/>
+  <circle cx="536" cy="206" r="9" fill="#b25e00"/>
+  <circle cx="632" cy="206" r="9" fill="#b25e00"/>
+
+  <!-- Engineering row (cy=254): Engineer, Security -->
+  <circle cx="440" cy="254" r="9" fill="#6a1b9a"/>
+  <circle cx="632" cy="254" r="9" fill="#6a1b9a"/>
+</svg>

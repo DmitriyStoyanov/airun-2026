@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 360" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="880" height="360" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="ccv-arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+  <text x="440" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The commercial control view — AI reconciles the signals, the manager owns the call</text>
+
+  <!-- Stage 1: inputs -->
+  <rect x="30" y="64" width="200" height="232" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="130" y="86" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Inputs</text>
+  <text x="46" y="118" font-size="10" fill="#1d5f8a">▸ Jira</text>
+  <text x="46" y="142" font-size="10" fill="#1d5f8a">▸ finance extracts</text>
+  <text x="46" y="166" font-size="10" fill="#1d5f8a">▸ staffing scenarios</text>
+  <text x="46" y="190" font-size="10" fill="#1d5f8a">▸ RAID logs</text>
+  <text x="46" y="214" font-size="10" fill="#1d5f8a">▸ status notes</text>
+  <text x="46" y="246" font-size="9" fill="#555">RAID = risks, assumptions,</text>
+  <text x="46" y="258" font-size="9" fill="#555">issues, dependencies</text>
+
+  <!-- arrow 1 -->
+  <line x1="234" y1="180" x2="314" y2="180" stroke="#999" stroke-width="1.8" marker-end="url(#ccv-arrow)"/>
+  <text x="274" y="172" text-anchor="middle" font-size="9" fill="#8b5db8">AI reconciles</text>
+
+  <!-- Stage 2: control view -->
+  <rect x="320" y="64" width="240" height="232" fill="#ede0f5" stroke="#8b5db8" stroke-width="1.5" rx="4"/>
+  <text x="440" y="86" text-anchor="middle" font-size="11" font-weight="600" fill="#55237d">Reconciled control view</text>
+  <text x="336" y="114" font-size="10" fill="#333">▸ budget burn</text>
+  <text x="336" y="134" font-size="10" fill="#333">▸ forecast</text>
+  <text x="336" y="154" font-size="10" fill="#333">▸ margin pressure</text>
+  <text x="336" y="174" font-size="10" fill="#333">▸ rate-card exposure</text>
+  <text x="336" y="194" font-size="10" fill="#333">▸ scope-change backlog</text>
+  <text x="336" y="214" font-size="10" fill="#333">▸ change-request ageing</text>
+  <text x="336" y="234" font-size="10" fill="#333">▸ release-readiness gaps</text>
+  <text x="336" y="254" font-size="10" fill="#333">▸ transition actions</text>
+
+  <!-- arrow 2 -->
+  <line x1="564" y1="180" x2="644" y2="180" stroke="#999" stroke-width="1.8" marker-end="url(#ccv-arrow)"/>
+  <text x="604" y="172" text-anchor="middle" font-size="9" fill="#1e6b2a">human owns</text>
+
+  <!-- Stage 3: decisions -->
+  <rect x="650" y="64" width="200" height="232" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="750" y="86" text-anchor="middle" font-size="11" font-weight="600" fill="#1e6b2a">Manager decides</text>
+  <text x="666" y="120" font-size="10" fill="#1e6b2a">▸ reforecast</text>
+  <text x="666" y="144" font-size="10" fill="#1e6b2a">▸ descope</text>
+  <text x="666" y="168" font-size="10" fill="#1e6b2a">▸ renegotiate</text>
+  <text x="666" y="192" font-size="10" fill="#1e6b2a">▸ change staffing</text>
+  <text x="666" y="216" font-size="10" fill="#1e6b2a">▸ move a release gate</text>
+  <text x="666" y="240" font-size="10" fill="#1e6b2a">▸ escalate</text>
+
+  <!-- footer -->
+  <text x="440" y="336" text-anchor="middle" font-size="10" fill="#888">The test: every adoption target names the commercial or delivery risk it reduces — and how the sponsor sees it by day 90.</text>
+</svg>

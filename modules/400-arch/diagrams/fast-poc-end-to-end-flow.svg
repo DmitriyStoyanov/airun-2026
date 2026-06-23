@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 360" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="920" height="360" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="fast-poc-end-to-end-flow--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+
+  <text x="460" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Fast PoC flow - unstructured input to a demonstrable spec-driven starter</text>
+
+  <rect x="32" y="96" width="118" height="66" fill="#ffffff" stroke="#c7c7c7" rx="6"/>
+  <text x="91" y="120" text-anchor="middle" font-size="10.5" font-weight="600" fill="#333">Raw input</text>
+  <text x="91" y="138" text-anchor="middle" font-size="9.5" fill="#555">RFP, notes,</text>
+  <text x="91" y="154" text-anchor="middle" font-size="9.5" fill="#555">transcript</text>
+
+  <rect x="178" y="96" width="128" height="66" fill="#f5e6d3" stroke="#c9956a" rx="6"/>
+  <text x="242" y="120" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7a4a1e">Technology Copilot</text>
+  <text x="242" y="138" text-anchor="middle" font-size="9.5" fill="#555">architecture</text>
+  <text x="242" y="154" text-anchor="middle" font-size="9.5" fill="#555">governance scenario</text>
+
+  <rect x="334" y="96" width="128" height="66" fill="#ede0f5" stroke="#8b5db8" rx="6"/>
+  <text x="398" y="120" text-anchor="middle" font-size="10.5" font-weight="600" fill="#55237d">Context ZIP</text>
+  <text x="398" y="138" text-anchor="middle" font-size="9.5" fill="#555">4 contexts, ADRs,</text>
+  <text x="398" y="154" text-anchor="middle" font-size="9.5" fill="#555">agent bundle</text>
+
+  <rect x="490" y="96" width="118" height="66" fill="#d8eaf6" stroke="#5b9ec9" rx="6"/>
+  <text x="549" y="120" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5f8a">Agentic IDE</text>
+  <text x="549" y="138" text-anchor="middle" font-size="9.5" fill="#555">opens the</text>
+  <text x="549" y="154" text-anchor="middle" font-size="9.5" fill="#555">workspace</text>
+
+  <rect x="636" y="96" width="116" height="66" fill="#d8eaf6" stroke="#5b9ec9" rx="6"/>
+  <text x="694" y="120" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5f8a">Spec-owner</text>
+  <text x="694" y="138" text-anchor="middle" font-size="9.5" fill="#555">context to</text>
+  <text x="694" y="154" text-anchor="middle" font-size="9.5" fill="#555">PRDs</text>
+
+  <rect x="780" y="96" width="108" height="66" fill="#d4edd8" stroke="#4a9e58" rx="6"/>
+  <text x="834" y="120" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e6b2a">POC agents</text>
+  <text x="834" y="138" text-anchor="middle" font-size="9.5" fill="#555">implement, test,</text>
+  <text x="834" y="154" text-anchor="middle" font-size="9.5" fill="#555">demo</text>
+
+  <line x1="150" y1="129" x2="178" y2="129" stroke="#999" stroke-width="1.5" marker-end="url(#fast-poc-end-to-end-flow--arrow)"/>
+  <line x1="306" y1="129" x2="334" y2="129" stroke="#999" stroke-width="1.5" marker-end="url(#fast-poc-end-to-end-flow--arrow)"/>
+  <line x1="462" y1="129" x2="490" y2="129" stroke="#999" stroke-width="1.5" marker-end="url(#fast-poc-end-to-end-flow--arrow)"/>
+  <line x1="608" y1="129" x2="636" y2="129" stroke="#999" stroke-width="1.5" marker-end="url(#fast-poc-end-to-end-flow--arrow)"/>
+  <line x1="752" y1="129" x2="780" y2="129" stroke="#999" stroke-width="1.5" marker-end="url(#fast-poc-end-to-end-flow--arrow)"/>
+
+  <rect x="172" y="228" width="576" height="52" fill="#fffdf8" stroke="#d7c9a8" rx="6"/>
+  <text x="460" y="252" text-anchor="middle" font-size="11" font-weight="600" fill="#665126">Smaller scope path</text>
+  <text x="460" y="270" text-anchor="middle" font-size="10" fill="#555">Use EPAM DIAL or a chat assistant to run the same four-context pass manually, then move the bundle into the IDE.</text>
+
+  <path d="M91 162 C120 230, 150 254, 172 254" fill="none" stroke="#999" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#fast-poc-end-to-end-flow--arrow)"/>
+  <path d="M748 254 C816 244, 844 198, 834 162" fill="none" stroke="#999" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#fast-poc-end-to-end-flow--arrow)"/>
+
+  <text x="460" y="326" text-anchor="middle" font-size="11" fill="#555">The output is not a finished system. It is a governed starter that lets spec, implementation, and test agents move with shared context.</text>
+</svg>

@@ -67,6 +67,8 @@ dependency_fallback: artefacts/400-wide/_fallbacks/4.W.7.sample.md
 
 **Superpower moment.** You built an assistant that answers "what does this change cost the architecture?" in five minutes instead of three meetings.
 
+**AI speed/scale moment.** The agent compresses the three-meeting, four-hour impact analysis — building the utility tree, walking every ADR, scoring each NFR delta — into a two-to-three-minute run, so the architect's time moves from assembling the analysis to judging the recommendation it produces.
+
 **Steps.**
 
 1. Open `meridian-arch-agents/arch-impact/AGENT.md`. Write the **Purpose** section: one paragraph, name what change-types the agent handles (additions, replacements, removals), name what it explicitly does NOT do (cost the change in dollars — that needs a separate finance review).
@@ -75,6 +77,8 @@ dependency_fallback: artefacts/400-wide/_fallbacks/4.W.7.sample.md
 4. Write the **Tools** the agent requires (use Deep Theory §4.6.1 — Agent Contracts format): `read_arch_pack(path)` returns the six files; `lookup_adr(id)` returns the ADR body; `query_nfr(family)` returns NFR rows for a family; optional `web_search(query)` for benchmark data. For each tool: input schema, output schema, error mode. Then write the **Instructions** — the prompt the agent runs through, broken into phases: (1) parse change description, (2) read arch pack, (3) build utility tree for *this* change, (4) walk each ADR, (5) score each NFR delta, (6) produce risks, (7) emit recommendation. Cap the instruction at ~500 words.
 5. Write the **Constraints** (what the agent must not do) and **Observability** sections. Constraints: do not generate ADR revisions itself (that is a separate agent); do not approve the change; do not silently omit NFRs whose impact is unclear (force `unknown — needs benchmark`). Observability: log the utility tree, log every ADR lookup, log the NFR matrix as structured JSON for the eval pipeline.
 6. Run the agent manually against the LLM-personalization change. Follow your own instructions step by step, using only the tools you specified. Write the output into `sample-run.md`. Time yourself — if the manual run takes more than 10 minutes, your instruction is too vague (good agents finish in 2–3 minutes when run by an LLM).
+
+**Human-owned call.** You own the `accept` / `accept-with-revisions` / `reject` / `defer-to-spike` recommendation and the human-owned-decisions the agent flags out of scope — the budget approval, the legal PII sign-off, the SCA-flow change. The agent reports the trade-offs; the architect decides whether the change ships.
 
 **Tips:**
 
@@ -126,6 +130,8 @@ dependency_fallback: artefacts/400-wide/_fallbacks/4.W.5.sample.md
 
 **Superpower moment.** You built a reviewer that catches the architecture rule everyone forgets — on every pull request, automatically.
 
+**AI speed/scale moment.** The agent reads every ADR's Agent-Readable Summary against every PR diff on every pull request — coverage no human reviewer sustains across a six-squad monorepo — so the architect's attention moves from re-reading ADRs at review time to tuning the rules the agent matches against.
+
 **Steps.**
 
 1. Write the **Purpose**: the agent runs on every PR opened in the Meridian monorepo (or its design-doc equivalent) and produces a verdict `compliant` / `requires-revision` / `blocking-violation` with citations. Out of scope: deciding whether a violation is acceptable (that requires a new ADR or exception).
@@ -134,6 +140,8 @@ dependency_fallback: artefacts/400-wide/_fallbacks/4.W.5.sample.md
 4. Write **Tools** and **Instructions**. Tools: `parse_diff(payload)`; `load_rules(path)` → list of rule objects with Agent-Readable Summary as the constraint; `match_rule_to_diff(rule, diff)` → matches found; `lookup_owner(file_path)` → reviewer mapping from a `CODEOWNERS`-equivalent. Instructions: phase 1 parse diff, phase 2 load rules, phase 3 for each rule run match-to-diff, phase 4 aggregate verdict. Cap instruction at ~400 words.
 5. Write **Constraints** and **Observability**. Constraints: agent never auto-approves; agent never modifies the diff; agent never invents an ADR ID. Observability: log every rule that was evaluated (yes — even the ones that didn't fire — because absence of a fire is signal); log the diff parse output; emit Prometheus-style counters for `governance_violations_total{adr_id, severity}` so trends are visible.
 6. Run the agent manually against the test PR. Expected verdict: `blocking-violation` citing ADR-002. The agent's suggested fix should be "publish a `stock-requested` event to Kafka and consume from Cart Service" — *not* "rewrite Inventory Service."
+
+**Human-owned call.** You own whether a flagged violation is acceptable — granting an exception or writing a new ADR is the architect's call, never the agent's. The agent flags and routes to the right reviewer; the human decides whether the rule bends.
 
 **Tips:**
 
@@ -183,6 +191,8 @@ dependency_fallback: artefacts/400-wide/_fallbacks/4.W.7.sample.md
 
 **Superpower moment.** You built a generator that hands each team exactly the rules they need to start work — and nothing they don't.
 
+**AI speed/scale moment.** One agent run produces a scoped onboarding bundle per squad — filtering the pack to owned containers, ADRs, NFRs, and patterns — so six tailored packs come out in minutes instead of six hand-curated Confluence pages, and the architect's effort moves from writing handoffs to defining each squad's scope brief.
+
 **Steps.**
 
 1. Write the **Purpose**: the agent produces a per-squad bundle that any AI tool (Claude Code, Cursor, Copilot) can read at the start of a session to know the squad's bounded context — the containers they own, the ADRs that govern them, the NFRs they must meet, the patterns they should reuse.
@@ -191,6 +201,8 @@ dependency_fallback: artefacts/400-wide/_fallbacks/4.W.7.sample.md
 4. Write **Tools** and **Instructions**. Tools: `read_pack(path)`; `read_squad_brief(path)`; `filter_by_containers(item, container_list)` → returns items intersecting the squad's containers; `format_rule_file(template, content, recipient_seniority)` → applies more vs less inline explanation based on seniority. Instructions: phase 1 parse brief, phase 2 load pack, phase 3 filter pack to squad scope, phase 4 generate each output file using templates, phase 5 cross-check (every container the squad owns has at least one NFR; every ADR with a relevant ARS is in the bundle).
 5. Write **Constraints** and **Observability**. Constraints: never invent rules not in the source pack; never widen the squad's scope beyond what the brief lists; flag missing context (if a squad owns Checkout but the pack has no checkout-specific NFR, emit a `coverage-gap`). Observability: log which pack items were filtered in vs out, and why; emit `handoff_coverage_total{squad, item_type}`.
 6. Run manually for this Identity squad brief: **Squad: Identity. Owned containers: Identity Service, Auth0 (managed config), session-cache layer. In-flight: Phase 1 unified-identity migration from 6 regional CRMs. Recipient seniority: mixed (2 seniors, 4 juniors).** Expected output: a `CLAUDE.md` mentioning Auth0 as the IdP, ADR-003 (Auth0 vs in-house) in escalation gates, GDPR consent NFR scoped in, no cost NFR (the squad doesn't own that container).
+
+**Human-owned call.** You own each squad's scope — which containers it owns, which features are in flight, what seniority the recipients are — and you read the `coverage-gap` flags to decide whether a squad's NFR set is actually complete. The agent fills the bundle from the scope you define; it never widens that scope on its own.
 
 **Tips:**
 
@@ -240,6 +252,8 @@ dependency_fallback: artefacts/400-wide/_fallbacks/4.W.3.sample.md
 
 **Superpower moment.** You built a documentation writer that can't make things up — every sentence points back to where it came from.
 
+**AI speed/scale moment.** The agent regenerates the five Arc42 sections from the pack on demand — weekly, or the moment a model changes — with a citation on every paragraph, so eighteen months of documentation stays current without the manual rewrite, and the architect's effort moves from drafting prose to curating the sections the agent can't source.
+
 **Steps.**
 
 1. Write the **Purpose**: the agent emits a draft of the five AI-generatable Arc42 sections — §1 Introduction & Goals, §3 System Scope & Context, §5 Building Block View, §8 Crosscutting Concepts, §9 Architecture Decisions. Out of scope: §4 Solution Strategy (requires human strategic intent), §6 Runtime View (specific scenarios — the agent can draft one but humans pick which), §10 Quality Requirements (NFR rationale — partially auto, partially human), §11–12 Risks/Glossary (human curation).
@@ -248,6 +262,8 @@ dependency_fallback: artefacts/400-wide/_fallbacks/4.W.3.sample.md
 4. Write **Tools** and **Instructions**. Tools: `read_pack(path)`; `extract_section(file, heading)` returns markdown chunk; `render_mermaid_as_text(mmd)` returns prose description of the diagram (the doc has both the embedded Mermaid and the prose description for screen readers and AI consumers); `cite(content, source)` appends `[source: file#anchor]`. Instructions: phase 1 load pack, phase 2 for each Arc42 section run the section-specific composer, phase 3 cross-check every claim has a citation, phase 4 fail if any claim is unsourced.
 5. Write **Constraints** and **Observability**. Constraints: never write a sentence without a source; never paraphrase an ADR's Decision (reproduce verbatim) — paraphrase loses constraint specificity; never include §4, §6, §10–12 in the auto-generated section list. Observability: emit `docs_citations_total{section}` so coverage is measurable; log any *uncited* claim as a hard failure.
 6. Run manually for the Meridian arch pack. Generate the five sections. Verify: every paragraph in §3 cites L1, every container paragraph in §5 cites its row in `02-containers.mmd`, every ADR summary in §9 quotes the ARS verbatim.
+
+**Human-owned call.** You own the sections the agent is barred from drafting — §4 Solution Strategy, §6 Runtime View scenario selection, §10 Quality Requirements rationale, §11–12 Risks and Glossary — because they need strategic intent the pack does not hold. The agent drafts what it can source; you write what requires judgement.
 
 **Tips:**
 
@@ -297,6 +313,8 @@ dependency_fallback: artefacts/400-deep/_fallbacks/4.D.1.sample.md
 
 **Superpower moment.** You designed a real AI feature end to end — including what happens when the AI is slow, wrong, or down.
 
+**AI speed/scale moment.** You use DIAL or CodeMie to draft and stress-test each of the six views — component map, request flow, fallback chain, cost model, security, observability — so the design that would take a multi-day workshop fits in 30 minutes, and your effort moves from drawing diagrams to deciding the latency budget, the fallback tiers, and the spend cap.
+
 **Steps.**
 
 1. **`01-component-map.mmd`** — render the 7 canonical AI components mapped to Meridian: API Gateway = Apollo Gateway; Input Guardrail = a new `PersonalizationGuardrail` container; Retrieval = Pinecone vector store with catalogue embeddings; Memory Store = Order Service (last 30 days) — note: no new memory tier, reuse the existing service; Prompt Assembly = a new `PersonalizationPromptBuilder` library inside Checkout Service; LLM = Anthropic Claude Haiku via Anthropic API; Tool Surface = none in Phase 3 (recommendation is a one-shot completion, no tool use); Output Guardrail = a `PersonalizationOutputValidator`; Eval Plane = async, sampling 5% of requests to a daily eval pipeline. Mark the SPOF (Anthropic API).
@@ -306,6 +324,8 @@ dependency_fallback: artefacts/400-deep/_fallbacks/4.D.1.sample.md
 5. **`05-security.md`** — three OWASP LLM risks ranked for this feature: (1) **LLM02 Sensitive Information Disclosure** — the prompt includes the customer's last 30 days of order history → control: PII-scrub before prompt assembly, GDPR Art. 22 sign-off for automated decisioning (Asha Sundaram); (2) **LLM01 Prompt Injection (indirect)** — product names in the catalogue are user-influenced (third-party seller titles) → control: input-guardrail strips role-switch patterns, output-guardrail enforces schema (4 SKU IDs from a known set); (3) **LLM06 Excessive Agency** — none in Phase 3 (no tool surface), revisit when tools added. Document the network egress control (Checkout Service can only reach `api.anthropic.com` on the LLM path).
 6. **`06-observability.md`** — what you watch in production and what pages a human. Name the four signal families and their source in this design: **metrics** (per-stage latency from `02-request-flow.mmd`, cost/request from `04-cost.md`, daily eval score from the 5% Eval Plane, output-guardrail block rate, fallback-tier hit rate); **traces** (one span per Pipe-and-Filter stage — input guard, retrieve, memory load, prompt assembly, Haiku call, output guard — so a slow request shows which stage spent the time); **logs** (every fallback activation with its trip reason, every guardrail block with the pattern matched, every PII-scrub action — these feed the replay store for post-incident analysis); **alerts** (p95 added latency > 800ms budget → page; daily spend > 110% forecast → page + activate routing-to-cheaper; eval score < 0.80 → model-review queue; fallback tier-2 rate > 5% → investigate Anthropic API health). Wire each signal to a consumer: the eval-score metric feeds the quality fitness function; the latency and block-rate metrics feed the circuit-breaker trip conditions (the content-validation trip from §4.7.9); the spend metric feeds the budget controller. No new dashboard tooling — these ride the platform's existing metrics/trace/log stack.
 7. Cross-reference pass. Each file links to the others where they intersect: `03-fallback.md` references `02-request-flow.mmd` latency budget for the tier-1 SLA; `04-cost.md` references `03-fallback.md` (rate-limit fallback also reduces cost in spikes); `05-security.md` references `01-component-map.mmd` (guardrail placements); `06-observability.md` references `02-request-flow.mmd` (per-stage traces), `03-fallback.md` (tier-hit-rate alerts), and `04-cost.md` (spend alert feeding the budget controller).
+
+**Human-owned call.** You own the design's load-bearing numbers and trade-offs — the 800ms p95 latency budget split across stages, the two-tier fallback policy (degrade vs hide), the per-region spend cap and its circuit-cut threshold, and the GDPR Art. 22 sign-off owner. The tools draft the views; the architect sets the budgets the views must hold to.
 
 **Tips:**
 

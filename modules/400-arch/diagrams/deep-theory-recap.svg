@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="760" height="320" fill="#fafafa" rx="8"/>
+
+  <text x="380" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Deep Theory recap — the durable takeaways</text>
+
+  <!-- central mental model banner -->
+  <rect x="40" y="40" width="680" height="46" fill="#1d5f8a" rx="6"/>
+  <text x="380" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">The superpower: mine and structure context so every downstream agent is accurate.</text>
+  <text x="380" y="78" text-anchor="middle" font-size="11" fill="#d8eaf6">Four contexts — Business · Product · Architecture · Engineering — each feeds named agents.</text>
+
+  <!-- pillar boxes: 3 cols x 2 rows -->
+  <!-- row 1 -->
+  <rect x="40" y="100" width="220" height="92" fill="#eef5fc" stroke="#5b9ec9" rx="6"/>
+  <text x="56" y="122" font-size="12" font-weight="700" fill="#1d5f8a">Simplest pattern that fits</text>
+  <text x="56" y="142" font-size="10" fill="#444">Multi-agent is a last resort.</text>
+  <text x="56" y="158" font-size="10" fill="#444">Ask first: does this need an</text>
+  <text x="56" y="172" font-size="10" fill="#444">LLM at all? (4.7.5)</text>
+
+  <rect x="270" y="100" width="220" height="92" fill="#e4f3e6" stroke="#66a36b" rx="6"/>
+  <text x="286" y="122" font-size="12" font-weight="700" fill="#2e7d32">Budgets → fitness functions</text>
+  <text x="286" y="142" font-size="10" fill="#444">An NFR budget that is not</text>
+  <text x="286" y="158" font-size="10" fill="#444">enforced in CI is an</text>
+  <text x="286" y="172" font-size="10" fill="#444">aspiration, not a constraint. (4.7.4)</text>
+
+  <rect x="500" y="100" width="220" height="92" fill="#fff4e0" stroke="#d79a4e" rx="6"/>
+  <text x="516" y="122" font-size="12" font-weight="700" fill="#9a5b00">An agent is a component</text>
+  <text x="516" y="142" font-size="10" fill="#444">It has a contract. The cost</text>
+  <text x="516" y="158" font-size="10" fill="#444">ceiling and scope boundary</text>
+  <text x="516" y="172" font-size="10" fill="#444">are the two lines teams skip. (4.6.1)</text>
+
+  <!-- row 2 -->
+  <rect x="40" y="200" width="220" height="92" fill="#fce4ec" stroke="#d18aa6" rx="6"/>
+  <text x="56" y="222" font-size="12" font-weight="700" fill="#a1325c">Security is architecture</text>
+  <text x="56" y="242" font-size="10" fill="#444">Defense-in-depth across the</text>
+  <text x="56" y="258" font-size="10" fill="#444">pipeline — not a prompt</text>
+  <text x="56" y="272" font-size="10" fill="#444">suffix. (4.7.10)</text>
+
+  <rect x="270" y="200" width="220" height="92" fill="#ead9f5" stroke="#a875c9" rx="6"/>
+  <text x="286" y="222" font-size="12" font-weight="700" fill="#6a1b9a">Pipeline is portable</text>
+  <text x="286" y="242" font-size="10" fill="#444">Stages + handoffs are the</text>
+  <text x="286" y="258" font-size="10" fill="#444">architecture; the tool is</text>
+  <text x="286" y="272" font-size="10" fill="#444">implementation. (4.7.11)</text>
+
+  <rect x="500" y="200" width="220" height="92" fill="#e8eaf6" stroke="#7986cb" rx="6"/>
+  <text x="516" y="222" font-size="12" font-weight="700" fill="#3949ab">Fast PoC = velocity test</text>
+  <text x="516" y="242" font-size="10" fill="#444">40 min: raw requirements →</text>
+  <text x="516" y="258" font-size="10" fill="#444">SDD starter. A human accepts</text>
+  <text x="516" y="272" font-size="10" fill="#444">before the bundle runs. (4.7.13)</text>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="210" fill="#fafafa" rx="8"/>
+
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#7a8a99"/>
+    </marker>
+  </defs>
+
+  <text x="360" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The discovery-to-handoff arc — one journey, one feature</text>
+
+  <!-- Box 1 — Frame & gate -->
+  <rect x="16" y="48" width="102" height="74" rx="6" fill="#eaf2fb" stroke="#1565c0"/>
+  <text x="67" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="#0d47a1">1 · Frame &amp; gate</text>
+  <text x="67" y="92" text-anchor="middle" font-size="10" fill="#333">real job +</text>
+  <text x="67" y="106" text-anchor="middle" font-size="10" fill="#333">AI go / no-go</text>
+
+  <!-- Box 2 — Map journey -->
+  <rect x="133" y="48" width="102" height="74" rx="6" fill="#eaf2fb" stroke="#1565c0"/>
+  <text x="184" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="#0d47a1">2 · Map journey</text>
+  <text x="184" y="92" text-anchor="middle" font-size="10" fill="#333">find the worst</text>
+  <text x="184" y="106" text-anchor="middle" font-size="10" fill="#333">moment</text>
+
+  <!-- Box 3 — Workshop -->
+  <rect x="250" y="48" width="102" height="74" rx="6" fill="#eaf2fb" stroke="#1565c0"/>
+  <text x="301" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="#0d47a1">3 · Workshop</text>
+  <text x="301" y="92" text-anchor="middle" font-size="10" fill="#333">close one</text>
+  <text x="301" y="106" text-anchor="middle" font-size="10" fill="#333">named decision</text>
+
+  <!-- Box 4 — Prototype -->
+  <rect x="367" y="48" width="102" height="74" rx="6" fill="#eaf2fb" stroke="#1565c0"/>
+  <text x="418" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="#0d47a1">4 · Prototype</text>
+  <text x="418" y="92" text-anchor="middle" font-size="10" fill="#333">rough,</text>
+  <text x="418" y="106" text-anchor="middle" font-size="10" fill="#333">clickable</text>
+
+  <!-- Box 5 — Validate -->
+  <rect x="484" y="48" width="102" height="74" rx="6" fill="#eaf2fb" stroke="#1565c0"/>
+  <text x="535" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="#0d47a1">5 · Validate</text>
+  <text x="535" y="92" text-anchor="middle" font-size="10" fill="#333">task-based,</text>
+  <text x="535" y="106" text-anchor="middle" font-size="10" fill="#333">not opinions</text>
+
+  <!-- Box 6 — Handoff -->
+  <rect x="601" y="48" width="103" height="74" rx="6" fill="#eaf2fb" stroke="#1565c0"/>
+  <text x="652" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="#0d47a1">6 · Handoff</text>
+  <text x="652" y="92" text-anchor="middle" font-size="10" fill="#333">CONTEXT + SPEC</text>
+  <text x="652" y="106" text-anchor="middle" font-size="10" fill="#333">+ tokens</text>
+
+  <!-- Arrows between boxes -->
+  <line x1="119" y1="85" x2="131" y2="85" stroke="#7a8a99" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="236" y1="85" x2="248" y2="85" stroke="#7a8a99" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="353" y1="85" x2="365" y2="85" stroke="#7a8a99" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="470" y1="85" x2="482" y2="85" stroke="#7a8a99" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="587" y1="85" x2="599" y2="85" stroke="#7a8a99" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Audit band -->
+  <rect x="16" y="142" width="688" height="34" rx="6" fill="#e6f4e9" stroke="#4a9e58"/>
+  <text x="360" y="164" text-anchor="middle" font-size="12" font-weight="600" fill="#1e6b2a">AI drafts each step; every output passes a human audit before it ships</text>
+
+  <!-- Footer -->
+  <text x="360" y="197" text-anchor="middle" font-size="11" fill="#555">Brand, accessibility from lived experience, ethics, and saying "no" stay human-owned.</text>
+</svg>

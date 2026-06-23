@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="800" height="350" fill="#fafafa" rx="8"/>
+  <text x="400" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Sigma engineering — tune the output distribution, then gate on mock-environment reality</text>
+
+  <!-- wide sigma -->
+  <rect x="20" y="44" width="375" height="78" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="207" y="66" text-anchor="middle" font-size="12" font-weight="600" fill="#7a4a1e">Wide sigma</text>
+  <text x="207" y="88" text-anchor="middle" font-size="9.5" fill="#7a4a1e">creative, variable output</text>
+  <text x="207" y="106" text-anchor="middle" font-size="9.5" fill="#666">acceptable for low-stakes generation</text>
+
+  <!-- narrow sigma -->
+  <rect x="405" y="44" width="375" height="78" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="592" y="66" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">Narrow sigma</text>
+  <text x="592" y="88" text-anchor="middle" font-size="9.5" fill="#1d5f8a">consistent, predictable output</text>
+  <text x="592" y="106" text-anchor="middle" font-size="9.5" fill="#666">required for regulated, high-volume structured work</text>
+
+  <!-- levers strip -->
+  <rect x="20" y="134" width="760" height="32" fill="#f0f0f0" rx="3"/>
+  <text x="400" y="154" text-anchor="middle" font-size="9.5" fill="#555">Tuning levers: model selection · temperature · retrieval precision · prompt constraints · output validation · post-processing</text>
+
+  <!-- gate band -->
+  <rect x="20" y="182" width="760" height="124" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="400" y="204" text-anchor="middle" font-size="12" font-weight="600" fill="#55237d">Mock-environment test — the hard production gate</text>
+  <text x="400" y="224" text-anchor="middle" font-size="9.5" fill="#55237d">Release only when the measured operating point matches the business case on the five calibration metrics:</text>
+
+  <rect x="44" y="244" width="135" height="44" fill="#fafafa" stroke="#8b5db8" rx="4"/>
+  <text x="111" y="270" text-anchor="middle" font-size="9.5" fill="#55237d">task accuracy</text>
+  <rect x="192" y="244" width="135" height="44" fill="#fafafa" stroke="#8b5db8" rx="4"/>
+  <text x="259" y="270" text-anchor="middle" font-size="9.5" fill="#55237d">tokens per case</text>
+  <rect x="340" y="244" width="120" height="44" fill="#fafafa" stroke="#8b5db8" rx="4"/>
+  <text x="400" y="270" text-anchor="middle" font-size="9.5" fill="#55237d">HITL rate</text>
+  <rect x="473" y="244" width="120" height="44" fill="#fafafa" stroke="#8b5db8" rx="4"/>
+  <text x="533" y="270" text-anchor="middle" font-size="9.5" fill="#55237d">latency</text>
+  <rect x="606" y="244" width="150" height="44" fill="#fafafa" stroke="#8b5db8" rx="4"/>
+  <text x="681" y="270" text-anchor="middle" font-size="9.5" fill="#55237d">exception rate</text>
+
+  <text x="400" y="330" text-anchor="middle" font-size="10" fill="#888">Agents produce a distribution, not a deterministic output — calibration tunes its spread to the stakes</text>
+</svg>

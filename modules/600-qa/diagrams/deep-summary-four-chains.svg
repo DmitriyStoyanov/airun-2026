@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 312" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="312" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="360" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The four agentic QA chains — the L3 operating model</text>
+  <text x="360" y="42" text-anchor="middle" font-size="10" fill="#888">Cards left-to-right in dependency order: #1 produces the cases #3 automates, #3 builds the suite #2 runs, #2's report feeds #4.</text>
+
+  <!-- ===== Chain #1 — Test design ===== -->
+  <rect x="16" y="54" width="163" height="22" rx="4" fill="#4a78b0"/>
+  <text x="97" y="69" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">Chain #1 · Test design</text>
+  <rect x="16" y="76" width="163" height="142" rx="4" fill="#eef2f7" stroke="#ccd6e0"/>
+  <text x="24" y="92" font-size="9" font-weight="600" fill="#555">Trigger</text>
+  <text x="24" y="103" font-size="9" fill="#333">Story → "Ready for QA"</text>
+  <text x="24" y="120" font-size="9" font-weight="600" fill="#555">Owner</text>
+  <text x="24" y="131" font-size="9" fill="#333">Functional QA</text>
+  <rect x="22" y="140" width="151" height="26" rx="3" fill="#ede7f6" stroke="#b9a6dc"/>
+  <text x="29" y="150" font-size="8.5" font-weight="600" fill="#5e3aa0">AI move</text>
+  <text x="29" y="161" font-size="9" fill="#4a2d7a">AC-diff agent</text>
+  <text x="24" y="184" font-size="9" font-weight="600" fill="#555">Output</text>
+  <text x="24" y="195" font-size="9" fill="#333">Checklist + rubric &amp;</text>
+  <text x="24" y="206" font-size="9" fill="#333">golden deltas, in RTM</text>
+
+  <!-- ===== Chain #3 — Automation ===== -->
+  <rect x="191" y="54" width="163" height="22" rx="4" fill="#4a78b0"/>
+  <text x="272" y="69" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">Chain #3 · Automation</text>
+  <rect x="191" y="76" width="163" height="142" rx="4" fill="#eef2f7" stroke="#ccd6e0"/>
+  <text x="199" y="92" font-size="9" font-weight="600" fill="#555">Trigger</text>
+  <text x="199" y="103" font-size="9" fill="#333">Cases stable on 2 runs</text>
+  <text x="199" y="120" font-size="9" font-weight="600" fill="#555">Owner</text>
+  <text x="199" y="131" font-size="9" fill="#333">Test Automation Eng.</text>
+  <rect x="197" y="140" width="151" height="26" rx="3" fill="#ede7f6" stroke="#b9a6dc"/>
+  <text x="204" y="150" font-size="8.5" font-weight="600" fill="#5e3aa0">AI move</text>
+  <text x="204" y="161" font-size="9" fill="#4a2d7a">Healer loop (3·2·2 budget)</text>
+  <text x="199" y="184" font-size="9" font-weight="600" fill="#555">Output</text>
+  <text x="199" y="195" font-size="9" fill="#333">Script in CI +</text>
+  <text x="199" y="206" font-size="9" fill="#333">unhealable defects</text>
+
+  <!-- ===== Chain #2 — Regression ===== -->
+  <rect x="366" y="54" width="163" height="22" rx="4" fill="#4a78b0"/>
+  <text x="447" y="69" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">Chain #2 · Regression</text>
+  <rect x="366" y="76" width="163" height="142" rx="4" fill="#eef2f7" stroke="#ccd6e0"/>
+  <text x="374" y="92" font-size="9" font-weight="600" fill="#555">Trigger</text>
+  <text x="374" y="103" font-size="9" fill="#333">Code/prompt/model change</text>
+  <text x="374" y="120" font-size="9" font-weight="600" fill="#555">Owner</text>
+  <text x="374" y="131" font-size="9" fill="#333">FQA + Test Automation</text>
+  <rect x="372" y="140" width="151" height="26" rx="3" fill="#ede7f6" stroke="#b9a6dc"/>
+  <text x="379" y="150" font-size="8.5" font-weight="600" fill="#5e3aa0">AI move</text>
+  <text x="379" y="161" font-size="9" fill="#4a2d7a">Defect clustering (85%)</text>
+  <text x="374" y="184" font-size="9" font-weight="600" fill="#555">Output</text>
+  <text x="374" y="195" font-size="9" fill="#333">Triage report — unique</text>
+  <text x="374" y="206" font-size="9" fill="#333">defects, sev/pri, owner</text>
+
+  <!-- ===== Chain #4 — Production feedback ===== -->
+  <rect x="541" y="54" width="163" height="22" rx="4" fill="#c9802e"/>
+  <text x="622" y="69" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">Chain #4 · Prod feedback</text>
+  <rect x="541" y="76" width="163" height="142" rx="4" fill="#fdf0e2" stroke="#e0b277"/>
+  <text x="549" y="92" font-size="9" font-weight="600" fill="#555">Trigger</text>
+  <text x="549" y="103" font-size="9" fill="#333">A production signal</text>
+  <text x="549" y="120" font-size="9" font-weight="600" fill="#555">Owner</text>
+  <text x="549" y="131" font-size="9" fill="#333">FQA + Ops / Eng</text>
+  <rect x="547" y="140" width="151" height="26" rx="3" fill="#ede7f6" stroke="#b9a6dc"/>
+  <text x="554" y="150" font-size="8.5" font-weight="600" fill="#5e3aa0">AI move</text>
+  <text x="554" y="161" font-size="9" fill="#4a2d7a">Eval-as-monitor + calibrate</text>
+  <text x="549" y="184" font-size="9" font-weight="600" fill="#555">Output</text>
+  <text x="549" y="195" font-size="9" fill="#333">Release recommendation</text>
+  <text x="549" y="206" font-size="9" fill="#333">(human-signed)</text>
+
+  <!-- ===== Dependency arrows ===== -->
+  <defs>
+    <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#888"/>
+    </marker>
+  </defs>
+  <line x1="179" y1="248" x2="191" y2="248" stroke="#888" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="185" y="240" text-anchor="middle" font-size="8.5" fill="#777">cases</text>
+  <line x1="354" y1="248" x2="366" y2="248" stroke="#888" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="360" y="240" text-anchor="middle" font-size="8.5" fill="#777">suite</text>
+  <line x1="529" y1="248" x2="541" y2="248" stroke="#888" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="535" y="240" text-anchor="middle" font-size="8.5" fill="#777">report</text>
+
+  <!-- guide lines from card bottoms to the arrow row -->
+  <line x1="97" y1="218" x2="97" y2="248" stroke="#d8d8d8" stroke-width="1"/>
+  <line x1="272" y1="218" x2="272" y2="248" stroke="#d8d8d8" stroke-width="1"/>
+  <line x1="447" y1="218" x2="447" y2="248" stroke="#d8d8d8" stroke-width="1"/>
+  <line x1="622" y1="218" x2="622" y2="248" stroke="#d8d8d8" stroke-width="1"/>
+  <line x1="97" y1="248" x2="622" y2="248" stroke="#d8d8d8" stroke-width="1"/>
+
+  <!-- Footer -->
+  <text x="360" y="286" text-anchor="middle" font-size="11" fill="#888">Every QA task maps to one chain — the chain names its trigger, its AI-automation move, its output, and its human owner.</text>
+  <text x="360" y="302" text-anchor="middle" font-size="10" fill="#aaa">Chain #4's targeted regression is a scoped Chain #2 applied to a live incident.</text>
+</svg>

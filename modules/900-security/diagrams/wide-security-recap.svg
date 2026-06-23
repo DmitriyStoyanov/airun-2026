@@ -55,7 +55,7 @@
   <rect x="20" y="380" width="680" height="34" rx="4" fill="#eef4fb"/>
   <circle cx="44" cy="397" r="12" fill="#1a1a2e"/>
   <text x="44" y="401" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">7</text>
-  <text x="66" y="401" font-size="10" fill="#333">Every irreversible action needs a named, out-of-band, tested kill switch — untested is just a hypothesis.</text>
+  <text x="66" y="401" font-size="10" fill="#333">Every irreversible action needs a named, out-of-band, tested kill switch — untested, it's a hypothesis, not a control.</text>
 
   <!-- Footer -->
   <text x="360" y="430" text-anchor="middle" font-size="9.5" fill="#888">Draw it · score it · evidence one fix · know when to escalate to a specialist.</text>

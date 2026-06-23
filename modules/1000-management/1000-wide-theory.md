@@ -124,6 +124,8 @@ Two models sit behind every maturity claim. The first is *what* gets scored: the
 
 Most projects should aim for L2. An assessment is not required at L1, but is required at L2 and L3 — the level a team claims has to be scored against the rubric with the artefacts behind it.
 
+![The AI-SDLC maturity rubric as an L1→L3 ladder across the five dimensions — AI Capabilities (assisted→augmented→agentic), Reusability (siloed→shared→codified), AI Champions (sporadic→designated→embedded), Performance Tracking (partial→tracked→governed), and Daily Active Usage (low→majority >70%→prevalent >80%) — with L1 At Risk, L2 Baseline, L3 Frontier, and assessment required at L2+](diagrams/maturity-ladder-dimensions.svg)
+
 The second model is *who* drives the change. Adoption needs three named roles, and it stalls when any one is missing:
 - **Enthusiast** — the **AI Champion** who pilots tools and builds reusable assets; missing, and good practice never spreads past the person who found it.
 - **Manager** — the DM/PM who runs adoption as measured delivery; missing, and adoption is a side project no one is accountable for.

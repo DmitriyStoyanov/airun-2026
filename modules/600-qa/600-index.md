@@ -3,7 +3,7 @@ type: role-module
 module_id: 600
 title: Quality
 created: 2026-05-27
-last_reviewed: 2026-06-15
+last_reviewed: 2026-06-19
 status: review
 role_focus: [functional-qa, test-automation-engineer]
 audience_wide: all
@@ -28,15 +28,15 @@ tags: [quality, qa, evaluation, llm-as-judge, red-team, drift, bias]
 **Deep for:** Functional QA, Test Automation Engineer. Specialists in Performance, Security, and Data Quality testing read this module for the patterns and substitute their own checks.
 
 **Total time per learner:**
-- Wide path: 49 min Theory + ~90 min kata series + 60 min Final Kata ≈ 3.3h
+- Wide path: 50 min Theory + ~90 min kata series + 60 min Final Kata ≈ 3.3h
 - Deep path (own role): + 180 min Theory + ~180 min kata series ≈ +6h
 
-At L2, an AI-assistant QA writes test cases with AI in the loop and runs an ad-hoc eval to convince herself a feature works. At L3 the eval is infrastructure: the rubric is versioned with the prompt that produced it, the golden set grows on a documented cadence as production complaints arrive, the LLM-as-judge is calibrated against a hand-graded anchor set, and the release recommendation is a structured artefact a PM signs against. This module is the design of that system for an AI-enabled SDLC — built on the universal QA disciplines you already practice (ISTQB test design, IEEE 829 / ISO/IEC/IEEE 29119-3 test documentation, the ISO/IEC 25010 product-quality model and the ISO/IEC 25019:2023 quality-in-use model) and extended for non-deterministic outputs, model drift, and the failure modes that exist for AI features only.
+At L2, you write test cases with AI in the loop and run an ad-hoc eval to convince the team a feature works. At L3 the eval is infrastructure: the rubric is versioned with the prompt that produced it, the golden set grows on a documented cadence as production complaints arrive, the LLM-as-judge is calibrated against a hand-graded anchor set, and the release recommendation is a structured artefact a PM signs against. This module is the design of that system for an AI-enabled SDLC — built on the universal QA disciplines you already practice (ISTQB test design, IEEE 829 / ISO/IEC/IEEE 29119-3 test documentation, the ISO/IEC 25010 product-quality model and the ISO/IEC 25019:2023 quality-in-use model) and extended for non-deterministic outputs, model drift, and the failure modes that exist for AI features only.
 
 **Objectives**
 - **Learn to do:** build a risk-based test strategy and ship a test report + improvement backlog on a real app; specialists ship an eval harness + red-team + drift-monitor suite for an AI feature.
 - **Skills (role):** test planning, risk-driven case design, defect logging with RCA and guard tests, reporting.
-- **Skills (tooling):** AI case expansion, Faker/Mockaroo test data, Playwright execution, LLM-as-judge calibration, OWASP LLM Top-10 red-team taxonomy.
+- **Skills (tooling):** AI case expansion, Faker/Mockaroo test data, Playwright execution, LLM-as-judge calibration, OWASP LLM Top 10 (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#owasp-llm-top-10`) red-team taxonomy.
 - **Outcome:** test report + improvement backlog (Wide); eval pack (rubric + golden set + judge config + red-team log + drift plan + bias spot-check) plus a runnable QA agent/skill spec (Deep + Final Kata).
 - **Tested by:** the Wide artefact chain + the Deep eval/red-team suite + the Final Kata.
 
@@ -118,13 +118,13 @@ Where AI does not help (yet) — firmly human-owned:
 
 ### 0.6 — What changed at L2 (AI-assistant)
 
-AI is a per-task assistant — drafts the artefact in front of you, then disappears. The QA:
-- Asks an AI chat to draft test cases from an AC; reviews them by hand.
-- Asks an AI to draft a bug report from a session note; edits the result.
-- Runs a one-off eval — a handful of inputs, a hand-written prompt to a model, a quick read of the responses — to convince herself a new AI feature works.
-- Maintains a golden set as a Google Doc or a folder of files; updates it when she remembers.
+AI is a per-task assistant — it drafts the artefact in front of you, then disappears. You:
+- Ask an AI chat to draft test cases from an AC; review them by hand.
+- Ask an AI to draft a bug report from a session note; edit the result.
+- Run a one-off eval — a handful of inputs, a hand-written prompt to a model, a quick read of the responses — to convince the team a new AI feature works.
+- Maintain a golden set as a Google Doc or a folder of files; update it when the next incident reminds the team.
 
-The artefacts exist as drafts produced session-by-session. Each session is its own context. The audit trail is whatever the QA remembered to save. AI saves typing time inside the QA's day; the structure of the day does not change.
+The artefacts exist as drafts produced session-by-session. Each session is its own context. The audit trail is whatever you remembered to save. AI saves typing time inside your day; the structure of the day does not change.
 
 ### 0.7 — What changed at L3 (AI-native)
 
@@ -144,7 +144,7 @@ Quality becomes a continuous system: every code change, every prompt change, eve
 
 ## 1 — Theory
 
-See [Wide Theory](600-wide-theory.md) (49 min, all learners).
+See [Wide Theory](600-wide-theory.md) (50 min, all learners).
 
 See [Deep Theory](600-deep-theory.md) (180 min, role specialists).
 
@@ -152,7 +152,7 @@ See [Deep Theory](600-deep-theory.md) (180 min, role specialists).
 
 ## 2 — [Materials and Links](600-materials-links.md)
 
-Templates the module uses (test plan, test cases, defect, RCA + guard test, test report; eval rubric, golden set, judge config, red-team log, drift-monitor plan, bias spot-check, QA agent spec), the AI-native QA tool table (EPAM DIAL / CodeMie, Playwright MCP, Faker / Mockaroo, Promptfoo / OpenAI Evals, OWASP LLM Top-10), internal knowledge links, an optional external-reference shelf, and the reference-case task menu (Case A — Meridian primary; Case B — Kepler secondary).
+Templates the module uses (test plan, test cases, defect, RCA + guard test, test report; eval rubric, golden set, judge config, red-team log, drift-monitor plan, bias spot-check, QA agent spec), the AI-native QA tool table (EPAM DIAL / CodeMie, Playwright MCP, Faker / Mockaroo, Promptfoo / OpenAI Evals, OWASP LLM Top 10 — course Glossary: `./modules/000-glossary.md#owasp-llm-top-10`), internal knowledge links, an optional external-reference shelf, and the reference-case task menu (Case A — Meridian primary; Case B — Kepler secondary).
 
 ---
 
@@ -192,13 +192,13 @@ Two artefacts leave this module.
 - **Source:** Wide kata series K 6.W.1–6 (test report + improvement backlog); Deep kata series K 6.D.1–6 (eval pack).
 - **Artefact (Wide):** test report + improvement backlog — a 1-page rollup of coverage, pass rate, top problematic areas, and a 5-item ranked improvement backlog. Format: Markdown (`05-report.md`).
 - **Artefact (Deep):** eval pack — rubric (`00-rubric.md`) + golden set (`01-golden-set.jsonl`) + LLM-as-judge configuration (`02-judge-run.md`) + red-team log (`03-red-team.md`) + drift monitor plan (`04-drift-plan.md`) + bias spot-check (`05-bias.md`). Format: a folder per AI feature, with each artefact saved as the named file.
-- **Consuming stage(s):** Module 700 (Data) consumes the Wide test report when designing data-pipeline quality checks. Module 800 (Infrastructure & Operations) consumes the eval pack's drift-monitor plan and the production-signal wiring when standing up live monitoring. Module 1000 (Delivery & Management) consumes both artefacts as inputs to the release governance pack.
+- **Consuming stage(s):** The **Data** module consumes the Wide test report when designing data-pipeline quality checks. The **Infrastructure & Operations** module consumes the eval pack's drift-monitor plan and the production-signal wiring when standing up live monitoring. The **Delivery & Project Management** module consumes both artefacts as inputs to the release governance pack.
 
 ### 4.2 — QA Role-Agent Spec
 
 - **Artefact name:** Role-Agent Spec.
 - **Source:** Final Kata K 6.3 (all learners; specialists add the depth-add sections). A native Claude Skill or sub-agent that automates **one** QA workflow step (per the QA single-step overlay).
-- **Consuming stage(s):** **the downstream roles** load `.claude/skills/qa/` or `.claude/agents/qa.md` when no QA specialist is on the team — read in place to automate one QA step (expand cases, structure defects, roll up a report, run the judge, extend the golden set, generate red-team variants), not transformed. **Module 1111 (Assembly)** lists it in the agent roster a joining teammate reads.
+- **Consuming stage(s):** **the downstream roles** load `.claude/skills/qa/` or `.claude/agents/qa.md` when no QA specialist is on the team — read in place to automate one QA step (expand cases, structure defects, roll up a report, run the judge, extend the golden set, generate red-team variants), not transformed. **Final Assembly Line** lists it in the agent roster a joining teammate reads.
 - **Format:** a runnable Claude Skill or sub-agent, ≤ 2 pages of body, scoped to one step, with the guardrails (human-owned decisions) inline.
 - **Engine guide target:** `.ai-run/guides/quality-gates.md`, under header `## Quality gates + eval calibration (from Module 600 — Quality)`. This is the authoritative chain mapping; the spec's `<!-- chain:rules:start guide=… topic=… -->` delimiter attributes mirror it, and on any disagreement this line wins.
 - **Optional stand-in override (Deep only):** `tech-lead-reviewer` overlay — gates `qa.drift`, `qa-checklist.approved`, `qa-tests.approved`; the spec's escalation triggers map to its `decision` / `confidence` / `risk_flags` verdict.

@@ -257,6 +257,8 @@ Whatever you lighten, the business metric is not one of the things you drop. Eve
 
 **Metric trees and driver maps** are the deep-work vocabulary. A metric tree decomposes the top-line KPI into the drivers that move it; a driver map identifies which drivers are AI-addressable. The L3 brief names the specific driver the AI capability is moving, not the top-line KPI — because top-line attribution is rarely defensible and almost never causal.
 
+![A metric tree decomposing a top-line KPI such as cost-to-serve into its drivers, with a driver map flagging which are AI-addressable (handle time, rework rate) versus structural (ticket volume, escalation rate); the L3 brief names the specific AI-addressable driver, not the top-line KPI, because top-line attribution is rarely causal](diagrams/metric-tree-driver-map.svg)
+
 **Where ROI work stops here and resumes in Delivery & Management.** The ROI work this module owns is *decision-grade, not accounting-grade*: the opportunity-level ROI sketch (Wide kata K 1.W.7) and the discovery-stage transformation business case (Deep kata K 1.D.8) exist to answer *"is this worth pursuing, and on what evidence?"* — back-of-envelope ranges, sensitivity, eval-shaped measurement, payback. The **ongoing commercial and portfolio finance** — actuals tracking, budget reconciliation, multi-initiative portfolio ROI rollup — belongs to the Delivery & Management module's Financial & Commercial section. The brief's ROI hypothesis is the input that side consumes; it is not a substitute for it. Keep the discovery case lightweight enough to throw away if the bet dies at a gate.
 
 **A6. → Rigour bar — eval-shaped, not adoption-shaped.**
@@ -285,6 +287,8 @@ Context packs, Decision Memory, metrics, and narratives are only assets if the n
 - **Retrieval as a first-class workflow.** Before a new engagement, the team runs a *prior-art search* against the firm's retrieval layer: have we faced this industry × horizontal × risk combination before, what did we decide, what worked, what failed.
 
 **The value of a context pack is bounded by whether the next engagement can find it. If retrieval depends on knowing the right person to ask, the asset has not compounded — it has been stored.**
+
+![Cross-engagement reuse boundaries — what travels across clients (frameworks, rubrics, prompt libraries, horizontal context packs, failure-mode catalogues, role-agent specs) versus what stays client-specific (data, ontology overlays, named stakeholder maps, client-system benchmarks) — the IP boundary that lets retrieval compound without leaking confidential material](diagrams/reuse-boundaries.svg)
 
 That closes the asset half of Advanced work. The build half starts with the most direct way to resolve a residual risk — stop describing the opportunity and put a working version of it in front of the client.
 
@@ -337,7 +341,11 @@ Before anyone writes a single line of code, you must specify how the agent will 
 5. **Context Engineering Design:** The agent's memory architecture (in-context, episodic, semantic, or procedural), its retrieval strategy, and the prompt engineering principles it must follow.
 6. **Compounding Roadmap with Integration Reuse Matrix:** A plan sequencing the agent waves (foundation → compounding → multi-agent workflows), featuring an explicit table that cross-references integrations against agents with build-or-reuse markers.
 
+![The six mandatory agent-mapping artefacts produced before any code — Agent Purpose Document, Agent Activity Catalog, Autonomy Matrix, System and Data Inventory, Context Engineering Design, and Compounding Roadmap with Integration Reuse Matrix; skipping any one invites scope creep, missed integrations, and agents that pass the demo but fail in production](diagrams/agent-mapping-artefacts.svg)
+
 **A13. → The five elements of an enterprise agent.** Across all six artefacts, every enterprise agent contains the same five core elements: **Purpose, Scope, Context, Tools,** and **Governance**. If an agent lacks any of these elements, it isn't an enterprise agent — it is a naked model invocation.
+
+![The five elements every enterprise agent must carry — Purpose, Scope, Context, Tools, and Governance around a central hub; an agent missing any one is a naked model invocation, not an enterprise agent](diagrams/enterprise-agent-elements.svg)
 
 ##### Expert — Production readiness and governance
 
@@ -476,6 +484,8 @@ The *Platform Strategy* stage of the Blueprint is where this engine lives. Platf
 
 This is the divergence between AI leaders and laggards. *By 2030, companies that compound effectively are projected to be 10× ahead of those that run isolated pilots.* The compounding thesis is what makes ATX a *programme strategy*, not a project pattern.
 
+![Backward and forward compounding — backward: a new integration built for one agent immediately improves the existing agents; forward: shared platform assets lower the marginal build cost of every future agent — the economic engine projected to put compounding firms 10× ahead of isolated-pilot laggards by 2030](diagrams/compounding-backward-forward.svg)
+
 **E9. → Sigma engineering / Calibration — agents produce distributions, not deterministic outputs.**
 
 The *Calibration* stage is the production gate, and it exists because agents produce a **distribution** of outputs across many invocations. Calibration is the process of tuning that distribution:
@@ -486,6 +496,8 @@ The *Calibration* stage is the production gate, and it exists because agents pro
 Tuning levers: model selection · temperature · retrieval precision · prompt constraints · output validation · post-processing rules.
 
 **Mock-environment testing as a hard production gate.** Before production release: set up a mock environment with realistic data volumes and realistic edge cases; run the agent against test cases; measure task accuracy · tokens per case · tool call patterns · HITL trigger rate; compare measured costs to business case assumptions; adjust model selection · context engineering · HITL thresholds until the operating point matches. *Only release to production when the measured operating point matches the business case on the five calibration metrics (task accuracy · tokens per case · HITL rate · latency · exception rate).*
+
+![Sigma engineering — wide sigma (creative, variable) for low-stakes generation versus narrow sigma (consistent, predictable) for regulated, high-volume structured work, tuned with levers like model selection and retrieval precision; the mock-environment test is the hard production gate, releasing only when measured task accuracy, tokens per case, HITL rate, latency, and exception rate match the business case](diagrams/sigma-calibration.svg)
 
 **E10. → Self-financing roadmap — the funding structure that makes ATX defensible to a CFO.**
 

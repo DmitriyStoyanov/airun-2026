@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 214" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="214" fill="#fafafa" rx="8"/>
+
+  <text x="360" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Two teams, same words — asserted vs measured "AI-native"</text>
+
+  <!-- Left: Asserted (blue, weaker) -->
+  <rect x="20" y="44" width="320" height="152" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5" rx="6"/>
+  <text x="180" y="68" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5f8a">Asserted "AI-native"</text>
+  <text x="180" y="85" text-anchor="middle" font-size="10" fill="#1d5f8a">an opinion, voiced in a meeting</text>
+  <text x="36" y="110" font-size="10" fill="#333">▸ Stated in a steering meeting</text>
+  <text x="36" y="130" font-size="10" fill="#333">▸ "Usage is high, it feels faster"</text>
+  <text x="36" y="150" font-size="10" fill="#333">▸ Evidence behind the claim: none</text>
+  <line x1="32" y1="166" x2="328" y2="166" stroke="#5b9ec9" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="180" y="184" text-anchor="middle" font-size="9" fill="#8a1d1d">a claim a buyer cannot grade</text>
+
+  <!-- Right: Measured (green, the L3 target) -->
+  <rect x="380" y="44" width="320" height="152" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.5" rx="6"/>
+  <text x="540" y="68" text-anchor="middle" font-size="13" font-weight="600" fill="#1e6b2a">Measured "AI-native"</text>
+  <text x="540" y="85" text-anchor="middle" font-size="10" fill="#1e6b2a">a one-page maturity profile</text>
+  <text x="396" y="110" font-size="10" fill="#333">▸ Which SDLC phase sits at which level</text>
+  <text x="396" y="130" font-size="10" fill="#333">▸ The artefact + named owner per gap</text>
+  <text x="396" y="150" font-size="10" fill="#333">▸ AI tooling cost per feature, last quarter</text>
+  <line x1="392" y1="166" x2="688" y2="166" stroke="#4a9e58" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="540" y="184" text-anchor="middle" font-size="9" fill="#1e6b2a">a buyer can grade it in six months</text>
+</svg>

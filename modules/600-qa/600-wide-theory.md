@@ -1,8 +1,6 @@
 ### 1.1 — Wide Theory
 
-This section is QA literacy for every role — what to ask, and what to own, now that AI does the drafting. AI has turned a team-week of quality work into about two days: hand it a spec on Monday and by Wednesday you have a risk-ranked plan, ~20 categorised test cases, 15 realistic data records, an executed defect log, a root-cause analysis with a guard test (the test that pins the fix in place), and a one-page report.
-
-What AI does **not** do is make the three calls that decide quality: **what is in scope, how bad a defect is, and whether it ships.** Those stay with a human — which is what makes this *editing* work, not typing work.
+AI has turned a team-week of quality work into about two days: hand it a spec on Monday and by Wednesday you have a risk-ranked plan, ~20 categorised test cases, 15 realistic data records, an executed defect log, a root-cause analysis with a guard test, and a one-page report. What AI does **not** do is make the three calls that decide quality: **what is in scope, how bad a defect is, and whether it ships.** Those stay with a human.
 
 You may never run a test yourself. But your team ships features you have to spec, build, deploy, sell, or defend in an incident review, and this section gives every role the vocabulary and the questions to do that without taking QA's word for everything.
 
@@ -18,7 +16,7 @@ That is the whole of QA in one line — and any role can ask it.
 
 There are two ways a team ships a feature.
 
-**The shortcut.** Someone builds it, clicks through it three times with the inputs on hand, sees it work, calls it done. The story merges. Two weeks later a customer hits a path nobody tried — a half-paid order, a delivery slot in a timezone the form mishandled — and the team spends a sprint untangling what actually shipped.
+**The shortcut.** Someone builds it, clicks through it three times with the inputs on hand, sees it work, calls it done. Two weeks later a customer hits a path nobody tried — a half-paid order, a delivery slot in a timezone the form mishandled — and the team spends a sprint untangling what actually shipped.
 
 **The workflow.** Someone builds the same feature, writes down what "working" means, lists the risks worth testing, runs the cases — happy paths, edges, and the failures that lose money — logs each defect so a teammate can reproduce it, traces the worst one to the condition that caused it, and ships only when the report says the risk is acceptable. When the half-paid order shows up, it goes into the suite and the next regression catches it.
 
@@ -27,26 +25,6 @@ The difference is not talent. It is whether anyone on the team can say what "goo
 ![A two-column comparison of two ways to ship a feature: the shortcut — build it, click through three times on the inputs on hand, call it done, ship, and two weeks later lose a sprint untangling a half-paid order — versus the workflow — write down what "working" means, list the risks worth testing, run the cases and log reproducible defects, trace the worst to its root-cause condition, ship only when the report says the risk is acceptable, and feed the half-paid order into the suite so the next regression catches it.](diagrams/two-ways-to-ship.svg)
 
 **L3** changes the *speed*, not the *judgement* — that still belongs to a human. One case sits outside this chapter: when the feature under test is *itself* an AI feature, like a chatbot or a "summarise this" button, testing it needs extra disciplines — the Deep path, Block 10.
-
----
-
-#### Terms used in this section
-
-Each term is defined in full in the course Glossary (Learn portal or curriculum repo: `./modules/000-glossary.md`).
-
-| Term | One-line meaning |
-|---|---|
-| **Test plan** | One page: what you'll test, what you won't, the top risks, and when testing starts and stops. |
-| **Acceptance criteria (AC)** | The conditions a feature must meet to count as done — written as observable behaviour, not vibes. |
-| **Definition of Ready (DoR)** | The checklist a story passes before testing starts: clear AC, named user, sized, test data and environment ready. |
-| **Smoke / regression / critical-path / edge** | Four test buckets. Smoke = "does it load?"; regression = "did anything we shipped before break?"; critical-path = "do the flows we can't ship broken still work?"; edge = "uncommon but consequential cases." |
-| **CI / CI gate** | The automated checks (build, tests, lint) that run on every change before it merges — *continuous integration*; the *gate* blocks a merge until the required suites pass. |
-| **Severity vs priority** | Severity = how bad the bug is when it hits. Priority = how soon you fix it. Not the same — a homepage typo is low severity, sometimes top priority. |
-| **RCA** (root cause analysis) | Tracing a defect back to the *condition* that triggered it, not the symptom the user saw. |
-| **Guard test** (a.k.a. regression test for a defect) | A test written from the root-cause *condition* (not only the failing input) and repeated across its variations, so the bug can't return through a neighbouring case. |
-| **Traceability** | A bi-directional link from a requirement → the test cases that prove it → the defects they surfaced → the production signals that followed. |
-| **Anomaly detection** | Alerting when a metric crosses a numeric threshold or strays far from its historical baseline — error rate, latency, conversion. |
-| **Test data** | The records a test runs against — realistic, varied across the dimensions that matter, and PII-safe (personally identifiable information obfuscated). |
 
 ---
 
@@ -67,6 +45,26 @@ All learners who are *not* Functional QA or Test Automation Engineers — consul
 #### Prerequisites
 
 Onboarding (010), Fundamentals (020), Consulting & SME (100), PM/BA (200), Design (300), Architecture (400), and Engineering (500) completed. Useful upstream artefacts: the spec-package from PM/BA (acceptance criteria), personas from Design (real input shapes), the Architecture Context Pack with NFR budgets from Architecture (latency, cost, error-rate limits), and the PR record from Engineering (what the code change was meant to do).
+
+---
+
+#### Terms used in this section
+
+Each term is defined in full in the course Glossary (Learn portal or curriculum repo: `./modules/000-glossary.md`).
+
+| Term | One-line meaning |
+|---|---|
+| **Test plan** | One page: what you'll test, what you won't, the top risks, and when testing starts and stops. |
+| **Acceptance criteria (AC)** | The conditions a feature must meet to count as done — written as observable behaviour, not vibes. |
+| **Definition of Ready (DoR)** | The checklist a story passes before testing starts: clear AC, named user, sized, test data and environment ready. |
+| **Smoke / regression / critical-path / edge** | Four test buckets. Smoke = "does it load?"; regression = "did anything we shipped before break?"; critical-path = "do the flows we can't ship broken still work?"; edge = "uncommon but consequential cases." |
+| **CI / CI gate** | The automated checks (build, tests, lint) that run on every change before it merges — *continuous integration*; the *gate* blocks a merge until the required suites pass. |
+| **Severity vs priority** | Severity = how bad the bug is when it hits. Priority = how soon you fix it. Not the same — a homepage typo is low severity, sometimes top priority. |
+| **RCA** (root cause analysis) | Tracing a defect back to the *condition* that triggered it, not the symptom the user saw. |
+| **Guard test** (a.k.a. regression test for a defect) | A test written from the root-cause *condition* (not only the failing input) and repeated across its variations, so the bug can't return through a neighbouring case. |
+| **Traceability** | A bi-directional link from a requirement → the test cases that prove it → the defects they surfaced → the production signals that followed. |
+| **Anomaly detection** | Alerting when a metric crosses a numeric threshold or strays far from its historical baseline — error rate, latency, conversion. |
+| **Test data** | The records a test runs against — realistic, varied across the dimensions that matter, and PII-safe (personally identifiable information obfuscated). |
 
 ---
 
@@ -144,8 +142,6 @@ For FreshCart's checkout, a one-page plan looks like this:
 >
 > **Exit criteria.** Pass rate ≥ 95% on critical-path; zero open severity-1 defects; sign-off from the feature owner.
 
-Notice what the plan does not contain: a list of every test case, a Gantt chart, every stakeholder's name. None of those help anyone decide whether to ship. The four questions do.
-
 **The most common failure** at this stage is "in scope: everything." When you see that on a plan, ask which downstream system the team is *not* exercising. There is always one — the payments provider, the auth layer, the analytics pipeline. The plan is honest only when it names what it leaves out.
 
 **For engineers:** the in-scope list is also your CI-gate scope — the suites that must pass before merge. If the plan calls checkout critical-path, the checkout suite blocks the merge.
@@ -166,7 +162,7 @@ The bad version cannot be tested — two engineers build two different things fr
 
 The check before testing starts is the **Definition of Ready**. A story is ready for QA when (a) the AC names observable behaviour, not a wish; (b) the risk is flagged on the story — revenue, regulatory exposure, customer-facing or not; (c) the upstream artefacts the test plan depends on are available — the API contract, the prepared test data, the personas.
 
-Hand a feature to QA without those three and you get back tests that score the wrong thing. The story passes, customers still hit the bug, and the post-mortem traces back to a vague AC nobody questioned at refinement.
+Hand a feature to QA without those three and you get back tests that score the wrong thing — the story passes, customers still hit the bug, and the post-mortem traces back to a vague AC nobody questioned at refinement.
 
 ![A before/after transformation of an acceptance criterion: the vibe version "Checkout works" (no test can check it — two engineers build two different things) becomes an observable-behaviour version naming the paid total, a single inventory decrement, the confirmation with the order number, and the declined-payment path; below, the Definition of Ready's three gates — observable behaviour named, risk flagged on the story, and upstream artefacts ready (API contract, test data, personas).](diagrams/acceptance-criteria-before-after.svg)
 
@@ -210,8 +206,8 @@ Realistic, varied, PII-safe test data — **fifteen records, ten personas, four 
 
 1. **Field shapes.** *"Give me 15 customer records as JSON: realistic names from 4 locales (IT, DE, JP, US), valid emails, valid postcodes, 3–5 prior orders each, payment-method variety across the records."* Faker / Mockaroo can also produce this; pick whichever your team uses.
 2. **Behaviour variations.** *"For the delivery-slot booking feature, produce 10 booking requests, each in a distinct voice: tired parent, formal B2B buyer, non-native speaker mixing English and Italian, typo-prone, last-minute, careful planner, repeat customer, first-timer, mobile-on-the-go, accessibility-reliant. Each tagged with persona."*
-3. **Combine and dedupe.** Cross the 15 records against the 10 voices to get the inputs your cases need. Drop the combinations that do not make sense (the B2B buyer is probably not a last-minute tired parent).
-4. **Mask PII.** Run a single pass — *"Replace any real-looking name or email with a `fake-name-N@example.com` style; flag anything that could match a real customer."* Document the masking method in a one-line note. That note is what audit asks for; not having it is what gets cited in the breach review.
+3. **Combine and dedupe.** Cross the 15 records against the 10 voices to get the inputs your cases need. Drop the combinations that do not make sense.
+4. **Mask PII.** Run a single pass — *"Replace any real-looking name or email with a `fake-name-N@example.com` style; flag anything that could match a real customer."* Document the masking method in a one-line note — that note is what audit asks for.
 
 **Useful test data has three properties.** **Realistic** — it matches the shape and distribution of production data, not made-up shapes nobody hits. **Varied** — at least three or four field combinations a real user might produce, not the same record cloned ten times. **PII-safe** — names, emails, phone numbers, addresses are obfuscated; the test data does not become the next breach.
 
@@ -282,7 +278,7 @@ The test that proves the fix worked is a **guard test** (often called a regressi
 
 ![A vertical flow from symptom to guard test on the FreshCart double-charge: the symptom (two charges, one order) traces to the root cause (no idempotency key on the payment call, so a retry double-submits) — not a loading spinner — then to a guard test of the original input plus three to four variations on the condition, landed in the same PR as the fix.](diagrams/root-cause-to-guard-test.svg)
 
-When a teammate writes a defect's root cause as *"a payment bug"* or *"the network was flaky,"* the RCA is not done. Ask for the *condition* in one sentence: what state of the world made this bug possible? If the answer is "the system is sometimes slow," that is not a condition — that is an excuse. The condition is always more specific.
+When a teammate writes a defect's root cause as *"a payment bug"* or *"the network was flaky,"* the RCA is not done. Ask for the *condition* in one sentence: what state of the world made this bug possible? If the answer is "the system is sometimes slow," that is not a condition — it is an excuse. The condition is always more specific.
 
 **For engineers:** the guard test goes into the regression suite in the same PR as the fix. A fix without a guard test is a fix the next refactor will quietly undo.
 
@@ -294,10 +290,10 @@ Once execution is done, the raw numbers still have to become a recommendation. G
 
 The point of a test report is not to inform. It is to support a decision. A useful report has **four sections:**
 
-- **Coverage** — what was tested and what was not, named explicitly. *"We tested checkout and the inventory decrement against 10 critical-path inputs; we did not test the marketing email or the warehouse handoff."*
+- **Coverage** — what was tested and what was not, named explicitly. *"Tested checkout and inventory decrement against 10 critical-path inputs; did not test the marketing email or the warehouse handoff."*
 - **Pass rate** — the number plus the breakdown by category. *"10/10 critical-path, 4/8 edge case, 2/3 negative."*
-- **Top two problem areas** — where the defects clustered. *"Payment retries failed in 3 of the 6 retry cases; the inventory decrement double-counted in 2 of the 4 concurrent-order cases."*
-- **Five-item improvement backlog** — ranked by impact, each item naming a specific change. *"Add an idempotency key to the payment call. Make the inventory decrement atomic. Add a partial-payment recovery flow. Wire the checkout suite into the merge gate. Add a concurrent-order test."*
+- **Top two problem areas** — where the defects clustered. *"Payment retries failed in 3 of 6 retry cases; inventory double-counted in 2 of 4 concurrent-order cases."*
+- **Five-item improvement backlog** — ranked by impact, each naming a specific change. *"Add idempotency key to payment call. Make inventory decrement atomic. Add partial-payment recovery flow. Wire checkout suite to merge gate. Add concurrent-order test."*
 
 A backlog item that says "more testing" is not a backlog item. It is a confession that no one has thought about which testing matters. Push back on it: ask which test, against which input, would have caught the specific defect. And if a leader cannot decide whether to ship from your one page, the report is too thin.
 

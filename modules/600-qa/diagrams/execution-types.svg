@@ -31,7 +31,7 @@
   <text x="42" y="241" font-size="10.5" font-weight="600" fill="#1d5f8a">Usability</text>
   <text x="202" y="241" font-size="9.5" fill="#444">real / synthetic users; AI drives the sessions, the human judges friction; record the trajectory, not the endpoint</text>
   <text x="42" y="271" font-size="10.5" font-weight="600" fill="#1d5f8a">Security</text>
-  <text x="202" y="271" font-size="9.5" fill="#444">the OWASP suite plus, for AI features, the OWASP LLM Top-10</text>
+  <text x="202" y="271" font-size="9.5" fill="#444">the OWASP suite plus, for AI features, the OWASP LLM Top 10</text>
   <text x="42" y="301" font-size="10.5" font-weight="600" fill="#1d5f8a">Performance</text>
   <text x="202" y="301" font-size="9.5" fill="#444">load / latency / throughput / stress; for AI features, per-token cost &amp; per-call latency budgets</text>
 

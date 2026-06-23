@@ -39,7 +39,7 @@
   <text x="695" y="181" text-anchor="middle" font-size="9" fill="#555">DAU floor +</text>
   <text x="695" y="200" text-anchor="middle" font-size="9" fill="#555">clears a first gated</text>
   <text x="695" y="213" text-anchor="middle" font-size="9" fill="#555">artefact within</text>
-  <text x="695" y="226" text-anchor="middle" font-size="9" fill="#555">10 working days</text>
+  <text x="695" y="226" text-anchor="middle" font-size="9" fill="#555">days, not weeks</text>
 
   <!-- footer warning -->
   <rect x="184" y="306" width="598" height="26" fill="#fde8e8" stroke="#c94a4a" rx="4"/>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 322" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="820" height="322" fill="#fafafa" rx="8"/>
+  <text x="410" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Staffing is a bet, not a headcount — three scenarios, three different cost/speed/risk trades</text>
+
+  <!-- Lean card -->
+  <rect x="30" y="56" width="240" height="210" fill="#fafafa" stroke="#5b9ec9" rx="4"/>
+  <rect x="30" y="56" width="240" height="32" fill="#d8eaf6" rx="4"/>
+  <text x="150" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">Lean</text>
+  <text x="44" y="112" font-size="10" fill="#333">Cost: low</text>
+  <text x="44" y="134" font-size="10" fill="#333">Speed: moderate</text>
+  <text x="44" y="156" font-size="10" fill="#333">Risk: thin senior cover</text>
+  <line x1="44" y1="168" x2="256" y2="168" stroke="#ddd"/>
+  <text x="44" y="188" font-size="10" fill="#555">Capability gap: senior depth</text>
+  <text x="44" y="210" font-size="10" fill="#555">AI-assisted: heavy drafting</text>
+  <text x="44" y="240" font-size="10" font-style="italic" fill="#1d5f8a">The bet: cheapest, slower</text>
+
+  <!-- Balanced card -->
+  <rect x="290" y="56" width="240" height="210" fill="#fafafa" stroke="#4a9e58" rx="4"/>
+  <rect x="290" y="56" width="240" height="32" fill="#d4edd8" rx="4"/>
+  <text x="410" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#1e6b2a">Balanced</text>
+  <text x="304" y="112" font-size="10" fill="#333">Cost: mid</text>
+  <text x="304" y="134" font-size="10" fill="#333">Speed: steady</text>
+  <text x="304" y="156" font-size="10" fill="#333">Risk: balanced</text>
+  <line x1="304" y1="168" x2="516" y2="168" stroke="#ddd"/>
+  <text x="304" y="188" font-size="10" fill="#555">Capability gap: minimal</text>
+  <text x="304" y="210" font-size="10" fill="#555">AI-assisted: standard assist</text>
+  <text x="304" y="240" font-size="10" font-style="italic" fill="#1e6b2a">The bet: the default trade</text>
+
+  <!-- Fast card -->
+  <rect x="550" y="56" width="240" height="210" fill="#fafafa" stroke="#c9956a" rx="4"/>
+  <rect x="550" y="56" width="240" height="32" fill="#f5e6d3" rx="4"/>
+  <text x="670" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#7a4a1e">Fast</text>
+  <text x="564" y="112" font-size="10" fill="#333">Cost: high</text>
+  <text x="564" y="134" font-size="10" fill="#333">Speed: fast</text>
+  <text x="564" y="156" font-size="10" fill="#333">Risk: ramp + coordination</text>
+  <line x1="564" y1="168" x2="776" y2="168" stroke="#ddd"/>
+  <text x="564" y="188" font-size="10" fill="#555">Capability gap: ramp depth</text>
+  <text x="564" y="210" font-size="10" fill="#555">AI-assisted: can't cover ramp</text>
+  <text x="564" y="240" font-size="10" font-style="italic" fill="#7a4a1e">The bet: quickest, priciest</text>
+
+  <!-- footer -->
+  <text x="410" y="298" text-anchor="middle" font-size="10" fill="#888">Variants that differ only in headcount aren't scenarios. Also on the menu: specialist-heavy · partner-assisted.</text>
+</svg>

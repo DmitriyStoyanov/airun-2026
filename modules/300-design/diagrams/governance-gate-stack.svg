@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="880" height="390" fill="#fafafa" rx="8"/>
+
+  <text x="440" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Governance gate stack - what must be reproducible before the feature ships</text>
+
+  <defs>
+    <marker id="governance-gate-stack--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+
+  <rect x="32" y="54" width="500" height="44" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="54" y="74" font-size="11" font-weight="600" fill="#1d5f8a">1. Prompt library governance</text>
+  <text x="54" y="90" font-size="10" fill="#333">Use-case structure, versioning, second-designer review, model-change re-test.</text>
+
+  <line x1="282" y1="98" x2="282" y2="112" stroke="#999" stroke-width="1.5" marker-end="url(#governance-gate-stack--arrow)"/>
+  <rect x="32" y="112" width="500" height="44" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="54" y="132" font-size="11" font-weight="600" fill="#1d5f8a">2. Semantic risk assessment</text>
+  <text x="54" y="148" font-size="10" fill="#333">Term -&gt; user reading -&gt; system meaning -&gt; mitigation; flag possible exposure.</text>
+
+  <line x1="282" y1="156" x2="282" y2="170" stroke="#999" stroke-width="1.5" marker-end="url(#governance-gate-stack--arrow)"/>
+  <rect x="32" y="170" width="500" height="44" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="54" y="190" font-size="11" font-weight="600" fill="#1e6b2a">3. Data-readiness verdict</text>
+  <text x="54" y="206" font-size="10" fill="#333">Fresh, complete, representative, consistent, and consented enough for the UX.</text>
+
+  <line x1="282" y1="214" x2="282" y2="228" stroke="#999" stroke-width="1.5" marker-end="url(#governance-gate-stack--arrow)"/>
+  <rect x="32" y="228" width="500" height="44" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="54" y="248" font-size="11" font-weight="600" fill="#7a4a1e">4. Content gate</text>
+  <text x="54" y="264" font-size="10" fill="#333">Tone, claim boundaries, disclosure, prohibited statements, and review owner.</text>
+
+  <line x1="282" y1="272" x2="282" y2="286" stroke="#999" stroke-width="1.5" marker-end="url(#governance-gate-stack--arrow)"/>
+  <rect x="32" y="286" width="500" height="44" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="54" y="306" font-size="11" font-weight="600" fill="#55237d">5. Accountability line and bypass need</text>
+  <text x="54" y="322" font-size="10" fill="#333">One owner for behaviour; manual override, escalation path, or human confirmation.</text>
+
+  <rect x="568" y="82" width="280" height="220" fill="#fde8e8" stroke="#c94a4a" rx="4"/>
+  <text x="708" y="108" text-anchor="middle" font-size="12" font-weight="600" fill="#8a1d1d">Escalate instead of owning</text>
+  <text x="592" y="140" font-size="10.5" fill="#333">▸ Formal EU AI Act risk classification</text>
+  <text x="592" y="166" font-size="10.5" fill="#333">▸ Org-wide prompt governance</text>
+  <text x="592" y="192" font-size="10.5" fill="#333">▸ Systemic content policy</text>
+  <text x="592" y="218" font-size="10.5" fill="#333">▸ Design-system AI automation</text>
+  <text x="592" y="244" font-size="10.5" fill="#333">▸ AI-UX workflow debt</text>
+  <text x="592" y="270" font-size="10.5" fill="#333">▸ AI-native specialist boundary</text>
+
+  <line x1="532" y1="308" x2="568" y2="192" stroke="#c94a4a" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#governance-gate-stack--arrow)"/>
+
+  <text x="440" y="362" text-anchor="middle" font-size="10.5" fill="#888">The designer owns the project-scope gate; infrastructure and regulated policy decisions move to the named owner.</text>
+</svg>

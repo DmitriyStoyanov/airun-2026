@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="960" height="250" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="c2p-arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+
+  <text x="480" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">From command system to commitment</text>
+  <text x="480" y="45" text-anchor="middle" font-size="11" fill="#555">Run the project with AI first, then adopt only where it improves a delivery outcome</text>
+
+  <!-- Part A -->
+  <rect x="18" y="62" width="300" height="138" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5" rx="6"/>
+  <text x="168" y="84" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">Part A — Project command system</text>
+  <text x="34" y="106" font-size="10" fill="#333">• Project context &amp; client results</text>
+  <text x="34" y="125" font-size="10" fill="#333">• Stakeholder map &amp; goals</text>
+  <text x="34" y="144" font-size="10" fill="#333">• Staffing &amp; capability scenarios</text>
+  <text x="34" y="163" font-size="10" fill="#333">• Commercial, scope &amp; release controls</text>
+  <text x="34" y="182" font-size="10" fill="#333">• Second brain + weekly status loop</text>
+
+  <!-- arrow A->B -->
+  <line x1="318" y1="131" x2="346" y2="131" stroke="#999" stroke-width="1.5" marker-end="url(#c2p-arrow)"/>
+
+  <!-- Part B -->
+  <rect x="346" y="62" width="300" height="138" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.5" rx="6"/>
+  <text x="496" y="84" text-anchor="middle" font-size="12" font-weight="600" fill="#1e6b2a">Part B — Adoption programme</text>
+  <rect x="362" y="98" width="268" height="22" fill="#eef7f0" stroke="#9cc9a6" rx="3"/>
+  <text x="496" y="113" text-anchor="middle" font-size="10" fill="#1e6b2a">Maturity baseline (scored vs. outcomes)</text>
+  <rect x="362" y="124" width="268" height="22" fill="#eef7f0" stroke="#9cc9a6" rx="3"/>
+  <text x="496" y="139" text-anchor="middle" font-size="10" fill="#1e6b2a">Operating model + AI checkpoints</text>
+  <rect x="362" y="150" width="268" height="22" fill="#eef7f0" stroke="#9cc9a6" rx="3"/>
+  <text x="496" y="165" text-anchor="middle" font-size="10" fill="#1e6b2a">Quality, risk &amp; Safe Harbor gates</text>
+  <rect x="362" y="176" width="268" height="18" fill="#eef7f0" stroke="#9cc9a6" rx="3"/>
+  <text x="496" y="189" text-anchor="middle" font-size="10" fill="#1e6b2a">Telemetry: adoption + outcome metrics</text>
+
+  <!-- arrow B->C -->
+  <line x1="646" y1="131" x2="674" y2="131" stroke="#999" stroke-width="1.5" marker-end="url(#c2p-arrow)"/>
+
+  <!-- Part C -->
+  <rect x="674" y="62" width="268" height="138" fill="#ede0f5" stroke="#8b5db8" stroke-width="1.5" rx="6"/>
+  <text x="808" y="84" text-anchor="middle" font-size="12" font-weight="600" fill="#55237d">The commitment</text>
+  <text x="808" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#55237d">90-day customer-</text>
+  <text x="808" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#55237d">benefit adoption plan</text>
+  <text x="808" y="152" text-anchor="middle" font-size="9.5" fill="#555">target maturity · client benefit ·</text>
+  <text x="808" y="167" text-anchor="middle" font-size="9.5" fill="#555">evidence · owner · review cadence ·</text>
+  <text x="808" y="182" text-anchor="middle" font-size="9.5" fill="#555">sponsor ask</text>
+
+  <!-- footer band -->
+  <text x="480" y="228" text-anchor="middle" font-size="10.5" fill="#888">Expert layer: a Champion network and portfolio-scale proof (comparable rubric, shared assets, AI-cost attribution) keep it durable under team change.</text>
+</svg>

@@ -255,7 +255,7 @@ Data teams work at the intersection of every other role. Getting this collaborat
 
 #### Anti-Patterns
 
-These are the failure modes a non-specialist covering the data role with AI hits most often. The ten deep anti-patterns for specialists live in the [Deep Theory](700-deep-theory.md) section.
+These are the failure modes a non-specialist covering the data role with AI hits most often. The ten deep anti-patterns for specialists are in the Deep Theory section (**700-DATA:Deep Theory**, curriculum repo: `./modules/700-data/700-deep-theory.md`).
 
 **Accepting a deliverable as "the data."** *Cost:* you receive a raw table dump instead of an answer, and you spend the next week deciding what it means. *Done right:* commission a named metric or dashboard with a stated business question, so the deliverable is something you can act on the day it arrives.
 

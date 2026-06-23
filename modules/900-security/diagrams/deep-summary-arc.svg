@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="300" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="360" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Ten AI-security disciplines on the Intermediate &#8594; Advanced &#8594; Expert arc</text>
+  <text x="360" y="40" text-anchor="middle" font-size="10" fill="#888">Each tier opens with what is new; each discipline produces a named artefact the next consumes.</text>
+
+  <!-- ===== Intermediate ===== -->
+  <rect x="16" y="56" width="224" height="40" rx="4" fill="#7b9ec4"/>
+  <text x="128" y="74" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">Intermediate</text>
+  <text x="128" y="89" text-anchor="middle" font-size="9" fill="#eaf1f8">Name the threat class, map the surface</text>
+  <rect x="16" y="96" width="224" height="160" rx="4" fill="#eef2f7" stroke="#ccd6e0"/>
+  <text x="26" y="114" font-size="9" font-style="italic" fill="#666">New: stop treating the AI feature as one box.</text>
+  <text x="26" y="135" font-size="10" fill="#333"><tspan font-weight="600">D1</tspan> AI-feature threat class</text>
+  <text x="26" y="156" font-size="10" fill="#333"><tspan font-weight="600">D2</tspan> AI Factory threat surface</text>
+  <text x="26" y="177" font-size="10" fill="#333"><tspan font-weight="600">D3</tspan> AI-augmented STRIDE</text>
+  <text x="26" y="198" font-size="10" fill="#333"><tspan font-weight="600">D4</tspan> Layered controls</text>
+  <line x1="26" y1="214" x2="230" y2="214" stroke="#dde3ea" stroke-width="1"/>
+  <text x="26" y="236" font-size="9" fill="#5a7494">&#8594; seven-layer surface &#183; STRIDE register &#183; control stack</text>
+
+  <!-- ===== Advanced ===== -->
+  <rect x="248" y="56" width="224" height="40" rx="4" fill="#6aa57a"/>
+  <text x="360" y="74" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">Advanced</text>
+  <text x="360" y="89" text-anchor="middle" font-size="9" fill="#e7f3eb">Make the controls run themselves</text>
+  <rect x="248" y="96" width="224" height="160" rx="4" fill="#eaf4ee" stroke="#c2ddc9"/>
+  <text x="258" y="114" font-size="9" font-style="italic" fill="#666">New: controls move from prose to code.</text>
+  <text x="258" y="137" font-size="10" fill="#333"><tspan font-weight="600">D5</tspan> Policy-as-code + CI evals</text>
+  <text x="258" y="161" font-size="10" fill="#333"><tspan font-weight="600">D6</tspan> AI supply-chain security</text>
+  <text x="258" y="185" font-size="10" fill="#333"><tspan font-weight="600">D7</tspan> Guardrails for agents</text>
+  <line x1="258" y1="206" x2="462" y2="206" stroke="#d3e5d8" stroke-width="1"/>
+  <text x="258" y="230" font-size="9" fill="#4f7e60">&#8594; CI eval suite &#183; AIBOM + provenance &#183; guardrail pack</text>
+
+  <!-- ===== Expert ===== -->
+  <rect x="480" y="56" width="224" height="40" rx="4" fill="#a87fb5"/>
+  <text x="592" y="74" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">Expert</text>
+  <text x="592" y="89" text-anchor="middle" font-size="9" fill="#f1e9f4">Govern autonomy at production scale</text>
+  <rect x="480" y="96" width="224" height="160" rx="4" fill="#f2ecf5" stroke="#d9c6e0"/>
+  <text x="490" y="114" font-size="9" font-style="italic" fill="#666">New: systems act without per-step approval.</text>
+  <text x="490" y="137" font-size="10" fill="#333"><tspan font-weight="600">D8</tspan> Autonomous security agents</text>
+  <text x="490" y="161" font-size="10" fill="#333"><tspan font-weight="600">D9</tspan> Governance building blocks</text>
+  <text x="490" y="185" font-size="10" fill="#333"><tspan font-weight="600">D10</tspan> Security Champion model</text>
+  <line x1="490" y1="206" x2="694" y2="206" stroke="#e3d6e9" stroke-width="1"/>
+  <text x="490" y="230" font-size="9" fill="#7c5a89">&#8594; safety case &#183; register + tiers &#183; Champion program</text>
+
+  <!-- Footer -->
+  <text x="360" y="282" text-anchor="middle" font-size="11" fill="#888">Execution patterns &#8594; self-running controls &#8594; governed autonomy — each tier names what is new and what it produces.</text>
+</svg>

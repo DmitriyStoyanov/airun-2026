@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="760" height="230" fill="#fafafa" rx="8"/>
+
+  <text x="380" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Mini-ATAM worked example — semantic search vs Elasticsearch</text>
+  <text x="380" y="48" text-anchor="middle" font-size="11" fill="#666">A 30-minute analysis surfaces the trade-offs before production does</text>
+
+  <!-- Card 1: latency -->
+  <rect x="24" y="70" width="168" height="96" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="108" y="106" text-anchor="middle" font-size="28" font-weight="700" fill="#7a4a1e">+150ms</text>
+  <text x="108" y="128" text-anchor="middle" font-size="10" fill="#555">p95 latency regression</text>
+  <text x="108" y="146" text-anchor="middle" font-size="9.5" fill="#888">80ms → 180–250ms</text>
+
+  <!-- Card 2: cost -->
+  <rect x="204" y="70" width="168" height="96" fill="#fde8e8" stroke="#c94a4a" rx="4"/>
+  <text x="288" y="106" text-anchor="middle" font-size="28" font-weight="700" fill="#8a1d1d">60–120×</text>
+  <text x="288" y="128" text-anchor="middle" font-size="10" fill="#555">cost increase per call</text>
+  <text x="288" y="146" text-anchor="middle" font-size="9.5" fill="#888">$0.0001 → $0.006–0.012</text>
+
+  <!-- Card 3: SPOFs -->
+  <rect x="384" y="70" width="168" height="96" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="468" y="106" text-anchor="middle" font-size="28" font-weight="700" fill="#7a4a1e">3</text>
+  <text x="468" y="128" text-anchor="middle" font-size="10" fill="#555">new single points of failure</text>
+  <text x="468" y="146" text-anchor="middle" font-size="9.5" fill="#888">embedding API · vector DB · re-ranker</text>
+
+  <!-- Card 4: PII gate -->
+  <rect x="564" y="70" width="172" height="96" fill="#fde8e8" stroke="#c94a4a" rx="4"/>
+  <text x="650" y="104" text-anchor="middle" font-size="22" font-weight="700" fill="#8a1d1d">PII gate</text>
+  <text x="650" y="126" text-anchor="middle" font-size="10" fill="#555">privacy risk — blocks change</text>
+  <text x="650" y="144" text-anchor="middle" font-size="9.5" fill="#888">queries leave the trust boundary</text>
+
+  <text x="380" y="200" text-anchor="middle" font-size="10.5" fill="#555">Outcome: accept the change only after privacy/legal sign-off, plus 3 mitigations the team would have missed</text>
+</svg>

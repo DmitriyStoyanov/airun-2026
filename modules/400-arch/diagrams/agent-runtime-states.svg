@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="860" height="400" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="agent-runtime-states--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+
+  <text x="430" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Agent runtime state machine — checkpointed, resumable, human-gated</text>
+
+  <circle cx="52" cy="96" r="7" fill="#333"/>
+  <rect x="88" y="72" width="116" height="48" fill="#d8eaf6" stroke="#5b9ec9" rx="5"/>
+  <text x="146" y="101" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Initializing</text>
+
+  <rect x="240" y="72" width="116" height="48" fill="#d8eaf6" stroke="#5b9ec9" rx="5"/>
+  <text x="298" y="101" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Planning</text>
+
+  <rect x="392" y="72" width="116" height="48" fill="#d8eaf6" stroke="#5b9ec9" rx="5"/>
+  <text x="450" y="101" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Executing</text>
+
+  <rect x="544" y="72" width="124" height="48" fill="#ede0f5" stroke="#8b5db8" rx="5"/>
+  <text x="606" y="101" text-anchor="middle" font-size="11" font-weight="600" fill="#55237d">Checkpointing</text>
+
+  <rect x="392" y="178" width="136" height="50" fill="#f5e6d3" stroke="#c9956a" rx="5"/>
+  <text x="460" y="199" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">Waiting for human</text>
+  <text x="460" y="216" text-anchor="middle" font-size="9.5" fill="#555">approval needed</text>
+
+  <rect x="224" y="284" width="116" height="48" fill="#d8eaf6" stroke="#5b9ec9" rx="5"/>
+  <text x="282" y="313" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Evaluating</text>
+
+  <rect x="392" y="284" width="116" height="48" fill="#d4edd8" stroke="#4a9e58" rx="5"/>
+  <text x="450" y="313" text-anchor="middle" font-size="11" font-weight="600" fill="#1e6b2a">Completed</text>
+
+  <rect x="560" y="284" width="116" height="48" fill="#fde8e8" stroke="#c94a4a" rx="5"/>
+  <text x="618" y="313" text-anchor="middle" font-size="11" font-weight="600" fill="#8a1d1d">Failed</text>
+
+  <!-- Main path -->
+  <line x1="59" y1="96" x2="88" y2="96" stroke="#999" stroke-width="1.5" marker-end="url(#agent-runtime-states--arrow)"/>
+  <line x1="204" y1="96" x2="240" y2="96" stroke="#999" stroke-width="1.5" marker-end="url(#agent-runtime-states--arrow)"/>
+  <line x1="356" y1="96" x2="392" y2="96" stroke="#999" stroke-width="1.5" marker-end="url(#agent-runtime-states--arrow)"/>
+  <line x1="508" y1="96" x2="544" y2="96" stroke="#999" stroke-width="1.5" marker-end="url(#agent-runtime-states--arrow)"/>
+  <path d="M544 116 C500 150, 500 150, 470 178" fill="none" stroke="#999" stroke-width="1.5" marker-end="url(#agent-runtime-states--arrow)"/>
+  <path d="M606 120 C606 156, 548 156, 508 120" fill="none" stroke="#999" stroke-width="1.5" marker-end="url(#agent-runtime-states--arrow)"/>
+  <text x="594" y="154" font-size="9" fill="#666">resume</text>
+
+  <!-- Human gate branches -->
+  <path d="M392 202 C338 202, 310 244, 292 284" fill="none" stroke="#999" stroke-width="1.5" marker-end="url(#agent-runtime-states--arrow)"/>
+  <text x="326" y="238" font-size="9" fill="#666">approved</text>
+  <path d="M528 202 C590 216, 610 248, 618 284" fill="none" stroke="#999" stroke-width="1.5" marker-end="url(#agent-runtime-states--arrow)"/>
+  <text x="606" y="238" font-size="9" fill="#666">rejected</text>
+
+  <!-- Evaluating branches -->
+  <line x1="340" y1="308" x2="392" y2="308" stroke="#999" stroke-width="1.5" marker-end="url(#agent-runtime-states--arrow)"/>
+  <text x="354" y="298" font-size="9" fill="#666">meets criteria</text>
+  <path d="M282 284 C292 214, 374 154, 428 120" fill="none" stroke="#999" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#agent-runtime-states--arrow)"/>
+  <text x="304" y="214" font-size="9" fill="#666">below threshold</text>
+  <path d="M508 112 C642 142, 662 222, 634 284" fill="none" stroke="#999" stroke-width="1.5" marker-end="url(#agent-runtime-states--arrow)"/>
+  <text x="642" y="194" font-size="9" fill="#666">unrecoverable</text>
+
+  <!-- Self loop -->
+  <path d="M450 72 C450 42, 516 42, 516 82" fill="none" stroke="#999" stroke-width="1.5" marker-end="url(#agent-runtime-states--arrow)"/>
+  <text x="466" y="54" font-size="9" fill="#666">tool call + result</text>
+
+  <text x="430" y="370" text-anchor="middle" font-size="11" fill="#555">Architectural controls live on the transitions: checkpoint placement, HITL triggers, failure budget, idempotency, observability, and cost ceiling.</text>
+</svg>

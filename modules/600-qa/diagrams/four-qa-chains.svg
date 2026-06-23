@@ -6,7 +6,7 @@
     </marker>
   </defs>
 
-  <text x="470" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The four agentic QA chains — the L3 spine (read in chain order)</text>
+  <text x="470" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The four agentic QA chains — the L3 central operating model (read in chain order)</text>
 
   <!-- Chain #1 -->
   <rect x="30" y="66" width="196" height="148" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>

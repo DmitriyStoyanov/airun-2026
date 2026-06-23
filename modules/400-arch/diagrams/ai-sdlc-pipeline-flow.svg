@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 360" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="920" height="360" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="ai-sdlc-pipeline-flow--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+
+  <text x="460" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">AI SDLC pipeline — portable stage shape, tool-specific implementation</text>
+
+  <!-- Context substrate -->
+  <rect x="32" y="48" width="856" height="58" fill="#ede0f5" stroke="#8b5db8" rx="6"/>
+  <text x="460" y="70" text-anchor="middle" font-size="12" font-weight="600" fill="#55237d">Four shared contexts are the substrate</text>
+  <text x="460" y="90" text-anchor="middle" font-size="10.5" fill="#333">Business · Product · Architecture · Engineering — read by agents and humans at every stage</text>
+
+  <!-- Pipeline row 1 -->
+  <rect x="32" y="134" width="104" height="54" fill="#d8eaf6" stroke="#5b9ec9" rx="5"/>
+  <text x="84" y="156" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Discovery</text>
+  <text x="84" y="174" text-anchor="middle" font-size="9.5" fill="#555">drivers, scope</text>
+
+  <rect x="160" y="134" width="104" height="54" fill="#d8eaf6" stroke="#5b9ec9" rx="5"/>
+  <text x="212" y="156" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Spec</text>
+  <text x="212" y="174" text-anchor="middle" font-size="9.5" fill="#555">PRDs, stories</text>
+
+  <rect x="288" y="134" width="104" height="54" fill="#d8eaf6" stroke="#5b9ec9" rx="5"/>
+  <text x="340" y="156" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Design</text>
+  <text x="340" y="174" text-anchor="middle" font-size="9.5" fill="#555">quality attrs</text>
+
+  <rect x="416" y="134" width="116" height="54" fill="#f5e6d3" stroke="#c9956a" rx="5"/>
+  <text x="474" y="154" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">Architecture</text>
+  <text x="474" y="172" text-anchor="middle" font-size="9.5" fill="#555">ADRs, budgets</text>
+  <rect x="438" y="187" width="72" height="18" fill="#fde8e8" stroke="#c94a4a" rx="3"/>
+  <text x="474" y="200" text-anchor="middle" font-size="9" fill="#8a1d1d">human gate</text>
+
+  <rect x="556" y="134" width="116" height="54" fill="#d8eaf6" stroke="#5b9ec9" rx="5"/>
+  <text x="614" y="156" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Implementation</text>
+  <text x="614" y="174" text-anchor="middle" font-size="9.5" fill="#555">coding agents</text>
+
+  <rect x="696" y="134" width="92" height="54" fill="#d8eaf6" stroke="#5b9ec9" rx="5"/>
+  <text x="742" y="156" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Quality</text>
+  <text x="742" y="174" text-anchor="middle" font-size="9.5" fill="#555">evals, CI</text>
+
+  <rect x="812" y="134" width="76" height="54" fill="#f5e6d3" stroke="#c9956a" rx="5"/>
+  <text x="850" y="156" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">Deploy</text>
+  <text x="850" y="174" text-anchor="middle" font-size="9.5" fill="#555">sign-off</text>
+
+  <!-- Operate / feedback row -->
+  <rect x="556" y="246" width="116" height="54" fill="#d4edd8" stroke="#4a9e58" rx="5"/>
+  <text x="614" y="268" text-anchor="middle" font-size="11" font-weight="600" fill="#1e6b2a">Operate</text>
+  <text x="614" y="286" text-anchor="middle" font-size="9.5" fill="#555">traces, replay</text>
+
+  <rect x="416" y="246" width="116" height="54" fill="#d4edd8" stroke="#4a9e58" rx="5"/>
+  <text x="474" y="268" text-anchor="middle" font-size="11" font-weight="600" fill="#1e6b2a">Feedback</text>
+  <text x="474" y="286" text-anchor="middle" font-size="9.5" fill="#555">refresh context</text>
+
+  <!-- Arrows -->
+  <line x1="136" y1="161" x2="160" y2="161" stroke="#999" stroke-width="1.5" marker-end="url(#ai-sdlc-pipeline-flow--arrow)"/>
+  <line x1="264" y1="161" x2="288" y2="161" stroke="#999" stroke-width="1.5" marker-end="url(#ai-sdlc-pipeline-flow--arrow)"/>
+  <line x1="392" y1="161" x2="416" y2="161" stroke="#999" stroke-width="1.5" marker-end="url(#ai-sdlc-pipeline-flow--arrow)"/>
+  <line x1="532" y1="161" x2="556" y2="161" stroke="#999" stroke-width="1.5" marker-end="url(#ai-sdlc-pipeline-flow--arrow)"/>
+  <line x1="672" y1="161" x2="696" y2="161" stroke="#999" stroke-width="1.5" marker-end="url(#ai-sdlc-pipeline-flow--arrow)"/>
+  <line x1="788" y1="161" x2="812" y2="161" stroke="#999" stroke-width="1.5" marker-end="url(#ai-sdlc-pipeline-flow--arrow)"/>
+  <path d="M850 188 C850 228, 740 273, 672 273" fill="none" stroke="#999" stroke-width="1.5" marker-end="url(#ai-sdlc-pipeline-flow--arrow)"/>
+  <line x1="556" y1="273" x2="532" y2="273" stroke="#999" stroke-width="1.5" marker-end="url(#ai-sdlc-pipeline-flow--arrow)"/>
+  <path d="M416 273 C260 273, 120 230, 84 188" fill="none" stroke="#999" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#ai-sdlc-pipeline-flow--arrow)"/>
+
+  <!-- Context-to-stage hints -->
+  <line x1="460" y1="106" x2="460" y2="134" stroke="#8b5db8" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="460" y="328" text-anchor="middle" font-size="11" fill="#555">The stages and handoffs are the architecture; Technology Copilot, CodeMie, DIAL, or a custom runner are implementations.</text>
+</svg>

@@ -3,7 +3,7 @@ type: role-module
 module_id: 300
 title: Design & Experience
 created: 2026-05-27
-last_reviewed: 2026-06-10
+last_reviewed: 2026-06-19
 status: review
 role_focus: [ux-designer, visual-designer, service-designer, content-designer]
 audience_wide: all
@@ -15,34 +15,34 @@ wide_theory_minutes: 45
 wide_katas_minutes: 120
 final_kata_minutes: 60
 deep_theory_minutes: 180
-deep_katas_minutes: 180
+deep_katas_minutes: 270
 total_minutes_wide_only: 225
-total_minutes_with_deep: 585
-tags: [design, ux, jtbd, journey-mapping, heuristic-review, workshop-facilitation, vibe-coding, validation-plan, ai-feasibility, acceptance-criteria, agent-ready-handoff, agent-driven-design, ai-ux-evaluation, synthetic-personas, trust-ux, hitl, error-states, ai-risk-register, design-handoff, reference-cases]
+total_minutes_with_deep: 675
+tags: [design, ux, jtbd, journey-mapping, heuristic-review, workshop-facilitation, vibe-coding, validation-plan, ai-feasibility, semantic-risk, governance-gate, prompt-governance, acceptance-criteria, agent-ready-handoff, agent-driven-design, ai-ux-evaluation, synthetic-personas, trust-ux, hitl, error-states, telemetry, ai-risk-register, design-handoff, reference-cases]
 ---
 
 # Module 300 — Design & Experience
 
-**Focus.** Every team learns to take a real user journey, find where it breaks, redesign it in a workshop, prototype the fix, and hand it off so an AI coding agent can build it — after checking whether AI even belongs in the feature. Designers go further: when AI ships *inside* the product, they own the trust surface — confidence, citations, refusal, **human-in-the-loop** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#human-in-the-loop-hitl`), and error states — plus the AI risk register. For designers this moves the craft from L1 (ad-hoc AI use) to L3 (AI-native); everyone else learns to recognise and consume what a designer produces.
+**Focus.** Every team learns to take a real user journey, find where it breaks, redesign it in a workshop, prototype the fix, and hand it off so an AI coding agent can build it — after checking whether AI even belongs in the feature. Designers go further: when AI ships *inside* the product, they run the feature-scope Practitioner bridge: feasibility and data-readiness gate, evidence-traced synthesis, prompt rules, audited concept, conversational paths, AI-aware SPEC and AC, token-bound prototype evidence, trust surface, feedback loop, and AI risk register. For designers this moves the craft from L1 (ad-hoc AI use) to L3 (AI-native); everyone else learns to recognise and consume what a designer produces.
 
 **Deep for:** UX, Visual, Experience Consultant / Service, and Content designers on AI-native delivery teams.
 
 **Total time per learner:**
 - Wide path: 45 min Theory + ~120 min katas (8 × 15) + 60 min Final Kata ≈ 3.75h
-- Deep path (own role): + 180 min Theory + ~180 min katas (6 × 30) ≈ +6h (the Final Kata is universal — done once)
+- Deep path (own role): + 180 min Theory + ~270 min katas (9 × 30) ≈ +7.5h (the Final Kata is universal — done once)
 
 **Objectives**
-- **Learn to do:** Wide — redesign a real user journey from evidence into a feasibility-gated, workshop-driven clickable prototype with an agent-ready recommendation pack. Deep — design the trust / HITL / error surface and the AI risk register for an AI feature.
+- **Learn to do:** Wide — redesign a real user journey from evidence into a feasibility-gated, workshop-driven clickable prototype with an agent-ready recommendation pack. Deep — run the AI Practitioner bridge for one contained AI feature, from feasibility gate through agent-ready SPEC, trust surface, risk register, and feedback loop.
 - **Skills (role):** JTBD framing + journey/heuristic evidence, AI feasibility gating + AI-aware acceptance criteria, workshop prep/facilitation/synthesis, validation planning + agent-ready handoff.
 - **Skills (tooling):** Mermaid journey maps, vision-LLM heuristic review, vibe-coded prototypes (v0 / Lovable / Claude Artifacts), Sheets synthesis, CONTEXT.md + SPEC.md handoff.
-- **Outcome:** Wide — a clickable lo-fi prototype + recommendations doc + agent-ready handoff pack. Deep adds a trust / HITL prototype + AI risk register + a production SPEC.md slice.
-- **Tested by:** the Wide kata chain (K 3.W.1 → K 3.W.8) + the Final Kata (K 3.3); Deep adds the specialist series (K 3.D.1 → K 3.D.6).
+- **Outcome:** Wide — a clickable lo-fi prototype + recommendations doc + agent-ready handoff pack. Deep adds an AI Practitioner Bridge Pack: feasibility / governance gate, prompt rules, audited concept, conversational paths, AI-aware SPEC and AC, prototype evidence, trust surface, risk register, and evaluation loop.
+- **Tested by:** the Wide kata chain (K 3.W.1 → K 3.W.8) + the Final Kata (K 3.3); Deep adds the specialist series (K 3.D.1 → K 3.D.9).
 
 **Pick your track in 30 seconds:**
 
 | Your role   | Track    | Time                                         |
 | ----------- | -------- | -------------------------------------------- |
-| Designer    | **Deep** | ~9.75h (Wide foundation + Deep on your role) |
+| Designer    | **Deep** | ~11.25h (Wide foundation + Deep on your role) |
 | Anyone else | **Wide** | ~3.75h                                       |
 
 ---
@@ -87,7 +87,7 @@ Those responsibilities play out across the eight phases of a typical delivery li
 
 ### 0.4 — Role in SDLC
 
-Design sits **downstream of Product Management & BA** and **upstream of Engineering**. It receives the spec package — **JTBD** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#jobs-to-be-done`), user segments, scope boundaries, success metrics, usability ACs — and turns it into prototypes and an agent-ready handoff. The audience contract:
+Design sits **downstream of Product Management & BA** — and, one step further up, **Consulting & SME** — and **upstream of Engineering**. It receives the spec package — **JTBD** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#jobs-to-be-done`), user segments, scope boundaries, success metrics, usability ACs, whose business framing traces back to the Consulting & SME **Opportunity Brief** (the business case the feasibility gate reads) — and turns it into prototypes and an agent-ready handoff. The audience contract:
 
 | Your role | You send Design | You expect back |
 |---|---|---|
@@ -155,7 +155,7 @@ K 3.W.1 → K 3.W.8. The superpower you build: *"I took a real user journey, gat
 
 ### 3.2 — [Deep Katas](300-deep-katas.md)
 
-K 3.D.1 → K 3.D.6. Specialist output: *a clickable prototype + risk register for an AI feature, with trust / transparency / human-in-the-loop built into the surface.* Path: mental-model audit → trust artifacts → HITL flow → error states → stitched prototype → AI risk register, plus a production SPEC.md slice for one trust component.
+K 3.D.1 → K 3.D.9. Specialist output: *an AI Practitioner Bridge Pack for a contained AI feature.* Path: feasibility and scope gate → evidence synthesis + governance gate → prompt rules → audited behavioural concept → conversational happy/sad paths → AI-aware SPEC and AC → token-bound prototype evidence → trust surface + risk register → evaluation and feedback loop.
 
 ### 3.3 — [Final Kata](300-final-kata.md)
 
@@ -165,7 +165,7 @@ K 3.3 — author a project-grounded Design role-agent in a native format a teamm
 
 ## 4 — Carry-Forward
 
-Five artefacts leave this module: two from the Wide series, two from the Deep series, plus the Final-Kata role-agent.
+Four artefact groups leave this module: two from the Wide series, one from the Deep series, plus the Final-Kata role-agent.
 
 ### 4.1 — Journey Redesign Pack (Wide)
 
@@ -173,7 +173,7 @@ Five artefacts leave this module: two from the Wide series, two from the Deep se
 - **Source:** Wide katas K 3.W.2 → K 3.W.8 — the journey map + heuristics, the workshop decision, the clickable lo-fi prototype, and the validation plan + 1-pager narrative.
 - **Consuming stage(s):**
   - **Architecture** — consumes the journey + NFR-relevant constraints to ground technical options.
-  - **Engineering** — consumes the **clickable prototype** it already expects from this module (see `500-eng/500-wide-theory.md`).
+  - **Engineering** — consumes the **clickable prototype** it already expects from this module (see the Engineering Wide Theory — **500-ENG:Wide:Theory**, curriculum repo: `./modules/500-eng/500-wide-theory.md`).
   - **Final Assembly Line** — the prototype + recommendations join the portfolio.
 - **Format:** Markdown + Mermaid + an HTML/URL prototype — `01-journey-map.md`, `03-decision.md`, `05-mockup.html`, `07-narrative.md`, `07-validation-plan.md`.
 
@@ -187,15 +187,15 @@ Five artefacts leave this module: two from the Wide series, two from the Deep se
   - **Architecture** — uses CONTEXT.md to align technical environment + data-flow constraints.
 - **Format:** Markdown — `04-ai-ac.md`, `06-context.md`, `06-spec.md`. **Quality bar:** the six-point Definition of Handoff Done from Kata K 3.W.7 — all six must pass before the pack ships.
 
-### 4.3 — AI Trust/HITL Prototype + Risk Register (Deep)
+### 4.3 — AI Practitioner Bridge Pack (Deep)
 
-- **Artefact name:** AI Trust/HITL Prototype, with a production SPEC.md slice, plus the AI Risk Register.
-- **Source:** Deep katas K 3.D.5 (prototype + production SPEC slice) and K 3.D.6 (risk register), backed by K 3.D.1–4.
+- **Artefact name:** AI Practitioner Bridge Pack.
+- **Source:** Deep katas K 3.D.6 (AI-aware SPEC and AC), K 3.D.7 (prototype evidence), K 3.D.8 (trust surface + risk register), and K 3.D.9 (evaluation / feedback loop), backed by K 3.D.1–5.
 - **Consuming stage(s):**
-  - **Engineering** — consumes the production SPEC slice for one trust component as a build contract.
-  - **Quality** — consumes the HITL / error-state AC clauses emitted in K 3.D.3–4.
-  - **Security and Delivery & Project Management** — prospective consumers of the AI Risk Register *(edge to wire when those modules adopt the canonical frontmatter)*.
-- **Format:** a Figma/URL prototype + `04-spec-slice.md` + `05-risk-register.xlsx`.
+  - **Engineering** — consumes `06-spec-and-ac.md` and `07-code-prototype/` as the build contract and prototype evidence.
+  - **Quality** — consumes the AI-AC, HITL / error-state clauses, evaluation probes, and telemetry thresholds from K 3.D.6, K 3.D.8, and K 3.D.9.
+  - **Security and Delivery & Project Management** — prospective consumers of the semantic-risk / governance gate, AI Risk Register, and escalation flags *(edge to wire when those modules adopt the canonical frontmatter)*.
+- **Format:** Markdown + prototype/code evidence + spreadsheet-ready register — `01-feasibility-and-scope.md`, `02-synthesis-and-governance.md`, `03-prompt-rules.md`, `04-concept-and-audit.md`, `05-conversation-flow.md`, `06-spec-and-ac.md`, `07-code-prototype/`, `08-trust-surface-and-risk-register.md`, `09-eval-and-feedback.md`.
 
 ### 4.4 — Design Role-Agent (Final Kata)
 

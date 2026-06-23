@@ -4,7 +4,7 @@ series_id: 10.W
 module_id: 1000
 title: Final Kata — Delivery PM Status Agent
 created: 2026-05-26
-last_reviewed: 2026-06-15
+last_reviewed: 2026-06-19
 status: final
 persona: all-learners
 reference_case: learner-project
@@ -37,7 +37,7 @@ katas: [10.W.F.1]
 **You'll learn to:** copy a template, work through nine short steps, and end with a working AI assistant you have watched pick the right task, run on a real input, and improve once.
 
 **In plain words — what you're building.** One text file that turns the week's signal into:
-- a **weekly delivery-health memo** — one [RAG status](../000-glossary.md#rag-status-red--amber--green) (Red / Amber / Green) per workstream, the top few risks each with a mitigation, and the decisions a steering committee needs to make,
+- a **weekly delivery-health memo** — one **RAG status** (Red / Amber / Green; course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#rag-status-red--amber--green`) per workstream, the top few risks each with a mitigation, and the decisions a steering committee needs to make,
 - a **delivery-health scorecard** — the delivery and AI-adoption numbers read together, not one at a time (throughput up *and* change-failure up is a warning, not a win),
 - an **adoption progress card** — where each phase of delivery sits on the L1–L3 maturity ladder, with the evidence to back the claim, and
 - a **go-to-green action list** — one named action, owner, and target date for every indicator that tripped.
@@ -48,14 +48,14 @@ The file **drafts** the memo and **hands the big judgment calls back to a human*
 
 #### Section 0 — Gather these before you start (~5 min)
 
-Pull everything from **one** engagement, or from **the ERP-modernisation scenario** (this module's [running reference scenario](../000-glossary.md#running-case)) if you don't have a live engagement — it is the worked example used throughout this kata, so you can copy it line by line.
+Pull everything from **one** engagement, or from **the ERP-modernization scenario** (this module's **running reference scenario**; course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#running-case`) if you don't have a live engagement — it is the worked example used throughout this kata, so you can copy it line by line.
 
 - Your **Wide kata outputs**: `00-rfp.md`, `01-qualification.md`, `02-solution.md` + `02-review.md`, `03-staffing.xlsx`, `04-estimate.xlsx`, `05-plan.md`, `06-ai-native.md`, `07-proposal-pack.md`.
 - The **upstream carry-forwards** the agent reads at runtime: the Consulting/SME opportunity brief, the spec package (PRD, ACs, AI Eval Card, traceability), the design system, the architecture decision record, the engineering feature pack, the QA evidence and golden set, the data product, the infrastructure requirements + gateway logs, and the security clearance.
 - A **fresh sprint signal** to run against: last week's Jira export, last week's AI-gateway log, and the latest retro output.
 - The **§0 Role Context list of human-owned decisions** — you'll paste these into the guardrails in Step 4.
 
-**No live engagement and no outputs yet?** Use the ERP-modernisation example. Every example below is filled in for it, so you can copy it and adapt the names later.
+**No live engagement and no outputs yet?** Use the ERP-modernization example. Every example below is filled in for it, so you can copy it and adapt the names later.
 
 ---
 
@@ -187,7 +187,7 @@ name: delivery-pm-erp
 **Copy this (worked example):**
 
 ```markdown
-description: For the ERP-modernisation engagement. Read the
+description: For the ERP-modernization engagement. Read the
   proposal pack (07-proposal-pack.md), the upstream carry-forwards, and the
   latest sprint signal (Jira export + AI-gateway log + retro output) — produce
   the weekly delivery-health + AI-adoption status memo. Outputs:
@@ -216,7 +216,7 @@ description: For the ERP-modernisation engagement. Read the
 **Copy this (worked example):**
 
 ```markdown
-# Delivery PM agent — ERP modernisation
+# Delivery PM agent — ERP modernization
 
 **Goal.** Turn the week's signal into a status memo a steering committee can act on.
 
@@ -355,14 +355,14 @@ You've written the file. The flow is the same everywhere:
 
 ---
 
-#### A complete finished example — ERP modernisation (Skill, Wide path)
+#### A complete finished example — ERP modernization (Skill, Wide path)
 
 This is what your file looks like with every blank filled. Abbreviated but complete — every part is present, and the rules sit right inside the chain markers.
 
 ```markdown
 ---
 name: delivery-pm-erp
-description: For the ERP-modernisation engagement. Read the
+description: For the ERP-modernization engagement. Read the
   proposal pack (07-proposal-pack.md), the upstream carry-forwards, and the
   latest sprint signal (Jira export + AI-gateway log + retro output) — produce
   the weekly delivery-health + AI-adoption status memo. Outputs:
@@ -371,7 +371,7 @@ description: For the ERP-modernisation engagement. Read the
   conversations, contract changes, or Champion designations.
 ---
 
-# Delivery PM agent — ERP modernisation
+# Delivery PM agent — ERP modernization
 
 **Goal.** Turn the week's signal into a status memo a steering committee can act on.
 
@@ -456,7 +456,7 @@ When you bring this Final Kata into Module 1111, adapt it into `../1111-assembly
 
 **Real-team transfer (within 2 working days).** The agent is yours; it should run on your real team within the working week, not sit in a private repo. Pick the prompts that apply to your work:
 
-- **From the Wide kata series.** Share the proposal pack (or the single artefact closest to a deal you're working on — the RFP, the qualification memo, or the AI-native section) with your delivery manager or your sales counterpart. Ask: *"Where would you push back, and what data would change your view?"* Note the gap in a [Decision Memory](../000-glossary.md#decision-memory) entry alongside the pack.
+- **From the Wide kata series.** Share the proposal pack (or the single artefact closest to a deal you're working on — the RFP, the qualification memo, or the AI-native section) with your delivery manager or your sales counterpart. Ask: *"Where would you push back, and what data would change your view?"* Note the gap in a **Decision Memory** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#decision-memory`) entry alongside the pack.
 - **From the estimate kata (K 10.W.5).** Take the recommended commercial model and assumption register to whoever owns pricing on a live opportunity. Ask which assumption they'd attack first, and whether contingency and margin are visibly separate — fix the one that isn't.
 - **From the rollout-plan kata (K 10.W.6).** Pull the comms cadence into your team's actual weekly rhythm for one full sprint. Confirm the high-influence × high-interest stakeholders are receiving the bespoke channel the map calls for — not the same status email as everyone else.
 - **From the AI-native-section kata (K 10.W.7).** Take your per-phase maturity targets to one engineer or QA on the team and ask: *"Could we actually hit this in six months, and what evidence would prove it?"* Downgrade any target that gets a flat no — a fantasy target commits the team to a miss.

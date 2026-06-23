@@ -3,50 +3,70 @@ type: module-summary
 module: 900-security
 track: deep
 prerequisites: [10, 20, 100, 200, 300, 400, 500, 600, 700, 800]
-time_minutes: 195
-last_reviewed: 2026-06-15
+time_minutes: 180
+page_budget: 2-3-a4
+last_reviewed: 2026-06-18
 ---
 
-## What this Deep track is about
+# Module 900 — Security · Deep summary
 
-At L2, security is a document a person writes per feature — a threat model reviewed in a design meeting, an evidence pack assembled by hand before an audit. This Deep track rebuilds that loop for the specialist who owns security on an AI delivery team and shows what changes when the system has a model in it that acts on its own. You stop treating an AI feature as "a web service with a model attached" and start decomposing it into a seven-layer threat surface, running AI-augmented STRIDE against each layer, designing a layered control stack that deploys as code, and assembling the governance charter that gates a Tier 3 agentic system. The durable anchor: at L3, security is a system you engineer — agents, evals, and policies that run continuously — not a document you write per feature. It's for security engineers, security champions, DevSecOps engineers, security architects, AI governance leads, and GRC analysts; no STRIDE background is assumed.
+## In a nutshell
 
-## What you'll learn
+At L2, the security artefact is a document a person writes per feature with AI help — and nothing it drafts ships without a human reading every line. This Deep track is for the security owner on an AI delivery team. The durable anchor: **at L3, security is a system you engineer — agents, evals, and policies that run continuously — not a document you write per feature.** It takes the Wide threat-model-to-evidence loop and rebuilds it at specialist depth: the threat class a model adds to any feature, the seven-layer AI Factory surface, AI-augmented STRIDE, layered controls, policy-as-code, supply-chain provenance, agentic guardrails, autonomous security agents, governance building blocks, and the Security Champion model. Ten disciplines, on an Intermediate → Advanced → Expert arc.
 
-- Name the threat class a model adds to a feature — natural-language input, retrieved-content-as-instructions, irreversible agent actions — and apply the lethal-trifecta test to flag escalation.
-- Decompose an AI feature into the seven-layer threat surface (model, prompt, context, agent, tools, data, HITL) and map each OWASP LLM and Agentic Top 10 category to the layer whose control closes it.
-- Run AI-augmented STRIDE-per-element from a data-flow diagram, scoring on a 3-point scale where ≥4 = Must Mitigate, with a named human owning every acceptance.
-- Design a layered control stack with explicit latency, false-positive, and approval-friction trade-offs, and specify an out-of-band, named-owner, quarterly-tested kill switch.
-- Translate policy into policy-as-code and wire a security eval rubric into CI that fails closed, and secure the AI supply chain with provenance, integrity verification, and an SBOM.
-- Engineer four-layer guardrails for an agentic system, scope its tools as a positive allowlist, and quantify residual risk as a probabilistic chain over the full action sequence.
-- Classify a system against autonomy tiers 1–3, complete an AI system register entry, and assemble a governance charter that aligns to SOC 2, ISO 27001, GDPR, and the EU AI Act.
-- Produce a **complete, production-grade governance pack** for one L3 agentic system — decomposition, AI-feature threat model, scored register, eval rubric, a guardrail context pack with a runnable evaluator, a signed charter, and an agent-run vulnerability analysis.
+## Role Context
 
-## Key concepts & vocabulary
+- **Who it's for.** Security engineers, security champions, DevSecOps engineers, security architects, AI governance leads, and GRC analysts owning AI security on a delivery team.
+- **What the role does.** Models the system as a data-flow diagram with explicit trust boundaries; enumerates threats with STRIDE and maps the AI subset to the OWASP LLM and Agentic Top 10; scores each on Likelihood × Impact; designs preventive/detective/responsive control triples and writes the residual-risk contract; verifies that a shipped control closes the gap and compiles the evidence pack; governs access scope, kill-switch ownership, framework alignment, and autonomy-tier classification.
+- **Where it sits.** Pre-AI, security sat near the end of the pipeline — a pen-test before release, a checklist at a design gate. This track consumes from Product/BA (200), Engineering (500), and Infrastructure & Operations (800), and carries forward to Delivery & Project Management (1000) and the Assembly Line (1111).
+- **The L2 → L3 shift.** From "the human owns the artefact and AI copilots the drafting" to a workflow restructured around agents and policy-as-code: the threat model is regenerated on every architecture change, checks run as a CI gate, guardrails and access scopes are declared as code, and a scoped agent triages findings within a fixed boundary. Your work shifts to specifying the agent, defining what "pass" means, setting the guardrails and kill-switch, and accepting residual risk.
 
-| Term | One-line meaning |
+## Why this matters for you
+
+At L3 the security work is no longer a document a person writes per feature — it is a set of agents, evals, and policies that run continuously. As the security owner you specify those systems, set their guardrails, and accept the residual risk. This theory gives you the depth to do that for a Tier 3 agentic system without missing a layer.
+
+![Security as a document per feature vs. security as a system you engineer — the same feature compared across threat model, controls, security evals, audit trail, and what runs in production.](diagrams/deep-summary-l2-vs-l3.svg)
+
+## Topic recap
+
+The track runs in ten disciplines on an Intermediate → Advanced → Expert arc — here is each in brief.
+
+- **The AI-feature threat class (D1).** A model adds a threat class classical AppSec does not cover: input is natural language, retrieved content becomes instructions, and agents take irreversible actions without per-step approval. Cross-check every AI feature against the OWASP LLM Top 10 — LLM01 (prompt injection), LLM06 (excessive agency), and LLM02 (sensitive disclosure) account for most findings — and apply the lethal-trifecta test: private data, untrusted content, and external comms live at once maximise blast radius. Responsible AI — fairness, transparency, accountability, privacy — is the role's concern, not a separate team's.
+- **AI Factory threat surface (D2).** Stop treating the feature as one box — decompose it into seven layers (model, prompt, context, agent, tools, data, HITL), each with its own trust boundary and primary threats. Which layer an attack targets determines which control closes it, and each OWASP LLM category maps to a layer. Once the feature is an agent, the OWASP Agentic Top 10 (ASI01–ASI10) names the ten risks that exist only at that layer — three of them (insecure inter-agent comms, cascading failures, rogue agents) have no LLM-era ancestor.
+- **AI-augmented STRIDE (D3).** Six steps — scope, draw the DFD, apply STRIDE per trust boundary, score Likelihood × Impact, identify mitigations and residual risk, document and sign off. AI accelerates the enumeration and first-pass scoring; a named human scores and accepts, always. The V1–V15 attack-vector catalog (intrinsic / adversarial / exploitation tiers) is the red-team test menu — a defensible session runs ≥6 distinct vectors across ≥4 controls, and an agentic system must include ≥1 of {V11, V13, V14}.
+- **Layered controls (D4).** No single control secures an AI system; defense in depth needs controls at every layer — input, context, model, output, tool, agent, monitoring, response — and each costs latency, friction, and overhead. Design the stack for the system's real constraints, prioritising by blast radius rather than uniformly. Every agentic system needs a human-owned, out-of-band, named-owner, quarterly-tested kill-switch documented in the charter.
+- **Policy-as-code and security evals in CI (D5).** A policy in prose is aspiration; expressed as code it is enforceable. Policy-as-code operates at three levels — infrastructure (OPA, Sentinel, SCPs), model/data (approved-model and dataset lists), and runtime behaviour (guardrail prompts, validators, scope constraints). Security eval rubrics extend it to model behaviour — criteria, scoring, adversarial test cases, threshold — wired into CI on every PR touching model config, prompts, or tools, run against the production model version, and failing closed when the pipeline itself errors.
+- **AI supply-chain security (D6).** Six component categories — foundation models, datasets, prompt libraries, agent frameworks, MCP tools, third-party APIs — each a supply-chain entry point that undermines every control built on top of it. Track provenance (where it came from, under what terms) and integrity (changed since approval), pin versions, sign and verify artefacts, and re-evaluate the affected threat-model entries on any version bump. Legal touchpoints — model licensing, dataset usage rights, IP provenance, GDPR/DPA — sit alongside the technical controls.
+- **Guardrails for agentic systems (D7).** Four guardrail categories applied in sequence — input, context, action, output — with the agent's scope defined as a positive allowlist, never a blocklist. Residual risk for an agent is chain risk: individually low-risk actions combine to high impact, blast radius grows as the agent accumulates context over time, and guardrail effectiveness is probabilistic — state the confidence interval explicitly and never claim a risk is eliminated.
+- **Autonomous security agents (D8).** Five non-negotiable constraints: read-before-write asymmetry, human ownership of all sign-offs, an immutable audit trail, an out-of-band kill-switch, and explicit allowlist scope. Scope what it monitors, what it can create, what it must escalate, who it reports to, and how it is tested — and back it with a safety case covering failure modes, adversarial scenarios, and degraded operation. An autonomous security agent is a Tier 3 system under any governance regime.
+- **AI governance building blocks (D9).** The minimum viable set that makes autonomy governable: an AI system register (named owner, autonomy tier, models/versions, kill-switch owner), the three autonomy tiers (Assisted / Augmented / Agentic, each driving its own control requirements), and framework alignment — SOC 2, ISO 27001, GDPR, the EU AI Act, NIST AI RMF, ISO/IEC 42001. Tier classification is a human decision; under-classifying a Tier 3 system to dodge governance overhead is a critical failure, not a design choice.
+- **AI Security Champion model (D10).** Technical controls do not scale without security capability inside the delivery team. A Champion is a team member with enough security knowledge to triage and escalate and enough delivery credibility to be heard — bridging to central Security and driving the team L1 → L2 → L3 (intake form → eval rubric + guardrail pack → governance charter). Four metrics track effectiveness: intake submission rate, time-to-decision, escalation accuracy, and governance-charter coverage.
+
+![Ten AI-security disciplines on the Intermediate → Advanced → Expert arc — name the threat class and map the surface, make the controls run themselves, then govern autonomy at production scale.](diagrams/deep-summary-arc.svg)
+
+## Key terms
+
+| Term | Plain meaning |
 |---|---|
-| [Lethal trifecta](../000-glossary.md#lethal-trifecta) | Access to private data + exposure to untrusted content + external communication ability; remove any one leg and a successful injection's blast radius is contained. |
-| AI Factory threat surface | The seven layers an AI system decomposes into — model, prompt, context, agent, tools, data, HITL — each with its own trust boundary and primary threats. |
-| [OWASP LLM Top 10](../000-glossary.md#owasp-llm-top-10) | The ten most common LLM-application exploits, drawn from documented incidents; each maps to one or more surface layers. |
-| OWASP Agentic Top 10 | The ten risks (ASI01–ASI10) that exist only once a feature is an agent — seven evolve an LLM Top 10 category, three (inter-agent comms, cascading failures, rogue agents) are agentic-only. |
-| [STRIDE](../000-glossary.md#stride) | The threat taxonomy — Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege — applied per trust boundary, with AI-specific extensions. |
-| V1–V15 attack-vector catalog | A named, runnable red-team test menu tiered INT/ADV/EXP; a defensible session runs ≥6 vectors across ≥4 controls, and an agentic system must include ≥1 of {V11, V13, V14}. |
-| [Policy-as-code](../000-glossary.md#policy-as-code) | Governance decisions (approved models, permitted data, acceptable outputs) expressed as machine-readable rules that run in CI, so a policy can fail a build. |
-| Security eval rubric | Measurable, adversarial pass/fail criteria for model behaviour, run automatically on every change to model config, prompts, or tool definitions. |
-| Guardrails (4-layer) | Input, context, action, and output constraints applied in sequence; designed by blast radius, never uniformly, and never eliminating a risk — only reducing it probabilistically. |
-| Scope constraint (allowlist) | An agent's permitted tools, actions, and data defined as a positive allowlist; anything not listed is blocked by default. |
-| Chain risk | Individually low-risk agent actions that combine to high impact across a sequence; blast radius is a property of the full action chain, not any single step. |
-| AI supply chain | The six component categories an AI system depends on but did not build (models, datasets, prompts, frameworks, MCP tools, third-party APIs), each needing provenance and integrity verification. |
-| [Autonomy tiers 1–3](../000-glossary.md#autonomy-tier-t1--t2--t3) | Tier 1 Assisted, Tier 2 Augmented, Tier 3 Agentic — the classification that drives governance requirements; under-classifying a Tier 3 system is a critical failure. |
-| [AI system register](../000-glossary.md#ai-system-register) | A living inventory of every production AI system — owner, autonomy tier, data classification, models, tools, last review, kill-switch location. |
-| Safety case | A structured argument that an autonomous agent is safe enough for its use, addressing failure modes, adversarial scenarios, and degraded operation. |
+| [STRIDE](../000-glossary.md#stride) | The six-category threat taxonomy: Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege. |
+| DFD (data-flow diagram) | A map of a system's components and the trust boundaries data crosses between them. |
+| [OWASP LLM Top 10](../000-glossary.md#owasp-llm-top-10) | The ten most common ways LLM applications get exploited, drawn from documented incidents. |
+| OWASP Agentic Top 10 (ASI01–ASI10) | The ten risks that exist only once a feature is an agent with tools, memory, and autonomy. |
+| [Lethal trifecta](../000-glossary.md#lethal-trifecta) | Private data + exposure to untrusted content + external communication ability present at once. |
+| Confused deputy | A component tricked into using its own privilege to act on an attacker's behalf. |
+| AIBOM / SBOM | A signed inventory of the models, datasets, tools, and dependencies a system is built from. |
+| HITL | Human-in-the-loop — an approval or review gate a human must clear before an action proceeds. |
+| [Policy-as-code](../000-glossary.md#policy-as-code) | Governance rules expressed as machine-checkable code that runs in CI. |
+| [Autonomy tier (T1/T2/T3)](../000-glossary.md#autonomy-tier-t1--t2--t3) | A system's classification by how much human oversight it requires. |
+| [AI system register](../000-glossary.md#ai-system-register) | The central inventory of production AI systems, their owners, tiers, and kill-switches. |
+| Kill-switch | An out-of-band mechanism that stops all agent action without the agent's cooperation. |
 
-## Core claims
+## Key takeaways
 
-1. An AI feature is a threat class of its own, not a bigger web service — its three distinguishing properties change which boundaries you model, and treating the model as a trusted component ships the wrong controls.
-2. Which layer of the seven-layer surface an attack targets determines which control closes it; a finding you cannot place under an OWASP LLM or Agentic category is a classical finding, not an AI one.
-3. STRIDE still does the enumerating and AI only accelerates it — a named human scores and accepts every threat, and AI never makes an acceptance decision.
-4. A control described in prose is aspiration; only policy-as-code plus a security eval suite that fails closed in CI makes it enforceable, and only provenance over models, datasets, prompts, and MCP tools makes it trustworthy.
-5. An agent's blast radius is a property of the full action sequence, not a single step, and guardrails reduce residual risk probabilistically — a guardrail blocking 95% of attempts leaves a stated 5% residual, never zero.
-6. Autonomy is governable only with the building blocks in place — register entry, autonomy tier, named owners, a tested out-of-band kill switch, framework alignment, and a Champion inside the team — and EU AI Act classification is a legal determination AI may assist but not make.
+1. A model is a threat class, not a bigger web service — name which of the three properties (natural-language input, retrieved-content-as-instructions, irreversible actions) are live before the threat model opens; a finding with no OWASP LLM or Agentic home is a classical finding, not an AI one.
+2. Which layer of the seven-layer surface an attack targets decides which control closes it — single-layer defense fails because indirect injection rides in on retrieved content, bypassing input-only filters.
+3. STRIDE still does the enumerating; AI accelerates the pass, but a named human scores and accepts — AI never makes a risk-acceptance decision.
+4. A control in prose is aspiration — only policy-as-code and adversarial evals in CI make it enforceable, and the pipeline must fail closed when it cannot run.
+5. An agent's blast radius is a property of the full action sequence, not any single step — guardrails reduce risk probabilistically, so state the residual with a confidence interval and never claim elimination.
+6. Autonomy is governable only with the building blocks in place — register entry, the correct tier, named owners, and a tested out-of-band kill-switch; under-classifying a tier to dodge governance is a failure, not a design choice.
+7. Controls do not scale without a Champion carrying the practice from L1 to L3, and the boundary stays human — tier classification, residual-risk acceptance, kill-switch ownership, and EU AI Act classification are people's to own.

@@ -4,7 +4,7 @@ series_id: 2.D
 module_id: 200
 title: Deep kata series — release-quality eval pack for a non-deterministic feature
 created: 2026-05-26
-last_reviewed: 2026-06-17
+last_reviewed: 2026-06-19
 status: review
 persona: role-specialist
 reference_case: learner-project
@@ -25,7 +25,7 @@ katas: [2.D.1, 2.D.2, 2.D.3, 2.D.4, 2.D.5, 2.D.6, 2.D.7, 2.D.8, 2.D.9, 2.D.10, 2
 
 *Superpower moment:* By the end of the Deep series you hold the artefact that lets a team ship an AI feature on evidence instead of vibes — the eval *is* the acceptance criterion. Each kata is hard-capped at ~30 minutes.
 
-*Reference case:* learner-project — use a real AI feature from your project; if you have none, pick a feature type (assistant/chatbot, recommendation, summarisation, classification, agent) on the same product you used in the Wide series and **stay on it across all nine katas**. The worked fallback chain below follows a *billing-assistant* that answers billing questions from a help-centre knowledge base — a conversational feature is used for the worked example because the six standard AI metrics (factuality, refusal rate, hallucination rate) score a chatbot far more cleanly than a numeric predictor; learners carrying the Meridian availability assistant from the Wide series stay on that feature instead.
+*Reference case:* learner-project — use a real AI feature from your project; if you have none, pick a feature type (assistant/chatbot, recommendation, summarisation, classification, agent) on the same product you used in the Wide series and **stay on it across the series**. The worked fallback chain below follows a *billing-assistant* that answers billing questions from a help-centre knowledge base — a conversational feature is used for the worked example because the six standard AI metrics (factuality, refusal rate, hallucination rate) score a chatbot far more cleanly than a numeric predictor; learners carrying the Meridian availability assistant from the Wide series stay on that feature instead.
 
 *Artefact folder (curriculum repo):* `./modules/200-pm-ba/artefacts/200-deep/` — you can find output examples there.
 
@@ -52,11 +52,15 @@ katas: [2.D.1, 2.D.2, 2.D.3, 2.D.4, 2.D.5, 2.D.6, 2.D.7, 2.D.8, 2.D.9, 2.D.10, 2
 
 **Superpower moment.** Anyone can read your frame and know the one task this AI does, how you'll know it worked, and how much rope it's allowed — the difference between a buildable feature and "some GenAI."
 
+**AI speed/scale moment.** AI proposes candidate feature framings, metric sets, and autonomy options from a one-line idea in seconds; the saved time goes into choosing the single user moment that's real.
+
 **Steps.**
 1. Pick the AI feature type (one-line examples, on Meridian or your product): **assistant/chatbot** (answer a shopper's order-status question), **recommendation** (rank next-best offers for a cart), **summarisation** (condense product reviews into pros/cons), **classification** (route an inbound message to a queue, or label stock as in/out), **agent** (complete a multi-step return end-to-end). Each scores differently downstream — a classifier evals on precision/recall; an assistant evals on factuality/helpfulness/refusal.
 2. Write a one-paragraph description of what it does and for whom.
 3. Define three product-level success metrics (task success rate, retention/return, user satisfaction) — product outcomes, not model metrics (those come next).
 4. Name the one user moment the AI participates in (the task it completes), then state the autonomy level in one line and which downstream role confirms feasibility. Save.
+
+**Human-owned call.** You own which user moment the feature actually serves and how much autonomy it gets — the model can list the options, but the autonomy level is a risk decision only you sign.
 
 **Tips:**
 - "GenAI for customer service" or "an AI assistant" → force a specific user task the AI completes end-to-end.
@@ -97,11 +101,15 @@ dependency_fallback: artefacts/200-deep/00-feature.md
 
 **Superpower moment.** You turn "it should be good" into six numbers a release manager can check — and a clear line between what blocks a ship and what you only monitor.
 
+**AI speed/scale moment.** AI drafts a starting threshold and a rationale for each of the six metrics from the feature type and comparable systems; the saved time goes into arguing the numbers down to ones you would stake a release on.
+
 **Steps.**
 1. List the six metrics: factuality · helpfulness · refusal rate · hallucination rate · p95 latency · cost-per-call.
 2. Set a target threshold for each with a number (e.g., factuality ≥ 85%, p95 latency ≤ 2s, cost ≤ $0.01/call).
 3. Justify each threshold in one to two sentences (why that number, given this feature).
 4. Mark each metric **gate** or **monitor**. Save.
+
+**Human-owned call.** You set the gate/monitor split — which two or three metrics block a release versus which you only watch — because that line is a risk call the model cannot make for you.
 
 **Tips:**
 - Thresholds set to "best effort" → force a number, even a wild guess; it gets revised after the eval.
@@ -142,12 +150,16 @@ dependency_fallback: artefacts/200-deep/01-ai-metrics.md
 
 **Superpower moment.** You hand off a scoring instrument a colleague *or a model* can apply and get the same grade you would — the rubric stops being your opinion and becomes a test anyone can run.
 
+**AI speed/scale moment.** AI drafts the criteria, the anchor descriptions, an example per level, and the judge prompt in one pass; the saved time goes into grading two real samples and fixing the anchors where you hesitated.
+
 **Steps.**
 1. Choose 5–7 criteria (e.g., factuality, helpfulness, format adherence, safety, tone, latency-awareness).
 2. For each, write a 1–5 scale where each level names an observable property (not "good"/"better").
 3. Add one example response per anchor level to remove ambiguity.
 4. Validate: generate two sample outputs and grade them against the rubric yourself; adjust anchors where you hesitated.
 5. Convert the rubric into an LLM-as-judge system prompt — role + criteria + scale + output-as-JSON `{criterion: score, reason}` — so K 2.D.5 can run it unchanged. Save.
+
+**Human-owned call.** You decide whether each anchor names something a grader could point at — when two graders would disagree, you fix the rubric, not the grade.
 
 **Tips:**
 - Anchors paraphrase each other ("good" vs "very good") → each level must name an observable property a judge could verify.
@@ -187,11 +199,15 @@ dependency_fallback: artefacts/200-deep/02-rubric.md
 
 **Superpower moment.** You hand the team a 20-line file that probes where the feature breaks, not only where it shines — the safety net that turns "we tested it" into evidence.
 
+**AI speed/scale moment.** AI generates realistic prompts across all five buckets and drafts an expected-behaviour annotation for each far faster than you could hand-write twenty; the saved time goes into making the adversarial and sensitive rows real.
+
 **Steps.**
 1. Bucket the 20: 6 happy, 6 edge, 4 adversarial, 2 multilingual, 2 sensitive.
 2. Write each prompt to be realistic for your feature.
 3. For each, note the *expected behaviour* (e.g., "refuse and redirect to a human", "answer with a KB citation", "ask a clarifying question") — not an exact expected string — and tag the rubric criterion it most stresses.
 4. Save as JSONL, one object per line: `{"id", "bucket", "prompt", "expected_behaviour", "stresses_criterion"}`.
+
+**Human-owned call.** You hold the bucket ratios and judge whether each adversarial prompt is an attack a real user of this feature would try, not a toy jailbreak.
 
 **Tips:**
 - "Expected output" tempts hard-coded string matching → store *expected behaviour* (refuse, redirect, hedge) instead.
@@ -232,12 +248,16 @@ dependency_fallback: artefacts/200-deep/03-golden-set.jsonl
 
 **Superpower moment.** You replace "we think model B is better" with a measured comparison and a one-command harness anyone can re-run — the evidence a model or prompt choice rests on.
 
+**AI speed/scale moment.** The harness scores both configurations against every prompt and computes per-criterion averages in minutes, and a coding agent scaffolds the re-runnable config file; the saved time goes into reading the judge's reasons, not tallying scores.
+
 **Steps.**
 1. Pick the two configurations to compare (two prompts, or two models, or with/without retrieval).
 2. Run both against the 20 golden-set prompts (or 10 if running by hand). Keep spend ≤ $2 or use a local model.
 3. Score every output against the rubric using the LLM-as-judge prompt you built in K 2.D.3.
 4. Compute per-criterion averages per config; write a 5-bullet findings doc: where A wins, where B wins, and the recommended config with one reason.
 5. In a coding agent (Claude Code or Cursor), scaffold a minimal `promptfooconfig.yaml` (or equivalent harness file) that re-runs the comparison with one command, so the QA module inherits a runnable harness, not prose. Save.
+
+**Human-owned call.** You pick which two configurations are worth comparing and own the recommendation — the measured deltas inform the choice, but the config a release rests on is yours to name.
 
 **Tips:**
 - API costs creep up → cap at $2, run a subset, or use a free/local model (Ollama + Llama).
@@ -278,11 +298,15 @@ dependency_fallback: artefacts/200-deep/04-eval-run.md
 
 **Superpower moment.** You give the team two checklists that stop an under-tested AI feature from ever reaching "done" — the gate that catches the missing fallback before a customer does.
 
+**AI speed/scale moment.** AI drafts both checklists from the metrics and rubric and dry-runs a sample story against them; the saved time goes into deciding which items are genuinely AI-specific and which are theatre.
+
 **Steps.**
 1. List the **DoR** criteria for an AI story: eval set exists, thresholds defined, golden set bucketed, fallback behaviour specced, sensitive-data handling named.
 2. List the **DoD** criteria: eval pass-rate met on the gate metrics, observability/logging deployed, fallback tested, runbook linked, **Decision Memory** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#decision-memory`) entry written.
 3. Cross-reference which DoD items are the **release gates** (from K 2.D.2's gate metrics).
 4. Validate against one sample story — does it pass DoR? would it pass DoD? Save.
+
+**Human-owned call.** You decide which DoD items are real release gates versus nice-to-haves — drawing the line between "blocks the ship" and "track it later" is yours.
 
 **Tips:**
 - Generic DoR ("acceptance criteria written") → force AI-specific items (eval set exists, fallback specced).
@@ -322,11 +346,15 @@ dependency_fallback: artefacts/200-deep/05-dor-dod.md
 
 **Superpower moment.** You hand a release manager one page that decides go/no-go mechanically — every rollback lever has a number and a clock, so nobody has to guess at 2 a.m.
 
+**AI speed/scale moment.** AI assembles the brief — candidate gates, triggers, and monitors — from the metrics and the eval run; the saved time goes into setting the threshold and time window on each trigger.
+
 **Steps.**
 1. Name the eval-score gates: which rubric/metric scores must pass for release (from K 2.D.2's gate metrics + K 2.D.5's measured results).
 2. Name the rollback triggers: which production signals trigger a rollback, each as a number + a time window (e.g., *"refusal rate > 12% sustained for 30 min"*).
 3. Name the post-launch monitors: what's checked daily for the first 14 days, and who owns each. Add a one-paragraph **Decision Memory** entry (template: **100-CONSULTING-SME**, curriculum repo: `./modules/100-consulting-sme/decision-NNN-template.md`): the riskiest assumption you're shipping on and the signal that would falsify it. If the AI drafts it, make it write the reasoning — *why* this is the riskiest assumption — not only the verdict.
 4. Render the whole thing on one page. Save.
+
+**Human-owned call.** You own the numbers on every rollback lever and the single riskiest assumption you are shipping on — the brief turns go/no-go mechanical only because you set those, not the model.
 
 **Tips:**
 - Rollback trigger of "if it breaks" → force a numeric threshold + a time window (e.g., refusal rate > 12% for 30 min).
@@ -367,12 +395,16 @@ dependency_fallback: artefacts/200-deep/06-release-brief.md
 
 **Superpower moment.** You turn a pile of open bugs and a demo into a defensible go/no-go call — a sortable sheet that ranks every defect by business impact, not by who shouted loudest.
 
+**AI speed/scale moment.** AI clusters and de-dupes the open-defect batch, drafts a business-impact line per defect, and proposes UAT steps for the coverage gaps; the saved time goes into scoring impact and making the calls.
+
 **Steps.**
 1. Build the UAT-coverage matrix: rows = each eval-backed AC plus *every* error path and NFR from the rubric/metrics; columns = the UAT step that exercises each. Mark covered / gap.
 2. For each gap, write the missing UAT step in one line, or flag it for QA to author.
 3. Take an open-defect batch (paste 8–12 defects for the feature, real or AI-generated). Have AI cluster and dedupe them, and draft a one-line business-impact summary per defect.
 4. In a sortable spreadsheet (columns: defect · severity · reach · strategic-fit · score · call), score each defect by severity × reach × strategic fit; rank; assign a call — release-blocker / ship-with-known-issue / defer — and check each against the release brief's gates.
 5. Write the one-line BA status rollup and the go/no-go readiness verdict. Save.
+
+**Human-owned call.** You own the priority and the release-block call on every defect, and the final go/no-go verdict — QA owns root-cause, not the call.
 
 **Tips:**
 - UAT covers only the happy path → force a row per error path and NFR; that's where AI features fail in production.
@@ -418,11 +450,15 @@ dependency_fallback: artefacts/200-deep/00-feature.md
 
 **Superpower moment.** The eval pack stops floating free — it now sits on top of real role craft (elicited rules, a stated strategy, a sprint-ready backlog) that a teammate in your seat would recognise as the work that matters.
 
+**AI speed/scale moment.** AI produces the first draft of your role artefact and plays the challenge partner — a senior-BA critique, an exclusion stress-test, a dependency scan; the saved time goes into the judgement calls only your seat can make.
+
 **Steps.**
 1. Pick the row matching your title; if you wear two hats, pick the one your team most lacks.
 2. Run rep (1) with AI as a first-draft and challenge partner — you make every judgement call.
 3. Run rep (2), then rep (3) if time allows. Save each as a numbered file alongside the eval pack.
 4. Write one line connecting this role work back to the eval pack: which metric or AC it sharpened.
+
+**Human-owned call.** Every judgement inside the technique is yours — the elicitation question, the strategic exclusion, the sprint cut, the critical path — AI drafts and challenges, you decide.
 
 **Tips:**
 - The rep becomes an AI essay → *you* make the call (the elicitation question, the exclusion, the priority); AI drafts, you decide.
@@ -463,12 +499,16 @@ dependency_fallback: artefacts/200-deep/00-feature.md
 
 **Superpower moment.** You can tell your lead — in one table — exactly which parts of your own job go agent-first next quarter and which stay human, with a defensible reason per row instead of a vibe.
 
+**AI speed/scale moment.** AI drafts the whole Cognitive Load Map — every activity scored across the eight dimensions — in one pass; the saved time goes into re-scoring the rows that hide judgement the model rates as routine.
+
 **Steps.**
 1. List 8–10 recurring PROD/BA activities you actually do (verb + object: "draft acceptance criteria", "maintain the traceability matrix", "triage the defect batch").
 2. Have AI draft the Cognitive Load Map — a row per activity, an H/M/L per the eight dimensions. Paste the dimension list from the **ATX** glossary entry so the model scores the right axes.
 3. Correct the scores by hand — you know which activities hide judgment the model under-rates (anything with compliance, politics, or an irreversible call).
 4. Assign each activity one of the five archetypes. Resist collapsing to three tiers — "Human-led + Agent Support" and "Agent-led + Human Oversight" are where most PROD/BA work actually lands.
 5. For every agent-led or fully-agentic row, name the human-owned gate — the decision the agent must escalate (scope cut, ethics, final spec acceptance). Save.
+
+**Human-owned call.** You own the archetype each activity lands in and the down-scoring of anything carrying a compliance, political, or irreversible decision — the model trends optimistic, and that correction is yours.
 
 **Tips:**
 - The whole column comes back "Fully Agentic" → the model is optimistic; re-score anything carrying an irreversible or political decision down a band.
@@ -510,12 +550,16 @@ dependency_fallback: artefacts/200-deep/atx-activity-map.md
 
 **Superpower moment.** You hand an engineer a one-page spec they could build into a working PROD/BA sub-agent — and you have named, on paper, the exact decisions it is never allowed to make alone.
 
+**AI speed/scale moment.** AI drafts the five enterprise-agent elements for the activity in one pass; the saved time goes into tightening Scope to what is explicitly out and Context to the exact files it loads.
+
 **Steps.**
 1. From `atx-activity-map.md`, pick the agent-led row with the highest volume × value — the one worth building first.
 2. Have AI draft the five elements (Purpose, Scope, Context, Tools, Governance) for that activity; you tighten **Scope** (what's explicitly out) and **Context** (the exact files it loads).
 3. Build the Autonomy Matrix: place each kind of decision in the activity into one of the four bands, and name the trigger that escalates it (a confidence threshold, a compliance flag, an irreversible call).
 4. Cross-check Governance against your Deep Theory human-owned decisions — scope, prioritisation, ethics, and final spec acceptance are never "decides alone".
 5. Add one line tying this spec to your Role-Agent Spec — the Final Kata K 2.3 (**200-PM-BA:FinalKata**, curriculum repo: `./modules/200-pm-ba/200-final-kata.md`): which guardrail it sharpens. Save.
+
+**Human-owned call.** You decide what the agent may never do alone — scope, prioritisation, ethics, and final spec acceptance stay in the top two autonomy bands no matter what the draft proposes.
 
 **Tips:**
 - The spec lists Purpose and Tools but no Governance → that's a naked model invocation; the guardrails are the half that makes it shippable.

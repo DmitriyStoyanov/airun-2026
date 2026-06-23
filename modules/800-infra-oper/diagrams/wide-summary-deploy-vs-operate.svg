@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 308" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="308" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="360" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Same app, same cloud, same demo — 30 days later</text>
+
+  <!-- Column headers -->
+  <rect x="16" y="42" width="170" height="28" rx="4" fill="#f0f0f0" stroke="#ccc"/>
+  <text x="101" y="61" text-anchor="middle" font-size="12" font-weight="600" fill="#555">After launch</text>
+  <rect x="192" y="42" width="255" height="28" rx="4" fill="#f5e6d3" stroke="#c9956a"/>
+  <text x="319" y="61" text-anchor="middle" font-size="13" font-weight="600" fill="#7a4a1e">Team A — "it deploys" = done</text>
+  <rect x="453" y="42" width="251" height="28" rx="4" fill="#d4edd8" stroke="#4a9e58"/>
+  <text x="578" y="61" text-anchor="middle" font-size="13" font-weight="600" fill="#1e6b2a">Team B — launch = start of work</text>
+
+  <!-- Row 1 -->
+  <text x="24" y="94" font-size="10" font-weight="600" fill="#555">First incident found by</text>
+  <text x="200" y="94" font-size="10" fill="#333">A customer, on Twitter</text>
+  <text x="461" y="94" font-size="10" fill="#333">An alert, before the customer</text>
+  <line x1="16" y1="110" x2="704" y2="110" stroke="#eee" stroke-width="1"/>
+
+  <!-- Row 2 -->
+  <text x="24" y="134" font-size="10" font-weight="600" fill="#555">When a release goes bad</text>
+  <text x="200" y="134" font-size="10" fill="#333">Fix forward for 3 hours</text>
+  <text x="461" y="134" font-size="10" fill="#333">One-click rollback</text>
+  <line x1="16" y1="150" x2="704" y2="150" stroke="#eee" stroke-width="1"/>
+
+  <!-- Row 3 -->
+  <text x="24" y="174" font-size="10" font-weight="600" fill="#555">A customer ticket goes</text>
+  <text x="200" y="174" font-size="10" fill="#333">Straight to the one engineer</text>
+  <text x="461" y="174" font-size="10" fill="#333">L1 playbook → engineer only if needed</text>
+  <line x1="16" y1="190" x2="704" y2="190" stroke="#eee" stroke-width="1"/>
+
+  <!-- Row 4 -->
+  <text x="24" y="214" font-size="10" font-weight="600" fill="#555">The AI call's cost</text>
+  <text x="200" y="214" font-size="10" fill="#333">$18,000 — found on the invoice</text>
+  <text x="461" y="214" font-size="10" fill="#333">A capped, daily line you chose</text>
+  <line x1="16" y1="230" x2="704" y2="230" stroke="#eee" stroke-width="1"/>
+
+  <!-- Row 5 -->
+  <text x="24" y="254" font-size="10" font-weight="600" fill="#555">The dashboard said</text>
+  <text x="200" y="254" font-size="10" fill="#333">Green the whole time ("is it up?")</text>
+  <text x="461" y="254" font-size="10" fill="#333">Cost + response signals, not just uptime</text>
+
+  <!-- Footer -->
+  <text x="360" y="290" text-anchor="middle" font-size="11" fill="#888">The difference wasn't the cloud or the framework — it was whether anyone ran and supported the app after it shipped.</text>
+</svg>

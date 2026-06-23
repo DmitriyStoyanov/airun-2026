@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 326" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="326" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="360" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Same feature — two ways to ship it</text>
+
+  <!-- Column headers -->
+  <rect x="16" y="42" width="178" height="28" rx="4" fill="#f0f0f0" stroke="#ccc"/>
+  <text x="105" y="61" text-anchor="middle" font-size="12" font-weight="600" fill="#555">At each step</text>
+  <rect x="200" y="42" width="247" height="28" rx="4" fill="#f5e6d3" stroke="#c9956a"/>
+  <text x="323" y="61" text-anchor="middle" font-size="13" font-weight="600" fill="#7a4a1e">The shortcut</text>
+  <rect x="453" y="42" width="251" height="28" rx="4" fill="#d4edd8" stroke="#4a9e58"/>
+  <text x="578" y="61" text-anchor="middle" font-size="13" font-weight="600" fill="#1e6b2a">The workflow</text>
+
+  <!-- Row 1 -->
+  <text x="24" y="94" font-size="10" font-weight="600" fill="#555">What "done" means</text>
+  <text x="208" y="94" font-size="10" fill="#333">Clicked through three times</text>
+  <text x="461" y="94" font-size="10" fill="#333">"Working" written down and met</text>
+  <line x1="16" y1="110" x2="704" y2="110" stroke="#eee" stroke-width="1"/>
+
+  <!-- Row 2 -->
+  <text x="24" y="134" font-size="10" font-weight="600" fill="#555">Which cases run</text>
+  <text x="208" y="134" font-size="10" fill="#333">The inputs on hand</text>
+  <text x="461" y="134" font-size="10" fill="#333">Risks, edges, and failures</text>
+  <line x1="16" y1="150" x2="704" y2="150" stroke="#eee" stroke-width="1"/>
+
+  <!-- Row 3 -->
+  <text x="24" y="174" font-size="10" font-weight="600" fill="#555">What a defect is</text>
+  <text x="208" y="174" font-size="10" fill="#333">A two-paragraph Slack rant</text>
+  <text x="461" y="174" font-size="10" fill="#333">Six fields, reproducible</text>
+  <line x1="16" y1="190" x2="704" y2="190" stroke="#eee" stroke-width="1"/>
+
+  <!-- Row 4 -->
+  <text x="24" y="214" font-size="10" font-weight="600" fill="#555">When it ships</text>
+  <text x="208" y="214" font-size="10" fill="#333">When it looks fine</text>
+  <text x="461" y="214" font-size="10" fill="#333">When the risk is acceptable</text>
+  <line x1="16" y1="230" x2="704" y2="230" stroke="#eee" stroke-width="1"/>
+
+  <!-- Row 5 -->
+  <text x="24" y="254" font-size="10" font-weight="600" fill="#555">Two weeks later</text>
+  <text x="208" y="254" font-size="10" fill="#333">A sprint untangling it</text>
+  <text x="461" y="254" font-size="10" fill="#333">In the suite — regression catches it</text>
+
+  <!-- Footer -->
+  <text x="360" y="294" text-anchor="middle" font-size="11" fill="#888">AI compresses the team-week into about two days —</text>
+  <text x="360" y="310" text-anchor="middle" font-size="11" fill="#888">but scope, severity, and the ship call stay with a human.</text>
+</svg>

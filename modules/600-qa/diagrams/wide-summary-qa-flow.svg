@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 232" font-family="system-ui,sans-serif" font-size="12">
+  <defs>
+    <marker id="qa-flow--arrow" viewBox="0 0 8 6" refX="8" refY="3"
+            markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+  <rect width="960" height="232" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="480" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">AI drafts every step — three calls stay human</text>
+
+  <!-- AI band label -->
+  <text x="480" y="50" text-anchor="middle" font-size="11" fill="#1d5f8a" font-weight="600">AI drafts at volume: plan, cases, data, defect entries, clusters, report</text>
+
+  <!-- Step boxes -->
+  <rect x="18"  y="64" width="92" height="50" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="64"  y="86"  text-anchor="middle" font-size="10" font-weight="600" fill="#1d5f8a">Plan</text>
+  <text x="64"  y="101" text-anchor="middle" font-size="8.5" fill="#555">risk + scope</text>
+
+  <rect x="122" y="64" width="92" height="50" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="168" y="86"  text-anchor="middle" font-size="10" font-weight="600" fill="#1d5f8a">AC</text>
+  <text x="168" y="101" text-anchor="middle" font-size="8.5" fill="#555">observable</text>
+
+  <rect x="226" y="64" width="92" height="50" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="272" y="86"  text-anchor="middle" font-size="10" font-weight="600" fill="#1d5f8a">Cases</text>
+  <text x="272" y="101" text-anchor="middle" font-size="8.5" fill="#555">seeds → suite</text>
+
+  <rect x="330" y="64" width="92" height="50" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="376" y="86"  text-anchor="middle" font-size="10" font-weight="600" fill="#1d5f8a">Data</text>
+  <text x="376" y="101" text-anchor="middle" font-size="8.5" fill="#555">PII-safe, varied</text>
+
+  <rect x="434" y="64" width="92" height="50" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="480" y="86"  text-anchor="middle" font-size="10" font-weight="600" fill="#1d5f8a">Execute</text>
+  <text x="480" y="101" text-anchor="middle" font-size="8.5" fill="#555">read the trace</text>
+
+  <rect x="538" y="64" width="92" height="50" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="584" y="86"  text-anchor="middle" font-size="10" font-weight="600" fill="#1d5f8a">Defect</text>
+  <text x="584" y="101" text-anchor="middle" font-size="8.5" fill="#555">reproducible</text>
+
+  <rect x="642" y="64" width="92" height="50" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="688" y="83"  text-anchor="middle" font-size="10" font-weight="600" fill="#1d5f8a">Root</text>
+  <text x="688" y="96"  text-anchor="middle" font-size="10" font-weight="600" fill="#1d5f8a">cause</text>
+  <text x="688" y="109" text-anchor="middle" font-size="8.5" fill="#555">+ guard test</text>
+
+  <rect x="746" y="64" width="92" height="50" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="792" y="86"  text-anchor="middle" font-size="10" font-weight="600" fill="#1d5f8a">Report</text>
+  <text x="792" y="101" text-anchor="middle" font-size="8.5" fill="#555">decide to ship</text>
+
+  <rect x="850" y="64" width="92" height="50" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>
+  <text x="896" y="86"  text-anchor="middle" font-size="10" font-weight="600" fill="#1d5f8a">Monitor</text>
+  <text x="896" y="101" text-anchor="middle" font-size="8.5" fill="#555">number + duration</text>
+
+  <!-- Arrows -->
+  <line x1="110" y1="89" x2="122" y2="89" stroke="#999" stroke-width="1.5" marker-end="url(#qa-flow--arrow)"/>
+  <line x1="214" y1="89" x2="226" y2="89" stroke="#999" stroke-width="1.5" marker-end="url(#qa-flow--arrow)"/>
+  <line x1="318" y1="89" x2="330" y2="89" stroke="#999" stroke-width="1.5" marker-end="url(#qa-flow--arrow)"/>
+  <line x1="422" y1="89" x2="434" y2="89" stroke="#999" stroke-width="1.5" marker-end="url(#qa-flow--arrow)"/>
+  <line x1="526" y1="89" x2="538" y2="89" stroke="#999" stroke-width="1.5" marker-end="url(#qa-flow--arrow)"/>
+  <line x1="630" y1="89" x2="642" y2="89" stroke="#999" stroke-width="1.5" marker-end="url(#qa-flow--arrow)"/>
+  <line x1="734" y1="89" x2="746" y2="89" stroke="#999" stroke-width="1.5" marker-end="url(#qa-flow--arrow)"/>
+  <line x1="838" y1="89" x2="850" y2="89" stroke="#999" stroke-width="1.5" marker-end="url(#qa-flow--arrow)"/>
+
+  <!-- Human-owned gates -->
+  <text x="480" y="150" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">Human owns the three calls AI cannot make:</text>
+
+  <rect x="160" y="162" width="180" height="34" rx="4" fill="#f5e6d3" stroke="#c9956a"/>
+  <text x="250" y="183" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">Scope — in and out</text>
+
+  <rect x="390" y="162" width="180" height="34" rx="4" fill="#f5e6d3" stroke="#c9956a"/>
+  <text x="480" y="183" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">Severity &amp; priority</text>
+
+  <rect x="620" y="162" width="180" height="34" rx="4" fill="#f5e6d3" stroke="#c9956a"/>
+  <text x="710" y="183" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">The ship call</text>
+
+  <!-- Footer -->
+  <text x="480" y="220" text-anchor="middle" font-size="11" fill="#888">One question runs through all of it: what did we test, what did we skip, and how do we know it's good enough to ship?</text>
+</svg>

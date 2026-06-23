@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 312" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="312" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="360" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Same decision, two times to make it</text>
+
+  <!-- Column headers -->
+  <rect x="16" y="42" width="170" height="28" rx="4" fill="#f0f0f0" stroke="#ccc"/>
+  <text x="101" y="61" text-anchor="middle" font-size="12" font-weight="600" fill="#555">The decision</text>
+  <rect x="192" y="42" width="255" height="28" rx="4" fill="#d4edd8" stroke="#4a9e58"/>
+  <text x="319" y="61" text-anchor="middle" font-size="13" font-weight="600" fill="#1e6b2a">Decided at design time</text>
+  <rect x="453" y="42" width="251" height="28" rx="4" fill="#f5d6d3" stroke="#c97a6a"/>
+  <text x="578" y="61" text-anchor="middle" font-size="13" font-weight="600" fill="#8a2e1e">Discovered in an incident</text>
+
+  <!-- Row 1 -->
+  <text x="24" y="94" font-size="10" font-weight="600" fill="#555">When it's made</text>
+  <text x="200" y="94" font-size="10" fill="#333">Early — in the threat model</text>
+  <text x="461" y="94" font-size="10" fill="#333">Late — during a 03:00 page</text>
+  <line x1="16" y1="110" x2="704" y2="110" stroke="#eee" stroke-width="1"/>
+
+  <!-- Row 2 -->
+  <text x="24" y="134" font-size="10" font-weight="600" fill="#555">Cost to fix</text>
+  <text x="200" y="134" font-size="10" fill="#333">A line in the risk register</text>
+  <text x="461" y="134" font-size="10" fill="#333">A breach, then an audit finding</text>
+  <line x1="16" y1="150" x2="704" y2="150" stroke="#eee" stroke-width="1"/>
+
+  <!-- Row 3 -->
+  <text x="24" y="174" font-size="10" font-weight="600" fill="#555">What you hold</text>
+  <text x="200" y="174" font-size="10" fill="#333">Threat model · register · evidence</text>
+  <text x="461" y="174" font-size="10" fill="#333">A log of what already happened</text>
+  <line x1="16" y1="190" x2="704" y2="190" stroke="#eee" stroke-width="1"/>
+
+  <!-- Row 4 -->
+  <text x="24" y="214" font-size="10" font-weight="600" fill="#555">Who owns the risk</text>
+  <text x="200" y="214" font-size="10" fill="#333">A named owner, with an expiry</text>
+  <text x="461" y="214" font-size="10" fill="#333">No one named it in advance</text>
+  <line x1="16" y1="230" x2="704" y2="230" stroke="#eee" stroke-width="1"/>
+
+  <!-- Row 5 -->
+  <text x="24" y="254" font-size="10" font-weight="600" fill="#555">The AI surface</text>
+  <text x="200" y="254" font-size="10" fill="#333">Checked vs the OWASP LLM Top 10</text>
+  <text x="461" y="254" font-size="10" fill="#333">Found after the data left</text>
+
+  <!-- Footer -->
+  <text x="360" y="292" text-anchor="middle" font-size="11" fill="#888">Every solution makes these decisions — the only question is whether you make them on purpose.</text>
+</svg>

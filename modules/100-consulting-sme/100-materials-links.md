@@ -11,7 +11,7 @@
 - Eval rubric for opportunity briefs.
 - NIST AI RMF *Govern / Map / Measure / Manage* cheat-sheet.
 - EU AI Act risk-tier quick reference.
-- *"Where AI should NOT be applied"* checklist from *Module 020 AI-Native SDLC Fundamentals*.
+- *"Where AI should NOT be applied"* checklist from *AI-Native SDLC Fundamentals*.
 
 **Tools for AI-native discovery** — pick one per row. EPAM teams confirm allow-list status against the internal data-class matrix before pasting non-public material; external learners pick whichever vendor in each row they can access.
 

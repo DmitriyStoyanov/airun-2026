@@ -4,7 +4,7 @@ series_id: 3.W
 module_id: 300
 title: Final Kata — Project-Grounded Design Role-Agent
 created: 2026-05-27
-last_reviewed: 2026-06-15
+last_reviewed: 2026-06-17
 status: review
 persona: all-learners
 reference_case: Meridian
@@ -51,7 +51,7 @@ The file **drafts** the design work and **hands the big judgment calls back to a
 Pull everything from **one** project, or from **Case A — Meridian** (the course **Reference Case**, course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#running-case`) if you don't have a live project — Meridian is the worked example used throughout this kata, anchored on one feature: the cross-channel availability / click-&-collect assistant (the AI surface that tells a shopper whether an item is really in stock at a nearby store). So you can copy it line by line.
 
 - Your **Wide kata outputs**: `00-jtbd-feasibility.md`, `01-journey-map.md` / `01-heuristics.md`, `02-workshop.md`, `03-decision.md`, `04-ai-ac.md`, `05-mockup.html`, `06-context.md` / `06-spec.md`, `07-validation-plan.md` / `07-narrative.md`.
-- **Specialists only** — your Deep outputs too (`00-mental-model.md`, `01-trust-artifacts.fig`, `02-hitl-flow.md`, `03-error-states.fig`, `04-spec-slice.md`, `05-risk-register.xlsx`).
+- **Specialists only** — your Deep outputs too (`01-feasibility-and-scope.md`, `02-synthesis-and-governance.md`, `03-prompt-rules.md`, `04-concept-and-audit.md`, `05-conversation-flow.md`, `06-spec-and-ac.md`, `07-code-prototype/`, `08-trust-surface-and-risk-register.md`, `09-eval-and-feedback.md`).
 - The **§0 Role Context list of human-owned decisions** — you'll paste these into the guardrails in Step 4.
 
 **No live project and no outputs yet?** Use Meridian. Every example below is filled in for Meridian, so you can copy it and adapt the names later.

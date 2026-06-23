@@ -18,7 +18,7 @@
 
   <!-- Advanced -->
   <rect x="40" y="144" width="680" height="82" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
-  <text x="58" y="170" font-size="13" font-weight="600" fill="#7a4a1e">Advanced — The four chains (the spine)</text>
+  <text x="58" y="170" font-size="13" font-weight="600" fill="#7a4a1e">Advanced — The four chains (the core model)</text>
   <text x="58" y="194" font-size="10.5" fill="#444">Test design · Regression · Automation · Production feedback — each with its trigger,</text>
   <text x="58" y="211" font-size="10.5" fill="#444">its step-by-step "AI does / human does" split, its output artefact, and its owner.</text>
 

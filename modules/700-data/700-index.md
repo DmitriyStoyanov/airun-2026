@@ -3,7 +3,7 @@ type: role-module
 module_id: 700
 title: Data
 created: 2026-05-26
-last_reviewed: 2026-06-15
+last_reviewed: 2026-06-18
 status: review
 role_focus: [data-engineer, analytics-engineer, ml-engineer, data-scientist]
 audience_wide: all

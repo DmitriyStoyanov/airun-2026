@@ -4,7 +4,7 @@ series_id: 1.D
 module_id: 100
 title: Deep kata series — ATX transformation pack for one bounded function
 created: 2026-05-25
-last_reviewed: 2026-06-17
+last_reviewed: 2026-06-19
 status: review
 persona: role-specialist
 reference_case: learner-project
@@ -64,12 +64,16 @@ katas: [1.D.1, 1.D.2, 1.D.3, 1.D.4, 1.D.5, 1.D.6, 1.D.7, 1.D.8]
 
 **Superpower moment.** Anyone can read your one-page function frame and know exactly which work you're about to redesign, at what volume, and against which baseline numbers.
 
+**AI speed/scale moment.** AI drafts the eight must-answer scoping questions and proposes public-benchmark ranges in seconds, so your time goes to choosing the function boundary and checking the numbers against reality.
+
 **Steps.**
 1. Choose a bounded function (Tier-1 IT support · AP invoice processing · sales-quote generation · claims first-notice-of-loss · merchandising allocation). Narrow until you can describe it in one paragraph.
 2. Use AI to elicit volume / FTE / KPI questions: *"For [function], list the top 8 questions I should be able to answer before redesigning the function."*
 3. Fill answers from real data if you have it; otherwise from named public benchmarks (Gartner service-desk standards, Forrester AP-automation benchmarks, etc.). Mark each number with its source.
 4. Capture today's process in a one-paragraph narrative (no swimlane diagram yet — that's Kata K 1.D.2).
 5. Save.
+
+**Human-owned call.** Which function to scope, and whether each baseline number is real or a flagged estimate.
 
 **Tips:**
 - If the function is *"customer service,"* you have not bounded — narrow to *"Tier-1 IT support tickets in EMEA, voice channel, 9-to-5 weekdays."*
@@ -105,11 +109,15 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.1.sample.md
 
 **Superpower moment.** You hold a two-page current-state read where every gap names the KPI it dents and what it costs per quarter — the number that makes a CFO listen.
 
+**AI speed/scale moment.** AI generates the pain-point and gap inventory with benchmark citations across the whole function at once, freeing you to attach the named KPI deficit and per-quarter cost to each.
+
 **Steps.**
 1. Extract the process flow from `00-function.md` as a swimlane diagram. Save the diagram (export PNG).
 2. Ask the assistant: *"For [function] at [scale], what are the 5 most common pain points and 5 most common gaps (tooling, data, organisational)? Cite industry benchmarks where applicable."*
 3. For each pain point and gap, write one line naming the **specific KPI deficit** (which KPI is below benchmark, by how much, costing how much per quarter).
 4. Trim to 2 pages.
+
+**Human-owned call.** Which gaps are real and what each costs per quarter — the deficit number is your call, not the model's.
 
 **Tips:**
 - If a gap reads *"low AI maturity"* or *"manual process,"* it's not actionable — name the specific KPI deficit it produces.
@@ -149,6 +157,8 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.2.sample.md
 
 **Superpower moment.** You can show a CIO exactly which tasks an agent should run, which stay human, and why — task by task, not as a hand-wave.
 
+**AI speed/scale moment.** AI scores every task across the eight cognitive-load dimensions and proposes an archetype per task in one pass, turning a day of classification into minutes you spend cross-checking.
+
 **Steps.**
 1. Inventory the function's tasks from the process flow in Kata K 1.D.2 (typically 8–15 tasks).
 2. For each task, score the **8 canonical cognitive-load dimensions** (H/M/L): Cognitive Load · Input Structure · Decision Determinism · Exception Frequency · Turn-Taking Degree · Latency Constraint · Compliance/Risk Sensitivity · Tool/API Availability. This is the *Cognitive Load Map* — the canonical pre-classification artefact.
@@ -156,6 +166,8 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.2.sample.md
 4. Cross-check the *Fully Agentic* and *Agent-led + Human Oversight* assignments against the human-owned-decisions list (problem framing · ethical decisions · final acceptance · stakeholder commitments). Reclassify 10–20% of overly-aggressive assignments down a band.
 5. Redesign the workflow: explicit agent-human handoffs at each transition, mark the human-owned decision gates.
 6. Save with a one-paragraph summary naming the change in delegation across all five archetypes (*"function moves from 100% human-led to: 20% Fully Agentic · 25% Agent-led + Human Oversight · 25% Human-led + Agent Support · 20% Human-led + Automation Support · 10% Human Only"*).
+
+**Human-owned call.** The final archetype per task and the 10–20% to reclassify down — the model biases toward *Fully Agentic*, and the human-owned gates are yours to defend.
 
 **Tips:**
 - If you collapse to 3 categories (agent-led / agent-assisted / human-only), you've lost the most useful intermediate states. The 5-archetype split exists because *Human-led + Automation Support* and *Human-led + Agent Support* have very different design implications (one is RPA-shaped, the other is co-pilot-shaped); same for the two agent-led variants.
@@ -197,12 +209,16 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.3.sample.md
 
 **Superpower moment.** You hand a CIO a six-factor read that says plainly whether this redesign is operationally real — and names the one factor most likely to block it.
 
+**AI speed/scale moment.** AI drafts evidence-based rationale for all six feasibility factors at once, leaving you the time to force the extreme scores and name the binding blocker.
+
 **Steps.**
 1. State the 6-factor rubric at the top of the file with brief definitions per factor: data availability (is required data accessible and clean?) · system integration feasibility (APIs, connectors, or reasonable build effort?) · compliance risk (EU AI Act, GDPR, sector regulation red flags?) · context stability (does the domain change frequently; is policy/ontology stable enough that grounding doesn't decay weekly?) · organisational readiness (change-management capacity, HITL tolerance, leadership buy-in, named adoption owner?) · TCO viability (does a quick token-cost × volume × HITL estimate close?).
 2. Score each factor 1–5 with 2–3 sentences of rationale per score. **Force at least 2 scores at 1 or 5.**
 3. Identify the 1–2 factors where the score is blocking the case (low score on a load-bearing factor).
 4. Propose mitigation for each blocker — one sentence per mitigation, named owner if possible.
 5. Save with a one-line verdict at the top: *pursue / pursue with mitigation / defer / drop*, citing the binding factor.
+
+**Human-owned call.** The score on each factor and which one or two are blocking — the pursue / defer / drop verdict is yours.
 
 **Tips:**
 - Strategic fit and business viability live *upstream* in the opportunity brief (§1.2 Intermediate's 14-field brief), not in this feasibility rubric. If a learner tries to score them here, redirect to the brief.
@@ -244,6 +260,8 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.4.sample.md
 
 **Superpower moment.** An engineer who has never met you could build the right throwaway prototype from your brief — and would know which result kills the idea.
 
+**AI speed/scale moment.** An AI coding agent can vibe-code a throwaway prototype from your brief in twenty minutes, turning *"is this framing buildable?"* into a same-session test rather than a sprint.
+
 **Steps.**
 1. Name the dominant residual risk from `03-viability.md` — the binding factor the verdict flagged. If two factors block, pick the one a prototype can actually test (usually feasibility or value; rarely compliance).
 2. Write the **claim** as a falsifiable sentence: *"On [real data], an agent can [behaviour] at [accuracy / throughput] — and if it can't hit [threshold], the opportunity's [factor] gate fails."*
@@ -251,6 +269,8 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.4.sample.md
 4. Mark the handoff explicitly: the consultant owns all seven fields; name where Design / Engineering pick up the build. Name the human-owned decision gate (per §1.2 Deep Theory — *Human-Owned Decisions*) that survives even if the prototype succeeds.
 5. Save. The brief is done when an engineer who has never met you could build the right prototype from it — and would know which result kills the idea.
 6. *(Optional stretch — the L3 "is this framing real?" check.)* Hand your own brief to an AI coding agent (Claude Code, Cursor, Replit, v0) and vibe-code a throwaway prototype on sample data, timeboxed to 20 minutes. You are **not** shipping it — you are testing whether the brief is buildable *as written*. If the agent can't start without asking three clarifying questions, the brief has three holes. Note what broke, tighten the brief, and discard the code. The brief is good when an agent (or an engineer) can act on it without you in the room.
+
+**Human-owned call.** The falsification criterion — the number and comparison that kills the bet — and the boundary that you own framing while Design and Engineering own the build.
 
 **Tips:**
 - If the brief has no falsification criterion, it's a demo request, not a discovery instrument — name the number that would kill the bet.
@@ -291,6 +311,8 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.5.sample.md
 
 **Superpower moment.** You hold two or three claims a team could actually prove wrong — each with the number, the horizon, and the experiment that would settle it.
 
+**AI speed/scale moment.** AI proposes leading-and-lagging metric pairs and an experiment sketch for each hypothesis at once, freeing you to set the sigma calibration target and the pass/fail threshold.
+
 **Steps.**
 1. Derive lagging KPIs from the CSA baseline (the KPIs that move slowly but indicate value — cost-per-ticket, Net Promoter Score (NPS), First Contact Resolution (FCR)).
 2. Derive leading indicators that predict each lagging KPI (the signals that move first — agent draft-acceptance rate, AI usage by ticket type, sampled accuracy on a gold set).
@@ -298,6 +320,8 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.5.sample.md
 4. Sketch one experiment per hypothesis: treatment group, control group (or before/after if randomisation infeasible), measurement cadence, pass/fail threshold pre-defined.
 5. Mark which hypothesis is the dominant one for the business case.
 6. For each hypothesis, add a mock-environment calibration target before calling it testable: the required accuracy at the cost-per-case budget, and whether the operating point needs narrow sigma (regulated, high-volume structured) or wide sigma (creative, low-stakes). The full Sigma-engineering method — mock environments, the five calibration metrics, the tuning levers — is in Deep Theory (Expert — Sigma engineering / Calibration).
+
+**Human-owned call.** The measurable threshold, the horizon, and which hypothesis is dominant for the business case.
 
 **Tips:**
 - A hypothesis without a sigma calibration target is unfalsifiable in production — name the mock environment and the operating-point target before claiming the hypothesis is testable.
@@ -335,6 +359,8 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.6.sample.md
 
 **Superpower moment.** A CIO can see the whole transformation as three funded phases — who owns what, what each gate must clear, and what the steering committee will push back on.
 
+**AI speed/scale moment.** AI drafts the three-phase structure, RACI delta, and governance touchpoints across the whole roadmap quickly, so your time goes to the political friction and the self-financing chain.
+
 **Steps.**
 1. Define the three phases. For each, name entry criteria (what must be true to enter) and exit criteria (what must be true to leave).
 2. Build the RACI delta: who was responsible / accountable / consulted / informed before, who is now? Show changes only.
@@ -342,6 +368,8 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.6.sample.md
 4. For each phase, write one line on what the steering committee will reject — and how the phase addresses it.
 5. Export the roadmap as a one-page visual (Whimsical or Miro), markdown narrative beside it.
 6. Add the self-financing logic the L3 roadmap needs: show Wave 1's highest-ROI, lowest-integration use cases funding Wave 2, and build an Integration Reuse Matrix marking each shared asset (CRM read API, RAG/KB pipeline, auth/identity, eval harness) **Build** or **Reuse** across waves. The full wave method — payback ≤ 12 months on Wave 1, Wave 2 funded by Wave 1 saving plus build-cost reduction from reuse — is in Deep Theory (Expert — self-financing roadmap / compounding).
+
+**Human-owned call.** The entry/exit gates, what the steering committee will reject per phase, and the Wave-1-funds-Wave-2 logic.
 
 **Tips:**
 - A roadmap that doesn't show Wave 1 paying for Wave 2 is a wish-list, not a self-financing roadmap — the L3 cut is the explicit funding chain from one wave to the next.
@@ -384,12 +412,16 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.7.sample.md
 
 **Superpower moment.** You walk into the boardroom with a five-slide case that shows the money — total cost, value captured, and the sensitivity that says how wrong it could be.
 
+**AI speed/scale moment.** AI builds the TCO table, computes payback, and runs the ±20% sensitivity recompute across scenarios in seconds — hours of spreadsheet work — leaving you to validate every number's source.
+
 **Steps.**
 1. Build TCO in Sheets: capex (implementation, integration, model fine-tuning) + opex (inference, monitoring, support, governance) + **change-management cost per phase** (training, communication, transition support). 3-year horizon. Name a source benchmark per number, and name the model tier and expected tokens-per-case envelope behind the inference line — the six token-economics levers (context size, model tier, caching, retrieval precision, prompt compression, reasoning strategy) are in Deep Theory (Expert — token economics as a governance instrument).
 2. Compute value capture vs CSA baseline. Use the eval-shaped measurement method from Kata K 1.D.6.
 3. Build the sensitivity table: top-2 drivers from the ROI sketch, ±20% movement, recompute payback period and Net Present Value (NPV) per scenario.
 4. Render 5-slide pack: *(1)* context + problem · *(2)* ATX redesign at a glance · *(3)* TCO with change-management line · *(4)* value capture with eval-shaped metric · *(5)* sensitivity + ask.
 5. Write the 1-page summary (`07-business-case-summary.md`) for the asynchronous read.
+
+**Human-owned call.** The model tier and tokens-per-case envelope behind the inference line, the change-management cost per phase, and whether every number carries a real source.
 
 **Tips:**
 - If the TCO model doesn't name a model tier and an expected tokens-per-case envelope, it's a guess — name them alongside the numbers; token economics is a governance instrument, not a footnote.

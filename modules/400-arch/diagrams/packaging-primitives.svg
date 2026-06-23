@@ -1,50 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 312" font-family="system-ui,sans-serif" font-size="12">
-  <rect width="880" height="312" fill="#fafafa" rx="8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 384" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="920" height="384" fill="#fafafa" rx="8"/>
 
-  <text x="440" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Three packaging primitives — the architect's three-way choice</text>
+  <text x="460" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Three ways to equip an agent — MCP server vs Agent Skill vs Prompt content</text>
 
-  <!-- Panel 1: MCP server (blue) -->
-  <rect x="20" y="44" width="272" height="212" fill="#eef5fc" stroke="#5b9ec9" rx="6"/>
-  <rect x="20" y="44" width="272" height="28" fill="#d8eaf6" stroke="#5b9ec9" rx="6"/>
-  <text x="156" y="63" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5f8a">MCP server</text>
-  <text x="34" y="98" font-size="10.5" font-weight="600" fill="#1d5f8a">Packages</text>
-  <text x="34" y="114" font-size="10" fill="#333">capabilities + data</text>
-  <text x="34" y="128" font-size="10" fill="#555">(tools it calls, resources it reads)</text>
-  <text x="34" y="156" font-size="10.5" font-weight="600" fill="#1d5f8a">Loaded when</text>
-  <text x="34" y="172" font-size="10" fill="#333">connected at session start;</text>
-  <text x="34" y="186" font-size="10" fill="#333">tool list always in context</text>
-  <text x="34" y="214" font-size="10.5" font-weight="600" fill="#1d5f8a">Best for</text>
-  <text x="34" y="230" font-size="10" fill="#333">dynamic data, side-effecting</text>
-  <text x="34" y="244" font-size="10" fill="#333">actions, shared infrastructure</text>
+  <!-- Column 1: MCP server (blue) -->
+  <rect x="24" y="48" width="288" height="282" fill="#ffffff" stroke="#5b9ec9" rx="6"/>
+  <rect x="24" y="48" width="288" height="40" fill="#d8eaf6" stroke="#5b9ec9" rx="6"/>
+  <text x="168" y="74" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">MCP server</text>
 
-  <!-- Panel 2: Agent Skill (orange) -->
-  <rect x="304" y="44" width="272" height="212" fill="#fff8f0" stroke="#c9956a" rx="6"/>
-  <rect x="304" y="44" width="272" height="28" fill="#f5e6d3" stroke="#c9956a" rx="6"/>
-  <text x="440" y="63" text-anchor="middle" font-size="13" font-weight="600" fill="#7a4a1e">Agent Skill</text>
-  <text x="318" y="98" font-size="10.5" font-weight="600" fill="#7a4a1e">Packages</text>
-  <text x="318" y="114" font-size="10" fill="#333">procedures + instructions</text>
-  <text x="318" y="128" font-size="10" fill="#555">(how to do a recurring task well)</text>
-  <text x="318" y="156" font-size="10.5" font-weight="600" fill="#7a4a1e">Loaded when</text>
-  <text x="318" y="172" font-size="10" fill="#333">name + description preloaded;</text>
-  <text x="318" y="186" font-size="10" fill="#333">body loaded on demand</text>
-  <text x="318" y="214" font-size="10.5" font-weight="600" fill="#7a4a1e">Best for</text>
-  <text x="318" y="230" font-size="10" fill="#333">stable procedures, reusable</text>
-  <text x="318" y="244" font-size="10" fill="#333">across agents, encoded expertise</text>
+  <text x="40" y="112" font-size="10.5" font-weight="600" fill="#1d5f8a">Packages</text>
+  <text x="40" y="128" font-size="10" fill="#555">Capabilities &amp; data — the tools it</text>
+  <text x="40" y="142" font-size="10" fill="#555">calls, the resources it reads</text>
+  <line x1="40" y1="156" x2="296" y2="156" stroke="#eee" stroke-width="1"/>
 
-  <!-- Panel 3: Prompt content (purple) -->
-  <rect x="588" y="44" width="272" height="212" fill="#f6f0fb" stroke="#8b5db8" rx="6"/>
-  <rect x="588" y="44" width="272" height="28" fill="#ede0f5" stroke="#8b5db8" rx="6"/>
-  <text x="724" y="63" text-anchor="middle" font-size="13" font-weight="600" fill="#55237d">Prompt content</text>
-  <text x="602" y="98" font-size="10.5" font-weight="600" fill="#55237d">Packages</text>
-  <text x="602" y="114" font-size="10" fill="#333">one-off instructions</text>
-  <text x="602" y="128" font-size="10" fill="#555">for this task</text>
-  <text x="602" y="156" font-size="10.5" font-weight="600" fill="#55237d">Loaded when</text>
-  <text x="602" y="172" font-size="10" fill="#333">always in context,</text>
-  <text x="602" y="186" font-size="10" fill="#333">this call only</text>
-  <text x="602" y="214" font-size="10.5" font-weight="600" fill="#55237d">Best for</text>
-  <text x="602" y="230" font-size="10" fill="#333">task-specific framing,</text>
-  <text x="602" y="244" font-size="10" fill="#333">ad-hoc constraints</text>
+  <text x="40" y="178" font-size="10.5" font-weight="600" fill="#1d5f8a">Loaded when</text>
+  <text x="40" y="194" font-size="10" fill="#555">Connected at session start; the</text>
+  <text x="40" y="208" font-size="10" fill="#555">tool list stays in context</text>
+  <line x1="40" y1="222" x2="296" y2="222" stroke="#eee" stroke-width="1"/>
 
-  <text x="440" y="280" text-anchor="middle" font-size="11" fill="#555">capabilities + data → server   ·   procedures + instructions → skill   ·   one-off framing → prompt</text>
-  <text x="440" y="298" text-anchor="middle" font-size="10" fill="#888">Wide §4.2 introduced the MCP-vs-Skill split; this is the full three-way the architect owns.</text>
+  <text x="40" y="244" font-size="10.5" font-weight="600" fill="#1d5f8a">Best for</text>
+  <text x="40" y="260" font-size="10" fill="#555">Dynamic data, side-effecting</text>
+  <text x="40" y="274" font-size="10" fill="#555">actions, shared infrastructure</text>
+
+  <!-- Column 2: Agent Skill (orange) -->
+  <rect x="328" y="48" width="288" height="282" fill="#ffffff" stroke="#c9956a" rx="6"/>
+  <rect x="328" y="48" width="288" height="40" fill="#f5e6d3" stroke="#c9956a" rx="6"/>
+  <text x="472" y="74" text-anchor="middle" font-size="12" font-weight="600" fill="#7a4a1e">Agent Skill</text>
+
+  <text x="344" y="112" font-size="10.5" font-weight="600" fill="#7a4a1e">Packages</text>
+  <text x="344" y="128" font-size="10" fill="#555">Procedures &amp; instructions — how</text>
+  <text x="344" y="142" font-size="10" fill="#555">to do a recurring task well</text>
+  <line x1="344" y1="156" x2="600" y2="156" stroke="#eee" stroke-width="1"/>
+
+  <text x="344" y="178" font-size="10.5" font-weight="600" fill="#7a4a1e">Loaded when</text>
+  <text x="344" y="194" font-size="10" fill="#555">Name + description preloaded;</text>
+  <text x="344" y="208" font-size="10" fill="#555">body loaded on demand</text>
+  <line x1="344" y1="222" x2="600" y2="222" stroke="#eee" stroke-width="1"/>
+
+  <text x="344" y="244" font-size="10.5" font-weight="600" fill="#7a4a1e">Best for</text>
+  <text x="344" y="260" font-size="10" fill="#555">Stable procedures, reusable</text>
+  <text x="344" y="274" font-size="10" fill="#555">across agents, encoded expertise</text>
+
+  <!-- Column 3: Prompt content (purple) -->
+  <rect x="632" y="48" width="264" height="282" fill="#ffffff" stroke="#8b5db8" rx="6"/>
+  <rect x="632" y="48" width="264" height="40" fill="#ede0f5" stroke="#8b5db8" rx="6"/>
+  <text x="764" y="74" text-anchor="middle" font-size="12" font-weight="600" fill="#55237d">Prompt content</text>
+
+  <text x="648" y="112" font-size="10.5" font-weight="600" fill="#55237d">Packages</text>
+  <text x="648" y="128" font-size="10" fill="#555">One-off instructions for</text>
+  <text x="648" y="142" font-size="10" fill="#555">this task</text>
+  <line x1="648" y1="156" x2="880" y2="156" stroke="#eee" stroke-width="1"/>
+
+  <text x="648" y="178" font-size="10.5" font-weight="600" fill="#55237d">Loaded when</text>
+  <text x="648" y="194" font-size="10" fill="#555">Always in context for</text>
+  <text x="648" y="208" font-size="10" fill="#555">this call</text>
+  <line x1="648" y1="222" x2="880" y2="222" stroke="#eee" stroke-width="1"/>
+
+  <text x="648" y="244" font-size="10.5" font-weight="600" fill="#55237d">Best for</text>
+  <text x="648" y="260" font-size="10" fill="#555">Task-specific framing,</text>
+  <text x="648" y="274" font-size="10" fill="#555">ad-hoc constraints</text>
+
+  <!-- decision rule footer -->
+  <rect x="24" y="342" width="872" height="30" fill="#2c3e50" rx="4"/>
+  <text x="460" y="361" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff">Decision rule:  capabilities + data → server  ·  procedures + instructions → skill  ·  one-off framing → prompt</text>
 </svg>

@@ -62,7 +62,7 @@
 | E-17 | Protect AI `deberta-v3-base-prompt-injection-v2` | [link](https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2) | Block 5 — best-in-class small classifier per Hackett et al. arXiv:2504.11168 | 📌 Required |
 | E-18 | NVIDIA NeMo Guardrails | [link](https://github.com/NVIDIA-NeMo/Guardrails) | Block 5 — open-source runtime guardrail framework | 📌 Required |
 | E-19 | Guardrails AI | [link](https://www.guardrailsai.com/) | Block 5 — open-source output-validation framework | 🔎 Go deeper |
-| E-20 | Sigstore (`cosign`) | [link](https://www.sigstore.dev/) | Block 6 — model artifact signing; OpenSSF standard | 📌 Required |
+| E-20 | Sigstore (`cosign`) | [link](https://www.sigstore.dev/) | Block 6 — model artefact signing; OpenSSF standard | 📌 Required |
 | E-21 | Trail of Bits Fickling | [link](https://github.com/trailofbits/fickling) | Block 6 — Python pickle security scanner | 🔎 Go deeper |
 | E-22 | Arize AI | [link](https://arize.com/) | Block 7 — AI observability platform | 🔎 Go deeper |
 | E-23 | WhyLabs | [link](https://whylabs.ai/) | Block 7 — AI observability platform | 🔎 Go deeper |
@@ -165,9 +165,9 @@ These five AI systems are the subjects the **Deep** track threat-models (the Dee
 
 ---
 
-## Security Intake Form — sample artifact
+## Security Intake Form — sample artefact
 
-The intake form below is provided as a **sample artifact** for K 9.W.1 → K 9.W.5 work. It is not a Security-team-owned form on its own — it is what a delivery team produces and Security receives. Real intake forms inside the company may differ in format; use your account's current security-intake standard for the canonical version.
+The intake form below is provided as a **sample artefact** for K 9.W.1 → K 9.W.5 work. It is not a Security-team-owned form on its own — it is what a delivery team produces and Security receives. Real intake forms inside the company may differ in format; use your account's current security-intake standard for the canonical version.
 
 ```
 SECURITY INTAKE FORM
@@ -216,7 +216,7 @@ The intake form aligns to Block 2 (data classification per LLM02), Block 2 (trus
 
 ## Carry-Forward Catalog
 
-This module's Wide path produces these artifacts:
+This module's Wide path produces these artefacts:
 
 | # | Artifact | Origin | Consumed by |
 |---|----------|--------|-------------|

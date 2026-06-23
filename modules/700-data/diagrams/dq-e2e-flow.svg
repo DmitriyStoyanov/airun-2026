@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 286" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="760" height="286" fill="#fafafa" rx="8"/>
+  <text x="380" y="22" text-anchor="middle" font-weight="700" fill="#333" font-size="14">End-to-End Data Quality — Rule → Check → Monitor → Alert</text>
+
+  <!-- Stage 1: Rule -->
+  <rect x="24" y="46" width="160" height="60" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5" rx="5"/>
+  <text x="104" y="70" text-anchor="middle" font-weight="600" fill="#1d5f8a" font-size="12">1 · Rule</text>
+  <text x="104" y="87" text-anchor="middle" fill="#1d5f8a" font-size="10">business statement</text>
+  <text x="104" y="101" text-anchor="middle" fill="#555" font-size="10">non-null, positive amount</text>
+
+  <!-- Stage 2: Check -->
+  <rect x="206" y="46" width="160" height="60" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5" rx="5"/>
+  <text x="286" y="70" text-anchor="middle" font-weight="600" fill="#1d5f8a" font-size="12">2 · Check</text>
+  <text x="286" y="87" text-anchor="middle" fill="#1d5f8a" font-size="10">SQL / Python assertion</text>
+  <text x="286" y="101" text-anchor="middle" fill="#555" font-size="10">runs every pipeline run</text>
+
+  <!-- Stage 3: Monitor -->
+  <rect x="388" y="46" width="160" height="60" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5" rx="5"/>
+  <text x="468" y="70" text-anchor="middle" font-weight="600" fill="#1d5f8a" font-size="12">3 · Monitor</text>
+  <text x="468" y="87" text-anchor="middle" fill="#1d5f8a" font-size="10">dashboard + status</text>
+  <text x="468" y="101" text-anchor="middle" fill="#555" font-size="10">pass ✓ / fail ✗</text>
+
+  <!-- Stage 4: Alert -->
+  <rect x="570" y="46" width="160" height="60" fill="#fde8e8" stroke="#c94a4a" stroke-width="1.5" rx="5"/>
+  <text x="650" y="70" text-anchor="middle" font-weight="600" fill="#8a1d1d" font-size="12">4 · Alert</text>
+  <text x="650" y="87" text-anchor="middle" fill="#8a1d1d" font-size="10">auto-ticket on fail</text>
+  <text x="650" y="101" text-anchor="middle" fill="#888" font-size="10">(e.g. GitHub Issue)</text>
+
+  <!-- Spine arrows -->
+  <line x1="184" y1="76" x2="204" y2="76" stroke="#888" stroke-width="1.5" marker-end="url(#dq-e2e--arr)"/>
+  <line x1="366" y1="76" x2="386" y2="76" stroke="#888" stroke-width="1.5" marker-end="url(#dq-e2e--arr)"/>
+  <line x1="548" y1="76" x2="568" y2="76" stroke="#888" stroke-width="1.5" marker-end="url(#dq-e2e--arr)"/>
+  <text x="558" y="40" text-anchor="middle" fill="#8a1d1d" font-size="9">on fail</text>
+
+  <!-- PASS branch -->
+  <line x1="455" y1="106" x2="420" y2="128" stroke="#4a9e58" stroke-width="1.5" marker-end="url(#dq-e2e--arr-grn)"/>
+  <rect x="300" y="130" width="180" height="40" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.5" rx="4"/>
+  <text x="390" y="148" text-anchor="middle" font-weight="600" fill="#1e6b2a" font-size="11">pass ✓</text>
+  <text x="390" y="163" text-anchor="middle" fill="#1e6b2a" font-size="10">no ticket — run proceeds</text>
+
+  <!-- Alert -> payload -->
+  <line x1="650" y1="106" x2="630" y2="126" stroke="#c94a4a" stroke-width="1.5" marker-end="url(#dq-e2e--arr-red)"/>
+
+  <!-- Auto-ticket payload callout -->
+  <rect x="512" y="126" width="228" height="124" fill="#fde8e8" stroke="#c94a4a" stroke-width="1" rx="4"/>
+  <text x="626" y="146" text-anchor="middle" font-weight="600" fill="#8a1d1d" font-size="11">Auto-ticket carries:</text>
+  <text x="524" y="166" fill="#8a1d1d" font-size="10">▸ the rule that fired</text>
+  <text x="524" y="184" fill="#8a1d1d" font-size="10">▸ expected vs actual value</text>
+  <text x="524" y="202" fill="#8a1d1d" font-size="10">▸ affected row count</text>
+  <text x="524" y="220" fill="#8a1d1d" font-size="10">▸ blast radius:</text>
+  <text x="534" y="236" fill="#555" font-size="10">downstream consumers hit</text>
+
+  <!-- Footer -->
+  <text x="290" y="270" text-anchor="middle" fill="#888" font-size="10">Auto-ticketing closes the loop between detection and remediation — the failed</text>
+  <text x="290" y="282" text-anchor="middle" fill="#888" font-size="10">check reaches the right owner with the context to act.</text>
+
+  <defs>
+    <marker id="dq-e2e--arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#888"/></marker>
+    <marker id="dq-e2e--arr-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#c94a4a"/></marker>
+    <marker id="dq-e2e--arr-grn" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#4a9e58"/></marker>
+  </defs>
+</svg>

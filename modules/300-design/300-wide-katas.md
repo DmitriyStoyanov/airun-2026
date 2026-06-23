@@ -4,7 +4,7 @@ series_id: 3.W
 module_id: 300
 title: Wide kata series — redesign a journey from evidence into an agent-ready handoff
 created: 2026-05-27
-last_reviewed: 2026-06-17
+last_reviewed: 2026-06-19
 status: review
 persona: non-role-learner
 reference_case: A
@@ -27,7 +27,7 @@ katas: [3.W.1, 3.W.2, 3.W.3, 3.W.4, 3.W.5, 3.W.6, 3.W.7, 3.W.8]
 >
 > *Reference case:* Case A — Meridian (the cross-channel availability / click-&-collect assistant). Hold it constant across all eight katas.
 >
-> *Artefact folder (curriculum repo):* `./modules/300-design/artefacts/300-wide/` — you create one file per kata here as you go (each kata's **Goal** names it), and you can find worked output examples there. The `_fallbacks/` subfolder holds a sample of each kata's output — read one *after* drafting your own, or drop it in as a ready-made input if you join the series mid-way.
+> *Artefact folder (curriculum repo):* `./modules/300-design/artefacts/300-wide/` — you create one file per kata here as you go (each kata's **Goal** names it), and you can find worked output examples there. The `_fallbacks/` subfolder holds worked samples of the katas later ones build on — read one *after* drafting your own, or drop it in as a ready-made input if you join the series mid-way.
 >
 > *How to read every kata.* Each title starts with a verb. Each kata is hard-capped at ~15 minutes — when a step runs long, stop and use the supplied template. Read each kata as **produce vs consume**: the **Goal** is the file you *produce* (save it to the artefact folder above), and the **Input** is what you *consume* from the previous kata — with a **Fallback** sample so you can join mid-series without the previous file. Two katas (K 3.W.2 heuristic review, K 3.W.4 synthesis) include an adversarial AI step — run it in a **fresh AI session**, never the one that produced the work.
 >
@@ -71,7 +71,7 @@ Branch 2 — AI IN THE PRODUCT (the availability assistant itself)    Y / C / N
   - Worst-case understood (who's harmed if the estimate is wrong)?
 ```
 
-> **L2 method of work:** The team's shared JTBD Promptframe + pre-built feasibility checklist template are in the team repo. You fill in the project-specific fields; the AI critiques your outcome clause. JTBD + verdict lands in under 10 minutes.
+> **L2 method of work:** The team's shared JTBD structured prompt + pre-built feasibility checklist template are in the team repo. You fill in the project-specific fields; the AI critiques your outcome clause. JTBD + verdict lands in under 10 minutes.
 >
 > **L3 method of work:** A feature-brief agent reads `feature-brief.md` and produces `00-jtbd-feasibility.md` as a PR. Your job: review the outcome clause for solution-masquerade, correct the verdict if needed, merge. No blank document.
 
@@ -103,6 +103,12 @@ Branch 2 (AI in product): Conditional — stock data is 15–30 min stale, so we
 
 ##### Kata K 3.W.2 — Walk & map the journey with evidence
 
+```yaml
+kata_id: 3.W.2
+consumes_from: [3.W.1]
+dependency_fallback: artefacts/300-wide/_fallbacks/3.W.1.sample.md
+```
+
 **Time:** ~15 min | **Difficulty:** Beginner
 **Audience:** all learners
 **Micro-skill:** capturing a journey map from lived evidence (with emotion) and running a Nielsen heuristic review via a vision-capable LLM.
@@ -114,16 +120,13 @@ Branch 2 (AI in product): Conditional — stock data is 15–30 min stale, so we
 **Challenge.** A journey map without emotion is only a flowchart — it tells you the steps but not *where to redesign*. The phantom-stock pain doesn't live in the click; it lives in the moment of disappointment at the counter. Evidence-led mapping puts the redesign where the pain is.
 
 **Input.** The JTBD + brief from K 3.W.1.
-```yaml
-kata_id: 3.W.2
-consumes_from: 3.W.1
-dependency_fallback: artefacts/300-wide/_fallbacks/3.W.1.sample.md
-```
 **Fallback:** if you skipped it, the supplied journey below stands alone.
 
 > **Supplied journey (click-&-collect, today):** search item online → product page shows "In stock" → reserve for store pickup → drive to store → associate checks shelf → item not there → cancellation + refund offered. Screens to review: product page (availability label), reservation confirmation, pickup-counter email.
 
 **Goal.** Two files. `01-journey-map.md` — a table of the click-&-collect steps, each row tagged with the user's emotion and up to 3 frustrations, with the single drop-off step marked for the whole journey (optionally also drawn as a Mermaid `flowchart`). `01-heuristics.md` — a Nielsen heuristic review naming, for each finding, the heuristic violated *and* the screen element.
+
+![Journey map anatomy: the five zones — actor, phases, actions, emotions, and opportunities — laid over the click-and-collect shopper journey from search to resolution, with the worst-emotion step marked as the redesign target](diagrams/journey-map-anatomy.svg)
 
 **Superpower moment.** You can point to the exact moment a journey breaks and prove it with evidence, not opinion.
 
@@ -146,6 +149,12 @@ dependency_fallback: artefacts/300-wide/_fallbacks/3.W.1.sample.md
 
 ##### Kata K 3.W.3 — Prepare & run a generative workshop
 
+```yaml
+kata_id: 3.W.3
+consumes_from: [3.W.2]
+dependency_fallback: artefacts/300-wide/_fallbacks/3.W.2.sample.md
+```
+
 **Time:** ~15 min | **Difficulty:** Intermediate
 **Audience:** all learners
 **Micro-skill:** turning journey frustrations into a runnable workshop that closes one decision, then facilitating "How Might We" framing + divergent ideation.
@@ -156,12 +165,9 @@ dependency_fallback: artefacts/300-wide/_fallbacks/3.W.1.sample.md
 
 **Challenge.** A workshop with no decision to make is a meeting. The fastest way to waste eight people is to "align on availability" without naming the call to be made. This kata forces a decision and then opens — not closes — the solution space around it.
 
+![Workshop diverge-converge structure: frustrations expand into ten How-Might-We questions and three ideas per theme during divergence, then converge through a scored impact-by-effort matrix to one decided change with a named owner; the rule is to name the decision before booking the room](diagrams/workshop-diverge-converge.svg)
+
 **Input.** The journey frustrations + drop-off from K 3.W.2.
-```yaml
-kata_id: 3.W.3
-consumes_from: 3.W.2
-dependency_fallback: artefacts/300-wide/_fallbacks/3.W.2.sample.md
-```
 **Fallback:** the supplied frustration list below.
 
 > **Pre-built workshop skeleton (fill the brackets):** Goal: decide **[the one decision]**. Decision-owner: **Sarah Chen (Head of CX)**. Participants: CX, Retail Ops (David Park), one regional GM (Marco Rossi), eng lead. Timeboxes: 5m frame · 15m diverge (HMW + ideas) · 10m converge (next kata). Out of scope: pricing, loyalty.
@@ -193,6 +199,12 @@ dependency_fallback: artefacts/300-wide/_fallbacks/3.W.2.sample.md
 
 ##### Kata K 3.W.4 — Synthesise & decide the change
 
+```yaml
+kata_id: 3.W.4
+consumes_from: [3.W.3]
+dependency_fallback: artefacts/300-wide/_fallbacks/3.W.3.sample.md
+```
+
 **Time:** ~15 min | **Difficulty:** Intermediate
 **Audience:** all learners
 **Micro-skill:** converging a divergent idea set into a ranked, decided shortlist with a defensible rationale.
@@ -204,11 +216,6 @@ dependency_fallback: artefacts/300-wide/_fallbacks/3.W.2.sample.md
 **Challenge.** Divergence is cheap; convergence is where teams flinch. The trap is shipping the loudest idea instead of the highest-scoring one — or scoring impact while ignoring effort. This kata makes the decision explicit and traceable.
 
 **Input.** The HMW idea set from K 3.W.3.
-```yaml
-kata_id: 3.W.4
-consumes_from: 3.W.3
-dependency_fallback: artefacts/300-wide/_fallbacks/3.W.3.sample.md
-```
 **Fallback:** the supplied idea set below.
 
 > **Fallback idea set:** (1) confidence-graded label ("Likely in stock — confirmed 12 min ago"); (2) "reserve & we'll confirm in 10 min" hold; (3) show 3 nearby stores ranked by confidence; (4) hide availability until store confirms; (5) live associate shelf-check request.
@@ -236,6 +243,12 @@ dependency_fallback: artefacts/300-wide/_fallbacks/3.W.3.sample.md
 
 ##### Kata K 3.W.5 — Write AI-aware acceptance criteria
 
+```yaml
+kata_id: 3.W.5
+consumes_from: [3.W.4]
+dependency_fallback: artefacts/300-wide/_fallbacks/3.W.4.sample.md
+```
+
 **Time:** ~15 min | **Difficulty:** Intermediate
 **Audience:** all learners
 **Micro-skill:** extending the decided change into a user story + six testable AI-specific acceptance-criteria clauses.
@@ -247,11 +260,6 @@ dependency_fallback: artefacts/300-wide/_fallbacks/3.W.3.sample.md
 **Challenge.** AI features need acceptance criteria that traditional (non-AI) features don't. For the availability assistant the costliest failure is a confident false promise — so the negative AC ("must NOT guarantee a hold") and the confidence/fallback clauses are what separate a useful feature from a churn engine.
 
 **Input.** The decided change from K 3.W.4 (the availability behaviour).
-```yaml
-kata_id: 3.W.5
-consumes_from: 3.W.4
-dependency_fallback: artefacts/300-wide/_fallbacks/3.W.4.sample.md
-```
 **Fallback:** the decided change in the answer key below.
 
 **Goal.** `04-ai-ac.md` — a user story for the decided change + six AI-specific AC clauses (confidence, refusal / fallback, latency, disclosure, feedback, negative AC), each with a number, threshold, or observable condition.
@@ -316,6 +324,12 @@ AI-AC6 (negative AC): The assistant MUST NOT state an exact unit count, promise 
 
 ##### Kata K 3.W.6 — Build the lo-fi prototype
 
+```yaml
+kata_id: 3.W.6
+consumes_from: [3.W.4, 3.W.5]
+dependency_fallback: artefacts/300-wide/_fallbacks/3.W.5.sample.md
+```
+
 **Time:** ~15 min | **Difficulty:** Intermediate
 **Audience:** all learners
 **Micro-skill:** vibe-coding a 3-screen clickable mockup of the decided change, including its low-confidence and fallback states.
@@ -327,11 +341,6 @@ AI-AC6 (negative AC): The assistant MUST NOT state an exact unit count, promise 
 **Challenge.** A prototype that only shows the green "in stock" state hides the entire point of the feature — the value is in how it behaves when the AI is *unsure*. Keep it ugly; the outcome is "demonstrates the change," not "looks shippable."
 
 **Input.** The decided change (K 3.W.4) + the AI-AC (K 3.W.5).
-```yaml
-kata_id: 3.W.6
-consumes_from: 3.W.4, 3.W.5
-dependency_fallback: artefacts/300-wide/_fallbacks/3.W.5.sample.md
-```
 **Fallback:** the decided change in the K 3.W.5 answer key.
 
 **Goal.** `05-mockup.html` (or photos) — a clickable 3-screen flow (product page with the availability indicator → reserve/confirm → pickup confirmation) that shows the **confidence cue and the fallback state** from K 3.W.5, not only the happy path.
@@ -344,7 +353,7 @@ dependency_fallback: artefacts/300-wide/_fallbacks/3.W.5.sample.md
 3. Iterate until it's clickable through the flow.
 4. Save the URL or screenshots as `05-mockup.html` / photos.
 
-> **L2 method of work:** The team's shared lo-fi Promptframe library (one prompt per screen type: availability card, confirmation, error state) is in the team repo. >70% of initial prototype screens are AI-generated before designer composition. "Rough, no branding" is a required prompt constraint — documented in the team's Promptframe template.
+> **L2 method of work:** The team's shared lo-fi screen-prompt library (one structured prompt per screen type: availability card, confirmation, error state) is in the team repo. >70% of initial prototype screens are AI-generated before designer composition. "Rough, no branding" is a required prompt constraint — documented in the team's screen-prompt template.
 >
 > **L3 method of work:** A prototype generation agent reads the SPEC.md slice and generates a 3-screen clickable prototype draft. Your job: audit against the four criteria (AC coverage, emotion-led flow, error states present, correct confidence cue), adjust, merge.
 
@@ -357,6 +366,12 @@ dependency_fallback: artefacts/300-wide/_fallbacks/3.W.5.sample.md
 
 ##### Kata K 3.W.7 — Package the agent-ready handoff
 
+```yaml
+kata_id: 3.W.7
+consumes_from: [3.W.5, 3.W.6]
+dependency_fallback: artefacts/300-wide/_fallbacks/3.W.6.sample.md
+```
+
 **Time:** ~15 min | **Difficulty:** Advanced
 **Audience:** all learners (see-and-do; specialists go production-grade in the Deep series)
 **Micro-skill:** tying ≥ 3 AI-AC to components / tokens and packaging a CONTEXT.md + minimal SPEC.md an AI coding agent can build from.
@@ -368,11 +383,6 @@ dependency_fallback: artefacts/300-wide/_fallbacks/3.W.5.sample.md
 **Challenge.** Behaviour-level AC tell a developer *what*; the handoff ties it to *which component, which state, which token, where*. Written for a human, the nuance is lost on an AI agent; written as structured fields, the agent builds it without a follow-up question. This is "see-and-do" at Wide depth — the full per-component pack is Deep.
 
 **Input.** The prototype (K 3.W.6) + the AI-AC (K 3.W.5).
-```yaml
-kata_id: 3.W.7
-consumes_from: 3.W.5, 3.W.6
-dependency_fallback: artefacts/300-wide/_fallbacks/3.W.6.sample.md
-```
 **Fallback:** the answer key from K 3.W.5 + the prototype description.
 
 **Goal.** `06-context.md` + `06-spec.md` — an agent-ready handoff with ≥ 3 AI-AC refined to component / variant / token / placement / visual gate, passing the six-point Definition of Handoff Done.
@@ -442,6 +452,12 @@ nearby Meridian store, with confidence, a freshness label, and a no-confirm fall
 
 ##### Kata K 3.W.8 — Draft the validation plan & narrative
 
+```yaml
+kata_id: 3.W.8
+consumes_from: [3.W.4, 3.W.6]
+dependency_fallback: artefacts/300-wide/_fallbacks/3.W.6.sample.md
+```
+
 **Time:** ~15 min | **Difficulty:** Beginner
 **Audience:** all learners
 **Micro-skill:** drafting a 5-question task-based usability test plan + a 1-pager narrating benefit / cost / outcome metric.
@@ -452,11 +468,6 @@ nearby Meridian store, with confidence, a freshness label, and a no-confirm fall
 **Challenge.** A redesign you can't validate is a guess with better production values. The plan has to test the *task* ("show me how you'd…"), not opinion ("do you like it?"), and the narrative has to put a single number on the outcome so the team can tell, later, whether it worked.
 
 **Input.** The decided change (K 3.W.4) + prototype (K 3.W.6).
-```yaml
-kata_id: 3.W.8
-consumes_from: 3.W.4, 3.W.6
-dependency_fallback: artefacts/300-wide/_fallbacks/3.W.6.sample.md
-```
 **Fallback:** the decided change in the K 3.W.5 answer key.
 
 **Goal.** `07-validation-plan.md` (5 usability questions phrased as tasks) + `07-narrative.md` (a 1-pager: benefit + engineering cost + design cost + content cost + one expected outcome metric with a number).

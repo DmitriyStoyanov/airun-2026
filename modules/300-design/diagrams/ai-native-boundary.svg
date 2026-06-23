@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 356" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="820" height="356" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="410" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">AI-native boundary - when feature-scope ownership must escalate</text>
+  <text x="410" y="42" text-anchor="middle" font-size="10" fill="#777">The move is not to own the system work; it is to recognise, brief, and integrate.</text>
+
+  <!-- Left ownership card -->
+  <rect x="24" y="76" width="190" height="104" fill="#eef5fc" stroke="#5b9ec9" rx="4"/>
+  <text x="119" y="98" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">Feature-scope designer</text>
+  <text x="119" y="122" text-anchor="middle" font-size="10" fill="#333">Owns trust surface,</text>
+  <text x="119" y="137" text-anchor="middle" font-size="10" fill="#333">HITL, SPEC fields,</text>
+  <text x="119" y="152" text-anchor="middle" font-size="10" fill="#333">and risk register</text>
+
+  <line x1="214" y1="128" x2="248" y2="128" stroke="#c9956a" stroke-width="1.5" marker-end="url(#arrowOrange)"/>
+
+  <!-- Boundary signals -->
+  <rect x="248" y="64" width="330" height="226" fill="#fff8f0" stroke="#c9956a" rx="4"/>
+  <text x="413" y="86" text-anchor="middle" font-size="12" font-weight="600" fill="#7a4a1e">Boundary signals</text>
+
+  <rect x="266" y="104" width="140" height="42" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="336" y="122" text-anchor="middle" font-size="10" fill="#333">Model is the</text>
+  <text x="336" y="136" text-anchor="middle" font-size="10" fill="#333">product</text>
+  <rect x="420" y="104" width="140" height="42" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="490" y="122" text-anchor="middle" font-size="10" fill="#333">Multimodal-first</text>
+  <text x="490" y="136" text-anchor="middle" font-size="10" fill="#333">interface</text>
+
+  <rect x="266" y="158" width="140" height="42" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="336" y="176" text-anchor="middle" font-size="10" fill="#333">Agentic</text>
+  <text x="336" y="190" text-anchor="middle" font-size="10" fill="#333">oversight</text>
+  <rect x="420" y="158" width="140" height="42" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="490" y="176" text-anchor="middle" font-size="10" fill="#333">Enterprise feedback</text>
+  <text x="490" y="190" text-anchor="middle" font-size="10" fill="#333">architecture</text>
+
+  <rect x="266" y="212" width="140" height="42" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="336" y="230" text-anchor="middle" font-size="10" fill="#333">Systemic trust</text>
+  <text x="336" y="244" text-anchor="middle" font-size="10" fill="#333">governance</text>
+  <rect x="420" y="212" width="140" height="42" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="490" y="230" text-anchor="middle" font-size="10" fill="#333">Multi-agent</text>
+  <text x="490" y="244" text-anchor="middle" font-size="10" fill="#333">orchestration</text>
+
+  <line x1="578" y1="128" x2="612" y2="128" stroke="#c9956a" stroke-width="1.5" marker-end="url(#arrowOrange)"/>
+
+  <!-- Right escalation card -->
+  <rect x="612" y="76" width="184" height="104" fill="#fff8f0" stroke="#c9956a" rx="4"/>
+  <text x="704" y="98" text-anchor="middle" font-size="12" font-weight="600" fill="#7a4a1e">Flag-and-brief</text>
+  <text x="704" y="122" text-anchor="middle" font-size="10" fill="#333">1. Capability gap</text>
+  <text x="704" y="137" text-anchor="middle" font-size="10" fill="#333">2. Why it matters</text>
+  <text x="704" y="152" text-anchor="middle" font-size="10" fill="#333">3. What breaks</text>
+  <text x="704" y="167" text-anchor="middle" font-size="10" fill="#333">4. Who owns it</text>
+
+  <!-- Bottom reintegration -->
+  <path d="M704 180 L704 318 L119 318 L119 180" fill="none" stroke="#5b9ec9" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <rect x="240" y="304" width="340" height="28" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="410" y="322" text-anchor="middle" font-size="10" fill="#1d5f8a">Integrate specialist output back into the contained feature work.</text>
+
+  <defs>
+    <marker id="arrowOrange" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#c9956a"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#5b9ec9"/>
+    </marker>
+  </defs>
+</svg>

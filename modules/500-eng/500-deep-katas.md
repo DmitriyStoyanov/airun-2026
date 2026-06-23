@@ -4,7 +4,7 @@ series_id: 5.D
 module_id: 500
 title: Deep kata series — agent harness, spec-driven delivery, and independent review
 created: 2026-05-27
-last_reviewed: 2026-06-17
+last_reviewed: 2026-06-19
 status: review
 persona: role-specialist
 reference_case: learner-project
@@ -110,6 +110,8 @@ When a kata requires isolation, record the method used (A / B / C) in the kata's
 
 **Superpower moment.** Every later kata in this series reads from a context bundle you can trust — one screen the agent loads on every task, with the gaps named honestly instead of hidden.
 
+**AI speed/scale moment.** The agent reads the whole repo and drafts the hot file plus the warm stack reference in one exploration pass — minutes, not the hours of manual archaeology — so your effort moves from writing the bundle to trimming and verifying it.
+
 **Steps.**
 1. Run the agent exploration pass with this prompt — or, if your client supports it, the built-in `/init` command. Let the agent produce both a draft hot file and a longer stack reference:
    ```
@@ -134,6 +136,8 @@ When a kata requires isolation, record the method used (A / B / C) in the kata's
 5. Preserve any existing AI instructions verbatim, or move them to `docs/context/legacy-instructions.md`. Never silently overwrite.
 6. Commit. One commit, message: *"Bootstrap layered context bundle (hot/warm/cold) — first pass."*
 7. *(Optional, structured-data mechanic.)* Deliver `context/cold/gap-log.md` as a YAML file, one gap per `- description / discovery_event / refresh_trigger` block, so the gap log is machine-greppable on the next refresh.
+
+**Human-owned call.** You decide which inferred conventions are real rules, which warm claim you verify against the code, and which gaps stay named honestly — the agent drafts the bundle; you ratify what becomes always-on context.
 
 **Tips:**
 - Hot file over 80 lines — the agent dumped everything because you didn't stop it; trim ruthlessly.
@@ -179,6 +183,8 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.1.sample.md
 
 **Superpower moment.** A prompt you'd re-typed for months now travels with you to any repo as a portable Skill, with the repo-specific facts cleanly separated out so it stays useful on a stack it has never seen.
 
+**AI speed/scale moment.** The agent drafts the `SKILL.md` body and flags candidate repo-facts to extract in one pass, turning a prompt you have re-typed for months into a portable asset — so your effort moves from re-explaining the workflow to load-testing it for leakage.
+
 **Steps.**
 1. Read your prompt aloud and split sentence-by-sentence into two columns. *"Always produce three failure modes"* → workflow. *"Our retry policy is 3 attempts with 200ms backoff"* → repo fact. *"Use `pytest.mark.integration`"* → repo fact. *"Output as Markdown with one heading per failure mode"* → workflow.
 2. Write the `SKILL.md` frontmatter. Pick a name (lowercase, hyphenated, verb-phrase: `pre-mortem`, `decompose-feature`, `release-notes-draft`). Write `description` (Skill cap 1024 chars) as one sentence routing-grade — starts with a verb, names the trigger, names the output.
@@ -209,6 +215,8 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.1.sample.md
    ```
 6. Leakage self-check. Grep mentally for: stack names (Python, FastAPI, Postgres), tool names (pytest, Jest, ESLint), repo paths (`services/orders/`), domain words (orders, customers, invoices), internal system names, confidential rules. Each match is a leak — move to the rule fragment. The clean Skill should be readable by someone on a Rust repo and still useful.
 7. *(Optional, structured-metadata mechanic.)* Add a `compatibility:` block to the `SKILL.md` frontmatter as structured YAML (`tested_clients: [...]`, `manual_fallback: "..."`, `known_limits: [...]`) so the next engineer can grep compatibility status across all Skills.
+
+**Human-owned call.** You own the Skill / rule-fragment boundary — which sentence is portable workflow and which is a repo fact that must move out — because a leaked fact stays invisible until the Skill breaks on a stack it has never seen.
 
 **Tips:**
 - *"Use pytest"* in the Skill body — that's a repo fact; the Skill should say *"use the testing framework specified in the warm context"*. Repo-facts kill portability.
@@ -259,6 +267,8 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.1.sample.md
 
 **Superpower moment.** One server-side check now blocks the bad change no matter who opened the PR or which tool they used — the enforcement floor no hook can match.
 
+**AI speed/scale moment.** The agent writes the workflow YAML and the extracted check script faster than you can look up the Actions syntax, so your effort moves from authoring boilerplate to verifying the fail case, the pass case, and the admin step.
+
 **Steps.**
 1. Write the workflow with this prompt. Trigger on `pull_request` against `main`. One job. `actions/checkout@v4` with `fetch-depth: 0` so the diff range is accessible. Call `bash scripts/ci/<check>.sh` from the workflow — one-liner shell-glued YAML is brittle; a small script is testable:
    ```
@@ -286,6 +296,8 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.1.sample.md
 5. Write the README note in `docs/ci.md`. One paragraph: what the gate enforces, why it exists for AI-assisted PRs, what it does *not* catch, one limitation.
 6. (Optional) Add hooks where stable. Pre-commit only if the check runs under one second locally and your team uses pre-commit. Agent hooks only where the format is documented and stable. Hooks are convenience; CI is the floor.
 7. *(Optional, runbook-table mechanic.)* Document the admin step as a 4-row checklist table in `docs/ci.md` (`Step · UI path · Who can do this · Done ☐`) so the next engineer can tick off the rollout.
+
+**Human-owned call.** You choose which property is worth a server-side gate and own the decision to make the check *required* — promoting a check to enforcement is a policy call, not a code-generation one.
 
 **Tips:**
 - A hook without a CI check — the engineer using a different tool gets zero enforcement.
@@ -332,6 +344,8 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.1.sample.md
 
 **Superpower moment.** Your spec survived a stranger's audit — the gaps that usually surface in production got found before any code was written.
 
+**AI speed/scale moment.** A fresh agent session surfaces three silent spec omissions in seconds — the gaps that usually appear in production — so your effort moves from drafting prose to resolving what the audit finds.
+
 **NFR budget template (write before generation).**
 
 ```md
@@ -369,6 +383,8 @@ NFR budget:
    ```
 6. Self-check. Re-read as a stranger. Could you implement the smallest AC end-to-end without asking a question? If not, the spec is still too thin — tighten the offending AC.
 7. *(Optional, parseable-budget mechanic.)* Render the NFR budget as a YAML block (`specs/<feature-id>/nfr.yml`) — one metric per line with `target`, `unit`, `measurement_method` fields — so a future CI gate (the K 5.D.3 pattern) can check spec-vs-implementation NFR alignment.
+
+**Human-owned call.** For each audit finding you decide incorporate, reject with rationale, or defer with a ticket, and you set the NFR numbers — an unresolved *"worth thinking about"* is not a decision.
 
 **Tips:**
 - A spec that says *"single-threaded for now"* — that's the assumption that breaks first in production; force the concurrency section to name what happens when two requests arrive simultaneously.
@@ -413,6 +429,8 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.1.sample.md
 **Goal.** A delta at `changes/<change-id>/delta.md` with the preserved-behaviour sentence up front, ADDED / MODIFIED / REMOVED sections filled, ≥ 1 missed REMOVED entry surfaced by audit (or a `REMOVED audit` note explaining why the list is genuinely complete), and a risk note naming the highest-risk preserved behaviour with one proof-test idea.
 
 **Superpower moment.** You can show exactly what behaviour the change removes — the accounting teams usually lose six months later is on the page, audited, with the riskiest preserved behaviour named.
+
+**AI speed/scale moment.** The agent drafts the ADDED / MODIFIED / REMOVED delta and re-scans every touched file for missed removals in one pass, so your effort moves from cataloguing the change to auditing the REMOVED section where behaviour is silently lost.
 
 **Manual delta template.**
 
@@ -471,6 +489,8 @@ After this change, X must still be true.
 5. Write the proof-test note. One sentence: *"To prove the preserved behaviour survives, I will run [test or check]."* Carry the test idea into implementation and verification katas.
 6. *(Optional, comparative-table mechanic.)* Render the delta's three sections as a single CSV table (`change_type, summary, caller_visible_effect, severity`) so the REMOVED rows are sortable next to ADDED/MODIFIED and a disproportionate ADDED-to-REMOVED ratio is visible at a glance.
 
+**Human-owned call.** You name the one preserved behaviour that must survive and judge whether the REMOVED list is genuinely complete — the agent summarises what it added; only you can name what the change quietly takes away.
+
 **Tips:**
 - REMOVED section empty on a non-trivial change — the agent summarises what it added; the engineer must ask what was taken away.
 - Faking a REMOVED entry to meet the bar — inventing a removal the change doesn't actually make is worse than admitting completeness; the audit note exists for that case.
@@ -513,6 +533,8 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.4.sample.md
 
 **Superpower moment.** The work is now a handful of afternoon-sized slices with named seams — anyone can pick one up and know exactly when it's done.
 
+**AI speed/scale moment.** The agent produces a component plan and a 4–8 task split with named seams in seconds, so your effort moves from drawing the decomposition to checking that each task is one afternoon with a real *done* signal.
+
 **Steps.**
 1. Generate the plan with this prompt. Read the plan. Mark each section's interface — that's the seam between future tasks:
    ```
@@ -541,6 +563,8 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.4.sample.md
 5. Name the highest-risk task. One sentence: *"Task N is the highest risk because [reason]."* Reasons are usually: shared state, irreversible operation, hidden dependency, unfamiliar code path.
 6. Mark the smallest task as *"implement first"* at the top of `tasks.md` with the label *"first slice — one AC end-to-end, < 100 lines."* Its `<task-id>` becomes the folder name in K 5.D.7.
 7. *(Optional, dependency-graph mechanic.)* Render the task list as a Mermaid `graph TD` showing each `<task-id>` as a node with edges labelled by the seam contract (e.g. `T2 -->|OrderEvent shape| T4`) so fan-in/fan-out risks are easier to spot than in a flat list.
+
+**Human-owned call.** You decide where the seams fall, which task carries the highest risk, and which slice ships first — the agent proposes a split; you own whether it is genuinely reviewable.
 
 **Tips:**
 - A task that says *"implement the service"* — that's the whole feature restated; each task should be one afternoon with a clear *done*.
@@ -584,6 +608,8 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.6.sample.md
 **Goal.** Code on a branch implementing the *"implement first"* task (partial is fine if the task is genuinely larger than 30 min — name the stopping point), one checkpoint note at the 15-minute mark capturing *Done / Stuck / Discovered / Rejected*, and `sessions/<task-id>/session-log.md` filled with task spec, context loaded, ordered action log, ≥ 1 rejected alternative with reason, verification gates run, and outcome.
 
 **Superpower moment.** Your session log reads as evidence, not propaganda — the alternatives you rejected and why are on the record for the next reviewer.
+
+**AI speed/scale moment.** The agent writes the implementation while you supervise and drafts the checkpoint and the curated action log from the session, so your effort moves from typing code to deciding accept, redirect, or reject at each diff.
 
 **Session log template.**
 
@@ -644,6 +670,8 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.6.sample.md
    ```
 6. *(Optional, structured-event-log mechanic.)* Deliver the ordered action log as a JSONL file (`sessions/<task-id>/actions.jsonl`) — one decision per line with fields `step`, `agent_action`, `engineer_decision`, `reason`, `diff_ref` — so the action stream is greppable across many sessions.
 
+**Human-owned call.** You own every accept / redirect / reject and which rejected alternatives go on the record — invisible approval makes the session log propaganda; named rejections make it evidence.
+
 **Tips:**
 - No rejections logged — if you approved everything in 30 minutes on a non-trivial task, you weren't reviewing. Force yourself to find one — re-read the diffs.
 - Approving the agent's first instinct — the first proposal is the cliché that fits 80% of cases; your task is usually the 20%.
@@ -688,6 +716,8 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.7.sample.md
 
 **Superpower moment.** Tests written without seeing the code caught a real bug — independent verification, not the same blind spots applied twice.
 
+**AI speed/scale moment.** An isolated session generates a full positive-and-edge test suite from the spec and the signatures in minutes, so your effort moves from writing tests to adjudicating each failure as code bug, test bug, or spec ambiguity.
+
 **Steps.**
 1. Set up the isolated session. Pick a tier from the Context isolation standard. State in writing: *"This session has access to: spec/delta + public interface signatures + test-harness conventions. It does NOT have access to: implementation code, implementation transcript, plan, prior session."* Re-read before pasting anything. Record the tier.
 2. Paste the spec and the interface signatures. Do not paste the implementation.
@@ -720,6 +750,8 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.7.sample.md
    ```
 6. Self-check. Confirm in writing: the session that wrote the tests did not see the implementation. Name the tier and the verification step taken (re-authenticated account, different model family, memory features confirmed off). If you could only run same-client / new-tab, downgrade to *"limited isolation"* and name the leaked feature.
 7. *(Optional, tabular-verdict mechanic.)* Render the adjudication as a CSV at `sessions/<task-id>/test-verdicts.csv` with columns `test_name, status, verdict, next_action, ticket_ref` so the *bug in code* class is greppable for K 5.D.9.
+
+**Human-owned call.** You guarantee the isolation — confirming the test author never saw the implementation — and you adjudicate each failure; quietly editing an expected value to match the code is the move that destroys the kata.
 
 **Tips:**
 - Opening *"a new tab"* or *"a new window"* in the same client and calling it isolation — neither is isolation; the Context isolation standard names the three tiers that qualify.
@@ -773,6 +805,8 @@ The seven lenses, in order:
 
 **Superpower moment.** Seven separate passes turned *"looks good"* into a line-referenced verdict anyone can audit.
 
+**AI speed/scale moment.** Seven separate lens passes produce line-referenced findings far faster than a single manual read, so your effort moves from spotting issues to weighing severities and driving the verdict.
+
 **Steps.**
 1. Set up the isolated review session. Pick a tier (A or B preferred). Load: the diff, the spec/delta, the independent tests, the test pass/fail record. Do not load the implementation session transcript. Record the tier in the review header.
 2. Run lens 1 — behaviour preservation — using the per-lens runner below.
@@ -815,6 +849,8 @@ The seven lenses, in order:
    {{PASTE PER-LENS FINDINGS}}
    ```
 10. *(Optional, severity-matrix mechanic.)* Render the seven-lens findings as a single CSV severity matrix at `reviews/<pr-or-task-id>/findings.csv` with columns `lens, severity, file, line, description, suggested_fix` so blockers and majors are sortable across lenses.
+
+**Human-owned call.** You own the merge verdict — approve, request changes, or hold — and it must follow from the findings, not your gut; the agent surfaces findings, you decide whether the change ships.
 
 **Tips:**
 - Running all seven lenses in one prompt — the agent collapses them into generic *"looks good"* commentary; one prompt per lens or the lens isn't a lens.
@@ -860,6 +896,8 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.9.sample.md
 
 **Superpower moment.** The adversarial pass found what the seven lenses missed — and every finding carries a fix, accept, or defer decision, not a shrug.
 
+**AI speed/scale moment.** A different-model session generates five pre-mortem root causes and a set of uncovered edge cases in one pass, so your effort moves from brainstorming failures to picking the strongest non-obvious one and resolving it.
+
 **Steps.**
 1. Set up the isolated adversarial session. **Tier A with a different model family is strongly recommended** — Claude implementation reviewed by GPT, or vice versa, surfaces different concerns than same-family review. State: *"This session is the adversarial pass. The implementation has passed seven-lens review. The job is to find what the seven lenses missed."* Record the model.
 2. Run the pre-mortem with this prompt. Read the five causes. **Skip the first cause** — usually the obvious one the code already mitigates. Pick the strongest of causes 2–5. For the picked cause, write: trigger · blast radius · one mitigation:
@@ -893,6 +931,8 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.9.sample.md
 4. Decide resolutions. For each finding: *fix now* (with diff line and one-sentence change), *accept with documented risk* (risk statement written into K 5.D.11's PR provenance block), or *defer with ticket* (ticket reference and re-visit date).
 5. Append a `## Adversarial pass` section at the bottom of `reviews/<pr-or-task-id>/review.md` containing both findings, both resolutions, the model used, and any verdict update. The full review now contains: seven lens sections + adversarial section + verdict. One file, one URL the PR provenance block will link.
 6. *(Optional, longitudinal-risk mechanic.)* Maintain a risk register at `reviews/<pr-or-task-id>/risk-register.md` as a table (`cause / trigger / blast_radius / mitigation / resolution / owner / revisit_date`) appended each time the adversarial pass runs, so the team's adversarial findings accrue history.
+
+**Human-owned call.** You decide each finding's resolution — fix now, accept with documented risk, or defer with a ticket — and whether the adversarial pass changes the verdict; a shrug is not a resolution.
 
 **Tips:**
 - Accepting the first pre-mortem finding as the strongest — usually the obvious one the code already mitigates; push past.
@@ -946,6 +986,8 @@ The L3 provenance block answers seven canonical questions:
 **Goal.** A PR opened (or PR description updated) with the seven-field provenance block filled — no `N/A` placeholders on real fields — every linked artefact reachable from the PR, a completed redaction pass, and a *read-as-a-stranger* self-test where a reviewer without prior context could merge with confidence from the evidence alone.
 
 **Superpower moment.** A reviewer who was never in the session can merge with confidence from the PR alone — the full decision chain is linked and legible.
+
+**AI speed/scale moment.** The agent fills the seven-field provenance block and runs the redaction scan across every linked artefact in minutes, so your effort moves from assembling evidence to confirming the read-as-a-stranger test passes.
 
 **Provenance block template (paste into PR body).**
 
@@ -1007,6 +1049,8 @@ The L3 provenance block answers seven canonical questions:
 6. Self-check. No `N/A` on real fields. Every linked artefact reachable. Redactions applied. Read-as-a-stranger passed.
 7. *(Optional, machine-parseable mechanic.)* Author the provenance block as YAML frontmatter at the very top of the PR body (one parseable block with all seven fields) and mirror the prose version below it, so a PR-template CI gate can validate every field is present without scraping prose.
 
+**Human-owned call.** You name the decision the agent did not make and the one honest limitation, and you own the redaction sign-off before push — once on the remote, removing a leaked secret is a force-push.
+
 **Tips:**
 - Provenance field filled with *"N/A"* for known-limitations — every non-trivial PR has ≥ 1 area unresolved; force one honest limitation.
 - A *human decisions* line that says *"approved AI suggestions"* — that's not a decision, it's invisible approval; name one decision the human actually made and the agent did not.
@@ -1051,6 +1095,8 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.4.sample.md
 
 **Superpower moment.** The rejected architecture is legible — anyone can read why the other fork lost and what evidence would reverse the call.
 
+**AI speed/scale moment.** Two isolated sessions argue both sides of the fork and surface each side's strongest dissent in one round-trip, so your effort moves from building the case to judging which criterion drives the call.
+
 **Steps.**
 1. State the fork and the criteria. Write the one-sentence fork. Write 3–5 criteria. Be specific. *"Cost"* is too vague; *"AWS monthly bill under $X for the expected traffic"* is specific.
 2. Set up the two perspectives with this prompt. The role separation + session isolation together is the kata — run it once per side (Option A in session A, Option B in session B):
@@ -1081,6 +1127,8 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.4.sample.md
 6. Write the decision and reversal-evidence. *"Decision: Option [A/B]. Driver: [criterion]."* Or, if assumptions and unknowns dominate: *"Decision: defer pending evidence — collect [signal] before choosing."* Add: *"If [observable signal] is seen in [timeframe], revisit."*
 7. Self-check. Re-read the rejected option's case. Could you argue for it convincingly using only the words on the page? If not, expand the rejected side's case.
 8. *(Optional, side-by-side mechanic.)* Render the debate body as a two-column Markdown table (`Option A claims / objections · Option B claims / objections`) with each row marked `[evidence-backed]`, `[assumption]`, or `[unknown]` so the asymmetry between sides is visible at a glance.
+
+**Human-owned call.** You own the architectural decision and its reversal-evidence criteria — the debate makes the rejected option legible, but choosing the fork, and naming what would reverse it, stays human.
 
 **Tips:**
 - Both agents agreeing after one round — push for actual disagreement; if both agree easily, the fork wasn't real. Find the trade-off they're both papering over.
@@ -1126,6 +1174,8 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.7.sample.md
 **Goal.** A replay packet at `docs/replay/<run-id>-packet.md` using the canonical template with every section either filled or marked as a known gap, enough observable evidence (prompt, model metadata, action log, output) for someone else to follow the failure trajectory, a triage note (failure mode · trigger · how caught · correction / mitigation), and a sensitivity header with a redactions-applied list (even if empty).
 
 **Superpower moment.** A failing agent run is now reproducible by someone else — they reach your diagnosis without asking you a single question.
+
+**AI speed/scale moment.** The agent curates the ordered action log and context snapshot from the transcript into the canonical packet in minutes, so your effort moves from reconstructing the run to triaging the failure.
 
 **Canonical packet template (use verbatim).**
 
@@ -1206,6 +1256,8 @@ Sensitivity: internal / confidential / redacted
 7. Capture the output and triage note. Paste the final diff, error, rejected suggestion, or broken state. Fill the triage note.
 8. Self-check. Are gaps honestly named? Sensitive content properly redacted? Confirm the packet can stand alone as the artefact you'd attach to a PR, postmortem, or handover.
 9. *(Optional, hybrid-frontmatter mechanic.)* Author the packet header (sensitivity, model, client, date/time, mode) as YAML frontmatter at the top of the file, and the rest as Markdown body, so incident tooling can index packets by client/model/mode without parsing the body.
+
+**Human-owned call.** You own the triage verdict — failure mode, trigger, mitigation — and the sensitivity and redaction call before the packet is shared, including which fields are honest gaps the client never exposed.
 
 **Tips:**
 - Reconstructing the action log from memory an hour later — already wrong; capture during the session or pick a run where the log is still accessible.

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 276" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="760" height="276" fill="#fafafa" rx="8"/>
+  <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">One brief, four downstream consumers — each inherits a slice, each fails when it's thin</text>
+
+  <!-- Brief bar -->
+  <rect x="20" y="40" width="720" height="30" rx="4" fill="#e6dcf2" stroke="#8b6fb0"/>
+  <text x="380" y="60" text-anchor="middle" font-size="12" font-weight="600" fill="#4a3070">Opportunity brief — value &amp; ROI hypotheses · risk gates · segment · positioning · Decision Memory</text>
+
+  <!-- Connector arrows -->
+  <line x1="105" y1="70" x2="105" y2="90" stroke="#bbb" stroke-width="1.5"/>
+  <line x1="289" y1="70" x2="289" y2="90" stroke="#bbb" stroke-width="1.5"/>
+  <line x1="472" y1="70" x2="472" y2="90" stroke="#bbb" stroke-width="1.5"/>
+  <line x1="655" y1="70" x2="655" y2="90" stroke="#bbb" stroke-width="1.5"/>
+
+  <!-- Column 1: PROD/BA -->
+  <rect x="20" y="90" width="171" height="28" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="105" y="109" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">PROD/BA</text>
+  <text x="28" y="136" font-size="9" font-weight="600" fill="#1e6b2a">Consumes</text>
+  <text x="28" y="150" font-size="9" fill="#333">Value &amp; ROI hypothesis</text>
+  <text x="28" y="162" font-size="9" fill="#333">→ acceptance + eval criteria</text>
+  <rect x="20" y="176" width="171" height="80" rx="4" fill="#fae8e8" stroke="#d08a8a"/>
+  <text x="28" y="192" font-size="9" font-weight="600" fill="#9e3a3a">Breaks when thin</text>
+  <text x="28" y="206" font-size="9" fill="#7a2e2e">Hypothesis can't be</text>
+  <text x="28" y="218" font-size="9" fill="#7a2e2e">proved wrong → team</text>
+  <text x="28" y="230" font-size="9" fill="#7a2e2e">ships the spec, not</text>
+  <text x="28" y="242" font-size="9" fill="#7a2e2e">the outcome</text>
+
+  <!-- Column 2: Design -->
+  <rect x="203" y="90" width="171" height="28" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="288" y="109" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">Design</text>
+  <text x="211" y="136" font-size="9" font-weight="600" fill="#1e6b2a">Consumes</text>
+  <text x="211" y="150" font-size="9" fill="#333">Target segment +</text>
+  <text x="211" y="162" font-size="9" fill="#333">binding-gate verdict</text>
+  <rect x="203" y="176" width="171" height="80" rx="4" fill="#fae8e8" stroke="#d08a8a"/>
+  <text x="211" y="192" font-size="9" font-weight="600" fill="#9e3a3a">Breaks when thin</text>
+  <text x="211" y="206" font-size="9" fill="#7a2e2e">Usability graded green</text>
+  <text x="211" y="218" font-size="9" fill="#7a2e2e">by reflex → gap found</text>
+  <text x="211" y="230" font-size="9" fill="#7a2e2e">late in testing,</text>
+  <text x="211" y="242" font-size="9" fill="#7a2e2e">expensively</text>
+
+  <!-- Column 3: Architecture -->
+  <rect x="386" y="90" width="171" height="28" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="471" y="109" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">Architecture</text>
+  <text x="394" y="136" font-size="9" font-weight="600" fill="#1e6b2a">Consumes</text>
+  <text x="394" y="150" font-size="9" fill="#333">Commodity-vs-novel</text>
+  <text x="394" y="162" font-size="9" fill="#333">+ no-AI baseline</text>
+  <rect x="386" y="176" width="171" height="80" rx="4" fill="#fae8e8" stroke="#d08a8a"/>
+  <text x="394" y="192" font-size="9" font-weight="600" fill="#9e3a3a">Breaks when thin</text>
+  <text x="394" y="206" font-size="9" fill="#7a2e2e">No baseline → can't</text>
+  <text x="394" y="218" font-size="9" fill="#7a2e2e">defend options against</text>
+  <text x="394" y="230" font-size="9" fill="#7a2e2e">"why not without AI?"</text>
+
+  <!-- Column 4: Delivery & Management -->
+  <rect x="569" y="90" width="171" height="28" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="654" y="109" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5f8a">Delivery &amp; Mgmt</text>
+  <text x="577" y="136" font-size="9" font-weight="600" fill="#1e6b2a">Consumes</text>
+  <text x="577" y="150" font-size="9" fill="#333">Decision Memory +</text>
+  <text x="577" y="162" font-size="9" fill="#333">opportunity backlog</text>
+  <rect x="569" y="176" width="171" height="80" rx="4" fill="#fae8e8" stroke="#d08a8a"/>
+  <text x="577" y="192" font-size="9" font-weight="600" fill="#9e3a3a">Breaks when thin</text>
+  <text x="577" y="206" font-size="9" fill="#7a2e2e">Memory is a meeting</text>
+  <text x="577" y="218" font-size="9" fill="#7a2e2e">summary → decisions on</text>
+  <text x="577" y="230" font-size="9" fill="#7a2e2e">the loudest voice</text>
+</svg>

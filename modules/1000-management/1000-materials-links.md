@@ -2,7 +2,7 @@
 
 ### Required Materials
 
-**Templates the module uses (copy-paste skeletons).** Each template's full copy-paste skeleton is in the [Prompt Library](#prompt-library) below, and the kata that uses it links straight to it. You copy the skeleton and fill it in during the kata — the filled-in result is the artefact you carry forward.
+**Templates the module uses (copy-paste skeletons).** Each template's full copy-paste skeleton is in the Prompt Library below, and the kata that uses it names the relevant skeleton. You copy the skeleton and fill it in during the kata — the filled-in result is the artefact you carry forward.
 
 - **RFP skeleton** — Buyer · Decision · Objective · Scope · Constraints · Evaluation criteria with weights · Timeline · Submission rules. *(K 10.W.1 · skeleton below.)*
 - **Qualification memo** (one page) — Fit score (1–5) with rationale · Win themes · Deal-breakers · Top 3 risks · Recommendation (bid / no-bid / bid with conditions). *(K 10.W.2 · skeleton below.)*
@@ -10,18 +10,20 @@
 - **Staffing variant sheet** — One tab per variant (lean / balanced / fast). Rows: role × level × ramp-up profile × monthly capacity. Bottom row: total FTE-months + the cost / speed / risk bet the variant makes. *(K 10.W.4 · skeleton below.)*
 - **Estimate sheet** — Effort per role × phase · Delivery impacts (ramp, dependencies, outsourced capability) · Contingency (separate from margin) · Margin · Risk register (likelihood × impact + active mitigation) · Assumption register · Recommended commercial model (T&M / fixed / hybrid). *(K 10.W.5 · skeleton below.)*
 - **Implementation & rollout plan** — Milestones with dates · Governance cadence (steering, sprint, retro) · Change-management plan (resistance + adoption tracking + champions, not training alone) · Comms plan per audience. *(K 10.W.6 · skeleton below.)*
-- **AI-native delivery section** — Target L1–L3 [maturity](../000-glossary.md#ai-sdlc-maturity-framework) per SDLC phase (intake, plan, build, validate, handoff, learn) · Per-phase adoption metric · Tooling baseline · Risks · How measured. *(K 10.W.7 · skeleton below.)*
+- **AI-native delivery section** — Target L1–L3 **maturity** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#ai-sdlc-maturity-framework`) per SDLC phase (intake, plan, build, validate, handoff, learn) · Per-phase adoption metric · Tooling baseline · Risks · How measured. *(K 10.W.7 · skeleton below.)*
 - **Proposal pack** — Executive summary · RFP response matrix · Solution · Staffing · Estimate · Plan · AI-native section · Open items log. One reconciled, internally consistent artefact. *(K 10.W.8 · skeleton below.)*
 
-**Deep-path templates (specialists only).** The seven Deep katas (K 10.D.1–7) each build one artefact of the 90-day adoption plan. Their copy-paste skeletons are in the [Deep Prompt Library](#deep-prompt-library-specialists) below, in the same fill-and-carry-forward form as the Wide templates above:
+**Deep-path templates (specialists only).** The nine Deep katas (K 10.D.1–9) first build the project command system, then the 90-day customer-benefit adoption plan. Their copy-paste skeletons are in the Deep Prompt Library below, in the same fill-and-carry-forward form as the Wide templates above:
 
-- **Maturity baseline rubric** → `00-baseline.md` *(K 10.D.1 · skeleton below.)*
-- **Operating model** → `01-operating-model.md` *(K 10.D.2 · skeleton below.)*
-- **Asset-governance policy** → `02-asset-governance.md` *(K 10.D.3 · skeleton below.)*
-- **Quality & risk gates** → `03-gates.md` *(K 10.D.4 · skeleton below.)*
-- **Telemetry spec** → `04-telemetry.xlsx` *(K 10.D.5 · skeleton below.)*
-- **Champion network** → `05-champions.md` *(K 10.D.6 · skeleton below.)*
-- **90-day adoption plan** → `06-90day-plan.md` *(K 10.D.7 · skeleton below.)*
+- **Project context and client-results brief** → `00-project-context.md` *(K 10.D.1 · skeleton below.)*
+- **Stakeholder map** → `01-stakeholders.md` *(K 10.D.2 · skeleton below.)*
+- **Staffing and capability scenario** → `02-staffing-scenario.xlsx` or `02-staffing-scenario.md` *(K 10.D.3 · skeleton below.)*
+- **Project second brain and status loop** → `03-command-center.md` *(K 10.D.4 · skeleton below.)*
+- **Outcome-tied maturity baseline** → `04-maturity-baseline.md` *(K 10.D.5 · skeleton below.)*
+- **Outcome-tied operating model** → `05-operating-model.md` *(K 10.D.6 · skeleton below.)*
+- **Quality, risk, and Safe Harbor gates** → `06-gates.md` *(K 10.D.7 · skeleton below.)*
+- **Telemetry and status report** → `07-telemetry-status.md` *(K 10.D.8 · skeleton below.)*
+- **90-day customer-benefit adoption plan** → `08-90day-benefits-plan.md` *(K 10.D.9 · skeleton below.)*
 
 **Tools for AI-native delivery & PM work** — pick one per row. EPAM teams confirm allow-list status against the internal Data Classification Matrix before pasting non-public material; external learners pick whichever vendor in each row they can access.
 
@@ -35,7 +37,9 @@
 | Fresh-session adversarial review | A second Claude / ChatGPT tab in a clean session | K 10.W.3 |
 | Delivery telemetry & cost attribution | Jira + AI; Confluence; Power BI; Looker; Tableau; FinOps platforms; the Module 800 gateway logs | K 10.W.5, K 10.W.7 (AI-costs source) |
 | Asset / Skill / agent governance | Git repo (`/.claude/skills`, `/.claude/agents`, `/.claude/commands`); Cursor rules; team prompt library | K 10.3 (Final Kata) |
-| Meeting capture & action management | Otter; Fireflies; Granola; Read.ai; native Teams / Zoom transcripts | §0.3 operational automation; not a kata |
+| Meeting capture & action management | Otter; Fireflies; Granola; Read.ai; native Teams / Zoom transcripts | §0.3 operational automation; K 10.D.4 source input |
+| People, team, and knowledge discovery | EPAM Radar MCP server where available; EPAM people-search paths; Telescope; approved internal knowledge search | K 10.D.3–4 |
+| Project second brain and status reporting | Confluence; Git repo; SharePoint; Jira; DIAL; approved MCP-connected sources | K 10.D.4, K 10.D.8 |
 | Maturity assessment | The [AI-SDLC Maturity Framework](https://leap.epam.com/sp/ai-maturity-program/framework) rubric (canonical EPAM model) | K 10.W.7 |
 | Role-agent build (Final Kata) | Claude Skills; Claude Code sub-agents; OpenAI Agents SDK | K 10.3 |
 
@@ -52,7 +56,9 @@
   - [AI Tools Cost Tracking](https://leap.epam.com/ai-maturity-program/delivery-manager-playbook/ai-tools-cost-tracking)
   - [AI Champion Playbook](https://leap.epam.com/ai-maturity-program/ai-champion-playbook)
 - [EPAM AI Tools Catalog](https://telescope.epam.com/ai/search) (Telescope) — ELITEA, CodeMie, Query, DIAL.
+- EPAM Radar MCP server / people and team search paths (where available) — use for candidate people, related teams, and capability discovery; validate availability, permission, and client fit before treating a result as staffing input.
 - [EPAM Gen AI policy](https://policy.epam.com/pages/policies/epam-acceptable-use-of-ai) (and the [Mandatory Process Guidelines](https://kb.epam.com/spaces/EPMMACD/pages/1976786498/Mandatory+Process+Guidelines+Acceptable+use+of+AI+at+EPAM)) — pre-approved tools (DIAL, GitHub Copilot, Office 365 Copilot, CodeMie, among others) and the [Data Classification Matrix](https://kb.epam.com/spaces/EPMCORE/pages/2832496593/1.+AI-Policy).
+- AI Governance at EPAM Advisory pack (curriculum repo: `./modules/1000-management/AI-Governance-at-EPAM-Advisory/`) — the Advisory unit's mandatory usage protocol: approved ecosystem, project-member input rules, Delivery Manager authorization checks, Safe Harbor data-tier matrix, and Legal consultation triggers.
 - [GenAI-X Hub](https://epa.ms/AI-X-Accelerate) — internal case studies of L2 and L3 teams.
 - The Module 800 (Infrastructure & Operations) gateway logs — the canonical source for AI-costs attribution at team / feature / model granularity.
 
@@ -65,9 +71,9 @@ The course is self-contained — the vocabulary below is taught in-module. These
 
 ### Reference Cases and task menu
 
-Practice runs against real project material. **First choice is always your own current opportunity / team.** Otherwise pick **one** of the three RFP scenarios below and stay on it across all eight Wide katas — the artefacts only compound if the case stays fixed (full reference-case detail at [`reference-cases.md`](../001-reference-cases.md); the three RFP scenarios below are module-1000-specific and complement, not replace, the standard cases).
+Practice runs against real project material. **First choice is always your own current opportunity / team.** Otherwise pick **one** of the three RFP scenarios below and stay on it across all eight Wide katas — the artefacts only compound if the case stays fixed. Full reference-case detail lives in the course **Reference Cases** (Learn portal or curriculum repo: `./modules/001-reference-cases.md`); the three RFP scenarios below are module-1000-specific and complement, not replace, the standard cases.
 
-#### Scenario 1 — Mid-market manufacturing modernisation
+#### Scenario 1 — Mid-market manufacturing modernization
 
 **Buyer:** A €600M EU industrial-machinery manufacturer (1,200 employees across 9 EU sites).
 **Decision they're making:** Replace a 14-year-old custom ERP-integration layer with a modern integration platform, plus a customer self-service portal, plus an AI assistant for sales-ops (quote generation, lead triage, order-status answers).
@@ -95,7 +101,7 @@ Practice runs against real project material. **First choice is always your own c
 
 When a kata says *"use a real, recurring task,"* pick from this menu — tasks the Delivery Manager / Project Manager would actually own on each scenario.
 
-**Scenario 1 — Manufacturing modernisation (DM/PM):**
+**Scenario 1 — Manufacturing modernization (DM/PM):**
 - Qualify the opportunity: score fit on the 5 criteria, name the deal-breaker (fixed-price + the GDPR scope on the AI assistant pull in opposite directions — call it).
 - Draft the solution outline with a deliberately outsourced capability (your shop has no Azure Integration Services depth — sub-vendor it, show integration + governance).
 - Build three staffing variants (lean: 8 FTE pure on-shore; balanced: 14 FTE blended; fast: 22 FTE blended + sub-vendor) — bet a different mix of cost / speed / risk in each.
@@ -118,19 +124,19 @@ When a kata says *"use a real, recurring task,"* pick from this menu — tasks t
 
 #### Deep-path task menu (specialists only)
 
-The Deep path does not run against the RFP scenarios above. It runs against the learner's **own real team** (or the supplied sample team — the 14-person blended ERP-modernisation team in [`artefacts/1000-deep/_fallbacks/`](artefacts/1000-deep/_fallbacks/)). You score and plan a team you can name, not a prospect you are bidding for.
+The Deep path does not run against the RFP scenarios above. It runs against the learner's **own real team** (or the supplied sample team — the 14-person blended ERP-modernization team in `./modules/1000-management/artefacts/1000-deep/_fallbacks/`). You score and plan a team you can name, not a prospect you are bidding for.
 
-**Stay on one team across all seven Deep katas** — the seven artefacts only assemble into the 90-day plan if the team stays fixed. **D.1 (baseline) and D.2 (operating model) are the mandatory Monday-doable on-ramp; D.4 (gates) and D.5 (telemetry) come once you have telemetry / eval sources to gate on.** Run them in order:
+**Stay on one project/team across all nine Deep katas** — the artefacts only assemble into a useful command system if the project context stays fixed. **D.1–D.4 are the mandatory Monday-doable PM core; D.5–D.9 turn that context into maturity adoption tied to customer benefit.** Run them in order:
 
-1. **Baseline (K 10.D.1)** *(on-ramp)* — score the team L1–L3 across the six SDLC phases with an evidence statement per score; name the two weakest phases and force at least one honest L1 (or L0 for a phase using no AI).
-2. **Operating model (K 10.D.2)** *(on-ramp)* — per phase, name the ritual, cadence, AI checkpoint and its gate, inputs, outputs, and the single accountable owner.
-3. **Asset governance (K 10.D.3)** — per asset class (Skills / prompts / rule files / playbooks), set the owner, the review cadence, and the deprecation kill-switch.
-4. **Quality & risk gates (K 10.D.4)** *(once you have eval / check sources)* — per phase, name the required check, the numeric threshold, the enforcement mechanism, the escalation path, and the IP / data-leakage rules.
-5. **Telemetry (K 10.D.5)** *(once you have telemetry sources)* — per phase, define an adoption metric (with a denominator) and an outcome metric (with a baseline), each with a collection method, reviewer, and cadence.
-6. **Champion network (K 10.D.6)** — set identification criteria, an enablement plan, a demo-and-collect cadence, recognition, and a budgeted protected-time percentage per champion.
-7. **90-day plan (K 10.D.7)** — set target maturity per phase by day-90, a falsifiable evidence statement per target, a review cadence (biweekly + 30/60/90 milestones), and a one-page exec readout.
-
-There is no 8th kata: rollout sequencing folds into K 10.D.2 (name each AI checkpoint's rollout stage and exit gate), and the new-joiner onboarding artefact folds into K 10.D.7 (a day-90 durability target).
+1. **Project context and client results (K 10.D.1)** *(on-ramp)* — capture objectives, constraints, scope boundaries, delivery milestones, bootcamp win evidence, and the first AI-adoption hypothesis.
+2. **Stakeholder map (K 10.D.2)** *(on-ramp)* — map goals, influence, concerns, evidence needs, reporting cadence, and escalation triggers.
+3. **Staffing and capability scenario (K 10.D.3)** *(on-ramp)* — compare cost / speed / risk staffing variants, capability gaps, AI-assisted work assumptions, and candidate people/team-search notes.
+4. **Project second brain and status loop (K 10.D.4)** *(on-ramp)* — build the governed knowledge map, MCP/Radar search notes where available, Safe Harbor source boundaries, and weekly status-report skeleton.
+5. **Outcome-tied maturity baseline (K 10.D.5)** — score the team L0–L3 across the six SDLC phases with evidence and a project-outcome link per weak phase.
+6. **Outcome-tied operating model (K 10.D.6)** — per phase, name ritual, cadence, AI checkpoint, owner, rollout stage, exit gate, and project outcome improved.
+7. **Quality, risk, and Safe Harbor gates (K 10.D.7)** — per phase, name required check, threshold, enforcement, escalation, AI-use authorization, and customer risk prevented.
+8. **Telemetry and status report (K 10.D.8)** — define adoption and outcome metrics with denominator/source/reviewer/cadence, then wire them into a stakeholder-ready status report.
+9. **90-day customer-benefit adoption plan (K 10.D.9)** — set target maturity per phase, customer benefit per target, falsifiable evidence, Champion/enablement support, status audience, 30/60/90 cadence, bootcamp win evidence, and sponsor ask.
 
 ---
 
@@ -301,137 +307,146 @@ Spend this week · cost per feature · YTD vs. budget · alert if a threshold tr
 
 ### Deep Prompt Library (specialists)
 
-Copy-paste and adapt; mark placeholders with `{{ }}`. These are the seven skeletons the [Deep kata series](1000-deep-katas.md) builds against — one per kata, in the order they chain into the 90-day plan. Score and plan against **one** team and stay on it across all seven. Levels are L1 (At Risk) / L2 (Baseline) / L3 (Frontier); the five dimensions are AI Capabilities · Reusability · AI Champions · Performance Tracking · Daily Active Usage (DAU).
+Copy-paste and adapt; mark placeholders with `{{ }}`. These are the nine skeletons the Deep kata series (**1000-MANAGEMENT:Deep:Katas**, curriculum repo: `./modules/1000-management/1000-deep-katas.md`) builds against — one per kata, in the order they chain into the project command system and 90-day customer-benefit adoption plan. Stay on **one** project/team across all nine.
 
-**Maturity baseline rubric** *(K 10.D.1 · skeleton below)*
+**Project context and client-results brief** *(K 10.D.1 · skeleton below)*
 ```
-# {{TEAM / ENGAGEMENT}} — AI-SDLC maturity baseline
-Levels: L1 (At Risk) · L2 (Baseline) · L3 (Frontier); a phase using no AI at all is L0. At L3 two more dimensions apply — Novel Tools and AI Costs. DAU floor: >70% at L2; >80% at L3 **and** cross-checked against artefact-creation and cross-team-consumption rates (not logins alone).
-Score each dimension against the L1–L3 ladder in the wide-theory "How the team is graded" table and the maturity-ladder diagram (both in this module's §1 Theory, not only on LEAP).
-
-| SDLC phase | Score (L1–L3; L0 if no AI) | Five-dimension read — one short level + label per dimension (AI Capabilities / Reusability / AI Champions / Performance Tracking / DAU) | Evidence (artefact / repo path / telemetry line) |
+# {{PROJECT}} — project context and client-results brief
+## Client objective
+{{what the client needs delivered and why}}
+## Business/result outcomes
+| Outcome | Baseline / current signal | Target / win evidence | Source |
 | --- | --- | --- | --- |
-| Build (example) | L2 | AI Capabilities: Augmented — >50% PRs AI-assisted; Reusability: L2 shared; AI Champions: L2; Performance Tracking: L1; DAU: L2 >70% | the rule-file repo |
-| Intake   | L{{n}} | {{one short level + label per dimension}} | {{the artefact / repo path / telemetry line behind the score}} |
-| Plan     | L{{n}} | ... | ... |
-| Build    | L{{n}} | ... | ... |
-| Validate | L{{n}} | ... | ... |
-| Handoff  | L{{n}} | ... | ... |
-| Learn    | L{{n}} | ... | ... |
-
-Two weakest phases (first targets): {{phase}} and {{phase}}.
-At least one phase scored L1 with evidence: {{phase}} = L1 — evidence: {{e.g. "decisions still live in chat; no rule file in the repo"}}.
+| {{e.g. go-live readiness}} | {{...}} | {{...}} | {{source}} |
+## Scope boundaries
+In scope: {{list}}.
+Out of scope: {{list}}.
+## Constraints
+Timeline · commercial model · staffing · regulatory · technology · client-side dependencies.
+## Delivery milestones
+{{milestone}} · {{date/window}} · {{evidence}}
+## Known quality/risk gates
+{{gate}} · {{owner}} · {{evidence}}
+## Bootcamp win evidence
+{{artefact or metric that proves AI-native delivery improved this project}}
+## First AI-adoption hypothesis
+If we improve {{phase/practice}}, then {{client outcome}} should improve because {{reason}}.
 ```
-No evidence statement, no score. Every phase scored L2 means the baseline was assumed, not measured — force at least one honest L1.
 
-**Operating model** *(K 10.D.2 · skeleton below)*
+**Stakeholder map** *(K 10.D.2 · skeleton below)*
 ```
-# {{TEAM}} — per-phase operating model
-| SDLC phase | Ritual | Cadence | AI checkpoint (+ gate it passes) | Inputs | Outputs | Single accountable owner (role) |
+# {{PROJECT}} — stakeholder map
+| Stakeholder / role | Goal | Influence | Concern | Decision owned | Evidence they trust | Reporting cadence | Escalation trigger |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| {{role/name}} | {{goal}} | high / medium / low | {{concern}} | {{decision}} | {{metric/demo/gate/status line}} | {{cadence}} | {{trigger}} |
+```
+Names without goals do not guide delivery. Every high-influence stakeholder needs an evidence line and escalation trigger.
+
+**Staffing and capability scenario** *(K 10.D.3 · skeleton below)*
+```
+# {{PROJECT}} — staffing and capability scenarios
+| Scenario | Roles / capacity | Capability gap | AI-assisted work assumption | Cost / speed / risk bet | People/team search notes | Recommendation |
 | --- | --- | --- | --- | --- | --- | --- |
-| Intake   | {{e.g. triage}} | {{weekly}} | {{the AI step + the gate}} | {{...}} | {{...}} | {{one role}} |
-| Plan     | ... | ... | ... | ... | ... | ... |
-| Build    | {{sprint}} | {{biweekly}} | ... | ... | ... | ... |
-| Validate | ... | ... | ... | ... | ... | ... |
-| Handoff  | ... | ... | ... | ... | ... | ... |
-| Learn    | {{retro}} | {{biweekly}} | ... | ... | ... | ... |
+| Lean | {{roles}} | {{gap}} | {{assumption}} | {{bet}} | {{Radar/MCP/manual search note + validation status}} | {{yes/no}} |
+| Balanced | ... | ... | ... | ... | ... | ... |
+| Fast | ... | ... | ... | ... | ... | ... |
 
-For each AI checkpoint, name its rollout stage (pilot / expand / standardise) and the exit gate that lets it move to the next stage.
+Decision: recommend {{scenario}} because {{reason}}.
+Risk accepted: {{risk}}.
 ```
-One accountable role per checkpoint — never "the team", never two names. Then render the phase flow as a visual (Whimsical / Miro / FigJam / Mermaid / Lucidchart) with each owner named, and embed or link it.
+Treat Radar/MCP or people-search output as candidate evidence until availability, permission, and client fit are validated.
 
-**Asset-governance policy** *(K 10.D.3 · skeleton below)*
+**Project second brain and status loop** *(K 10.D.4 · skeleton below)*
 ```
-# {{TEAM}} — asset-governance policy
-| Asset class | Owner (role) | Review cadence | Version-control location | Deprecation kill-switch (trigger · who decides · where the retirement record lives) |
-| --- | --- | --- | --- | --- |
-| Skills     | {{role}} | {{e.g. quarterly}} | {{repo path}} | {{trigger e.g. unused 60 days / superseded / failed review · decider · retirement-record location}} |
-| Prompts    | ... | ... | ... | ... |
-| Rule files | {{role}} | {{monthly}} | {{repo path}} | ... |
-| Playbooks  | {{role}} | {{quarterly}} | {{repo path}} | ... |
-
-Worked deprecation example: {{a superseded prompt retired, with a pointer to its replacement and the retirement record}}.
-```
-The location must be the repo, not a shared drive — a shared drive is L2 by definition. A review cadence with no retirement trigger only lets clutter build up.
-
-**Quality & risk gates** *(K 10.D.4 · skeleton below)*
-```
-# {{TEAM}} — quality and risk gates
-| Per-phase gate | Required check | Numeric threshold | Enforcement mechanism (CI / review / signoff) | Escalation path (who decides to override or block) |
-| --- | --- | --- | --- | --- |
-| {{phase}} | {{check}} | {{e.g. eval pass-rate ≥ X% · lint = 0 errors · coverage ≥ Y%}} | {{CI / review / signoff}} | {{named decider}} |
-| ... | ... | ... | ... | ... |
-
-## IP / data-leakage rules (tool tier × data class)
-| Data class | Permitted tool tier | Source rule |
-| --- | --- | --- |
-| {{class}} | {{tier}} | EPAM GenAI policy + Data Classification Matrix |
-
-The DM/PM does not author the evals (an eval is an automated quality test for AI output) — the DM/PM gates the release on them.
-```
-No mechanism, no gate. A threshold is a number, not an adjective. Every AI gate carries a data-class-to-tool-tier rule.
-
-**Telemetry spec** *(K 10.D.5 · skeleton below)*
-```
-# {{TEAM}} — adoption and outcome telemetry
-## Adoption metrics (is the team using AI?) — each names its denominator
-| Per-phase metric | Denominator (what the % is of) | Collection method (tool telemetry / manual) | Reviewer | Cadence |
-| --- | --- | --- | --- | --- |
-| {{e.g. AI-assisted PRs}} | {{e.g. all PRs this sprint}} | {{tool telemetry / manual}} | {{role}} | {{e.g. weekly}} |
-| ... | ... | ... | ... | ... |
-
-## Outcome metrics (is it paying off?) — each names a baseline
-| Per-phase metric | Baseline (the before-number) | Collection method | Reviewer | Cadence |
-| --- | --- | --- | --- | --- |
-| {{e.g. cycle time}} | {{baseline value}} | {{...}} | {{role}} | {{...}} |
-| ... | ... | ... | ... | ... |
-
-AI cost per feature: {{value}} — sourced from the Module 800 gateway logs at team / feature / model granularity (not a finance estimate).
-```
-Build it as two tabs in `04-telemetry.xlsx` — **Adoption** and **Outcome**. An adoption % with no denominator can be faked; an outcome metric with no baseline can't show movement; an unread metric is a number nobody acts on.
-
-**Champion network** *(K 10.D.6 · skeleton below)*
-```
-# {{TEAM}} — champion network
-## Identification criteria (not "volunteers")
-High DAU + builds reusable assets + teaches. {{any team-specific addition}}.
-## Enablement plan
-{{how champions are equipped — training, access, the asset repo, time}}.
-## Network (one champion per core role)
-| Champion (role) | Budgeted protected time (%) | What they own |
-| --- | --- | --- |
-| {{role}} | {{%}} | {{...}} |
-| ... | ... | ... |
-## Demo-and-collect cadence
-Champions demo and surface reusable assets {{cadence}}; the programme harvests them into the shared repo per the asset-governance policy.
-## Recognition
-{{how champions are recognised — the mechanism, not a thank-you}}.
-```
-A champion with no budgeted time dies on the first busy sprint — fund a percentage, or the network is a decorative list of names.
-
-**90-day adoption plan** *(K 10.D.7 · skeleton below)*
-```
-# {{TEAM}} — 90-day AI-native adoption plan
-## Target maturity per phase by day-90
-A falsifiable evidence statement is one a reviewer could check and prove wrong.
-
-| SDLC phase | Current (from baseline) | Target by day-90 | Falsifiable evidence statement (what would prove the target) | Owner | Gate (from D.4) + telemetry (from D.5) that prove it |
+# {{PROJECT}} — command center
+## Source map
+| Source | Location | Owner | Freshness rule | Privacy / Safe Harbor boundary | Used in status? |
 | --- | --- | --- | --- | --- | --- |
-| Build (example) | L2 | L3 | the build phase reaches L3 when ≥X% of PRs carry an AI-assisted review and the rule file is version-controlled and reviewed in the last 30 days | tech lead | rule-file lint (CI) · AI-assisted-PR rate |
-| Intake   | L{{n}} | L{{n}} | {{the artefact + the telemetry threshold + the gate that, together, prove the target}} | {{role}} | {{gate · metric}} |
-| Plan     | ... | ... | ... | ... | ... |
-| Build    | ... | ... | ... | ... | ... |
-| Validate | ... | ... | ... | ... | ... |
-| Handoff  | ... | ... | ... | ... | ... |
-| Learn    | ... | ... | ... | ... | ... |
+| {{source}} | {{path/tool}} | {{role}} | {{cadence}} | {{boundary}} | yes/no |
 
-## Review cadence
-Biweekly working reviews · milestone checkpoints at day 30 / 60 / 90.
+## MCP / Radar / knowledge-search notes
+| Query | Source path | Result | Validation status | Follow-up |
+| --- | --- | --- | --- | --- |
+| {{query}} | {{tool/source}} | {{result}} | candidate / validated / rejected | {{next step}} |
 
-## New-joiner onboarding artefact + durability target
-Name the maintained, version-controlled onboarding artefact (operating model + asset library + gate set) and the day-90 durability target: a new joiner reaches the team's DAU floor and clears a first gated artefact within {{N}} working days.
+## Weekly status-report skeleton
+Delivery health · milestone movement · risk/issue movement · decisions needed · staffing/capability notes · AI-adoption signal · customer-benefit evidence · next action.
 
-## Exec readout (one page, for the Executive Sponsor)
-Targets · owners · the one biggest risk · the ask of the sponsor.
+## Approved-source prompt
+Draft the weekly status report using only these approved sources: {{sources}}. Flag missing or stale evidence instead of inventing it.
 ```
-Every target carries a falsifiable evidence statement, or it's a slogan. Stretch within real capacity — a fantasy target fails the programme. The exec readout is one page, not the full plan.
+
+**Outcome-tied maturity baseline** *(K 10.D.5 · skeleton below)*
+```
+# {{TEAM / PROJECT}} — AI-SDLC maturity baseline tied to outcomes
+Levels: L0 = no AI in the phase · L1 (At Risk) · L2 (Baseline) · L3 (Frontier).
+
+| SDLC phase | Score | Evidence statement | Weak/strong signal | Project outcome affected | First adoption hypothesis |
+| --- | --- | --- | --- | --- | --- |
+| Intake | L{{n}} | {{artefact / repo path / telemetry line}} | {{signal}} | {{outcome}} | {{hypothesis}} |
+| Plan | ... | ... | ... | ... | ... |
+| Build | ... | ... | ... | ... | ... |
+| Validate | ... | ... | ... | ... | ... |
+| Handoff | ... | ... | ... | ... | ... |
+| Learn | ... | ... | ... | ... | ... |
+
+Two weakest phases: {{phase}} and {{phase}}.
+At least one L0/L1 unless evidence proves otherwise: {{phase}} — {{evidence}}.
+```
+
+**Outcome-tied operating model** *(K 10.D.6 · skeleton below)*
+```
+# {{TEAM}} — per-phase AI operating model
+| SDLC phase | Ritual | Cadence | AI checkpoint (+ gate) | Inputs | Outputs | Owner | Rollout stage | Exit gate | Project outcome improved |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Intake | {{ritual}} | {{cadence}} | {{checkpoint}} | {{input}} | {{output}} | {{one role}} | pilot / expand / standardize | {{evidence}} | {{outcome}} |
+```
+One accountable role per checkpoint. A checkpoint with no project outcome is adoption theatre.
+
+**Quality, risk, and Safe Harbor gates** *(K 10.D.7 · skeleton below)*
+```
+# {{TEAM}} — quality, risk, and Safe Harbor gates
+| Phase gate | Required check | Numeric threshold | Enforcement mechanism | Escalation path | AI-use authorization row | Customer risk prevented |
+| --- | --- | --- | --- | --- | --- | --- |
+| {{phase}} | {{check}} | {{threshold}} | CI / review / signoff | {{decider}} | {{approved tool · data class · client authorization source · Legal trigger}} | {{risk}} |
+
+## Safe Harbor rules
+Public/Internal · Confidential · Strictly Confidential · PII · credentials/secrets · source code — permitted handling, authorization required, Legal trigger.
+```
+
+**Telemetry and status report** *(K 10.D.8 · skeleton below)*
+```
+# {{PROJECT}} — telemetry and weekly status
+## Adoption metrics
+| Metric | Denominator | Source | Reviewer | Cadence | Stakeholder |
+| --- | --- | --- | --- | --- | --- |
+| {{metric}} | {{denominator}} | {{source}} | {{role}} | {{cadence}} | {{stakeholder}} |
+
+## Outcome metrics
+| Metric | Baseline | Target / movement | Source | Reviewer | Cadence | Customer benefit |
+| --- | --- | --- | --- | --- | --- | --- |
+| {{metric}} | {{baseline}} | {{target}} | {{source}} | {{role}} | {{cadence}} | {{benefit}} |
+
+## Weekly status report
+Health · movement since last report · risks/issues · decisions needed · AI-adoption signal · customer-benefit evidence · next action.
+```
+
+**90-day customer-benefit adoption plan** *(K 10.D.9 · skeleton below)*
+```
+# {{PROJECT}} — 90-day customer-benefit AI adoption plan
+| SDLC phase | Current maturity | Day-90 target | Customer benefit | Falsifiable evidence | Owner | Gate / telemetry proof | Champion or enablement support | Status audience |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| {{phase}} | L{{n}} | L{{n}} | {{benefit}} | {{artefact + metric + threshold}} | {{role}} | {{gate + metric}} | {{support}} | {{stakeholder}} |
+
+## 30/60/90 review cadence
+Day 30: {{evidence}}.
+Day 60: {{evidence}}.
+Day 90: {{evidence}}.
+
+## Bootcamp win evidence
+{{artefact / metric / demo that proves the learning outcome}}
+
+## Sponsor ask
+{{funding, policy, staffing, decision, or escalation needed}}
+```
+Every target needs customer benefit and falsifiable evidence. A maturity target with no benefit is internal theatre.

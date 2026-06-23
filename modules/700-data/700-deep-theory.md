@@ -36,7 +36,7 @@ Data specialists: data engineers, analytics engineers, data analysts, ML enginee
 
 #### Prerequisites
 
-Working access to an AI tool (EPAM DIAL, or Claude / ChatGPT free tier) and a local data environment (DuckDB or equivalent — no cloud account required). SQL fluency and familiarity with at least one analytical workload. The katas teach these patterns on a small synthetic dataset, so no Databricks or cloud platform is needed to start. The agentic data terminology shared across the SDLC roles (covered in this module's Wide Theory and the [Fundamentals module](../020-fundamentals/020-index.md)) is helpful but not required — every concept used here is defined when first introduced.
+Working access to an AI tool (EPAM DIAL, or Claude / ChatGPT free tier) and a local data environment (DuckDB or equivalent — no cloud account required). SQL fluency and familiarity with at least one analytical workload. The katas teach these patterns on a small synthetic dataset, so no Databricks or cloud platform is needed to start. The agentic data terminology shared across the SDLC roles (covered in this module's Wide Theory and the **Fundamentals module**, curriculum repo: `./modules/020-fundamentals/020-index.md`) is helpful but not required — every concept used here is defined when first introduced.
 
 ---
 
@@ -133,6 +133,8 @@ The value of the table is the **Business rule** column: it is where "net of retu
 **Validation at ingress.** Every ingestion job must validate before persisting: schema check (expected columns present, types match), volume check (row count within expected range — a zero-row load is usually a broken source, not valid data), and freshness check (max timestamp in the payload is within expected range). Failures go to a dead-letter location, not silently discarded.
 
 **Error handling: retry, dead-letter, checkpoint/replay.** Transient errors (network timeout, rate limit) warrant retry with exponential backoff: wait 2^n seconds between attempts, cap at 3 retries. Permanent errors (schema mismatch, malformed record) warrant dead-letter: route the bad record to a quarantine location with the error reason attached. Checkpoint/replay means recording the last successfully processed offset so a restarted job resumes from that point rather than reprocessing from the beginning.
+
+![Ingestion error handling: ingress validation gates the load; valid rows persist to bronze and write a checkpoint, permanent errors route to a dead-letter queue, transient errors retry with capped backoff](diagrams/ingestion-error-handling.svg)
 
 **Data connector development patterns.** When building a custom connector: authenticate with service accounts, not personal credentials; parameterize source URL and credentials; implement pagination for large result sets; log byte counts and row counts for every extraction run.
 
@@ -333,6 +335,8 @@ What is new at this level: the product is live, business users act on it, and th
 
 **E2E DQ implementation: rule → check → monitor → alert.** Write the DQ rule as a business statement ("every completed order must have a non-null, positive amount"). Translate to a SQL or Python assertion. Run the assertion on every pipeline run. Route failures to a monitoring dashboard and create an auto-ticket with: the rule that fired, the expected value, the actual value, the affected row count, and the blast radius (which downstream consumers are affected). Auto-ticketing closes the loop between detection and remediation.
 
+![End-to-end data-quality loop: a business rule becomes a check that runs every load, routes failures to a monitor, and auto-files a ticket carrying the rule, expected vs actual, row count, and blast radius](diagrams/dq-e2e-flow.svg)
+
 **RCA for DQ failures.** The three most common root causes, in frequency order: (1) source system changed without notifying the data team (schema drift), (2) business rule changed but the pipeline was not updated, (3) volume spike or drop at source (a batch job ran twice, or not at all). Build a DQ investigation runbook that checks these three causes in order before escalating.
 
 > **L2 method of work:** The team maintains a DQ rule library organized by dimension (accuracy, completeness, consistency, uniqueness, timeliness, validity) for each platform. When a new data product ships, engineers use AI with the DQ prompt template to generate checks for all six dimensions from the column profile. All projects use the same monitoring dashboard template and the same auto-ticketing format, so any engineer can read any project's DQ alerts.
@@ -347,7 +351,7 @@ What is new at this level: the product is live, business users act on it, and th
 
 **Upstream/downstream impact analysis.** Before changing any dataset, map: which upstream sources feed it, and which downstream consumers read it. A column rename in silver can break a gold aggregation and a dashboard that reads gold. Full impact analysis takes 10 minutes with a lineage tool; it takes days of production incidents without one.
 
-**Schema evolution and change management.** Changes arrive from two directions: upstream source-system changes you detect, and incoming change requests from consumers (a DDO change raised in the requirements process — see the [Product Management & BA module](../200-pm-ba/200-index.md)) that obligate a schema or logic update. Either way, run the same workflow: (1) identify all consumers from lineage, (2) classify the change as additive or breaking, (3) for breaking changes, create a deprecation branch, notify all consumers with a migration guide and a deadline, (4) deploy the new version alongside the old, (5) retire the old version after the deadline.
+**Schema evolution and change management.** Changes arrive from two directions: upstream source-system changes you detect, and incoming change requests from consumers (a DDO change raised in the requirements process — see the **Product Management & BA module**, curriculum repo: `./modules/200-pm-ba/200-index.md`) that obligate a schema or logic update. Either way, run the same workflow: (1) identify all consumers from lineage, (2) classify the change as additive or breaking, (3) for breaking changes, create a deprecation branch, notify all consumers with a migration guide and a deadline, (4) deploy the new version alongside the old, (5) retire the old version after the deadline.
 
 **Metadata publishing: data catalog and end-user documentation.** Every gold table must have catalog metadata: owner, description, column definitions, data classification, refresh cadence, and SLA. Every gold table accessible to business users must have a 1-page end-user document in plain language. AI drafts both from code comments and STTM; the data product owner reviews for accuracy before publishing.
 

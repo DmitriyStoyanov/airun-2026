@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="300" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="360" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Ten data-delivery disciplines on the ADLC depth ladder</text>
+  <text x="360" y="40" text-anchor="middle" font-size="10" fill="#888">Each layer adds what is new; each discipline produces a named artefact the next consumes.</text>
+
+  <!-- ===== Intermediate ===== -->
+  <rect x="16" y="56" width="224" height="40" rx="4" fill="#7b9ec4"/>
+  <text x="128" y="74" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">Intermediate</text>
+  <text x="128" y="89" text-anchor="middle" font-size="9" fill="#eaf1f8">ADLC: Learn · Plan</text>
+  <rect x="16" y="96" width="224" height="152" rx="4" fill="#eef2f7" stroke="#ccd6e0"/>
+  <text x="26" y="115" font-size="9" font-style="italic" fill="#666">New: stop taking the dataset as given.</text>
+  <text x="26" y="140" font-size="10" fill="#333"><tspan font-weight="600">7.1</tspan> Analysis &amp; modeling</text>
+  <text x="26" y="166" font-size="10" fill="#333"><tspan font-weight="600">7.2</tspan> Product &amp; report spec (STTM)</text>
+  <text x="26" y="192" font-size="10" fill="#333"><tspan font-weight="600">7.5</tspan> Ingestion &amp; acquisition</text>
+  <line x1="26" y1="210" x2="230" y2="210" stroke="#dde3ea" stroke-width="1"/>
+  <text x="26" y="232" font-size="9" fill="#5a7494">&#8594; EDA report · STTM · validating job</text>
+
+  <!-- ===== Advanced ===== -->
+  <rect x="248" y="56" width="224" height="40" rx="4" fill="#6aa57a"/>
+  <text x="360" y="74" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">Advanced</text>
+  <text x="360" y="89" text-anchor="middle" font-size="9" fill="#e7f3eb">ADLC: Plan · Validate · Build · Operate</text>
+  <rect x="248" y="96" width="224" height="152" rx="4" fill="#eaf4ee" stroke="#c2ddc9"/>
+  <text x="258" y="115" font-size="9" font-style="italic" fill="#666">New: one dataset &#8594; a contract-bound chain.</text>
+  <text x="258" y="137" font-size="10" fill="#333"><tspan font-weight="600">7.4</tspan> Schema, naming &amp; contracts</text>
+  <text x="258" y="159" font-size="10" fill="#333"><tspan font-weight="600">7.6</tspan> Transformation (SCD2)</text>
+  <text x="258" y="181" font-size="10" fill="#333"><tspan font-weight="600">7.7</tspan> Scheduling &amp; orchestration</text>
+  <text x="258" y="203" font-size="10" fill="#333"><tspan font-weight="600">7.3</tspan> Adoption &amp; exploration</text>
+  <line x1="258" y1="216" x2="462" y2="216" stroke="#d3e5d8" stroke-width="1"/>
+  <text x="258" y="236" font-size="9" fill="#4f7e60">&#8594; ODCS contract · SCD2 dim · DAG</text>
+
+  <!-- ===== Expert ===== -->
+  <rect x="480" y="56" width="224" height="40" rx="4" fill="#a87fb5"/>
+  <text x="592" y="74" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">Expert</text>
+  <text x="592" y="89" text-anchor="middle" font-size="9" fill="#f1e9f4">ADLC: Verify · Deploy · Operate</text>
+  <rect x="480" y="96" width="224" height="152" rx="4" fill="#f2ecf5" stroke="#d9c6e0"/>
+  <text x="490" y="115" font-size="9" font-style="italic" fill="#666">New: the product is live; errors compound.</text>
+  <text x="490" y="140" font-size="10" fill="#333"><tspan font-weight="600">7.8</tspan> Report &amp; conversational BI</text>
+  <text x="490" y="166" font-size="10" fill="#333"><tspan font-weight="600">7.9</tspan> Data quality &amp; validation</text>
+  <text x="490" y="192" font-size="10" fill="#333"><tspan font-weight="600">7.10</tspan> Lineage &amp; governance</text>
+  <line x1="490" y1="210" x2="694" y2="210" stroke="#e3d6e9" stroke-width="1"/>
+  <text x="490" y="232" font-size="9" fill="#7c5a89">&#8594; DQ suite · lineage · change runbook</text>
+
+  <!-- Footer -->
+  <text x="360" y="282" text-anchor="middle" font-size="11" fill="#888">EPAM ADLC phase order — establish ground truth, bind the chain to a contract, then govern the live product.</text>
+</svg>

@@ -1,0 +1,47 @@
+<svg viewBox="0 0 760 460" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="760" height="460" fill="#f8f9fa" rx="10"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="760" height="44" rx="10" fill="#1a1a2e"/>
+  <rect x="0" y="34" width="760" height="10" fill="#1a1a2e"/>
+  <text x="380" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Diátaxis — one documentation mode per article</text>
+
+  <!-- Column headers -->
+  <text x="278" y="80" text-anchor="middle" font-size="11" font-weight="700" fill="#444">When you are STUDYING</text>
+  <text x="278" y="94" text-anchor="middle" font-size="9" fill="#888">acquisition</text>
+  <text x="593" y="80" text-anchor="middle" font-size="11" font-weight="700" fill="#444">When you are WORKING</text>
+  <text x="593" y="94" text-anchor="middle" font-size="9" fill="#888">application</text>
+
+  <!-- Row labels -->
+  <text x="14" y="178" font-size="11" font-weight="700" fill="#444">PRACTICAL</text>
+  <text x="14" y="192" font-size="9" fill="#888">action · steps</text>
+  <text x="14" y="338" font-size="11" font-weight="700" fill="#444">THEORETICAL</text>
+  <text x="14" y="352" font-size="9" fill="#888">cognition · knowledge</text>
+
+  <!-- TL — Tutorial (study + practical) -->
+  <rect x="130" y="104" width="295" height="148" rx="6" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="277" y="150" text-anchor="middle" font-size="15" font-weight="700" fill="#1d5f8a">TUTORIAL</text>
+  <text x="277" y="174" text-anchor="middle" font-size="11" fill="#1d5f8a">learning-oriented</text>
+  <text x="277" y="200" text-anchor="middle" font-size="10" fill="#555">a guided first run</text>
+
+  <!-- TR — How-to guide (work + practical) -->
+  <rect x="445" y="104" width="295" height="148" rx="6" fill="#d4edd8" stroke="#4a9e58"/>
+  <text x="592" y="150" text-anchor="middle" font-size="15" font-weight="700" fill="#1e6b2a">HOW-TO GUIDE</text>
+  <text x="592" y="174" text-anchor="middle" font-size="11" fill="#1e6b2a">task-oriented</text>
+  <text x="592" y="200" text-anchor="middle" font-size="10" fill="#555">the recipe for one job</text>
+
+  <!-- BL — Explanation (study + theoretical) -->
+  <rect x="130" y="264" width="295" height="148" rx="6" fill="#ede0f5" stroke="#8b5db8"/>
+  <text x="277" y="310" text-anchor="middle" font-size="15" font-weight="700" fill="#55237d">EXPLANATION</text>
+  <text x="277" y="334" text-anchor="middle" font-size="11" fill="#55237d">understanding-oriented</text>
+  <text x="277" y="360" text-anchor="middle" font-size="10" fill="#555">the why</text>
+
+  <!-- BR — Reference (work + theoretical) -->
+  <rect x="445" y="264" width="295" height="148" rx="6" fill="#f5e6d3" stroke="#c9956a"/>
+  <text x="592" y="310" text-anchor="middle" font-size="15" font-weight="700" fill="#7a4a1e">REFERENCE</text>
+  <text x="592" y="334" text-anchor="middle" font-size="11" fill="#7a4a1e">information-oriented</text>
+  <text x="592" y="360" text-anchor="middle" font-size="10" fill="#555">the lookup</text>
+
+  <!-- Footer -->
+  <text x="380" y="440" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a2e">The value isn’t the labels — it forces the AI drafter to commit to one mode per article.</text>
+</svg>
