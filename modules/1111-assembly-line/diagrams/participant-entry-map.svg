@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 444" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="444" rx="8" fill="#fafafa"/>
+
+  <text x="360" y="26" font-size="14" font-weight="700" fill="#333" text-anchor="middle">Your path through Module 1111</text>
+  <text x="360" y="46" font-size="11" fill="#666" text-anchor="middle">Seven stops from Start Here to the marketplace comparison — one honest pass.</text>
+
+  <!-- spine -->
+  <line x1="96" y1="86" x2="96" y2="386" stroke="#ccc" stroke-width="2"/>
+
+  <!-- 1 · Start Here -->
+  <circle cx="96" cy="86" r="8" fill="#999"/>
+  <text x="124" y="83" font-size="12.5" font-weight="700" fill="#333">Start Here</text>
+  <text x="124" y="100" font-size="10.5" fill="#444">The index — pick guided or engineering, then begin.</text>
+  <rect x="648" y="75" width="46" height="18" rx="9" fill="#ffffff" stroke="#bbb"/>
+  <text x="671" y="87" font-size="9.5" font-weight="600" fill="#777" text-anchor="middle">start</text>
+
+  <!-- 2 · Reference run -->
+  <circle cx="96" cy="136" r="8" fill="#5b9ec9"/>
+  <text x="124" y="133" font-size="12.5" font-weight="700" fill="#1d5f8a">Reference run</text>
+  <text x="124" y="150" font-size="10.5" fill="#444">Read a finished run to learn the evidence shape.</text>
+  <rect x="604" y="125" width="90" height="18" rx="9" fill="#5b9ec9"/>
+  <text x="649" y="137" font-size="9.5" font-weight="600" fill="#ffffff" text-anchor="middle">Destination 0</text>
+
+  <!-- 3 · Route choice -->
+  <circle cx="96" cy="186" r="8" fill="#5b9ec9"/>
+  <text x="124" y="183" font-size="12.5" font-weight="700" fill="#1d5f8a">Route choice</text>
+  <text x="124" y="200" font-size="10.5" fill="#444">Guided (Non-Engineering) or Engineering — same Run Pack.</text>
+  <rect x="634" y="175" width="60" height="18" rx="9" fill="#ffffff" stroke="#5b9ec9"/>
+  <text x="664" y="187" font-size="9.5" font-weight="600" fill="#1d5f8a" text-anchor="middle">decision</text>
+
+  <!-- 4 · Spec check -->
+  <circle cx="96" cy="236" r="8" fill="#5b9ec9"/>
+  <text x="124" y="233" font-size="12.5" font-weight="700" fill="#1d5f8a">Spec check</text>
+  <text x="124" y="250" font-size="10.5" fill="#444">All specs, some, or none — /setup fills safe fallbacks.</text>
+  <rect x="602" y="225" width="92" height="18" rx="9" fill="#ffffff" stroke="#bbb"/>
+  <text x="648" y="237" font-size="9.5" font-weight="600" fill="#666" text-anchor="middle">fallbacks ready</text>
+
+  <!-- 5 · Factory run -->
+  <circle cx="96" cy="286" r="8" fill="#4a9e58"/>
+  <text x="124" y="283" font-size="12.5" font-weight="700" fill="#1e6b2a">Factory run</text>
+  <text x="124" y="300" font-size="10.5" fill="#444">Fill feature.md, run /setup, then /run-factory.</text>
+  <rect x="550" y="275" width="144" height="18" rx="9" fill="#4a9e58"/>
+  <text x="622" y="287" font-size="9.5" font-weight="600" fill="#ffffff" text-anchor="middle">Destination 1 · required</text>
+
+  <!-- 6 · Factory Run Pack -->
+  <circle cx="96" cy="336" r="8" fill="#4a9e58"/>
+  <text x="124" y="333" font-size="12.5" font-weight="700" fill="#1e6b2a">Factory Run Pack</text>
+  <text x="124" y="350" font-size="10.5" fill="#444">Ten outputs + seams + human gates + recommendation.</text>
+  <rect x="620" y="325" width="74" height="18" rx="9" fill="#ffffff" stroke="#4a9e58"/>
+  <text x="657" y="337" font-size="9.5" font-weight="600" fill="#1e6b2a" text-anchor="middle">you produce</text>
+
+  <!-- 7 · Destination 2 comparison -->
+  <circle cx="96" cy="386" r="8" fill="#c9956a"/>
+  <text x="124" y="383" font-size="12.5" font-weight="700" fill="#7a4a1e">Destination 2 comparison</text>
+  <text x="124" y="400" font-size="10.5" fill="#444">Run the same feature on a marketplace factory; compare.</text>
+  <rect x="550" y="375" width="144" height="18" rx="9" fill="#c9956a"/>
+  <text x="622" y="387" font-size="9.5" font-weight="600" fill="#ffffff" text-anchor="middle">Destination 2 · required</text>
+
+  <text x="360" y="428" font-size="10" fill="#777" text-anchor="middle">Destinations 1 and 2 are required; the other stops prepare the run and record what it exposes.</text>
+</svg>

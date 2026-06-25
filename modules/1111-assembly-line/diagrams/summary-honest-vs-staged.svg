@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="250" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="360" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Why the run that stalls beats the clean demo</text>
+
+  <!-- Column headers -->
+  <rect x="16" y="42" width="180" height="28" rx="4" fill="#f0f0f0" stroke="#ccc"/>
+  <text x="106" y="61" text-anchor="middle" font-size="12" font-weight="600" fill="#555">What you compare</text>
+  <rect x="202" y="42" width="250" height="28" rx="4" fill="#f5e6d3" stroke="#c9956a"/>
+  <text x="327" y="61" text-anchor="middle" font-size="13" font-weight="600" fill="#7a4a1e">Staged demo</text>
+  <rect x="458" y="42" width="246" height="28" rx="4" fill="#d4edd8" stroke="#4a9e58"/>
+  <text x="581" y="61" text-anchor="middle" font-size="13" font-weight="600" fill="#1e6b2a">Honest run</text>
+
+  <!-- Row 1 -->
+  <text x="24" y="94" font-size="10" font-weight="600" fill="#555">How context moves</text>
+  <text x="210" y="94" font-size="10" fill="#333">You hand-feed each subagent</text>
+  <text x="466" y="94" font-size="10" fill="#333">Saved upstream files only</text>
+  <line x1="16" y1="110" x2="704" y2="110" stroke="#eee" stroke-width="1"/>
+
+  <!-- Row 2 -->
+  <text x="24" y="134" font-size="10" font-weight="600" fill="#555">When a seam breaks</text>
+  <text x="210" y="134" font-size="10" fill="#333">Hidden — every handoff "clean"</text>
+  <text x="466" y="134" font-size="10" fill="#333">The line stalls and shows it</text>
+  <line x1="16" y1="150" x2="704" y2="150" stroke="#eee" stroke-width="1"/>
+
+  <!-- Row 3 -->
+  <text x="24" y="174" font-size="10" font-weight="600" fill="#555">What you learn</text>
+  <text x="210" y="174" font-size="10" fill="#333">Nothing — seams stay hidden</text>
+  <text x="466" y="174" font-size="10" fill="#333">Which handoff to harden first</text>
+  <line x1="16" y1="190" x2="704" y2="190" stroke="#eee" stroke-width="1"/>
+
+  <!-- Row 4 -->
+  <text x="24" y="214" font-size="10" font-weight="600" fill="#555">The deliverable</text>
+  <text x="210" y="214" font-size="10" fill="#333">A marketing document</text>
+  <text x="466" y="214" font-size="10" fill="#333">A stall is a finding, not a failure</text>
+</svg>

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 350" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="960" height="350" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="pipeline-subagent-map--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+  <text x="480" y="24" font-size="14" font-weight="600" fill="#333" text-anchor="middle">Pipeline Subagent Map — what each subagent does and what to watch</text>
+
+  <!-- Row 1: subagents 1-5 -->
+  <rect x="16" y="50" width="170" height="80" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="101" y="72" font-size="11" font-weight="600" fill="#55237d" text-anchor="middle">1. Consulting / SME</text>
+  <text x="101" y="88" font-size="9" fill="#333" text-anchor="middle">Frames the opportunity —</text>
+  <text x="101" y="100" font-size="9" fill="#333" text-anchor="middle">is this worth building?</text>
+  <text x="101" y="118" font-size="8" fill="#888" text-anchor="middle" font-style="italic">Watch: vague value prop</text>
+
+  <rect x="210" y="50" width="170" height="80" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="295" y="72" font-size="11" font-weight="600" fill="#1d5f8a" text-anchor="middle">2. Product / BA</text>
+  <text x="295" y="88" font-size="9" fill="#333" text-anchor="middle">Turns the brief into</text>
+  <text x="295" y="100" font-size="9" fill="#333" text-anchor="middle">behaviour and criteria</text>
+  <text x="295" y="118" font-size="8" fill="#888" text-anchor="middle" font-style="italic">Watch: missing AC</text>
+
+  <rect x="404" y="50" width="170" height="80" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="489" y="72" font-size="11" font-weight="600" fill="#1d5f8a" text-anchor="middle">3. Design</text>
+  <text x="489" y="88" font-size="9" fill="#333" text-anchor="middle">Shapes the experience —</text>
+  <text x="489" y="100" font-size="9" fill="#333" text-anchor="middle">states, flows, user risks</text>
+  <text x="489" y="118" font-size="8" fill="#888" text-anchor="middle" font-style="italic">Watch: unstated error states</text>
+
+  <rect x="598" y="50" width="170" height="80" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="683" y="72" font-size="11" font-weight="600" fill="#1e6b2a" text-anchor="middle">4. Architecture</text>
+  <text x="683" y="88" font-size="9" fill="#333" text-anchor="middle">Sets system boundaries,</text>
+  <text x="683" y="100" font-size="9" fill="#333" text-anchor="middle">constraints, and SoT calls</text>
+  <text x="683" y="118" font-size="8" fill="#888" text-anchor="middle" font-style="italic">Watch: unset NFR budget</text>
+
+  <rect x="792" y="50" width="150" height="80" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="867" y="72" font-size="11" font-weight="600" fill="#1e6b2a" text-anchor="middle">5. Engineering</text>
+  <text x="867" y="88" font-size="9" fill="#333" text-anchor="middle">Picks the build slice,</text>
+  <text x="867" y="100" font-size="9" fill="#333" text-anchor="middle">deps, and impl risks</text>
+  <text x="867" y="118" font-size="8" fill="#888" text-anchor="middle" font-style="italic">Watch: ignores arch constraints</text>
+
+  <!-- Row 1 arrows -->
+  <line x1="186" y1="90" x2="210" y2="90" stroke="#999" stroke-width="1.5" marker-end="url(#pipeline-subagent-map--arrow)"/>
+  <line x1="380" y1="90" x2="404" y2="90" stroke="#999" stroke-width="1.5" marker-end="url(#pipeline-subagent-map--arrow)"/>
+  <line x1="574" y1="90" x2="598" y2="90" stroke="#999" stroke-width="1.5" marker-end="url(#pipeline-subagent-map--arrow)"/>
+  <line x1="768" y1="90" x2="792" y2="90" stroke="#999" stroke-width="1.5" marker-end="url(#pipeline-subagent-map--arrow)"/>
+
+  <!-- Row wrap arrow: Engineering → Data -->
+  <polyline points="867,130 867,160 101,160 101,185" fill="none" stroke="#999" stroke-width="1.5" marker-end="url(#pipeline-subagent-map--arrow)"/>
+
+  <!-- Row 2: subagents 6-10 -->
+  <rect x="16" y="185" width="170" height="80" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="101" y="207" font-size="11" font-weight="600" fill="#1e6b2a" text-anchor="middle">6. Data</text>
+  <text x="101" y="223" font-size="9" fill="#333" text-anchor="middle">Names the metrics, events,</text>
+  <text x="101" y="235" font-size="9" fill="#333" text-anchor="middle">and data quality concerns</text>
+  <text x="101" y="253" font-size="8" fill="#888" text-anchor="middle" font-style="italic">Watch: undefined metric denominator</text>
+
+  <rect x="210" y="185" width="170" height="80" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="295" y="207" font-size="11" font-weight="600" fill="#7a4a1e" text-anchor="middle">7. Infra/Ops</text>
+  <text x="295" y="223" font-size="9" fill="#333" text-anchor="middle">Flags release, environment,</text>
+  <text x="295" y="235" font-size="9" fill="#333" text-anchor="middle">and operational risks</text>
+  <text x="295" y="253" font-size="8" fill="#888" text-anchor="middle" font-style="italic">Watch: rollback mismatch</text>
+
+  <rect x="404" y="185" width="170" height="80" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="489" y="207" font-size="11" font-weight="600" fill="#7a4a1e" text-anchor="middle">8. Security</text>
+  <text x="489" y="223" font-size="9" fill="#333" text-anchor="middle">Checks access, data handling,</text>
+  <text x="489" y="235" font-size="9" fill="#333" text-anchor="middle">and abuse scenarios</text>
+  <text x="489" y="253" font-size="8" fill="#888" text-anchor="middle" font-style="italic">Watch: contradicts design flow</text>
+
+  <rect x="598" y="185" width="170" height="80" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="683" y="207" font-size="11" font-weight="600" fill="#7a4a1e" text-anchor="middle">9. QA</text>
+  <text x="683" y="223" font-size="9" fill="#333" text-anchor="middle">Designs the test focus</text>
+  <text x="683" y="235" font-size="9" fill="#333" text-anchor="middle">and names failure modes</text>
+  <text x="683" y="253" font-size="8" fill="#888" text-anchor="middle" font-style="italic">Watch: happy path only</text>
+
+  <rect x="792" y="185" width="150" height="80" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="867" y="207" font-size="11" font-weight="600" fill="#55237d" text-anchor="middle">10. Management / Delivery</text>
+  <text x="867" y="223" font-size="9" fill="#333" text-anchor="middle">Summarises plan, deps,</text>
+  <text x="867" y="235" font-size="9" fill="#333" text-anchor="middle">and decision readiness</text>
+  <text x="867" y="253" font-size="8" fill="#888" text-anchor="middle" font-style="italic">Watch: ignores open gates</text>
+
+  <!-- Row 2 arrows -->
+  <line x1="186" y1="225" x2="210" y2="225" stroke="#999" stroke-width="1.5" marker-end="url(#pipeline-subagent-map--arrow)"/>
+  <line x1="380" y1="225" x2="404" y2="225" stroke="#999" stroke-width="1.5" marker-end="url(#pipeline-subagent-map--arrow)"/>
+  <line x1="574" y1="225" x2="598" y2="225" stroke="#999" stroke-width="1.5" marker-end="url(#pipeline-subagent-map--arrow)"/>
+  <line x1="768" y1="225" x2="792" y2="225" stroke="#999" stroke-width="1.5" marker-end="url(#pipeline-subagent-map--arrow)"/>
+
+  <!-- Footer -->
+  <text x="480" y="300" font-size="11" fill="#888" text-anchor="middle">One feature moves subagent by subagent. Each output becomes context for the next inspection.</text>
+  <text x="480" y="318" font-size="10" fill="#aaa" text-anchor="middle">Subagent colours: purple = framing, blue = specification, green = build, warm = operations, purple = wrap-up.</text>
+</svg>

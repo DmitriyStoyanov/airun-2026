@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 440" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="840" height="440" fill="#fafafa" rx="8"/>
+  <text x="420" y="22" font-size="14" font-weight="600" fill="#333" text-anchor="middle">A System of Agency — seven visible parts</text>
+
+  <!-- Connector lines (drawn first, behind boxes) -->
+  <!-- Hub edges: left x=295, right x=545, center y=225 -->
+  <!-- Left column boxes: right edge x=270, vertical centers -->
+  <line x1="295" y1="225" x2="270" y2="77"  stroke="#bbb" stroke-width="1"/>
+  <line x1="295" y1="225" x2="270" y2="161" stroke="#bbb" stroke-width="1"/>
+  <line x1="295" y1="225" x2="270" y2="245" stroke="#bbb" stroke-width="1"/>
+  <line x1="295" y1="225" x2="270" y2="329" stroke="#bbb" stroke-width="1"/>
+  <!-- Right column boxes: left edge x=570, vertical centers -->
+  <line x1="545" y1="225" x2="570" y2="119" stroke="#bbb" stroke-width="1"/>
+  <line x1="545" y1="225" x2="570" y2="203" stroke="#bbb" stroke-width="1"/>
+  <line x1="545" y1="225" x2="570" y2="287" stroke="#bbb" stroke-width="1"/>
+
+  <!-- CENTER HUB (purple / meta) -->
+  <rect x="295" y="185" width="250" height="80" rx="4" fill="#ede0f5" stroke="#8b5db8"/>
+  <text x="420" y="216" font-size="13" font-weight="600" fill="#55237d" text-anchor="middle">System of Agency</text>
+  <text x="420" y="237" font-size="10" fill="#55237d" text-anchor="middle">turns role-agent specs into a</text>
+  <text x="420" y="251" font-size="10" fill="#55237d" text-anchor="middle">governed delivery workflow</text>
+
+  <!-- LEFT COLUMN (parts 1–4) -->
+  <!-- 1. Subagent registry -->
+  <rect x="20" y="40" width="250" height="74" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="34" y="64" font-size="12" font-weight="600" fill="#1d5f8a">1. Subagent registry</text>
+  <text x="34" y="84" font-size="9" fill="#666">subagent-registry.yaml,</text>
+  <text x="34" y="98" font-size="9" fill="#666">.claude/agents/*.md</text>
+
+  <!-- 2. Handoff graph -->
+  <rect x="20" y="124" width="250" height="74" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="34" y="148" font-size="12" font-weight="600" fill="#1d5f8a">2. Handoff graph</text>
+  <text x="34" y="168" font-size="9" fill="#666">handoff-map.yaml,</text>
+  <text x="34" y="182" font-size="9" fill="#666">CLAUDE.md</text>
+
+  <!-- 3. Context substrate -->
+  <rect x="20" y="208" width="250" height="74" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="34" y="232" font-size="12" font-weight="600" fill="#1d5f8a">3. Context substrate</text>
+  <text x="34" y="252" font-size="9" fill="#666">feature.md, subagent specs,</text>
+  <text x="34" y="266" font-size="9" fill="#666">saved artefacts</text>
+
+  <!-- 4. Run protocol -->
+  <rect x="20" y="292" width="250" height="74" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="34" y="324" font-size="12" font-weight="600" fill="#1d5f8a">4. Run protocol</text>
+  <text x="34" y="344" font-size="9" fill="#666">CLAUDE.md</text>
+
+  <!-- RIGHT COLUMN (parts 5–7) -->
+  <!-- 5. Human gates -->
+  <rect x="570" y="82" width="250" height="74" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="584" y="114" font-size="12" font-weight="600" fill="#1d5f8a">5. Human gates</text>
+  <text x="584" y="134" font-size="9" fill="#666">human-gates.md</text>
+
+  <!-- 6. Verification layer -->
+  <rect x="570" y="166" width="250" height="74" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="584" y="190" font-size="12" font-weight="600" fill="#1d5f8a">6. Verification layer</text>
+  <text x="584" y="210" font-size="9" fill="#666">eval-report.md, tests, critiques,</text>
+  <text x="584" y="224" font-size="9" fill="#666">policy checks</text>
+
+  <!-- 7. Telemetry / run record -->
+  <rect x="570" y="250" width="250" height="74" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="584" y="274" font-size="12" font-weight="600" fill="#1d5f8a">7. Telemetry / run record</text>
+  <text x="584" y="294" font-size="9" fill="#666">transcript.md, cost-log.md,</text>
+  <text x="584" y="308" font-size="9" fill="#666">run-record.md</text>
+
+  <text x="420" y="424" font-size="10" fill="#888" text-anchor="middle">Each part names files you can open and inspect — agency is visible, not implied.</text>
+</svg>

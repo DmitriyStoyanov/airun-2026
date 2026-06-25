@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 320" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="820" height="320" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="wiring-three--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+  <text x="410" y="26" font-size="14" font-weight="600" fill="#333" text-anchor="middle">One wiring — three files that must agree</text>
+
+  <!-- registry -->
+  <rect x="24" y="60" width="232" height="92" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="140" y="84" font-size="11" font-weight="600" fill="#1d5f8a" text-anchor="middle">subagent-registry.yaml</text>
+  <text x="140" y="104" font-size="9" fill="#333" text-anchor="middle">the inventory</text>
+  <text x="140" y="120" font-size="9" fill="#333" text-anchor="middle">id · name · slot · adapter</text>
+  <text x="140" y="134" font-size="9" fill="#333" text-anchor="middle">· fallback · writes</text>
+
+  <!-- handoff-map -->
+  <rect x="294" y="60" width="232" height="92" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="410" y="84" font-size="11" font-weight="600" fill="#55237d" text-anchor="middle">handoff-map.yaml</text>
+  <text x="410" y="104" font-size="9" fill="#333" text-anchor="middle">the edges</text>
+  <text x="410" y="120" font-size="9" fill="#333" text-anchor="middle">from → to → file · order</text>
+  <text x="410" y="134" font-size="9" fill="#333" text-anchor="middle">· human_gate_policy</text>
+
+  <!-- adapters -->
+  <rect x="564" y="60" width="232" height="92" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="680" y="84" font-size="11" font-weight="600" fill="#1e6b2a" text-anchor="middle">.claude/agents/*.md</text>
+  <text x="680" y="104" font-size="9" fill="#333" text-anchor="middle">the runtime copies</text>
+  <text x="680" y="120" font-size="9" fill="#333" text-anchor="middle">dispatched at run time</text>
+  <text x="680" y="134" font-size="9" fill="#333" text-anchor="middle">(derived from the slots)</text>
+
+  <!-- double-headed sync arrows -->
+  <line x1="256" y1="106" x2="294" y2="106" stroke="#999" stroke-width="1.5" marker-start="url(#wiring-three--arrow)" marker-end="url(#wiring-three--arrow)"/>
+  <line x1="526" y1="106" x2="564" y2="106" stroke="#999" stroke-width="1.5" marker-start="url(#wiring-three--arrow)" marker-end="url(#wiring-three--arrow)"/>
+
+  <text x="410" y="184" font-size="11" fill="#333" text-anchor="middle" font-weight="600">Same ten ids · same order · same output files</text>
+
+  <!-- preflight bar -->
+  <rect x="24" y="210" width="772" height="50" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="410" y="232" font-size="11" font-weight="600" fill="#7a4a1e" text-anchor="middle">PREFLIGHT.md — the consistency check</text>
+  <text x="410" y="249" font-size="9" fill="#333" text-anchor="middle">the run stops before the first model call if the three files disagree</text>
+
+  <line x1="140" y1="152" x2="140" y2="210" stroke="#999" stroke-width="1.2" marker-end="url(#wiring-three--arrow)"/>
+  <line x1="410" y1="152" x2="410" y2="210" stroke="#999" stroke-width="1.2" marker-end="url(#wiring-three--arrow)"/>
+  <line x1="680" y1="152" x2="680" y2="210" stroke="#999" stroke-width="1.2" marker-end="url(#wiring-three--arrow)"/>
+
+  <text x="410" y="296" font-size="11" fill="#888" text-anchor="middle">Change one view, re-sync the other two. Editing a slot means re-copying it to its adapter; adding a subagent means editing all three.</text>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 430" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="820" height="430" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="marketplace-comparison--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+  <text x="410" y="24" font-size="14" font-weight="600" fill="#333" text-anchor="middle">Destination 2 — reuse a marketplace factory and compare</text>
+
+  <!-- Same feature (input) -->
+  <rect x="310" y="44" width="200" height="42" fill="#f0f0f0" stroke="#ccc" rx="4"/>
+  <text x="410" y="70" font-size="12" font-weight="600" fill="#333" text-anchor="middle">Same feature</text>
+
+  <!-- Two runs of the same feature -->
+  <rect x="60" y="120" width="320" height="72" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="220" y="146" font-size="12" font-weight="600" fill="#1d5f8a" text-anchor="middle">Your hand-wired run</text>
+  <text x="220" y="166" font-size="10" fill="#333" text-anchor="middle">Destination 1 — already done</text>
+  <text x="220" y="182" font-size="9" fill="#555" text-anchor="middle">registry · handoff map · slots you wired</text>
+
+  <rect x="440" y="120" width="320" height="72" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="600" y="146" font-size="12" font-weight="600" fill="#7a4a1e" text-anchor="middle">Marketplace factory (sdlc-factory)</text>
+  <text x="600" y="166" font-size="10" fill="#333" text-anchor="middle">one bounded pass on the same feature</text>
+  <text x="600" y="182" font-size="9" fill="#555" text-anchor="middle">a packaged engine you install</text>
+
+  <!-- Same feature splits to both runs -->
+  <line x1="370" y1="86" x2="240" y2="120" stroke="#999" stroke-width="1.5" marker-end="url(#marketplace-comparison--arrow)"/>
+  <line x1="450" y1="86" x2="580" y2="120" stroke="#999" stroke-width="1.5" marker-end="url(#marketplace-comparison--arrow)"/>
+
+  <!-- Compare band -->
+  <rect x="40" y="224" width="740" height="64" fill="#f0f0f0" stroke="#999" rx="4"/>
+  <text x="410" y="248" font-size="12" font-weight="600" fill="#333" text-anchor="middle">Compare across the 7 System of Agency parts</text>
+  <text x="410" y="266" font-size="9" fill="#444" text-anchor="middle">registry · handoff graph · context substrate · run protocol · human gates · verification · telemetry</text>
+  <text x="410" y="282" font-size="10" fill="#555" text-anchor="middle">→ which parts get safer, clearer, or harder to inspect?</text>
+
+  <!-- Both runs feed the comparison -->
+  <line x1="220" y1="192" x2="220" y2="224" stroke="#999" stroke-width="1.5" marker-end="url(#marketplace-comparison--arrow)"/>
+  <line x1="600" y1="192" x2="600" y2="224" stroke="#999" stroke-width="1.5" marker-end="url(#marketplace-comparison--arrow)"/>
+
+  <!-- Adapt one subagent -->
+  <rect x="300" y="312" width="220" height="48" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="410" y="334" font-size="12" font-weight="600" fill="#1e6b2a" text-anchor="middle">Adapt one subagent</text>
+  <text x="410" y="350" font-size="9" fill="#555" text-anchor="middle">carry one role's rules into the packaged engine</text>
+
+  <!-- Recommend -->
+  <rect x="250" y="378" width="320" height="42" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="410" y="404" font-size="12" font-weight="600" fill="#1e6b2a" text-anchor="middle">Recommend: adopt · pilot with fixes · defer</text>
+
+  <!-- Spine arrows -->
+  <line x1="410" y1="288" x2="410" y2="312" stroke="#999" stroke-width="1.5" marker-end="url(#marketplace-comparison--arrow)"/>
+  <line x1="410" y1="360" x2="410" y2="378" stroke="#999" stroke-width="1.5" marker-end="url(#marketplace-comparison--arrow)"/>
+</svg>

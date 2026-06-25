@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="420" fill="#fafafa" rx="8"/>
+  <text x="360" y="24" font-size="14" font-weight="600" fill="#333" text-anchor="middle">Three scales: AI Factory, HyperFactory, Flywheel</text>
+
+  <!-- Outer: Flywheel -->
+  <rect x="40" y="44" width="640" height="340" fill="#ede0f5" stroke="#8b5db8" rx="6"/>
+  <text x="360" y="68" font-size="12" font-weight="600" fill="#55237d" text-anchor="middle">AI Factory Flywheel</text>
+  <text x="360" y="86" font-size="9" fill="#55237d" text-anchor="middle">demand · reusable assets · delivery learning · talent · commercial models compound</text>
+
+  <!-- Middle: HyperFactory -->
+  <rect x="110" y="120" width="500" height="240" fill="#d8eaf6" stroke="#5b9ec9" rx="6"/>
+  <text x="360" y="144" font-size="12" font-weight="600" fill="#1d5f8a" text-anchor="middle">HyperFactory</text>
+  <text x="360" y="162" font-size="9" fill="#1d5f8a" text-anchor="middle">EPAM's productized, installable engine — the catalogue you install a factory from</text>
+
+  <!-- Inner: AI Factory -->
+  <rect x="190" y="196" width="340" height="134" fill="#d4edd8" stroke="#4a9e58" rx="6"/>
+  <text x="360" y="238" font-size="13" font-weight="600" fill="#1e6b2a" text-anchor="middle">AI Factory</text>
+  <text x="360" y="260" font-size="10" fill="#333" text-anchor="middle">one work item flows through every role, end to end</text>
+  <text x="360" y="284" font-size="10" fill="#1e6b2a" text-anchor="middle">★ you build this one by hand in this module</text>
+
+  <!-- Footer -->
+  <text x="360" y="406" font-size="10" fill="#888" text-anchor="middle">A factory is one instance in the HyperFactory catalogue; the Flywheel is how each engagement makes the next faster.</text>
+</svg>

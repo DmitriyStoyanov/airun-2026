@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="820" height="330" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="self-improving-loop--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+  <text x="410" y="24" font-size="14" font-weight="600" fill="#333" text-anchor="middle">The self-improving loop — run evidence becomes a human-approved factory change</text>
+
+  <!-- Top row (left to right): Run, Evidence, Improvement proposal -->
+  <rect x="40" y="66" width="180" height="64" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="130" y="94" font-size="12" font-weight="600" fill="#1d5f8a" text-anchor="middle">Run</text>
+  <text x="130" y="113" font-size="9" fill="#555" text-anchor="middle">one feature, one pass</text>
+
+  <rect x="320" y="66" width="180" height="64" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="410" y="94" font-size="12" font-weight="600" fill="#1d5f8a" text-anchor="middle">Evidence</text>
+  <text x="410" y="113" font-size="9" fill="#555" text-anchor="middle">seams · gates · transcript · cost</text>
+
+  <rect x="600" y="66" width="180" height="64" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="690" y="94" font-size="12" font-weight="600" fill="#1d5f8a" text-anchor="middle">Improvement proposal</text>
+  <text x="690" y="113" font-size="9" fill="#555" text-anchor="middle">a finding → a suggested change</text>
+
+  <!-- Bottom row (right to left): Human decision, Factory patch, Next run -->
+  <rect x="600" y="210" width="180" height="64" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="690" y="238" font-size="12" font-weight="600" fill="#7a4a1e" text-anchor="middle">Human decision</text>
+  <text x="690" y="257" font-size="9" fill="#7a4a1e" text-anchor="middle">approve · edit · reject</text>
+
+  <rect x="320" y="210" width="180" height="64" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="410" y="238" font-size="12" font-weight="600" fill="#1d5f8a" text-anchor="middle">Factory patch</text>
+  <text x="410" y="257" font-size="9" fill="#555" text-anchor="middle">tighten a slot, add a gate</text>
+
+  <rect x="40" y="210" width="180" height="64" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="130" y="238" font-size="12" font-weight="600" fill="#1d5f8a" text-anchor="middle">Next run</text>
+  <text x="130" y="257" font-size="9" fill="#555" text-anchor="middle">prove the change worked</text>
+
+  <!-- Arrows: top L-R, down the right, bottom R-L, up the left (closes the loop) -->
+  <line x1="220" y1="98" x2="320" y2="98" stroke="#999" stroke-width="1.5" marker-end="url(#self-improving-loop--arrow)"/>
+  <line x1="500" y1="98" x2="600" y2="98" stroke="#999" stroke-width="1.5" marker-end="url(#self-improving-loop--arrow)"/>
+  <line x1="690" y1="130" x2="690" y2="210" stroke="#999" stroke-width="1.5" marker-end="url(#self-improving-loop--arrow)"/>
+  <line x1="600" y1="242" x2="500" y2="242" stroke="#999" stroke-width="1.5" marker-end="url(#self-improving-loop--arrow)"/>
+  <line x1="320" y1="242" x2="220" y2="242" stroke="#999" stroke-width="1.5" marker-end="url(#self-improving-loop--arrow)"/>
+  <line x1="130" y1="210" x2="130" y2="130" stroke="#999" stroke-width="1.5" marker-end="url(#self-improving-loop--arrow)"/>
+
+  <!-- Governance caption between the rows -->
+  <text x="410" y="166" font-size="11" fill="#555" text-anchor="middle">Governed, not autonomous: the line proposes the change; a human owner decides.</text>
+  <text x="410" y="184" font-size="9" fill="#888" text-anchor="middle">The loop closes — the next run validates the patch.</text>
+</svg>

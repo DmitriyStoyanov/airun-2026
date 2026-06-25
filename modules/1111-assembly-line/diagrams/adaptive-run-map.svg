@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 190" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="900" height="190" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="adaptive-run-map--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+  <text x="450" y="26" font-size="14" font-weight="600" fill="#333" text-anchor="middle">Adaptive factory run — five moves</text>
+
+  <rect x="30" y="62" width="140" height="70" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="100" y="88" font-size="13" font-weight="600" fill="#55237d" text-anchor="middle">Assess</text>
+  <text x="100" y="108" font-size="10" fill="#333" text-anchor="middle">pick scenario</text>
+
+  <rect x="205" y="62" width="140" height="70" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="275" y="88" font-size="13" font-weight="600" fill="#1d5f8a" text-anchor="middle">Prepare</text>
+  <text x="275" y="108" font-size="10" fill="#333" text-anchor="middle">feature + specs</text>
+
+  <rect x="380" y="62" width="140" height="70" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="450" y="88" font-size="13" font-weight="600" fill="#1e6b2a" text-anchor="middle">Setup</text>
+  <text x="450" y="108" font-size="10" fill="#333" text-anchor="middle">/setup</text>
+
+  <rect x="555" y="62" width="140" height="70" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="625" y="88" font-size="13" font-weight="600" fill="#1e6b2a" text-anchor="middle">Run</text>
+  <text x="625" y="108" font-size="10" fill="#333" text-anchor="middle">/run-factory</text>
+
+  <rect x="730" y="62" width="140" height="70" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="800" y="88" font-size="13" font-weight="600" fill="#7a4a1e" text-anchor="middle">Recommend</text>
+  <text x="800" y="108" font-size="10" fill="#333" text-anchor="middle">evidence pack</text>
+
+  <line x1="170" y1="97" x2="205" y2="97" stroke="#999" stroke-width="1.5" marker-end="url(#adaptive-run-map--arrow)"/>
+  <line x1="345" y1="97" x2="380" y2="97" stroke="#999" stroke-width="1.5" marker-end="url(#adaptive-run-map--arrow)"/>
+  <line x1="520" y1="97" x2="555" y2="97" stroke="#999" stroke-width="1.5" marker-end="url(#adaptive-run-map--arrow)"/>
+  <line x1="695" y1="97" x2="730" y2="97" stroke="#999" stroke-width="1.5" marker-end="url(#adaptive-run-map--arrow)"/>
+
+  <text x="450" y="164" font-size="11" fill="#888" text-anchor="middle">One honest pass: assess what you bring, prepare the factory, wire and run, then recommend with evidence.</text>
+</svg>

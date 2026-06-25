@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="960" height="410" rx="10" fill="#fafafa"/>
+  <defs>
+    <marker id="factory-run-pack--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#8a8a8a"/>
+    </marker>
+  </defs>
+
+  <text x="480" y="28" font-size="16" font-weight="700" fill="#2d2d2d" text-anchor="middle">Factory Run Pack — what a reviewer should see</text>
+  <text x="480" y="48" font-size="11" fill="#666" text-anchor="middle">A completed run is not just outputs. It is the evidence chain around those outputs.</text>
+
+  <!-- Center pack -->
+  <rect x="356" y="132" width="248" height="124" rx="10" fill="#ffffff" stroke="#4a9e58" stroke-width="1.8"/>
+  <text x="480" y="166" font-size="15" font-weight="700" fill="#1e6b2a" text-anchor="middle">Factory Run Pack</text>
+  <text x="480" y="190" font-size="11" fill="#333" text-anchor="middle">One feature through the line,</text>
+  <text x="480" y="206" font-size="11" fill="#333" text-anchor="middle">recorded well enough for a</text>
+  <text x="480" y="222" font-size="11" fill="#333" text-anchor="middle">team to inspect and harden.</text>
+
+  <!-- Input -->
+  <rect x="42" y="86" width="220" height="78" rx="8" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="62" y="112" font-size="12" font-weight="700" fill="#1d5f8a">1 · Feature input</text>
+  <text x="62" y="136" font-size="11" fill="#333">`feature.md` names one small</text>
+  <text x="62" y="152" font-size="11" fill="#333">slice and acceptance criteria.</text>
+
+  <!-- Wiring -->
+  <rect x="42" y="246" width="220" height="78" rx="8" fill="#ede0f5" stroke="#8b5db8"/>
+  <text x="62" y="272" font-size="12" font-weight="700" fill="#55237d">2 · Factory wiring</text>
+  <text x="62" y="296" font-size="11" fill="#333">Registry, handoff map, slots,</text>
+  <text x="62" y="312" font-size="11" fill="#333">and source provenance.</text>
+
+  <!-- Role outputs -->
+  <rect x="698" y="86" width="220" height="78" rx="8" fill="#d4edd8" stroke="#4a9e58"/>
+  <text x="718" y="112" font-size="12" font-weight="700" fill="#1e6b2a">3 · Ten role outputs</text>
+  <text x="718" y="136" font-size="11" fill="#333">100 through 1000, each with</text>
+  <text x="718" y="152" font-size="11" fill="#333">one writer and one file.</text>
+
+  <!-- Evidence -->
+  <rect x="698" y="246" width="220" height="78" rx="8" fill="#f5e6d3" stroke="#c9956a"/>
+  <text x="718" y="272" font-size="12" font-weight="700" fill="#7a4a1e">4 · Evidence and decision</text>
+  <text x="718" y="296" font-size="11" fill="#333">Seams, human gates, eval,</text>
+  <text x="718" y="312" font-size="11" fill="#333">risk, cost, recommendation.</text>
+
+  <!-- Arrows to center -->
+  <line x1="262" y1="125" x2="356" y2="170" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#factory-run-pack--arrow)"/>
+  <line x1="262" y1="285" x2="356" y2="218" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#factory-run-pack--arrow)"/>
+  <line x1="604" y1="170" x2="698" y2="125" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#factory-run-pack--arrow)"/>
+  <line x1="604" y1="218" x2="698" y2="285" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#factory-run-pack--arrow)"/>
+
+  <!-- Bottom reviewer questions -->
+  <rect x="94" y="356" width="772" height="34" rx="6" fill="#ffffff" stroke="#d0d0d0"/>
+  <text x="480" y="378" font-size="11" fill="#333" text-anchor="middle">Reviewer questions: What ran? What broke? What decision stayed human? What should the team harden first?</text>
+</svg>

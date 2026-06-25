@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 360" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="880" height="360" fill="#fafafa" rx="8"/>
+  <text x="440" y="26" font-size="14" font-weight="600" fill="#333" text-anchor="middle">The six factory primitives — the shared vocabulary</text>
+
+  <!-- Row 1 -->
+  <!-- Skill (neutral) -->
+  <rect x="20" y="50" width="260" height="120" fill="#f0f0f0" stroke="#cccccc" rx="4"/>
+  <text x="36" y="76" font-size="12" font-weight="600" fill="#333">Skill</text>
+  <text x="36" y="98" font-size="10" fill="#444">A reusable playbook teaching an</text>
+  <text x="36" y="113" font-size="10" fill="#444">agent one workflow, on demand.</text>
+  <text x="36" y="142" font-size="9" fill="#888">Declared in</text>
+  <text x="36" y="156" font-size="10" fill="#555">.claude/skills/</text>
+
+  <!-- Subagent (used directly) -->
+  <rect x="305" y="50" width="260" height="120" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="321" y="76" font-size="12" font-weight="600" fill="#1d5f8a">★ Subagent</text>
+  <text x="321" y="98" font-size="10" fill="#444">A focused worker dispatched to</text>
+  <text x="321" y="113" font-size="10" fill="#444">finish one task on its own.</text>
+  <text x="321" y="130" font-size="9" font-style="italic" fill="#1d5f8a">▸ your factory uses this directly</text>
+  <text x="321" y="156" font-size="10" fill="#555">.claude/agents/</text>
+
+  <!-- Hook (neutral) -->
+  <rect x="590" y="50" width="260" height="120" fill="#f0f0f0" stroke="#cccccc" rx="4"/>
+  <text x="606" y="76" font-size="12" font-weight="600" fill="#333">Hook</text>
+  <text x="606" y="98" font-size="10" fill="#444">An automatic trigger firing a</text>
+  <text x="606" y="113" font-size="10" fill="#444">shell command at a lifecycle event.</text>
+  <text x="606" y="142" font-size="9" fill="#888">Declared in</text>
+  <text x="606" y="156" font-size="10" fill="#555">settings.json</text>
+
+  <!-- Row 2 -->
+  <!-- Command (neutral) -->
+  <rect x="20" y="195" width="260" height="120" fill="#f0f0f0" stroke="#cccccc" rx="4"/>
+  <text x="36" y="221" font-size="12" font-weight="600" fill="#333">Command</text>
+  <text x="36" y="243" font-size="10" fill="#444">A slash-command shortcut loading</text>
+  <text x="36" y="258" font-size="10" fill="#444">a pre-written instruction.</text>
+  <text x="36" y="287" font-size="9" fill="#888">Declared in</text>
+  <text x="36" y="301" font-size="10" fill="#555">.claude/commands/</text>
+
+  <!-- Context File / Guide (neutral) -->
+  <rect x="305" y="195" width="260" height="120" fill="#f0f0f0" stroke="#cccccc" rx="4"/>
+  <text x="321" y="221" font-size="12" font-weight="600" fill="#333">Context File / Guide</text>
+  <text x="321" y="243" font-size="10" fill="#444">A markdown knowledge file the</text>
+  <text x="321" y="258" font-size="10" fill="#444">agent reads before it acts.</text>
+  <text x="321" y="287" font-size="9" fill="#888">Declared in</text>
+  <text x="321" y="301" font-size="10" fill="#555">.ai-run/guides/</text>
+
+  <!-- Rule (used directly) -->
+  <rect x="590" y="195" width="260" height="120" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="606" y="221" font-size="12" font-weight="600" fill="#1d5f8a">★ Rule</text>
+  <text x="606" y="243" font-size="10" fill="#444">The file the agent reads first at</text>
+  <text x="606" y="258" font-size="10" fill="#444">session start — the entry point.</text>
+  <text x="606" y="275" font-size="9" font-style="italic" fill="#1d5f8a">▸ your factory uses this directly</text>
+  <text x="606" y="301" font-size="10" fill="#555">CLAUDE.md, AGENTS.md</text>
+
+  <!-- Footer -->
+  <text x="440" y="342" font-size="11" fill="#888" text-anchor="middle">Your factory uses two directly — a Rule is the orchestrator, ten Subagents are the roles. The others appear as you extend the line.</text>
+</svg>

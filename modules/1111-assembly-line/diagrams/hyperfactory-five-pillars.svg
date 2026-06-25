@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 380" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="860" height="380" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="five-pillars--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#8b5db8"/>
+    </marker>
+  </defs>
+  <text x="430" y="26" font-size="14" font-weight="600" fill="#333" text-anchor="middle">The AI/Run HyperFactory — five pillars</text>
+
+  <!-- Pillar 1: the pipeline (highlighted) -->
+  <rect x="40" y="48" width="780" height="76" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="430" y="72" font-size="13" font-weight="600" fill="#1d5f8a" text-anchor="middle">Pillar 1 — Factory Pipeline</text>
+  <text x="430" y="92" font-size="11" fill="#333" text-anchor="middle">How features are designed and shipped</text>
+  <text x="430" y="112" font-size="10" fill="#1d5f8a" text-anchor="middle">★ the pillar your hand-wired line models — wire the subagents, run a feature, read the handoffs</text>
+
+  <!-- Support arrows (pillars keep the line running) -->
+  <line x1="132" y1="206" x2="132" y2="128" stroke="#8b5db8" stroke-width="1.5" marker-end="url(#five-pillars--arrow)"/>
+  <line x1="327" y1="206" x2="327" y2="128" stroke="#8b5db8" stroke-width="1.5" marker-end="url(#five-pillars--arrow)"/>
+  <line x1="522" y1="206" x2="522" y2="128" stroke="#8b5db8" stroke-width="1.5" marker-end="url(#five-pillars--arrow)"/>
+  <line x1="717" y1="206" x2="717" y2="128" stroke="#8b5db8" stroke-width="1.5" marker-end="url(#five-pillars--arrow)"/>
+  <text x="430" y="168" font-size="10" fill="#666" text-anchor="middle">the other four pillars keep the line running</text>
+
+  <!-- Pillar 2 -->
+  <rect x="40" y="210" width="185" height="120" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="132" y="236" font-size="9" fill="#8b5db8" text-anchor="middle">Pillar 2</text>
+  <text x="132" y="256" font-size="12" font-weight="600" fill="#55237d" text-anchor="middle">Security First</text>
+  <text x="132" y="280" font-size="10" fill="#333" text-anchor="middle">How security is woven</text>
+  <text x="132" y="294" font-size="10" fill="#333" text-anchor="middle">into every gate</text>
+
+  <!-- Pillar 3 -->
+  <rect x="235" y="210" width="185" height="120" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="327" y="236" font-size="9" fill="#8b5db8" text-anchor="middle">Pillar 3</text>
+  <text x="327" y="256" font-size="12" font-weight="600" fill="#55237d" text-anchor="middle">Agentic Environment</text>
+  <text x="327" y="280" font-size="10" fill="#333" text-anchor="middle">Where the factory runs</text>
+
+  <!-- Pillar 4 -->
+  <rect x="430" y="210" width="185" height="120" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="522" y="236" font-size="9" fill="#8b5db8" text-anchor="middle">Pillar 4</text>
+  <text x="522" y="256" font-size="12" font-weight="600" fill="#55237d" text-anchor="middle">AI-Native People</text>
+  <text x="522" y="280" font-size="10" fill="#333" text-anchor="middle">Who does what, and</text>
+  <text x="522" y="294" font-size="10" fill="#333" text-anchor="middle">at which level</text>
+
+  <!-- Pillar 5 -->
+  <rect x="625" y="210" width="185" height="120" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="717" y="236" font-size="9" fill="#8b5db8" text-anchor="middle">Pillar 5</text>
+  <text x="717" y="256" font-size="12" font-weight="600" fill="#55237d" text-anchor="middle">Team Jump-Start</text>
+  <text x="717" y="280" font-size="10" fill="#333" text-anchor="middle">How a team ramps up</text>
+
+  <!-- Footer -->
+  <text x="430" y="358" font-size="11" fill="#888" text-anchor="middle">Your hand-wired line is a scale model of pillar 1; the marketplace installs a finished factory instead of wiring one.</text>
+</svg>

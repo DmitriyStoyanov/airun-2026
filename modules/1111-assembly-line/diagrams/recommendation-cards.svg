@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 230" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="840" height="230" fill="#fafafa" rx="8"/>
+  <text x="420" y="26" font-size="14" font-weight="600" fill="#333" text-anchor="middle">Recommendation choices</text>
+
+  <rect x="42" y="62" width="230" height="110" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="157" y="88" font-size="13" font-weight="600" fill="#1e6b2a" text-anchor="middle">adopt</text>
+  <text x="64" y="118" font-size="10" fill="#333">Outputs are coherent.</text>
+  <text x="64" y="138" font-size="10" fill="#333">Handoff issues are manageable.</text>
+  <text x="64" y="158" font-size="10" fill="#333">Human gates are known.</text>
+
+  <rect x="305" y="62" width="230" height="110" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="420" y="88" font-size="13" font-weight="600" fill="#7a4a1e" text-anchor="middle">pilot with fixes</text>
+  <text x="327" y="118" font-size="10" fill="#333">The run is useful.</text>
+  <text x="327" y="138" font-size="10" fill="#333">One to three handoffs</text>
+  <text x="327" y="158" font-size="10" fill="#333">need repair first.</text>
+
+  <rect x="568" y="62" width="230" height="110" fill="#fde8e8" stroke="#c94a4a" rx="4"/>
+  <text x="683" y="88" font-size="13" font-weight="600" fill="#8a1d1d" text-anchor="middle">defer</text>
+  <text x="590" y="118" font-size="10" fill="#333">The run uses invented context,</text>
+  <text x="590" y="138" font-size="10" fill="#333">unsafe input, or unresolved</text>
+  <text x="590" y="158" font-size="10" fill="#333">decisions that change the feature.</text>
+
+  <text x="420" y="206" font-size="10" fill="#888" text-anchor="middle">Choose the recommendation only after naming evidence.</text>
+</svg>

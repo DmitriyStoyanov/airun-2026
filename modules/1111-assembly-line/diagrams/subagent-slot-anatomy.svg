@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="920" height="430" fill="#fafafa" rx="8"/>
+  <text x="460" y="26" font-size="14" font-weight="600" fill="#333" text-anchor="middle">Anatomy of a subagent slot — the overlay contract</text>
+
+  <!-- Artifact panel -->
+  <rect x="24" y="46" width="380" height="360" fill="#f0f0f0" stroke="#cccccc" rx="4"/>
+  <text x="40" y="72" font-size="10" fill="#333">name: ai-run-100-consulting</text>
+  <text x="40" y="90" font-size="10" fill="#333">description: Produces the 100 brief</text>
+  <text x="40" y="108" font-size="10" fill="#333">tools: Read, Write</text>
+  <text x="40" y="134" font-size="10" font-weight="600" fill="#8a1d1d"># INVALID PLACEHOLDER — DO NOT RUN</text>
+  <text x="40" y="162" font-size="10" font-weight="600" fill="#555">## Module 1111 subagent overlay</text>
+  <text x="40" y="184" font-size="10" fill="#333">- Reads: feature.md</text>
+  <text x="40" y="206" font-size="10" fill="#333">- Writes: 100-opportunity-brief.md</text>
+  <text x="40" y="228" font-size="10" fill="#333">- Subagent source: own / fallback</text>
+  <text x="40" y="250" font-size="10" fill="#333">- Human gates: pause if goal unclear</text>
+  <text x="40" y="272" font-size="10" fill="#333">- Done when: next subagent can start</text>
+  <text x="40" y="300" font-size="10" font-weight="600" fill="#555">## Role rules</text>
+  <text x="40" y="322" font-size="10" fill="#666">Paste your Final Kata role rules here.</text>
+
+  <!-- Leader lines + target dots -->
+  <line x1="470" y1="116" x2="404" y2="134" stroke="#999" stroke-width="1"/>
+  <circle cx="404" cy="134" r="2" fill="#999"/>
+  <line x1="470" y1="172" x2="404" y2="184" stroke="#999" stroke-width="1"/>
+  <circle cx="404" cy="184" r="2" fill="#999"/>
+  <line x1="470" y1="214" x2="404" y2="206" stroke="#999" stroke-width="1"/>
+  <circle cx="404" cy="206" r="2" fill="#999"/>
+  <line x1="470" y1="254" x2="404" y2="228" stroke="#999" stroke-width="1"/>
+  <circle cx="404" cy="228" r="2" fill="#999"/>
+  <line x1="470" y1="292" x2="404" y2="250" stroke="#999" stroke-width="1"/>
+  <circle cx="404" cy="250" r="2" fill="#999"/>
+  <line x1="470" y1="330" x2="404" y2="272" stroke="#999" stroke-width="1"/>
+  <circle cx="404" cy="272" r="2" fill="#999"/>
+
+  <!-- Callouts -->
+  <text x="474" y="120" font-size="11" font-weight="600" fill="#8a1d1d">INVALID PLACEHOLDER</text>
+  <text x="474" y="135" font-size="10" fill="#444">A gate — /setup and PREFLIGHT refuse to run while</text>
+  <text x="474" y="149" font-size="10" fill="#444">any slot still holds this line.</text>
+
+  <text x="474" y="176" font-size="11" font-weight="600" fill="#1d5f8a">Reads</text>
+  <text x="474" y="191" font-size="10" fill="#444">Exact upstream files consumed — widen this to</text>
+  <text x="474" y="205" font-size="10" fill="#444">fix an under-supply seam.</text>
+
+  <text x="474" y="218" font-size="11" font-weight="600" fill="#1e6b2a">Writes</text>
+  <text x="474" y="233" font-size="10" fill="#444">The single named output the next subagent needs —</text>
+  <text x="474" y="247" font-size="10" fill="#444">rename it and the handoff edge breaks.</text>
+
+  <text x="474" y="258" font-size="11" font-weight="600" fill="#55237d">Subagent source</text>
+  <text x="474" y="273" font-size="10" fill="#444">Provenance — travels into the run record as evidence.</text>
+
+  <text x="474" y="296" font-size="11" font-weight="600" fill="#7a4a1e">Human gates</text>
+  <text x="474" y="311" font-size="10" fill="#444">Where the subagent pauses instead of deciding.</text>
+
+  <text x="474" y="334" font-size="11" font-weight="600" fill="#1d5f8a">Done when</text>
+  <text x="474" y="349" font-size="10" fill="#444">The acceptance test for the handoff — output exists,</text>
+  <text x="474" y="363" font-size="10" fill="#444">next subagent reads it without new facts.</text>
+
+  <!-- Footer -->
+  <text x="460" y="420" font-size="11" fill="#888" text-anchor="middle">The overlay is the contract the line depends on; /setup copies the filled slot into .claude/agents/ as the runtime adapter.</text>
+</svg>

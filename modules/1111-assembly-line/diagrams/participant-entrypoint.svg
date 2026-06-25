@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 360" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="980" height="360" rx="8" fill="#fafafa"/>
+  <defs>
+    <marker id="participant-entrypoint--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+
+  <text x="490" y="28" font-size="16" font-weight="700" fill="#2d2d2d" text-anchor="middle">Start here — participant route through Module 1111</text>
+  <text x="490" y="48" font-size="11" fill="#666" text-anchor="middle">One feature, one factory line, one evidence pack your team can review.</text>
+
+  <!-- Step 0 -->
+  <rect x="28" y="86" width="170" height="92" rx="8" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="46" y="112" font-size="12" font-weight="700" fill="#1d5f8a">0 · Preview a run</text>
+  <text x="46" y="136" font-size="11" fill="#333">Read a finished</text>
+  <text x="46" y="152" font-size="11" fill="#333">reference run before</text>
+  <text x="46" y="168" font-size="11" fill="#333">you build your own.</text>
+  <rect x="116" y="94" width="64" height="20" rx="10" fill="#ffffff" stroke="#5b9ec9"/>
+  <text x="148" y="108" font-size="9" font-weight="600" fill="#1d5f8a" text-anchor="middle">~10 min</text>
+
+  <!-- Step 1 decision -->
+  <rect x="248" y="76" width="180" height="112" rx="8" fill="#ede0f5" stroke="#8b5db8"/>
+  <text x="266" y="102" font-size="12" font-weight="700" fill="#55237d">1 · Choose route</text>
+  <text x="266" y="128" font-size="11" fill="#333">Unsure?</text>
+  <text x="266" y="144" font-size="11" font-weight="700" fill="#333">Use Non-Engineering.</text>
+  <text x="266" y="164" font-size="11" fill="#333">Want internals?</text>
+  <text x="266" y="180" font-size="11" font-weight="700" fill="#333">Use Engineering.</text>
+
+  <!-- Step 2 run -->
+  <rect x="478" y="86" width="170" height="92" rx="8" fill="#d4edd8" stroke="#4a9e58"/>
+  <text x="496" y="112" font-size="12" font-weight="700" fill="#1e6b2a">2 · Run factory</text>
+  <text x="496" y="136" font-size="11" fill="#333">Fill feature.md,</text>
+  <text x="496" y="152" font-size="11" fill="#333">run /setup, then</text>
+  <text x="496" y="168" font-size="11" fill="#333">run /run-factory.</text>
+  <rect x="566" y="94" width="64" height="20" rx="10" fill="#ffffff" stroke="#4a9e58"/>
+  <text x="598" y="108" font-size="9" font-weight="600" fill="#1e6b2a" text-anchor="middle">required</text>
+
+  <!-- Step 3 evidence -->
+  <rect x="698" y="86" width="170" height="92" rx="8" fill="#f5e6d3" stroke="#c9956a"/>
+  <text x="716" y="112" font-size="12" font-weight="700" fill="#7a4a1e">3 · Read evidence</text>
+  <text x="716" y="136" font-size="11" fill="#333">Mark seams, record</text>
+  <text x="716" y="152" font-size="11" fill="#333">human gates, and</text>
+  <text x="716" y="168" font-size="11" fill="#333">recommend next step.</text>
+
+  <!-- Arrows top -->
+  <line x1="198" y1="132" x2="248" y2="132" stroke="#999" stroke-width="1.6" marker-end="url(#participant-entrypoint--arrow)"/>
+  <line x1="428" y1="132" x2="478" y2="132" stroke="#999" stroke-width="1.6" marker-end="url(#participant-entrypoint--arrow)"/>
+  <line x1="648" y1="132" x2="698" y2="132" stroke="#999" stroke-width="1.6" marker-end="url(#participant-entrypoint--arrow)"/>
+
+  <!-- Fallback lane -->
+  <rect x="248" y="236" width="400" height="68" rx="8" fill="#fff8e8" stroke="#d3a13b" stroke-dasharray="6 4"/>
+  <text x="270" y="262" font-size="12" font-weight="700" fill="#7a4a1e">Missing specs are not a blocker</text>
+  <text x="270" y="281" font-size="11" fill="#333">All specs, some specs, or no specs all lead to the same run.</text>
+  <text x="270" y="297" font-size="11" fill="#333">/setup fills safe fallbacks.</text>
+  <path d="M338,188 L338,218 L448,218 L448,236" fill="none" stroke="#d3a13b" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#participant-entrypoint--arrow)"/>
+  <path d="M448,236 L448,218 L563,218 L563,178" fill="none" stroke="#d3a13b" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#participant-entrypoint--arrow)"/>
+
+  <!-- Destination 2 -->
+  <rect x="698" y="236" width="238" height="68" rx="8" fill="#ece7f7" stroke="#8b5db8"/>
+  <text x="720" y="262" font-size="12" font-weight="700" fill="#55237d">4 · Marketplace comparison</text>
+  <text x="720" y="284" font-size="11" fill="#333">Run or evaluate sdlc-factory on</text>
+  <text x="720" y="300" font-size="11" fill="#333">the same feature. Compare evidence.</text>
+  <line x1="783" y1="178" x2="783" y2="236" stroke="#999" stroke-width="1.6" marker-end="url(#participant-entrypoint--arrow)"/>
+
+  <!-- Done marker -->
+  <rect x="28" y="236" width="170" height="68" rx="8" fill="#ffffff" stroke="#cfcfcf"/>
+  <text x="46" y="262" font-size="12" font-weight="700" fill="#333">Done means</text>
+  <text x="46" y="284" font-size="11" fill="#333">feature + outputs +</text>
+  <text x="46" y="300" font-size="11" fill="#333">seams + human gates</text>
+
+  <text x="490" y="338" font-size="10" fill="#777" text-anchor="middle">This entry point prevents two common stalls: choosing the wrong route and waiting for perfect role specs.</text>
+</svg>

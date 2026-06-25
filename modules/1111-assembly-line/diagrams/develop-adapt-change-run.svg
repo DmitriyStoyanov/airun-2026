@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="900" height="280" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="dacr--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+  <text x="450" y="26" font-size="14" font-weight="600" fill="#333" text-anchor="middle">The engineer's loop — develop, adapt, change, run, read</text>
+
+  <!-- 5 nodes -->
+  <rect x="20" y="74" width="150" height="64" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="95" y="100" font-size="12" font-weight="600" fill="#55237d" text-anchor="middle">Develop</text>
+  <text x="95" y="118" font-size="9" fill="#333" text-anchor="middle">author a slot</text>
+
+  <rect x="205" y="74" width="150" height="64" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="280" y="100" font-size="12" font-weight="600" fill="#1d5f8a" text-anchor="middle">Adapt</text>
+  <text x="280" y="118" font-size="9" fill="#333" text-anchor="middle">own / overlay / fallback</text>
+
+  <rect x="390" y="74" width="150" height="64" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="465" y="100" font-size="12" font-weight="600" fill="#1d5f8a" text-anchor="middle">Change</text>
+  <text x="465" y="118" font-size="9" fill="#333" text-anchor="middle">edit the wiring</text>
+
+  <rect x="575" y="74" width="150" height="64" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="650" y="100" font-size="12" font-weight="600" fill="#1e6b2a" text-anchor="middle">Run</text>
+  <text x="650" y="118" font-size="9" fill="#333" text-anchor="middle">/setup · /run-factory</text>
+
+  <rect x="760" y="74" width="120" height="64" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="820" y="100" font-size="12" font-weight="600" fill="#7a4a1e" text-anchor="middle">Read seams</text>
+  <text x="820" y="118" font-size="9" fill="#333" text-anchor="middle">ledger · gates</text>
+
+  <line x1="170" y1="106" x2="205" y2="106" stroke="#999" stroke-width="1.5" marker-end="url(#dacr--arrow)"/>
+  <line x1="355" y1="106" x2="390" y2="106" stroke="#999" stroke-width="1.5" marker-end="url(#dacr--arrow)"/>
+  <line x1="540" y1="106" x2="575" y2="106" stroke="#999" stroke-width="1.5" marker-end="url(#dacr--arrow)"/>
+  <line x1="725" y1="106" x2="760" y2="106" stroke="#999" stroke-width="1.5" marker-end="url(#dacr--arrow)"/>
+
+  <!-- return arc: Read -> Develop -->
+  <polyline points="820,138 820,200 95,200 95,138" fill="none" stroke="#8b5db8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#dacr--arrow)"/>
+  <text x="457" y="194" font-size="10" fill="#8b5db8" text-anchor="middle">harden a seam → next iteration</text>
+
+  <text x="450" y="244" font-size="11" fill="#888" text-anchor="middle">Each pass leaves the line a little more honest: a seam you found becomes a slot or an edge you fix on the next run.</text>
+</svg>

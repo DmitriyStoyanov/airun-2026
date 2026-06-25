@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="900" height="330" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="under-the-hood--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+  <text x="450" y="26" font-size="14" font-weight="600" fill="#333" text-anchor="middle">Under the hood — the orchestrator dispatch loop</text>
+
+  <!-- loop arrow over the top -->
+  <polyline points="540,70 540,48 280,48 280,68" fill="none" stroke="#8b5db8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#under-the-hood--arrow)"/>
+  <text x="410" y="42" font-size="10" fill="#8b5db8" text-anchor="middle">next subagent — 100 → 200 → … → 1000</text>
+
+  <!-- feature.md -->
+  <rect x="20" y="72" width="116" height="52" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="78" y="94" font-size="11" font-weight="600" fill="#1d5f8a" text-anchor="middle">feature.md</text>
+  <text x="78" y="110" font-size="9" fill="#333" text-anchor="middle">the one task</text>
+
+  <!-- orchestrator -->
+  <rect x="190" y="70" width="180" height="66" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="280" y="94" font-size="12" font-weight="600" fill="#55237d" text-anchor="middle">Orchestrator</text>
+  <text x="280" y="111" font-size="9" fill="#333" text-anchor="middle">CLAUDE.md — run protocol</text>
+  <text x="280" y="125" font-size="9" fill="#333" text-anchor="middle">reads order from handoff-map</text>
+
+  <!-- subagent -->
+  <rect x="440" y="70" width="200" height="66" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="540" y="94" font-size="12" font-weight="600" fill="#1e6b2a" text-anchor="middle">Subagent N</text>
+  <text x="540" y="111" font-size="9" fill="#333" text-anchor="middle">fresh context window</text>
+  <text x="540" y="125" font-size="9" fill="#333" text-anchor="middle">one pass · one output</text>
+
+  <line x1="136" y1="98" x2="190" y2="98" stroke="#999" stroke-width="1.5" marker-end="url(#under-the-hood--arrow)"/>
+  <line x1="370" y1="103" x2="440" y2="103" stroke="#999" stroke-width="1.5" marker-end="url(#under-the-hood--arrow)"/>
+
+  <!-- store -->
+  <rect x="440" y="216" width="200" height="58" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="540" y="240" font-size="11" font-weight="600" fill="#7a4a1e" text-anchor="middle">runs/&lt;feature-slug&gt;/</text>
+  <text x="540" y="257" font-size="9" fill="#333" text-anchor="middle">subagent outputs · transcript.md</text>
+
+  <!-- reads (store up into subagent, left) -->
+  <line x1="478" y1="216" x2="478" y2="136" stroke="#999" stroke-width="1.5" marker-end="url(#under-the-hood--arrow)"/>
+  <text x="430" y="180" font-size="9" fill="#666" text-anchor="middle">reads only its</text>
+  <text x="430" y="192" font-size="9" fill="#666" text-anchor="middle">handoff-map inputs</text>
+
+  <!-- writes (subagent down into store, right) -->
+  <line x1="602" y1="136" x2="602" y2="216" stroke="#999" stroke-width="1.5" marker-end="url(#under-the-hood--arrow)"/>
+  <text x="650" y="180" font-size="9" fill="#666" text-anchor="middle">writes one</text>
+  <text x="650" y="192" font-size="9" fill="#666" text-anchor="middle">named output</text>
+
+  <text x="450" y="306" font-size="11" fill="#888" text-anchor="middle">Isolation: each subagent sees only its declared inputs — a missing input becomes a visible stall, not a silent guess.</text>
+  <text x="450" y="322" font-size="11" fill="#888" text-anchor="middle">Single-writer: each subagent owns exactly one output file, so every handoff is one file crossing one edge.</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 230" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="920" height="230" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="three-lanes--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+
+  <text x="460" y="24" font-size="14" font-weight="700" fill="#333" text-anchor="middle">The learning route — preview, run, compare</text>
+
+  <!-- Destination 0 -->
+  <rect x="24" y="62" width="272" height="116" rx="6" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <rect x="194" y="72" width="82" height="20" rx="10" fill="#ffffff" stroke="#5b9ec9"/>
+  <text x="235" y="86" font-size="9" font-weight="600" fill="#1d5f8a" text-anchor="middle">preview first</text>
+  <text x="42" y="94" font-size="13" font-weight="700" fill="#1d5f8a">Destination 0</text>
+  <text x="42" y="113" font-size="13" font-weight="700" fill="#1d5f8a">Example Run</text>
+  <text x="42" y="140" font-size="11" fill="#333">Inspect a complete pack so</text>
+  <text x="42" y="157" font-size="11" fill="#333">you know what done looks like.</text>
+
+  <line x1="298" y1="120" x2="328" y2="120" stroke="#999" stroke-width="1.5" marker-end="url(#three-lanes--arrow)"/>
+
+  <!-- Destination 1 -->
+  <rect x="330" y="62" width="272" height="116" rx="6" fill="#d4edd8" stroke="#4a9e58"/>
+  <rect x="508" y="72" width="74" height="20" rx="10" fill="#4a9e58"/>
+  <text x="545" y="86" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle">required</text>
+  <text x="348" y="94" font-size="13" font-weight="700" fill="#1e6b2a">Destination 1</text>
+  <text x="348" y="113" font-size="13" font-weight="700" fill="#1e6b2a">Build and run your factory</text>
+  <text x="348" y="140" font-size="11" fill="#333">Choose guided or engineering,</text>
+  <text x="348" y="157" font-size="11" fill="#333">then run one feature end to end.</text>
+
+  <line x1="604" y1="120" x2="634" y2="120" stroke="#999" stroke-width="1.5" marker-end="url(#three-lanes--arrow)"/>
+
+  <!-- Destination 2 -->
+  <rect x="636" y="62" width="260" height="116" rx="6" fill="#f5e6d3" stroke="#c9956a"/>
+  <rect x="804" y="72" width="74" height="20" rx="10" fill="#4a9e58"/>
+  <text x="841" y="86" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle">required</text>
+  <text x="654" y="94" font-size="13" font-weight="700" fill="#7a4a1e">Destination 2</text>
+  <text x="654" y="113" font-size="13" font-weight="700" fill="#7a4a1e">Marketplace comparison</text>
+  <text x="654" y="140" font-size="11" fill="#333">Run or evaluate the same feature</text>
+  <text x="654" y="157" font-size="11" fill="#333">on a ready-made EPAM factory.</text>
+
+  <text x="460" y="208" font-size="10" fill="#777" text-anchor="middle">Destination 0 prevents shape confusion. Destination 1 creates evidence. Destination 2 compares hand-wired vs packaged factory.</text>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="900" height="320" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="honest-vs-staged-run--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#555"/>
+    </marker>
+  </defs>
+
+  <text x="450" y="26" font-size="14" font-weight="600" fill="#333" text-anchor="middle">The honest run beats the staged demo</text>
+
+  <!-- LEFT PANEL: Staged demo -->
+  <rect x="20" y="48" width="380" height="250" rx="4" fill="#fde8e8" stroke="#c94a4a"/>
+  <rect x="20" y="48" width="380" height="34" rx="4" fill="#fde8e8" stroke="#c94a4a"/>
+  <text x="210" y="70" font-size="13" font-weight="600" fill="#8a1d1d" text-anchor="middle">Staged demo</text>
+  <line x1="20" y1="82" x2="400" y2="82" stroke="#c94a4a" stroke-width="1"/>
+
+  <text x="38" y="112" font-size="11" fill="#333">▸ You hand each subagent the context the</text>
+  <text x="50" y="130" font-size="11" fill="#333">previous one should have carried</text>
+
+  <text x="38" y="160" font-size="11" fill="#333">▸ Every seam reports "clean"</text>
+
+  <text x="38" y="190" font-size="11" fill="#333">▸ The findings become a marketing</text>
+  <text x="50" y="208" font-size="11" fill="#333">document</text>
+
+  <text x="38" y="238" font-size="11" fill="#333">▸ Shows output; hides every seam</text>
+
+  <!-- TRANSFORMATION ARROW -->
+  <text x="450" y="158" font-size="11" fill="#555" text-anchor="middle">prefer</text>
+  <line x1="405" y1="173" x2="495" y2="173" stroke="#555" stroke-width="2" marker-end="url(#honest-vs-staged-run--arrow)"/>
+
+  <!-- RIGHT PANEL: Honest run -->
+  <rect x="500" y="48" width="380" height="250" rx="4" fill="#d4edd8" stroke="#4a9e58"/>
+  <rect x="500" y="48" width="380" height="34" rx="4" fill="#d4edd8" stroke="#4a9e58"/>
+  <text x="690" y="70" font-size="13" font-weight="600" fill="#1e6b2a" text-anchor="middle">Honest run</text>
+  <line x1="500" y1="82" x2="880" y2="82" stroke="#4a9e58" stroke-width="1"/>
+
+  <text x="518" y="112" font-size="11" fill="#333">▸ The line runs on saved artefacts only</text>
+
+  <text x="518" y="142" font-size="11" fill="#333">▸ A subagent stalls when an upstream file</text>
+  <text x="530" y="160" font-size="11" fill="#333">is missing context</text>
+
+  <text x="518" y="190" font-size="11" fill="#333">▸ The stall names the handoff your team</text>
+  <text x="530" y="208" font-size="11" fill="#333">hardens first</text>
+
+  <text x="518" y="238" font-size="11" fill="#333">▸ A stall is a finding, not a failure —</text>
+  <text x="530" y="256" font-size="11" fill="#333">the run is the deliverable</text>
+</svg>

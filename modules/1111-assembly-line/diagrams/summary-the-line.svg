@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="210" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="360" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">One feature down the line — ten subagents, each arrow a seam</text>
+
+  <!-- Subagent chain: two rows of five -->
+  <!-- Row 1 -->
+  <g font-size="10" fill="#1d5f8a">
+    <rect x="20" y="48" width="120" height="36" rx="6" fill="#d8eaf6" stroke="#5b9ec9"/>
+    <text x="80" y="65" text-anchor="middle" font-weight="700">Consulting</text>
+    <text x="80" y="78" text-anchor="middle" font-size="9" fill="#666">brief</text>
+
+    <rect x="160" y="48" width="120" height="36" rx="6" fill="#d8eaf6" stroke="#5b9ec9"/>
+    <text x="220" y="65" text-anchor="middle" font-weight="700">Product</text>
+    <text x="220" y="78" text-anchor="middle" font-size="9" fill="#666">spec</text>
+
+    <rect x="300" y="48" width="120" height="36" rx="6" fill="#d8eaf6" stroke="#5b9ec9"/>
+    <text x="360" y="65" text-anchor="middle" font-weight="700">Design</text>
+    <text x="360" y="78" text-anchor="middle" font-size="9" fill="#666">flow</text>
+
+    <rect x="440" y="48" width="120" height="36" rx="6" fill="#d8eaf6" stroke="#5b9ec9"/>
+    <text x="500" y="65" text-anchor="middle" font-weight="700">Architecture</text>
+    <text x="500" y="78" text-anchor="middle" font-size="9" fill="#666">structure</text>
+
+    <rect x="580" y="48" width="120" height="36" rx="6" fill="#d8eaf6" stroke="#5b9ec9"/>
+    <text x="640" y="65" text-anchor="middle" font-weight="700">Engineering</text>
+    <text x="640" y="78" text-anchor="middle" font-size="9" fill="#666">code</text>
+  </g>
+
+  <!-- arrows row 1 -->
+  <g stroke="#999" stroke-width="2" marker-end="url(#arr)">
+    <line x1="140" y1="66" x2="160" y2="66"/>
+    <line x1="280" y1="66" x2="300" y2="66"/>
+    <line x1="420" y1="66" x2="440" y2="66"/>
+    <line x1="560" y1="66" x2="580" y2="66"/>
+  </g>
+  <!-- wrap arrow down -->
+  <path d="M640,84 L640,104 L80,104 L80,124" fill="none" stroke="#999" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Row 2 -->
+  <g font-size="10" fill="#1d5f8a">
+    <rect x="20" y="126" width="120" height="36" rx="6" fill="#d8eaf6" stroke="#5b9ec9"/>
+    <text x="80" y="143" text-anchor="middle" font-weight="700">Data</text>
+    <text x="80" y="156" text-anchor="middle" font-size="9" fill="#666">model</text>
+
+    <rect x="160" y="126" width="120" height="36" rx="6" fill="#d8eaf6" stroke="#5b9ec9"/>
+    <text x="220" y="143" text-anchor="middle" font-weight="700">Infra/Ops</text>
+    <text x="220" y="156" text-anchor="middle" font-size="9" fill="#666">deploy</text>
+
+    <rect x="300" y="126" width="120" height="36" rx="6" fill="#d8eaf6" stroke="#5b9ec9"/>
+    <text x="360" y="143" text-anchor="middle" font-weight="700">Security</text>
+    <text x="360" y="156" text-anchor="middle" font-size="9" fill="#666">review</text>
+
+    <rect x="440" y="126" width="120" height="36" rx="6" fill="#d8eaf6" stroke="#5b9ec9"/>
+    <text x="500" y="143" text-anchor="middle" font-weight="700">QA</text>
+    <text x="500" y="156" text-anchor="middle" font-size="9" fill="#666">tests</text>
+
+    <rect x="580" y="126" width="120" height="36" rx="6" fill="#d4edd8" stroke="#4a9e58"/>
+    <text x="640" y="143" text-anchor="middle" font-weight="700" fill="#1e6b2a">Delivery</text>
+    <text x="640" y="156" text-anchor="middle" font-size="9" fill="#666">ship</text>
+  </g>
+
+  <!-- arrows row 2 -->
+  <g stroke="#999" stroke-width="2" marker-end="url(#arr)">
+    <line x1="140" y1="144" x2="160" y2="144"/>
+    <line x1="280" y1="144" x2="300" y2="144"/>
+    <line x1="420" y1="144" x2="440" y2="144"/>
+    <line x1="560" y1="144" x2="580" y2="144"/>
+  </g>
+
+  <!-- Footer note -->
+  <text x="360" y="192" text-anchor="middle" font-size="10" fill="#555">A break shows up at a seam (the arrow), not inside a subagent — you read each handoff and mark it</text>
+
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#999"/>
+    </marker>
+  </defs>
+</svg>
