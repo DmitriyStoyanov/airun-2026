@@ -4,7 +4,7 @@ series_id: 5.D
 module_id: 500
 title: Deep kata series — agent harness, spec-driven delivery, and independent review
 created: 2026-05-27
-last_reviewed: 2026-06-19
+last_reviewed: 2026-06-24
 status: review
 persona: role-specialist
 reference_case: learner-project
@@ -89,6 +89,8 @@ When a kata requires isolation, record the method used (A / B / C) in the kata's
 | K 5.D.13 — replay packet (advanced) | `docs/replay/<run-id>-packet.md`. |
 
 ---
+
+> **Katas are offered for inspiration, not direct reuse in production setup.** If not adjusted and grounded in your context, they may produce unpredictable and unverified results.
 
 ##### Kata K 5.D.1 — Bootstrap a layered context bundle for a real repo
 

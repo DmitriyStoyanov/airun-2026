@@ -4,7 +4,7 @@ series_id: 5.W
 module_id: 500
 title: Wide kata series - set up an AI coding workspace and ship a feature with tests
 created: 2026-05-27
-last_reviewed: 2026-06-17
+last_reviewed: 2026-06-24
 status: review
 persona: non-role-learner
 reference_case: learner-project
@@ -34,6 +34,8 @@ katas: [5.W.1, 5.W.2, 5.W.3, 5.W.4, 5.W.5, 5.W.6, 5.W.7, 5.W.8, 5.W.9]
 > *Default tool.* Use CodeMie Claude on EPAM engagements, or Claude Code / Cursor / GitHub Copilot / Codex with equivalent repo-read and file-write capability. The raw terminal commands are shown so you can read what the agent is doing; you may ask the agent to run them and show output before you approve.
 >
 > *Safety boundary.* Use synthetic logs only. Do not paste production logs, names, emails, tokens, or customer records into the sandbox or an AI session.
+
+> **Katas are offered for inspiration, not direct reuse in production setup.** If not adjusted and grounded in your context, they may produce unpredictable and unverified results.
 
 ##### Kata K 5.W.1 — Set up the workspace
 

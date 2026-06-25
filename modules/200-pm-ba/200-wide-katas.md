@@ -4,7 +4,7 @@ series_id: 2.W
 module_id: 200
 title: Wide kata series — feature to developer-ready spec to release pack
 created: 2026-05-26
-last_reviewed: 2026-06-17
+last_reviewed: 2026-06-24
 status: review
 persona: non-role-learner
 reference_case: A
@@ -32,6 +32,8 @@ katas: [2.W.1, 2.W.2, 2.W.3, 2.W.4, 2.W.5, 2.W.6, 2.W.7, 2.W.8]
 > *How to read every kata in this block.* Each title starts with a verb — read it as a command. The output mechanic varies across the eight (Markdown, a spreadsheet, a diagram-as-code, an eval table) so you practise a range of formats, not only prose. Two katas (W.2 and W.5) require a **fresh AI session** for their adversarial step — do not critique work in the same session that produced it.
 >
 > *Default tool.* This series runs on **CodeMie** (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#codemie`) — EPAM's AI-powered automation platform ([codemie.lab.epam.com](https://codemie.lab.epam.com/)) — as the default surface for every drafting, research, and critique step. It is the EPAM-sanctioned default for requirements and spec work. Outside EPAM, any general AI chat works identically — DIAL, or Claude / ChatGPT on the free tier — so every kata below stays runnable; the skill is the workflow, not the tool. For the fresh-session steps (W.2, W.5), open a new CodeMie conversation (or a different chat).
+
+> **Katas are offered for inspiration, not direct reuse in production setup.** If not adjusted and grounded in your context, they may produce unpredictable and unverified results.
 
 ##### Kata K 2.W.1 — Frame the feature in five lines
 

@@ -4,7 +4,7 @@ series_id: 10.D
 module_id: 1000
 title: Deep kata series — project command system and 90-day customer-benefit AI adoption plan
 created: 2026-06-01
-last_reviewed: 2026-06-18
+last_reviewed: 2026-06-24
 status: review
 persona: role-specialist
 reference_case: learner-project
@@ -34,8 +34,12 @@ katas: [10.D.1, 10.D.2, 10.D.3, 10.D.4, 10.D.5, 10.D.6, 10.D.7, 10.D.8, 10.D.9]
 > *This series operationalises the Wide proposal.* The Wide path commits to a proposal pack and an AI-native delivery section. This Deep series turns that commitment into a project command system and then into adoption work that improves delivery outcomes.
 >
 > 📎 **EPAM anchor (series-level).** Use DIAL or another approved AI assistant for drafting, EPAM knowledge sources and approved Model Context Protocol (MCP) servers where available, the AI-SDLC Maturity Framework for scoring, the Delivery Manager Playbook for reporting and metrics, and the AI Governance at EPAM Advisory pack for Safe Harbor authorization — all in Materials → Internal Knowledge (**1000-MANAGEMENT:Materials**, curriculum repo: `./modules/1000-management/1000-materials-links.md`).
+>
+> 🔌 **MCP setup — use the access you already have; don't raise a course-only request.** Three katas can use approved MCP servers: people/capability search in K 10.D.3, the second-brain retrieval loop in K 10.D.4, and the status-report draft in K 10.D.8. If you already have EPAM Radar / MCP access from your delivery work, connect it outside kata time; if you don't, run the no-MCP fallback — every kata stays runnable without it, so there's no need to request access solely for the course. The simplest second-brain backing needs **no EPAM licence**: point a filesystem or Git MCP server at your own `./modules/1000-management/artefacts/1000-deep/` folder so the assistant can read the artefacts you are already producing; EPAM Radar stays an optional upgrade for live people/knowledge search.
 
 ---
+
+> **Katas are offered for inspiration, not direct reuse in production setup.** If not adjusted and grounded in your context, they may produce unpredictable and unverified results.
 
 ##### Kata K 10.D.1 — Capture the project context and client results
 
@@ -61,7 +65,7 @@ katas: [10.D.1, 10.D.2, 10.D.3, 10.D.4, 10.D.5, 10.D.6, 10.D.7, 10.D.8, 10.D.9]
 
 **Steps.**
 1. Paste or summarize the project source material into an approved AI tool.
-2. Ask for a one-page context brief with the exact fields in the Goal line.
+2. Ask for a one-page context brief with these fields: client objective · business/result outcomes · scope boundaries · top constraints · delivery milestones · known quality/risk gates · bootcamp win evidence · first AI-adoption hypothesis.
 3. Replace generic outcomes with measurable client results: cycle time, go-live readiness, defect escape, cost per feature, stakeholder confidence, or another project-specific signal.
 4. Add the bootcamp win evidence: what artefact or metric would prove AI-native delivery worked on this project.
 5. Save `00-project-context.md`.
@@ -195,15 +199,16 @@ dependency_fallback: artefacts/1000-deep/_fallbacks/fallback-chain-pack.md
 
 **Tools, cost, and access:**
 - Primary tool: DIAL or Claude / ChatGPT + Markdown; approved MCP server access if available
+- No-licence MCP path: point a filesystem or Git MCP server at your `artefacts/1000-deep/` folder so the assistant can query the artefacts you already produced (`00`–`02`) — this teaches the live second-brain loop with no EPAM licence
 - Alternatives: Confluence, SharePoint, Git repo, Jira, Teams transcript export, manual people/knowledge search
 - If you don't have MCP access: document the manual source path and the owner who can validate it
 
-**Challenge.** A second brain becomes useful only when the project can trust it. A folder of notes becomes stale. A status report written from memory misses risk movement. The PM/DM needs a governed knowledge map and a weekly status loop that can answer: what changed, what is blocked, who needs a decision, and what customer benefit is moving.
+**Challenge.** A *second brain* is an **LLM wiki** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#llm-wiki-page`) — a governed Markdown knowledge map an assistant can read and update over **MCP** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#mcp-model-context-protocol`); the Deep Theory section *Project second brain and status loop* is the fuller treatment. It becomes useful only when the project can trust it. A folder of notes becomes stale. A status report written from memory misses risk movement. The PM/DM needs a governed knowledge map and a weekly status loop that can answer: what changed, what is blocked, who needs a decision, and what customer benefit is moving.
 
 **Input.** `00-project-context.md`, `01-stakeholders.md`, `02-staffing-scenario.*`, source locations, meeting notes, risk log, and status history.
 > If you skipped earlier katas, use the command-center section of `./modules/1000-management/artefacts/1000-deep/_fallbacks/fallback-chain-pack.md`. (Dependency-fallback rule.)
 
-**Goal.** A `03-command-center.md` containing: source map · owner and freshness rule per source · privacy/Safe Harbor boundary · MCP/Radar search notes if used · weekly status-report skeleton · prompt for generating the first draft from approved sources.
+**Goal.** A `03-command-center.md` — your project **second brain**, written as an **LLM-wiki page** (YAML frontmatter + named sections; course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#project-second-brain`) — containing: source map · owner and freshness rule per source · privacy/Safe Harbor boundary · MCP retrieval notes if used · weekly status-report skeleton · prompt for generating the first draft from approved sources.
 
 **Superpower moment.** The project can produce a current status report and retrieve trusted context without rebuilding the story from scattered chats.
 
@@ -212,7 +217,7 @@ dependency_fallback: artefacts/1000-deep/_fallbacks/fallback-chain-pack.md
 **Steps.**
 1. List the source locations: charter, backlog, risk log, decisions, meeting notes, staffing plan, telemetry, and stakeholder map.
 2. Add owner, freshness rule, and privacy/Safe Harbor boundary per source.
-3. If MCP/Radar search is available, run one people or knowledge search relevant to a staffing/capability gap; record query, result, and validation status.
+3. If an MCP server is connected, run one knowledge retrieval over the project sources — e.g. a filesystem or Git MCP on `artefacts/1000-deep/`: *"summarise open decisions and current risks from these artefacts"* — then record query, result, and validation status.
 4. Write the weekly status-report skeleton: delivery health, milestone movement, risks/issues, decisions needed, staffing/capability notes, AI-adoption signal, customer-benefit evidence.
 5. Add a short approved-source prompt for drafting the report. Save.
 
@@ -250,7 +255,7 @@ dependency_fallback: artefacts/1000-deep/_fallbacks/fallback-chain-pack.md
 
 **Challenge.** A maturity baseline is useful only when it explains which project result is at risk. An all-L2 baseline hides weak phases. A baseline disconnected from client outcomes cannot guide adoption.
 
-**Input.** `00-project-context.md` and `03-command-center.md`, plus real artefacts, telemetry, and evidence from the team.
+**Input.** `00-project-context.md` and `03-command-center.md` (your project second brain — the LLM wiki from K 10.D.4), plus real artefacts, telemetry, and evidence from the team.
 > If you skipped earlier katas, use the maturity-baseline section of `./modules/1000-management/artefacts/1000-deep/_fallbacks/fallback-chain-pack.md`. (Dependency-fallback rule.)
 
 **Goal.** A `04-maturity-baseline.md` table: rows = six SDLC phases; columns = L0–L3 score · evidence statement · weak/strong signal · project outcome affected · first adoption hypothesis. It names the two weakest phases and includes at least one L0 or L1 unless evidence proves otherwise.
@@ -401,7 +406,7 @@ dependency_fallback: artefacts/1000-deep/_fallbacks/fallback-chain-pack.md
 
 **Challenge.** Adoption metrics are weak unless they change what the manager reports and does. The status report needs both families: adoption signals that show the team is using AI, and outcome signals that show whether the client benefits.
 
-**Input.** `00-project-context.md`, `01-stakeholders.md`, `03-command-center.md`, `05-operating-model.md`, and `06-gates.md`.
+**Input.** `00-project-context.md`, `01-stakeholders.md`, `03-command-center.md` (the project second brain), `05-operating-model.md`, and `06-gates.md`.
 > If you skipped earlier katas, use the telemetry-status section of `./modules/1000-management/artefacts/1000-deep/_fallbacks/fallback-chain-pack.md`; if you have no gateway access, use `./modules/1000-management/artefacts/1000-deep/_fallbacks/gateway-log-sample.md`. (Dependency-fallback rule.)
 
 **Goal.** A `07-telemetry-status.md` or workbook containing adoption metrics, outcome metrics, denominator/source/reviewer/cadence per metric, and a one-page weekly status report skeleton for the top stakeholders.
@@ -415,7 +420,7 @@ dependency_fallback: artefacts/1000-deep/_fallbacks/fallback-chain-pack.md
 2. Pick 2–3 outcome metrics from the project context and define baseline, source, reviewer, and cadence.
 3. Add AI cost per feature or equivalent cost denominator if gateway logs exist.
 4. Map each metric to the stakeholder who needs it.
-5. Draft the weekly status skeleton: health, movement, risks, decisions needed, AI adoption signal, customer benefit, next action. Save.
+5. Draft the weekly status skeleton: health, movement, risks, decisions needed, AI adoption signal, customer benefit, next action. If you connected the second-brain MCP in K 10.D.4, draft this by querying the wiki via MCP instead of re-reading the sources by hand (fallback: draft manually from `03-command-center.md`). Save.
 
 **Human-owned call.** You own which metric is decision-grade and what status the sponsor sees; AI can draft candidates, but the manager signs the report.
 

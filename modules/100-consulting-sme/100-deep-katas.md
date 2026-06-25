@@ -4,7 +4,7 @@ series_id: 1.D
 module_id: 100
 title: Deep kata series — ATX transformation pack for one bounded function
 created: 2026-05-25
-last_reviewed: 2026-06-19
+last_reviewed: 2026-06-24
 status: review
 persona: role-specialist
 reference_case: learner-project
@@ -19,7 +19,7 @@ katas: [1.D.1, 1.D.2, 1.D.3, 1.D.4, 1.D.5, 1.D.6, 1.D.7, 1.D.8]
 
 ### 3.2 — Deep kata series (role specialists only)
 
-*Goal:* Produce a CIO-ready ATX transformation pack for one bounded function — a scoped baseline, a 2-page current-state assessment, an ATX cognitive-load map and five-archetype redesign, a six-factor viability read, a Forward-Deployed prototype brief, falsifiable metrics with leading/lagging pairs, a self-financing pilot-scale-embed roadmap, and a TCO-and-value-capture business case.
+*Goal:* Produce a CIO-ready ATX transformation pack for one bounded function — a scoped baseline, a compact current-state assessment, an ATX cognitive-load map and five-archetype redesign, a six-factor viability read, a Forward-Deployed prototype brief, falsifiable metrics with leading/lagging pairs, a self-financing pilot-scale-embed roadmap, and a TCO-and-value-capture business case.
 
 *Persona:* role-specialist. A practising consultant or SME who owns a client function's transformation and has to defend the redesign to a CIO.
 
@@ -28,6 +28,8 @@ katas: [1.D.1, 1.D.2, 1.D.3, 1.D.4, 1.D.5, 1.D.6, 1.D.7, 1.D.8]
 *Reference case:* learner-project — scope a real bounded function from your engagement; if you have none, take a function on **Case A — Meridian** or **Case B — Kepler** from the course **Reference Cases** (Learn portal or curriculum repo: `./modules/001-reference-cases.md`) and **stay on it across all eight katas** so the artefacts compound into one transformation pack.
 
 *Artefact folder (curriculum repo):* `./modules/100-consulting-sme/artefacts/100-deep/` — you can find output examples there.
+
+*No real project or data?* Every Deep kata's input has a ready sample in `./modules/100-consulting-sme/artefacts/100-deep/_fallbacks/`. Start K 1.D.1 from `1.D.1.sample.md` and follow the chain — each kata's *Input fallback* line below names the file to use if you skipped or are missing a prior artefact.
 
 > *How to read every kata in this block.* The eight katas walk the EPAM Agentic Transformation Framework (ATX) Blueprint end-to-end on one function — cognitive-load mapping → delegation → viability → prototype → metrics → roadmap → business case. The output mechanic varies (Markdown, a process diagram, a spreadsheet TCO model, a slide pack). The full method for the depth moves — sigma calibration, self-financing waves, token-economics levers — lives in Deep Theory; the katas practise them on your own function.
 >
@@ -46,6 +48,8 @@ katas: [1.D.1, 1.D.2, 1.D.3, 1.D.4, 1.D.5, 1.D.6, 1.D.7, 1.D.8]
 | 5 | K 1.D.6–K 1.D.7 | Agent Mapping + Economics | `atx/skills/atx/references/atx-agent-mapping.md`; `atx/skills/atx/references/atx-economics.md` | Metrics, calibration targets, roadmap sequencing, reuse and compounding logic. |
 | 6 | K 1.D.8 | Economics | `atx/skills/atx/references/atx-economics.md` | Token economics, TCO model, sensitivity, value capture, self-financing argument. |
 
+> **Katas are offered for inspiration, not direct reuse in production setup.** If not adjusted and grounded in your context, they may produce unpredictable and unverified results.
+
 ##### Kata K 1.D.1 — Pick and scope a bounded function with baseline KPIs
 
 **Time:** ~30 min | **Difficulty:** Intermediate
@@ -59,10 +63,11 @@ katas: [1.D.1, 1.D.2, 1.D.3, 1.D.4, 1.D.5, 1.D.6, 1.D.7, 1.D.8]
 **Challenge.** Picking a function the learner has never touched leads to generic answers and a useless transformation pack. The L3 move is to scope tight enough that real data — or named public benchmarks — anchor every number.
 
 **Input.** Your engagement context, or Reference Case A / B.
+> Input fallback — no real project? Use `./modules/100-consulting-sme/artefacts/100-deep/_fallbacks/1.D.1.sample.md` as your scoped function and adapt it. (Dependency-fallback rule.)
 
-**Goal.** A one-page `00-function.md` containing: function name and boundary · today's volume (cases/transactions/tickets per period) · FTEs and roles involved · 3–5 baseline KPIs with numbers · process flow in one paragraph.
+**Goal.** A one-screen `00-function.md` (5 sections) containing: function name and boundary · today's volume (cases/transactions/tickets per period) · FTEs and roles involved · 3–5 baseline KPIs with numbers · process flow in one paragraph.
 
-**Superpower moment.** Anyone can read your one-page function frame and know exactly which work you're about to redesign, at what volume, and against which baseline numbers.
+**Superpower moment.** Anyone can read your one-screen function frame and know exactly which work you're about to redesign, at what volume, and against which baseline numbers.
 
 **AI speed/scale moment.** AI drafts the eight must-answer scoping questions and proposes public-benchmark ranges in seconds, so your time goes to choosing the function boundary and checking the numbers against reality.
 
@@ -85,7 +90,7 @@ katas: [1.D.1, 1.D.2, 1.D.3, 1.D.4, 1.D.5, 1.D.6, 1.D.7, 1.D.8]
 
 ---
 
-##### Kata K 1.D.2 — Write a two-page Current State Assessment
+##### Kata K 1.D.2 — Write a compact Current State Assessment
 
 ```yaml
 kata_id: 1.D.2
@@ -95,7 +100,7 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.1.sample.md
 
 **Time:** ~30 min | **Difficulty:** Intermediate
 **Audience:** role specialists
-**Micro-skill:** producing a 2-page Current State Assessment (CSA) covering process / pain points / gaps / tooling / data / org, with named KPI deficit per gap.
+**Micro-skill:** producing a ~600–900-word Current State Assessment (CSA) covering process / pain points / gaps / tooling / data / org, with named KPI deficit per gap.
 
 **Tools, cost, and access**
 - Claude or ChatGPT (free tier); EPAM CodeMie on EPAM engagements
@@ -104,10 +109,11 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.1.sample.md
 **Challenge.** AI gives vague gaps (*"low automation"*) that don't tell anyone what to do. The L3 cut is **named KPI deficit per gap** — every gap is anchored to a specific number it costs per quarter.
 
 **Input.** `00-function.md` from Kata K 1.D.1.
+> Input fallback — if you skipped K 1.D.1, use `./modules/100-consulting-sme/artefacts/100-deep/_fallbacks/1.D.1.sample.md`. (Dependency-fallback rule.)
 
-**Goal.** `01-csa.md` (2 pages) containing: process flow (with a process diagram exported from draw.io / Whimsical) · pain points cross-checked against industry benchmarks · tooling / data / org gaps · named KPI deficit per gap (e.g., *"no auto-categorisation → AHT 18 min vs benchmark 11 min → costs ~€350k/quarter"*).
+**Goal.** `01-csa.md` (~600–900 words, 6 sections) containing: process flow (with a process diagram exported from draw.io / Whimsical) · pain points cross-checked against industry benchmarks · tooling / data / org gaps · named KPI deficit per gap (e.g., *"no auto-categorisation → AHT 18 min vs benchmark 11 min → costs ~€350k/quarter"*).
 
-**Superpower moment.** You hold a two-page current-state read where every gap names the KPI it dents and what it costs per quarter — the number that makes a CFO listen.
+**Superpower moment.** You hold a compact current-state read where every gap names the KPI it dents and what it costs per quarter — the number that makes a CFO listen.
 
 **AI speed/scale moment.** AI generates the pain-point and gap inventory with benchmark citations across the whole function at once, freeing you to attach the named KPI deficit and per-quarter cost to each.
 
@@ -115,7 +121,7 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.1.sample.md
 1. Extract the process flow from `00-function.md` as a swimlane diagram. Save the diagram (export PNG).
 2. Ask the assistant: *"For [function] at [scale], what are the 5 most common pain points and 5 most common gaps (tooling, data, organisational)? Cite industry benchmarks where applicable."*
 3. For each pain point and gap, write one line naming the **specific KPI deficit** (which KPI is below benchmark, by how much, costing how much per quarter).
-4. Trim to 2 pages.
+4. Trim to ~900 words.
 
 **Human-owned call.** Which gaps are real and what each costs per quarter — the deficit number is your call, not the model's.
 
@@ -125,7 +131,7 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.1.sample.md
 - If you skip the cost-per-quarter quantification, the CSA reads as a complaint list — the cost number is what gets attention from a CFO.
 - If the process diagram has more than 12 boxes, you've over-modelled — collapse to the steps that matter.
 
-**Outcome.** You have a 2-page CSA with a process diagram and named KPI deficits — the artefact ATX redesign operates on.
+**Outcome.** You have a compact CSA (~600–900 words) with a process diagram and named KPI deficits — the artefact ATX redesign operates on.
 
 **Links.**
 - [draw.io](https://www.draw.io/) — free diagramming
@@ -152,6 +158,7 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.2.sample.md
 **Challenge.** AI over-classifies tasks toward *Fully Agentic* — fluency biases the classifier toward optimism. The L3 cut is to (a) score each task on the 8 canonical cognitive-load dimensions *before* assigning an archetype, and (b) cross-check archetype assignments against the human-owned-decisions list — reclassify 10–20% of overly-aggressive assignments down a band. The five archetypes are *stable operating modes — design choices, not maturity levels.* Collapsing them to three (agent-led / agent-assisted / human-only) hides the most useful intermediate states (especially *Human-led + Automation Support* vs *Human-led + Agent Support*, and *Agent-led + Human Oversight* vs *Fully Agentic*).
 
 **Input.** `01-csa.md` from Kata K 1.D.2 (the process flow gives the task inventory).
+> Input fallback — if you skipped K 1.D.2, use `./modules/100-consulting-sme/artefacts/100-deep/_fallbacks/1.D.2.sample.md`. (Dependency-fallback rule.)
 
 **Goal.** `02-atx-redesign.md` containing: task inventory · 8-dimension cognitive load scores per task · canonical 5-archetype assignment per task · one-line rationale per archetype · redesigned workflow with explicit agent-human handoffs · marked human-owned decision gates (the canonical list in §1.2 Deep Theory — *Human-Owned Decisions*) · final paragraph summarising the shift in delegation across all five archetypes.
 
@@ -204,6 +211,7 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.3.sample.md
 **Challenge.** Scores cluster at 3–4 (safe middle) when graders avoid commitment. The L3 cut is **at least 2 extreme scores (1 or 5)** with defensible rationale — middle scores reveal nothing. The six canonical factors come from the ATX assessment phase; together they answer *"is this opportunity operationally feasible at the required volume and reliability?"*
 
 **Input.** `02-atx-redesign.md` from Kata K 1.D.3.
+> Input fallback — if you skipped K 1.D.3, use `./modules/100-consulting-sme/artefacts/100-deep/_fallbacks/1.D.3.sample.md`. (Dependency-fallback rule.)
 
 **Goal.** `03-viability.md` containing the canonical 6-factor rubric applied to the redesign: **data availability · system integration feasibility · compliance risk · context stability · organisational readiness · TCO viability**. Each scored 1–5 with 2–3 sentences of evidence-based rationale. The 1–2 factors blocking the case are identified, with mitigation proposed for each.
 
@@ -255,6 +263,7 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.4.sample.md
 **Challenge.** Viability tells you which factor blocks the case; it doesn't de-risk it. The canonical move is a thin Forward-Deployed prototype that tests the binding factor on real data against a pre-set falsification criterion. But the consultant's deliverable is the *brief*, not the build — **Consulting/SME owns the framing** (which risk, what data, what falsifies it, in what timebox, under what guardrails); **Design and Engineering own the keyboard.** A brief that says *"build a prototype"* with no falsification criterion isn't a brief; it's a wish.
 
 **Input.** `03-viability.md` from Kata K 1.D.4 (the 1–2 blocking factors and the verdict). Fallback: take the lowest-scoring viability factor and treat it as the dominant residual risk.
+> Input fallback — if you skipped K 1.D.4, use `./modules/100-consulting-sme/artefacts/100-deep/_fallbacks/1.D.4.sample.md`. (Dependency-fallback rule.)
 
 **Goal.** `04-prototype-brief.md` — a one-page brief with the seven canonical fields (from Deep Theory §Advanced — *Forward Deployed Engineering as discovery*): **claim** (the assumption the prototype tests, tied to the binding factor) · **data** (the real or sample dataset, named, with how access is obtained) · **platform** (where it runs — client environment / sandbox) · **minimum behaviour** (the smallest thing that counts as a working test) · **falsification criterion** (the measured result that would kill the bet — a number and a comparison) · **timebox** (days, not weeks) · **Responsible-AI guardrails** (data class, what the prototype must not do).
 
@@ -306,6 +315,7 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.5.sample.md
 **Challenge.** *"AI improves speed"* is not a hypothesis. The L3 cut is **verb + measurable threshold + horizon** in every hypothesis, with explicit leading and lagging metrics.
 
 **Input.** `01-csa.md` (baseline KPIs), `02-atx-redesign.md` (which tasks ATX moved), and — where a prototype was run — `04-prototype-brief.md` from Kata K 1.D.5 (the validated / falsified evidence on the binding factor).
+> Input fallback — if you skipped earlier katas, use `./modules/100-consulting-sme/artefacts/100-deep/_fallbacks/1.D.2.sample.md`, `1.D.3.sample.md`, and `1.D.5.sample.md` for the baseline, redesign, and prototype inputs. (Dependency-fallback rule.)
 
 **Goal.** `05-metrics-hypotheses.md` containing: 2–3 hypotheses (each in the form *"AI [action] [metric] by [threshold] within [horizon]"*) · leading metrics that predict each lagging KPI · one sketched experiment per hypothesis (treatment / control / measurement cadence) · a mock-environment calibration target per hypothesis.
 
@@ -354,6 +364,7 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.6.sample.md
 **Challenge.** AI roadmaps skip change management. The L3 cut is to name **what the steering committee will reject in this phase** per phase — surfacing the political reality before it surfaces uninvited.
 
 **Input.** `03-viability.md` and `05-metrics-hypotheses.md`.
+> Input fallback — if you skipped earlier katas, use `./modules/100-consulting-sme/artefacts/100-deep/_fallbacks/1.D.4.sample.md` and `1.D.6.sample.md`. (Dependency-fallback rule.)
 
 **Goal.** `06-roadmap.md` (+ one-page visual export) containing three phases (pilot · scale · embed) with: entry / exit criteria per phase · RACI delta table vs current state · governance touchpoints (which committee approves what) · one line per phase on *"what the steering committee will reject in this phase."*
 
@@ -407,6 +418,7 @@ dependency_fallback: artefacts/100-deep/_fallbacks/1.D.7.sample.md
 **Challenge.** TCO commonly misses change-management cost (training, governance overhead, communication, transition support). The L3 cut forces a **change-management line item per phase** with a named cost.
 
 **Input.** Everything from Katas K 1.D.1 → K 1.D.7.
+> Input fallback — if you skipped earlier katas, use the matching `1.D.<n>.sample.md` files in `./modules/100-consulting-sme/artefacts/100-deep/_fallbacks/` for any inputs you're missing. (Dependency-fallback rule.)
 
 **Goal.** `07-business-case.pdf` (5-slide exec pack) + `07-business-case-summary.md` (1-page summary) containing: TCO across 3-year horizon with named assumption sources · value capture vs CSA baseline with eval-shaped measurement · sensitivity table on top-2 risks (move ±20% on top-2 drivers from Kata K 1.W.7 sensitivity) · change-management cost line per phase from Kata K 1.D.7.
 

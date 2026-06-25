@@ -4,7 +4,7 @@ series_id: 4.D
 module_id: 400
 title: Deep kata series — build the architecture-automation agents and design the AI-native architecture layer
 created: 2026-05-30
-last_reviewed: 2026-06-17
+last_reviewed: 2026-06-24
 status: review
 persona: role-specialist
 reference_case: A
@@ -34,6 +34,8 @@ The agent contract format follows Deep Theory §4.6 (Handoff & Support) — agen
 **Series output:** `meridian-arch-agents/` with `arch-impact/`, `governance-check/`, `handoff-gen/`, `docs-gen/`, `phase3-ai-arch/`.
 
 ---
+
+> **Katas are offered for inspiration, not direct reuse in production setup.** If not adjusted and grounded in your context, they may produce unpredictable and unverified results.
 
 ##### Kata K 4.D.1 — Build an Architecture Impact Analysis Agent (Flagship)
 

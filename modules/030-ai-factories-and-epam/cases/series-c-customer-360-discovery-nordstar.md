@@ -4,7 +4,7 @@ series_id: 0.W.C
 module_id: 30
 title: Series C — Customer 360 Discovery Sprint on Case C (Nordstar Materials)
 created: 2026-05-28
-last_reviewed: 2026-05-28
+last_reviewed: 2026-06-24
 status: draft
 persona: cross-role-learner
 reference_case: C
@@ -53,6 +53,8 @@ Eight rows across six katas. Series C deliberately swaps Series A's prototype me
 ---
 
 ## Katas
+
+> **Katas are offered for inspiration, not direct reuse in production setup.** If not adjusted and grounded in your context, they may produce unpredictable and unverified results.
 
 ##### Kata K 0.W.C.1 — Capture the sales director's pain memo
 

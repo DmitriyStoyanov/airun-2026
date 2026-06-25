@@ -3,7 +3,7 @@ type: foundation-module
 module_id: "010"
 title: Onboarding
 created: 2026-05-25
-last_reviewed: 2026-06-15
+last_reviewed: 2026-06-24
 status: review
 prerequisites: []
 carries_forward_to: ["020", "1111"]
@@ -161,6 +161,10 @@ Trust in an AI tool comes from using it — seeing where it helps, where it drif
 **Team kata (optional):** 3 people run the same kata for 10 minutes independently, then compare for 5. Three prompts, three outputs, three readings of what worked — that comparison is the learning.
 
 Use your current account or client scenario as the kata input wherever you can. Where that is not possible, the reference cases in §2 are ready to use.
+
+> **Katas are offered for inspiration, not direct reuse in production setup.** If not adjusted and grounded in your context, they may produce unpredictable and unverified results.
+
+The goal of this course is to teach you how to integrate work components from different roles into a single pipeline — much like an AI Factory — along with all the skills needed to support that process. Katas are a concept, not a tool to be applied literally. For your specific work, adapt everything to your own setup and context. Use these katas as a source of inspiration and a way to refine your skills.
 
 > ⚠️ **Client-data rule.** Katas reference a range of tools to show market options. If a tool is not EPAM-approved (DIAL, CodeMie, ELITEA, EPAM Digital Platform), do not use it with customer or sensitive EPAM information. Use a reference case or a non-confidential version of your running case. Follow the [EPAM Acceptable Use of AI Policy](https://policy.epam.com/pages/policies/epam-acceptable-use-of-ai) and the [mandatory process guidelines](https://kb.epam.com/spaces/EPMMACD/pages/1976786498/Mandatory+Process+Guidelines+Acceptable+use+of+AI+at+EPAM).
 

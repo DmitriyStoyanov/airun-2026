@@ -4,7 +4,7 @@ series_id: 9.W
 module_id: 900
 title: Wide kata series — threat-model one solution end-to-end
 created: 2026-05-29
-last_reviewed: 2026-06-19
+last_reviewed: 2026-06-24
 status: review
 persona: non-role-learner
 reference_case: A
@@ -37,6 +37,8 @@ If you use your own project, describe the solution in one paragraph before K 9.W
 The threat model, scored risk register, and evidence pack this chain produces are the security deliverables a delivery team owns and tracks before a solution enters production; the OWASP LLM Top 10 and risk-rating references behind the threat work are linked in the module Materials (**900-SECURITY:Materials**, curriculum repo: `./modules/900-security/900-materials-links.md`).
 
 ---
+
+> **Katas are offered for inspiration, not direct reuse in production setup.** If not adjusted and grounded in your context, they may produce unpredictable and unverified results.
 
 ##### Kata K 9.W.1 — Map the system's surface
 

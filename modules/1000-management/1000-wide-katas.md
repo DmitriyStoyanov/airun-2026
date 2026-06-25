@@ -4,7 +4,7 @@ series_id: 10.W
 module_id: 1000
 title: Wide kata series — generate an RFP and assemble a defensible proposal pack
 created: 2026-05-28
-last_reviewed: 2026-06-19
+last_reviewed: 2026-06-24
 status: review
 persona: non-role-learner
 reference_case: learner-project
@@ -46,6 +46,8 @@ katas: [10.W.1, 10.W.2, 10.W.3, 10.W.4, 10.W.5, 10.W.6, 10.W.7, 10.W.8]
 > - **Blended delivery** — the on-/near-/off-shore mix that sets the rate a staffing variant is costed against.
 
 ---
+
+> **Katas are offered for inspiration, not direct reuse in production setup.** If not adjusted and grounded in your context, they may produce unpredictable and unverified results.
 
 ##### Kata K 10.W.1 — Generate the RFP
 

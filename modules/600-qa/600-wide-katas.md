@@ -4,7 +4,7 @@ series_id: 6.W
 module_id: 600
 title: Wide kata series — risk-based test strategy and a shippable test report
 created: 2026-05-27
-last_reviewed: 2026-06-17
+last_reviewed: 2026-06-24
 status: review
 persona: non-role-learner
 reference_case: A
@@ -122,6 +122,8 @@ This gives up the speed advantage of agent execution. It does not give up the di
 - **The agent claims it cannot use the tool.** Some Claude Desktop / Cursor releases require explicit tool-use permission per session. When the agent asks to use the `playwright` tool, click Allow. If you do not see the prompt, check the client's tool-permissions settings.
 
 ---
+
+> **Katas are offered for inspiration, not direct reuse in production setup.** If not adjusted and grounded in your context, they may produce unpredictable and unverified results.
 
 ##### Kata K 6.W.1 — Write the one-page test plan
 

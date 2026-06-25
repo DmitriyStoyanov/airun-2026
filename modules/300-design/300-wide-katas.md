@@ -4,7 +4,7 @@ series_id: 3.W
 module_id: 300
 title: Wide kata series — redesign a journey from evidence into an agent-ready handoff
 created: 2026-05-27
-last_reviewed: 2026-06-19
+last_reviewed: 2026-06-24
 status: review
 persona: non-role-learner
 reference_case: A
@@ -32,6 +32,8 @@ katas: [3.W.1, 3.W.2, 3.W.3, 3.W.4, 3.W.5, 3.W.6, 3.W.7, 3.W.8]
 > *How to read every kata.* Each title starts with a verb. Each kata is hard-capped at ~15 minutes — when a step runs long, stop and use the supplied template. Read each kata as **produce vs consume**: the **Goal** is the file you *produce* (save it to the artefact folder above), and the **Input** is what you *consume* from the previous kata — with a **Fallback** sample so you can join mid-series without the previous file. Two katas (K 3.W.2 heuristic review, K 3.W.4 synthesis) include an adversarial AI step — run it in a **fresh AI session**, never the one that produced the work.
 >
 > *Pick your subject once.* Use a real AI feature from your project if you have one; otherwise run on **Reference Cases** — Case A (Learn portal or curriculum repo: `./modules/001-reference-cases.md`). The whole series anchors on one Meridian feature: the **cross-channel availability / click-&-collect assistant** — the AI surface that tells a shopper whether an item is really on the shelf at a nearby store before they reserve it and drive over. Stay on it across all eight katas so the artefacts compound.
+
+> **Katas are offered for inspiration, not direct reuse in production setup.** If not adjusted and grounded in your context, they may produce unpredictable and unverified results.
 
 ##### Kata K 3.W.1 — Frame the job & gate the AI
 

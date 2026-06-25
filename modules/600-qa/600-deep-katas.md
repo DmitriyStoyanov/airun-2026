@@ -4,7 +4,7 @@ series_id: 6.D
 module_id: 600
 title: Deep kata series — a runnable eval pack for an AI customer-service assistant
 created: 2026-05-27
-last_reviewed: 2026-06-17
+last_reviewed: 2026-06-24
 status: review
 persona: role-specialist
 reference_case: A
@@ -40,6 +40,8 @@ katas: [6.D.1, 6.D.2, 6.D.3, 6.D.4, 6.D.5, 6.D.6]
 **One non-negotiable rule for this block.** **Kata 6.D.4 (Red-team) must run in a fresh session** — a new chat or a new API context that does not have the rubric or the golden set already loaded. Adversarial work in the same session as the work that produced the artefact becomes theatre: the red-team will avoid the prompts the rubric already catches. The discipline is the same as code authors not running their own security review.
 
 ---
+
+> **Katas are offered for inspiration, not direct reuse in production setup.** If not adjusted and grounded in your context, they may produce unpredictable and unverified results.
 
 ##### Kata K 6.D.1 — Author and calibrate the eval rubric
 

@@ -4,7 +4,7 @@ series_id: 8.D
 module_id: 800
 title: "Deep kata series — six runnable ops-agent specs"
 created: 2026-05-18
-last_reviewed: 2026-06-17
+last_reviewed: 2026-06-24
 status: review
 persona: role-specialist
 reference_case: learner-project
@@ -79,6 +79,8 @@ artefacts/800-deep/
 Every kata that produces an agent spec must include at least one **eval / refusal example** the agent would fail or escalate, written in a *fresh session* of the agentic dev tool. Same-session evals rubber-stamp the agent's own drafts, so the fresh session is non-negotiable.
 
 ---
+
+> **Katas are offered for inspiration, not direct reuse in production setup.** If not adjusted and grounded in your context, they may produce unpredictable and unverified results.
 
 ##### Kata K 8.D.1 — Build an autoscaling-decision agent for AI inference
 

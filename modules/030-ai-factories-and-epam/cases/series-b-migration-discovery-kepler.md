@@ -4,7 +4,7 @@ series_id: 0.W.B
 module_id: 30
 title: Series B — Migration Discovery Sprint on Case B (Kepler Insurance)
 created: 2026-05-28
-last_reviewed: 2026-05-28
+last_reviewed: 2026-06-24
 status: draft
 persona: cross-role-learner
 reference_case: B
@@ -53,6 +53,8 @@ Eight rows across six katas — comfortably above the 9-box gate's minimum of th
 ---
 
 ## Katas
+
+> **Katas are offered for inspiration, not direct reuse in production setup.** If not adjusted and grounded in your context, they may produce unpredictable and unverified results.
 
 ##### Kata K 0.W.B.1 — Capture an application-owner intake voice memo
 

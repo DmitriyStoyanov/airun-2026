@@ -4,7 +4,7 @@ series_id: 1.W
 module_id: 100
 title: Wide kata series — ambiguous intent to an exec-ready opportunity pack
 created: 2026-05-25
-last_reviewed: 2026-06-17
+last_reviewed: 2026-06-24
 status: review
 persona: non-role-learner
 reference_case: A
@@ -37,6 +37,8 @@ katas: [1.W.1, 1.W.2, 1.W.3, 1.W.4, 1.W.5, 1.W.6, 1.W.7, 1.W.8, 1.W.9]
 >
 > *Default tool.* This series runs on **CodeMie** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#codemie`) — EPAM's AI-powered automation platform ([codemie.lab.epam.com](https://codemie.lab.epam.com/)) — as the default surface for every drafting, scoring, and critique step. (The two Deep Research steps, K 1.W.2–K 1.W.3, run on a Deep Research tool per the callout above.) It is the EPAM-sanctioned default for discovery and opportunity-shaping work. Outside EPAM, any general AI chat works identically — DIAL, or Claude / ChatGPT on the free tier — so every kata below stays runnable; the skill is the workflow, not the tool. For the fresh-session step (K 1.W.9), open a new CodeMie conversation (or a different chat).
 
+> **Katas are offered for inspiration, not direct reuse in production setup.** If not adjusted and grounded in your context, they may produce unpredictable and unverified results.
+
 ##### Kata K 1.W.1 — Pick a narrow industry playground in five lines
 
 **Time:** ~10 min | **Difficulty:** Beginner
@@ -50,15 +52,15 @@ katas: [1.W.1, 1.W.2, 1.W.3, 1.W.4, 1.W.5, 1.W.6, 1.W.7, 1.W.8, 1.W.9]
 
 **Input.** Your current engagement's industry context, or Case A (Meridian — mid-market omnichannel retail) or Case B (Kepler — multinational P&C insurance).
 
-**Goal.** A 5-line `00-playground.md`: industry · region · revenue band · regulatory pressure (1 line) · dominant business problem (1 line).
+**Goal.** A `00-playground.md` whose **body is exactly 5 lines** — industry · region · revenue band · regulatory pressure (1 line) · dominant business problem (1 line) — under a short bookkeeping frontmatter. The frontmatter is metadata; it doesn't count toward the 5.
 
 **Superpower moment.** In ten minutes you turn a vague industry label into a scope an AI can reason about precisely.
 
 **Steps.**
-1. Create `00-playground.md` (Markdown) with frontmatter: `case`, `industry`, `region`, `date`. Fill those four from your own engagement or a Reference Case. (Alternative: paste your case context and ask the assistant to propose the 5-line structure, then edit it down.)
-2. In the body, pick a specific industry + region + revenue band (e.g. *"mid-size EU grocery retailer, €1–5B revenue"*). On a Reference Case, narrow to a sub-segment.
-3. Ask the assistant for the 3-bullet economics of that segment — one prompt, no follow-up hunt.
-4. Write the regulatory line (two named regulations, not *"varies"* — it seeds the regulatory-shift scan in K 1.W.2) and the dominant problem as a measurable pain. Trim to 5 lines and save `00-playground.md`.
+1. Create `00-playground.md` (Markdown) with bookkeeping frontmatter only: `case`, `date`. (Industry and region live in the 5 body lines below — don't write them twice.)
+2. Write body lines 1–3 — industry, region, revenue band — specific (e.g. *"mid-size EU grocery retailer, €1–5B revenue"*). On a Reference Case, narrow to a sub-segment.
+3. Ask the assistant for the 3-bullet economics of that segment — one prompt, no follow-up hunt. **Use those bullets to sharpen lines 1–3; don't paste them into the file — they're scratch, not deliverable.**
+4. Write line 4 (regulatory: two named regulations, not *"varies"* — it seeds the regulatory-shift scan in K 1.W.2) and line 5 (the dominant problem as a measurable pain). Save and confirm the body is 5 lines.
 
 > **Cap.** Undecided on the segment at 5 minutes? Adopt the published Reference Case sub-segment and move on — a committed scope beats a perfect one.
 
@@ -223,7 +225,7 @@ dependency_fallback: artefacts/100-wide/_fallbacks/1.W.4.sample.md
 
 **Input.** The surviving pains from `03-research-audit.md` (K 1.W.4), grounded by `01-context-brief.md`. Fallback: three audited pain points from `1.W.4.sample.md`.
 
-**Goal.** `04-use-cases.md`: 10 candidate use cases mapped to the pains, each scored value (1–5) × feasibility (1–5) with one-line rationale, top 3 picked with a commodity check.
+**Goal.** `04-use-cases.md`: 10 candidate use cases generated against the pains and deduped, each surviving candidate scored value (1–5) × feasibility (1–5) with one-line rationale, top 3 picked with a commodity check.
 
 **Superpower moment.** A top-three shortlist that has already survived a commodity check — no one funds something a vendor sells off the shelf.
 
@@ -231,7 +233,7 @@ dependency_fallback: artefacts/100-wide/_fallbacks/1.W.4.sample.md
 1. Prompt for 10 use cases against the 3 pains: one classical-ML, one generative, one agentic option per pain where plausible.
 2. **Dedup pass:** *"Which of these are duplicates or near-duplicates? Consolidate near-duplicates into one entry; flag partial overlaps for me to resolve — don't auto-merge partials."* (Idea Deduplication is a named L3 intake activity — Wide Theory Block 5.)
 3. Score each survivor value × feasibility, one line per dimension. Pick top 3 by *value × feasibility*.
-4. Commodity-check each of the top 3: *"Is this already commodity — multiple vendors, standardised, low switching cost?"* If yes, swap in the next non-commodity use case. Save the 10 scored use cases + the top 3 to `04-use-cases.md`.
+4. Commodity-check each of the top 3: *"Is this already commodity — multiple vendors, standardised, low switching cost?"* If yes, swap in the next non-commodity use case. Save the scored survivors + the top 3 to `04-use-cases.md`.
 
 **Tips:**
 - Everything scores 4×4 → you graded on enthusiasm. Force at least two scores below 3, with rationale.

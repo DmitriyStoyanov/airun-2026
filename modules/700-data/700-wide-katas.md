@@ -4,7 +4,7 @@ series_id: 7.W
 module_id: 700
 title: Wide kata series — build an AI-first bronze→silver→gold pipeline and hand it to an agent
 created: 2026-05-26
-last_reviewed: 2026-06-15
+last_reviewed: 2026-06-24
 status: review
 persona: non-role-learner
 reference_case: C
@@ -34,6 +34,8 @@ katas: [7.W.1, 7.W.2, 7.W.3, 7.W.4, 7.W.5, 7.W.6, 7.W.7]
 > **No "do it manually first, then try it with AI."** AI is in the loop from the first keystroke. That is the L3 method of data work, and the ADLC names it the default mode of delivery — a human directs and verifies, an agent produces.
 
 ---
+
+> **Katas are offered for inspiration, not direct reuse in production setup.** If not adjusted and grounded in your context, they may produce unpredictable and unverified results.
 
 ##### Kata K 7.W.1 — Set up your data workspace with AI
 

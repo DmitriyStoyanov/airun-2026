@@ -4,7 +4,7 @@ series_id: 7.D
 module_id: 700
 title: Deep kata series — ship a governed data product pack
 created: 2026-05-26
-last_reviewed: 2026-06-15
+last_reviewed: 2026-06-24
 status: review
 persona: role-specialist
 reference_case: C
@@ -42,6 +42,8 @@ These seven katas are for data specialists. Each kata runs ~30 minutes, includin
 **Safety preflight.** Before saving any kata artefact, inspect it for secrets, credentials, customer data, private URLs, and access tokens. Never paste production secrets or customer data into an AI tool. Redact sensitive fields or keep sensitive artefacts in an approved internal location only.
 
 ---
+
+> **Katas are offered for inspiration, not direct reuse in production setup.** If not adjusted and grounded in your context, they may produce unpredictable and unverified results.
 
 ##### Kata K 7.D.1 — Specify a governed data product
 

@@ -72,3 +72,5 @@ Three quick checks:
 If all three are checked — you are ready.
 
 If not — use the 🔍 Check your thinking prompts in the relevant block to close the gap before proceeding.
+
+> **Katas are offered for inspiration, not direct reuse in production setup.** If not adjusted and grounded in your context, they may produce unpredictable and unverified results.

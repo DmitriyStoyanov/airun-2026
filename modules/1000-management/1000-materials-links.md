@@ -18,7 +18,7 @@
 - **Project context and client-results brief** → `00-project-context.md` *(K 10.D.1 · skeleton below.)*
 - **Stakeholder map** → `01-stakeholders.md` *(K 10.D.2 · skeleton below.)*
 - **Staffing and capability scenario** → `02-staffing-scenario.xlsx` or `02-staffing-scenario.md` *(K 10.D.3 · skeleton below.)*
-- **Project second brain and status loop** → `03-command-center.md` *(K 10.D.4 · skeleton below.)*
+- **Project second brain and status loop** (an LLM-wiki page) → `03-command-center.md` *(K 10.D.4 · skeleton below.)*
 - **Outcome-tied maturity baseline** → `04-maturity-baseline.md` *(K 10.D.5 · skeleton below.)*
 - **Outcome-tied operating model** → `05-operating-model.md` *(K 10.D.6 · skeleton below.)*
 - **Quality, risk, and Safe Harbor gates** → `06-gates.md` *(K 10.D.7 · skeleton below.)*
@@ -39,7 +39,7 @@
 | Asset / Skill / agent governance | Git repo (`/.claude/skills`, `/.claude/agents`, `/.claude/commands`); Cursor rules; team prompt library | K 10.3 (Final Kata) |
 | Meeting capture & action management | Otter; Fireflies; Granola; Read.ai; native Teams / Zoom transcripts | §0.3 operational automation; K 10.D.4 source input |
 | People, team, and knowledge discovery | EPAM Radar MCP server where available; EPAM people-search paths; Telescope; approved internal knowledge search | K 10.D.3–4 |
-| Project second brain and status reporting | Confluence; Git repo; SharePoint; Jira; DIAL; approved MCP-connected sources | K 10.D.4, K 10.D.8 |
+| Project second brain and status reporting | Confluence; Git repo; SharePoint; Jira; DIAL; approved MCP-connected sources (incl. a filesystem/Git MCP pointed at `artefacts/1000-deep/` — no EPAM licence) | K 10.D.4, K 10.D.8 |
 | Maturity assessment | The [AI-SDLC Maturity Framework](https://leap.epam.com/sp/ai-maturity-program/framework) rubric (canonical EPAM model) | K 10.W.7 |
 | Role-agent build (Final Kata) | Claude Skills; Claude Code sub-agents; OpenAI Agents SDK | K 10.3 |
 
@@ -358,7 +358,14 @@ Treat Radar/MCP or people-search output as candidate evidence until availability
 
 **Project second brain and status loop** *(K 10.D.4 · skeleton below)*
 ```
-# {{PROJECT}} — command center
+---
+title: {{PROJECT}} — project second brain (LLM wiki)
+project_id: {{slug}}
+updated: {{date}}
+owners: {{role per section}}
+tags: [second-brain, status-loop]
+---
+# {{PROJECT}} — command center (your project second brain · LLM-wiki page)
 ## Source map
 | Source | Location | Owner | Freshness rule | Privacy / Safe Harbor boundary | Used in status? |
 | --- | --- | --- | --- | --- | --- |

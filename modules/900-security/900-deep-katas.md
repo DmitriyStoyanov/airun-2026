@@ -4,7 +4,7 @@ series_id: 9.D
 module_id: 900
 title: Deep kata series — build the governance pack that gates a Tier 3 AI system, then hunt its vulnerabilities with an agent
 created: 2026-05-29
-last_reviewed: 2026-06-19
+last_reviewed: 2026-06-24
 status: review
 persona: role-specialist
 reference_case: learner-project
@@ -50,6 +50,8 @@ The running case maps to a standard **AI governance** regime (the AI system regi
 > *Note on time.* Each kata is capped at 30 min and folds work that earlier drafts split across sub-steps. If a kata overflows, finish the named primary artefact first and carry the rest to a further-reading note — the cap is hard (`katas.md` §9).
 
 ---
+
+> **Katas are offered for inspiration, not direct reuse in production setup.** If not adjusted and grounded in your context, they may produce unpredictable and unverified results.
 
 ##### Kata K 9.D.1 — Decompose the use case
 

@@ -419,6 +419,9 @@ The four-block model of the L3 PROD/BA daily workflow (Module 200 — PROD/BA): 
 ### Product Context (layer)
 The second of the four Architecture Context layers. Holds feature scope, AI feature boundaries (where AI starts and ends in the user journey), user behaviours, success criteria, and acceptance thresholds. Owned by the PROD/BA; enriched at the architecture level. Consumed by AI BA and AI QA agents alongside Business Context.
 
+### Project second brain
+The governed project-memory system a PM/DM builds in Module 1000 (Delivery & PM), Deep kata K 10.D.4 — the carry-forward `03-command-center.md`. Built as an LLM-wiki page (YAML frontmatter + named sections): a source map with owner, freshness rule, and privacy/Safe Harbor boundary per source; MCP/Radar search notes; a weekly status-report skeleton; and an approved-source prompt. An assistant reads it over MCP (e.g. a filesystem or Git server pointed at the artefact folder) to produce a current status report without re-reading scattered chats. Distinct from a folder dump: every source carries an owner, a freshness rule, and a retirement rule. See LLM-wiki page, MCP (Model Context Protocol), MCP Server.
+
 ### Prompt injection
 A class of attack where untrusted text (user input, retrieved content, document, tool output) reaches the model and is interpreted as instructions, bypassing the system prompt or escalating privileges. Direct prompt injection uses user input; indirect prompt injection uses retrieved content or tool output. Listed in OWASP Top 10 for LLM Applications. Validated by the red-team eval suite, not by system-prompt wording. See Module 900 §9.2; the attack is validated by the red-team run in Kata K 9.D.4.
 

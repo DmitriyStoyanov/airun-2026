@@ -4,7 +4,7 @@ series_id: 3.D
 module_id: 300
 title: Deep kata series — run the AI Practitioner bridge for one contained AI feature
 created: 2026-05-27
-last_reviewed: 2026-06-19
+last_reviewed: 2026-06-24
 status: review
 persona: role-specialist
 reference_case: A
@@ -19,23 +19,25 @@ katas: [3.D.1, 3.D.2, 3.D.3, 3.D.4, 3.D.5, 3.D.6, 3.D.7, 3.D.8, 3.D.9]
 
 ### 3.2 — Deep kata series (role specialists only)
 
-> *Specialist outcome:* an **AI Practitioner Bridge Pack** for one Meridian feature: feasibility verdict, evidence-traced synthesis, semantic-risk / governance gate, project prompt rules, audited behavioural concept, conversational happy/sad paths, AI-aware SPEC + AC, prototype evidence path, trust surface + AI risk register, and evaluation / feedback loop.
+*Specialist outcome:* an **AI Practitioner Bridge Pack** for one Meridian feature: feasibility verdict, evidence-traced synthesis, semantic-risk / governance gate, project prompt rules, audited behavioural concept, conversational happy/sad paths, AI-aware SPEC + AC, prototype evidence path, trust surface + AI risk register, and evaluation / feedback loop.
 
-> *Goal:* move one contained AI feature from "should we use AI here?" to an agent-ready, trust-aware, observable feature slice. You keep the feature inside the Practitioner bridge: AI may ship inside the product, but AI-native systems, org-wide MCP infrastructure, systemic trust governance, and regulated policy calls are flagged and escalated.
+*Goal:* move one contained AI feature from "should we use AI here?" to an agent-ready, trust-aware, observable feature slice. You keep the feature inside the Practitioner bridge: AI may ship inside the product, but AI-native systems, org-wide MCP infrastructure, systemic trust governance, and regulated policy calls are flagged and escalated.
 
-> *Persona:* role-specialist — UX, Visual, Service, Product, and Content designers who own the AI feature surface and handoff.
+*Persona:* role-specialist — UX, Visual, Service, Product, and Content designers who own the AI feature surface and handoff.
 
-> *Superpower moment:* a stakeholder can see why AI belongs, what the assistant may promise, how an agent can build the surface, where trust can fail, and how the team will improve the feature after launch.
+*Superpower moment:* a stakeholder can see why AI belongs, what the assistant may promise, how an agent can build the surface, where trust can fail, and how the team will improve the feature after launch.
 
-> *Reference case:* use your live AI feature if you have one. Otherwise use Case A — Meridian Retail Group — and keep the anchor feature constant: the cross-channel availability / click-and-collect assistant that estimates whether an item is really collectable at a nearby store without over-promising.
+*Reference case:* use your live AI feature if you have one. Otherwise use Case A — Meridian Retail Group — and keep the anchor feature constant: the cross-channel availability / click-and-collect assistant that estimates whether an item is really collectable at a nearby store without over-promising.
 
-> *Artefact folder (curriculum repo):* `./modules/300-design/artefacts/300-deep/`. This is your working folder. The `_fallbacks/` subfolder holds short worked samples you can use if you join mid-series or if a prior kata is missing.
+*Artefact folder (curriculum repo):* `./modules/300-design/artefacts/300-deep/`. This is your working folder. The `_fallbacks/` subfolder holds short worked samples you can use if you join mid-series or if a prior kata is missing.
 
-> *Learner scaffolding:* each kata keeps the house kata form, but carries one small calibration aid inside the allowed fields: a reduced first pass in `Tips:`, a copy-ready prompt or template inside `Steps`, and a pass signal in the artefact description or tips. Use those aids when you are learning the move; keep the artefact itself compact.
+*Learner scaffolding:* each kata keeps the house kata form, but carries one small calibration aid inside the allowed fields: a reduced first pass in `Tips:`, a copy-ready prompt or template inside `Steps`, and a pass signal in the artefact description or tips. Use those aids when you are learning the move; keep the artefact itself compact.
 
 > *Series shape note:* this track stays inside the course's nine-kata Deep-series budget by combining research synthesis and governance into K 3.D.2. The trust/HITL work lands in K 3.D.8, where the trust surface, HITL checkpoint, error states, emitted AI-AC, and AI risk register build on the scoped, specified, and prototyped feature.
 
-> *Optional setup:* K 3.D.7 has a full Figma MCP -> coding-agent path for teams with approved access to Figma, UUI, Code Connect, Claude Code / Cursor / CodeMie Claude, and the Figma Model Context Protocol (MCP). If that path is not available, run the no-MCP fallback and produce the same handoff evidence without connecting live tooling.
+> *Optional setup:* K 3.D.7 has a full Figma MCP → coding-agent path for teams with approved access to Figma, UUI, Code Connect, Claude Code / Cursor / CodeMie Claude, and the Figma Model Context Protocol (MCP). If that path is not available, run the no-MCP fallback and produce the same handoff evidence without connecting live tooling.
+
+> **Katas are offered for inspiration, not direct reuse in production setup.** If not adjusted and grounded in your context, they may produce unpredictable and unverified results.
 
 ##### Kata K 3.D.1 — Gate the AI feature and boundary
 
@@ -81,7 +83,7 @@ katas: [3.D.1, 3.D.2, 3.D.3, 3.D.4, 3.D.5, 3.D.6, 3.D.7, 3.D.8, 3.D.9]
 4. Name the data sources, freshness window, user-visible consequence of a false answer, and any privacy / regulatory concern.
 5. Write `Go / Conditional / No-go`, then add a one-line reason a product owner can read aloud.
 6. Add the boundary: what stays feature-scope, what escalates to AI-native / legal / architecture / DesignOps.
-7. Draw a three-step service sketch with four rows: User Actions, Frontstage UI, Backstage Systems, Support Processes. Mark the stock feed as a backstage system; if the model becomes its own actor with an Observe -> Orient -> Decide -> Act loop, move that line into the escalation note.
+7. Draw a three-step service sketch with four rows: User Actions, Frontstage UI, Backstage Systems, Support Processes. Mark the stock feed as a backstage system; if the model becomes its own actor with an Observe → Orient → Decide → Act loop, move that line into the escalation note.
 
 **Human-owned call.** The final verdict and escalation line are yours. AI may list risks; it does not decide whether the feature should exist.
 
@@ -128,7 +130,7 @@ dependency_fallback: artefacts/300-deep/_fallbacks/3.D.1.sample.md
 
 **Steps.**
 1. Paste or summarise only approved evidence.
-2. Prompt for themes in a strict "claim -> evidence -> risk" format.
+2. Prompt for themes in a strict "claim → evidence → risk" format.
    ```text
    You are a UX research synthesist. Cluster the approved Meridian evidence into 3 themes.
 
@@ -471,7 +473,7 @@ dependency_fallback: artefacts/300-deep/_fallbacks/3.D.7.sample.md
 ```
 
 **Time:** ~30 min | **Difficulty:** Advanced | **Audience:** role-specialist
-**Micro-skill:** mental-model audit, trust artifacts, HITL classification, error states, emitted AC, and AI risk register.
+**Micro-skill:** mental-model audit, trust artefacts, HITL classification, error states, emitted AC, and AI risk register.
 
 **Tools, cost, and access.**
 - Primary: Figma / FigJam / Excalidraw or markdown; spreadsheet for the risk register.
@@ -506,7 +508,7 @@ dependency_fallback: artefacts/300-deep/_fallbacks/3.D.7.sample.md
    For each gap, return:
    - user sentence
    - moment in the flow
-   - trust artifact that would close it
+   - trust artefact that would close it
    - risk owner role
 
    Do not invent generic risks. Tie every row to the Meridian behaviour above.
@@ -528,7 +530,7 @@ dependency_fallback: artefacts/300-deep/_fallbacks/3.D.7.sample.md
 - If the trust pack is too broad, design one confidence cue in two strategy-distinct versions, classify 3 actions, and write 5 risk rows.
 - "Users may be confused" is not a mental-model gap.
 - Risk owner cannot be "team" or "TBD."
-- At 30 minutes, make first-pass artifacts. Production polish belongs after the kata.
+- At 30 minutes, make first-pass artefacts. Production polish belongs after the kata.
 - Trust variations must differ by strategy: inline low-prominence freshness text versus a gated confirmation before requesting a hold is a real difference; two colours on the same chip is not.
 
 **Outcome.** The course's trust/HITL/risk core is now positioned inside the full Practitioner bridge.

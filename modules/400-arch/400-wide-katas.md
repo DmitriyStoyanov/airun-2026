@@ -4,7 +4,7 @@ series_id: 4.W
 module_id: 400
 title: Wide kata series — take an ambiguous problem to a defensible, stress-tested architecture
 created: 2026-05-30
-last_reviewed: 2026-06-19
+last_reviewed: 2026-06-24
 status: review
 persona: non-role-learner
 reference_case: A
@@ -32,6 +32,8 @@ The tool in every kata is a generic AI assistant (EPAM DIAL, or ChatGPT / Claude
 **Pack artefacts:** `meridian-arch-pack/` with `00-discovery-context.md`, `00-options.md`, `01-context.mmd`, `02-containers.mmd`, `03-flow-instore-cart.mmd`, `03-deps.mmd`, `03-integrations.md`, `04-adr-001..003.md`, `05-patterns.md`, `06-nfrs.md`, `06-nfrs.yaml`, `07-adversarial.md`.
 
 ---
+
+> **Katas are offered for inspiration, not direct reuse in production setup.** If not adjusted and grounded in your context, they may produce unpredictable and unverified results.
 
 ##### Kata K 4.W.1 — Mine the Architecture Context
 

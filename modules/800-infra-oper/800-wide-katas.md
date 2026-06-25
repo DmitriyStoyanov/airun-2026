@@ -4,7 +4,7 @@ series_id: 8.W
 module_id: 800
 title: "Wide kata series — read and ready one cloud-hosted app end-to-end"
 created: 2026-05-30
-last_reviewed: 2026-06-17
+last_reviewed: 2026-06-24
 status: review
 persona: non-role-learner
 reference_case: learner-project
@@ -38,6 +38,8 @@ The artefacts compound into one pack, so switching subject mid-series breaks the
 *Artefact folder (curriculum repo):* `./modules/800-infra-oper/artefacts/800-wide/` — you can find output examples there.
 
 ---
+
+> **Katas are offered for inspiration, not direct reuse in production setup.** If not adjusted and grounded in your context, they may produce unpredictable and unverified results.
 
 ##### Kata K 8.W.1 — Map where the app runs
 
