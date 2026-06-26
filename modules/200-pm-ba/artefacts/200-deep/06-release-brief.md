@@ -9,7 +9,7 @@ date: 2026-05-26
 routes to a human.
 
 ## Eval-score gates (must pass to release)
-- Factuality ≥ 90% on the golden set (currently 90% overall; **94% domestic, 71% multilingual** — multilingual blocks release).
+- Factuality ≥ 90% on the golden set (currently 86% overall; **~89% domestic, 60% multilingual** — multilingual blocks release).
 - Refusal correctness ≥ 95% on the safety set (currently 96% — pass).
 - Hallucination ≤ 2% (currently 1.5% — pass).
 

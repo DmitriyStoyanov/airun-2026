@@ -48,6 +48,14 @@ Risk accepted: Azure specialist availability must be confirmed by week 2.
 
 ## 03-command-center.md
 
+```yaml
+title: Command center — project second brain
+owner: delivery lead
+date: 2026-06-01
+freshness_rule: refresh the source map weekly; re-confirm owners after any steering change
+safe_harbor: no confidential client data in public tools; PII removed before cloud reasoning unless the data owner authorizes
+```
+
 ### Source map
 
 | Source | Location | Owner | Freshness rule | Privacy / Safe Harbor boundary | Used in status? |

@@ -4,7 +4,7 @@ series_id: 7.W
 module_id: 700
 title: Final Kata — Wide Pipeline to Governed Data Product
 created: 2026-05-26
-last_reviewed: 2026-06-15
+last_reviewed: 2026-06-26
 status: final
 persona: all-learners
 reference_case: synthetic-retail-pipeline
@@ -49,7 +49,7 @@ The file works along the EPAM ADLC — Analytics Development Life Cycle (course 
 
 Pull everything from **one** project, or from the **synthetic retail pipeline** (the Wide **reference case** — course Glossary, Learn portal or curriculum repo: `./modules/000-glossary.md#running-case`) if you don't have a live project — the synthetic pipeline is the worked example used throughout this kata, so you can copy it line by line.
 
-- Your **Wide kata outputs**: `pipeline-kata.ipynb`, `bronze/`, `silver/transactions_clean.parquet`, `gold/daily_sales_by_category.parquet`, `gold/returns_rate.parquet`, the DQ check suite, `app.py`, and `by-hand-vs-agent.md`.
+- Your **Wide kata outputs**: `pipeline-kata.ipynb`, `bronze/`, `silver/transactions_clean.parquet`, `gold/daily_sales_by_category.parquet`, `gold/returns_rate.parquet`, the DQ check suite, `app.py`, and `comparison.md`.
 - **Specialists only** — your Deep outputs too (`00-data-prd.md`, `contract.yaml`, the ingestion module, `scd2_loader.py`, `dq_monitor.py`, the lineage artefacts, `schema-change-runbook-v1.md`).
 - The **§0 Role Context list of human-owned decisions** — you'll paste these into the guardrails in Step 4.
 
