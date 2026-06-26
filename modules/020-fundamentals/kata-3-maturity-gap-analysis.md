@@ -111,7 +111,7 @@ This is a foundation mega-kata of five sub-exercises. Work through each one in o
 | 2 | **Reusability** | Siloed: local prompts per person | Shared: prompts, context, agents reused | Codified: rules/agents as code, auto improvement loops |
 | 3 | **AI Champions** | Sporadic: enthusiasts, no mandate | Designated: ≥1 Champion per team | Embedded: all core roles, Champions network |
 | 4 | **Performance Tracking** | Partial: anecdotal, no metrics | Tracked: productivity metrics defined and measured | Governed: AI cost tracking, regular reviews |
-| 5 | **DAU** | Low: occasional | Majority: >70% | Majority: >80% |
+| 5 | **DAU** | Low: occasional | Majority: >70% | Prevalent: >80% |
 | 6 | **Level Score** | 1.0–1.9 | 2.0–2.9 | 3.0 |
 | 7 | **Assessment** | Not required | Required | Required |
 

@@ -13,7 +13,7 @@
 
 | # | Evidence item | Status | File or note |
 |---|---------------|--------|--------------|
-| 1 | All 10 subagent slots present | pass | `subagent-specs/*.md` includes all ten worked subagent specs |
+| 1 | All 10 subagent slots present | pass | `subagent-registry.yaml` lists all ten slots; all ran on fallback specs |
 | 2 | Subagent registry valid | pass | `subagent-registry.yaml` order follows `100,200,300,400,500,700,800,900,600,1000` |
 | 3 | Handoff map explicit | pass | `handoff-map.yaml` names the read/write chain |
 | 4 | Feature scoped | pass | `feature.md` is one trial plan upgrade slice |

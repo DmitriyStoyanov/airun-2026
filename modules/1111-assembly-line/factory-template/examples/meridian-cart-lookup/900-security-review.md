@@ -33,4 +33,4 @@
 ## Handoff to QA and Management / Delivery
 
 QA must test identity enforcement, audit event shape, timeout fallback, and visible reason-code
-policy. Management / Delivery must record the two approval gates before pilot.
+policy. Management / Delivery must record the three approval gates before pilot.

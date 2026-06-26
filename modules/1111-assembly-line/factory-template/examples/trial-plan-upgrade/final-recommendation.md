@@ -13,8 +13,10 @@
   `training-open`. Neither blocks the training run but both block production.
 - The billing failure gap propagated from Product through Design, Engineering, Security, and QA.
   Fixing it upstream (define the taxonomy in the spec) unblocks every downstream subagent.
-- The conversion metric denominator is ambiguous. Product, Architecture, and Data each interpret
-  "starts the flow" differently. The 70% target may not mean what anyone thinks it means.
+- The conversion metric denominator is ambiguous. Product never defined "starts the flow"
+  operationally; Architecture picked a tracking point (the admin opening the upgrade screen) and Data
+  inherited that choice. Until Product confirms the intent, the 70% target may not mean what anyone
+  thinks it means.
 
 ## Next action
 

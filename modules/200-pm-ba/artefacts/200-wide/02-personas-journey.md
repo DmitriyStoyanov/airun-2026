@@ -16,10 +16,17 @@ date: 2026-05-26
 - **Current workaround:** reserves at two stores "to be safe" and cancels one, which clogs the pickup desk.
 
 ## Journey — wasted-trip avoider (trigger → outcome)
-1. Finds the item online and wants it today (emotional state: hopeful but wary).
-2. Sees "in stock at 3 nearby stores" — **emotional low point: no way to tell if that's real or yesterday's count.**
-3. Picks a store, reserves.
-4. Drives over; either collects it or finds it isn't there.
+```mermaid
+journey
+    title Wasted-trip avoider — reserve and collect
+    section Decide
+      Finds the item online, wants it today (hopeful but wary): 4: Shopper
+      Sees "in stock at 3 nearby stores" — no way to tell if real or yesterday's count: 1: Shopper
+    section Act
+      Picks a store and reserves: 3: Shopper
+      Drives over; either collects it or finds it isn't there: 2: Shopper
+```
+*Emotional low point: step 2 — the shopper can't tell if "in stock" is real now or a stale sync.*
 
 ## Top three unmet needs
 1. Know the stock figure is **real now**, not a stale sync, before reserving.

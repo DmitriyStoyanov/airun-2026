@@ -6,7 +6,7 @@
 - Model/cost note: example run assumes the default approved model; no premium reasoning model or
   background workers were used.
 - Subagents present: all ten subagent slots.
-- Fallback specs used: none in this worked example.
+- Fallback specs used: all ten subagents use fallback specs.
 - Feature: `00-feature.md`.
 
 ## Subagent 100 — Consulting / SME
@@ -76,5 +76,5 @@ compliance-approved visible reason-code policy.
 
 Read all prior outputs and produced `1000-release-plan.md`.
 
-Result: recommended a team pilot with fixes, named the first seam to harden, and captured two
+Result: recommended a team pilot with fixes, named the first seam to harden, and captured three
 human gates before any production-like run.

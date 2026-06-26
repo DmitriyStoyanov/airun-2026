@@ -15,7 +15,7 @@ tools: Read, Write
 - **Reads:** `runs/<feature-slug>/400-architecture.md`
 - **Writes:** `runs/<feature-slug>/500-implementation.md`
 - **Human gates:** production data, credentials, architecture scope, merge decision.
-- **Done when:** Data, Infra/Ops, Security, QA, and Delivery can see the implementation slice, dependencies, validation hooks, and risks.
+- **Done when:** Infra/Ops, Security, QA, and Delivery can see the implementation slice, dependencies, validation hooks, and risks.
 
 ## Role rules
 

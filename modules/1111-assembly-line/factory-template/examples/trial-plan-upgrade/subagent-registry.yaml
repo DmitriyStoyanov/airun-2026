@@ -81,7 +81,7 @@ subagents:
     name: Management / Delivery
     slot_file: subagent-specs/1000-delivery.md
     claude_agent_file: .claude/agents/1000-delivery.md
-    source: fallback
+    fallback_file: fallback-specs/1000-delivery.md
     writes: 1000-release-plan.md
     additional_writes:
       - improvement-suggestions.md

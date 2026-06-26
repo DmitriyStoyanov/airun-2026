@@ -59,7 +59,7 @@ Work on a **real, recurring task from your current project** — not a hypotheti
 
 3. **Test it yourself first.** Run the template with real values substituted for all placeholders. Confirm the output is usable. If it is not — revise once, then move on. Do not iterate more than once within the 15-minute window.
 
-4. **Save to DIAL and commit.** Save the completed template file as `prompt-template-[task-name].md` in DIAL and commit the same file to your team's shared repository. Both locations are required — DIAL for runtime sharing, the repository for version control.
+4. **Save to DIAL and commit.** Save the completed template file as `prompt-or-skill-template-[task-name].md` in DIAL and commit the same file to your team's shared repository. Both locations are required — DIAL for runtime sharing, the repository for version control.
 
 > ⏱ **Time check:** Steps 1–2 = 7 min. Step 3 = 5 min. Step 4 = 3 min. If you are still writing the prompt body at minute 10, stop, add placeholders to what you have, and move to testing.
 
@@ -73,7 +73,7 @@ Work on a **real, recurring task from your current project** — not a hypotheti
 
 4. **Author commits the reviewed version.** After receiving feedback, the author updates the template if needed and commits version 1.1 with the reviewer's name and date in the revision history.
 
-> ⏱ **Time check:** Step 5 = 1 min. Step 6 = 5 min. Step 7 = 3 min. Step 8 = 1 min.
+> ⏱ **Time check:** Step 1 = 1 min. Step 2 = 5 min. Step 3 = 3 min. Step 4 = 1 min.
 
 > 🎓 EPAM Learn: *Prompt Engineering Advanced* — for teams that want deeper prompt-template practice before or after this kata. Covers prompt frameworks, parameterization, patterns/templates, and prompt diagnostics.
 > https://learn.epam.com/catalog/detailsPage?id=45af67ef-0174-4ea5-b54a-a29707cf6cfa

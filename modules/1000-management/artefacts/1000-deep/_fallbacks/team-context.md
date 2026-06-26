@@ -2,7 +2,7 @@
 team: ERP-modernization engagement (manufacturing scenario)
 size: 14 people (blended on-shore + near-shore)
 date: 2026-06-01
-sample_for: K 10.D.1 — Maturity baseline (series-root fallback)
+sample_for: K 10.D.5 — Maturity baseline (series-root fallback)
 ---
 
 # Team context — ERP-modernization engagement (sample fallback)

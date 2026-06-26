@@ -6,10 +6,10 @@ Use this when a kata asks for `gateway-log-sample.md`.
 
 | Date | Team | Tool | Use case | Requests | Cost | Gate result |
 |---|---|---|---|---:|---:|---|
-| 2026-05-20 | Meridian squad | CodeMie Claude | PR implementation | 182 | EUR 41 | provenance present |
-| 2026-05-21 | Meridian squad | DIAL | requirements critique | 47 | EUR 8 | source check missing |
-| 2026-05-22 | Meridian squad | DIAL | test-case expansion | 91 | EUR 14 | accepted |
-| 2026-05-23 | Meridian squad | CodeMie Claude | refactor | 64 | EUR 19 | tests green |
+| 2026-05-20 | ERP-mod team | CodeMie Claude | PR implementation | 182 | EUR 41 | provenance present |
+| 2026-05-21 | ERP-mod team | DIAL | requirements critique | 47 | EUR 8 | source check missing |
+| 2026-05-22 | ERP-mod team | DIAL | test-case expansion | 91 | EUR 14 | accepted |
+| 2026-05-23 | ERP-mod team | CodeMie Claude | refactor | 64 | EUR 19 | tests green |
 
 ## Signal
 Usage is growing in Engineering and QA, but source-check evidence is missing in Product work.

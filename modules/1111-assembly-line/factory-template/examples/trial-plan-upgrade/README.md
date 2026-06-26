@@ -16,7 +16,7 @@ This example serves two roles:
 
 ## What makes this different from meridian-cart-lookup
 
-The meridian example has three under-supply seams in a mostly clean chain. This example has four
+The meridian example has four under-supply seams in a mostly clean chain. This example has four
 seam breaks designed for backtrace analysis:
 
 | Backtrace | Root subagent | Surfaced at | Chain length | Fix impact |

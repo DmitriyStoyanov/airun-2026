@@ -20,7 +20,7 @@ eats the cost and the trust hit.
 measured weekly.
 
 ## Captured AI critiques (fresh-session adversarial pass)
-1. Cancellations could fall simply because fewer people reserve — pair the metric with reservation volume so a drop isn't really a demand drop.
+1. Cancellations could fall only because fewer people reserve — pair the metric with reservation volume so a drop isn't really a demand drop.
 2. The metric has no store cut; a lift driven only by high-traffic flagship stores hides failure at small stores with worse stock accuracy.
 3. "Really on the shelf" depends on the 15–30 min SAP sync lag — show the confidence honestly, or the assistant will overstate certainty and erode trust.
 

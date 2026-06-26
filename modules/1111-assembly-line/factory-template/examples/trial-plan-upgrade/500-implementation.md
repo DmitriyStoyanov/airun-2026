@@ -45,8 +45,8 @@ wrong" state. Engineering implements a catch-all error response that maps every 
 that generic message. This means the generic error will ship unless someone upstream defines the
 failure taxonomy and Design creates differentiated error states.
 
-## Handoff to Data, Infra/Ops, Security, QA
+## Handoff to Infra/Ops, Security, QA
 
-Data needs the event schemas and funnel event list. Infra/Ops needs the billing service timeout,
-event bus topic, and feature flag. Security needs the billing integration boundary and iframe
-pattern. QA needs the stubbed billing responses and the catch-all error behavior.
+Infra/Ops needs the billing service timeout, event bus topic, and feature flag. Security needs the
+billing integration boundary and iframe pattern. QA needs the stubbed billing responses and the
+catch-all error behavior.

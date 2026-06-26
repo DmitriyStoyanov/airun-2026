@@ -5,6 +5,7 @@
 | Activity | Decision determinism | Exception freq | Compliance/risk | Input structure | Archetype | Human-owned gate |
 |---|---|---|---|---|---|---|
 | Draft acceptance criteria from a user story | M | M | L | M | Agent-led + Human Oversight | Final AC acceptance |
+| Draft a requirements spec / PRD section | M | M | M | L | Agent-led + Human Oversight | Final spec acceptance |
 | Maintain the traceability matrix | H | L | L | H | Fully Agentic | Notify on an orphaned requirement |
 | Backlog refinement / de-dupe | M | M | L | M | Human-led + Agent Support | The priority call |
 | Stakeholder elicitation prep | M | M | M | L | Human-led + Agent Support | Stakeholder selection (politics) |

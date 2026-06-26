@@ -36,11 +36,11 @@ First AI-adoption hypothesis: if handoff and validate improve from L1 to L2, the
 
 ## 02-staffing-scenario.md
 
-| Scenario | Roles / capacity | Capability gap | AI-assisted work assumption | Cost / speed / risk bet | People/team search notes | Recommendation |
-|---|---|---|---|---|---|---|
-| Lean | 8 FTE mostly on-shore | Azure Integration Services gap | AI drafts PM artefacts and test summaries | low cost / slower / higher integration risk | candidate integration expert not confirmed | no |
-| Balanced | 14 FTE blended + part-time security/compliance | Azure depth covered by specialist | AI assists status, AC drafting, test review, decision logs | balanced cost / manageable speed / controlled risk | Radar/MCP candidate search pending validation | yes |
-| Fast | 22 FTE blended + sub-vendor | sub-vendor coordination needed | AI supports coordination and reporting | high cost / faster / higher governance overhead | sub-vendor availability unknown | no |
+| Scenario | Roles | Level / seniority | Ramp | Capacity | Capability gap | AI-assisted work assumption | Cost / speed / risk bet | People/team search notes | Recommendation |
+|---|---|---|---|---|---|---|---|---|---|
+| Lean | core build + PM, on-shore | mid-heavy, 1 lead | ~1 week | 8 FTE | Azure Integration Services gap | AI drafts PM artefacts and test summaries | low cost / slower / higher integration risk | candidate integration expert not confirmed | no |
+| Balanced | build, BA, QA, PM + part-time security/compliance | balanced, 1 Azure specialist | ~2 weeks | 14 FTE blended | Azure depth covered by specialist | AI assists status, AC drafting, test review, decision logs | balanced cost / manageable speed / controlled risk | Radar/MCP candidate search pending validation | yes |
+| Fast | two squads + sub-vendor | mixed, sub-vendor mid-level | ~3–4 weeks | 22 FTE blended | sub-vendor coordination needed | AI supports coordination and reporting | high cost / faster / higher governance overhead | sub-vendor availability unknown | no |
 
 Decision: recommend Balanced because it covers the key capability gap without adding unmanageable coordination overhead.
 
@@ -97,6 +97,18 @@ Two weakest phases: Intake and Handoff. At least one L0/L1: Intake = L0.
 | Handoff | release readiness | per release | Decision Memory completeness check | release notes | handoff pack | delivery lead | pilot | 100% release decisions logged | go-live readiness |
 | Learn | retro | biweekly | AI clusters retro themes and writes improvement artefact | retro notes | improvement backlog | delivery lead | pilot | at least 1 repo artefact per retro | continuous improvement |
 
+### Operating-model diagram (Mermaid source)
+
+```mermaid
+flowchart LR
+  Intake_ritual[Intake: opportunity triage] --> Intake_ai[AI opportunity summary] --> Intake_gate{3/3 source links}
+  Plan_ritual[Plan: refinement] --> Plan_ai[AI-drafted ACs] --> Plan_gate{80% stories reviewed}
+  Build_ritual[Build: sprint] --> Build_ai[AI PR review] --> Build_gate{lint 0 for 4 weeks}
+  Validate_ritual[Validate: test review] --> Validate_ai[AI-generated tests] --> Validate_gate{golden-set >= 90%}
+  Handoff_ritual[Handoff: release readiness] --> Handoff_ai[Decision Memory check] --> Handoff_gate{100% decisions logged}
+  Learn_ritual[Learn: retro] --> Learn_ai[AI clusters themes] --> Learn_gate{1+ repo artefact}
+```
+
 ## 06-gates.md
 
 | Phase gate | Required check | Numeric threshold | Enforcement mechanism | Escalation path | AI-use authorization row | Customer risk prevented |
@@ -131,6 +143,7 @@ Weekly status skeleton: health, movement since last report, risks/issues, decisi
 
 | SDLC phase | Current maturity | Day-90 target | Customer benefit | Falsifiable evidence | Owner | Gate / telemetry proof | Champion or enablement support | Status audience |
 |---|---|---|---|---|---|---|---|---|
+| Intake | L0 | L1 | more stable scope, fewer mid-flight surprises | 3/3 qualification summaries carry source links and unplanned scope changes <= 2 per month | delivery lead | source-check gate + scope-change trend | delivery champion 10% protected time | EPAM delivery sponsor |
 | Validate | L1 | L2 | lower defect escape | golden-set pass >= 90% and escaped defects <= 3 | QA lead | eval gate + defect trend | QA champion 10% protected time | compliance lead |
 | Handoff | L1 | L2 | fewer reopened decisions | 100% release decisions logged and decision reopens <= 1 | delivery lead | Decision Memory gate + status report | delivery champion 10% protected time | client COO |
 | Build | L2 | L3 | lower PR rework | lint = 0 for 4 weeks and PR rework below 12% | tech lead | rule-file lint + PR telemetry | engineering champion 15% protected time | client CTO |
