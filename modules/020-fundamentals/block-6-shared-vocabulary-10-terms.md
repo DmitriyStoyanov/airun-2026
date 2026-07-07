@@ -20,6 +20,8 @@ The ten terms below are the minimum shared vocabulary for this bootcamp. Every r
 
 **In plain language:** An agent does not only answer a question — it takes a sequence of actions to complete a task. It can call tools, read files, write code, run tests, and decide what to do next based on what it finds.
 
+![Agent action loop: an agent plans, acts, observes the result, and decides the next step while using task goals, tools, and context](diagrams/agent-action-loop.svg)
+
 **In your project:** A coding agent that reads a GitHub issue, explores the codebase, writes a fix, runs the tests, and opens a PR — that is an agent. A chatbot that answers questions about your documentation — that is not an agent.
 
 **Contrast with:** Workflow (a predefined sequence of LLM calls) and simple prompt-response (single call, no autonomy).
@@ -88,6 +90,8 @@ The ten terms below are the minimum shared vocabulary for this bootcamp. Every r
 **In plain language:** One model generates. Another model judges. The evaluator is the quality gate in an automated AI pipeline.
 
 **In your project:** A code generation agent produces a module. An evaluator agent checks it against the team's coding standards, security patterns, and test coverage requirements. If it fails, the generator receives the feedback and tries again. This is the evaluator-optimizer workflow.
+
+![Evaluator-optimizer loop: a generation agent produces output, an evaluator checks criteria, feedback returns to the generator on failure, and passing output becomes a reviewed candidate](diagrams/evaluator-optimizer-loop.svg)
 
 **Why it matters:** Without an evaluator, AI output quality depends entirely on human review for every artefact. With an evaluator, routine quality checks are automated — human review focuses on judgment calls, not pattern matching.
 
@@ -178,6 +182,8 @@ The ten terms below are the minimum shared vocabulary for this bootcamp. Every r
 **In plain language:** The model has already "read" the unchanged part of your prompt. Caching pays once to put it in fast memory, then reads it back cheaply on every reuse.
 
 **In your project:** A `CLAUDE.md` and tool definitions totalling 6,000 tokens are marked with a cache breakpoint. The first request writes the cache (slight overhead — Anthropic charges 1.25× input price for the 5-minute TTL); every subsequent request within the TTL pays **10%** of the normal input price (Anthropic) or **50%** (OpenAI). On agentic workflows with stable prefixes, mature teams report cache hit rates above 70% on optimized paths.
+
+![Prompt caching mechanics: a stable prefix is marked with a cache breakpoint, the first request writes the cache at 1.25 times input price for a 5-minute TTL, and subsequent reads cost 10 percent on Anthropic or 50 percent on OpenAI](diagrams/prompt-caching-mechanics.svg)
 
 **Why it matters:** Caching is what makes the spec-vs-run economics from Block 2.4 actually work. Without it, every run pays full input price on the same unchanged context. With it, a committed spec amortizes across thousands of cheap reads. Two operational rules: the prefix must be byte-exact (any change before the cache breakpoint invalidates the cache), and the prefix must be stable enough that the TTL is rarely missed.
 

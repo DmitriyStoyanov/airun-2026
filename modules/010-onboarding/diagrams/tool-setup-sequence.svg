@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 210" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="900" height="210" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="tool-setup-sequence--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+  <text x="450" y="26" text-anchor="middle" font-weight="600" fill="#333" font-size="14">Tool setup sequence — verify each step before moving on</text>
+
+  <rect x="20" y="68" width="140" height="80" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="90" y="94" text-anchor="middle" fill="#7a4a1e" font-size="11" font-weight="600">Check approved</text>
+  <text x="90" y="114" text-anchor="middle" fill="#7a4a1e" font-size="9">project AI tools</text>
+
+  <rect x="200" y="68" width="140" height="80" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="270" y="94" text-anchor="middle" fill="#1d5f8a" font-size="11" font-weight="600">DIAL chat</text>
+  <text x="270" y="114" text-anchor="middle" fill="#1d5f8a" font-size="9">run one prompt</text>
+  <text x="270" y="130" text-anchor="middle" fill="#1d5f8a" font-size="9">compare models</text>
+
+  <rect x="380" y="68" width="140" height="80" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="450" y="94" text-anchor="middle" fill="#1d5f8a" font-size="11" font-weight="600">IDE agent</text>
+  <text x="450" y="114" text-anchor="middle" fill="#1d5f8a" font-size="9">accept one AI</text>
+  <text x="450" y="130" text-anchor="middle" fill="#1d5f8a" font-size="9">completion</text>
+
+  <rect x="560" y="68" width="140" height="80" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="630" y="94" text-anchor="middle" fill="#55237d" font-size="11" font-weight="600">CodeMie Claude</text>
+  <text x="630" y="114" text-anchor="middle" fill="#55237d" font-size="9">route one message</text>
+
+  <rect x="740" y="68" width="140" height="80" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="810" y="94" text-anchor="middle" fill="#1e6b2a" font-size="11" font-weight="600">DIAL API key</text>
+  <text x="810" y="114" text-anchor="middle" fill="#1e6b2a" font-size="9">one model call</text>
+  <text x="810" y="130" text-anchor="middle" fill="#1e6b2a" font-size="9">succeeds</text>
+
+  <line x1="160" y1="108" x2="200" y2="108" stroke="#999" stroke-width="1.5" marker-end="url(#tool-setup-sequence--arrow)"/>
+  <line x1="340" y1="108" x2="380" y2="108" stroke="#999" stroke-width="1.5" marker-end="url(#tool-setup-sequence--arrow)"/>
+  <line x1="520" y1="108" x2="560" y2="108" stroke="#999" stroke-width="1.5" marker-end="url(#tool-setup-sequence--arrow)"/>
+  <line x1="700" y1="108" x2="740" y2="108" stroke="#999" stroke-width="1.5" marker-end="url(#tool-setup-sequence--arrow)"/>
+
+  <text x="450" y="184" text-anchor="middle" fill="#888" font-size="10">File the DIAL API key request early; access grants can take a few days.</text>
+</svg>

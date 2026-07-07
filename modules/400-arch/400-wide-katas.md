@@ -404,7 +404,7 @@ dependency_fallback: artefacts/400-wide/_fallbacks/4.W.5.sample.md
 
 **Outcome.**
 
-`05-patterns.md`: a placed pattern catalog. Any squad lead onboarding to Meridian can read it in 3 minutes and know which patterns the architecture relies on and where to find them.
+`05-patterns.md`: a placed pattern catalog. Any team lead onboarding to Meridian can read it in 3 minutes and know which patterns the architecture relies on and where to find them.
 
 **Links**
 - Wide Theory Block 3 — Decisions (Design Patterns) (**400-ARCH:Wide:Theory**, curriculum repo: `./modules/400-arch/400-wide-theory.md`)

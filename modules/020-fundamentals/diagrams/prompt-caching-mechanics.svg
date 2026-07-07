@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 260" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="860" height="260" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="prompt-caching-mechanics--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+  <text x="430" y="26" text-anchor="middle" font-weight="600" fill="#333" font-size="14">Prompt caching — pay once for the stable prefix, then read it cheaply</text>
+
+  <rect x="24" y="62" width="220" height="104" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="134" y="88" text-anchor="middle" fill="#1d5f8a" font-size="12" font-weight="600">Stable prefix</text>
+  <text x="44" y="112" fill="#1d5f8a" font-size="10">System prompt, tool definitions,</text>
+  <text x="44" y="128" fill="#1d5f8a" font-size="10">project context, large documents</text>
+  <text x="44" y="150" fill="#1d5f8a" font-size="10">Breakpoint marks the cacheable part</text>
+
+  <rect x="320" y="62" width="220" height="104" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="430" y="88" text-anchor="middle" fill="#7a4a1e" font-size="12" font-weight="600">First request</text>
+  <text x="430" y="122" text-anchor="middle" fill="#7a4a1e" font-size="30" font-weight="700">1.25×</text>
+  <text x="430" y="148" text-anchor="middle" fill="#555" font-size="10">input price for 5-minute TTL</text>
+
+  <rect x="616" y="62" width="220" height="104" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="726" y="88" text-anchor="middle" fill="#1e6b2a" font-size="12" font-weight="600">Subsequent reads</text>
+  <text x="686" y="122" text-anchor="middle" fill="#1e6b2a" font-size="26" font-weight="700">10%</text>
+  <text x="766" y="122" text-anchor="middle" fill="#1e6b2a" font-size="26" font-weight="700">50%</text>
+  <text x="686" y="148" text-anchor="middle" fill="#555" font-size="10">Anthropic</text>
+  <text x="766" y="148" text-anchor="middle" fill="#555" font-size="10">OpenAI</text>
+
+  <line x1="244" y1="114" x2="320" y2="114" stroke="#999" stroke-width="1.5" marker-end="url(#prompt-caching-mechanics--arrow)"/>
+  <line x1="540" y1="114" x2="616" y2="114" stroke="#999" stroke-width="1.5" marker-end="url(#prompt-caching-mechanics--arrow)"/>
+
+  <rect x="70" y="194" width="720" height="38" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="430" y="218" text-anchor="middle" fill="#55237d" font-size="10">Operational rule: the prefix must be byte-exact and stable enough that the TTL is rarely missed.</text>
+</svg>

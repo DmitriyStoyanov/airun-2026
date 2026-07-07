@@ -5,7 +5,7 @@
       <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
     </marker>
   </defs>
-  <text x="450" y="26" text-anchor="middle" font-weight="700" fill="#333" font-size="14">Team Trajectory — eight weeks from kickoff to steady state</text>
+  <text x="450" y="26" text-anchor="middle" font-weight="600" fill="#333" font-size="14">Team Trajectory — eight weeks from kickoff to steady state</text>
 
   <!-- Timeline axis -->
   <line x1="20" y1="62" x2="864" y2="62" stroke="#999" stroke-width="1.5" marker-end="url(#eight-week-ramp--arrow)"/>

@@ -4,7 +4,7 @@ series_id: 10.D
 module_id: 1000
 title: Deep kata series — project command system and 90-day customer-benefit AI adoption plan
 created: 2026-06-01
-last_reviewed: 2026-06-24
+last_reviewed: 2026-07-01
 status: review
 persona: role-specialist
 reference_case: learner-project
@@ -203,7 +203,7 @@ dependency_fallback: artefacts/1000-deep/_fallbacks/fallback-chain-pack.md
 - Alternatives: Confluence, SharePoint, Git repo, Jira, Teams transcript export, manual people/knowledge search
 - If you don't have MCP access: document the manual source path and the owner who can validate it
 
-**Challenge.** A *second brain* is an **LLM wiki** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#llm-wiki-page`) — a governed Markdown knowledge map an assistant can read and update over **MCP** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#mcp-model-context-protocol`); the Deep Theory section *Project second brain and status loop* is the fuller treatment. It becomes useful only when the project can trust it. A folder of notes becomes stale. A status report written from memory misses risk movement. The PM/DM needs a governed knowledge map and a weekly status loop that can answer: what changed, what is blocked, who needs a decision, and what customer benefit is moving.
+**Challenge.** A *second brain* is an **LLM wiki** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#llm-wiki-page`) — a governed Markdown knowledge map an assistant can read and update over **MCP** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#mcp-model-context-protocol`); the Deep Theory section *Project second brain and status loop* is the fuller treatment. The mechanic — ingest sources, query across them, link related notes, regenerate artefacts on command — is the one Module 100 Wide learners first practise in **K 1.W.10 — Compound your discovery pack into a queryable LLM Wiki**; here you apply it to live delivery knowledge instead of a discovery pack, and add governance. It becomes useful only when the project can trust it. A folder of notes becomes stale. A status report written from memory misses risk movement. The PM/DM needs a governed knowledge map and a weekly status loop that can answer: what changed, what is blocked, who needs a decision, and what customer benefit is moving.
 
 **Input.** `00-project-context.md`, `01-stakeholders.md`, `02-staffing-scenario.*`, source locations, meeting notes, risk log, and status history.
 > If you skipped earlier katas, use the command-center section of `./modules/1000-management/artefacts/1000-deep/_fallbacks/fallback-chain-pack.md`. (Dependency-fallback rule.)

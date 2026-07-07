@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 230" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="860" height="230" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="daily-kata-habit--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+  <text x="430" y="26" text-anchor="middle" font-weight="600" fill="#333" font-size="14">The daily kata habit — short practice, saved artefact, repeat</text>
+
+  <rect x="24" y="76" width="150" height="70" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="99" y="104" text-anchor="middle" fill="#1d5f8a" font-size="12" font-weight="600">Pick one task</text>
+  <text x="99" y="124" text-anchor="middle" fill="#1d5f8a" font-size="10">one kata input</text>
+
+  <rect x="204" y="76" width="150" height="70" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="279" y="104" text-anchor="middle" fill="#1d5f8a" font-size="12" font-weight="600">Run ~15 min</text>
+  <text x="279" y="124" text-anchor="middle" fill="#1d5f8a" font-size="10">finish or stop</text>
+
+  <rect x="384" y="76" width="150" height="70" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="459" y="104" text-anchor="middle" fill="#1e6b2a" font-size="12" font-weight="600">Save artefact</text>
+  <text x="459" y="124" text-anchor="middle" fill="#1e6b2a" font-size="10">not a closed chat</text>
+
+  <rect x="564" y="76" width="150" height="70" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="639" y="104" text-anchor="middle" fill="#7a4a1e" font-size="12" font-weight="600">Vary or note</text>
+  <text x="639" y="124" text-anchor="middle" fill="#7a4a1e" font-size="10">prompt, format, blocker</text>
+
+  <rect x="330" y="166" width="200" height="40" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="430" y="191" text-anchor="middle" fill="#55237d" font-size="11" font-weight="600">Repeat on the next working day</text>
+
+  <line x1="174" y1="111" x2="204" y2="111" stroke="#999" stroke-width="1.5" marker-end="url(#daily-kata-habit--arrow)"/>
+  <line x1="354" y1="111" x2="384" y2="111" stroke="#999" stroke-width="1.5" marker-end="url(#daily-kata-habit--arrow)"/>
+  <line x1="534" y1="111" x2="564" y2="111" stroke="#999" stroke-width="1.5" marker-end="url(#daily-kata-habit--arrow)"/>
+  <path d="M639 146 C639 190, 530 186, 530 186" fill="none" stroke="#999" stroke-width="1.5" marker-end="url(#daily-kata-habit--arrow)"/>
+  <path d="M330 186 C150 186, 99 160, 99 146" fill="none" stroke="#999" stroke-width="1.5" marker-end="url(#daily-kata-habit--arrow)"/>
+
+  <text x="760" y="100" fill="#666" font-size="10">Team kata:</text>
+  <text x="760" y="116" fill="#666" font-size="10">3 people run</text>
+  <text x="760" y="132" fill="#666" font-size="10">10 min, then</text>
+  <text x="760" y="148" fill="#666" font-size="10">compare for 5</text>
+</svg>

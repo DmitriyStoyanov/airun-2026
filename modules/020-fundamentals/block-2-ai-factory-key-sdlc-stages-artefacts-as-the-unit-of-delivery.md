@@ -209,6 +209,8 @@ Context engineering includes:
 - **Tools and scripts** — automations that make SDLC steps callable from an agent (run a test, open a PR, query a dashboard, fetch a Jira ticket). The interface between the agent and the project's existing systems.
 - **MCP connections** — integrations that give agents access to project knowledge: Confluence, Jira, Git history, architecture docs.
 
+![Context engineering components: MD context files, system prompts, skills, tools and scripts, and MCP connections together ground AI tools in project-specific information](diagrams/context-engineering-components.svg)
+
 > Without context engineering, AI tools produce generic output. With it, they produce project-specific, role-appropriate, reviewable artefacts.
 
 This is the difference between L1 (tools installed, output variable) and L2+ (tools grounded, output consistent). Context engineering takes 2–3 months of iteration to reach a mature state on a real project. It is not a one-time setup — it evolves with the project.

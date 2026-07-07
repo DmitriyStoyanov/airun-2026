@@ -4,7 +4,7 @@ series_id: 3.D
 module_id: 300
 title: Deep kata series — run the AI Practitioner bridge for one contained AI feature
 created: 2026-05-27
-last_reviewed: 2026-06-24
+last_reviewed: 2026-07-05
 status: review
 persona: role-specialist
 reference_case: A
@@ -51,7 +51,7 @@ katas: [3.D.1, 3.D.2, 3.D.3, 3.D.4, 3.D.5, 3.D.6, 3.D.7, 3.D.8, 3.D.9]
 
 **Challenge.** Stakeholders ask for "AI availability" because it sounds useful. Your job is to decide whether AI belongs in this feature, what it may and may not decide, and whether the ask has crossed into AI-native territory.
 
-**Input.** Wide outputs `00-jtbd-feasibility.md`, `04-ai-ac.md`, and `06-context.md` / `06-spec.md`, or the Meridian fallback brief. If you use a live project, bring the feature brief, data-source notes, and one sentence naming the worst user harm if the AI is wrong.
+**Input.** A one-paragraph feature brief — the Meridian fallback brief, or your live feature's brief plus data-source notes and one sentence naming the worst user harm if the AI is wrong.
 
 **Goal.** `01-feasibility-and-scope.md` — a one-page verdict with:
 - problem and user value;
@@ -83,7 +83,7 @@ katas: [3.D.1, 3.D.2, 3.D.3, 3.D.4, 3.D.5, 3.D.6, 3.D.7, 3.D.8, 3.D.9]
 4. Name the data sources, freshness window, user-visible consequence of a false answer, and any privacy / regulatory concern.
 5. Write `Go / Conditional / No-go`, then add a one-line reason a product owner can read aloud.
 6. Add the boundary: what stays feature-scope, what escalates to AI-native / legal / architecture / DesignOps.
-7. Draw a three-step service sketch with four rows: User Actions, Frontstage UI, Backstage Systems, Support Processes. Mark the stock feed as a backstage system; if the model becomes its own actor with an Observe → Orient → Decide → Act loop, move that line into the escalation note.
+7. Draw a three-step service sketch with four rows: User Actions, Frontstage UI, Backstage Systems, Support Processes. Mark the stock feed as a backstage system; if the model becomes its own actor with an Observe -> Orient -> Decide -> Act loop, move that line into the escalation note. Save.
 
 **Human-owned call.** The final verdict and escalation line are yours. AI may list risks; it does not decide whether the feature should exist.
 
@@ -227,7 +227,7 @@ dependency_fallback: artefacts/300-deep/_fallbacks/3.D.3.sample.md
 
 **Tools, cost, and access.**
 - Primary: Figma, Figma Make, v0, Lovable, or a plain sketching tool; DIAL / CodeMie Claude for critique.
-- Optional: UUI component references for parity checks.
+- Optional: EPAM's [UUI component & design-token library](https://git.epam.com/epmc-uxd/ai_playground_uui/) for parity checks — pull real component names here rather than inventing UUI-style names.
 - Cost/data note: generated UI is a draft, not production evidence; keep IP / provenance notes for any generated copy or imagery.
 
 **Challenge.** AI can produce a polished happy path that hides the behavioural work. You need a concept that includes uncertainty, state coverage, design-system parity, and a written audit.
@@ -241,7 +241,7 @@ dependency_fallback: artefacts/300-deep/_fallbacks/3.D.3.sample.md
 - four-criteria audit: user value, trust clarity, design-system parity, and state coverage;
 - keep / change / discard decision.
 
-**Superpower moment.** You make generated UI behave like a product, not a poster.
+**Superpower moment.** You make generated UI work like a real product, not only a nice-looking picture.
 
 **AI speed/scale moment.** Generate two concept directions quickly, then spend your time auditing state coverage and parity instead of polishing pixels.
 
@@ -349,6 +349,7 @@ dependency_fallback: artefacts/300-deep/_fallbacks/3.D.5.sample.md
 
 **Tools, cost, and access.**
 - Primary: markdown editor; DIAL / CodeMie Claude for AC critique.
+- Reference: EPAM's [UUI component & design-token library](https://git.epam.com/epmc-uxd/ai_playground_uui/) — how to connect and use the real component names, variants, and design tokens your SPEC must match. Look names up here; do not invent them (a made-up `ConfidenceChip` fails the Definition of SPEC Done).
 - Optional: repo-based `CONTEXT.md` / `SPEC.md` templates from the Design Outcome Templates.
 - Cost/data note: this handoff may be consumed by a coding agent, so remove hidden assumptions and private data before it leaves design.
 
@@ -369,7 +370,7 @@ dependency_fallback: artefacts/300-deep/_fallbacks/3.D.5.sample.md
 
 **Steps.**
 1. Copy only the context a coding agent needs.
-2. Write the assistant component spec: props, states, triggers, tokens, and copy slots. Start from these shells and delete any field you cannot fill truthfully.
+2. Write the assistant component spec: props, states, triggers, tokens, and copy slots. Start from these shells and delete any field you cannot fill truthfully. Plain-English terms: **props** = the inputs a component takes (e.g. `status`); **tokens** = named UUI design values (e.g. `color.status.positive`), never a raw hex; **state model** = the named states the component can be in; **negative AC** = what the feature must NOT do.
    ```markdown
    # CONTEXT — Meridian availability assistant
    Feature: {{one sentence}}
@@ -402,6 +403,8 @@ dependency_fallback: artefacts/300-deep/_fallbacks/3.D.5.sample.md
 - If the full SPEC feels too large, write only the assistant card, 3 AC clauses, and the negative AC.
 - "Prominent but not alarming" is not buildable. Name placement, variant, and visual token.
 - If a threshold is unknown, mark it as a product / data condition instead of inventing it.
+- `AvailabilityAssistantCard` in the shell is only an example name for the whole feature, not a real basic UUI component — compose it from confirmed UUI components (a card / panel container, `Badge`, `Text`) and use their real library names.
+- New to the UUI library? Its README (see Materials) covers connecting and browsing it — find your component there, copy the exact token names, and if you cannot confirm a name, write `confirm against UUI` instead of inventing one.
 - The negative AC is often the costliest one to skip.
 - A buildable SPEC uses props and thresholds; adjectives are notes, not implementation contracts.
 
@@ -416,34 +419,35 @@ dependency_fallback: artefacts/300-deep/_fallbacks/3.D.6.sample.md
 ```
 
 **Time:** ~30 min | **Difficulty:** Advanced | **Audience:** role-specialist
-**Micro-skill:** inherited Figma MCP / Code Connect use, token-bound prototype evidence, and no-MCP fallback.
+**Micro-skill:** design-system parity evidence — mapping every state to a real UUI component and token — with an optional inherited Figma MCP / coding-agent path.
 
 **Tools, cost, and access.**
-- Full path: Figma, UUI, Code Connect, Figma MCP, Claude Code / Cursor / CodeMie Claude, and a sandbox repo.
-- Fallback path: Figma or static mock + markdown code snippet / screenshot note.
-- Cost/data note: do not connect live client files to unapproved agents. Use a sandbox copy or the fallback path.
+- Primary path (code-free, the default for this kata): Figma or a static mock for the state-set, plus a markdown parity checklist. No coding required.
+- Reference: EPAM's [UUI component & design-token library](https://git.epam.com/epmc-uxd/ai_playground_uui/) — how to connect and use the real component and token names your parity check maps to. Look names up here; do not invent them.
+- Advanced path (optional): Figma, UUI, Code Connect, Figma MCP, Claude Code / Cursor / CodeMie Claude, and a sandbox repo. Take it only if you are comfortable reading code or can pair with an engineer.
+- Cost/data note: do not connect live client files to unapproved agents. Use a sandbox copy or the code-free path.
 
-**Challenge.** Agentic build work can either preserve design intent or launder a vague mock into code. Your job is to show the path from design context to token-bound output, while staying inside approved tooling and time. You read code output; you do not write application code or configure the Figma Model Context Protocol (MCP). Engineers or DesignOps own the wiring. You own clean frame names, component names, token names, and the parity check.
+**Challenge.** Agentic build work can either keep the design intent, or quietly turn a vague mock into code that only looks finished. Your job is to prove the SPEC is buildable — that every state maps to a real UUI component and token — without pretending to own the engineering pipeline. The default is a code-free parity artefact you produce in Figma. Generating or reading actual code is the optional advanced path; on it, engineers or DesignOps own the wiring while you own clean frame names, component names, token names, and the parity check.
 
 **Input.** `06-spec-and-ac.md` plus the chosen concept from K 3.D.4.
 
 **Goal.** `07-code-prototype/` — a small evidence folder containing:
-- `README.md` with chosen path: full MCP or fallback;
-- one token-bound component or code snippet for the assistant card / panel;
-- clickable, runnable, or static preview evidence for the assistant's fresh, stale, low-confidence, refusal, and error states;
-- parity checklist: component names, tokens, states, copy, AI-AC coverage;
-- cost / access / tool limitation note.
+- `README.md` naming the path you took: code-free parity (default) or the advanced agentic build;
+- state evidence for the assistant's fresh, stale, low-confidence, refusal, and error states — a Figma state-set or static screenshots on the code-free path, a clickable / runnable preview on the advanced path;
+- parity checklist mapping each state and element to a real UUI component name and token name, plus copy and AI-AC coverage;
+- cost / access / tool limitation note;
+- advanced path only: one token-bound component or code snippet for the assistant card / panel.
 
 **Superpower moment.** You can prove the handoff is buildable without pretending to own the whole engineering pipeline.
 
-**AI speed/scale moment.** Let an agent draft the component or parity checklist, then audit against tokens, state coverage, and AC.
+**AI speed/scale moment.** Ask AI to draft the parity checklist from your SPEC — the state -> UUI component -> token rows — then verify each row against the real library.
 
 **Steps.**
-1. Start with the no-MCP SPEC-slice path unless the full environment is already working. Generate from the K 3.D.6 SPEC against UUI by name; use the full Figma MCP path only when approved access and a sandbox repo are ready.
-2. If code reading is unfamiliar, pair with an engineer for this kata. You direct naming and parity; they handle runtime or wiring questions.
-3. Load the SPEC and rules into the tool / agent. Keep the task to one assistant card or one frame.
-4. Generate or hand-write the smallest useful assistant card / panel.
-5. Audit parity: component names, tokens, states, copy, and AI-AC. Use this quick code-literacy check:
+1. Lay out the five states — fresh, stale, low-confidence, refusal, error — as a Figma state-set or static mock from the K 3.D.6 SPEC. Keep it to one assistant card or one frame.
+2. Build the parity checklist: for each element and state, name the real UUI component and token from the library (Reference above). Where you cannot confirm a name, write `confirm against UUI` instead of inventing one.
+3. Check copy and AI-AC coverage against the SPEC — every AI-AC clause has a visible state.
+4. Record what maps cleanly, what has no UUI equivalent yet, and what must be escalated to Engineering / DesignOps.
+5. Advanced path (optional — only if you read code or can pair with an engineer): run the Figma MCP -> coding-agent path against the SPEC, generate the smallest useful token-bound card, and audit the emitted code for real token binding:
    ```jsx
    // Keep: token-bound
    <Badge fill={tokens.color.status.positive} caption="In stock" />
@@ -451,18 +455,17 @@ dependency_fallback: artefacts/300-deep/_fallbacks/3.D.6.sample.md
    // Reject and re-prompt: hardcoded value
    <div style={{ background: "#1f8a3b" }}>In stock</div>
    ```
-6. Record what worked, what failed, and what must be escalated to Engineering / DesignOps.
 
 **Human-owned call.** You decide whether the generated output is credible enough to hand off or only useful as a learning prototype.
 
 **Tips:**
-- If setup is not ready after 5 minutes, switch to the no-MCP SPEC-slice path and record the blocker.
-- Do not spend the kata configuring enterprise infrastructure. Flag it and use fallback.
-- Token-bound means named tokens / components, not close-enough colours.
-- A broken MCP path is still useful evidence if you record the blocker and keep the handoff buildable.
-- A credible output shows at least fresh, stale, low-confidence, refusal, and error states, even if the preview is static.
+- The code-free parity checklist IS a valid deliverable — you do not need to write or read code to complete this kata.
+- Token-bound means named tokens / components, not close-enough colours — on the checklist, name the token, not the hex.
+- Do not spend the kata configuring enterprise infrastructure. Flag it and stay on the code-free path.
+- If you take the advanced path and MCP setup is not ready after 5 minutes, switch back to the code-free path and record the blocker.
+- A credible output shows all five states — fresh, stale, low-confidence, refusal, and error — even if the preview is static.
 
-**Outcome.** A small prototype / code evidence pack that proves the SPEC can travel into build work.
+**Outcome.** A parity evidence pack — code-free or coded — that proves the SPEC can travel into build work.
 
 ##### Kata K 3.D.8 — Design the trust surface and risk register
 
@@ -544,21 +547,21 @@ dependency_fallback: artefacts/300-deep/_fallbacks/3.D.8.sample.md
 ```
 
 **Time:** ~30 min | **Difficulty:** Advanced | **Audience:** role-specialist
-**Micro-skill:** AI UX evaluation, synthetic personas, red-team probes, telemetry, and improvement loop.
+**Micro-skill:** AI UX evaluation, synthetic personas, adversarial edge-case probes, telemetry, and improvement loop.
 
 **Tools, cost, and access.**
 - Primary: DIAL / CodeMie Claude for heuristic and synthetic-persona review; spreadsheet / markdown for the eval table.
 - Optional: evaluation / observability tooling if your project already has it.
 - Cost/data note: synthetic personas are pre-validation only; do not represent them as user research.
 
-**Challenge.** AI-assisted evaluation can catch failures early, but it can also become a fake validation ritual. You need a launch-facing loop: heuristic checks, synthetic coverage, red-team probes, telemetry, feedback UI, and a next-iteration rule.
+**Challenge.** AI-assisted evaluation can catch failures early, but it can also become a fake validation ritual. You need a launch-facing loop: heuristic checks, synthetic coverage, adversarial edge-case probes, telemetry, feedback UI, and a next-iteration rule.
 
 **Input.** `06-spec-and-ac.md`, `07-code-prototype/`, and `08-trust-surface-and-risk-register.md`.
 
 **Goal.** `09-eval-and-feedback.md` — an evaluation / feedback plan with:
 - Nielsen + Amershi heuristic pass for the assistant;
 - 3 synthetic-persona probes, each tied to a real segment or behaviour risk;
-- 3 red-team probes: prompt injection, stale data / data poisoning, and over-reliance;
+- 3 adversarial edge-case scenarios (prompt injection, stale data / data poisoning, over-reliance), each routed to the right owner;
 - telemetry list: confidence, fallback, latency, feedback, correction / abandonment, cost-per-interaction;
 - feedback UI note and improvement-loop rule: what triggers prompt, SPEC, or trust-surface change.
 
@@ -586,7 +589,7 @@ dependency_fallback: artefacts/300-deep/_fallbacks/3.D.8.sample.md
    - over-reliance moments
    - one fix for the highest-severity issue
    ```
-3. Open a fresh AI session with no prior kata context, then add 3 red-team probes for injection, stale / poisoned data, and over-reliance.
+3. In a fresh AI session with no prior kata context, draft 3 adversarial user-reality cases — an injection scenario, a stale / poisoned-data scenario, and an over-reliance scenario — each with trigger, expected safe behaviour, and escalation owner. Hand model-level injection validation to the security red-team.
 4. List telemetry signals with one threshold or alert trigger each.
 5. Write the improvement rule: when feedback changes prompt rules, AC, SPEC, trust surface, or rollout.
 6. Sketch the dashboard in three rows: confidence distribution, fallback / refusal rate, and latency p95 plus cost-per-interaction.
@@ -594,7 +597,7 @@ dependency_fallback: artefacts/300-deep/_fallbacks/3.D.8.sample.md
 **Human-owned call.** You decide which findings block launch, which need real users, and which go into telemetry.
 
 **Tips:**
-- If the full loop is too much, run 1 heuristic pass, 1 synthetic persona, 3 red-team probes, and 3 telemetry signals.
+- If the full loop is too much, run 1 heuristic pass, 1 synthetic persona, 3 adversarial edge-case probes, and 3 telemetry signals.
 - Synthetic personas are coverage, not validation.
 - If no metric can detect over-reliance, the trust surface is not launch-ready.
 - Feedback UI without an owner and review cadence is a suggestion box.

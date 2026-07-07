@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 290" font-family="system-ui,sans-serif" font-size="12">
   <rect width="800" height="290" fill="#fafafa" rx="8"/>
-  <text x="400" y="26" text-anchor="middle" font-weight="700" fill="#333" font-size="14">Where each tool may run — the three data tiers</text>
+  <text x="400" y="26" text-anchor="middle" font-weight="600" fill="#333" font-size="14">Where each tool may run — the three data tiers</text>
 
   <!-- Tier 1 Personal (caution) -->
   <rect x="20" y="46" width="240" height="170" fill="#fde8e8" stroke="#c94a4a" rx="4"/>

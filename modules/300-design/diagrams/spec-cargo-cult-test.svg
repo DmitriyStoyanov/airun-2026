@@ -2,14 +2,14 @@
   <rect width="820" height="354" fill="#fafafa" rx="8"/>
 
   <!-- Title -->
-  <text x="410" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">SPEC cargo-cult test - looks complete vs builds correctly</text>
+  <text x="410" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">SPEC looks-done-but-empty test - looks complete vs builds correctly</text>
   <text x="410" y="42" text-anchor="middle" font-size="10" fill="#777">Audit the trust surface hardest: it is where vague prose most often becomes wrong code.</text>
 
   <!-- Headers -->
   <rect x="20" y="62" width="150" height="34" fill="#f0f0f0" stroke="#ccc" rx="4"/>
   <text x="95" y="83" text-anchor="middle" font-size="11" font-weight="600" fill="#555">Check</text>
   <rect x="180" y="62" width="290" height="34" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
-  <text x="325" y="83" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">Cargo-cult SPEC</text>
+  <text x="325" y="83" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">Looks-done SPEC (empty)</text>
   <rect x="480" y="62" width="320" height="34" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
   <text x="640" y="83" text-anchor="middle" font-size="11" font-weight="600" fill="#1e6b2a">Working SPEC</text>
 

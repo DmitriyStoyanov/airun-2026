@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 312" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="312" fill="#fafafa" rx="8"/>
+
+  <text x="360" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">How the skill-9 sub-skills chain — blueprint → workflow → teaming</text>
+
+  <!-- Left column: marks where control / change is needed -->
+  <rect x="40" y="66" width="250" height="72" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="165" y="90" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">9-1 AI Service Blueprinting</text>
+  <text x="165" y="110" text-anchor="middle" font-size="9.5" fill="#555">marks where oversight is needed</text>
+
+  <rect x="40" y="188" width="250" height="72" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="165" y="212" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">9-2 AI-Driven Process Modernization</text>
+  <text x="165" y="232" text-anchor="middle" font-size="9.5" fill="#555">future-state process map</text>
+
+  <!-- Right column: designs the response -->
+  <rect x="430" y="66" width="250" height="72" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="555" y="88" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">9-3 Human-AI Hybrid Workflow Design</text>
+  <text x="555" y="107" text-anchor="middle" font-size="9.5" fill="#555">designs the control-point UI /</text>
+  <text x="555" y="120" text-anchor="middle" font-size="9.5" fill="#555">review station</text>
+
+  <rect x="430" y="188" width="250" height="72" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="555" y="212" text-anchor="middle" font-size="11" font-weight="600" fill="#7a4a1e">9-4 Human-Agent Teaming Strategy</text>
+  <text x="555" y="232" text-anchor="middle" font-size="9.5" fill="#555">redesigns people's roles</text>
+
+  <!-- Connectors -->
+  <line x1="290" y1="102" x2="430" y2="102" stroke="#999" stroke-width="1.5" marker-end="url(#sbchain--arrow)"/>
+  <text x="360" y="95" text-anchor="middle" font-size="8.5" fill="#888">marks the place → control points</text>
+
+  <line x1="290" y1="200" x2="430" y2="138" stroke="#999" stroke-width="1.5" marker-end="url(#sbchain--arrow)"/>
+  <text x="356" y="150" text-anchor="middle" font-size="8.5" fill="#888">step-by-step interaction</text>
+
+  <line x1="290" y1="224" x2="430" y2="224" stroke="#999" stroke-width="1.5" marker-end="url(#sbchain--arrow)"/>
+  <text x="360" y="217" text-anchor="middle" font-size="8.5" fill="#888">redesign of people's roles</text>
+
+  <!-- Legend -->
+  <rect x="40" y="282" width="14" height="14" rx="2" fill="#d8eaf6" stroke="#5b9ec9"/>
+  <text x="60" y="293" font-size="10" fill="#666">Marks where control / change is needed</text>
+  <rect x="330" y="282" width="14" height="14" rx="2" fill="#f5e6d3" stroke="#c9956a"/>
+  <text x="350" y="293" font-size="10" fill="#666">Designs the response</text>
+
+  <defs>
+    <marker id="sbchain--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+</svg>

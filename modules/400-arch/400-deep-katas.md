@@ -26,9 +26,13 @@ You stay on the **Reference Cases** — Case A (Learn portal or curriculum repo:
 The agent contract format follows Deep Theory §4.6 (Handoff & Support) — agents are components with contracts, not anthropomorphised helpers. The kata is not done until the contract has been *tested* on a concrete Meridian scenario.
 
 *Goal:* Build four architecture-automation agent contracts (impact analysis, governance conformance, handoff generation, documentation) plus an integrated AI-native architecture pack for Meridian's Phase 3 personalization feature, across five 30-minute katas.
+
 *Persona:* role-specialist. A Solution, Software, Technical, or Enterprise architect building the role's automation.
+
 *Superpower moment:* You built four architecture-automation agents and an AI-native architecture pack — so impact analysis, governance conformance, handoff, and documentation run from one grounded context, and a real AI feature is designed end to end with fallbacks.
+
 *Reference case:* Case A — Meridian Retail Group. Use a real architecture problem from your current project if you have one; otherwise stay on Meridian so the agents compose.
+
 *Artefact folder (curriculum repo):* `./modules/400-arch/artefacts/400-deep/` — you can find output examples there.
 
 **Series output:** `meridian-arch-agents/` with `arch-impact/`, `governance-check/`, `handoff-gen/`, `docs-gen/`, `phase3-ai-arch/`.
@@ -56,7 +60,7 @@ Meridian's Phase 3 plans include ML personalization at the checkout — a "produ
 
 The proposed change description (paste exactly into your agent spec's test case):
 
-> **Change:** Add an LLM-powered "you might want to add" recommendation panel to the EU checkout cart-review step. Source: Anthropic Claude Haiku via Anthropic API, with a 6-week catalogue embedding stored in Pinecone. Personalization prompt assembled from cart contents + customer loyalty tier + last 30 days of order history (retrieved from Order Service). Target: 4-recommendation grid, < 800ms p95 added to checkout latency. Owners: Phase 3 personalization squad. Rollout: 5% canary in Germany first.
+> **Change:** Add an LLM-powered "you might want to add" recommendation panel to the EU checkout cart-review step. Source: Anthropic Claude Haiku via Anthropic API, with a 6-week catalogue embedding stored in Pinecone. Personalization prompt assembled from cart contents + customer loyalty tier + last 30 days of order history (retrieved from Order Service). Target: 4-recommendation grid, < 800ms p95 added to checkout latency. Owners: Phase 3 personalization team. Rollout: 5% canary in Germany first.
 ```yaml
 kata_id: 4.D.1
 consumes_from: 4.W.7
@@ -114,7 +118,7 @@ dependency_fallback: artefacts/400-wide/_fallbacks/4.W.7.sample.md
 
 **Challenge.**
 
-ADR-002 says "no direct synchronous calls between Cart, Order, Inventory — all events transit Kafka with Outbox." The fallback PR violates this directly. Today, that PR gets merged because nobody on the reviewing squad remembers ADR-002 — and even if they did, no AI tool generating code reads ADRs. You will design the agent that does.
+ADR-002 says "no direct synchronous calls between Cart, Order, Inventory — all events transit Kafka with Outbox." The fallback PR violates this directly. Today, that PR gets merged because nobody on the reviewing team remembers ADR-002 — and even if they did, no AI tool generating code reads ADRs. You will design the agent that does.
 
 **Input.**
 
@@ -132,7 +136,7 @@ dependency_fallback: artefacts/400-wide/_fallbacks/4.W.5.sample.md
 
 **Superpower moment.** You built a reviewer that catches the architecture rule everyone forgets — on every pull request, automatically.
 
-**AI speed/scale moment.** The agent reads every ADR's Agent-Readable Summary against every PR diff on every pull request — coverage no human reviewer sustains across a six-squad monorepo — so the architect's attention moves from re-reading ADRs at review time to tuning the rules the agent matches against.
+**AI speed/scale moment.** The agent reads every ADR's Agent-Readable Summary against every PR diff on every pull request — coverage no human reviewer sustains across a six-team monorepo — so the architect's attention moves from re-reading ADRs at review time to tuning the rules the agent matches against.
 
 **Steps.**
 
@@ -167,19 +171,19 @@ dependency_fallback: artefacts/400-wide/_fallbacks/4.W.5.sample.md
 
 **Time:** ~30 min | **Difficulty:** Advanced
 **Audience:** Architecture specialists
-**Micro-skill:** Author an agent contract that consumes a complete architecture pack and produces a per-squad onboarding bundle — rule files (`CLAUDE.md`, `AGENTS.md`, `.cursor/rules/`), a pattern catalog excerpt, and an NFR cheat-sheet — scoped to the containers the squad owns.
+**Micro-skill:** Author an agent contract that consumes a complete architecture pack and produces a per-team onboarding bundle — rule files (`CLAUDE.md`, `AGENTS.md`, `.cursor/rules/`), a pattern catalog excerpt, and an NFR cheat-sheet — scoped to the containers the team owns.
 
 **Tools, cost, and access:**
 - Primary tool: any text editor; draft and stress-test the contract with EPAM DIAL or CodeMie.
-- Inputs: full `meridian-arch-pack/` + a recipient brief (you will write a 5-line brief for the Meridian Identity squad).
+- Inputs: full `meridian-arch-pack/` + a recipient brief (you will write a 5-line brief for the Meridian Identity team).
 
 **Challenge.**
 
-Meridian has six squads. Each one needs to onboard to the platform fast — Lena Park (Internal Product Lead) is worried about being "left with a platform we can't operate." Today, onboarding is "read the Confluence space and ask Tomás when you get stuck." You will design an agent that produces a scoped, AI-tool-readable handoff per squad.
+Meridian has six teams. Each one needs to onboard to the platform fast — Lena Park (Internal Product Lead) is worried about being "left with a platform we can't operate." Today, onboarding is "read the Confluence space and ask Tomás when you get stuck." You will design an agent that produces a scoped, AI-tool-readable handoff per team.
 
 **Input.**
 
-Full `meridian-arch-pack/` + a recipient brief (write a 5-line brief for the Meridian Identity squad).
+Full `meridian-arch-pack/` + a recipient brief (write a 5-line brief for the Meridian Identity team).
 ```yaml
 kata_id: 4.D.3
 consumes_from: 4.W.7
@@ -189,33 +193,33 @@ dependency_fallback: artefacts/400-wide/_fallbacks/4.W.7.sample.md
 
 **Goal.**
 
-`handoff-gen/AGENT.md` + a generated sample `handoff-gen/identity-squad-pack/` for the Identity squad (rule file + pattern excerpt + scoped NFR cheat-sheet + 3 ADR pointers).
+`handoff-gen/AGENT.md` + a generated sample `handoff-gen/identity-team-pack/` for the Identity team (rule file + pattern excerpt + scoped NFR cheat-sheet + 3 ADR pointers).
 
 **Superpower moment.** You built a generator that hands each team exactly the rules they need to start work — and nothing they don't.
 
-**AI speed/scale moment.** One agent run produces a scoped onboarding bundle per squad — filtering the pack to owned containers, ADRs, NFRs, and patterns — so six tailored packs come out in minutes instead of six hand-curated Confluence pages, and the architect's effort moves from writing handoffs to defining each squad's scope brief.
+**AI speed/scale moment.** One agent run produces a scoped onboarding bundle per team — filtering the pack to owned containers, ADRs, NFRs, and patterns — so six tailored packs come out in minutes instead of six hand-curated Confluence pages, and the architect's effort moves from writing handoffs to defining each team's scope brief.
 
 **Steps.**
 
-1. Write the **Purpose**: the agent produces a per-squad bundle that any AI tool (Claude Code, Cursor, Copilot) can read at the start of a session to know the squad's bounded context — the containers they own, the ADRs that govern them, the NFRs they must meet, the patterns they should reuse.
-2. Write the **Inputs** contract. (a) Architecture pack path; (b) Squad brief — name, owned containers (subset of L2), in-flight features, recipient seniority (junior / mixed / senior — affects how much explanation to include).
-3. Write the **Outputs** contract. The bundle contains: (1) `CLAUDE.md` (or `AGENTS.md` — generate both) — 1 page, four sections: project context, conventions, utilities to prefer, escalation gates. The escalation gates section names which ADRs trigger architect review; (2) `patterns.md` — only the patterns from `05-patterns.md` whose "Where on L2" intersects the squad's owned containers; (3) `nfrs-scoped.md` — only the NFRs whose container ownership column includes the squad's containers; (4) `adrs-relevant.md` — pointers to the ADRs whose Agent-Readable Summary applies to the squad's containers, with the ARS reproduced inline; (5) `integrations.md` (if any) — integration cards for cross-squad boundaries.
-4. Write **Tools** and **Instructions**. Tools: `read_pack(path)`; `read_squad_brief(path)`; `filter_by_containers(item, container_list)` → returns items intersecting the squad's containers; `format_rule_file(template, content, recipient_seniority)` → applies more vs less inline explanation based on seniority. Instructions: phase 1 parse brief, phase 2 load pack, phase 3 filter pack to squad scope, phase 4 generate each output file using templates, phase 5 cross-check (every container the squad owns has at least one NFR; every ADR with a relevant ARS is in the bundle).
-5. Write **Constraints** and **Observability**. Constraints: never invent rules not in the source pack; never widen the squad's scope beyond what the brief lists; flag missing context (if a squad owns Checkout but the pack has no checkout-specific NFR, emit a `coverage-gap`). Observability: log which pack items were filtered in vs out, and why; emit `handoff_coverage_total{squad, item_type}`.
-6. Run manually for this Identity squad brief: **Squad: Identity. Owned containers: Identity Service, Auth0 (managed config), session-cache layer. In-flight: Phase 1 unified-identity migration from 6 regional CRMs. Recipient seniority: mixed (2 seniors, 4 juniors).** Expected output: a `CLAUDE.md` mentioning Auth0 as the IdP, ADR-003 (Auth0 vs in-house) in escalation gates, GDPR consent NFR scoped in, no cost NFR (the squad doesn't own that container).
+1. Write the **Purpose**: the agent produces a per-team bundle that any AI tool (Claude Code, Cursor, Copilot) can read at the start of a session to know the team's bounded context — the containers they own, the ADRs that govern them, the NFRs they must meet, the patterns they should reuse.
+2. Write the **Inputs** contract. (a) Architecture pack path; (b) Team brief — name, owned containers (subset of L2), in-flight features, recipient seniority (junior / mixed / senior — affects how much explanation to include).
+3. Write the **Outputs** contract. The bundle contains: (1) `CLAUDE.md` (or `AGENTS.md` — generate both) — 1 page, four sections: project context, conventions, utilities to prefer, escalation gates. The escalation gates section names which ADRs trigger architect review; (2) `patterns.md` — only the patterns from `05-patterns.md` whose "Where on L2" intersects the team's owned containers; (3) `nfrs-scoped.md` — only the NFRs whose container ownership column includes the team's containers; (4) `adrs-relevant.md` — pointers to the ADRs whose Agent-Readable Summary applies to the team's containers, with the ARS reproduced inline; (5) `integrations.md` (if any) — integration cards for cross-team boundaries.
+4. Write **Tools** and **Instructions**. Tools: `read_pack(path)`; `read_team_brief(path)`; `filter_by_containers(item, container_list)` → returns items intersecting the team's containers; `format_rule_file(template, content, recipient_seniority)` → applies more vs less inline explanation based on seniority. Instructions: phase 1 parse brief, phase 2 load pack, phase 3 filter pack to team scope, phase 4 generate each output file using templates, phase 5 cross-check (every container the team owns has at least one NFR; every ADR with a relevant ARS is in the bundle).
+5. Write **Constraints** and **Observability**. Constraints: never invent rules not in the source pack; never widen the team's scope beyond what the brief lists; flag missing context (if a team owns Checkout but the pack has no checkout-specific NFR, emit a `coverage-gap`). Observability: log which pack items were filtered in vs out, and why; emit `handoff_coverage_total{team, item_type}`.
+6. Run manually for this Identity team brief: **Team: Identity. Owned containers: Identity Service, Auth0 (managed config), session-cache layer. In-flight: Phase 1 unified-identity migration from 6 regional CRMs. Recipient seniority: mixed (2 seniors, 4 juniors).** Expected output: a `CLAUDE.md` mentioning Auth0 as the IdP, ADR-003 (Auth0 vs in-house) in escalation gates, GDPR consent NFR scoped in, no cost NFR (the team doesn't own that container).
 
-**Human-owned call.** You own each squad's scope — which containers it owns, which features are in flight, what seniority the recipients are — and you read the `coverage-gap` flags to decide whether a squad's NFR set is actually complete. The agent fills the bundle from the scope you define; it never widens that scope on its own.
+**Human-owned call.** You own each team's scope — which containers it owns, which features are in flight, what seniority the recipients are — and you read the `coverage-gap` flags to decide whether a team's NFR set is actually complete. The agent fills the bundle from the scope you define; it never widens that scope on its own.
 
 **Tips:**
 
-- Agent dumps the entire pack into every squad's bundle. The point is *scoping* — if the bundle is the same for every squad, it is no better than handing them the wiki link.
-- Rule files generated with no `escalation gates` section. The AI tools the squad uses will then merrily edit anything; the team only discovers the architect-review requirement at PR time.
+- Agent dumps the entire pack into every team's bundle. The point is *scoping* — if the bundle is the same for every team, it is no better than handing them the wiki link.
+- Rule files generated with no `escalation gates` section. The AI tools the team uses will then merrily edit anything; the team only discovers the architect-review requirement at PR time.
 - Agent generates `CLAUDE.md` but not `AGENTS.md`. The two have different audiences (Claude Code vs other coding agents) and live in different repos — generate both, sharing content where the conventions are tool-agnostic.
-- No coverage-gap output. The most useful thing this agent does is flag that the Identity squad's NFR set is incomplete (e.g., no NFR for token refresh latency under load). Without the gap output, the missing NFR stays missing.
+- No coverage-gap output. The most useful thing this agent does is flag that the Identity team's NFR set is incomplete (e.g., no NFR for token refresh latency under load). Without the gap output, the missing NFR stays missing.
 
 **Outcome.**
 
-`handoff-gen/`: an agent contract + a working sample bundle for the Identity squad. The agent could be re-run for the Cart, Checkout, Inventory, BFF, and POS squads in minutes — producing six tailored onboarding packs from one architecture pack. This is **engineering guidance during delivery** in its L3 form — the architect's build-time answers packaged as a constraint the squad's agents read on every session, instead of a Slack thread or a wiki nobody opens.
+`handoff-gen/`: an agent contract + a working sample bundle for the Identity team. The agent could be re-run for the Cart, Checkout, Inventory, BFF, and POS teams in minutes — producing six tailored onboarding packs from one architecture pack. This is **engineering guidance during delivery** in its L3 form — the architect's build-time answers packaged as a constraint the team's agents read on every session, instead of a Slack thread or a wiki nobody opens.
 
 **Links.**
 - Deep Theory §4.5 — Governance & Standards (**400-ARCH:Deep:Theory**, curriculum repo: `./modules/400-arch/400-deep-theory.md`)

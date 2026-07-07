@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="760" height="190" fill="#fafafa" rx="8"/>
+  <text x="380" y="26" text-anchor="middle" font-weight="600" fill="#333" font-size="14">Role taxonomy scale used to prepare the course</text>
+
+  <rect x="40" y="54" width="200" height="90" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="140" y="96" text-anchor="middle" fill="#1d5f8a" font-size="30" font-weight="700">10</text>
+  <text x="140" y="124" text-anchor="middle" fill="#555" font-size="11">Role areas</text>
+
+  <rect x="280" y="54" width="200" height="90" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="380" y="96" text-anchor="middle" fill="#55237d" font-size="30" font-weight="700">88</text>
+  <text x="380" y="124" text-anchor="middle" fill="#555" font-size="11">Activity groups</text>
+
+  <rect x="520" y="54" width="200" height="90" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="620" y="96" text-anchor="middle" fill="#1e6b2a" font-size="30" font-weight="700">645</text>
+  <text x="620" y="124" text-anchor="middle" fill="#555" font-size="11">Sub-activities</text>
+
+  <text x="380" y="168" text-anchor="middle" fill="#888" font-size="10">Use the appendix as context for Final Kata specification work, not as an end-to-end reading assignment.</text>
+</svg>

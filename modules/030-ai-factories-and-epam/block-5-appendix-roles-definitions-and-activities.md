@@ -27,6 +27,8 @@ We whish you good luck within a course and we hope that it would be usefull to y
 - **Activity Groups**: 88
 - **Sub-Activities**: 645
 
+![Role taxonomy scale used to prepare the course: 10 role areas, 88 activity groups, and 645 sub-activities](diagrams/role-taxonomy-scale.svg)
+
 ---
 
 # Detailed Role And Activity Taxonomy for SDLC

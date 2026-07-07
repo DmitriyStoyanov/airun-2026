@@ -5,7 +5,7 @@
       <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
     </marker>
   </defs>
-  <text x="480" y="26" text-anchor="middle" font-weight="700" fill="#333" font-size="14">Six SDLC stages — and the artefacts each produces</text>
+  <text x="480" y="26" text-anchor="middle" font-weight="600" fill="#333" font-size="14">Six SDLC stages — and the artefacts each produces</text>
 
   <!-- Stage boxes -->
   <rect x="15" y="50" width="140" height="46" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>

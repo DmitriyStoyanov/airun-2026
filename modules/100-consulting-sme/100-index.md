@@ -3,7 +3,7 @@ type: role-module
 module_id: 100
 title: Consulting & SME
 created: 2026-05-25
-last_reviewed: 2026-06-19
+last_reviewed: 2026-07-03
 status: review
 role_focus: [consultant, sme-vertical, sme-horizontal, principal-consultant, solution-architect-discovery]
 audience_wide: all
@@ -37,7 +37,7 @@ Consulting and SME work sits at the gateway of the SDLC. Every downstream stage 
 - **Skills (role):** opportunity framing with six-gate risk evaluation, commodity-vs-novel positioning, eval-shaped ROI rigour, Decision Memory authoring.
 - **Skills (tooling):** multi-source research synthesis with provenance, primary-signal capture from transcripts, ROI modelling in spreadsheets, ATX cognitive-load mapping.
 - **Outcome:** an exec-ready opportunity pack on Case A or B (Wide); an ATX transformation pack — CSA, redesign, viability, prototype brief, metrics, roadmap, business case (Deep); a Consulting/SME role-agent (Final Kata).
-- **Tested by:** the Wide kata chain K 1.W.1–9 + the Final Kata K 1.3; the Deep path adds K 1.D.1–8.
+- **Tested by:** the Wide kata chain K 1.W.1–10 + the Final Kata K 1.3; the Deep path adds K 1.D.1–8.
 
 ---
 
@@ -153,7 +153,7 @@ At L3 the work is restructured around agents and reusable assets. The role doesn
 
 > **Practice rule for every kata and the Final Kata in this module:** use a real, recurring task from your current project. If you don't have one, pick ONE Reference Case (§2 → Reference Cases) and stay on it across every kata so your artefacts compound on the same project. Switching cases mid-module breaks the carry-forward chain.
 
-### 3.1 — [Wide Katas](100-wide-katas.md) — K 1.W.1–9
+### 3.1 — [Wide Katas](100-wide-katas.md) — K 1.W.1–10
 
 ### 3.2 — [Deep Katas](100-deep-katas.md) — K 1.D.1–8
 

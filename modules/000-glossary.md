@@ -106,6 +106,9 @@ The one reusable thing a module produces that a later module consumes as input �
 ### CodeMie
 EPAM's in-house variant of agentic coding tools (Claude Code analogue). Internal SDLC platform integrating with Git, Jira, Confluence; commonly used as the Day 2 composition agent in EPAM teams.
 
+### Cognitive Drift
+The slow loss of a designer's own judgment and craft from over-relying on AI output — skill-fade. Named in Module 300 Deep Theory as the risk an AI Bypass Policy guards against: a written rule listing the high-risk design tasks (core layout decisions, research synthesis, critical user flows) that stay done by hand even when AI could do them, to keep the skill sharp. Distinct from user-side over-reliance (a trust-surface concern); this is practitioner-side de-skilling. See AI Trust & Over-Reliance Measurement.
+
 ### Cognitive Load Map
 The pre-classification artefact in ATX discovery (Module 100, Kata 100.2.3): a table scoring each micro-task across eight dimensions — Cognitive Load, Input Structure, Decision Determinism, Exception Frequency, Turn-Taking Degree, Latency Constraint, Compliance/Risk Sensitivity, and Tool/API Availability (each High/Medium/Low). Built *before* any agent is proposed, it turns vague "complexity" into a precise topology that drives Delegation Archetypes assignment. Decomposed from the Jobs to be Done (JTBD) for the function under study.
 
@@ -517,6 +520,9 @@ A reusable packaging primitive that bundles a recurring procedure so an agent ca
 
 ### SME (Vertical / Horizontal)
 Subject Matter Expert, cut two ways in Module 100. **Vertical SME** (industry expert) knows industry-specific value drivers, regulatory landscape, and competitive prior art — e.g., banking, life sciences, telco, retail. **Horizontal SME** (domain expert) knows how a recurring problem space behaves across many industries — e.g., identity, billing, ordering, claims, content, observability. A complete L3 opportunity brief usually consults both. The L3 SME stops being *"the person who knows things"* and becomes *"the source of an artefact every downstream agent consumes"* (the **Industry Context Pack**).
+
+### Software 3.0
+Andrej Karpathy's name for the third programming paradigm. Software 1.0 is explicit code written by hand; Software 2.0 is learned neural-network weights; Software 3.0 programs a model in natural language — the prompt is the program, the model is the compiler, the context window is the runtime. Consequence: instruction files (`CLAUDE.md`, `AGENTS.md`, seed prompts) are editable programs — to change a system's behaviour you state the intent and let the agent rewrite its own instructions, rather than editing source code. Introduced in Module 020 Block 1; the LLM Wiki in Kata K 1.W.10 is a working example. See [LLM-wiki page](#llm-wiki-page).
 
 ### Spec Package
 The canonical carry-forward artefact of Module 200 (PROD/BA). A version-controlled package built on the LLM-wiki page shape that bundles, for one feature: the problem and value framing carried from the Opportunity Brief, user stories with INVEST-checked acceptance criteria, the eval rubric, NFRs, and a traceability matrix linking each requirement forward to design, tests, and production signal. Consumed by Design (Module 300), Architecture (Module 400), and Engineering (Module 500) so a downstream teammate (or their agent) can start work from the spec without a call. See Carry-forward artefact, traceability matrix, LLM-wiki page.

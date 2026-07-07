@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 214" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="760" height="214" fill="#fafafa" rx="8"/>
+  <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">AI adoption is broad; production value still lags</text>
+
+  <!-- Card 1 — adoption breadth (blue) -->
+  <rect x="20" y="48" width="226" height="124" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="133" y="100" text-anchor="middle" font-size="30" font-weight="700" fill="#1d5f8a">88%</text>
+  <text x="133" y="126" text-anchor="middle" font-size="10" fill="#555">of organisations use AI</text>
+  <text x="133" y="158" text-anchor="middle" font-size="8.5" fill="#888">Stanford AI Index 2026</text>
+
+  <!-- Card 2 — the lag: agent deployment (orange) -->
+  <rect x="267" y="48" width="226" height="124" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="380" y="100" text-anchor="middle" font-size="24" font-weight="700" fill="#7a4a1e">single digits</text>
+  <text x="380" y="126" text-anchor="middle" font-size="10" fill="#555">agent deployment</text>
+  <text x="380" y="158" text-anchor="middle" font-size="8.5" fill="#888">Stanford AI Index 2026</text>
+
+  <!-- Card 3 — the lag: pilots to production (orange) -->
+  <rect x="514" y="48" width="226" height="124" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="627" y="100" text-anchor="middle" font-size="30" font-weight="700" fill="#7a4a1e">25%</text>
+  <text x="627" y="122" text-anchor="middle" font-size="10" fill="#555">have moved 40%+ of their</text>
+  <text x="627" y="136" text-anchor="middle" font-size="10" fill="#555">AI pilots into production</text>
+  <text x="627" y="158" text-anchor="middle" font-size="8.5" fill="#888">Deloitte, State of AI, Jan 2026</text>
+
+  <text x="380" y="196" text-anchor="middle" font-size="10" fill="#888">The bottleneck is problem framing and execution — the model is rarely the only issue</text>
+</svg>

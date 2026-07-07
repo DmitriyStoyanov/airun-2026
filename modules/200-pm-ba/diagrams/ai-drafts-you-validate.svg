@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 322" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="820" height="322" fill="#fafafa" rx="8"/>
+
+  <defs>
+    <marker id="gac--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="410" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Directing AI on PROD/BA work — AI drafts, you validate</text>
+
+  <!-- Stage headers -->
+  <text x="210" y="50" text-anchor="middle" font-size="11" font-weight="600" fill="#333">1 · Give AI X</text>
+  <text x="451" y="50" text-anchor="middle" font-size="11" font-weight="600" fill="#333">2 · Ask for Y</text>
+  <text x="692" y="50" text-anchor="middle" font-size="11" font-weight="600" fill="#333">3 · Check Z</text>
+
+  <!-- Lane bands -->
+  <rect x="8" y="62" width="804" height="118" fill="#eef4fb" stroke="#e2e2e2" rx="6"/>
+  <rect x="8" y="188" width="804" height="92" fill="#f4eefb" stroke="#e2e2e2" rx="6"/>
+
+  <!-- Lane labels -->
+  <text x="18" y="125" font-size="11" font-weight="700" fill="#1d5f8a">YOU</text>
+  <text x="18" y="238" font-size="11" font-weight="700" fill="#55237d">AI</text>
+
+  <!-- Empty-AI-lane reinforcement -->
+  <text x="210" y="238" text-anchor="middle" font-size="9.5" font-style="italic" fill="#a99cc0">(you own this)</text>
+  <text x="692" y="238" text-anchor="middle" font-size="9.5" font-style="italic" fill="#a99cc0">(you own this)</text>
+
+  <!-- Box A: Give X (You) -->
+  <rect x="110" y="84" width="200" height="70" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="210" y="110" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Give AI the input</text>
+  <text x="210" y="132" text-anchor="middle" font-size="9.5" fill="#555">story · tickets · scope · your framing</text>
+
+  <!-- Box B: Ask for Y (You) -->
+  <rect x="351" y="84" width="200" height="70" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="451" y="110" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Name the artefact</text>
+  <text x="451" y="132" text-anchor="middle" font-size="9.5" fill="#555">AC · requirement set · Decision Memory</text>
+
+  <!-- Box D: Check Z (You) — the high-value step -->
+  <rect x="592" y="84" width="200" height="70" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="2" rx="4"/>
+  <text x="692" y="104" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5f8a">Run the one check</text>
+  <text x="692" y="123" text-anchor="middle" font-size="9" fill="#555">falsifiable? sourced? reasoning yours?</text>
+  <text x="692" y="140" text-anchor="middle" font-size="9" fill="#555">→ you patch what it gets wrong</text>
+
+  <!-- Box C: AI drafts Y (AI) -->
+  <rect x="351" y="200" width="200" height="62" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="451" y="228" text-anchor="middle" font-size="11" font-weight="600" fill="#55237d">AI drafts Y</text>
+  <text x="451" y="248" text-anchor="middle" font-size="9.5" fill="#555">a fluent first draft</text>
+
+  <!-- Arrows -->
+  <line x1="310" y1="119" x2="349" y2="119" stroke="#999" stroke-width="1.5" marker-end="url(#gac--arrow)"/>
+  <line x1="451" y1="154" x2="451" y2="198" stroke="#999" stroke-width="1.5" marker-end="url(#gac--arrow)"/>
+  <path d="M 500,200 C 545,150 560,130 588,130" fill="none" stroke="#999" stroke-width="1.5" marker-end="url(#gac--arrow)"/>
+
+  <!-- Arrow labels -->
+  <text x="468" y="180" font-size="9" fill="#888">hand to AI</text>
+  <text x="560" y="134" text-anchor="middle" font-size="9" fill="#888">back to you</text>
+
+  <!-- Footer -->
+  <text x="410" y="305" text-anchor="middle" font-size="10.5" fill="#888">The rule under every task: AI drafts, you validate — fluent output is still only a draft.</text>
+</svg>

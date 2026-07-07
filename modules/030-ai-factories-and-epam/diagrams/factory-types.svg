@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 220" font-family="system-ui,sans-serif" font-size="12">
   <rect width="820" height="220" fill="#fafafa" rx="8"/>
-  <text x="410" y="26" text-anchor="middle" font-weight="700" fill="#333" font-size="14">Five specialized Factory types assembled around an opportunity</text>
+  <text x="410" y="26" text-anchor="middle" font-weight="600" fill="#333" font-size="14">Five specialized Factory types assembled around an opportunity</text>
 
   <!-- Industry -->
   <rect x="15" y="46" width="150" height="130" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
@@ -34,8 +34,9 @@
   <line x1="510" y1="78" x2="636" y2="78" stroke="#5b9ec9" stroke-width="1"/>
   <text x="510" y="98" fill="#1d5f8a" font-size="9">Repeatable work of</text>
   <text x="510" y="113" fill="#1d5f8a" font-size="9">a role: BA, Design,</text>
-  <text x="510" y="128" fill="#1d5f8a" font-size="9">Eng, QA, Data,</text>
-  <text x="510" y="143" fill="#1d5f8a" font-size="9">Security, Management</text>
+  <text x="510" y="128" fill="#1d5f8a" font-size="9">Engineering, QA,</text>
+  <text x="510" y="143" fill="#1d5f8a" font-size="9">Data, Security,</text>
+  <text x="510" y="158" fill="#1d5f8a" font-size="9">Management</text>
 
   <!-- Delivery & Project Work -->
   <rect x="659" y="46" width="150" height="130" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>

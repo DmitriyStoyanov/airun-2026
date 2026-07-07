@@ -215,7 +215,7 @@ dependency_fallback: artefacts/500-deep/_fallbacks/5.D.1.sample.md
    Show me the output. Note any repo-specific assumption the Skill
    smuggled in — that's a leak I need to extract.
    ```
-6. Leakage self-check. Grep mentally for: stack names (Python, FastAPI, Postgres), tool names (pytest, Jest, ESLint), repo paths (`services/orders/`), domain words (orders, customers, invoices), internal system names, confidential rules. Each match is a leak — move to the rule fragment. The clean Skill should be readable by someone on a Rust repo and still useful.
+6. Leakage self-check. Grep mentally for: stack names (Python, FastAPI, Postgres), tool names (pytest, Jest, ESLint), repo paths (`services/orders/`), domain words (orders, customers, invoices), internal system names, confidential rules. Each match is a leak — move to the rule fragment. The clean Skill should be readable by someone on a different repo and still useful.
 7. *(Optional, structured-metadata mechanic.)* Add a `compatibility:` block to the `SKILL.md` frontmatter as structured YAML (`tested_clients: [...]`, `manual_fallback: "..."`, `known_limits: [...]`) so the next engineer can grep compatibility status across all Skills.
 
 **Human-owned call.** You own the Skill / rule-fragment boundary — which sentence is portable workflow and which is a repo fact that must move out — because a leaked fact stays invisible until the Skill breaks on a stack it has never seen.

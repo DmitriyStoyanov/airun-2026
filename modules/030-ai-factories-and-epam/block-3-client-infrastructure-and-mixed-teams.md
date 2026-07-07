@@ -18,6 +18,8 @@ The Factory must become portable:
 - evidence survives audit requirements;
 - orchestration survives when direct integration is blocked.
 
+![A portable Factory setup under client constraints: prompts and role packets, artefact formats, gates, evidence, and orchestration each survive a different kind of substitution or boundary](diagrams/portable-factory-setup.svg)
+
 You are not deploying a favorite tool. You are reconstructing an operating model under client constraints.
 
 ---
@@ -53,6 +55,8 @@ An AI Factory network should make capability transfer explicit:
 - which decisions remain human-owned on the client side;
 - which artefacts become part of the client's operating model;
 - which parts EPAM keeps as reusable accelerators.
+
+![Capability transfer map showing the visible Factory practices clients need: runnable or reviewable roles, visible prompts and gates, client-owned decisions, client operating-model artefacts, and EPAM reusable accelerators](diagrams/capability-transfer-map.svg)
 
 The best Factory setup gives the client confidence in the outcome and confidence that they are not losing the ability to govern it.
 

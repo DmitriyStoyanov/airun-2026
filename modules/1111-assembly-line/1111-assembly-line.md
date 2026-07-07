@@ -6,7 +6,7 @@ created: 2026-05-29
 last_reviewed: 2026-06-25
 status: review
 prerequisites: [010, 020, 030, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000]
-consumes_from: [010, 020, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000]
+consumes_from: [010, 020, 030, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000]
 carries_forward_to: []
 total_minutes: 240
 tags: [assembly-line, ai-factory, role-agents, seams, learner-paths]
@@ -26,7 +26,7 @@ The goal is not a perfect demo. The goal is a useful run record: where the hando
 
 **Core idea:** ten faster specialists do not create team velocity by themselves. A working line does. The line, not any single agent, is the product.
 
-> Useful background: **020 — AI-Native SDLC Fundamentals** explains the AI Factory vocabulary. **030 — AI Factories & EPAM** explains the factory-network framing.
+> Useful background: **020 — AI-Native SDLC Fundamentals** explains the AI Factory vocabulary. **030 — AI Factories & EPAM** explains the factory-network framing and the **Module 030 Factory Network Map**.
 
 ## Start here: your route through the module
 

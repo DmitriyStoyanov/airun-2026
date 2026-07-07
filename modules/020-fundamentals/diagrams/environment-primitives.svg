@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="860" height="330" fill="#fafafa" rx="8"/>
+  <text x="430" y="26" text-anchor="middle" font-weight="600" fill="#333" font-size="14">Environment pillar — six primitives the team and agents share</text>
+
+  <rect x="38" y="58" width="240" height="74" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="158" y="82" text-anchor="middle" fill="#55237d" font-size="12" font-weight="600">Skill</text>
+  <text x="58" y="104" fill="#55237d" font-size="10">Reusable playbook for a workflow</text>
+  <text x="58" y="120" fill="#55237d" font-size="9">`.claude/skills/` · `AGENTS.md`</text>
+
+  <rect x="310" y="58" width="240" height="74" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="430" y="82" text-anchor="middle" fill="#1d5f8a" font-size="12" font-weight="600">Subagent</text>
+  <text x="330" y="104" fill="#1d5f8a" font-size="10">Focused worker for one task</text>
+  <text x="330" y="120" fill="#1d5f8a" font-size="9">`.claude/agents/` · Claude Code, Codex</text>
+
+  <rect x="582" y="58" width="240" height="74" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="702" y="82" text-anchor="middle" fill="#7a4a1e" font-size="12" font-weight="600">Hook</text>
+  <text x="602" y="104" fill="#7a4a1e" font-size="10">Automatic lifecycle trigger</text>
+  <text x="602" y="120" fill="#7a4a1e" font-size="9">Claude Code `settings.json`</text>
+
+  <rect x="38" y="162" width="240" height="74" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="158" y="186" text-anchor="middle" fill="#7a4a1e" font-size="12" font-weight="600">Command</text>
+  <text x="58" y="208" fill="#7a4a1e" font-size="10">Slash-command shortcut</text>
+  <text x="58" y="224" fill="#7a4a1e" font-size="9">Claude Code, Gemini CLI</text>
+
+  <rect x="310" y="162" width="240" height="74" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="430" y="186" text-anchor="middle" fill="#1e6b2a" font-size="12" font-weight="600">Context Files / Guides</text>
+  <text x="330" y="208" fill="#1e6b2a" font-size="10">Persistent project background</text>
+  <text x="330" y="224" fill="#1e6b2a" font-size="9">`.ai-run/guides/`</text>
+
+  <rect x="582" y="162" width="240" height="74" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="702" y="186" text-anchor="middle" fill="#1d5f8a" font-size="12" font-weight="600">Rule</text>
+  <text x="602" y="208" fill="#1d5f8a" font-size="10">Project-level entry file</text>
+  <text x="602" y="224" fill="#1d5f8a" font-size="9">`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`</text>
+
+  <text x="430" y="284" text-anchor="middle" fill="#888" font-size="10">A healthy Environment lets a new engineer inherit these primitives without copying from a personal folder.</text>
+</svg>

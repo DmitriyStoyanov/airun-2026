@@ -18,13 +18,13 @@ date: 2026-05-26
 ## Journey — wasted-trip avoider (trigger → outcome)
 ```mermaid
 journey
-    title Wasted-trip avoider - reserve and collect
+    title Wasted-trip avoider — reserve and collect
     section Decide
-      Finds the item online and wants it today: 4: Shopper
-      Sees stock at 3 nearby stores but cannot tell if it is current: 1: Shopper
+      Finds the item online, wants it today (hopeful but wary): 4: Shopper
+      Sees "in stock at 3 nearby stores" — no way to tell if real or yesterday's count: 1: Shopper
     section Act
-      Picks a store and reserves the item: 3: Shopper
-      Drives over and either collects it or finds it is not there: 2: Shopper
+      Picks a store and reserves: 3: Shopper
+      Drives over; either collects it or finds it isn't there: 2: Shopper
 ```
 *Emotional low point: step 2 — the shopper can't tell if "in stock" is real now or a stale sync.*
 

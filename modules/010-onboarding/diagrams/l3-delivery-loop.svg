@@ -5,7 +5,7 @@
       <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
     </marker>
   </defs>
-  <text x="480" y="26" text-anchor="middle" font-weight="700" fill="#333" font-size="14">The L3 delivery loop — humans at the checkpoints, agents do the work</text>
+  <text x="480" y="26" text-anchor="middle" font-weight="600" fill="#333" font-size="14">The L3 delivery loop — humans at the checkpoints, agents do the work</text>
 
   <!-- Lane bands -->
   <rect x="8" y="44" width="944" height="72" fill="#eaf3fa" rx="4"/>

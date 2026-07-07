@@ -43,6 +43,8 @@ That means the way you work with a customer is not a soft skill layered on top o
 
 The frame for the rest of this module — and the rest of the program — is **people-first, AI-empowered, customer-centric**: people own the artefacts and decisions, AI compresses the work between them, human relationships keep the chain honest, and the customer gets more value than they did last quarter.
 
+![People-first AI Factory network frame showing that people own decisions and accountability, AI compresses work between decisions, and customer relationships keep the chain honest](diagrams/human-orchestration-frame.svg)
+
 ---
 
 ## 🔍 Check your thinking — Block 0

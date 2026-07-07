@@ -3,7 +3,7 @@ type: foundation-module
 module_id: "010"
 title: Onboarding
 created: 2026-05-25
-last_reviewed: 2026-06-24
+last_reviewed: 2026-07-03
 status: review
 prerequisites: []
 carries_forward_to: ["020", "1111"]
@@ -112,6 +112,8 @@ Six terms recur in every module. Get these straight:
 - **Skill** — a reusable, named instruction pack a harness can load on demand. A Skill defines how to approach a category of task — for example, "apply the house format to a curriculum module" or "run a seven-lens code review". Skills are the unit of repeatable workflow; the Deep path of the Engineering module produces one.
 - **Specification (spec)** — the written document that defines what an agent should do. It can describe the agent itself (its role, tools, constraints, and success criteria), a task for it to execute, or a workflow it should follow. A spec turns intent into something a harness can run and a team can review, audit, and hand off.
 
+![Agent anatomy: an LLM wrapped by an agent harness becomes an agent, with a specification defining its role, context, tools, constraints, and good output](diagrams/agent-anatomy.svg)
+
 The Final Kata at the end of every role module is the *specification* of one such agent for that role. Those agents run inside an operating model — the AI Factory.
 
 ### 1.3 — How every module is built: Theory and Practice
@@ -157,6 +159,8 @@ Trust in an AI tool comes from using it — seeing where it helps, where it drif
 - If you finish early, don't skip ahead — vary the prompt, try a different output format, push an edge case.
 - If you are still stuck at 15 minutes, stop, note what blocked you, and try a simpler version tomorrow.
 - A small amount every day compounds faster than a long session once a week.
+
+![Daily kata habit: pick one kata task, run it for about 15 minutes, save the artefact, vary the prompt or note the blocker, and repeat on the next working day](diagrams/daily-kata-habit.svg)
 
 **Team kata (optional):** 3 people run the same kata for 10 minutes independently, then compare for 5. Three prompts, three outputs, three readings of what worked — that comparison is the learning.
 
@@ -298,6 +302,8 @@ An `onboarding.md` file with the sections below. This is your first run of the l
 4. **Tool setup.** Set up and verify your tools using the **Tool setup sequence** below. A "requested" tool is not a verified tool.
 5. **Running case.** The scenario you carry through every module, scoped and passing the gut-check below.
 
+![Onboarding Baseline anatomy: onboarding.md contains identity, maturity self-read, expectations, verified tool setup, and the running case that later modules consume](diagrams/onboarding-baseline-anatomy.svg)
+
 ### Score where your team is today
 
 For each of the five dimensions, mark your team or project at L1, L2, or L3 and add one sentence of evidence. Score the team or project you work on, not yourself, and score where it is today — not where you want it to be. This is a quick reading; Module 020 has the full diagnostic, and the source data for some dimensions (AI Champions, Daily Active Use) lives in the LEAP framework linked in §2.
@@ -331,6 +337,8 @@ Work through these in order; verify each before moving on.
 3. **IDE with a coding agent.** Set up your approved IDE and coding agent (e.g. VS Code + GitHub Copilot, or Cursor) and sign in. *Verify:* open a file and accept one AI completion.
 4. **Claude via CodeMie.** Install the CodeMie CLI, configure your CodeMie SSO profile, and connect Claude Desktop through the CodeMie proxy — follow the step-by-step guide [Connect Claude Desktop via CodeMie Proxy](https://github.com/codemie-ai/codemie-code#connect-claude-desktop-via-codemie-proxy). *Verify:* send one message and confirm it routes through CodeMie.
 5. **DIAL API key.** Request a DIAL API key through the EPAM Support Portal (personal or project usage pattern). *Verify:* call any DIAL-routed model with the key (one-line script or `curl`).
+
+![Tool setup sequence: check approved project tools, verify DIAL chat, verify an IDE coding agent, route one Claude message through CodeMie, and make one DIAL API model call](diagrams/tool-setup-sequence.svg)
 
 If you are not on an EPAM engagement, treat this as the shape of the sequence and substitute the equivalents from §1.6.
 

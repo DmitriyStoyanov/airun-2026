@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 292" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="940" height="292" fill="#fafafa" rx="8"/>
+  <text x="470" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Right-size discovery to the engagement — the floor stays firm, the ceiling scales</text>
+
+  <!-- Tier 1 — Short fixed-scope -->
+  <rect x="20" y="42" width="214" height="192" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="127" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#1d5f8a">Short fixed-scope</text>
+  <text x="127" y="82" text-anchor="middle" font-size="10" fill="#1d5f8a">≤ 6 weeks</text>
+  <line x1="34" y1="92" x2="220" y2="92" stroke="#b8d0e0" stroke-width="1"/>
+  <text x="34" y="108" font-size="9" font-weight="600" fill="#3a6580">FLOOR</text>
+  <text x="34" y="124" font-size="9" fill="#333">▸ One-page brief</text>
+  <text x="34" y="138" font-size="9" fill="#333">▸ Value hyp. + blind spots</text>
+  <text x="34" y="152" font-size="9" fill="#333">▸ Four-gate scan, binding gate</text>
+  <text x="34" y="166" font-size="9" fill="#333">▸ RAI one-liner + no-AI baseline</text>
+  <line x1="34" y1="178" x2="220" y2="178" stroke="#b8d0e0" stroke-width="1"/>
+  <text x="34" y="194" font-size="9" font-weight="600" fill="#3a6580">SCALES UP</text>
+  <text x="34" y="210" font-size="9" fill="#333">Context pack · full DM</text>
+  <text x="34" y="222" font-size="9" fill="#333">ceremony · continuous loop</text>
+
+  <!-- Tier 2 — Medium -->
+  <rect x="248" y="42" width="214" height="192" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="355" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#1d5f8a">Medium</text>
+  <text x="355" y="82" text-anchor="middle" font-size="10" fill="#1d5f8a">1–3 months</text>
+  <line x1="262" y1="92" x2="448" y2="92" stroke="#b8d0e0" stroke-width="1"/>
+  <text x="262" y="108" font-size="9" font-weight="600" fill="#3a6580">FLOOR</text>
+  <text x="262" y="124" font-size="9" fill="#333">▸ Short-scope floor, plus:</text>
+  <text x="262" y="138" font-size="9" fill="#333">▸ DM for binding decisions</text>
+  <text x="262" y="152" font-size="9" fill="#333">▸ Checkpoint every ~2 weeks</text>
+  <line x1="262" y1="178" x2="448" y2="178" stroke="#b8d0e0" stroke-width="1"/>
+  <text x="262" y="194" font-size="9" font-weight="600" fill="#3a6580">SCALES UP</text>
+  <text x="262" y="210" font-size="9" fill="#333">Lightweight context pack</text>
+
+  <!-- Tier 3 — Long-term -->
+  <rect x="476" y="42" width="214" height="192" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="583" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#1d5f8a">Long-term</text>
+  <text x="583" y="82" text-anchor="middle" font-size="10" fill="#1d5f8a">3+ months</text>
+  <line x1="490" y1="92" x2="676" y2="92" stroke="#b8d0e0" stroke-width="1"/>
+  <text x="490" y="108" font-size="9" font-weight="600" fill="#3a6580">FLOOR</text>
+  <text x="490" y="124" font-size="9" fill="#333">▸ Medium floor, plus:</text>
+  <text x="490" y="138" font-size="9" fill="#333">▸ Full six-gate evaluation</text>
+  <text x="490" y="152" font-size="9" fill="#333">▸ Refresh cadence + owned</text>
+  <text x="490" y="164" font-size="9" fill="#333">  context pack</text>
+  <line x1="490" y1="178" x2="676" y2="178" stroke="#b8d0e0" stroke-width="1"/>
+  <text x="490" y="194" font-size="9" font-weight="600" fill="#3a6580">SCALES UP</text>
+  <text x="490" y="210" font-size="9" fill="#333">Forward-deployed prototype</text>
+  <text x="490" y="222" font-size="9" fill="#333">if budget allows</text>
+
+  <!-- Tier 4 — Product / platform partnership -->
+  <rect x="704" y="42" width="214" height="192" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="811" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="#1d5f8a">Product / platform</text>
+  <text x="811" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#1d5f8a">partnership</text>
+  <text x="811" y="88" text-anchor="middle" font-size="10" fill="#1d5f8a">Ongoing</text>
+  <line x1="718" y1="92" x2="904" y2="92" stroke="#b8d0e0" stroke-width="1"/>
+  <text x="718" y="108" font-size="9" font-weight="600" fill="#3a6580">FLOOR</text>
+  <text x="718" y="124" font-size="9" fill="#333">▸ Long-term floor, plus:</text>
+  <text x="718" y="138" font-size="9" fill="#333">▸ Telemetry-driven continuous</text>
+  <text x="718" y="150" font-size="9" fill="#333">  discovery</text>
+  <text x="718" y="164" font-size="9" fill="#333">▸ Cross-engagement DM retrieval</text>
+  <line x1="718" y1="178" x2="904" y2="178" stroke="#b8d0e0" stroke-width="1"/>
+  <text x="718" y="194" font-size="9" font-weight="600" fill="#3a6580">SCALES UP</text>
+  <text x="718" y="210" font-size="9" fill="#333">Full L3 stack</text>
+
+  <!-- escalation arrows -->
+  <line x1="234" y1="138" x2="248" y2="138" stroke="#999" stroke-width="1.5" marker-end="url(#tierArrow)"/>
+  <line x1="462" y1="138" x2="476" y2="138" stroke="#999" stroke-width="1.5" marker-end="url(#tierArrow)"/>
+  <line x1="690" y1="138" x2="704" y2="138" stroke="#999" stroke-width="1.5" marker-end="url(#tierArrow)"/>
+
+  <text x="470" y="256" text-anchor="middle" font-size="10" font-weight="600" fill="#666">Mandatory floor: never skip · What scales up: add as risk and size grow</text>
+  <text x="470" y="274" text-anchor="middle" font-size="10" fill="#888">DM = Decision Memory · RAI = Responsible-AI. Lighten deliberately, and log what changed in Decision Memory</text>
+
+  <defs>
+    <marker id="tierArrow" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#999"/></marker>
+  </defs>
+</svg>

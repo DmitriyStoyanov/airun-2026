@@ -70,6 +70,8 @@ The Environment pillar answers *where* the factory runs and *what concrete piece
 
 Block 2.5 introduced *context engineering* with five working categories — MD context files, system prompts, skills, tools/scripts, MCP connections. The framework's six primitives above are the same idea expressed in the AI Factory's more precise vocabulary, with explicit storage locations. Two of them (Skills, Context Files/Guides) are deliberately portable across tools; the rest are tool-specific but follow the same shape regardless of vendor.
 
+![Environment pillar primitives: Skill, Subagent, Hook, Command, Context Files or Guides, and Rule, with the storage locations named for each](diagrams/environment-primitives.svg)
+
 **The signal of a healthy Environment:** a new engineer joining the team on Friday should inherit all six on Monday — without copying anything from a personal folder.
 
 ---

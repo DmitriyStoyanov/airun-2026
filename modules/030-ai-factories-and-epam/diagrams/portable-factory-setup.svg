@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 310" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="820" height="310" fill="#fafafa" rx="8"/>
+  <text x="410" y="26" text-anchor="middle" font-weight="600" fill="#333" font-size="14">A portable Factory survives client constraints</text>
+
+  <rect x="28" y="54" width="240" height="88" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="148" y="78" text-anchor="middle" fill="#1d5f8a" font-size="12" font-weight="600">Prompts and role packets</text>
+  <text x="48" y="104" fill="#1d5f8a" font-size="10">Survive tool substitution</text>
+
+  <rect x="290" y="54" width="240" height="88" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="410" y="78" text-anchor="middle" fill="#1d5f8a" font-size="12" font-weight="600">Artefact formats</text>
+  <text x="310" y="104" fill="#1d5f8a" font-size="10">Survive repository and platform</text>
+  <text x="310" y="120" fill="#1d5f8a" font-size="10">differences</text>
+
+  <rect x="552" y="54" width="240" height="88" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="672" y="78" text-anchor="middle" fill="#1d5f8a" font-size="12" font-weight="600">Gates</text>
+  <text x="572" y="104" fill="#1d5f8a" font-size="10">Survive approval workflow</text>
+  <text x="572" y="120" fill="#1d5f8a" font-size="10">differences</text>
+
+  <rect x="160" y="166" width="240" height="88" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="280" y="190" text-anchor="middle" fill="#1e6b2a" font-size="12" font-weight="600">Evidence</text>
+  <text x="180" y="216" fill="#1e6b2a" font-size="10">Survives audit requirements</text>
+
+  <rect x="422" y="166" width="240" height="88" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="542" y="190" text-anchor="middle" fill="#7a4a1e" font-size="12" font-weight="600">Orchestration</text>
+  <text x="442" y="216" fill="#7a4a1e" font-size="10">Survives when direct integration</text>
+  <text x="442" y="232" fill="#7a4a1e" font-size="10">is blocked</text>
+
+  <text x="410" y="286" text-anchor="middle" fill="#888" font-size="10">You are reconstructing an operating model under client constraints, not deploying a favorite tool.</text>
+</svg>

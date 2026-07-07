@@ -5,7 +5,7 @@
       <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
     </marker>
   </defs>
-  <text x="420" y="26" text-anchor="middle" font-weight="700" fill="#333" font-size="14">Three programming paradigms — Software 1.0 → 2.0 → 3.0</text>
+  <text x="420" y="26" text-anchor="middle" font-weight="600" fill="#333" font-size="14">Three programming paradigms — Software 1.0 → 2.0 → 3.0</text>
 
   <!-- Software 1.0 -->
   <rect x="20" y="50" width="250" height="200" fill="#f5e6d3" stroke="#c9956a" rx="4"/>

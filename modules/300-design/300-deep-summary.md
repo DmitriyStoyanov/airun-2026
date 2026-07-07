@@ -5,7 +5,7 @@ track: deep
 prerequisites: [10, 20, 100, 200]
 time_minutes: 180
 page_budget: 2-3-a4
-last_reviewed: 2026-06-18
+last_reviewed: 2026-07-05
 ---
 
 # Module 300 — Design & Experience · Deep summary
@@ -35,7 +35,7 @@ The Deep theory threads AI through the familiar Frame → Investigate → Define
 - **Frame — AI-driven discovery (Intermediate).** Run the two-branch feasibility gate at kickoff — can the team use AI in delivery, and can the product carry AI — then apply the Input Filter (goal, constraints, success metric, data freshness, worst-case cost) before any prompting. Synthesise research with AI but audit every claim to a source quote, tagging each finding evidence-backed or AI-inferred. A thin brief produces confident nonsense faster, so no feature enters Design on one.
 - **Design — AI-augmented production (Intermediate).** Generate assets and Day-1 UI concepts only on approved tools, then audit each against brand fit, accessibility, IP / provenance, state coverage, and production design-system parity. Keep the structured prompt (reusable text) separate from the Promptframe (a wireframe with annotated screen regions). Prototype the non-happy states — loading, streaming, low-confidence, refusal, error — because a static happy path hides where trust is won or lost.
 - **Define & Validate — AI context engineering and governance (Advanced).** Make AI output reproducible: write structured prompts (Role / Context / Style / Scope / Constraints), govern one versioned project prompt library reviewed by a second designer, and re-test the top prompts on a model change. Add a semantic-risk assessment, a data-readiness check, a content gate, and a named accountability line before user-facing output ships. Org-wide prompt governance and systemic content policy escalate.
-- **Develop — AI design orchestration (Advanced).** Package CONTEXT.md (orientation) and SPEC.md (the build contract: components, states, tokens, linked AC, negative AC) a coding agent builds from without follow-up, and extend the AI feature story with six AI-AC clauses — confidence, refusal / fallback, latency, disclosure, feedback, negative — each with a threshold and a design refinement. Run the SPEC cargo-cult test before handoff: a SPEC that looks done but pins no decisions moves ambiguity downstream where it costs more. Direct an inherited Figma MCP + Code Connect + token pipeline by supplying clean names, not the infrastructure.
+- **Develop — AI design orchestration (Advanced).** Package CONTEXT.md (orientation) and SPEC.md (the build contract: components, states, tokens, linked AC, negative AC) a coding agent builds from without follow-up, and extend the AI feature story with six AI-AC clauses — confidence, refusal / fallback, latency, disclosure, feedback, negative — each with a threshold and a design refinement. Run the SPEC looks-done-but-empty test before handoff: a SPEC that looks done but pins no decisions moves ambiguity downstream where it costs more. Direct an inherited Figma MCP + Code Connect + token pipeline by supplying clean names, not the infrastructure.
 - **Evaluate & Operate — AI UX evaluation and measurement (Advanced).** Run AI-accelerated evaluation as a filter before real users: Nielsen's 10 heuristics paired with Amershi's 18 Human-AI guidelines, synthetic-persona walkthroughs tagged synthetic-sufficient or needs-real-user, and red-team probes for prompt injection, hostile input, and confident-wrong output. Audit the AI's own scorecard — it produces confident false positives and silent false negatives. Calibrate every severity score by the worst plausible outcome.
 - **Conversational design (Expert).** When the product has a conversational surface, design both the happy path (prompt, response, confirmation, completion, disclosure, feedback) and the sad paths (misunderstanding, low confidence, refusal, repair, escalation). Design the repair turn before the polished demo, and give every refusal a next step and an explicit human-escalation door — no dead ends.
 - **AI trust and safety UX patterns (Expert).** Build the in-product trust surface deliberately — disclosure / labelling, provenance / citation, consent, and confidence calibration — grounded in a mental-model audit of five gaps stated as sentences a user would say. Map confidence to bands that each drive a concrete UI treatment (plain → "Likely" + freshness → caveat-first → suppress), classify every AI action agent-led / confirm-then-act / human-only, design four error states each with a path, and compile a one-page AI risk register with likelihood × impact, mitigation, and a single owner.
@@ -49,7 +49,7 @@ The Deep theory threads AI through the familiar Frame → Investigate → Define
 
 | Term | Plain meaning |
 |---|---|
-| [MCP (Model Context Protocol)](../000-glossary.md#mcp-model-context-protocol) | A protocol path that lets an AI tool read structured context such as a Figma file; engineers / DesignOps configure it. |
+| **MCP (Model Context Protocol)** | A protocol path that lets an AI tool read structured context such as a Figma file; engineers / DesignOps configure it. |
 | Code Connect | The mapping between Figma components and real code components, so generated code references the right implementation. |
 | UUI | EPAM's design system — the component and token library a production-connected concept must match. |
 | DIAL | EPAM's multi-model surface for drafting and reviewing prompts and synthesis. |
@@ -58,8 +58,8 @@ The Deep theory threads AI through the familiar Frame → Investigate → Define
 | p95 latency | The response-time ceiling 95% of users stay under; `p95 <= 2s` means at most 5% wait longer. |
 | EU AI Act exposure | Risk-tiered regulatory exposure when a feature scores, ranks, or makes consequential decisions about people. |
 | Amershi 18 Guidelines | Microsoft's 18 Guidelines for Human-AI Interaction — the AI-specific complement to Nielsen's heuristics. |
-| [OODA loop](../000-glossary.md#ooda-loop) | Observe → Orient → Decide → Act; a way to model an AI agent's behaviour when it becomes a service participant. |
-| [prompt injection](../000-glossary.md#prompt-injection) | An attack where user input or retrieved content tries to override the system's instructions; probe it with a fresh-session red team. |
+| **OODA loop** | Observe → Orient → Decide → Act; a way to model an AI agent's behaviour when it becomes a service participant. |
+| **prompt injection** | An attack where user input or retrieved content tries to override the system's instructions; probe it with a fresh-session red team. |
 | data poisoning | Corrupting the data a model learns from or reads so its output is manipulated; flag it as a security risk. |
 
 ## Key takeaways

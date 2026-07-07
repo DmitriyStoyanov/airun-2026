@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 410" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="820" height="410" fill="#fafafa" rx="8"/>
+
+  <defs>
+    <marker id="escb--arrow-gray" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+    <marker id="escb--arrow-orange" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="9" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#c9956a"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="410" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">When AI coverage stops — the escalation boundary</text>
+
+  <!-- LEFT ZONE: AI-assisted coverage (green / default) -->
+  <rect x="20" y="62" width="206" height="290" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="123" y="88" text-anchor="middle" font-size="12" font-weight="600" fill="#1e6b2a">AI-assisted coverage</text>
+  <text x="123" y="106" text-anchor="middle" font-size="10" fill="#1e6b2a">safe for thin slices</text>
+  <text x="32" y="138" font-size="10" fill="#333">▸ Draft an acceptance criterion</text>
+  <text x="32" y="162" font-size="10" fill="#333">▸ Synthesize scattered inputs</text>
+  <text x="32" y="186" font-size="10" fill="#333">▸ Surface source conflicts</text>
+  <text x="32" y="210" font-size="10" fill="#333">▸ Draft a Decision Memory entry</text>
+  <line x1="32" y1="232" x2="214" y2="232" stroke="#ccc" stroke-width="1"/>
+  <text x="123" y="258" text-anchor="middle" font-size="10" font-weight="600" fill="#1e6b2a">AI drafts —</text>
+  <text x="123" y="274" text-anchor="middle" font-size="10" font-weight="600" fill="#1e6b2a">you validate</text>
+  <text x="123" y="308" text-anchor="middle" font-size="9" font-style="italic" fill="#666">the default posture</text>
+
+  <!-- CENTER GATE: the six triggers -->
+  <text x="410" y="84" text-anchor="middle" font-size="12.5" font-weight="600" fill="#333">Escalation triggers</text>
+  <text x="410" y="102" text-anchor="middle" font-size="10" fill="#666">any one fires → cross the boundary</text>
+
+  <!-- Chip 1 -->
+  <rect x="254" y="116" width="308" height="36" fill="#fff" stroke="#c9956a" rx="4"/>
+  <circle cx="274" cy="134" r="9" fill="#c9956a"/>
+  <text x="274" y="138" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">1</text>
+  <text x="292" y="138" font-size="10" fill="#333">One-way-door decision (pricing, data, compliance)</text>
+
+  <!-- Chip 2 -->
+  <rect x="254" y="160" width="308" height="36" fill="#fff" stroke="#c9956a" rx="4"/>
+  <circle cx="274" cy="178" r="9" fill="#c9956a"/>
+  <text x="274" y="182" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">2</text>
+  <text x="292" y="182" font-size="10" fill="#333">Active stakeholder conflict</text>
+
+  <!-- Chip 3 -->
+  <rect x="254" y="204" width="308" height="36" fill="#fff" stroke="#c9956a" rx="4"/>
+  <circle cx="274" cy="222" r="9" fill="#c9956a"/>
+  <text x="274" y="226" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">3</text>
+  <text x="292" y="226" font-size="10" fill="#333">Regulated domain — traceability is audit evidence</text>
+
+  <!-- Chip 4 -->
+  <rect x="254" y="248" width="308" height="36" fill="#fff" stroke="#c9956a" rx="4"/>
+  <circle cx="274" cy="266" r="9" fill="#c9956a"/>
+  <text x="274" y="270" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">4</text>
+  <text x="292" y="270" font-size="10" fill="#333">Inherited goal is unclear</text>
+
+  <!-- Chip 5 -->
+  <rect x="254" y="292" width="308" height="36" fill="#fff" stroke="#c9956a" rx="4"/>
+  <circle cx="274" cy="310" r="9" fill="#c9956a"/>
+  <text x="274" y="314" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">5</text>
+  <text x="292" y="314" font-size="10" fill="#333">Four SVPG risks unanswered</text>
+
+  <!-- Chip 6 -->
+  <rect x="254" y="336" width="308" height="36" fill="#fff" stroke="#c9956a" rx="4"/>
+  <circle cx="274" cy="354" r="9" fill="#c9956a"/>
+  <text x="274" y="358" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">6</text>
+  <text x="292" y="358" font-size="10" fill="#333">Non-trivial AI safety / refusal contract</text>
+
+  <!-- RIGHT ZONE: pull in a real PM/BA (orange / escalate) -->
+  <rect x="590" y="62" width="210" height="290" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="695" y="88" text-anchor="middle" font-size="12" font-weight="600" fill="#7a4a1e">Pull in a real PM/BA</text>
+  <text x="695" y="106" text-anchor="middle" font-size="10" fill="#7a4a1e">specialist required</text>
+  <text x="602" y="140" font-size="10" fill="#333">The call needs accountable</text>
+  <text x="602" y="156" font-size="10" fill="#333">product judgment.</text>
+  <text x="602" y="186" font-size="10" fill="#333">AI can inform — a human</text>
+  <text x="602" y="202" font-size="10" fill="#333">owns the decision.</text>
+  <line x1="602" y1="224" x2="788" y2="224" stroke="#ccc" stroke-width="1"/>
+  <text x="602" y="250" font-size="10" fill="#333">A confident spec for the</text>
+  <text x="602" y="266" font-size="10" fill="#333">wrong thing is still wrong:</text>
+  <text x="602" y="282" font-size="10" fill="#333">built fast, and at scale.</text>
+
+  <!-- Boundary-crossing arrows -->
+  <line x1="228" y1="207" x2="252" y2="207" stroke="#999" stroke-width="1.5" marker-end="url(#escb--arrow-gray)"/>
+  <line x1="564" y1="207" x2="588" y2="207" stroke="#c9956a" stroke-width="2" marker-end="url(#escb--arrow-orange)"/>
+
+  <!-- Footer -->
+  <text x="410" y="398" text-anchor="middle" font-size="10" fill="#888">No trigger fires → cover the slice with AI. Any one fires → a specialist owns the call.</text>
+</svg>

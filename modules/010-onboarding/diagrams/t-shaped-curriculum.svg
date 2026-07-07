@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="system-ui,sans-serif" font-size="12">
   <rect width="720" height="360" fill="#fafafa" rx="8"/>
-  <text x="360" y="26" text-anchor="middle" font-weight="700" fill="#333" font-size="14">The T-shaped curriculum — Wide across all 10, Deep in one</text>
+  <text x="360" y="26" text-anchor="middle" font-weight="600" fill="#333" font-size="14">The T-shaped curriculum — Wide across all 10, Deep in one</text>
 
   <text x="360" y="52" text-anchor="middle" font-weight="600" fill="#1d5f8a" font-size="12">WIDE PATH — fluency across all 10 roles · ~3h per module</text>
 

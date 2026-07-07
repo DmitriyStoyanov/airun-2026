@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 330" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="840" height="330" fill="#fafafa" rx="8"/>
+  <defs>
+    <marker id="agent-anatomy--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
+    </marker>
+  </defs>
+  <text x="420" y="26" text-anchor="middle" font-weight="600" fill="#333" font-size="14">Agent anatomy — model plus harness, guided by a spec</text>
+
+  <rect x="40" y="82" width="180" height="92" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="130" y="110" text-anchor="middle" fill="#1d5f8a" font-size="13" font-weight="600">LLM</text>
+  <text x="60" y="134" fill="#1d5f8a" font-size="10">▸ Reasons, drafts, explains</text>
+  <text x="60" y="151" fill="#1d5f8a" font-size="10">▸ Signals tool calls</text>
+
+  <rect x="286" y="58" width="268" height="142" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
+  <text x="420" y="84" text-anchor="middle" fill="#55237d" font-size="13" font-weight="600">Agent harness</text>
+  <text x="306" y="110" fill="#55237d" font-size="10">▸ Context the model reads</text>
+  <text x="306" y="128" fill="#55237d" font-size="10">▸ Tools and files it may call</text>
+  <text x="306" y="146" fill="#55237d" font-size="10">▸ Stopping rule</text>
+  <text x="306" y="164" fill="#55237d" font-size="10">▸ Optional sub-agents</text>
+
+  <rect x="620" y="82" width="180" height="92" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="710" y="110" text-anchor="middle" fill="#1e6b2a" font-size="13" font-weight="600">Agent</text>
+  <text x="640" y="134" fill="#1e6b2a" font-size="10">▸ Specialized to a job</text>
+  <text x="640" y="151" fill="#1e6b2a" font-size="10">▸ Can act through tools</text>
+
+  <rect x="260" y="230" width="320" height="56" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="420" y="254" text-anchor="middle" fill="#7a4a1e" font-size="12" font-weight="600">Specification</text>
+  <text x="420" y="273" text-anchor="middle" fill="#7a4a1e" font-size="10">Role, context, tools, constraints, and good output</text>
+
+  <line x1="220" y1="128" x2="286" y2="128" stroke="#999" stroke-width="1.5" marker-end="url(#agent-anatomy--arrow)"/>
+  <text x="253" y="118" text-anchor="middle" fill="#666" font-size="9">wrapped by</text>
+  <line x1="554" y1="128" x2="620" y2="128" stroke="#999" stroke-width="1.5" marker-end="url(#agent-anatomy--arrow)"/>
+  <text x="587" y="118" text-anchor="middle" fill="#666" font-size="9">becomes</text>
+  <line x1="420" y1="230" x2="420" y2="200" stroke="#999" stroke-width="1.5" marker-end="url(#agent-anatomy--arrow)"/>
+  <text x="452" y="218" fill="#666" font-size="9">defines</text>
+
+  <text x="420" y="310" text-anchor="middle" fill="#888" font-size="10">A skill is a reusable instruction pack the harness can load for a recurring category of task.</text>
+</svg>
