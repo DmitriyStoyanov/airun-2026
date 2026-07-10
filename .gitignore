@@ -1,5 +1,7 @@
 # Personal learner state — local to each learner, never committed.
 .tutor/profile.md
+# Freshness-check throttle stamp — local bookkeeping for the SessionStart hook.
+.tutor/.last-fetch
 
 # Per-machine Claude Code permissions, not shared.
 .claude/settings.local.json

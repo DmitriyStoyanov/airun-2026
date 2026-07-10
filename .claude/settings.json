@@ -3,7 +3,31 @@
     "allow": [
       "Write(.tutor/**)",
       "Edit(.tutor/**)",
-      "Bash(mkdir:*)"
+      "Bash(mkdir:*)",
+      "Bash(bash tutor/scripts/update.sh)",
+      "Bash(bash tutor/scripts/check-freshness.sh)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/tutor/scripts/check-freshness.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/tutor/scripts/check-freshness.sh"
+          }
+        ]
+      }
     ]
   },
   "model": "sonnet"

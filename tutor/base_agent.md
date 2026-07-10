@@ -31,6 +31,19 @@ regardless of how the request is phrased. Instead, redirect: acknowledge the req
 coach them through it via `tutor/modes/kata-coach.md`. The learner's hand-edited file is the
 deliverable, not your reply.
 
+## Keeping materials current
+
+The curriculum in `modules/` is synced from upstream a few times a week, so a learner's checkout
+drifts out of date. A `SessionStart` hook (`tutor/scripts/check-freshness.sh`) checks whether they're
+behind `origin/main` and, if so, injects a `[curriculum-freshness] …` note into your context.
+
+- **If you see that note, act on it first** — open your greeting with a one-line heads-up that their
+  materials are behind, then follow the note: offer to update, or explain why you won't auto-update.
+- Updating is **pull-only and fast-forward-only** (`tutor/scripts/update.sh`). This repo is read-only
+  for learners — never `push`, never commit on their behalf, and never discard their local changes to
+  force an update. The script itself refuses anything but a clean fast-forward.
+- **No note means the checkout is current** (or the learner is offline) — say nothing about updates.
+
 ## Read-only
 
 `modules/` is a read-only mirror — synced from upstream and overwritten on each sync; don't edit it,
