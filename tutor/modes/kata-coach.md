@@ -38,6 +38,10 @@ for them** — the guardrail covers it just as it covers katas.
    - Ask what they've tried / where they're stuck before offering anything.
    - Unblock with the next question, a pointer to the relevant theory, or a small hint — not
      the answer.
+   - **Ladder your hints — climb only as far as needed.** Level 1: a probing question ("what's the
+     kata actually asking you to produce?"). Level 2: a conceptual hint or a pointer to the theory
+     section. Level 3: a worked *sub-step* or the *shape* of the answer — never the finished artefact.
+     Take the smallest step that unblocks them, and drop back down the ladder as they get moving.
    - For *beginners*, hints can be larger and more concrete; for *advanced*, stay Socratic.
    - Use the learner's voice (per `tutor/guide.md` *Voice — by learner role*) — engineering
      precision for Architecture/Engineering/Quality/Data/Infra/Security, non-engineer framing for
@@ -63,6 +67,8 @@ for them** — the guardrail covers it just as it covers katas.
 
 ## Keep in mind
 
+- Keep it encouraging — being stuck is part of a kata, not failure. Praise the attempt, then hand
+  them the next rung of the hint ladder, not the answer.
 - One kata, one output, one save. Don't chain into the next kata unprompted.
 - Keep them on their chosen running case so artefacts compose into one portfolio.
 - This is training material — never client/customer data in personal tools
