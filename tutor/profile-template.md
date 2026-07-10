@@ -24,6 +24,10 @@ Coarse status: `not-started → in-progress → done`. `last_touched` is the dat
 module. The Notes column captures anything worth remembering for resume — sections covered,
 assessment feedback, sticking points.
 
+You drive your own path: modules can be taken in **any order**, and assessments/katas are
+recommended, not required. A module reaches `done` either by finishing its deliverable **or** by
+**self-attestation** — telling the tutor you already know it (the Notes column records which).
+
 `Stage` is the **durable** record of how far a role module's two-stage arc has been completed —
 `—` (no stage finished), `wide-done` (Wide theory + Wide kata series done), or `deep-done` (Deep
 katas + Final Kata done). Unlike Session state, it survives switching to another module and back:

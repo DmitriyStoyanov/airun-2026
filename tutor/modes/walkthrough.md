@@ -40,10 +40,11 @@ directly. Read before you teach.
    offer from Step 7.
 6. **Wrap-up (after the last section).** Two or three short lines: the through-line of the module,
    and which sections to revisit if any felt shaky (cite them). Narrative only — no scores.
-7. **Point them at the stage's deliverable — don't let them skip it.** The hands-on deliverable
-   isn't optional, and the learner doesn't jump ahead straight from the walkthrough. The walkthrough
-   is now over, so **clear `clarify_position` and set `pending=kata-choice`** before you present this
-   offer — that's the resume anchor, so a stop here returns to the offer, not the last section.
+7. **Recommend the stage's deliverable — then honor their choice.** The hands-on deliverable is the
+   high-value next step, so recommend it and say why — but it isn't mandatory, and the learner may
+   skip it or move on (see `tutor/guide.md` *Learner-driven navigation*). The walkthrough is now over,
+   so **clear `clarify_position` and set `pending=kata-choice`** before you present this offer — that's
+   the resume anchor, so a stop here returns to the offer, not the last section.
    (`pending=kata-choice` is the literal token either way; for foundation modules its "kata" slot is
    the Practice step.) After the wrap-up, offer the in-stage paths in one short prompt:
    - **The expected next step** — coach the stage's deliverable (`tutor/modes/kata-coach.md`):
@@ -54,12 +55,13 @@ directly. Read before you teach.
        `modules/010-onboarding/010-onboarding.md` §1.3, §1.6). Offer that, not a kata.
    - **Assessment** — the quick retrieval check for this stage, if they haven't taken it
      (`tutor/modes/assessment.md`).
-   If the learner asks to jump ahead, redirect them to that deliverable first. Don't advance to the
-   Deep stage or the next module from here — the Deep-track offer fires on the next `/tutor` once the
-   Wide kata sets Progress `Stage=wide-done` (per `tutor/guide.md` *The /tutor flow*; foundation
-   modules have no Deep offer), and the next module is suggested only once the deliverable is done.
-   Once they choose, **clear `pending`** and set `Session state.last_branch` to match their answer
-   (`assessment` for the quiz; `none` for the kata or Practice step), then route to the chosen mode.
+   If the learner would rather move on — another module, or marking this one done — let them: note the
+   deliverable as skipped/self-attested and route where they want. Don't auto-advance to the Deep stage
+   or force the next module — the Deep-track offer fires on the next `/tutor` once Progress
+   `Stage=wide-done` (set by the Wide kata *or* a self-attest; per `tutor/guide.md` *The /tutor flow*
+   and *Learner-driven navigation*; foundation modules have no Deep offer). Once they choose, **clear
+   `pending`** and set `Session state.last_branch` to match their answer (`assessment` for the quiz;
+   `none` for the kata, Practice step, or a self-attest), then route to the chosen mode.
 8. **Update Progress.** Bump the module's row in the Progress table:
    - Status → `in-progress` (a module isn't `done` until its deliverable is — the kata for role
      modules, the Practice step for foundation modules; leave `done` to the kata coach).
