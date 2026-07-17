@@ -24,7 +24,7 @@ journey
       Sees "in stock at 3 nearby stores" — no way to tell if real or yesterday's count: 1: Shopper
     section Act
       Picks a store and reserves: 3: Shopper
-      Drives over; either collects it or finds it isn't there: 2: Shopper
+      Drives over, either collects it or finds it isn't there: 2: Shopper
 ```
 *Emotional low point: step 2 — the shopper can't tell if "in stock" is real now or a stale sync.*
 

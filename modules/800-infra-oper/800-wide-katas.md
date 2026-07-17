@@ -4,7 +4,7 @@ series_id: 8.W
 module_id: 800
 title: "Wide kata series — read and ready one cloud-hosted app end-to-end"
 created: 2026-05-30
-last_reviewed: 2026-06-24
+last_reviewed: 2026-07-08
 status: review
 persona: non-role-learner
 reference_case: learner-project
@@ -254,14 +254,14 @@ dependency_fallback: artefacts/800-wide/_fallbacks/8.W.1.sample.md
 
 **Time:** ~15 min | **Difficulty:** Beginner
 **Audience:** all learners
-**Micro-skill:** estimating an app's monthly running cost — cloud rent plus metered AI calls — and stating a ship line with a gateway cost cap.
+**Micro-skill:** tasking an agent to estimate and attribute an app's monthly running cost — cloud rent plus metered AI calls — then checking its numbers and setting the gateway cost cap.
 
 **Tools, cost, and access:**
 - Primary tool: your one agentic dev tool (to compute and write the file) — a calculator works too.
 - Reference price list: your cloud provider's instance pricing + [OpenAI pricing](https://openai.com/api/pricing) or [Anthropic pricing](https://claude.com/pricing) — free, no account.
 - If you don't have access to a coding agent: do the multiplications in a spreadsheet or by hand.
 
-**Challenge.** Cloud cost is rent plus a meter. The rent (compute, database, load balancer) is roughly flat; the AI meter scales with traffic and is where the surprises live. Team A in the theory discovered an $18,000 month from an uncapped AI loop. The arithmetic that would have caught it up front takes five minutes — and the gateway cap that bounds it is one number.
+**Challenge.** Cloud cost is rent plus a meter. The rent (compute, database, load balancer) is roughly flat; the AI meter scales with traffic and is where the surprises live. Team A in the theory discovered an $18,000 month from an uncapped AI loop. The estimate an agent drafts in seconds would have caught it — your job is to check the agent's math and set the gateway cap that bounds it.
 
 **Input.** The cost profile (paste this to your tool):
 
@@ -275,7 +275,7 @@ dependency_fallback: artefacts/800-wide/_fallbacks/8.W.1.sample.md
 
 > If you skipped K 8.W.1, paste the sample stack map from `artefacts/800-wide/_fallbacks/8.W.1.sample.md` for the component list.
 
-**Goal.** One file, `artefacts/800-wide/05-cost-estimate.md`, with line-by-line arithmetic, the monthly total split into **cloud rent** and **AI meter**, the team that owns the spend, a *ship / ship-with-mitigation / reject* line against a threshold, and the **DIAL cost-cap value** you would set.
+**Goal.** One file, `artefacts/800-wide/05-cost-estimate.md`, with the agent's line-by-line breakdown (which you check), the monthly total split into **cloud rent** and **AI meter**, the team that owns the spend, a *ship / ship-with-mitigation / reject* line against a threshold, and the **DIAL cost-cap value** you would set.
 
 **Superpower moment.** You can put a defensible monthly dollar figure on any app — and name the cap that stops the meter running away.
 
@@ -288,7 +288,7 @@ dependency_fallback: artefacts/800-wide/_fallbacks/8.W.1.sample.md
    Compute and show each line: cloud rent (flat), AI input (tokens × calls × price/1M),
    AI output, and the monthly total. Keep cloud rent and the AI meter as separate subtotals.
    ```
-2. Check the AI math by hand on one line — `3,000,000 × 1,200 × $2.50/M` is ~$9,000 input alone, so a total under $5,000 means the volume was dropped.
+2. Check the agent's math by hand on one line — `3,000,000 × 1,200 × $2.50/M` is ~$9,000 input alone, so a total under $5,000 means the agent dropped the volume.
 3. Split the total: how much is sticky cloud rent, how much is the AI meter that scales with traffic? Name the **attribution owner** — the feature's team and P&L, not "the platform team".
 4. Write the recommendation and set the **DIAL hard cap** (e.g. "cap AI spend at $12,000/month, alert at $9,000") so the loop that hit Team A can't recur. Save to `05-cost-estimate.md`.
 
@@ -297,7 +297,7 @@ dependency_fallback: artefacts/800-wide/_fallbacks/8.W.1.sample.md
 - Lumping cloud and AI into one number — they behave differently; the split is what tells you whether an overspend is rightsizing or a runaway meter.
 - A cap with no alert below it — set the alert under the cap, or the first you hear of it is a hard refusal in production.
 
-**Outcome.** You can estimate an app's monthly cost, split rent from meter, and name the gateway cap that bounds the AI spend.
+**Outcome.** You can task an agent to estimate an app's monthly cost, check its numbers, split rent from meter, and set the gateway cap that bounds the AI spend.
 
 **Links.**
 - Wide Theory → Block 3 — What it costs to run (**800-INFRA-OPER:Wide:Theory**, curriculum repo: `./modules/800-infra-oper/800-wide-theory.md`)

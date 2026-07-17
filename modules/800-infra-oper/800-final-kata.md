@@ -57,7 +57,7 @@ Pull everything from **one** subject — the same one you carried through the ka
 Then gather, for the subject you picked:
 
 - Your **Wide kata outputs** — the Cloud Operations & Support Pack in `artefacts/800-wide/`: `01-stack-map.md`, `02-deploy-manifest.md`, `03-ci-workflow.md`, `04-incident-runbook.md`, `05-cost-estimate.md`, `06-readiness-brief.md`.
-- **Specialists only** — your Deep outputs too: the six agent specs in `artefacts/800-deep/` (autoscaler, DIAL cost-guardian, observability-synthesis, SLO-advisor, incident-and-support commander, patch-and-release).
+- **Specialists only** — your Deep outputs too: the seven agent specs in `artefacts/800-deep/` (autoscaler, DIAL cost-guardian, observability-synthesis, SLO-advisor, incident-and-support commander, patch-and-release, two-gate IaC-audit).
 - The **§0 Role Context list of human-owned decisions** (the seven runtime bounds, the three observability signals plus the gateway cost signal, the L1–L3 support tiers) — you'll paste these into the guardrails in Step 4.
 
 **No live project and no outputs yet?** Use MRG. Every example below is filled in for MRG's `cart-api` and `support.ticket-summary` features, so you can copy it and adapt the names later.

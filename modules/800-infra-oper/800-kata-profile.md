@@ -3,7 +3,7 @@ type: module-kata-profile
 module_id: 800
 title: Infrastructure & Operations kata profile
 created: 2026-06-01
-last_reviewed: 2026-06-11
+last_reviewed: 2026-07-08
 status: review
 source_files: [800-wide-katas.md, 800-deep-katas.md, 800-final-kata.md]
 ---
@@ -17,7 +17,7 @@ source_files: [800-wide-katas.md, 800-deep-katas.md, 800-final-kata.md]
 | Track | Persona | Reference case | Series artefact | Kept output folder | Verification quota | Fallback rule |
 |---|---|---|---|---|---|---|
 | Wide | non-role-learner | learner-project | Ops readiness pack: runtime map, deployment manifest, CI/CD audit, incident runbook, cost cap, support brief | `artefacts/800-wide/` | Fresh-session manifest and supply-chain audits | Every consuming kata names one sample input from `_fallbacks/` |
-| Deep | role-specialist | learner-project | Six ops-agent specs: autoscaler, cost guardian, observability synthesis, SLO advisor, incident commander, patch-and-release agent | `artefacts/800-deep/` | At least two agent-spec adversarial checks across reliability and cost | Every consuming kata names one sample input from `_fallbacks/` |
+| Deep | role-specialist | learner-project | Seven ops-agent specs: autoscaler, cost guardian, observability synthesis, SLO advisor, incident commander, patch-and-release agent, two-gate IaC-audit agent | `artefacts/800-deep/` | At least two agent-spec adversarial checks across reliability and cost | Every consuming kata names one sample input from `_fallbacks/` |
 
 ## Seven-Property Standard
 
@@ -35,7 +35,7 @@ source_files: [800-wide-katas.md, 800-deep-katas.md, 800-final-kata.md]
 
 **Wide:** K 8.W.1 runtime map; K 8.W.2 deployment manifest audit; K 8.W.3 CI/CD audit; K 8.W.4 incident runbook; K 8.W.5 cost cap; K 8.W.6 readiness brief.
 
-**Deep:** K 8.D.1 autoscaling agent; K 8.D.2 DIAL cost guardian; K 8.D.3 observability synthesis; K 8.D.4 SLO advisor; K 8.D.5 incident commander; K 8.D.6 patch-and-release agent.
+**Deep:** K 8.D.1 autoscaling agent; K 8.D.2 DIAL cost guardian; K 8.D.3 observability synthesis; K 8.D.4 SLO advisor; K 8.D.5 incident commander; K 8.D.6 patch-and-release agent; K 8.D.7 two-gate IaC-audit agent.
 
 ## Module 1111 Contract
 

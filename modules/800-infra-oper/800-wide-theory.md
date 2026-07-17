@@ -10,11 +10,11 @@ Thirty days later they are in very different rooms.
 
 Team A treated "it deploys" as done. With no on-call rotation, the first production incident surfaced on Twitter, from a customer, not an alert. With no runbook, the one engineer who knew the deploy steps spent a Saturday rebuilding them from memory. With no rollback path, a bad release stayed live for three hours while someone hot-fixed forward. And with no cap on the AI call, a loop in a new feature quietly ran the model bill to **$18,000** before the monthly invoice revealed it. Every dashboard stayed green the whole time — they were answering "is the server up?", and it was.
 
-Team B treated launch as the *start* of the work. They shipped through a pipeline that could roll back in one click. They put the service on-call with a runbook for the top five failures, and a support flow that took a customer ticket from a first-line agent to an engineer only when it actually needed code. They routed the AI call through the company gateway with a hard cost cap, so spend was a number they chose, not one they discovered. When a dependency slowed down on day two, the alert fired before the customer did, the first-line agent followed the playbook, and the issue closed without paging anyone at 2 a.m.
+Team B treated launch as the *start* of the work. They shipped through a pipeline that could roll back in one click. They put the service on-call with a runbook for the top five failures, and a support flow that took a customer ticket from a first-line agent to an engineer only when it actually needed code. They routed the AI call through the company gateway with a hard cost cap, so spend was a number they chose, not one they discovered. When a dependency slowed down on day two, the alert fired before the customer did — an AI agent had already drafted the incident note and ranked the likely causes — the first-line agent followed the playbook, and the issue closed without paging anyone at 2 a.m.
 
 The difference was not the cloud provider or the framework. It was whether anyone **ran and supported** the application after it shipped.
 
-That is the job of Infrastructure & Operations: get the app onto the cloud floor, keep it running and cheap, and support it — diagnose, fix, and improve — after the applause stops. You are almost certainly not going to *become* that person. This 50 minutes gives you the vocabulary and the questions to do meaningful operations thinking on an application your team runs: read where it lives, judge what it costs and how it is supported, and place your team on the maturity ladder. You do all of that **without taking a specialist's word for any of it**.
+That is the job of Infrastructure & Operations: get the app onto the cloud floor, keep it running and cheap, and support it — diagnose, fix, and improve — after the applause stops. You are almost certainly not going to *become* that person. This 50 minutes gives you the vocabulary and the questions to do meaningful operations thinking on an application your team runs: read where it lives, judge what it costs and how it is supported, task an agent to draft the routine ops work and check what it produced, and place your team on the maturity ladder. You do all of that **without taking a specialist's word for any of it**.
 
 #### Goal
 
@@ -43,7 +43,7 @@ The one question to keep after you forget everything else, asked of any applicat
 This section covers:
 - **What Infrastructure & Operations owns** — the cloud substrate an app runs on, and the after-release support that keeps it alive.
 - **Getting a released app onto the floor** — containers, the deployment manifest, the CI/CD pipeline, and the one-click rollback.
-- **What it costs to run** — cloud rent plus metered AI calls, and cost as a capped signal at the gateway.
+- **What it costs to run** — cloud rent plus metered AI calls, an agent that drafts and attributes the estimate, and the cap that turns cost into a signal.
 - **What stops it when it fails** — the seven runtime guardrails and the observability that catches a failure before a customer does.
 - **Supporting it after release** — incident and request management across the L1–L3 tiers, hypercare, and the operational-improvement loop.
 - **Where your team stands** — the EPAM AI SDLC Maturity ladder through the operations lens.
@@ -70,8 +70,8 @@ A non-specialist meets these words the moment they talk to a platform or support
 
 - An application isn't finished when it ships — shipping is where its cost, its risk, and its support burden begin. Operations gets it onto the cloud, keeps it cheap and recoverable, and supports it after launch.
 - "It works on my machine" and "it is deployed, monitored, and rollback-able" are different claims; the pipeline and the rollback path are what make a release safe and reversible.
-- Cloud cost is rent plus an AI meter; one gateway turns the AI part from a per-invoice surprise into a per-request signal you can cap and attribute.
-- A running service, and any AI call inside it, needs bounded, automatic guardrails — a time budget, a retry cap, a circuit breaker, a kill-switch — so a failure stops itself instead of hammering a dependency or running up the bill.
+- Cloud cost is rent plus an AI meter; you task an agent to estimate and attribute it, and a gateway cap turns the meter from a per-invoice surprise into a signal you watch — including on the ops agents you run.
+- A running service — and any agent you run against it — needs bounded, automatic guardrails — a time budget, a retry cap, a circuit breaker, a kill-switch — so a failure stops itself instead of hammering a dependency or running up the bill.
 - A green "is it up?" dashboard misses cost runaway and silent wrongness; the gateway adds the per-request cost and response signals the classical three lack.
 - Post-release support runs in tiers (L1–L3); the cheap teams catch problems early, feed the operational-improvement loop, and let agents handle the known cases.
 - The maturity ladder rewards governed cost tracking, agentic ops and support, and codified runbooks — not the ability to deploy a container.
@@ -84,9 +84,11 @@ The six topics below build the read in order — what the role owns, how an app 
 
 **Mental model: the cloud floor, and who keeps it open.** Every other role in this course produces something — a spec, a design, code, a dataset. Operations owns the *floor* it all runs on: the cloud machines, the assembly line that ships changes, the front door for AI calls, the instruments on the wall — and the support desk that answers when the running app misbehaves. When a BA's user story becomes running software a customer touches, it is running on this floor, and someone is on call for it.
 
-Across the SDLC the role sits at deploy-and-after: it receives built artefacts from Engineering and owns everything after — running them, paying for them, and answering the phone when they break. The recurring work: **provision** the floor (cloud compute, the cluster, the gateway), **ship** changes through the pipeline, **operate** what is running (capacity, scaling, on-call), **support** the released app across the tiers, **attribute and cap cost**, and **keep the instruments honest** so a failure is seen before a customer sees it.
+Across the SDLC the role sits at deploy-and-after: it receives built artefacts from Engineering and owns everything after — running them, paying for them, and answering the phone when they break. The recurring work sits on three surfaces. You **provision** the floor (cloud compute, the cluster, the gateway); you **ship** changes onto it through the pipeline; and you **operate** what is now running — capacity and scaling, on-call and support across the tiers, the cost you attribute and cap, and the instruments you keep honest so a failure is seen before a customer sees it. Provision, ship, operate: that is the whole job.
 
 ![The cloud floor Operations owns — artefacts from other roles (spec, design, code, dataset) land on a floor holding five components (cloud machines, CI/CD pipeline, the AI gateway, observability instruments, the support desk), with the six recurring ops duties beneath; what the app is for stays with Product](diagrams/cloud-floor-ownership.svg)
+
+**What changes at L3.** None of the floor is new; what's new is who does the work on it. At L3 an agent drafts the artefacts — the manifest, the pipeline, the cost estimate, the runbook — while a human governs the decision that cannot be undone and the platform executes and logs every step. The same loop runs under every block below: the agent drafts and plans inside a boundary you set, and you own the irreversible call. Reading the floor well is how a non-specialist holds that boundary.
 
 **Why you care.** When you promise a stakeholder an app "ships next sprint," the floor is what decides whether that promise survives contact with production — and the running cost, the failure surface, and the support load that promise creates are owned here, not in your spec.
 
@@ -109,7 +111,7 @@ Four things turn code into a running, recoverable service:
 
 ![A release assembly line — commit to build to test to scan to deploy to run — with a one-click rollback arrow back to the previous version](diagrams/deploy-pipeline.svg)
 
-A non-specialist does not author the manifest. You need to recognise that "it works on my machine" and "it is deployed, monitored, and rollback-able" are different claims — and to ask which one is true before you promise a date.
+A non-specialist does not hand-author the manifest or the pipeline. At L3 you do something else: you have an agent generate the draft, then audit it in a *fresh session* — a second agent with no memory of writing it — to catch the production controls a first pass always omits (resource limits, health probes, secrets, a rollback path). That generate-then-audit-in-a-fresh-session loop is the muscle the Wide katas build. You need to recognise that "it works on my machine" and "it is deployed, monitored, and rollback-able" are different claims — and to ask which one is true before you promise a date.
 
 **Where you still own the call.** *When* to release — the go/no-go against business risk — is a Product and Delivery decision. Operations builds the line that makes the release safe and reversible; it does not decide the calendar.
 
@@ -119,15 +121,15 @@ A non-specialist does not author the manifest. You need to recognise that "it wo
 
 **Mental model: rent plus a taxi meter.** Cloud cost has two shapes. Most of it is **rent** — compute, storage, and network you pay for by the hour whether busy or idle, roughly flat. The AI part is a **meter** — you pay per **token** in and per token out, on every single call, so it scales with usage. A non-specialist who can separate these two reads a cost surprise correctly: a flat overspend is usually rightsizing; a spiking one is usually the meter.
 
-You can roughly estimate a running cost from a few numbers:
+At L3 you don't do this arithmetic by hand — you task an agent to draft the estimate: it reads the resource list and the provider's published pricing, produces the breakdown, and attributes it per team and feature. Your job is to check the numbers and read the shape it comes back with:
 
 - **Cloud rent** — the count and size of always-on resources (compute instances or pods, the database, storage, the load balancer) times their hourly price. This is the steady-state floor.
 - **AI calls per month** — driven by traffic and how often the feature fires — times the **tokens per call** (system prompt + user input + anything retrieved + the answer) times the **price per million tokens** from the provider's published list. Retrieval is the sneaky multiplier: four documents stuffed into a prompt can dwarf the user's actual question.
 - **Multipliers** — retries, autoscaling headroom, and traffic spikes.
 
-Worked example: a service on a small cluster might cost ~$1,500/month in cloud rent — predictable. Add an AI summarise-button at ~1,200 tokens/call × 3,000,000 calls/month × $2.50 per million ≈ **$9,000** in AI alone, and now the meter dominates the bill. Numbers that *feel* small hide here because each call costs a fraction of a cent — until you multiply by the traffic.
+The estimate shows what intuition misses: a small cluster might run ~$1,500/month in predictable rent, while a summarise-button firing a few million times a month adds ~**$9,000** in AI alone — the meter, not the rent, dominates the bill. Each call costs a fraction of a cent; the traffic is what makes it real.
 
-**The gateway turns AI cost from a surprise into a signal.** When every model call routes through one gateway (i.e. DIAL), spend is attributed to a team and a feature *as it happens*, and a cap can refuse a call that would breach the budget instead of letting the meter run. A $18,000 month-end surprise becomes a daily line you watch and a limit you set — and the usage analytics tell you which feature, and which team, is spending it.
+**A cap turns that meter from a surprise into a signal.** Route the calls through one gateway (at EPAM, DIAL) and spend is attributed to a team and a feature *as it happens*; a cap can refuse a call that would breach the budget instead of letting the meter run, so the $18,000 month-end surprise becomes a daily line you watch and a limit you set. The same cap belongs on the ops agents you run — an agent loop with no budget is its own cost incident.
 
 ![Cloud cost has two shapes — flat cloud rent (~$1,500/month, compute/storage/network by the hour) versus the AI meter (~1,200 tokens/call × 3,000,000 calls/month × $2.50/million ≈ $9,000, scaling with usage); routing every call through the gateway turns an $18,000 month-end surprise into a daily, capped line](diagrams/cost-rent-vs-meter.svg)
 
@@ -137,14 +139,14 @@ Worked example: a service on a small cluster might cost ~$1,500/month in cloud r
 
 ##### Block 4 — What stops it when it fails
 
-**Mental model: a circuit breaker in your house.** You do not prevent every electrical fault; you install a breaker that trips before a fault burns the house down. A running service — and any agent or AI call inside it — needs the same bounded, automatic safety, because an unbounded retry against a slow dependency will hammer it forever and spend real money doing it.
+**Mental model: a circuit breaker in your house.** You do not prevent every electrical fault; you install a breaker that trips before a fault burns the house down. A running service — and any agent you run against it — needs the same bounded, automatic safety, because an unbounded agent, or an unbounded retry against a slow dependency, will hammer it forever and spend real money doing it.
 
-The seven guardrails a platform team puts around a service or an AI call. You do not configure these — you check they exist:
+The seven guardrails a platform team puts around a service — or around an agent you run. You do not configure these yourself — you check they exist:
 
 | Guardrail | What it stops |
 |---|---|
 | **Time budget** | A request that hangs forever — caps how long one run may take. |
-| **Cost cap** | Runaway spend — caps the dollars one run or one tenant may burn (for AI calls, enforced at the gateway). |
+| **Cost cap** | Runaway spend — caps the dollars one run, agent, or tenant may burn (for an agent or AI call, enforced at the gateway). |
 | **Retry cap** | The retry storm — limits attempts (2–4 for transient errors, 0 for a clear client error). |
 | **Checkpointing** | Lost work — saves progress so a failure resumes instead of restarting. |
 | **Fallback path** | A dead end — returns a safe partial answer ("we couldn't summarise that — here's the full text") when a step fails. |
@@ -155,7 +157,7 @@ The kill-switch is the one every non-specialist should ask about by name. "Someo
 
 ![The seven runtime guardrails around a runaway request; for a slow-dependency incident, the time budget, retry cap, and circuit breaker are the three that stop it](diagrams/seven-guardrails.svg)
 
-**The green dashboard misses what matters.** A platform watches three classical signals: **metrics** (numbers over time), **logs** (what happened), **traces** (the path of one request). All three can be green while the thing customers care about is broken — the server is up, but the feature returns nonsense, or the bill is tripling, or a 3%-of-sessions defect is hurting people who never file a ticket. Two failures hide behind a healthy uptime number especially well: **cost runaway** (nothing is "down" except the budget) and **silent wrongness** (the answer arrives, fast and confidently, and is wrong). When the app calls an AI model, the gateway adds the signal the classical three lack — **per-request cost and the model's actual responses** — so "is it right?" and "what does it cost?" become answerable, not guessed.
+**The green dashboard misses what matters.** A platform watches three classical signals: **metrics** (numbers over time), **logs** (what happened), **traces** (the path of one request). All three can be green while the thing customers care about is broken — the server is up, but the feature returns nonsense, or the bill is tripling, or a 3%-of-sessions defect is hurting people who never file a ticket. Two failures hide behind a healthy uptime number especially well: **cost runaway** (nothing is "down" except the budget) and **silent wrongness** (the answer arrives, fast and confidently, and is wrong). When an app — or an ops agent you run — calls a model, the gateway adds the signal the classical three lack — **per-request cost and the model's actual responses** — so "is it right?" and "what does it cost?" become answerable for the agents you run, not guessed.
 
 ![The green dashboard's blind spots — metrics, logs, and traces all read green, while two failures hide (cost runaway, silent wrongness); the gateway (DIAL) adds the per-request cost and the model's actual responses, making "what does it cost?" and "is it right?" answerable, not guessed.](diagrams/observability-gap.svg)
 
@@ -229,7 +231,7 @@ After this Wide Theory you can:
 
 - Read the cloud platform an application runs on and name which parts the operations team owns.
 - Describe how a release reaches production and gets rolled back, and tell "works on my machine" from "deployed, monitored, recoverable."
-- Estimate an app's monthly running cost — cloud rent plus metered AI calls — and explain where a cap belongs.
+- Task an agent to estimate and attribute an app's monthly running cost — cloud rent plus metered AI calls — and set the cap that bounds it.
 - Name how an app is supported after release across the L1–L3 tiers, and what the operational-improvement loop is for.
 - Score a team against the five dimensions of the EPAM AI SDLC Maturity framework and name the operations gap.
 

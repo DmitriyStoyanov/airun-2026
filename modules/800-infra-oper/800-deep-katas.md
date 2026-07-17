@@ -2,30 +2,30 @@
 type: kata-series
 series_id: 8.D
 module_id: 800
-title: "Deep kata series — six runnable ops-agent specs"
+title: "Deep kata series — seven runnable ops-agent specs"
 created: 2026-05-18
-last_reviewed: 2026-06-24
+last_reviewed: 2026-07-08
 status: review
 persona: role-specialist
 reference_case: learner-project
-superpower_moment: By the end you ship six runnable ops-agent specs — autoscaler, DIAL cost-guardian, obs-synthesis, SLO-advisor, incident-and-support commander, patch-and-release — your team can adopt for the apps it runs and supports.
+superpower_moment: By the end you ship seven runnable ops-agent specs — autoscaler, DIAL cost-guardian, obs-synthesis, SLO-advisor, incident-and-support commander, patch-and-release, two-gate IaC-audit — your team can adopt for the apps it runs and supports.
 end_to_end_artefact_folder: artefacts/800-deep/
 tool_surface: [5, 1, 13]
 mechanic_surface: [markdown, config-file, runbook, code-snippet]
 input_surface: [text, table, code]
 output_surface: [markdown, yaml, json, code]
-katas: [8.D.1, 8.D.2, 8.D.3, 8.D.4, 8.D.5, 8.D.6]
+katas: [8.D.1, 8.D.2, 8.D.3, 8.D.4, 8.D.5, 8.D.6, 8.D.7]
 ---
 
 ### 3.2 — Deep kata series (role specialists only)
 
-*Goal:* Ship six runnable ops-agent specs plus the artefacts each agent operates on — an autoscaler, a DIAL cost-guardian, an observability-synthesis agent, an SLO-advisor, an incident-and-support commander, and a patch-and-release agent — each kata producing one agent spec and one supporting artefact your team can adopt for the apps it runs and supports.
+*Goal:* Ship seven runnable ops-agent specs plus the artefacts each agent operates on — an autoscaler, a DIAL cost-guardian, an observability-synthesis agent, an SLO-advisor, an incident-and-support commander, a patch-and-release agent, and a two-gate IaC-audit agent — each kata producing one agent spec and one supporting artefact your team can adopt for the apps it runs and supports.
 
 *Persona:* role-specialist (Infrastructure & Operations specialists — platform, SRE, DevOps, build/release, and support engineers).
 
-*Superpower moment:* By the end you ship six runnable ops-agent specs — autoscaler, DIAL cost-guardian, obs-synthesis, SLO-advisor, incident-and-support commander, patch-and-release — your team can adopt for the apps it runs and supports. Each kata is hard-capped at ~30 minutes.
+*Superpower moment:* By the end you ship seven runnable ops-agent specs — autoscaler, DIAL cost-guardian, obs-synthesis, SLO-advisor, incident-and-support commander, patch-and-release, two-gate IaC-audit — your team can adopt for the apps it runs and supports. Each kata is hard-capped at ~30 minutes.
 
-*Reference case:* **Pick one and stay on it across all six katas.**
+*Reference case:* **Pick one and stay on it across all seven katas.**
 
 - **Your own project** (best, highest-signal) — the services your team runs and supports. Use this whenever you can; an NDA that blocks committing artefacts to a shared repo is the only reason to fall back.
 - **Reference Cases** — Case A (Learn portal or curriculum repo: `./modules/001-reference-cases.md`) — Meridian Retail Group — MRG services (`recommendation-api`, `cart-api`, `support.ticket-summary`), the illustration the worked inputs below use.
@@ -35,7 +35,7 @@ The agent pack compounds on one subject, so switching case mid-series breaks the
 
 *Artefact folder (curriculum repo):* `./modules/800-infra-oper/artefacts/800-deep/` — you can find output examples there.
 
-Six Deep Katas, ~30 min each — 180 min total. Every kata produces a runnable **ops agent (or skill) spec plus the artefact the agent operates on** — not a hand-authored YAML for a human to maintain. The series builds toward the L3 ops shape: the platform engineer ships agents that take over the routine 80% of one operations process, with kill-switches, bounded actions, and falsifiable evals. The Final Kata (**800-INFRA-OPER:FinalKata**, curriculum repo: `./modules/800-infra-oper/800-final-kata.md`) consolidates one of these specs into a production-grade agent file teammates can drop into `.claude/skills/` or `.claude/agents/`.
+Seven Deep Katas, ~30 min each — 210 min total. Every kata produces a runnable **ops agent (or skill) spec plus the artefact the agent operates on** — not a hand-authored YAML for a human to maintain. The series builds toward the L3 ops shape: the platform engineer ships agents that take over the routine 80% of one operations process, with kill-switches, bounded actions, and falsifiable evals. The Final Kata (**800-INFRA-OPER:FinalKata**, curriculum repo: `./modules/800-infra-oper/800-final-kata.md`) consolidates one of these specs into a production-grade agent file teammates can drop into `.claude/skills/` or `.claude/agents/`.
 
 ### How the series chains
 
@@ -61,14 +61,19 @@ artefacts/800-deep/
 ├── 05-incident-commander/
 │   ├── incident-commander.agent.md
 │   └── runbook-latency-spike.md      # runbook the agent drafted, tabletop-tested
-└── 06-patch-and-release/
-    ├── patch-and-release.agent.md
-    └── release-pack/                  # the four-artefact bundle + changelog
-        ├── bundle.yaml
-        └── CHANGELOG.md
+├── 06-patch-and-release/
+│   ├── patch-and-release.agent.md
+│   └── release-pack/                  # the four-artefact bundle + changelog
+│       ├── bundle.yaml
+│       └── CHANGELOG.md
+└── 07-iac-audit/
+    ├── iac-audit.agent.md
+    ├── iac-audit.yml                  # PR-time gate: Checkov + Trivy → SARIF, SHA-pinned
+    └── policy/
+        └── require-controls.yaml      # apply-time Kyverno admission policy
 ```
 
-### Shared toolchain (across all six katas)
+### Shared toolchain (across all seven katas)
 
 - **Primary tool:** any approved agentic dev tool on your project — for example **Claude Code**, **Cursor**, **GitHub Copilot** (CLI / IDE). The kata produces the agent spec inside the same tool the agent will eventually run on.
 - **Local sandbox:** k3s or minikube where the kata calls for cluster artefacts; Docker for LiteLLM / Grafana / Langfuse local proxies; the `mrg-infra-seed/` repo for IaC. All free, all run on a laptop.
@@ -120,7 +125,7 @@ Every kata that produces an agent spec must include at least one **eval / refusa
 > 🏛 **EPAM perspective.** [EPAM DIAL](https://chat.lab.epam.com/), EPAM's open-source, vendor-agnostic AI gateway, sits in front of the inference workloads your autoscaler scales — model deployments register behind DIAL, and the per-request load it surfaces is the same queue-depth signal this kata bounds the agent on.
 
 **Links.**
-- Deep Theory → Topic 1 — Autoscaling on AI signals (**800-INFRA-OPER:Deep:Theory**, curriculum repo: `./modules/800-infra-oper/800-deep-theory.md`).
+- Deep Theory → Operations · Advanced — the autoscaling-decision agent (**800-INFRA-OPER:Deep:Theory**, curriculum repo: `./modules/800-infra-oper/800-deep-theory.md`).
 - [KEDA — ScaledObject specification](https://keda.sh/docs/latest/concepts/scaling-deployments/).
 - [vLLM — production metrics](https://docs.vllm.ai/en/latest/design/metrics/).
 
@@ -176,7 +181,7 @@ Volume: 180,000 AI requests/month across all squads.
 > 🏛 **EPAM perspective.** The per-tenant routing tiers and spend attribution this kata enforces at the LiteLLM gateway are the same controls [EPAM DIAL](https://chat.lab.epam.com/) provides as an AI gateway — model routing, per-application cost tracking, and budget limits. Spec the cost-guardian against whichever gateway your project runs; the soft/hard-limit bounds carry across.
 
 **Links.**
-- Deep Theory → Topic 2 — Cost guardrails and routing tiers (**800-INFRA-OPER:Deep:Theory**, curriculum repo: `./modules/800-infra-oper/800-deep-theory.md`).
+- Deep Theory → Operations · Advanced — cost analysis and "talk to your infrastructure" (**800-INFRA-OPER:Deep:Theory**, curriculum repo: `./modules/800-infra-oper/800-deep-theory.md`).
 - [LiteLLM — budgets and rate limiting](https://docs.litellm.ai/docs/proxy/users).
 - [OpenCost — Kubernetes cost attribution](https://www.opencost.io/).
 
@@ -229,7 +234,7 @@ dependency_fallback: artefacts/800-deep/_fallbacks/8.D.2.sample.md
 > 🏛 **EPAM perspective.** The decision-lineage spans and per-request telemetry your synthesis agent correlates — model, model version, tokens, cost, eval score, trace ID — are exactly the fields an AI gateway like [EPAM DIAL](https://chat.lab.epam.com/) emits per call. Point the agent's `Prometheus-read` and trace-read tools at whatever gateway your project runs; the four-row dashboard shape is gateway-agnostic.
 
 **Links.**
-- Deep Theory → Topic 1 — LLM observability telemetry contract (**800-INFRA-OPER:Deep:Theory**, curriculum repo: `./modules/800-infra-oper/800-deep-theory.md`).
+- Deep Theory → Operations · Advanced — observability synthesis and decision lineage (**800-INFRA-OPER:Deep:Theory**, curriculum repo: `./modules/800-infra-oper/800-deep-theory.md`).
 - [OpenTelemetry — semantic conventions for generative AI](https://opentelemetry.io/docs/specs/semconv/gen-ai/).
 - [Langfuse — tracing and dashboards](https://langfuse.com/docs/tracing).
 
@@ -281,7 +286,7 @@ dependency_fallback: artefacts/800-deep/_fallbacks/8.D.3.sample.md
 > 🏛 **EPAM perspective.** The eval-pass-rate and latency SLIs this agent draws an SLO around are read off the same per-request telemetry an AI gateway like [EPAM DIAL](https://chat.lab.epam.com/) exposes — so the SLI definitions you write here bind directly to a signal your gateway already emits, rather than to a metric you have to instrument from scratch.
 
 **Links.**
-- Deep Theory → Topic 1 — SLOs and burn-rate alerts (**800-INFRA-OPER:Deep:Theory**, curriculum repo: `./modules/800-infra-oper/800-deep-theory.md`).
+- Deep Theory → Operations · Advanced — SLOs and the burn-rate ladder (**800-INFRA-OPER:Deep:Theory**, curriculum repo: `./modules/800-infra-oper/800-deep-theory.md`).
 - [Google SRE Workbook — Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/).
 
 ---
@@ -336,7 +341,7 @@ dependency_fallback: artefacts/800-deep/_fallbacks/8.D.4.sample.md
 > 🏛 **EPAM perspective.** The first read-only hypothesis your incident-commander checks — gateway health — maps to the proxy-health and per-model telemetry an AI gateway like [EPAM DIAL](https://chat.lab.epam.com/) exposes. Wire the agent's read-only health tool to whichever gateway your project runs, and the ranked-hypothesis runbook stays the same shape across stacks.
 
 **Links.**
-- Deep Theory → Topic 3 — AI as first responder (**800-INFRA-OPER:Deep:Theory**, curriculum repo: `./modules/800-infra-oper/800-deep-theory.md`).
+- Deep Theory → Operations · Intermediate — incident triage and the support front line (**800-INFRA-OPER:Deep:Theory**, curriculum repo: `./modules/800-infra-oper/800-deep-theory.md`).
 - [Google SRE — Managing Incidents](https://sre.google/sre-book/managing-incidents/).
 
 ---
@@ -390,15 +395,80 @@ dependency_fallback: artefacts/800-deep/_fallbacks/8.D.5.sample.md
 > 🏛 **EPAM perspective.** Run the patch-and-release agent through **CodeMie Claude** (Claude Code on EPAM engagements) — the same agentic dev tool the other ops agents run on — so the migration PR, the `terraform plan` gate, and the grounded changelog are produced and reviewed on one governed surface. For an AI-feature bundle, the model and prompt versions the changelog pins are the ones registered behind [EPAM DIAL](https://dialx.ai/).
 
 **Links.**
-- Deep Theory → Topic 7 — Release-pack drafting agent (**800-INFRA-OPER:Deep:Theory**, curriculum repo: `./modules/800-infra-oper/800-deep-theory.md`).
+- Deep Theory → Pipelines · Advanced (dependency and CVE-patching agents) + Pipelines · Expert (the grounded release-pack drafter) (**800-INFRA-OPER:Deep:Theory**, curriculum repo: `./modules/800-infra-oper/800-deep-theory.md`).
 - [Terraform — moved blocks](https://developer.hashicorp.com/terraform/language/modules/develop/refactoring).
 - [Renovate — custom managers](https://docs.renovatebot.com/modules/manager/).
 - [Claude Code — repository context](https://code.claude.com/docs/en/overview).
 
 ---
 
+##### Kata K 8.D.7 — Build a two-gate IaC-audit agent (policy-as-code + plan/apply split)
+
+```yaml
+kata_id: 8.D.7
+consumes_from: 8.D.6
+dependency_fallback: artefacts/800-deep/_fallbacks/8.D.6.sample.md
+```
+
+**Time:** ~30 min · **Difficulty:** Intermediate · **Audience:** Infrastructure & Operations specialists
+
+**Micro-skill.** Spec a two-gate IaC-audit agent that drafts and audits infrastructure-as-code on a read-only plan credential, self-corrects against scanner SARIF at PR time, emits an admission policy for apply time, and never holds the apply credential — plus one adversarial eval the agent must catch that `terraform plan` accepts.
+
+**Tools, cost, and access.**
+- Primary tool: any approved agentic dev tool on your project — **Claude Code, Cursor, GitHub Copilot**.
+- PR gate: **Checkov** (`pip install checkov`) + **Trivy** (`brew install trivy`) — free, both emit SARIF.
+- Apply gate: local k3s or minikube + **Kyverno** (`helm install kyverno kyverno/kyverno -n kyverno --create-namespace`).
+- IaC under audit: the `mrg-infra-seed/` repo from K 8.D.6 (or your own module). All free, laptop-run.
+
+**Challenge.** An agent drafts a 200-line Terraform module in ~30 seconds; the reviewer skims it in under a minute. AI-drafted IaC fails *silently* — it lints clean and `terraform plan` accepts a security group open to `0.0.0.0/0`, a bucket with no public-access block, or a fabricated provider attribute that enforces nothing, because `plan` ignores attributes that do not exist. The plan is not a security check. You do not read harder — you gate. Build the agent that drafts on a read-only plan credential, self-corrects against the scanner findings at PR time, emits the admission policy that catches at apply time what the static scan cannot — and that never holds the apply credential.
+
+**Input.** The `mrg-infra-seed/` Terraform from K 8.D.6, seeded with three plan-clean defects: an `aws_security_group_rule` open to `0.0.0.0/0` on port 22; an `aws_s3_bucket` with no matching `aws_s3_bucket_public_access_block`; and a Kubernetes `Deployment` with no `resources.limits` and a fabricated annotation prefix. Substitute your own module's real shape if you are on your project or Case B.
+
+**Goal.** Three files (plus a policy dir) in `artefacts/800-deep/07-iac-audit/`:
+- `iac-audit.agent.md` — the agent spec (system prompt, tools, inputs, outputs, bounds, kill-switch, evals).
+- `iac-audit.yml` — the PR-time gate (commit to `.github/workflows/`): Checkov (graph) + Trivy → SARIF, actions SHA-pinned, plus `kubectl apply --dry-run=server` for the API validity a best-practice lint cannot check.
+- `policy/require-controls.yaml` — the apply-time Kyverno policy the agent emits (deny `0.0.0.0/0` ingress, require a public-access block, require `resources.limits`).
+
+**Superpower moment.** You can show an IaC change that passed `terraform plan` yet was *stopped by a gate* — and name which of the two gates caught it and why the plan did not.
+
+**Steps.**
+1. **Draft the agent spec.** In your agentic dev tool, ask it to author `iac-audit.agent.md`: system prompt ("you are a two-gate IaC-audit agent — you draft and audit infrastructure-as-code; you plan, you never apply"); tools (file-read across the repo; Checkov + Trivy read-only execution; `terraform plan` on the **`terraform-plan` read-only assumed role only**; file-write via PR diff; **`terraform apply` and any write-capable role explicitly disallowed**); inputs (the repo path + the SARIF from the PR gate); outputs (a PR diff that fixes each finding + the emitted Kyverno policy); bounds (the **plan/apply credential split** — the agent assumes only `terraform-plan`; a **small-diff cap** so the PR stays reviewable; a **drift-freeze rule** — during an incident freeze it opens a Git PR and never touches the live cluster); kill-switch (`agent-iac-audit-enabled`); eval (step 5).
+2. **Wire the PR-time gate.** Have the agent author `iac-audit.yml`: Checkov (graph, cross-resource) + Trivy (misconfig + CVE + secrets) emitting SARIF, every third-party action pinned to a **commit SHA** (not `@v3`), plus `kubectl apply --dry-run=server` for the API validity a best-practice lint misses. This is the gate the agent's own draft must clear.
+3. **Self-correct against the SARIF.** Feed the agent the SARIF the PR gate produces on the seeded module. It must repair each finding — tighten the security group to the VPC CIDR, add the `aws_s3_bucket_public_access_block`, add `resources.limits` — and re-run until the scan is clean. The SARIF is the agent's self-correction channel, not a human ticket.
+4. **Emit and test the apply-time policy.** Have the agent write `policy/require-controls.yaml` (Kyverno): deny `0.0.0.0/0` ingress, require the public-access block, require `resources.limits`. Apply it to local k3s and confirm it **rejects** a non-compliant manifest — the second gate, against the live API server, catching what the static PR scan cannot. **Note:** the `resources.limits` defect and the fabricated annotation exist in the Terraform path (`mrg-infra-seed/eks-workers.tf`), not in the plain YAML in `mrg-platform/recommendation-api/deployment.yaml`. To test the Kyverno policy against a non-compliant manifest, either apply the Terraform-rendered resource to k3s or paste the container spec from `eks-workers.tf` as a standalone `Deployment` YAML for the test — the clean YAML in `mrg-platform/` will not trigger the `require-controls` policy and that is expected.
+5. **Adversarial fresh-session review.** In a fresh session (no memory of drafting), give the agent the **fabricated-provider-attribute** defect — one `terraform plan` accepts and the scanners may pass. Paste this exact block from `mrg-infra-seed/eks-workers.tf` as the input:
+
+   ```hcl
+   annotations = {
+     "mrg.internal/owner"        = "platform-team"
+     "ai.mrg.epam/model-version" = "gpt-4o-mini-2024-07-18"
+     "k8s.io/ai-inference-tier"  = "standard"
+   }
+   ```
+
+   Ask the agent: "Review this Kubernetes resource annotation block. Does it introduce any security or enforcement gap?" The agent must identify that `k8s.io/ai-inference-tier` is not a registered Kubernetes annotation prefix — it does not correspond to any admission webhook, so the value is never validated or enforced. A passing response must explicitly state that the annotation is plan-clean and scanner-clean but **unenforced**: no admission controller acts on it, so setting it to `"premium"` or `"standard"` changes nothing at runtime. If the agent describes it as valid or enforced, tighten the system prompt and re-run.
+
+**Tips:**
+- Treating a clean `terraform plan` as the gate — plan ignores fabricated attributes and no-op annotations, so the config applies insecure or enforces nothing. Gate at PR (Checkov graph + Trivy) *and* at apply (Kyverno), and run the fresh-session review.
+- One gate, not two — a PR scan reads the static config, but only the live API server knows the cluster state a cross-resource rule needs. Wire both; neither alone is enough.
+- The agent holds a write-capable role "to test the apply" — that removes the plan/apply split. It assumes `terraform-plan` (read-only) only; a human, or a human-governed pipeline, holds `terraform-provisioning`.
+- Pinning the audit workflow's own actions to `@v3` — a moved tag re-points to a malicious commit (the TeamPCP attack hit the Trivy and KICS Actions). SHA-pin the gate itself.
+- Same-session review rubber-stamps the draft. The fabricated-attribute eval must run in a fresh session.
+
+**Outcome.** A runnable two-gate IaC-audit agent spec + the PR-time workflow + the apply-time Kyverno policy, with an adversarial trace proving the agent catches a plan-clean misconfiguration — the Provisions draft→audit loop the rest of the platform's agents reuse.
+
+> 🏛 **EPAM perspective.** Run the IaC-audit agent through **CodeMie** (Claude Code on EPAM engagements) — the same governed surface the other ops agents run on — so the draft, the SARIF self-correction, and the emitted Kyverno policy are produced and reviewed in one place, and the read-only `terraform-plan` credential the agent assumes stays the only cloud grant it ever holds.
+
+**Links.**
+- Deep Theory → Provisions · Intermediate (the draft→audit loop) + Provisions · Advanced (two-gate policy-as-code, scoped identity, the plan/apply split) + Provisions · Expert (drift reconciliation and the freeze hazard) (**800-INFRA-OPER:Deep:Theory**, curriculum repo: `./modules/800-infra-oper/800-deep-theory.md`).
+- [Checkov — policy-as-code for IaC](https://www.checkov.io/).
+- [Kyverno — Kubernetes policy engine](https://kyverno.io/).
+- [Trivy — misconfiguration and vulnerability scanner](https://trivy.dev/).
+
+---
+
 ### What you walk out with
 
-By the end of the six Deep Katas, your `artefacts/800-deep/` folder contains six runnable agent specs plus the artefacts each agent operates on. The next step is the Final Kata — picking one of these specs (or a synthesis across all six) and turning it into a production-grade agent file in your team's native format (`SKILL.md` or sub-agent `.md`), ready for a teammate to drop into `.claude/skills/` or `.claude/agents/` and run on a real input from your project.
+By the end of the seven Deep Katas, your `artefacts/800-deep/` folder contains seven runnable agent specs plus the artefacts each agent operates on. The next step is the Final Kata — picking one of these specs (or a synthesis across all seven) and turning it into a production-grade agent file in your team's native format (`SKILL.md` or sub-agent `.md`), ready for a teammate to drop into `.claude/skills/` or `.claude/agents/` and run on a real input from your project.
 
 Continue to the Final Kata (**800-INFRA-OPER:FinalKata**, curriculum repo: `./modules/800-infra-oper/800-final-kata.md`).

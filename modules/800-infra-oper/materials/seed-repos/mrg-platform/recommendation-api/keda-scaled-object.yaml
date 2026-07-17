@@ -1,0 +1,22 @@
+# ScaledObject for K 8.D.1 — autoscaling-decision agent kata.
+# This is the STARTING configuration the kata asks you to replace with a
+# bounded agent-driven spec.  It uses a CPU trigger only — which is exactly
+# the failure mode the kata describes: CPU stays at ~20% while the vLLM
+# request queue overflows undetected.
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: recommendation-api
+  namespace: mrg-platform
+spec:
+  scaleTargetRef:
+    name: recommendation-api
+  minReplicaCount: 1
+  maxReplicaCount: 10
+  # DEFECT: CPU-only trigger — does not respond to queue depth or KV-cache pressure.
+  # Replace with vLLM-aware triggers (see K 8.D.1 steps).
+  triggers:
+    - type: cpu
+      metricType: Utilization
+      metadata:
+        value: "70"

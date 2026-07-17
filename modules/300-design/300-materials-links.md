@@ -4,7 +4,7 @@ Three EPAM repositories anchor everything referenced in this module. Bookmark al
 
 ### Required Materials
 
-- **[Design Outcome Templates](https://git.epam.com/epmc-uxd/ai_design_skills/-/tree/publish/_documents/06_Design_Outcome_Templates?ref_type=heads)** — canonical templates for every artifact produced in design delivery (SPEC.md, AC, persona cards, audit checklists, handoff packs). Pull these into your engagement instead of inventing format from scratch.
+- **Design Outcome Templates** (Learn portal or curriculum repo: `./modules/300-design/artefacts/design-outcome-templates/`) — canonical templates for every artifact produced in design delivery (SPEC.md, AC, persona cards, audit checklists, handoff packs). Pull these into your engagement instead of inventing format from scratch.
 - **EPAM platform anchors** — the delivery surfaces the katas assume you can reach:
   - [CodeMie](https://codemie.lab.epam.com/) — EPAM's agent-based dev environment (e.g. **CodeMie Claude**).
   - [DIAL](https://chat.lab.epam.com/) — multi-LLM platform; Claude / GPT / proprietary models from one interface.

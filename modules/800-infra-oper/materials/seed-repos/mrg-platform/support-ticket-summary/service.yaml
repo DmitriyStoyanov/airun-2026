@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: support-ticket-summary
+  namespace: mrg-platform
+  labels:
+    app: support-ticket-summary
+spec:
+  selector:
+    app: support-ticket-summary
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+      protocol: TCP
+  type: ClusterIP

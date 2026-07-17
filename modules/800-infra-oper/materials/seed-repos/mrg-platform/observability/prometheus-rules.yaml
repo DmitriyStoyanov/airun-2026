@@ -1,0 +1,101 @@
+# PrometheusRule for the MRG platform AI features.
+# Defines the multi-window burn-rate alert referenced in K 8.D.4 and K 8.D.5.
+#
+# Alert name:  ticket-summary-latency-14x-burn
+# Channel:     #mrg-platform-alerts
+# SLO:         p95 TTFT ≤ 2 s over a 30-day rolling window (99.5% compliance target)
+# Error budget: 0.5% = 216 min/month
+#
+# The 14× burn-rate threshold means the error budget would be exhausted in
+# 30 days / 14 ≈ 51 hours if the violation continued — a 1-hour alert window
+# gives ~1 h of warning before the short-window budget is gone.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: mrg-platform-ai-slos
+  namespace: mrg-platform
+  labels:
+    prometheus: kube-prometheus
+    role: alert-rules
+spec:
+  groups:
+    - name: mrg-platform.slos
+      interval: 30s
+      rules:
+
+        # ---------------------------------------------------------------------------
+        # SLI: p95 TTFT (time-to-first-token) for support.ticket-summary
+        # ---------------------------------------------------------------------------
+        - record: mrg:ticket_summary_ttft_p95:rate5m
+          expr: |
+            histogram_quantile(0.95,
+              sum by (le) (
+                rate(support_ticket_summary_ttft_seconds_bucket{namespace="mrg-platform"}[5m])
+              )
+            )
+
+        - record: mrg:ticket_summary_ttft_slo_violation:rate5m
+          expr: |
+            (
+              sum(rate(support_ticket_summary_ttft_seconds_bucket{
+                namespace="mrg-platform",
+                le="2.0"
+              }[5m]))
+              /
+              sum(rate(support_ticket_summary_ttft_seconds_count{
+                namespace="mrg-platform"
+              }[5m]))
+            )
+
+        # Error rate (1 - compliance rate)
+        - record: mrg:ticket_summary_error_rate:rate1h
+          expr: |
+            1 - (
+              sum(rate(support_ticket_summary_ttft_seconds_bucket{
+                namespace="mrg-platform", le="2.0"
+              }[1h]))
+              /
+              sum(rate(support_ticket_summary_ttft_seconds_count{
+                namespace="mrg-platform"
+              }[1h]))
+            )
+
+        - record: mrg:ticket_summary_error_rate:rate6h
+          expr: |
+            1 - (
+              sum(rate(support_ticket_summary_ttft_seconds_bucket{
+                namespace="mrg-platform", le="2.0"
+              }[6h]))
+              /
+              sum(rate(support_ticket_summary_ttft_seconds_count{
+                namespace="mrg-platform"
+              }[6h]))
+            )
+
+        # ---------------------------------------------------------------------------
+        # Multi-window burn-rate alert — 14× over 1 h and 6 h simultaneously.
+        # SLO target: 99.5% (error budget = 0.5%).
+        # 14× burn exhausts the budget in ~51 h; the 6-hour window confirms it is
+        # not a transient spike.
+        # ---------------------------------------------------------------------------
+        - alert: ticket-summary-latency-14x-burn
+          expr: |
+            mrg:ticket_summary_error_rate:rate1h > (14 * 0.005)
+            and
+            mrg:ticket_summary_error_rate:rate6h > (14 * 0.005)
+          for: 2m
+          labels:
+            severity: page
+            team: platform
+            feature: ticket-summary
+            slo: latency-p95-2s
+          annotations:
+            summary: "ticket-summary p95 TTFT SLO burning at 14× — error budget exhausted in ~51 h"
+            description: >
+              support.ticket-summary p95 time-to-first-token has exceeded the 2 s SLO
+              threshold at a 14× burn rate over both the 1-hour and 6-hour windows.
+              At this rate the 30-day error budget (0.5% = 216 min) will be exhausted
+              in approximately 51 hours.
+              Grafana panel: Row 1 — p95 TTFT (dashboard: mrg-platform-ai-features).
+              Runbook: modules/800-infra-oper/artefacts/800-deep/05-incident-commander/runbook-latency-spike.md
+              Alert channel: #mrg-platform-alerts

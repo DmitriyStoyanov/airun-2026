@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: recommendation-api
+  namespace: mrg-platform
+  labels:
+    app: recommendation-api
+    version: v2.14.1
+  annotations:
+    mrg.internal/owner: platform-team
+    ai.mrg.epam/model-version: gpt-4o-mini-2024-07-18
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: recommendation-api
+  template:
+    metadata:
+      labels:
+        app: recommendation-api
+        version: v2.14.1
+    spec:
+      serviceAccountName: recommendation-api
+      containers:
+        - name: recommendation-api
+          image: mrg-registry.ecr.eu-west-1.amazonaws.com/recommendation-api:v2.14.1
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          env:
+            - name: MODEL_ENDPOINT
+              value: http://litellm-proxy.mrg-platform.svc.cluster.local:4000
+            - name: LOG_LEVEL
+              value: info
+            - name: FEATURE_TICKET_SUMMARY_FALLBACK
+              value: "false"
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: 1000m
+              memory: 1Gi
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            failureThreshold: 3

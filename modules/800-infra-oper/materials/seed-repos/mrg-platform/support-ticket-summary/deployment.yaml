@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: support-ticket-summary
+  namespace: mrg-platform
+  labels:
+    app: support-ticket-summary
+    version: v1.17.0
+  annotations:
+    mrg.internal/owner: support-platform-team
+    ai.mrg.epam/prompt-version: "v17"
+    ai.mrg.epam/model-version: gpt-4o-2024-08-06
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: support-ticket-summary
+  template:
+    metadata:
+      labels:
+        app: support-ticket-summary
+        version: v1.17.0
+    spec:
+      serviceAccountName: support-ticket-summary
+      containers:
+        - name: support-ticket-summary
+          image: mrg-registry.ecr.eu-west-1.amazonaws.com/support-ticket-summary:v1.17.0
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          env:
+            - name: MODEL_ENDPOINT
+              value: http://litellm-proxy.mrg-platform.svc.cluster.local:4000
+            - name: PROMPT_VERSION
+              value: "v17"
+            - name: FALLBACK_MODE
+              value: "false"
+            - name: LOG_LEVEL
+              value: info
+          resources:
+            requests:
+              cpu: 200m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 5

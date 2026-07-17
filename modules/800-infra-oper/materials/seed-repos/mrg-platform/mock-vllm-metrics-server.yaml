@@ -1,0 +1,107 @@
+# Mock vLLM metrics server for K 8.D.1 — autoscaling-decision agent kata.
+# Exposes two Prometheus metrics on :9090/metrics that the kata's KEDA ScaledObject reads:
+#   vllm:num_requests_waiting  — queue depth (requests waiting for a GPU slot)
+#   vllm:gpu_cache_usage_perc  — KV-cache utilisation (0–100)
+#
+# The ConfigMap below contains a shell script that serves synthetic metrics
+# simulating a flash-sale traffic pattern: 60 → 120 RPM arriving over ~10 minutes,
+# producing a rising queue and KV-cache pressure.
+#
+# Usage:
+#   kubectl apply -f mock-vllm-metrics-server.yaml
+#   kubectl port-forward -n mrg-platform svc/mock-vllm-metrics 9090:9090
+#   curl http://localhost:9090/metrics
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mock-vllm-metrics-script
+  namespace: mrg-platform
+data:
+  serve.sh: |
+    #!/bin/sh
+    # Synthetic flash-sale pattern: queue and cache rise for 10 min then drain.
+    START=$(date +%s)
+    while true; do
+      NOW=$(date +%s)
+      ELAPSED=$(( NOW - START ))
+      # Ramp up over 600 s, then drain
+      if [ "$ELAPSED" -lt 300 ]; then
+        QUEUE=$(( ELAPSED / 25 ))          # 0 → 12 over 5 min
+        CACHE=$(( 10 + ELAPSED / 6 ))      # 10 → 60 over 5 min
+      elif [ "$ELAPSED" -lt 600 ]; then
+        QUEUE=$(( 12 + (ELAPSED-300)/30 )) # 12 → 22 over next 5 min
+        CACHE=$(( 60 + (ELAPSED-300)/15 )) # 60 → 80 over next 5 min
+      else
+        QUEUE=$(( 22 - (ELAPSED-600)/60 )) # drain back to 0
+        CACHE=$(( 80 - (ELAPSED-600)/30 )) # drain back to ~60
+      fi
+      [ "$QUEUE" -lt 0 ] && QUEUE=0
+      [ "$CACHE" -lt 0 ] && CACHE=0
+      BODY="# HELP vllm:num_requests_waiting Number of requests waiting for a GPU slot
+    # TYPE vllm:num_requests_waiting gauge
+    vllm:num_requests_waiting $QUEUE
+    # HELP vllm:gpu_cache_usage_perc KV-cache utilisation percentage (0-100)
+    # TYPE vllm:gpu_cache_usage_perc gauge
+    vllm:gpu_cache_usage_perc $CACHE
+    "
+      LENGTH=$(printf '%s' "$BODY" | wc -c)
+      printf 'HTTP/1.1 200 OK\r\nContent-Type: text/plain; version=0.0.4\r\nContent-Length: %s\r\n\r\n%s' \
+        "$LENGTH" "$BODY" | nc -l -p 9090 -q 1 > /dev/null 2>&1
+    done
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mock-vllm-metrics
+  namespace: mrg-platform
+  labels:
+    app: mock-vllm-metrics
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mock-vllm-metrics
+  template:
+    metadata:
+      labels:
+        app: mock-vllm-metrics
+    spec:
+      containers:
+        - name: metrics-server
+          image: busybox:1.36
+          command: ["/bin/sh", "/scripts/serve.sh"]
+          ports:
+            - containerPort: 9090
+              name: metrics
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 50m
+              memory: 32Mi
+          volumeMounts:
+            - name: script
+              mountPath: /scripts
+      volumes:
+        - name: script
+          configMap:
+            name: mock-vllm-metrics-script
+            defaultMode: 0755
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mock-vllm-metrics
+  namespace: mrg-platform
+  labels:
+    app: mock-vllm-metrics
+spec:
+  selector:
+    app: mock-vllm-metrics
+  ports:
+    - name: metrics
+      port: 9090
+      targetPort: 9090
+  type: ClusterIP

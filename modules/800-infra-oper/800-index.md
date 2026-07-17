@@ -3,7 +3,7 @@ type: role-module
 module_id: 800
 title: Infrastructure & Operations
 created: 2026-05-18
-last_reviewed: 2026-06-15
+last_reviewed: 2026-07-08
 status: review
 role_focus: [devops, sre, platform-engineer, build-release-engineer, support-engineer]
 audience_wide: all
@@ -15,9 +15,9 @@ wide_theory_minutes: 50
 wide_katas_minutes: 90
 final_kata_minutes: 60
 deep_theory_minutes: 240
-deep_katas_minutes: 180
+deep_katas_minutes: 210
 total_minutes_wide_only: 200
-total_minutes_with_deep: 620
+total_minutes_with_deep: 650
 tags: [infrastructure, cloud, devops, sre, gitops, observability, finops, ai-gateway, dial, incident-management, post-release-support]
 ---
 
@@ -28,14 +28,14 @@ tags: [infrastructure, cloud, devops, sre, gitops, observability, finops, ai-gat
 **Deep for:** DevOps engineers, SREs, platform engineers, build/release engineers, support engineers.
 **Total time:**
 - Wide path: 50 min Theory + ~90 min kata series + 60 min Final Kata ≈ 3.3h (plus 120 min Wide Practical for portfolio carry-forward)
-- Deep path (own role): + 240 min Theory + ~180 min kata series ≈ +7h (Final Kata is universal — done once)
+- Deep path (own role): + 240 min Theory + ~210 min kata series ≈ +7.5h (Final Kata is universal — done once)
 
 **Objectives**
-- **Learn to do:** stand up and operate an application on a cloud platform — produce a deployment manifest and a CI/CD workflow (each audited in a fresh session), diagnose a production incident and draft its runbook, estimate the monthly cloud + AI (DIAL-capped) cost, and place the team on the EPAM maturity ladder (Wide); ship six runnable ops-agent specs (autoscaler, DIAL cost-guardian, observability-synthesis, SLO-advisor, incident-and-support commander, patch-and-release) with kill-switches, bounds, and falsifiable evals (Deep).
+- **Learn to do:** stand up and operate an application on a cloud platform — produce a deployment manifest and a CI/CD workflow (each audited in a fresh session), diagnose a production incident and draft its runbook, estimate the monthly cloud + AI (DIAL-capped) cost, and place the team on the EPAM maturity ladder (Wide); ship seven runnable ops-agent specs (autoscaler, DIAL cost-guardian, observability-synthesis, SLO-advisor, incident-and-support commander, patch-and-release, two-gate IaC-audit) with kill-switches, bounds, and falsifiable evals (Deep).
 - **Skills (role):** deploy, run, and ship changes to an app on cloud infrastructure through an audited CI/CD pipeline; diagnose and support a released app across the L1–L3 tiers; attribute and cap cost across cloud and AI (the latter at the gateway); score a team on the EPAM maturity ladder.
 - **Skills (tooling):** agentic dev tools (Claude Code / Cursor / Copilot, CodeMie); IaC scanners (Checkov / Trivy / kube-score); the AI gateway (EPAM DIAL / LiteLLM); autoscaling (KEDA); observability (Grafana / OpenTelemetry) (Deep).
-- **Outcome:** a Cloud Operations & Support Pack (Wide); the six ops-agent specs (Deep); an Ops role-agent spec (Final Kata).
-- **Tested by:** the Wide kata chain K 8.W.1–6 + the Final Kata K 8.3; the Deep path adds K 8.D.1–6.
+- **Outcome:** a Cloud Operations & Support Pack (Wide); the seven ops-agent specs (Deep); an Ops role-agent spec (Final Kata).
+- **Tested by:** the Wide kata chain K 8.W.1–6 + the Final Kata K 8.3; the Deep path adds K 8.D.1–7.
 
 ---
 
@@ -47,7 +47,7 @@ tags: [infrastructure, cloud, devops, sre, gitops, observability, finops, ai-gat
 | §1.2 Deep Theory | [800-deep-theory.md](800-deep-theory.md) | ~240 min |
 | §2 Materials and Links | [800-materials-links.md](800-materials-links.md) | — |
 | §3.1 Wide kata series | [800-wide-katas.md](800-wide-katas.md) | ~90 min (6 × 15 min) |
-| §3.2 Deep kata series | [800-deep-katas.md](800-deep-katas.md) | ~180 min (6 × 30 min) |
+| §3.2 Deep kata series | [800-deep-katas.md](800-deep-katas.md) | ~210 min (7 × 30 min) |
 | §3.3 Final Kata | [800-final-kata.md](800-final-kata.md) | 60 min |
 
 §0 Role Context · §4 Carry-Forward · §5 Assessment live in this index file.
@@ -160,8 +160,8 @@ Two artefacts leave this module: the operations work (Wide pack + Deep agent spe
 
 ### 4.1 — Cloud Operations & Support Pack (+ ops-agent specs)
 
-- **Artefact name:** Cloud Operations & Support Pack (Wide), plus the six ops-agent specs (Deep).
-- **Source:** the Wide series (`artefacts/800-wide/01-stack-map.md` → `06-readiness-brief.md` — a cloud stack/ownership map, a deployment manifest with a fresh-session audit, a CI/CD workflow with a supply-chain audit, an incident diagnosis with a drafted runbook, a monthly cloud + AI cost estimate, and a readiness-and-support readout) for all learners; extended by the Deep series into six ops-agent specs (autoscaler, DIAL cost-guardian, observability-synthesis, SLO-advisor, incident-and-support commander, patch-and-release, each with kill-switch and bounds) for specialists. Produced on the learner's chosen **Reference Cases** (Learn portal or curriculum repo: `./modules/001-reference-cases.md`) (their live engagement, else Case A or Case B), used consistently across every kata.
+- **Artefact name:** Cloud Operations & Support Pack (Wide), plus the seven ops-agent specs (Deep).
+- **Source:** the Wide series (`artefacts/800-wide/01-stack-map.md` → `06-readiness-brief.md` — a cloud stack/ownership map, a deployment manifest with a fresh-session audit, a CI/CD workflow with a supply-chain audit, an incident diagnosis with a drafted runbook, a monthly cloud + AI cost estimate, and a readiness-and-support readout) for all learners; extended by the Deep series into seven ops-agent specs (autoscaler, DIAL cost-guardian, observability-synthesis, SLO-advisor, incident-and-support commander, patch-and-release, two-gate IaC-audit, each with kill-switch and bounds) for specialists. Produced on the learner's chosen **Reference Cases** (Learn portal or curriculum repo: `./modules/001-reference-cases.md`) (their live engagement, else Case A or Case B), used consistently across every kata.
 - **Consuming stage(s):**
   - **Security** — threat-models the Operations & Support Pack and the ops-agent specs; the pack's deployment manifest, CI controls, and gateway configuration feed the threat model and the audit trail.
   - **Delivery & Project Management** — the pack's cost estimate and readiness readout roll up into delivery dashboards and FinOps reporting; the maturity scorecard feeds the adoption plan.
