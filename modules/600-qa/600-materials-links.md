@@ -9,7 +9,7 @@
 - **Test-data set** — realistic + edge-case records, all PII-safe, plus a short data-method note naming the variety dimensions exercised. (K 6.W.3; `02-test-data.json` + `02-data-method.md`.)
 - **Six-field defect** — title (user impact, not symptom) · minimal reproducible steps · expected · actual · severity (1–4) · priority (1–4); AI-surface defects also capture prompt, input record, model version. (K 6.W.4; `03-defects.md`.)
 - **Root-cause + guard test** — defect summary · root cause as a single condition sentence · the guard test as a new case. (K 6.W.5; `04-rca.md`.)
-- **Test report + improvement backlog** — coverage · pass rate · top problematic areas · 5-item ranked backlog. (K 6.W.6; `05-report.md`.)
+- **Test report + improvement backlog** — coverage · pass rate · top problematic areas · 5-item ranked backlog · residual risk · release recommendation. (K 6.W.6; `05-report.md`.)
 - **Eval rubric** — 5–7 dimensions, each with a one-sentence definition, a 1–5 scale, anchor descriptions at 1/3/5, and failure examples that score 1. (K 6.D.1; `00-rubric.md`.)
 - **Golden set (JSONL)** — `{"id","bucket","prompt","context","expected_behavior","source"}`; buckets happy / edge / adversarial / multilingual / sensitive. (K 6.D.2; `01-golden-set.jsonl`.)
 - **LLM-as-judge configuration** — judge prompt · calibration result (judge vs human agreement on hand-graded outputs) · comparative run across two configurations. (K 6.D.3; `02-judge-run.md`.)

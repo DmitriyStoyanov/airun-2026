@@ -52,8 +52,8 @@
   <!-- BUILD (orange) -->
   <rect x="524" y="34" width="222" height="96" fill="#f5e6d3" stroke="#c9956a" stroke-width="1.5" rx="6"/>
   <text x="635" y="55" text-anchor="middle" font-weight="700" fill="#7a4a1e" font-size="12">BUILD</text>
-  <text x="635" y="72" text-anchor="middle" fill="#7a4a1e" font-size="9">Implement pipelines, dashboards,</text>
-  <text x="635" y="86" text-anchor="middle" fill="#7a4a1e" font-size="9">ML models, agent logic</text>
+  <text x="635" y="72" text-anchor="middle" fill="#7a4a1e" font-size="9">Implement ingestion,</text>
+  <text x="635" y="86" text-anchor="middle" fill="#7a4a1e" font-size="9">transformation, and serving</text>
   <text x="635" y="100" text-anchor="middle" fill="#7a4a1e" font-size="9">bronze → silver → gold</text>
   <text x="635" y="118" text-anchor="middle" fill="#7a4a1e" font-size="8" font-style="italic">AI: SQL, code, scaffolding</text>
 

@@ -5,14 +5,14 @@ track: wide
 prerequisites: [10, 20, 100, 200, 300, 400, 500, 600]
 time_minutes: 45
 page_budget: 1.5-2-a4
-last_reviewed: 2026-06-18
+last_reviewed: 2026-07-12
 ---
 
 # Module 700 — Data · Wide Summary
 
 ## In a nutshell
 
-A regional sales manager asks which product line to push next quarter. The answer comes from one of two places: someone's gut feeling, or a dashboard showing last quarter's margin, return rate, and regional demand — same question, completely different quality of answer. This is the one track in the course where you look at data delivery from the inside, after Engineering and Quality: how raw activity becomes a number a decision-maker can trust. The durable anchor: **a data product is a trustworthy answer you can act on and trace back to its source — not the pipeline that produced it; AI drafts the pipeline fast, but a human still owns what the numbers mean.** The Wide path is for every role — enough to commission, read, and challenge a data product without building one.
+A regional sales manager asks which product line to push next quarter. The answer comes from one of two places: someone's gut feeling, or a dashboard showing last quarter's margin, return rate, and regional demand — same question, completely different quality of answer. This is the one track in the course where you look at data delivery from the inside, after Engineering and Quality: how raw activity becomes a number a decision-maker can trust. The durable anchor: **a data product is a trustworthy answer you can act on and trace back to its source — not the pipeline that produced it; AI drafts the pipeline fast, but a human still owns what the numbers mean.** The Wide path is for every role: you build one small synthetic pipeline with AI so you can commission, read, and challenge a governed data product without learning production platform design.
 
 ## Role Context
 
@@ -24,7 +24,7 @@ A regional sales manager asks which product line to push next quarter. The answe
 
 ## Why this matters for you
 
-Every organisation makes decisions, and the only question is whether they run on evidence or on instinct. You may never build a pipeline — but your team will ship metrics, dashboards, and datasets that AI helped produce, and you will be asked to sell against them, plan with them, test them, or build features on top of them. This hour gives you the vocabulary to commission a data product, the structure to spot when a pipeline is a liability rather than an asset, and the one question to ask before you trust any number. If your team has no data specialist, it is the floor of working knowledge you need to cover the role yourself with AI.
+Every organisation makes decisions, and the only question is whether they run on evidence or on instinct. You may never design a production pipeline, but your team will ship metrics, dashboards, and datasets that AI helped produce. The Wide katas let you build a small synthetic pipeline so you can inspect the evidence behind those outputs. This 45-minute theory gives you the vocabulary to commission a data product, the structure to spot when a pipeline is a liability rather than an asset, and the review prompt to separate evidence, inference, and missing proof. If your team has no data specialist, it is the floor of working knowledge you need to cover the role yourself with AI.
 
 ![Same business question answered two ways: an instinct answer (one person's hunch, unverifiable, shifts with mood) against an evidence answer (a metric built from source data, with the layers, owner, and lineage that make it traceable).](diagrams/wide-summary-instinct-vs-evidence.svg)
 
@@ -61,3 +61,4 @@ The track runs in seven short blocks — here's each in brief.
 3. Six components separate a product from a pipeline — owner, contract, lineage, SLA, quality monitors, deprecation policy. Without them, a pipeline works on day one and becomes a liability by month six.
 4. AI drafts the SQL fast, but six decisions stay human — what a business rule means, which data is PII, whether a schema change breaks consumers, which source is authoritative, who gets access, and how long data is kept.
 5. Demand lineage before accepting any delivery: "Can you show me the lineage from source to this table?" If the answer is "it's complicated," the lineage is undocumented and you have inherited the liability.
+6. Review the supplied product spec, metric definition, schema, lineage, quality results, and monitor configuration as evidence. Label unsupported conclusions as inference or missing evidence, and leave governed decisions with named human owners.

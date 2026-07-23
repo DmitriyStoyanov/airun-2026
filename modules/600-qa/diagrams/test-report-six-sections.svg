@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="760" height="460" fill="#fafafa" rx="8"/>
+
+  <text x="380" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The six-section test report supports a ship decision</text>
+
+  <!-- artifact panel -->
+  <rect x="240" y="52" width="280" height="348" fill="#f0f0f0" stroke="#ccc" rx="6"/>
+  <rect x="240" y="52" width="280" height="28" fill="#2c3e50" rx="6"/>
+  <text x="380" y="71" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">TEST REPORT — one page</text>
+
+  <!-- four evidence rows -->
+  <rect x="256" y="94" width="6" height="36" fill="#5b9ec9"/>
+  <text x="272" y="110" font-size="11" font-weight="600" fill="#333">Coverage</text>
+  <text x="272" y="124" font-size="9.5" fill="#666">tested vs skipped — named</text>
+
+  <rect x="256" y="142" width="6" height="36" fill="#5b9ec9"/>
+  <text x="272" y="158" font-size="11" font-weight="600" fill="#333">Pass rate by label</text>
+  <text x="272" y="172" font-size="9.5" fill="#666">10/10 crit · 4/8 edge · 2/3 neg</text>
+
+  <rect x="256" y="190" width="6" height="36" fill="#5b9ec9"/>
+  <text x="272" y="206" font-size="11" font-weight="600" fill="#333">Top two problem areas</text>
+  <text x="272" y="220" font-size="9.5" fill="#666">where the defects clustered</text>
+
+  <rect x="256" y="238" width="6" height="36" fill="#5b9ec9"/>
+  <text x="272" y="254" font-size="11" font-weight="600" fill="#333">Five-item improvement backlog</text>
+  <text x="272" y="268" font-size="9.5" fill="#666">ranked by impact · each specific</text>
+
+  <line x1="256" y1="286" x2="504" y2="286" stroke="#ccc" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- decision rows -->
+  <rect x="256" y="298" width="6" height="36" fill="#c9956a"/>
+  <text x="272" y="314" font-size="11" font-weight="600" fill="#333">Residual risk</text>
+  <text x="272" y="328" font-size="9.5" fill="#666">what can still fail · who is affected</text>
+
+  <rect x="256" y="346" width="6" height="36" fill="#4a9e58"/>
+  <text x="272" y="362" font-size="11" font-weight="600" fill="#333">Release recommendation</text>
+  <text x="272" y="376" font-size="9.5" fill="#666">ship · hold · conditions + owner</text>
+
+  <!-- callouts left -->
+  <rect x="20" y="94" width="190" height="36" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="32" y="110" font-size="9.5" fill="#1d5f8a">What you tested — and</text>
+  <text x="32" y="124" font-size="9.5" fill="#1d5f8a">what you did not</text>
+  <line x1="210" y1="112" x2="254" y2="112" stroke="#999" stroke-width="1"/>
+  <circle cx="254" cy="112" r="2" fill="#999"/>
+
+  <rect x="20" y="190" width="190" height="36" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="32" y="206" font-size="9.5" fill="#1d5f8a">Where the defects</text>
+  <text x="32" y="220" font-size="9.5" fill="#1d5f8a">clustered most</text>
+  <line x1="210" y1="208" x2="254" y2="208" stroke="#999" stroke-width="1"/>
+  <circle cx="254" cy="208" r="2" fill="#999"/>
+
+  <rect x="20" y="298" width="190" height="36" fill="#f5e6d3" stroke="#c9956a" rx="4"/>
+  <text x="32" y="314" font-size="9.5" fill="#7a4a1e">What remains uncertain</text>
+  <text x="32" y="328" font-size="9.5" fill="#7a4a1e">or untested</text>
+  <line x1="210" y1="316" x2="254" y2="316" stroke="#999" stroke-width="1"/>
+  <circle cx="254" cy="316" r="2" fill="#999"/>
+
+  <!-- callouts right -->
+  <rect x="550" y="142" width="190" height="36" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="562" y="158" font-size="9.5" fill="#1d5f8a">The number + the</text>
+  <text x="562" y="172" font-size="9.5" fill="#1d5f8a">label breakdown</text>
+  <line x1="506" y1="160" x2="548" y2="160" stroke="#999" stroke-width="1"/>
+  <circle cx="506" cy="160" r="2" fill="#999"/>
+
+  <rect x="550" y="238" width="190" height="36" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
+  <text x="562" y="254" font-size="9.5" fill="#1d5f8a">Each item names a change</text>
+  <text x="562" y="268" font-size="9.5" fill="#1d5f8a">— not “more testing”</text>
+  <line x1="506" y1="256" x2="548" y2="256" stroke="#999" stroke-width="1"/>
+  <circle cx="506" cy="256" r="2" fill="#999"/>
+
+  <rect x="550" y="346" width="190" height="36" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
+  <text x="562" y="362" font-size="9.5" fill="#1e6b2a">Decision + conditions</text>
+  <text x="562" y="376" font-size="9.5" fill="#1e6b2a">+ accountable owner</text>
+  <line x1="506" y1="364" x2="548" y2="364" stroke="#999" stroke-width="1"/>
+  <circle cx="506" cy="364" r="2" fill="#999"/>
+
+  <text x="380" y="434" text-anchor="middle" font-size="10.5" fill="#888">The first four sections present evidence; the last two turn it into a release decision.</text>
+</svg>

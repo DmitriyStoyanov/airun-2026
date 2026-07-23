@@ -3,7 +3,7 @@
 
   <rect x="0" y="0" width="760" height="46" rx="10" fill="#1a1a2e"/>
   <rect x="0" y="34" width="760" height="12" fill="#1a1a2e"/>
-  <text x="380" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Autonomous Security Agent — Five Non-Negotiable Constraints</text>
+  <text x="380" y="27" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">Autonomous Security Agent — Five Non-Negotiable Constraints</text>
   <text x="380" y="64" text-anchor="middle" font-size="10" fill="#555">Any autonomous security agent is a Tier 3 system — all five, or it does not ship.</text>
 
   <rect x="20" y="78" width="720" height="46" rx="4" fill="#f0f0f0"/>

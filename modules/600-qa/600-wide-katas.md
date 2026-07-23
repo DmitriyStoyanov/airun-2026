@@ -4,7 +4,7 @@ series_id: 6.W
 module_id: 600
 title: Wide kata series — risk-based test strategy and a shippable test report
 created: 2026-05-27
-last_reviewed: 2026-06-24
+last_reviewed: 2026-07-12
 status: review
 persona: non-role-learner
 reference_case: A
@@ -348,7 +348,7 @@ dependency_fallback: artefacts/600-wide/_fallbacks/6.W.4.sample.md
 ##### Kata K 6.W.6 — Write the test report and a 5-item improvement backlog
 
 **Time:** ~15 min | **Difficulty:** Beginner | **Audience:** all learners
-**Micro-skill:** rolling up coverage, pass rate, defect density, top problematic areas, and a ranked improvement backlog into a one-page test report that supports a rollout decision.
+**Micro-skill:** rolling up coverage, pass rate, defect density, problematic areas, an improvement backlog, residual risk, and a release recommendation into a one-page report that supports a rollout decision.
 
 **Tools, cost, and access:**
 - An approved AI chat — EPAM DIAL / CodeMie, or Claude / ChatGPT (free tier)
@@ -363,7 +363,7 @@ consumes_from: 6.W.1, 6.W.2, 6.W.3, 6.W.4, 6.W.5
 dependency_fallback: artefacts/600-wide/_fallbacks/6.W.5.sample.md
 ```
 
-**Goal.** `05-report.md` with four sections: (1) Coverage, (2) Pass rate and defect density, (3) Top 2 problematic areas, (4) 5-item improvement backlog ranked by impact.
+**Goal.** `05-report.md` with six sections: (1) Coverage, (2) Pass rate and defect density, (3) Top 2 problematic areas, (4) 5-item improvement backlog ranked by impact, (5) Residual risk, and (6) Release recommendation.
 
 **Superpower moment.** You hand a one-page report a non-QA leader can act on — they decide whether Click & Collect ships to the next two countries from your page alone.
 
@@ -371,13 +371,13 @@ dependency_fallback: artefacts/600-wide/_fallbacks/6.W.5.sample.md
 1. **Coverage section.** One paragraph. Name what was tested and what was not, explicitly — *"we tested the Click & Collect reservation, the identity stitch on first in-store pickup, the SAP inventory check at pickup confirmation, and the loyalty-points credit, across 10 critical-path inputs; we did not test the cross-region multi-currency settlement or the Phase 2 cross-channel inventory reservation patterns."* Pull the in-scope and out-of-scope lists from `00-test-plan.md`.
 2. **Pass rate and defect density section.** Numbers plus the breakdown. *"10/10 critical-path, 4/8 edge case, 2/3 negative."* Calculate from `03-defects.md`. Break by surface if the data is rich enough: reservation, identity stitch, SAP check, loyalty credit, POS confirmation. Add one defect-density line — defects per surface (or per 10 cases run) — so the reader sees where failures concentrate, not only the aggregate count: *"SAP inventory check: 3 defects / 6 cases; loyalty credit: 2 / 4; everything else: 0."*
 3. **Top 2 problematic areas.** Where did the defects cluster? Pull from `03-defects.md`. Name the area concretely — *"phantom-stock detection failed in 3 of the 6 cross-region runs; loyalty-points sync to the in-store POS failed in 2 of the 3 multi-account customers."*
-4. **5-item improvement backlog.** Each item names a specific change. Use this format: *"`<item>` — `<why it matters>` — `<who owns it>` — `<priority 1–4>`."* Examples:
+4. **Draft the decision layer.** Ask the approved AI chat to draft three sections from the report evidence: the 5-item improvement backlog, residual risk, and release recommendation. Each backlog item uses *"`<item>` — `<why it matters>` — `<who owns it>` — `<priority 1–4>`."* Examples:
    - *"Add a held-stock token at Click & Collect order placement so SAP staleness cannot phantom-cancel the order — prevents the inventory-race class of defects — Engineering (Tomás Reyes' team) — P1."*
    - *"Enforce a 30s freshness ceiling on the SAP inventory read at pickup confirmation, with a deterministic fallback to the reservation snapshot — closes the residual race window — Engineering (Tomás Reyes' team) — P1."*
    - *"Surface a single deterministic identity-merge resolution rule (oldest loyalty account wins) instead of the current first-write-wins behaviour — closes the cross-customer leak risk Asha Sundaram raised — Engineering + Privacy — P1."*
    - *"Add a PSD2 SCA failure recovery flow that holds the reservation for 10 minutes instead of cancelling immediately — reduces drop-off in EU markets — Engineering + CX (Sarah Chen) — P2."*
    - *"Wire a daily report of cross-region pickup attempts to the rollout dashboard — gives David Park the operational signal he needs before approving Phase 1 expansion to country #3 — Data + Retail Ops — P3."*
-   Rank by impact, top first.
+   Rank the backlog by impact, top first. Then name what can still fail, who may be affected, and why the risk remains; cite the skipped scope, failed cases, or missing evidence behind each residual risk. End with `Ship`, `Hold`, or `Ship with conditions`, naming each condition and its accountable owner. Keep the recommendation marked `Draft` until Eva Müller or the accountable release owner signs it.
 5. **Sanity check.** Read the report and ask yourself: would Eva Müller and David Park be able to decide whether to roll Click & Collect to the next two countries based on this report alone? If no, the report is too thin — add the missing evidence. If yes, save.
 
 **Tips:**
@@ -386,7 +386,7 @@ dependency_fallback: artefacts/600-wide/_fallbacks/6.W.5.sample.md
 - Problematic areas described as *"various issues"* — name the area concretely so the next sprint knows where to focus.
 - AI rewrites the report into a marketing summary. Strip the adjectives — every claim is a number, a defect ID, or a specific change.
 
-**Outcome.** You have a 1-page test report with coverage, pass rate, problematic areas, and a ranked improvement backlog. Eva Müller and David Park can read it in two minutes and decide whether Click & Collect rolls to the next two countries. This is the **Wide carry-forward artefact** — the test report + improvement backlog.
+**Outcome.** You have a 1-page test report with coverage, pass rate, problematic areas, a ranked improvement backlog, residual risk, and a draft release recommendation. Eva Müller and David Park can read it in two minutes and decide whether Click & Collect rolls to the next two countries. This is the **Wide carry-forward artefact** — the test report + improvement backlog.
 
 > **End of Wide series.** You can stop here, or continue into Deep (3.2) if you are an FQA or TAE.
 

@@ -8,7 +8,7 @@
 - W2. Map a feature to the OWASP LLM Top 10 (2025) categories, name the two with the strongest fit, and write a concrete attacker scenario for one.
 - W3. Draw a Level-1 DFD with two AI trust boundaries (Application ↔ Model, User ↔ Retrieved content), and run a STRIDE-per-Element pass that identifies at least one threat per applicable category.
 - W4. Locate your team on the L1 / L2 / L3 maturity ladder for Security, and name three decisions that expand the security blast radius for an AI feature you ship today.
-- W5. Design a mitigation that names one preventive, one detective, and one responsive control for a chosen threat, with a residual-risk statement that names an accountable owner and a 30-day expiry.
+- W5. Design a mitigation that names one preventive, one detective, and one responsive control for a chosen threat, with a residual-risk statement that names an accountable owner and a policy-based expiry.
 - W6. Name one tool or framework for each of: threat modeling automation, AI-aware SAST/DAST, license/SBOM scanning, AI SecOps, and AI governance; and identify which adjacent role owns each on your team.
 - W7. Identify the anti-pattern that breaks each stage of the K 9.W.1 → K 9.W.6 chain (DFD without internal boundaries, STRIDE by the book, 3×3 scoring trap, control without verification, evidence "tested manually") in a system you ship today.
 
@@ -42,8 +42,8 @@ _Expert_
 
 - K 9.W.1. Model the system. Draw a Level-1 DFD with at least two AI trust boundaries (Application ↔ Model, User ↔ Retrieved content) and produce an asset inventory ranked by sensitivity. **Artifacts:** `00-dfd.mmd` (Mermaid source) + `00-assets.md`.
 - K 9.W.2. Run STRIDE on the DFD. Produce a threat list using STRIDE-per-Element — at least one concrete threat per applicable category per element type, 8–15 distinct threats. **Artifact:** `01-threats.md`.
-- K 9.W.3. Score the risks. Score every threat from K 9.W.2 on the Likelihood × Impact rubric (W1 §1.1), force at least two extremes per axis, identify the top critical risk, and map its blast radius using the lethal trifecta. **Artifact:** `02-risks.xlsx`.
-- K 9.W.4. Design a mitigation. For the top critical risk, design one preventive, one detective, and one responsive control — each closing at least one lethal-trifecta leg, each with a named accountable owner and a 30-day deadline. Produce a residual-risk statement using the five-field contract from W5 §5.3. **Artifact:** `03-mitigation.md`.
+- K 9.W.3. Score the risks. Score every threat from K 9.W.2 on the Likelihood × Impact rubric (W1 §1.1), justify each score against shared evidence anchors, identify the top critical risk, and map its blast radius using the lethal trifecta. **Artifact:** `02-risks.xlsx`.
+- K 9.W.4. Design a mitigation. For the top critical risk, design one preventive, one detective, and one responsive control — each closing at least one lethal-trifecta leg, each with a named accountable owner and a policy-based deadline. Produce a residual-risk statement using the five-field contract from W5 §5.3. **Artifact:** `03-mitigation.md`.
 - K 9.W.5. Implement one control + verify. Implement one of the controls from K 9.W.4 (output filter / input validation / secrets scanner / Codemie `/security-review` fix / IAM scope verification) and produce a verification log proving the bypass case is blocked. **Artifacts:** working control + `04-verification-log.md`.
 - K 9.W.6. Compile the evidence pack. Produce a 1-page evidence pack for the implemented control with all four blocks (Control identity / Test method / Monitoring / Audit trail) per W5 §5.4 — readable by a SOC 2 Type II auditor in under two minutes. **Artifact:** `05-evidence.md`.
 

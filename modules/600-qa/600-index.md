@@ -3,7 +3,7 @@ type: role-module
 module_id: 600
 title: Quality
 created: 2026-05-27
-last_reviewed: 2026-06-19
+last_reviewed: 2026-07-12
 status: review
 role_focus: [functional-qa, test-automation-engineer]
 audience_wide: all
@@ -190,7 +190,7 @@ Two artefacts leave this module.
 
 - **Artefact name:** Eval Pack (plus the Wide test report).
 - **Source:** Wide kata series K 6.W.1–6 (test report + improvement backlog); Deep kata series K 6.D.1–6 (eval pack).
-- **Artefact (Wide):** test report + improvement backlog — a 1-page rollup of coverage, pass rate, top problematic areas, and a 5-item ranked improvement backlog. Format: Markdown (`05-report.md`).
+- **Artefact (Wide):** test report + improvement backlog — a 1-page rollup of coverage, pass rate, top problematic areas, a 5-item ranked improvement backlog, residual risk, and a release recommendation. Format: Markdown (`05-report.md`).
 - **Artefact (Deep):** eval pack — rubric (`00-rubric.md`) + golden set (`01-golden-set.jsonl`) + LLM-as-judge configuration (`02-judge-run.md`) + red-team log (`03-red-team.md`) + drift monitor plan (`04-drift-plan.md`) + bias spot-check (`05-bias.md`). Format: a folder per AI feature, with each artefact saved as the named file.
 - **Consuming stage(s):** The **Data** module consumes the Wide test report when designing data-pipeline quality checks. The **Infrastructure & Operations** module consumes the eval pack's drift-monitor plan and the production-signal wiring when standing up live monitoring. The **Delivery & Project Management** module consumes both artefacts as inputs to the release governance pack.
 

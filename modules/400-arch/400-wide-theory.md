@@ -1,157 +1,360 @@
 ### 1.1 — Wide Theory
 
-#### Why This Matters for You
+#### Why this matters for you
 
-An architect's job is to turn what the team knows — constraints, system shape, decisions, quality targets — into **materials** the rest of the team can use: diagrams, decision records, requirements, context documents, integration contracts. In AI-native delivery those same materials become the input your AI tools read. Stuck in a slide deck, a wiki behind a login, or someone's head, they are invisible to a tool — and the tool produces garbage.
+Any AI tool doing project-specific work relies on architecture materials before it can help well. It needs context, diagrams, decisions, budgets, and boundaries. An architect turns the team's constraints, system shape, and quality targets into those usable materials.
 
-Here's the twist: architecture is what AI agents are *worst* at — it needs long-range coherence and reasoning about constraints nobody wrote down. Yet those artefacts are the most undersupplied, so that gap is where structuring context pays off most. The architect's L3 move is to mine and structure it so every *other* role's AI tools get more accurate.
+AI-native delivery raises the stakes. A coding agent can read a Markdown decision, a Mermaid diagram, or a budget in YAML. It cannot reliably use a constraint hidden in a slide deck, a locked wiki, or someone's head.
 
-This module walks the four materials in the order an architect hits them: discovering what exists, structuring the solution, recording decisions, and setting measurable budgets. For each you get what it is, how teams build it traditionally, and how it changes once AI consumes it.
+Architecture work is a weak spot for AI agents because it requires long-range coherence and explicit constraints. An agent can produce a plausible local answer that breaks the wider system.
 
-You do not need to become an architect. You need to recognise these materials, know what "good" looks like, and understand why your AI tools depend on them.
+Yet architecture materials are often the least complete inputs on a project. That makes them one of the best places to improve AI output. Structure the context once, and every downstream role gets a stronger starting point.
+
+That leads to the main idea:
+
+> **Architecture produces the materials your AI tools consume. If a material is absent from an approved, agent-accessible source, the agent will work without it. A version-controlled repository is the default source for this course.**
+
+Here, **approved** means governed by the project. **Authorised** means the tool identity has explicit access. Agent accessibility never replaces permission checks.
+
+A strong set of architecture materials improves the work of Product, Design, Engineering, QA, Security, and Operations. With a weak set, downstream tools may fill the same gaps repeatedly.
+
+You do not need to become an architect in this Wide path. You need to recognise these materials, spot when they are missing, and ask for the right one.
 
 #### Goal
 
-Recognise the four architectural materials that feed AI-native delivery — discovery, solution structure (diagrams + boundaries), decision records, and NFR budgets — tell the traditional approach apart from the AI-native one for each, spot when a material is missing or broken, and tell an architect what you need and why.
+After this Wide Theory, you can recognise how discovery, solution structure, architecture decisions, and non-functional requirement (NFR) work produce five core materials: a context pack, system diagrams, boundary contracts, Architecture Decision Records (ADRs), and enforceable NFRs.
+
+You can distinguish the traditional and AI-native version of each, spot missing input, explain why an AI tool is guessing, and ask an architect for the right material before Engineering starts.
 
 #### Time
 
-~50 min.
+~50 min to read the prose, tables, and diagrams; ~90 min if you also complete all checks.
 
 #### Audience
 
-All learners — every role that consumes an architect's materials: consultants, PMs/BAs, designers, engineers, QA, data, infrastructure, security, delivery, and management. Architects can read this as a refresher; the specialist depth is in §1.2.
+All learners who consume architecture materials:
+
+- consultants;
+- project managers (PMs) and business analysts (BAs);
+- designers;
+- engineers;
+- quality assurance (QA);
+- data;
+- infrastructure;
+- security;
+- delivery;
+- management.
+
+Architects can use this as a refresher. Specialist depth is in Deep Theory (**400-ARCH:Deep:Theory**, curriculum repo: `./modules/400-arch/400-deep-theory.md`).
 
 #### Prerequisites
 
-Onboarding, Fundamentals, Consulting & SME, PM/BA, and Design completed. Helpful inputs to have on hand: the Meridian brief (Case A) and the redesigned journey plus agent-ready handoff carried forward from Design. Every term used here is defined on first use; no prior architecture background is assumed.
+Complete these first:
 
-#### Must Cover
+- Onboarding;
+- Fundamentals;
+- Consulting & SME;
+- PM / BA;
+- Design.
 
-> **Architecture produces the materials your AI tools consume — context, diagrams, decisions, budgets. If it's not in the repo in a structured format, it doesn't exist for an agent.**
+Helpful inputs:
 
-Four foundational activities, in the order an architect hits them on any engagement:
+- the Meridian brief, Case A;
+- the redesigned journey from Design;
+- the agent-ready handoff from Design.
 
-- **Discovery (4.1)** — surfacing what the team "knows" but never wrote down into a four-layer context pack agents (and new joiners) can read.
-- **Solution structure (4.2)** — diagrams-as-code (C4) and integration boundaries, with MCP as the contract that tells an agent its reach and Skills as the reusable procedures it loads.
-- **Decisions / ADRs (4.3)** — recording what was decided and why as agent-readable constraints, not wiki pages nobody reopens.
-- **NFR budgets (4.4)** — turning "should be fast" into numbers with an enforcement chain behind them.
+Load-bearing course terms are defined on first use. Glossary links provide the fuller course definition. Common architecture terms may use their standard industry meaning.
 
-#### Key Messages / Ideas
+---
 
-- **Discovery comes first, and "if it's not in the repo, it doesn't exist for agents."** Before any diagram or decision, the architect surfaces tribal knowledge into a structured context pack; the AI-native version of every material is version-controlled and lives in the repo where the downstream role-agent that needs it can read it.
-- **Solution structure lives as diagrams-as-code, with boundaries as explicit contracts.** Mermaid/C4 in the repo (not PNGs in slides) lets agents parse and update it, and an MCP-style boundary contract tells an agent its reach so it can't go rogue through ignorance. A Skill packages the reusable *how-to* procedures alongside it — MCP for reach, a Skill for the procedure.
-- **A decision record captures what, why, and what was rejected — with an Agent-Readable Summary.** The summary line is what turns a wiki page nobody reopens into a constraint an agent applies, so it stops re-proposing options the team already rejected.
-- **An NFR is a number with an enforcement chain, not a wish.** "Should be fast" becomes "p95 < 3 s," backed by a fitness function and a CI gate; cost and quality are the new budget families AI features add.
-- **Pick the simplest shape that fits.** Most of a system is still plain code; an automation or a workflow usually beats an agent, and *multi*-agent is a smell to justify — and the shape you choose is itself an ADR.
+#### Must cover
 
-#### Structure (Per-topic context blocks)
+> **Four architecture activities produce five core materials: a context pack, system diagrams, boundary contracts, ADRs, and enforceable NFRs. Put each material in an approved source that both people and authorised agents can access.**
 
-Each block elaborates one topic from the list above — the material, its traditional form, and how it shifts once AI consumes it.
+The blocks follow a learning sequence, not a waterfall lifecycle. In practice, discovery, diagrams, decisions, and NFRs iterate together. Quality constraints begin in discovery and shape the solution and its ADRs; enforcement becomes more concrete as the design matures.
 
-![The four architect materials and how each shifts from its traditional, AI-opaque form to its AI-native, repo-resident form — discovery (tribal knowledge → a four-layer context pack), solution structure (slide PNGs and "ask Team B" → diagrams-as-code and boundary contracts), decisions (a wiki page → an ADR with an Agent-Readable Summary), and NFR budgets ("should be fast" → a number with an enforcement chain)](diagrams/materials-trad-vs-ai-native.svg)
+- **Discovery (4.1)** — surface what the team knows but has yet to write down. Turn it into a four-layer context pack that agents and new joiners can read.
+- **Solution structure (4.2)** — choose the simplest feature shape, draw the system as diagrams-as-code, especially C4, and write integration boundaries as contracts. Use MCP to expose tools and context; use Skills to package reusable procedures and supporting resources.
+- **Decisions / ADRs (4.3)** — record what was decided, why, and what was rejected. Add an Agent-Readable Summary so tools can apply the decision.
+- **NFR definition and enforcement (4.4)** — define a metric or invariant, target, operating or test conditions, and enforcement path.
 
-**Two jobs, one role.** Everything below is job one — the materials an architect produces on *any* project. A second job starts when the product itself ships AI features: designing the agent runtime, its boundaries, the knowledge layer it retrieves from, how its output is evaluated, and what it may cost. That is specialist architecture — Deep Theory (**400-ARCH:Deep:Theory**, curriculum repo: `./modules/400-arch/400-deep-theory.md`) covers it; this Wide path stays on the materials every role needs to recognise.
+---
+
+#### Key messages
+
+- Architecture produces the materials your AI tools consume. If a material is absent from an approved, agent-accessible source, the agent works without it.
+- Constraint discovery comes first and keeps iterating; it produces a context pack, a challenge list, and a current-state architecture map, not a one-off phase.
+- Every material carries a lifecycle: owner, source and freshness, status, and a review trigger. Without them a correct-looking file goes stale silently.
+- Diagrams-as-code (Mermaid, D2, PlantUML) beat slide images, because an agent can parse, diff, and draft updates for them.
+- Pick the simplest feature shape that fits: standard service, automation, workflow, then agent. An agent, and especially multi-agent, is a choice to justify.
+- Boundaries are separate contracts. MCP delivers tools, resources, and prompts over a protocol; the contract governs identity, scope, limits, ownership, and escalation.
+- A Skill packages reusable guidance and supporting files that a compatible agent loads when the task matches.
+- A decision record captures what, why, and what was rejected; the course's Agent-Readable Summary turns it into a constraint an agent applies.
+- An enforceable NFR entry has six fields — metric or invariant, target, conditions, enforcement, owner, and review trigger — and AI makes per-request cost and statistically evaluated quality first-class constraints.
+
+---
+
+#### Structure
+
+Each block explains one architecture activity and its outputs. It starts with the familiar form, then shows the AI-native shift and the review question a non-architect should ask.
+
+Look for four things as you read:
+
+- what it is;
+- how teams usually handle it;
+- how it changes when AI tools consume it;
+- what a non-architect should ask for.
+
+![Four iterative architecture activities and five core materials — discovery produces a context pack, challenge list, and current-state architecture map; solution structure maintains that map, adds target-state views, and produces boundary contracts; decisions produce ADRs with Agent-Readable Summaries; NFR work produces enforceable requirements](diagrams/materials-trad-vs-ai-native.svg)
+
+**Two jobs, one role.** This Wide Theory covers the first job: materials an architect produces on any project. A second job starts when the product itself contains AI. Then the architect designs the agent runtime, boundaries, knowledge layer, evaluation, fallback path, and cost controls. That specialist job is covered in Deep Theory (**400-ARCH:Deep:Theory**, curriculum repo: `./modules/400-arch/400-deep-theory.md`).
+
+The five core materials are the organising spine. Discovery produces the current-state architecture map; Solution Structure maintains that system diagram and adds target-state views. A feature-shape choice is recorded in an ADR. Challenge lists and Skills are supporting outputs rather than additional core materials.
+
+##### A material also needs a lifecycle
+
+A correct file can still become dangerous when ownership and freshness are unclear. Every material in this module should carry four operating fields.
+
+| Field | What to record | Typical review trigger |
+|---|---|---|
+| **Owner** | Named role or person accountable for approval and updates | owner or team boundary changes |
+| **Source and freshness** | Source evidence, `last_reviewed`, and expected review cadence | source document, dependency, or regulation changes |
+| **Status** | draft / accepted / superseded, or the material's equivalent lifecycle | material passes review or is replaced |
+| **Review trigger** | Event that forces re-validation | API, deployment, data-flow, NFR, or trust-boundary change |
+
+The exact lifecycle varies by material. This course's ADR template uses proposed / accepted / rejected / revoked; other templates may use labels such as superseded or deprecated. Diagrams, context packs, boundary contracts, and NFRs still need an owner, a freshness signal, and a review trigger.
+
+---
 
 ##### Block 1 — Discovery (4.1)
 
-**What is this activity?** The architect's first job on any engagement: surface what the team "knows" but never wrote down, so AI agents (and new joiners) can consume it. Discovery produces a **context pack** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#context-pack`) — the structured set of constraints, dependencies, and assumptions every downstream tool needs before it can help.
+Architecture starts by making hidden context visible. If the team commits to a target structure first, the design usually bakes in assumptions that discovery would have challenged.
 
-**In this topic you will:**
-- Name the two types of context (architecture vs engineering) and the four layers the context document is written in (business, product, engineering, regulatory).
-- Explain why implicit constraints are the biggest risk to AI-assisted delivery.
-- Recognise when a context pack is missing and know what to ask for.
-- Identify which three stakeholder types to interview and what each provides.
-- Identify which context layer your own role's AI tools depend on.
+**Discovery** means surfacing what the team knows but has yet to write down.
 
-**The traditional way.** Tribal knowledge lives in people's heads. "We never deploy on Fridays." "The payment service has a 5-second timeout that can't be changed." "Team B owns that microservice and changes take 2 sprints." None of this is written anywhere an AI tool can find it.
+Discovery produces a **context pack** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#context-pack`). A context pack is the structured set of constraints, dependencies, assumptions, and rules that downstream tools need.
 
-**The AI-native way.** Implicit constraints are captured as structured text in the repository. An AI agent can read them before generating code, writing tests, or proposing designs.
+In this topic you will learn to:
+
+- name two context types: architecture context and engineering context;
+- name four context layers: business, product, engineering, regulatory;
+- explain why implicit constraints are dangerous for AI-assisted delivery;
+- spot a missing context pack;
+- name the three stakeholder types to interview;
+- identify which layer your role's AI tools need.
+
+###### Traditional discovery
+
+Tribal knowledge lives in people's heads.
+
+Examples:
+
+- “Friday deployments are blocked.”
+- “The payment service has a 5-second timeout that cannot change.”
+- “Team B owns that microservice. Changes take 2 sprints.”
+
+A human may learn this by asking around. An AI tool sees it only after the team writes it in an accessible source.
+
+###### AI-native discovery
+
+Implicit constraints become structured text in an approved source the agent can access. In this course, the version-controlled repository is the default.
+
+An agent can read them before it:
+
+- generates code;
+- writes tests;
+- proposes a design;
+- checks a regulatory boundary.
+
+Start by separating context by use. Architecture context supports system-level reasoning; engineering context supports codebase-specific work.
 
 | Context type | What it contains | Example |
 |---|---|---|
-| **Architecture context** | Business constraints, team boundaries, deployment rules, regulatory requirements | "PCI data must not leave the payment trust boundary" |
-| **Engineering context** | Repository map, code patterns, dependency graphs, naming conventions, rule files | `CLAUDE.md` with "use PostgreSQL, never MongoDB" |
+| **Architecture context** | Business and product constraints, system-level assumptions, regulatory requirements | “Cardholder data must stay inside the documented cardholder data environment (CDE).” |
+| **Engineering context** | Repository map, code patterns, dependency graphs, naming conventions, service ownership, deployment rules, rule files | `CLAUDE.md` with “use PostgreSQL, never MongoDB.” |
 
-**Two types, four layers.** The two context *types* above tell you *who consumes* the context — architects vs coding agents. When you sit down to write the document, you split it into four *layers* instead — the layers a brief speaks in. The architecture context becomes three: **business** (revenue, stakeholders, success measures), **product** (customer surfaces, channels, user moments), and **regulatory** (each named regulation and its architectural implication). The engineering context is the fourth, the **engineering** layer (repo map, stack, dependency graph). Those four — business / product / engineering / regulatory — are what you mine in K 4.W.1: the type split says who reads it, the layer split says how to structure it.
+Then structure the document by layer. This second split turns broad context into four sections a tool can address directly.
 
-![The four-layer context document — architecture context splits into business, product, and regulatory layers; engineering context is the engineering layer; the two-type split shows who consumes each (architects vs coding agents)](diagrams/context-four-layers.svg)
+The two types above tell you what kind of work the context supports. The four layers below tell you how to write it.
 
-**Who reads which layer.** Each layer feeds a *specific* downstream AI tool — the pack isn't read by "an agent" in the abstract, but by the agent standing in for a particular role:
+| Layer | Plain meaning | Example content |
+|---|---|---|
+| **Business** | Why the system matters | revenue goal, stakeholder, success measure |
+| **Product** | What user and channel it serves | customer surface, user moment, journey constraint |
+| **Engineering** | How the system is built and operated | repo map, stack, dependency graph, service ownership, deployment rule, rule file |
+| **Regulatory** | What rules shape the system | Payment Card Industry Data Security Standard (PCI DSS), General Data Protection Regulation (GDPR), revised Payment Services Directive (PSD2), strong customer authentication (SCA), data-residency implication |
+
+The architecture context becomes three layers: business, product, and regulatory. The engineering context is the fourth layer. Together they form the business / product / engineering / regulatory context document.
+
+Those four layers are what K 4.W.1 builds.
+
+![The four-layer context document — architecture context supports system-level reasoning across business, product, and regulatory layers; engineering context supports codebase-specific work through the engineering layer](diagrams/context-four-layers.svg)
+
+Each layer feeds a specific downstream tool. Ask which tool needs which layer before you ask for “more context.”
 
 | Context layer | Feeds the AI tool used by | So it can |
 |---|---|---|
-| Business + product | BA / PM, and QA | draft requirements, stories, and test plans that track the real goals |
-| Engineering (repo map, patterns, rule files) | Engineers | build to the existing structure and conventions |
-| Regulatory | Security and compliance reviewers | check trust boundaries and where regulated data may flow |
+| Business + product | BA / PM, and QA | draft requirements, stories, and test plans that track the real goal |
+| Engineering | Engineers | build to the existing structure and conventions |
+| Regulatory | Security and compliance reviewers | check trust boundaries and regulated data flows |
 
-So the practical question for *you* is: **which layer does my role's AI tool depend on, and is it actually in the repo?** When a QA agent writes thin tests, the missing input is often the business and product context an architect never structured.
+**Ask for:** the context layer your role's AI tool needs, stored in an approved source the authorised tool can reach.
 
-**Why you care.** Every time you ask an AI tool to generate code, propose a design, or draft a test, it makes implicit decisions from whatever context it can see. With no structured context pack, it:
-- writes code using a library the team banned six months ago,
-- proposes a deployment pattern that breaks a regulatory constraint nobody wrote down,
-- builds a service that overlaps one Team B already owns.
+When a QA agent writes thin tests, the missing input is often business and product context. When a coding agent proposes the wrong database, the missing input is often engineering context.
 
-**The quality test for any context artefact:** *"Could an AI agent ingest this artefact directly and produce measurably better output than without it?"* If the answer is no, the context is not structured enough.
+###### Why this matters
 
-**Who to interview.** Discovery runs in parallel with business and technical discovery tracks — not sequentially. Three stakeholder types feed the context pack:
+An AI tool fills gaps from whatever context it can see.
+
+With a weak context pack, it may:
+
+- use a library the team banned six months ago;
+- propose a deployment pattern that breaks a regulatory rule;
+- build a service that overlaps one Team B already owns.
+
+Use this quality test:
+
+> Could an AI agent ingest this artefact directly and produce measurably better output than without it?
+
+Test “measurably better” on a concrete task: for example, fewer banned dependencies in generated code or better coverage of named requirements in a test plan. A weak result means the context is still too loose.
+
+###### Who to interview
+
+Discovery runs in parallel with business and technical discovery. It is not a separate phase after them.
+
+Three stakeholder types feed the context pack.
 
 | Stakeholder | What they provide | When to involve them |
 |---|---|---|
-| **Platform / enterprise architects** | Where this system sits in the organisation; general policies, security rules, data governance, decision-making process for changes | Start of discovery; revisit before finalising constraints |
-| **Domain / technical owners** | Deep knowledge of the specific platform or application; the people who can validate your understanding and challenge your improvement ideas before you take them to decision-makers | Core of discovery; best sounding-board for proposed changes |
-| **Technical specialists** (analysts, engineers, modellers) | Specific topics — one service, one pipeline, one integration point | Ad-hoc, as questions arise |
+| **Platform / enterprise architects** | Where the system sits; policies; security rules; data governance; decision process | Start of discovery; revisit before final constraints |
+| **Domain / technical owners** | Deep platform or application knowledge; validation of your understanding; challenge to improvement ideas | Core of discovery |
+| **Technical specialists** | One service, pipeline, integration point, or model | Ad hoc, as questions arise |
 
-**Discovery outcomes.** A complete discovery produces:
-1. A **context pack** — current architecture in structured text (constraints, dependencies, boundaries, rule files).
-2. A **challenge list** — key bottlenecks, risks, and gaps identified against the business/technical objectives.
-3. An **architecture map** — diagram of current state, ideally as Mermaid in the repo (see Block 2).
+###### Discovery outputs
 
-Without the challenge list, the context pack is a description, not a diagnosis.
+A complete discovery produces three things.
 
-**Risk analysis starts at discovery.** The challenge list is where architecture risk analysis begins — not the pre-mortem (K 4.W.8), which stress-tests a design you've already drawn. A discovery-time risk is a structured entry: the risk, the architectural area it threatens, its likelihood, and its blast radius if it lands. For Meridian: *"SAP ECC serves inventory in batch, not real time (likelihood: high; blast radius: phantom-stock cancellations across click-and-collect)."* Surfaced before any diagram is drawn, these shape which options you generate; the pre-mortem later tests whether the option you chose survives them.
+1. **Context pack** — current architecture in structured text: constraints, dependencies, boundaries, and rule files.
+2. **Challenge list** — bottlenecks, risks, and gaps against business and technical goals.
+3. **Architecture map** — current-state diagram, ideally as version-controlled diagram-as-code.
 
-**Check your understanding**
-1. Name one implicit constraint on your current project that is not written anywhere a tool could read.
-2. Why does the architect mine context *before* drawing any diagrams?
-3. Which stakeholder type is the best person to validate a proposed improvement before it reaches decision-makers?
-4. A discovery pack has an architecture map and constraints but no challenge list. What is missing and why does it matter?
+The challenge list matters. Without it, the context pack is a description rather than a diagnosis.
 
-**Recap**
-- Discovery produces three outputs: context pack (constraints + dependencies), challenge list (bottlenecks + risks vs objectives), architecture map (current state diagram).
-- Discovery runs in parallel with business/technical tracks — not as a separate phase.
-- Three stakeholder types: platform architects (policies, decisions), domain owners (deep knowledge, validation), technical specialists (ad-hoc topics).
-- Architecture context = the business / product / regulatory layers; engineering context = the engineering layer (code/repo/dependency structure) — together the four-layer context document the katas build.
-- If it's not in the repo in a structured format, it doesn't exist for AI agents.
-- The quality test: would an AI agent produce measurably better output with this artefact?
-- Each layer feeds a specific downstream role-agent — business + product → BA/QA, engineering → engineers, regulatory → security; ask which layer your own role's AI tool needs.
+###### Risk analysis starts here
+
+A discovery-time risk is a structured entry:
+
+- risk;
+- architecture area threatened;
+- likelihood;
+- blast radius.
+
+Meridian example:
+
+> SAP ECC serves inventory in batch, rather than real time. Likelihood: high. Blast radius: phantom-stock cancellations across click-and-collect.
+
+This risk should appear before the team commits to a target diagram. It shapes which options the architect generates.
+
+The pre-mortem in K 4.W.8 comes later. It stress-tests a design you already chose.
+
+###### Check your understanding
+
+1. Name one implicit constraint on your current project that a tool cannot read.
+2. Why does the architect mine context before committing to a target diagram?
+3. Which stakeholder is best for validating a proposed improvement before decision-makers see it?
+4. A discovery pack has an architecture map and constraints, but no challenge list. What is missing, and why does it matter?
+5. A context pack has no owner or freshness signal. What risk does that create, and which change should trigger a review?
+
+###### Recap
+
+- Discovery produces a context pack, challenge list, and architecture map.
+- Discovery runs beside business and technical discovery.
+- Three stakeholder types feed it: platform architects, domain owners, and technical specialists.
+- Architecture context splits into business, product, and regulatory layers.
+- Engineering context is the engineering layer.
+- Put each material in an approved source that authorised agents can access; use the version-controlled repository as the default.
+- The quality test is whether the agent output improves measurably.
 
 **Key terms:** Architecture Context Pack, engineering context, implicit constraint.
 
 ---
 
-##### Block 2 — Solution Structure (4.2)
+##### Block 2 — Solution structure (4.2)
 
-**What is this material?** A visual and textual representation of how parts of a system relate — services, data flows, boundaries, dependencies, and integration points. Architects produce these so the team can reason about the system without reading all the code.
+Discovery provides the current-state architecture map. Solution Structure maintains that view and adds target-state diagrams once the constraints are visible. Both must work as shared reasoning surfaces for people and tools.
 
-**In this topic you will:**
-- Distinguish a diagram-in-a-slide from a diagram-as-code.
-- Name why image-based diagrams are an unreliable source of truth for AI tools.
-- Recognise Mermaid / D2 / PlantUML syntax at a glance.
-- Distinguish "ask Team B" from a structured integration contract.
-- Recognise MCP (Model Context Protocol) as the standard agents use to discover and use external tools and context — and where boundaries get expressed.
-- Choose the simplest shape — standard service, automation, workflow, or agent — for an AI feature.
+Solution structure has four parts in this Wide path:
 
----
+- the feature shape decision;
+- system diagrams;
+- integration boundaries;
+- reusable procedures.
 
-**Part A — System Diagrams**
+In this topic you will learn to:
 
-**The traditional way.** Someone draws boxes and arrows in Visio, Lucidchart, or a PowerPoint slide; it lives in a shared drive or a wiki page. Within two weeks it is out of date, within two months nobody trusts it, and new team members who ask "is this still accurate?" get a shrug.
+- choose the simplest feature shape that fits;
+- distinguish a slide diagram from a diagram-as-code;
+- explain why image diagrams are weak input for AI tools;
+- recognise Mermaid, D2, and PlantUML as text diagram formats;
+- read the C4 model at L1 and L2;
+- explain why a queue appears between two services;
+- distinguish an integration boundary from a boundary contract;
+- explain what MCP exposes and what a separate boundary contract governs;
+- distinguish protocol-delivered MCP features from a portable Agent Skill.
 
-**The AI-native way.** The diagram is written as code — Mermaid, D2, or PlantUML — and lives in the repository next to the system it describes. An AI agent can:
-- **Generate** an initial diagram by mining the codebase (reading imports, configs, deployment files).
-- **Read** the diagram to understand system boundaries before generating code.
-- **Update** the diagram when the system changes (a new service, a changed dependency).
+###### Part A — Choosing the shape of an AI feature
+
+Before the architect draws the feature, one earlier decision matters: what shape should the feature have? The AI era adds options, but the simplest working shape is usually best.
+
+Four shapes matter.
+
+| Shape | What it is | Reach for it when |
+|---|---|---|
+| **Standard service** | Plain deterministic code, with no large language model (LLM) | Rules are known and fixed. This is still most of the system. |
+| **Automation** | One scripted LLM call in a fixed place | One step needs language understanding: classify, extract, summarise. |
+| **Workflow** | LLM steps chained in a fixed, named order | The path is known, but several steps need judgment. |
+| **Agent** | The model chooses steps at run time | The path genuinely cannot be known in advance. |
+
+The rule:
+
+> Pick the simplest shape that fits.
+
+Treat an agent as a choice to justify. Treat multi-agent as an even stronger choice to justify.
+
+A workflow you can read top to bottom beats an agent you debug at 3 a.m.
+
+The shape itself is an architecture decision, so record it in an ADR as the diagram develops.
+
+![Four feature shapes form an escalation ladder: deterministic service, scripted LLM automation, fixed workflow, and runtime-planning agent. Complexity rises with uncertainty.](diagrams/ai-feature-shapes.svg)
+
+###### Part B — System diagrams
+
+A system diagram shows how parts of a system relate:
+
+- services;
+- data flows;
+- boundaries;
+- dependencies;
+- integration points.
+
+Architects produce diagrams so the team can reason about the system without reading every line of code.
+
+Traditional diagrams often live as Visio files, Lucidchart files, PowerPoint slides, or PNGs in a wiki. They drift quickly.
+
+Within two weeks, the team wonders whether the image is still current. Within two months, new joiners stop trusting it.
+
+AI-native diagrams are version-controlled text files that authorised tools can access. The repository is the usual home:
+
+- Mermaid;
+- D2;
+- PlantUML.
+
+An AI agent can:
+
+- generate a first draft from imports, configs, and deployment files;
+- read the diagram before generating code;
+- draft an update when the system changes;
+- diff it in a pull request (PR).
 
 ```mermaid
 graph LR
@@ -161,7 +364,7 @@ graph LR
     end
     subgraph "AI-native"
         CODE["Mermaid in repo"] --> AGENT["Agent reads it"]
-        AGENT --> ACCURATE["Always current"]
+        AGENT --> ACCURATE["Reviewed on change"]
     end
 
     style V fill:#c62828,color:#fff,stroke:#7f0000
@@ -172,21 +375,29 @@ graph LR
     style ACCURATE fill:#2e7d32,color:#fff,stroke:#1b5e20
 ```
 
-**Side-by-side:**
-
 | Aspect | Traditional | AI-native |
 |---|---|---|
-| Format | PNG / PDF / Visio file | Mermaid / D2 / PlantUML (text) |
-| Lives in | Wiki, slide deck, shared drive | Repository, next to the code |
-| Updated by | A person who remembers | AI agent + human review |
-| Consumable by AI | Unreliably — a vision model can read a screenshot but can't diff, edit, or trust it | Yes — agents parse, diff, and update it |
-| Freshness | Weeks to months stale | Refreshed on change |
+| Format | PNG / PDF / Visio | Mermaid / D2 / PlantUML |
+| Lives in | Wiki, slide deck, shared drive | Repository, next to code |
+| Updated by | A person who remembers | Agent draft + human review |
+| Consumable by AI | Weakly. A vision model may read a screenshot, but it cannot diff or edit it safely. | Yes. Agents parse, diff, and draft updates for review. |
+| Freshness | Weeks or months stale | Can be reviewed and refreshed on change; freshness is not automatic |
 
-**Why you care.** When you ask an AI tool "what services does this system have?" or "generate code for the payment flow," the tool needs to know the system shape. If the diagram is a PNG in last month's deck, the tool can't reliably read it. If it is Mermaid in the repo, the tool reads it directly.
+Why you care: a tool needs the system shape before it writes code or tests. A PNG in last month's deck makes the tool guess. A reviewed Mermaid file in an accessible source gives it current structure.
 
-**Worked example: Order Management System.** A neutral reference system — read it to see what a good C4 pair looks like. In the C4 katas you produce an equivalent pair on **Meridian** (Case A, the module's reference case): K 4.W.3 draws the L1 + L2, and K 4.W.4 adds the runtime sequence and dependency views.
+###### Worked example: Order Management System
 
-*C4 L1 — System Context (who uses the system and what external systems surround it):*
+This is a neutral example. It shows what a good C4 pair looks like.
+
+The C4 model uses four zoom levels. This Wide path focuses on L1, which shows people and surrounding systems, and L2, which shows the deployable or runnable containers inside the system boundary.
+
+In the Wide katas, you produce an equivalent pair for Meridian:
+
+- K 4.W.3 draws L1 and L2;
+- K 4.W.4 adds runtime sequence and dependency views.
+
+*C4 L1 — System Context: who uses the system, and what external systems surround it.*
+
 ```mermaid
 graph LR
     subgraph people [" "]
@@ -199,7 +410,7 @@ graph LR
 
     subgraph external [" "]
         stripe("Stripe<br/>Payment authorisations & refunds")
-        sap("SAP ERP<br/>Real-time inventory data")
+        inventory("Inventory enterprise resource planning (ERP)<br/>Real-time inventory data")
         fedex("FedEx API<br/>Shipping rates & tracking")
         sendgrid("SendGrid<br/>Transactional emails")
     end
@@ -209,7 +420,7 @@ graph LR
     finance -->|"HTTPS"| oms
     oms -->|"authorise & capture"| stripe
     stripe -.->|"payment webhooks"| oms
-    oms -->|"check inventory"| sap
+    oms -->|"check inventory"| inventory
     oms -->|"submit shipment"| fedex
     fedex -.->|"tracking webhooks"| oms
     oms -->|"send emails"| sendgrid
@@ -217,7 +428,8 @@ graph LR
     style oms fill:#1565c0,color:#fff,stroke:#0d47a1
 ```
 
-*C4 L2 — Container View (what must be running for the system to work):*
+*C4 L2 — Container View: what must be running for the system to work.*
+
 ```mermaid
 graph LR
     subgraph people [" "]
@@ -238,7 +450,7 @@ graph LR
 
     subgraph ext [" "]
         stripe("Stripe")
-        sap("SAP ERP")
+        inventory("Inventory ERP")
         fedex("FedEx API")
         sendgrid("SendGrid")
     end
@@ -254,28 +466,53 @@ graph LR
     api -->|"REST"| stripe
     queue -->|"poll (AWS SDK)"| worker
     worker -->|"SQL/TCP"| db
-    worker -->|"REST"| sap
+    worker -->|"REST"| inventory
     worker -->|"REST"| fedex
     worker -->|"REST"| sendgrid
-    stripe -.->|"payment webhooks"| worker
-    fedex -.->|"tracking webhooks"| worker
+    stripe -.->|"payment webhooks"| api
+    fedex -.->|"tracking webhooks"| api
 ```
 
-Notice: the L1 answers "who interacts with the system and what external systems does it depend on?" The L2 zooms in to answer "what must be running, where does state live, and how do components communicate?" Each level adds one zoom level — never both at once. Notice too the **job queue** between the Order API and the Fulfilment Worker, rather than a direct call: the API drops a job and returns at once, so a slow fulfilment step never blocks the order response, and a burst of orders queues up instead of overwhelming the worker.
+Read the pair as two linked questions:
+
+- **L1:** Who interacts with the system, and which external systems surround it?
+- **L2:** What must be running, where does state live, and how do components communicate?
+
+Each level adds one zoom level. Avoid mixing both levels in one picture.
+
+Notice the **job queue** between the Order API and Fulfilment Worker. It uses Amazon Simple Queue Service (SQS) with first-in, first-out (FIFO) ordering. The API validates a request, enqueues the work, and returns. A slow fulfilment step does not block the order response, while a burst queues safely instead of overwhelming the worker.
+
+The external providers send webhooks to the public Order API, which authenticates and validates them before enqueueing work. The internal Fulfilment Worker stays behind the queue and receives no direct internet traffic.
 
 ![The C4 model's four zoom levels — L1 system context, L2 containers, L3 components, L4 code — each adding one level of detail; L1–L2 are used for all-learner communication, L3–L4 rarely](diagrams/c4-zoom-levels.svg)
 
----
+###### Part C — Integration boundaries
 
-**Part B — Integration Boundaries**
+The diagram shows the shape; the boundary contract says what each system or agent may touch. Together, they turn boxes and arrows into an operable integration.
 
-**What is this material?** A specification of where one system (or agent) ends and another begins — what it can access, what it cannot, and how it connects. Architects define these so that AI agents know their reach.
+An integration boundary is the line where one system or agent ends and another begins. A boundary contract makes that line operational.
 
-**The traditional way.** Integration knowledge lives in tribal memory: "Team B owns that service, ask them"; "the payment API has a weird timeout, check with Sarah." A new developer who needs to integrate spends days in Slack channels tracking down endpoints, auth methods, and constraints — and AI tools have zero access to any of it.
+The boundary contract states:
 
-**The AI-native way.** Boundaries are written as explicit contracts in the repository. An AI agent can discover what tools and data are available, what security posture applies, and what it must not touch.
+- what can be accessed;
+- what access level applies;
+- what is off limits;
+- how the integration connects;
+- who owns it.
 
-The standard for this is **MCP (Model Context Protocol)** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#mcp-model-context-protocol`) — think of it as "USB-C for AI tools." It defines how AI agents discover and use external tools and context; the boundaries themselves (read-only vs write, scope, rate limits) are set by how each server is built, not by the protocol:
+Traditional boundary knowledge sounds like this:
+
+- “Team B owns that service. Ask them.”
+- “The payment API has a weird timeout. Ask Sarah.”
+- “Do not touch production. Everyone knows that.”
+
+A new developer spends days finding endpoints, auth methods, and constraints. AI tools have no stable input.
+
+AI-native boundaries are explicit contracts stored in an approved, version-controlled source.
+
+**MCP (Model Context Protocol)** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#mcp-model-context-protocol`) is an open protocol that compatible AI clients use to discover and use external tools and context. Think of it as “USB-C for AI tools.”
+
+An MCP server is a delivery mechanism, rather than the boundary contract itself. It exposes Resources, Prompts, and Tools. A separate boundary contract defines which server features this agent may use, with which identity, data scope, permissions, rate limits, owner, and escalation path. The server, gateway, and identity controls must enforce that contract.
 
 ```mermaid
 graph LR
@@ -291,77 +528,101 @@ graph LR
     style S3 fill:#e1f5fe
 ```
 
-**What a boundary contract specifies:**
+A boundary contract makes vague warnings testable. MCP delivers the server feature; the contract governs its use.
 
-| Element | Traditional (tribal) | AI-native (contract) |
+The diagram's **CI/CD** label means continuous integration and continuous delivery.
+
+| Element | Traditional | AI-native contract |
 |---|---|---|
-| What can be accessed | "Ask Sarah" | Explicit tool list with parameters |
-| Security level | "Be careful with that one" | Read-only / write / destructive — per tool |
-| Rate limits | "Don't hammer it" | 100 req/min, documented |
-| What's off limits | "Don't touch production" | Scope boundary: "MUST NOT write to production DB" |
-| Who owns it | "Team B, I think" | Named owner + escalation path |
+| What can be accessed | “Ask Sarah.” | Explicit tool list with parameters |
+| Security level | “Be careful.” | Read-only / write / destructive per tool |
+| Rate limits | “Limit calls.” | 100 req/min, documented |
+| Off limits | “Do not touch production.” | Scope boundary: “MUST NOT write to production DB.” |
+| Owner | “Team B, I think.” | Named owner + escalation path |
 
-**Why you care.** When an AI agent acts on your behalf — writing code, running tests, deploying — it needs to know what it can and cannot do. Without boundary contracts:
-- An AI code-generation tool might try to call an API that requires special auth.
-- An AI test tool might hit a production database instead of staging.
-- An AI deployment tool might trigger a pipeline it shouldn't touch.
+Why you care: when an AI agent acts for you, it needs clear limits.
 
-Boundaries prevent AI tools from "going rogue" — not through malice, but through ignorance.
+Without boundary contracts, it may:
 
----
+- call an API that needs special auth;
+- hit production instead of staging;
+- trigger a pipeline outside its scope.
 
-**Part C — Reusable Procedures: Skills**
+Boundaries prevent rogue behaviour through ignorance, not malice.
 
-**What is this material?** A boundary contract tells an agent *what it can reach*. An **Agent Skill** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#agent-skill`) — a *Skill* for short — tells it *how to do a recurring task well*. Where an MCP server hands the agent a capability — read this database, trigger that pipeline — a Skill hands it a procedure: a reusable instruction pack the agent pulls in when a task matches it.
+###### Part D — Reusable procedures: Skills
 
-![Two ways to equip an agent — an MCP server packages capabilities and data (the agent's reach: read a database, trigger a pipeline); an Agent Skill packages procedures and instructions (a reusable how-to loaded on demand, e.g. how the team reviews a PR). Prompt content is the one-off third primitive, left to specialist depth.](diagrams/mcp-vs-skill.svg)
+A boundary contract tells an agent what it can reach. A Skill adds the repeatable procedure for using that reach well.
 
-In the emerging standard, a Skill is a folder with a `SKILL.md` file — a name, a one-line *"use me when…"* description the agent reads to decide whether the task fits, and a body of steps it loads only when needed. "How we review a pull request here," "how we write an ADR on this project," "our incident runbook" — each written once, then loaded by any agent that hits that task.
+An **Agent Skill** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#agent-skill`) is a portable package of instructions and supporting resources that a compatible agent can discover and load when a task matches.
 
-| | Traditional | AI-native |
+Use the short name **Skill** after first use.
+
+An MCP server can deliver capabilities and context over the protocol:
+
+- read this database;
+- trigger that pipeline;
+- search these docs;
+- offer a user-selected prompt template.
+
+A Skill packages reusable task guidance:
+
+- how this team reviews a pull request;
+- how this project writes an ADR;
+- how to run the incident checklist;
+- the scripts, references, or templates needed to follow that guidance.
+
+![MCP delivers tools, resources, and user-selected prompt templates over a protocol; an Agent Skill is a portable package of reusable instructions and supporting files that a compatible agent discovers and loads for a matching task.](diagrams/mcp-vs-skill.svg)
+
+In the Agent Skills standard, a Skill is a folder with a `SKILL.md` file.
+
+The file has:
+
+- a name;
+- a short “use me when…” description;
+- steps the agent loads only when the task matches.
+
+| Question | Traditional | AI-native |
 |---|---|---|
-| Where the procedure lives | a senior's head, or a wiki page nobody reopens | a `SKILL.md` in the repo, version-controlled |
-| Reuse | re-explained per person, per task | written once, loaded by every agent that needs it |
-| Who sanctions it | whoever answers first in Slack | the architect decides what is standard enough to be a shared Skill |
+| Where does the procedure live? | In a senior person's head, or a wiki page | In a version-controlled `SKILL.md` |
+| How is it reused? | Re-explained per person and task | Written once, loaded by compatible agents when the task matches |
+| Who sanctions it? | Whoever answers first in Slack | A team-designated owner approves shared guidance |
 
-**Why you care.** A Skill is shared infrastructure, not a personal snippet. When your team keeps re-explaining the same procedure to an AI tool, that procedure wants to be a Skill — and the architect decides what is standard enough to sanction as one, versus a one-off prompt you paste for a single task. The rule of thumb to recognise: **MCP for capabilities and data; a Skill for procedures and instructions.** (The Final Kata in this module has you package your own architecture role-agent as exactly this kind of Skill.) The full three-way choice — MCP server vs Skill vs prompt content — is specialist depth in Deep Theory.
+Why you care: a Skill is shared infrastructure, not a personal prompt snippet.
 
----
+If the team keeps re-explaining the same procedure to an AI tool, the procedure wants to become a Skill.
 
-**Part D — Choosing the shape of an AI feature**
+Use this decision rule:
 
-Before any diagram, there is a prior decision: *what shape should this feature even be?* The AI era added options, and reaching for the fanciest one is the common mistake. Four shapes, simplest first:
+> Use MCP when a capability, resource, or prompt template must be served over a protocol. Use a Skill when reusable guidance and supporting files should travel as a version-controlled package and load when the task matches.
 
-| Shape | What it is | Reach for it when |
-|---|---|---|
-| **Standard service** | plain deterministic code, no large language model (LLM) | the rules are known and fixed — still most of the system |
-| **Automation** | one scripted LLM call in a fixed place | a single step needs language understanding (classify, extract, summarise) |
-| **Workflow** | LLM steps chained in a fixed, named order | the path is known but several steps need judgement |
-| **Agent** | the model chooses the steps at run time | the path genuinely cannot be known in advance |
+The Final Kata asks you to package your architecture role-agent as this kind of Skill.
 
-The rule of thumb: **pick the simplest shape that fits, and treat reaching for an agent — or worse, for *multi*-agent — as a choice to justify, not a default.** A workflow you can read top to bottom beats an agent you have to debug at 3 a.m. The shape itself is an architecture decision, so it earns an ADR (Block 3).
+MCP prompts and Skills may both contain instructions. The difference is how they are delivered, governed, and activated, rather than a strict “data versus procedure” split. The full choice among MCP server, Skill, and one-off prompt content is specialist depth in Deep Theory.
 
-![The four shapes of an AI feature as an escalation ladder — standard service (plain deterministic code, no LLM) at the base as the default, then automation (one scripted LLM call), then workflow (LLM steps in a fixed order), then agent (the model chooses steps at run time) at the top; climb to a higher shape only when the one below genuinely can't do the job, treating an agent or multi-agent as a choice to justify](diagrams/ai-feature-shapes.svg)
+**Ask for:** the feature-shape ADR, the current L1/L2 diagram-as-code, the boundary contract, and any approved Skill that governs a repeated team procedure.
 
----
+###### Check your understanding
 
-**Check your understanding**
 1. You find a system diagram in a PowerPoint from 3 months ago. What two problems does this create for AI tools?
-2. Name one diagramming-as-code format.
-3. In the OMS L2 diagram, what is the purpose of the SQS FIFO queue? Why is it not drawn as a direct call from Order API to Fulfilment Worker?
-4. Name one integration on your current project where the boundary knowledge lives in someone's head.
-5. What is the risk when an AI agent has no boundary information?
+2. Name one diagram-as-code format and one freshness signal the file should carry.
+3. In the OMS L2 diagram, why do Stripe and FedEx webhooks enter through the Order API rather than the Fulfilment Worker?
+4. What does the SQS FIFO queue protect, and why is it better than a direct synchronous call here?
+5. What is the difference between an integration boundary and a boundary contract?
+6. What can an MCP server expose, and which controls still belong in the boundary contract?
+7. When should a team package guidance as a Skill rather than serve it through MCP?
+8. Which feature shape fits a fixed three-step LLM process: automation, workflow, or agent? Why?
 
-**Recap**
-- Diagrams-as-code (Mermaid, D2, PlantUML) live in the repo and AI can read them.
-- Image-based diagrams in slides or wikis are an unreliable source of truth — a vision model may read a screenshot, but agents can't diff, update, or trust it.
-- The architect's job is to keep diagrams in a format both humans and agents can consume.
-- C4 has 4 levels: L1 (people + external systems), L2 (containers), L3 (components), L4 (code). Use L1–L2 for all-learner communication; L3–L4 rarely.
-- Integration boundaries define where one system ends and another begins.
-- Traditional: tribal knowledge. AI-native: explicit contracts in the repo.
-- MCP is the emerging standard for AI agents to discover available tools and their constraints.
-- A Skill packages a reusable procedure (a `SKILL.md` the agent loads on demand) — MCP gives an agent its reach, a Skill gives it a repeatable *how-to*; the architect decides what is standard enough to be a shared Skill.
-- An AI feature has a *shape* — standard service, automation, workflow, or agent. Pick the simplest that fits; an agent (and especially multi-agent) is a choice to justify, not a default.
+###### Recap
+
+- Diagrams-as-code live in the repo and AI can read them.
+- Image-based diagrams are weak source material for agents.
+- C4 has four levels: L1 context, L2 containers, L3 components, L4 code.
+- Use L1 and L2 for all-learner communication.
+- Integration boundaries define where one system or agent ends and another begins.
+- MCP exposes tools, resources, and prompts; the boundary contract governs identity, permission, scope, limits, ownership, and escalation.
+- A Skill packages reusable guidance and supporting files for compatible agents to load on a matching task.
+- Pick the simplest AI feature shape that fits: standard service, automation, workflow, or agent.
 
 **Key terms:** diagram-as-code, Mermaid, system diagram, C4 model, integration boundary, MCP, scope boundary, boundary contract, Agent Skill.
 
@@ -369,44 +630,91 @@ The rule of thumb: **pick the simplest shape that fits, and treat reaching for a
 
 ##### Block 3 — Decisions / Architecture Decision Records (4.3)
 
-**What is this material?** A short document that captures *what* was decided, *why*, and *what alternatives were rejected*. Architects write these so the team (and now AI agents) don't accidentally undo past decisions. The collection of all **ADRs** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#adr-architecture-decision-record`) for a project is called an **Architecture Decision Log (ADL)** — the complete audit trail of every significant architecture choice.
+Diagrams and decision records evolve together. The diagram shows the chosen shape; the ADR preserves why the team chose it, so people and agents can apply the reasoning later.
 
-**In this topic you will:**
-- Name the four sections of a decision record.
-- Distinguish a wiki-style decision from an agent-readable one.
-- Explain why your AI tools repeat mistakes when decisions are not recorded.
-- Identify which events should trigger a new ADR.
+An **ADR (Architecture Decision Record)** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#adr-architecture-decision-record`) is a short document for one significant architecture decision.
 
-**When to write an ADR.** Not every choice needs a record — only architecturally significant ones. Write a new ADR when a decision:
-- Alters an externally visible system property (API contract, data format, authentication mechanism)
-- Directly influences a high-priority quality attribute (latency, cost, security, availability)
-- Adds or removes a dependency (new library, external service, message broker)
-- Changes the general structure of the system (adding a service, splitting a module)
-- Accepts strategic technical debt ("we know this is wrong; here's why we're doing it")
-- Forces developers to change their approach (new pattern, new tooling, new process)
+It captures:
 
-If none of these apply, you don't need an ADR.
+- what was decided;
+- why it was decided;
+- which alternatives were rejected;
+- consequences.
 
-**The traditional way.** Someone writes "we chose Kafka for performance" in a Confluence page. The page sits in a wiki folder nobody visits. Two months later, a developer (or an AI agent) picks RabbitMQ because "it's simpler." Three days of rework follow. The decision existed — but not where anyone (or anything) could see it at the moment of choice.
+The collection of all ADRs is the **Architecture Decision Log (ADL)**. It is the project decision audit trail.
 
-**The AI-native way.** The decision lives as structured markdown in the repository, next to the code it constrains. It follows the ADR format (Architecture Decision Record), with one critical addition: an **Agent-Readable Summary** — one or two sentences written specifically so an AI tool can parse and apply the constraint.
+In this topic you will learn to:
 
-**Traditional decision (wiki paragraph):**
-> "After discussing options in the architecture meeting, we decided to go with Kafka for our event streaming needs because of its performance characteristics and our team's familiarity with the tool."
+- name the core ADR sections;
+- distinguish a wiki note from an agent-readable decision;
+- explain why AI tools repeat rejected options;
+- identify when a new ADR is needed.
 
-**Agent-readable decision (ADR in repo):**
+###### When to write an ADR
+
+Only architecturally significant choices need records. Write an ADR when the choice changes system shape or delivery behaviour.
+
+Use an ADR when the decision:
+
+- changes an external system property, such as API contract, data format, or authentication;
+- affects a high-priority quality attribute, such as latency, cost, security, or availability;
+- adds or removes a dependency;
+- changes system structure, such as adding a service or splitting a module;
+- accepts strategic technical debt;
+- forces developers to change approach, tool, or process.
+
+If none of these apply, a lightweight note is enough.
+
+###### Traditional decisions
+
+A common wiki paragraph says:
+
+> “We chose Kafka for performance.”
+
+Two months later, a developer or AI agent picks RabbitMQ because it looks simpler. Three days of rework follow.
+
+The decision existed. It was invisible at the moment of choice.
+
+###### AI-native decisions
+
+An AI-native decision lives as structured Markdown in the repo.
+
+It follows a common ADR format used in this course and adds one course-specific extension:
+
+> **Agent-Readable Summary** — one or two sentences written so an AI tool can parse and apply the durable constraint.
+
+This summary is a curriculum extension, rather than a required field in every industry ADR template.
+
+**Traditional decision: wiki paragraph**
+
+> “After discussing options in the architecture meeting, we decided to go with Kafka for our event streaming needs because of its performance characteristics and our team's familiarity with the tool.”
+
+**Agent-readable decision: ADR in repo**
+
+The example includes both decision content and the lifecycle fields used by this course.
+
 ```markdown
 # ADR-007: Use Kafka for all event streaming
 
 ## Status
-Accepted  <!-- Lifecycle: proposed → accepted | rejected | revoked -->
+Accepted  <!-- Lifecycle: proposed → accepted → revoked; or proposed → rejected -->
+
+## Owner
+Architecture team
+
+## Source and Freshness
+Approved architecture review and broker evaluation.
+Last reviewed: `YYYY-MM-DD`
+
+## Review Trigger
+Re-evaluate when the event-volume profile, replay requirement, platform strategy, or approved broker service changes.
 
 ## Decision
 We will use Apache Kafka for all event publishing and consumption.
 
 ## Alternatives Considered
-1. RabbitMQ — rejected: insufficient throughput at our scale (>50K msg/s)
-2. AWS SQS — rejected: vendor lock-in conflicts with multi-cloud strategy
+1. RabbitMQ — rejected: it would add a second broker beside the approved Kafka platform without a requirement that justifies it
+2. AWS SQS — rejected: cloud-specific operation conflicts with the multi-cloud strategy
 
 ## Consequences
 - Positive: proven at scale, team expertise exists
@@ -414,168 +722,294 @@ We will use Apache Kafka for all event publishing and consumption.
 
 ## Agent-Readable Summary
 All event publishing uses Kafka. Do not introduce alternative message brokers.
-Any new event-driven feature must use the shared Kafka cluster at kafka.internal:9092.
+New event-driven features use the approved shared Kafka service resolved through platform configuration.
 ```
 
-![Anatomy of an agent-readable ADR — its four standard sections (Status with the proposed→accepted→revoked lifecycle, Decision, Alternatives Considered with the reason each was rejected, and Consequences) plus the one critical addition, the Agent-Readable Summary, highlighted as the line that turns a document for humans into a constraint an AI tool parses and applies](diagrams/adr-anatomy.svg)
+![A governed ADR records Owner, Source and Freshness, Status, and Review Trigger around its decision content: Decision, Alternatives Considered, Consequences, and the course-specific Agent-Readable Summary.](diagrams/adr-anatomy.svg)
 
-**Why you care.** Every time your AI tool generates code, drafts a spec, or proposes a design, it makes implicit technology choices. Without decision records in its context, it keeps proposing alternatives the team already rejected — review cycles, rework, frustration. The Agent-Readable Summary line is what turns a "document for humans" into a "constraint for agents."
+Why you care: an AI tool that generates code, specifications, or designs makes implicit technology choices. Without ADRs in context, it may keep proposing options the team already rejected.
 
-**ADR status lifecycle.** Every ADR has a status field:
-- **Proposed** — under discussion, not yet committed.
-- **Accepted** — committed; the team builds to this constraint.
-- **Rejected** — considered but not adopted (still worth keeping — future teams need to know why).
-- **Revoked** — was accepted but superseded by a new decision; never delete it — mark it revoked and link to the successor.
+Keep volatile details such as hostnames, ports, credentials, and current endpoints in service discovery or governed configuration. The ADR should hold the durable choice and the rule that points to that source.
 
-This is the immutability rule: once accepted, an ADR is not edited. If the decision changes, write a new ADR that supersedes the old one and link the two.
+###### ADR status lifecycle
 
-![The ADR status lifecycle — proposed branches to accepted or rejected; an accepted ADR is never edited and can only be revoked by a new superseding ADR that links back to it](diagrams/adr-status-lifecycle.svg)
+This course's ADR template uses four status values.
 
-**Design pattern suggestions.** ADRs also capture *pattern decisions* — the architect recommends a design pattern (e.g., CQRS for read-heavy workloads, Circuit Breaker for external calls, Strangler Fig for migrations) and the ADR records *why* it fits this context, so an AI tool generating code in that area follows the pattern rather than inventing its own structure.
+- **Proposed** — under discussion.
+- **Accepted** — committed; the team builds to it.
+- **Rejected** — considered and declined; keep it so future teams know why.
+- **Revoked** — accepted earlier, then replaced by a newer decision.
 
-**The patterns you'll place in K 4.W.6.** The Pattern Recommendations kata hands you nine candidate patterns and asks you to place each on the architecture or reject it. You don't implement them — you recognise each well enough to accept or refuse it. One line apiece:
+The immutability rule applies to the decision content:
+
+> Once accepted, do not rewrite the decision or its rationale. If the decision changes, write a new ADR that supersedes the old one. The old ADR's status metadata may then change to Revoked, with a link to its successor.
+
+![The course ADR lifecycle — proposed branches to accepted or rejected; accepted decision content stays unchanged, while status metadata may change to revoked when a new superseding ADR links back to it](diagrams/adr-status-lifecycle.svg)
+
+###### Pattern decisions
+
+ADRs also capture pattern choices.
+
+A pattern decision says which design pattern fits this context and why. Then an AI tool generating code in that area can follow the pattern instead of inventing its own structure.
+
+K 4.W.6 gives you nine candidate patterns. The table below is a **recognition reference for Wide learners**. It helps you understand a recommendation; it is not a substitute for architecture judgment.
+
+In the kata, you place each pattern on the architecture or reject it, then record the reasoning.
 
 | Pattern | What it is | When it fits |
 |---|---|---|
-| Strangler Fig | Move traffic from a legacy system to its replacement incrementally | A phased migration with no Big-Bang cutover |
+| Strangler Fig | Move traffic from a legacy system to its replacement incrementally | A phased migration with a controlled cutover |
 | Outbox | Write the event to a DB table in the same transaction as the state change, then publish it | Reliable event publishing without distributed transactions |
-| Saga | Run a multi-step business transaction as local steps with compensations | Cross-service workflows that can't share one DB transaction |
-| Bulkhead | Isolate resources (pools, pods) so one failure can't sink the rest | Keeping one tenant, region, or dependency from starving the others |
+| Saga | Run a multi-step business transaction as local steps with compensations | Cross-service workflows that cannot share one DB transaction |
+| Bulkhead | Isolate resources so one failure cannot sink the rest | Keeping one tenant, region, or dependency from starving others |
 | Circuit Breaker | Stop calling a failing dependency and fail fast until it recovers | External calls that time out or cascade |
-| BFF (Backend for Frontend) | A tailored API layer per client surface | Web / mobile / POS surfaces with diverging shapes |
-| Pipe & Filter | Chain independent, testable processing stages | Request pipelines (every LLM call included) you want to instrument per stage |
+| BFF (Backend for Frontend) | A tailored API layer per client surface | Web, mobile, and POS surfaces with different shapes |
+| Pipe & Filter | Chain independent, testable processing stages | Request pipelines, including LLM call chains, that need per-stage instrumentation |
 | Event Sourcing | Persist state as an append-only log of events | Audit trails and replay for high-stakes decisions |
-| CQRS | Separate the read model from the write model | Read-heavy workloads where reads and writes scale differently |
+| CQRS (Command Query Responsibility Segregation) | Separate the read model from the write model | Read-heavy workloads where reads and writes scale differently |
 
 How these patterns mutate for AI-native systems is covered in Deep Theory §4.7.9 (**400-ARCH:Deep:Theory**, curriculum repo: `./modules/400-arch/400-deep-theory.md`).
 
-**Check your understanding**
-1. Your team decided to use PostgreSQL over MongoDB six months ago. Where should that decision live so an AI tool respects it?
-2. What is the difference between a decision record and meeting notes?
-3. Name three events that should trigger a new ADR. Name two that should not.
-4. A senior developer wants to rewrite ADR-012 because the context has changed. What is the correct approach?
+**Ask for:** the relevant ADR or ADL entry with owner, source and freshness, status, review trigger, decision, rejected alternatives, consequences, and the course's Agent-Readable Summary.
 
-**Recap**
-- A decision record captures what, why, and what was rejected — not only the conclusion.
-- The collection of all ADRs is the ADL (Architecture Decision Log) — the project's decision audit trail.
-- In AI-native delivery, the record lives in the repo as structured markdown, not in a wiki.
-- Every ADR has a status: `proposed → accepted | rejected | revoked`. Accepted ADRs are never edited; they are revoked by a newer ADR.
-- The Agent-Readable Summary is the line that turns documentation into constraint.
-- Pattern decisions (which design pattern to use where) belong in ADRs too.
-- Write an ADR when a decision alters an external property, changes a quality attribute, adds/removes a dependency, or forces a structural change.
+###### Check your understanding
+
+1. Your team chose PostgreSQL over MongoDB six months ago. Where should that decision live?
+2. What is the difference between a decision record and meeting notes?
+3. Name three events that should trigger a new ADR and two lightweight choices that should not.
+4. A senior developer wants to rewrite ADR-012 because context changed. What is the correct approach?
+
+###### Recap
+
+- A decision record captures what, why, and what was rejected.
+- The ADL is the project's decision audit trail.
+- In AI-native delivery, ADRs live in the repo as structured Markdown.
+- ADR status follows two paths in this course: `proposed → accepted → revoked`, or `proposed → rejected`.
+- Accepted ADRs are superseded by newer ADRs. They are not rewritten.
+- The Agent-Readable Summary is the course-specific extension that turns documentation into a concise agent constraint.
+- Pattern decisions belong in ADRs too.
 
 **Key terms:** ADR, ADL, Agent-Readable Summary, decision record, design pattern.
 
 ---
 
-##### Block 4 — Non-Functional Requirements / NFR Budgets (4.4)
+##### Block 4 — Non-Functional Requirements / enforceable NFRs (4.4)
 
-**What is this material?** A concrete number that defines how fast, how cheap, how reliable, or how good a feature must be. Architects set these budgets so the team builds to a measurable target instead of guessing.
+Quality constraints begin in discovery and shape solution options and ADRs. This block appears after ADRs only as a learning sequence. It shows how to turn those early constraints into enforceable NFRs that tell Engineering what to build, QA what to prove, and Operations what to watch.
 
-**In this topic you will:**
-- Name the four core requirement families that matter for AI features (latency, cost, quality, reliability) — plus security & compliance as a fifth quality-attribute budget.
-- Distinguish a wish ("should be fast") from a budget ("p95 < 3 s").
-- Explain why AI features need cost and quality budgets that traditional systems did not.
+An NFR is a **Non-Functional Requirement** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#nfr`). It describes a quality property or invariant rather than a feature behaviour.
 
-**The traditional way.** Someone says "performance should be fine" in a meeting. Nobody writes a number. Six weeks into production, the feature responds in 28 seconds at the 99th percentile and nobody notices — because there is nothing to compare against. Or: an AI feature costs a few dollars per request — fine in a demo, ruinous at production volume — and nobody realises until the monthly bill arrives.
+Each NFR entry in a governed set has six fields. Four describe its content:
 
-**The AI-native way.** Every AI feature gets a written budget with concrete numbers:
+1. **Metric or invariant** — what property is measured or must always hold.
+2. **Target** — the threshold, range, or categorical rule.
+3. **Conditions** — workload, region, data set, model version, failure state, or test environment under which the target applies.
+4. **Enforcement** — automated check and its consequence, such as a continuous integration (CI) gate, runtime alert, degrade rule, or stop rule.
 
-| Family | The wish (traditional) | The budget (AI-native) |
-|---|---|---|
-| **Latency** | "Should be fast" | p95 < 3 s for user-facing; p95 < 30 s for background |
-| **Cost** | "Don't spend too much" | < $0.05 / request; < $500 / day total |
-| **Quality** | "Should be good" | > 85% on eval rubric; < 5% hallucination rate |
-| **Reliability** | "Should be reliable" | 99.5% uptime; < 2% error rate; fallback within 5 s |
-| **Security & compliance** | "Must be compliant" | 100% of EU card payments complete PSD2 SCA; 0 PII fields outside the PCI trust boundary; data-residency check passes in CI |
+Add two lifecycle fields to that entry: **owner** and **review trigger**. The governed NFR set adds three shared metadata fields when all entries use the same values: **source**, **freshness**, and **status**. This gives one consistent completeness rule: six fields per NFR entry, plus three metadata fields for the governed set.
 
-**Why AI features are different.** In traditional systems, if the code is correct, the output is correct. In AI systems (anything with an LLM), the output varies every time. This creates two new budget families that traditional systems rarely needed:
-- **Cost** — LLM calls cost money per request. Without a ceiling, bills surprise everyone.
-- **Quality** — output is non-deterministic. Quality is now a statistical property you measure and enforce, like latency.
+An **NFR budget** is the quantitative target or ceiling inside that model. Latency and cost often use budgets. Security may use an invariant such as “0 cardholder-data stores or flows exist outside the documented cardholder data environment.”
 
-**Security & compliance is a budget too.** Regulatory and trust-boundary constraints (PSD2 SCA on EU payments, PCI scope, GDPR data residency) get waved at in prose and silently violated in practice. Stated as a budget — "100% of EU card payments complete SCA"; "0 PII fields leave the PCI trust boundary"; "data-residency check passes in CI" — they become testable like any other quality attribute. The specialist treatment of trust boundaries, PII flow, and the controls that enforce these budgets is in Deep Theory §4.7.10 — Security & Safety Architecture (**400-ARCH:Deep:Theory**, curriculum repo: `./modules/400-arch/400-deep-theory.md`).
+In this topic you will learn to:
 
-**The enforcement chain.** A budget without enforcement is a wish. The chain that makes it real:
+- name five NFR families: latency, cost, quality, reliability, security & compliance;
+- distinguish a wish, a target, and a complete enforceable NFR;
+- explain why AI makes cost and quality first-class operating constraints;
+- describe the enforcement and review chain.
 
+###### Traditional NFRs
+
+Teams often say:
+
+- “Performance should be fine.”
+- “Keep spend under control.”
+- “The answer should be good.”
+- “It must be compliant.”
+
+Those are wishes. They give Engineering too little to build and QA too little to test.
+
+Six weeks into production, a feature may respond in 28 seconds at the 99th percentile (p99). The target, workload, and enforcement were all missing.
+
+An AI feature may cost a few dollars per request in the demo. At production volume, the monthly bill surprises everyone.
+
+###### Enforceable NFRs
+
+The rows below show the four content fields. Read across each row: property, target, conditions, then enforcement. Add the owner and review trigger from the lifecycle section above; record source, freshness, and status for the governed set.
+
+| Family | Metric or invariant | Target | Conditions | Enforcement |
+|---|---|---|---|---|
+| **Latency** | 95th-percentile (p95) end-to-end response time | p95 < 3 s user-facing; p95 < 30 s background | named region, representative peak load, production model and tool chain | pull-request load test + runtime alert |
+| **Cost** | cost per request and daily spend | < $0.05 / request; < $500 / day | stated model prices, token range, tool calls, and traffic volume | usage telemetry + budget alert + stop or degrade rule |
+| **Quality** | versioned eval score and hallucination rate | > 85% on eval rubric; < 5% hallucination rate | named eval set, sample size, model version, prompt version | eval run in CI or release gate |
+| **Reliability** | uptime, error rate, fallback recovery time | 99.5% uptime; < 2% error rate; fallback within 5 s | defined traffic window and dependency-failure scenarios | service-level objective (SLO) monitoring + fault test + incident trigger |
+| **Security & compliance** | SCA-or-exemption coverage; cardholder-data boundary invariant | 100% of in-scope electronic payments either complete SCA or record a permitted exemption; 0 cardholder data (CHD) or sensitive authentication data (SAD) stores or flows outside the documented cardholder data environment (CDE) | transactions classified under current PSD2 rules; data flows assessed against the current PCI DSS scope | SCA/exemption audit + automated data-flow checks + release gate |
+
+These are illustrative course targets, not universal production or legal requirements. Each project must set its own values and validate regulatory scope with the responsible compliance owner.
+
+Cost and quality already exist in software architecture. AI changes their operating importance.
+
+- **Cost becomes granular and variable.** Model, token, retrieval, and tool choices change unit cost per request.
+- **Quality becomes statistical.** The team evaluates a sample against a versioned rubric instead of assuming identical output on every run.
+
+Security and compliance often use invariants rather than budgets. “0 CHD or SAD stores or flows exist outside the documented CDE” is enforceable when the scope and check are named. A separate privacy invariant should govern personally identifiable information (PII). “Handle data safely” remains a wish.
+
+The specialist treatment of trust boundaries, PII flow, and controls is in Deep Theory §4.7.10 (**400-ARCH:Deep:Theory**, curriculum repo: `./modules/400-arch/400-deep-theory.md`).
+
+###### The enforcement and review chain
+
+A complete NFR entry becomes operational over time only when the team records all six per-entry fields and maintains source, freshness, and status for the governed set.
+
+```text
+Metric or invariant + target + conditions
+    → automated check (fitness function) + consequence
+    → owner
+    → review trigger when the source, workload, model, or architecture changes
 ```
-Written budget → Automated check (fitness function) → CI gate or runtime alert
-```
 
-Example: "p95 < 3 s" → a load test runs on every PR → the PR is blocked if latency exceeds 3 s.
+A **fitness function** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#fitness-function`) is an automated check that tests whether an architecture property still holds.
 
-![The NFR enforcement chain — a written budget feeds an automated check (fitness function), which feeds a CI gate or runtime alert; if any link is missing, the budget is fiction](diagrams/nfr-enforcement-chain.svg)
+Complete latency example:
 
-**Why you care.** If you build or test an AI feature — engineer, QA, PM, anyone — you need to know: *what number am I building toward?* Without a budget you can't test effectively, optimise meaningfully, or know when the feature is "done." If the architect hasn't provided budgets, ask for them.
+> Metric: p95 end-to-end latency. Target: < 3 s. Conditions: 200 concurrent users, EU region, production model and tool chain. Enforcement: pull-request load test and runtime alert. Owner: Platform team. Review trigger: model, region, or request path changes. NFR-set metadata: source evidence, `last_reviewed`, and status are maintained once for the governed set.
 
-**Check your understanding**
-1. Write a one-line budget for an AI chatbot's latency, cost, and quality.
-2. Why is "quality" a budget concern for AI features but not for traditional CRUD APIs?
+![The NFR operating chain — metric or invariant, target, and conditions feed an automated check and consequence; an owner maintains the material and re-validates it when the source, workload, model, or architecture changes](diagrams/nfr-enforcement-chain.svg)
 
-**Recap**
-- A budget is a number with units. Everything else is a wish.
-- Five families: latency, cost, quality, reliability, and security & compliance. Cost and quality are new for AI features; security & compliance is the one teams most often state in prose instead of as a number.
-- Budget → automated check → enforcement. If any link is missing, the budget is fiction.
+Why you care: if you build or test an AI feature, you need the target, conditions, and check. A number alone can pass in a toy environment and fail in production.
 
-**Key terms:** NFR budget, latency budget, cost ceiling, quality threshold, compliance budget, fitness function.
+**Ask for:** an NFR statement with metric or invariant, target, conditions, and enforcement; per-NFR owner and review trigger; and collection-level source, freshness, and status.
+
+###### Check your understanding
+
+1. Rewrite “the chatbot should be fast” as an operational NFR with all six per-entry fields, then name the source, freshness signal, and status for its governed set.
+2. Why are cost and quality existing architecture concerns that become more operationally visible in AI features?
+3. Which part is missing from `p95 < 3 s` if the workload and region are unspecified?
+4. Give one security invariant and the automated check that enforces it.
+5. Write one cost or quality NFR with its conditions and enforcement.
+
+###### Recap
+
+- A complete NFR entry has six fields: metric or invariant, target, conditions, enforcement, owner, and review trigger.
+- Its governed set also records source, freshness, and status.
+- Five families matter: latency, cost, quality, reliability, security & compliance.
+- Cost becomes per-request and variable; quality becomes statistical and eval-driven.
+- Security and compliance often use invariants rather than numeric budgets.
+- The full chain is definition → check and consequence → owner → review trigger.
+- A target without conditions or enforcement is still incomplete.
+
+**Key terms:** NFR, invariant, NFR budget, latency budget, cost ceiling, quality threshold, compliance invariant, fitness function.
 
 ---
 
-##### EPAM Technology Copilot — the tool behind these materials
+##### Implementation example — EPAM Technology Copilot
 
-Blocks 1–4 describe *what* an architect produces: discovery, solution structure, decisions, NFR budgets. [EPAM Technology Copilot](https://epa.ms/copilot) is EPAM's official tool for producing them: it mines the context an engagement starts from, generates the architecture materials on it, and exposes the result so every other role's AI tools can read it.
+The team produces the five core materials through the four activities above. On EPAM engagements, Technology Copilot is one implementation path for mining source context and drafting the outputs listed below.
 
-**What it produces.** Give it the documents and URLs an engagement already has — an RFP, requirements, call transcripts, existing architecture and engineering docs — and it mines and generates four context sets:
+**[EPAM Technology Copilot](https://epa.ms/copilot)** is an EPAM tool that supports this workflow. Treat it as an implementation example, rather than the architecture method itself.
 
-| Context it builds | What's in it | Roles that consume it |
+It takes engagement inputs such as:
+
+- requests for proposal (RFPs);
+- requirements;
+- call transcripts;
+- existing architecture docs;
+- engineering docs;
+- URLs.
+
+These inputs become four linked context sets:
+
+| Context it builds | What is in it | Roles that consume it |
 |---|---|---|
-| **Business** | client business drivers, business goals with their KPIs, in-scope business capabilities | Architects, Delivery Managers, QA Architects, Business Analysts |
+| **Business** | business drivers, goals, key performance indicators (KPIs), in-scope capabilities | Architects, Delivery Managers, QA Architects, Business Analysts |
 | **Product** | functional and non-functional requirements | Architects, Business Analysts, QA Engineers, Software Engineers |
-| **Architecture** | quality attributes & metrics, architecture decisions and ADRs, solution-architecture strategy, architecture diagrams (with DSL), governance recommendations per team role | Architects, QA Architects & Engineers, System & DevOps Engineers, Security Engineers |
-| **Engineering** | an agentic team bundle wired to the other three contexts | Software Engineers (spec-driven development from step one) |
+| **Architecture** | quality attributes, metrics, ADRs, solution strategy, diagrams in supported domain-specific languages (DSLs), role-specific governance recommendations | Architects, QA, System, DevOps, and Security Engineers |
+| **Engineering** | an agentic team bundle wired to the other three contexts for spec-driven development | Software Engineers |
 
-These four contexts line up with this module's four material topics: Business + Product are the discovery layers of Block 1; Architecture covers solution structure (Block 2), decisions (Block 3), and NFR budgets (Block 4) in one pass; Engineering hands the build straight to coding agents. It works in both directions — generating the **AS-IS** architecture of the current system and the **TO-BE** target, each with its strategy, quality attributes, and governance recommendations.
+Here, an **agentic team bundle** means the packaged agent configuration and instructions that connect coding agents to the Business, Product, and Architecture sets. Its exact contents may vary by product version.
 
-![EPAM Technology Copilot turns engagement inputs (RFP, requirements, call transcripts, existing architecture and engineering docs) into four generated context sets — Business and Product (the discovery layers of Block 1), Architecture (solution structure, decisions, and NFR budgets, Blocks 2–4 in one pass), and Engineering (an agentic team bundle that hands the build to coding agents) — produced in both AS-IS and TO-BE directions](diagrams/technology-copilot-contexts.svg)
+This is a product-output taxonomy, not the four-layer writing taxonomy from Discovery. Do not map the names one-to-one: the course layers organise discovery input, while the Technology Copilot sets organise generated outputs.
 
-Beyond generating context, it assesses an existing architecture document, runs a Rapid EngX Assessment, and supports presales.
+- Business + Product support Discovery.
+- The product's Architecture set covers solution structure, decisions, and NFR inputs; it is not the same term as the course's architecture context.
+- Engineering gives coding agents the build context.
+- Regulatory constraints still need to be captured during Discovery and carried into the relevant diagrams, decisions, and enforceable NFRs.
 
-**How the context reaches your tools — MCP.** Technology Copilot is built around a shared workspace where the team co-works, and the mined context plus every generated outcome is exposed through an **MCP server** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#mcp-server`) — the boundary contract from Block 2. That is what makes it more than a document generator:
+It works in both directions:
 
-- A Business Analyst pulls the Business and Product contexts into CodeMie — or any MCP-aware tool — for requirements and gap analysis.
-- QA Architects and Engineers, System and DevOps Engineers, and Security Engineers read the Architecture context (quality attributes, metrics, governance recommendations) the same way.
-- Software and System Engineers load the engineering context — the agentic team bundle — in the IDE and start spec-driven development against the other contexts in one step, without re-explaining the system to a coding agent.
+- **AS-IS** — current system;
+- **TO-BE** — target architecture.
 
-Any role can re-mine any part of the context by adding more documents or URLs, so the context pack gets more complete as the engagement goes on.
+![Technology Copilot mines project inputs into Business, Product, Architecture, and Engineering contexts for both AS-IS and TO-BE work.](diagrams/technology-copilot-contexts.svg)
 
-![How Technology Copilot's shared workspace reaches every role's AI tools through one MCP server — a Business Analyst pulls the Business and Product contexts into CodeMie or any MCP-aware tool; QA, system, DevOps, and Security engineers read the Architecture context; software and system engineers load the Engineering bundle in the IDE for spec-driven development — and any role can re-mine by adding more documents or URLs](diagrams/technology-copilot-mcp.svg)
+The linked product materials also describe architecture-document assessment, Rapid EngX Assessment, and presales support.
 
-**Why you care.** This is how the module's four materials get produced in practice. Instead of producing the context pack, C4, ADRs, and NFR table by hand, the architect gives Technology Copilot what already exists, reviews and corrects the output, and it goes where every downstream role's AI tools can read it. The judgment stays human: the tool drafts; the architect decides which option, which trust boundary, which budget.
+###### How the context reaches your tools
+
+Technology Copilot uses a shared workspace where the team co-works.
+
+The mined context and generated outcomes are exposed through an **MCP server** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#mcp-server`). The server is the access mechanism. The separate boundary contract must still define authorised roles, tool permissions, data scope, rate limits, owner, and escalation path.
+
+This makes Technology Copilot more than a document generator.
+
+- A BA pulls Business and Product contexts into CodeMie, or another MCP-aware tool.
+- QA, System, DevOps, and Security engineers read the product's Architecture set the same way.
+- Software and System engineers load the Engineering bundle in the integrated development environment (IDE) for spec-driven development against the linked context sets.
+- Any authorised role with ingestion permission can re-mine context by adding documents or URLs.
+
+The shared context gets more complete as the engagement goes on.
+
+![Technology Copilot exposes shared context through an MCP server to role tools; teams can re-mine when source documents or URLs change.](diagrams/technology-copilot-mcp.svg)
+
+Why you care: this is one implementation path for drafting the context, diagrams, decisions, and NFR inputs named in its output table. The boundary contract that governs MCP access remains a separate architecture material.
+
+The tool drafts. The architect reviews, corrects, and decides:
+
+- which option;
+- which trust boundary;
+- which budget;
+- which decision summary.
+
+Judgment stays human-owned.
 
 **Key terms:** EPAM Technology Copilot, AS-IS / TO-BE architecture, agentic team bundle.
 
 ---
 
-#### Anti-Patterns
+#### Anti-patterns
 
-- Starting design before discovery — drawing diagrams without knowing the constraints that shape them, so the design unravels the first time a hidden constraint surfaces.
-- Diagrams as PNGs in slide decks instead of code in the repo — an AI tool can't reliably read them, so it generates against a system shape it has to guess at.
-- Decision records buried in wikis nobody opens — the AI keeps re-proposing options the team already rejected, and the rework lands every review cycle.
-- NFR budgets without numbers ("should be fast") — nothing fails when the feature is slow, so the regression ships unnoticed.
-- Integration knowledge as tribal memory instead of contracts — an agent calls the wrong endpoint or hits production because nothing told it where the boundary is.
-- Context packs that exist but aren't structured enough for an AI agent to consume — the tool falls back to its own defaults, so the pack buys no accuracy.
+Use these as review prompts.
+
+A weak architecture material leaves a visible trace. Match the trace to the missing material, then ask for the precise fix.
+
+| Anti-pattern | Wrong signal | Cost | Done right |
+|---|---|---|---|
+| **Starting design before discovery** | The team commits to a target diagram before mining constraints. | A hidden constraint appears later and unravels the design. | Build the context pack and challenge list before choosing the shape. |
+| **Diagrams as slide images** | The source of truth is a PNG in a deck. | AI tools guess the system shape or read stale data. | Keep C4 diagrams as Mermaid, D2, or PlantUML in the repo. |
+| **Decision records buried in a wiki** | The team made a choice, but authorised agents cannot reach it. | AI keeps re-proposing rejected options, causing review rework. | Store ADRs in an approved, version-controlled source with the course's Agent-Readable Summary extension. |
+| **Incomplete NFRs** | A target such as `p95 < 3 s` appears without conditions, owner, or enforcement. | A toy test passes while production fails under a different load or region. | Record all six per-entry fields, plus source, freshness, and status for the governed set. |
+| **Unowned or stale materials** | A diagram or contract has no owner, freshness signal, or review trigger. | The team and its agents trust a correct-looking file after its assumptions expire. | Add owner, source, `last_reviewed`, status, and change triggers. |
+| **Integration knowledge as tribal memory** | “Ask Team B” is the boundary contract. | An agent calls the wrong endpoint or hits production. | Write explicit tool lists, scopes, owners, and escalation paths. |
+| **Loose context packs** | The pack exists, but an agent cannot use it directly. | The tool falls back to defaults, so the pack buys little accuracy. | Structure context by layer and test whether output improves. |
+
+---
 
 #### Outcomes
 
-By the end of Wide Theory, the non-specialist can:
+After this Wide Theory, you can:
 
-- Explain why discovery must precede design and name the two context types (architecture + engineering).
-- Name the architect's core materials (context pack, system diagrams, decision records, NFR budgets, integration boundaries) and distinguish the traditional from the AI-native version of each.
-- Explain why slide-deck diagrams, wiki-only decisions, and unlabelled integration contracts are unreliable inputs for AI tools.
-- Recognise the two ways an agent gets what it needs — MCP for capabilities and data, a Skill for reusable procedures — and know which to ask for.
-- State a concrete budget for latency, cost, quality, reliability, and security & compliance for an AI feature.
-- Articulate to an architect what specific materials they need, in what format, and why.
-- Identify which context layer their own role's AI tools should consume.
-- Name the four shapes of an AI feature — standard service, automation, workflow, agent — and pick the simplest that fits.
-- Recognise that a product containing AI features needs its own architecture (agent runtime, integration boundaries, knowledge layer, evaluation, cost) — the specialist job covered in Deep Theory.
+- explain why constraint discovery starts before solution choices and then continues iteratively;
+- name two context types: architecture and engineering;
+- name four context layers: business, product, engineering, regulatory;
+- name four architecture activities and their five core materials: context pack, diagrams, boundary contracts, ADRs, and enforceable NFRs;
+- distinguish the traditional and AI-native version of each material;
+- explain why slide diagrams, inaccessible decisions, and tribal boundary knowledge are weak AI inputs;
+- explain that MCP exposes tools, resources, and prompts while a boundary contract governs their use;
+- distinguish protocol-delivered MCP features from portable Skills that package reusable guidance and supporting files;
+- write an operational NFR with six per-entry fields and maintain source, freshness, and status for its governed set;
+- tell an architect what material you need, in what format, and why;
+- identify which context layer your own role's AI tool should consume;
+- identify the owner, freshness signal, status, and review trigger for an architecture material;
+- name four AI feature shapes: standard service, automation, workflow, agent;
+- choose the simplest shape that fits;
+- recognise that AI-in-product architecture is specialist work covered in Deep Theory.
 
-![Wide Theory recap card — the module's one mental model (architecture produces repo-resident materials AI tools consume; if it's not in the repo in a structured format it doesn't exist for an agent) above its five key messages: discovery first into a version-controlled context pack; solution structure as diagrams-as-code plus boundary contracts (MCP for reach, a Skill for procedure); a decision record whose Agent-Readable Summary makes it a constraint; an NFR as a number with an enforcement chain; and picking the simplest feature shape (service, automation, workflow, or agent) rather than defaulting to an agent](diagrams/architect-materials-recap.svg)
+![Wide Theory recap card — four iterative architecture activities produce five agent-accessible materials: discovery produces a version-controlled context pack, challenge list, and current-state architecture map; solution structure chooses the simplest feature shape, maintains that map, adds target-state views, and produces boundary contracts; decisions produce governed ADRs with lifecycle metadata and the course's Agent-Readable Summary extension; NFR work produces six-field entries in a governed set that records source, freshness, and status](diagrams/architect-materials-recap.svg)

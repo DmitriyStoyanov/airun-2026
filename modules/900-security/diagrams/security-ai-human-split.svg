@@ -4,7 +4,7 @@
   <!-- Header bar -->
   <rect x="0" y="0" width="720" height="48" rx="10" fill="#1a1a2e"/>
   <rect x="0" y="36" width="720" height="12" fill="#1a1a2e"/>
-  <text x="360" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff" letter-spacing="0.3">Security Work: What AI Handles vs. What Humans Must Own</text>
+  <text x="360" y="29" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" letter-spacing="0.3">Security Work: What AI Handles vs. What Humans Must Own</text>
 
   <!-- AI column -->
   <rect x="20" y="60" width="320" height="40" rx="6" fill="#1d5f8a"/>
@@ -34,22 +34,22 @@
   <!-- Human items (3 rows) -->
   <rect x="380" y="110" width="320" height="78" rx="5" fill="#fdf0e8" stroke="#c9956a" stroke-width="1.5"/>
   <text x="400" y="134" font-size="11" font-weight="600" fill="#7a4a1e">Residual-risk acceptance</text>
-  <text x="400" y="152" font-size="10" fill="#a0704a">Named owner + expiry date + triggers + approver —</text>
-  <text x="400" y="168" font-size="10" fill="#a0704a">without all fields it is a deferred decision, not an acceptance</text>
+  <text x="400" y="152" font-size="10" fill="#a0704a">Named owner + expiry date + triggers + approver.</text>
+  <text x="400" y="168" font-size="10" fill="#a0704a">Missing one field means the decision is deferred.</text>
 
   <rect x="380" y="198" width="320" height="78" rx="5" fill="#fdf0e8" stroke="#c9956a" stroke-width="1.5"/>
   <text x="400" y="222" font-size="11" font-weight="600" fill="#7a4a1e">Kill-switch ownership and operation</text>
-  <text x="400" y="240" font-size="10" fill="#a0704a">A specific named person — not "the on-call engineer" —</text>
-  <text x="400" y="256" font-size="10" fill="#a0704a">reachable at 03:00, out-of-band, tested quarterly</text>
+  <text x="400" y="240" font-size="10" fill="#a0704a">A named person reachable at 03:00; out-of-band.</text>
+  <text x="400" y="256" font-size="10" fill="#a0704a">Tested on the project’s risk-based cadence.</text>
 
   <rect x="380" y="286" width="320" height="78" rx="5" fill="#fdf0e8" stroke="#c9956a" stroke-width="1.5"/>
   <text x="400" y="310" font-size="11" font-weight="600" fill="#7a4a1e">The compliance determination</text>
   <text x="400" y="328" font-size="10" fill="#a0704a">e.g. the EU AI Act tier — a legal call</text>
-  <text x="400" y="344" font-size="10" fill="#a0704a">a qualified person must certify; AI may prepare the analysis</text>
+  <text x="400" y="344" font-size="10" fill="#a0704a">a qualified person certifies; AI may prepare the analysis</text>
 
   <!-- Divider -->
   <line x1="360" y1="55" x2="360" y2="380" stroke="#ccc" stroke-width="1" stroke-dasharray="5 3"/>
 
   <!-- Footer -->
-  <text x="360" y="392" text-anchor="middle" font-size="9.5" fill="#888">AI turns hours of blank-page work into minutes of review. It does not make the decisions.</text>
+  <text x="360" y="392" text-anchor="middle" font-size="9.5" fill="#888">AI accelerates the first pass. Humans keep the decisions.</text>
 </svg>

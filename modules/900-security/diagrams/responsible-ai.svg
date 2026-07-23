@@ -3,7 +3,7 @@
 
   <rect x="0" y="0" width="820" height="46" rx="10" fill="#1a1a2e"/>
   <rect x="0" y="34" width="820" height="12" fill="#1a1a2e"/>
-  <text x="410" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" letter-spacing="0.3">Responsible AI — Four Dimensions</text>
+  <text x="410" y="27" text-anchor="middle" font-size="14" font-weight="600" fill="#fff" letter-spacing="0.3">Responsible AI — Four Dimensions</text>
 
   <!-- framing band -->
   <rect x="24" y="58" width="772" height="44" rx="6" fill="#f0f0f0" stroke="#ccc"/>

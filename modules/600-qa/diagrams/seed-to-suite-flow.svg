@@ -6,7 +6,7 @@
     </marker>
   </defs>
 
-  <text x="460" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Five seeds → a categorised suite: who does what</text>
+  <text x="460" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Five seeds → a reviewed suite: who does what</text>
 
   <!-- lanes -->
   <rect x="10" y="44" width="900" height="130" fill="#eaf3fa" rx="6"/>
@@ -22,7 +22,7 @@
   <rect x="410" y="80" width="150" height="72" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
   <text x="424" y="104" font-size="10" fill="#1d5f8a">3 · Read the table:</text>
   <text x="424" y="122" font-size="10" fill="#1d5f8a">delete wrong, dedupe,</text>
-  <text x="424" y="140" font-size="10" fill="#1d5f8a">re-tag mis-categorised</text>
+  <text x="424" y="140" font-size="10" fill="#1d5f8a">re-tag mistags</text>
 
   <rect x="590" y="80" width="150" height="72" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
   <text x="604" y="110" font-size="10" fill="#1d5f8a">4 · Force the floor —</text>
@@ -36,7 +36,7 @@
   <rect x="225" y="218" width="150" height="72" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
   <text x="239" y="242" font-size="10" fill="#55237d">2 · Expand each seed →</text>
   <text x="239" y="260" font-size="10" fill="#55237d">happy / edge / negative;</text>
-  <text x="239" y="278" font-size="10" fill="#55237d">tag category + priority</text>
+  <text x="239" y="278" font-size="10" fill="#55237d">tag path/boundary/tags + priority</text>
 
   <rect x="590" y="218" width="150" height="72" fill="#ede0f5" stroke="#8b5db8" rx="4"/>
   <text x="604" y="242" font-size="10" fill="#55237d">Generate 5 more negatives,</text>
@@ -55,5 +55,5 @@
 
   <!-- result -->
   <rect x="40" y="326" width="870" height="34" fill="#d4edd8" stroke="#4a9e58" rx="4"/>
-  <text x="475" y="347" text-anchor="middle" font-size="11" fill="#1e6b2a">Result: ~20 categorised, tagged cases · ~15 min · one human pass    (from scratch: a half-day senior, a day junior)</text>
+  <text x="475" y="347" text-anchor="middle" font-size="11" fill="#1e6b2a">Result: ~20 reviewed, tagged cases · ~15 min · one human pass    (from scratch: a half-day senior, a day junior)</text>
 </svg>

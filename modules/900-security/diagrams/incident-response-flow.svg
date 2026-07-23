@@ -9,7 +9,7 @@
   <!-- Header -->
   <rect x="0" y="0" width="800" height="46" rx="10" fill="#1a1a2e"/>
   <rect x="0" y="34" width="800" height="12" fill="#1a1a2e"/>
-  <text x="400" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Incident Response — Four Steps, in Order</text>
+  <text x="400" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">Incident Response — Four Steps, in Order</text>
 
   <!-- Step 1 — Contain -->
   <rect x="20" y="62" width="170" height="116" rx="6" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5"/>

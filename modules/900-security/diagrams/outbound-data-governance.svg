@@ -1,0 +1,52 @@
+<svg viewBox="0 0 720 372" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="372" fill="#f8f9fa" rx="10"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="720" height="46" rx="10" fill="#1a1a2e"/>
+  <rect x="0" y="34" width="720" height="12" fill="#1a1a2e"/>
+  <text x="360" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">Data Leaving the Boundary Needs an Approved Route</text>
+  <text x="360" y="64" text-anchor="middle" font-size="10" fill="#555">A working API call is not an approved route — an unapproved endpoint drops the controls that keep outbound data safe.</text>
+
+  <!-- Divider -->
+  <line x1="360" y1="80" x2="360" y2="336" stroke="#ccc" stroke-width="1" stroke-dasharray="5 3"/>
+
+  <!-- LEFT: Approved (green) -->
+  <rect x="20" y="80" width="330" height="34" rx="5" fill="#1e6b2a"/>
+  <text x="185" y="102" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">✓ APPROVED ROUTE</text>
+
+  <!-- Lane 1: AI gateway -->
+  <rect x="20" y="122" width="330" height="100" rx="5" fill="#e6f4e9" stroke="#4a9e58" stroke-width="1.5"/>
+  <text x="36" y="144" font-size="11" font-weight="700" fill="#1e6b2a">AI gateway — for model calls</text>
+  <text x="36" y="160" font-size="9.5" fill="#444">The approved runtime path for every model call.</text>
+  <text x="36" y="180" font-size="10" fill="#14532a">✓ authentication   ✓ logging   ✓ policy enforcement</text>
+  <line x1="36" y1="192" x2="334" y2="192" stroke="#cfe8d5" stroke-width="1"/>
+  <text x="36" y="210" font-size="9" font-style="italic" fill="#1e6b2a">DIAL is one vendor-agnostic example.</text>
+
+  <!-- Lane 2: Intake review -->
+  <rect x="20" y="230" width="330" height="100" rx="5" fill="#e6f4e9" stroke="#4a9e58" stroke-width="1.5"/>
+  <text x="36" y="252" font-size="11" font-weight="700" fill="#1e6b2a">Intake review — for new components</text>
+  <text x="36" y="268" font-size="9.5" fill="#444">Approves a third-party component before production:</text>
+  <text x="36" y="286" font-size="9.5" fill="#14532a">SaaS · library · model · MCP tool · agent framework</text>
+  <line x1="36" y1="298" x2="334" y2="298" stroke="#cfe8d5" stroke-width="1"/>
+  <text x="36" y="316" font-size="9" font-style="italic" fill="#1e6b2a">Carries ownership, escalation, and incident-response cover.</text>
+
+  <!-- RIGHT: Unapproved (red) -->
+  <rect x="370" y="80" width="330" height="34" rx="5" fill="#8a1d1d"/>
+  <text x="535" y="102" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">✗ UNAPPROVED CONSUMER ENDPOINT</text>
+
+  <rect x="370" y="122" width="330" height="208" rx="5" fill="#fde8e8" stroke="#c94a4a" stroke-width="1.5"/>
+  <text x="386" y="146" font-size="11" font-weight="700" fill="#8a1d1d">A working API call proves nothing.</text>
+  <text x="386" y="164" font-size="9.5" fill="#444">That endpoint may provide none of:</text>
+
+  <text x="386" y="190" font-size="10" fill="#8a1d1d">✗ no deletion mechanism</text>
+  <text x="386" y="212" font-size="10" fill="#8a1d1d">✗ no audit trail</text>
+  <text x="386" y="234" font-size="10" fill="#8a1d1d">✗ no DPA (data-processing agreement)</text>
+  <text x="386" y="256" font-size="10" fill="#8a1d1d">✗ no project-approved access policy</text>
+
+  <line x1="386" y1="276" x2="684" y2="276" stroke="#f2cccc" stroke-width="1"/>
+  <text x="386" y="296" font-size="9" fill="#7a2020">A personal API key or unreviewed dependency bypasses</text>
+  <text x="386" y="310" font-size="9" fill="#7a2020">the incident-response playbook, ownership, and escalation.</text>
+
+  <!-- Footer -->
+  <text x="360" y="358" text-anchor="middle" font-size="9.5" fill="#888">No gateway yet? Build equivalent auth, logging, policy, deletion, and contractual controls before production.</text>
+</svg>

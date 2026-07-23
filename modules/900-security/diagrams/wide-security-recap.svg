@@ -4,7 +4,7 @@
   <!-- Header -->
   <rect x="0" y="0" width="720" height="46" rx="10" fill="#1a1a2e"/>
   <rect x="0" y="34" width="720" height="12" fill="#1a1a2e"/>
-  <text x="360" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Wide Security — Key Takeaways</text>
+  <text x="360" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">Wide Security — Key Takeaways</text>
 
   <!-- Mental model strip -->
   <text x="24" y="62" font-size="8.5" font-weight="600" fill="#888" letter-spacing="0.5">THE MENTAL MODEL</text>

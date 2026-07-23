@@ -4,7 +4,7 @@ series_id: 9.W
 module_id: 900
 title: Wide kata series — threat-model one solution end-to-end
 created: 2026-05-29
-last_reviewed: 2026-06-24
+last_reviewed: 2026-07-12
 status: review
 persona: non-role-learner
 reference_case: A
@@ -86,7 +86,7 @@ The threat model, scored risk register, and evidence pack this chain produces ar
 - Alternatives: EPAM DIAL gateway
 - If you don't have access: walk the OWASP LLM Top 10 by hand against each AI-surface property
 
-**Challenge.** Your asset list shows what is at risk; the OWASP LLM Top 10 turns it into a named threat list. Run the ten checks against the AI surface you tagged, then add the classical threats your scanners and architect already flag. A finding you cannot place under one of the ten is a classical finding — route it to the general pass, not the AI list.
+**Challenge.** Your asset list shows what is at risk; the OWASP LLM Top 10 gives you a prioritised checklist, not a complete threat taxonomy. Run the ten checks against the AI surface you tagged, then keep additional AI, agentic, and classical threats from the rest of the threat-modeling pass.
 
 **Input.** `00-assets.md` from K 9.W.1.
 ```yaml
@@ -95,7 +95,7 @@ consumes_from: 9.W.1
 dependency_fallback: artefacts/900-wide/_fallbacks/9.W.1.sample.md
 ```
 
-**Goal.** Produce `01-threats.md` (columns: Threat / OWASP category or "classical" / CIA property / Asset / Notes) with 8–15 distinct, concrete threats — at least one for each AI-surface property present, plus the classical threats that matter.
+**Goal.** Produce `01-threats.md` (columns: Threat / OWASP category, other named taxonomy, or "classical" / CIA property / Asset / Notes) with 8–15 distinct, concrete threats — at least one for each AI-surface property present, plus the classical threats that matter.
 
 **Superpower moment.** You can turn a feature's surface into a named list of how it gets attacked, each threat mapped to what it puts at risk.
 
@@ -107,7 +107,7 @@ dependency_fallback: artefacts/900-wide/_fallbacks/9.W.1.sample.md
 
 **Tips:**
 - Vague threats ("the model could be attacked") → name the vector: "a user pastes instructions into the chat that override the system prompt and make the assistant reveal another customer's order (LLM01; Confidentiality; order history)."
-- A finding with no OWASP category and no classical label → every row is one or the other; if it is neither, you have not finished the check.
+- A finding with no OWASP category → do not force it into the Top 10 or call it classical by default; label another named AI or agentic taxonomy, or escalate it for classification.
 - Listing all ten OWASP categories whether or not they apply → keep only the categories the feature's AI surface actually exposes; a feature with no agent and no retrieval carries neither LLM06 (Excessive Agency) nor LLM08 (Vector and Embedding Weaknesses).
 
 **Outcome.** You can turn a feature's surface into a named threat list, each mapped to its OWASP category, CIA property, and asset.
@@ -142,11 +142,11 @@ dependency_fallback: artefacts/900-wide/_fallbacks/9.W.2.sample.md
 
 **Steps.**
 1. Set up columns: `#`, `Threat`, `OWASP / classical`, `CIA`, `Asset`, `Likelihood (1–5)`, `L rationale`, `Impact (1–5)`, `I rationale`, `Severity (L×I)`, `Notes`. Severity bands: 1–4 = Low; 5–9 = Medium; 10–14 = High; 15–25 = Critical.
-2. Score every threat from `01-threats.md`. Write one-sentence rationales for Likelihood and Impact. Force at least two extremes per axis — if everything lands at 3, the register is useless.
+2. Score every threat from `01-threats.md`. Write one-sentence rationales for Likelihood and Impact using the same anchors: required access, exploit availability, exposed records or actions, and recovery cost. Do not force a distribution.
 3. Identify the top critical threat. In a `Blast radius` note next to it: what data could leak, what actions could fire, how many users or systems are at risk — as a count.
 
 **Tips:**
-- Everything scored 3 × 3 → force two extremes per axis, ≥2 threats scoring low (1–2) on Likelihood and ≥2 scoring high (4–5) on Impact, each with a rationale: "T-3 scores 1 on Likelihood — exploit needs insider write access. T-7 scores 5 — automated injection tools are publicly available."
+- Everything scored 3 × 3 → challenge each rationale against the shared anchors. Keep `3 × 3` where the evidence supports it, record uncertainty, and ask the security or product owner to calibrate the project method rather than manufacturing extremes.
 - Blast radius in adjectives ("many users") → replace with a count: "all ~1,400 stores' POS connections; up to 12,000 employees; 22 regional data sets."
 - Scoring Likelihood from "has it happened to us yet" → score on whether the exploit is automatable and needs no special access today, not on your incident history; an unexploited threat with public tooling is still Likelihood 4–5.
 
@@ -183,7 +183,7 @@ dependency_fallback: artefacts/900-wide/_fallbacks/9.W.3.sample.md
 **Steps.**
 1. Copy the top-critical row from `02-risks.xlsx` to the top of `03-mitigation.md` — L×I score and blast-radius note.
 2. Propose one control per class. For each, name: (a) what it does, (b) which threat property it closes, (c) why it matches the threat's CIA property and OWASP category.
-3. Name one accountable individual per control and a concrete deadline within 30 days. If you cannot name an individual, the control is not mitigated.
+3. Name one accountable individual per control and a concrete deadline from the project risk policy. If no policy exists, use 30 days as the course starting point for High residual risk and ask an authorised owner to confirm or replace it. If you cannot name an individual, the control is not mitigated.
 4. Write the residual-risk statement using the five-field contract from Block 4: Risk statement (cause / event / consequence), Named owner, Expiry date, Re-evaluation triggers, Approver.
 
 **Tips:**

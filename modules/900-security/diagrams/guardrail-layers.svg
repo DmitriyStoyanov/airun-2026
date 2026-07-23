@@ -9,7 +9,7 @@
   <!-- Header -->
   <rect x="0" y="0" width="880" height="46" rx="10" fill="#1a1a2e"/>
   <rect x="0" y="34" width="880" height="12" fill="#1a1a2e"/>
-  <text x="440" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Agentic Guardrails — four layers, applied in sequence</text>
+  <text x="440" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">Agentic Guardrails — four layers, applied in sequence</text>
 
   <!-- Trigger sublabels -->
   <text x="117" y="70" text-anchor="middle" font-size="9" font-style="italic" fill="#888">before user input</text>

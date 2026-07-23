@@ -41,10 +41,10 @@
   <line x1="603" y1="116" x2="646" y2="92" stroke="#4a9e58" stroke-width="1.5" marker-end="url(#lg1)"/>
 
   <!-- Impact analysis callout: rename silver_sales.amount -->
-  <rect x="20" y="155" width="720" height="50" fill="#fff8e6" stroke="#c9956a" stroke-width="1" rx="5"/>
-  <text x="380" y="174" text-anchor="middle" font-weight="600" fill="#7a4a1e" font-size="12">Impact analysis before renaming silver_sales.amount → silver_sales.net_amount</text>
-  <text x="380" y="193" text-anchor="middle" fill="#7a4a1e" font-size="11">Upstream: Source A (raw amount field) → no change needed in bronze</text>
-  <text x="380" y="207" text-anchor="middle" fill="#7a4a1e" font-size="11">Downstream: gold_kpi (SUM(amount) breaks) · gold_dim (joins ok) · Dashboard (formula breaks) — 3 consumers to notify</text>
+  <rect x="20" y="150" width="720" height="62" fill="#fff8e6" stroke="#c9956a" stroke-width="1" rx="5"/>
+  <text x="380" y="169" text-anchor="middle" font-weight="600" fill="#7a4a1e" font-size="12">Impact analysis before renaming silver_sales.amount → silver_sales.net_amount</text>
+  <text x="380" y="187" text-anchor="middle" fill="#7a4a1e" font-size="10">Upstream: Source A keeps its raw amount field; bronze needs no change.</text>
+  <text x="380" y="203" text-anchor="middle" fill="#7a4a1e" font-size="10">Affected: gold_kpi and Dashboard break · gold_dim stays compatible · notify the affected owners.</text>
 
   <!-- Change management workflow -->
   <text x="380" y="232" text-anchor="middle" font-weight="600" fill="#333" font-size="12">Schema Change Management Workflow</text>

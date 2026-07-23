@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 410" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="820" height="410" fill="#fafafa" rx="8"/>
+
+  <text x="410" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">The six-block delivery system — one whole</text>
+
+  <!-- Group label: base -->
+  <text x="20" y="50" font-size="11" font-weight="600" fill="#1d5f8a">▸ The base — how delivery runs</text>
+
+  <!-- Base block 1 -->
+  <rect x="20" y="60" width="252" height="126" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5" rx="6"/>
+  <circle cx="44" cy="84" r="12" fill="#5b9ec9"/>
+  <text x="44" y="88" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">1</text>
+  <text x="66" y="88" font-size="12" font-weight="600" fill="#1d5f8a">Recurring activities</text>
+  <text x="36" y="122" font-size="10" fill="#333">scope · risk · stakeholder ·</text>
+  <text x="36" y="138" font-size="10" fill="#333">delivery execution —</text>
+  <text x="36" y="154" font-size="10" fill="#333">run every sprint</text>
+
+  <!-- Base block 2 -->
+  <rect x="284" y="60" width="252" height="126" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5" rx="6"/>
+  <circle cx="308" cy="84" r="12" fill="#5b9ec9"/>
+  <text x="308" y="88" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">2</text>
+  <text x="330" y="88" font-size="12" font-weight="600" fill="#1d5f8a">Three delivery levers</text>
+  <text x="300" y="122" font-size="10" fill="#333">Direction · Economics ·</text>
+  <text x="300" y="138" font-size="10" fill="#333">Conditions —</text>
+  <text x="300" y="154" font-size="10" fill="#333">measured, not asserted</text>
+
+  <!-- Base block 3 -->
+  <rect x="548" y="60" width="252" height="126" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1.5" rx="6"/>
+  <circle cx="572" cy="84" r="12" fill="#5b9ec9"/>
+  <text x="572" y="88" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">3</text>
+  <text x="594" y="88" font-size="12" font-weight="600" fill="#1d5f8a">Stakeholder field</text>
+  <text x="564" y="122" font-size="10" fill="#333">cadence from</text>
+  <text x="564" y="138" font-size="10" fill="#333">interest × influence,</text>
+  <text x="564" y="154" font-size="10" fill="#333">not the org chart</text>
+
+  <!-- Group label: cross-cutting -->
+  <text x="20" y="208" font-size="11" font-weight="600" fill="#55237d">▸ Cross-cutting — these three apply across all three base blocks</text>
+
+  <!-- Cross-cutting band 4 -->
+  <rect x="20" y="216" width="780" height="44" fill="#ede0f5" stroke="#8b5db8" stroke-width="1.5" rx="6"/>
+  <circle cx="44" cy="238" r="12" fill="#8b5db8"/>
+  <text x="44" y="242" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">4</text>
+  <text x="66" y="234" font-size="12" font-weight="600" fill="#55237d">AI &amp; human decisions</text>
+  <text x="66" y="250" font-size="10" fill="#333">AI drafts first-pass delivery work; commitments, escalation &amp; people decisions stay human-owned</text>
+
+  <!-- Cross-cutting band 5 -->
+  <rect x="20" y="266" width="780" height="44" fill="#ede0f5" stroke="#8b5db8" stroke-width="1.5" rx="6"/>
+  <circle cx="44" cy="288" r="12" fill="#8b5db8"/>
+  <text x="44" y="292" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">5</text>
+  <text x="66" y="284" font-size="12" font-weight="600" fill="#55237d">Maturity &amp; adoption</text>
+  <text x="66" y="300" font-size="10" fill="#333">score five framework dimensions (L0–L3); three named roles move the score</text>
+
+  <!-- Cross-cutting band 6 -->
+  <rect x="20" y="316" width="780" height="44" fill="#ede0f5" stroke="#8b5db8" stroke-width="1.5" rx="6"/>
+  <circle cx="44" cy="338" r="12" fill="#8b5db8"/>
+  <text x="44" y="342" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">6</text>
+  <text x="66" y="334" font-size="12" font-weight="600" fill="#55237d">Two-way contract</text>
+  <text x="66" y="350" font-size="10" fill="#333">what the manager owes the team ↔ the evidence every role returns on its cadence</text>
+
+  <!-- Footer distinction -->
+  <text x="410" y="388" text-anchor="middle" font-size="10" fill="#888">The levers test whether the commitment is defensible; the framework dimensions score AI adoption — not the same axis.</text>
+</svg>

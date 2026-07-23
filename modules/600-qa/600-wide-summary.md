@@ -5,7 +5,7 @@ track: wide
 prerequisites: [10, 20, 100, 200, 300, 400, 500]
 time_minutes: 50
 page_budget: 1.5-2-a4
-last_reviewed: 2026-06-18
+last_reviewed: 2026-07-12
 ---
 
 # Module 600 — Quality · Wide Summary
@@ -38,7 +38,7 @@ The track runs in ten short blocks — here is each in brief.
 - **Execution (Block 5).** An AI browser agent drives the cases through the running app and hands back a step trace. Read the trace, not the "passed" summary, and remember that "all green" hides which of the five test families — UI, API, Data, Integration, non-functional — actually ran.
 - **Defects you can reproduce (Block 6).** A useful defect report has six fields every time, with steps trimmed to the minimal condition that triggers the failure. Severity (how bad it is when it hits) and priority (how soon you fix it) are independent axes and stay your call — AI drafts the entry, not the sev/pri.
 - **Root cause vs symptom (Block 7).** Root cause names the condition, not the symptom — "the payment call carried no idempotency key," not "it is sometimes slow." A guard test built from that condition, plus three or four variations, stops the bug returning through a neighbouring case.
-- **Test report and improvement backlog (Block 8).** The report exists to support a ship decision, in four sections — coverage, pass rate, top problem areas, and a five-item ranked backlog. "More testing" is not a backlog item; name which test, against which input, would have caught the defect.
+- **Test report and improvement backlog (Block 8).** The report exists to support a ship decision, in six sections — coverage, pass rate, top problem areas, a five-item ranked backlog, residual risk, and a release recommendation. "More testing" is not a backlog item; name which test, against which input, would have caught the defect.
 - **Production monitoring (Block 9).** Testing stops at release; monitoring takes over with three signal classes — user-reported, system-observed, and business-metric. Every alert rule names a number and a duration. The business-metric row catches the silent regression that returns a clean 200 while quietly halving checkout completion.
 - **Testing AI features — the Deep path (Block 10).** When the feature itself calls a model, ordinary testing is necessary but not sufficient, because the model can answer the same input differently each time and there is no exact output to assert. Five disciplines sit on top — rubric + golden set, LLM-as-judge, red-team, drift monitoring, and bias spot-check — taught in the Deep path.
 

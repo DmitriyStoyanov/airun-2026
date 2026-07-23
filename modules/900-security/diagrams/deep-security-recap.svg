@@ -3,7 +3,7 @@
 
   <rect x="0" y="0" width="860" height="46" rx="10" fill="#1a1a2e"/>
   <rect x="0" y="34" width="860" height="12" fill="#1a1a2e"/>
-  <text x="430" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" letter-spacing="0.3">Deep Security — Recap</text>
+  <text x="430" y="27" text-anchor="middle" font-size="14" font-weight="600" fill="#fff" letter-spacing="0.3">Deep Security — Recap</text>
 
   <rect x="24" y="58" width="812" height="50" rx="6" fill="#ede0f5" stroke="#8b5db8"/>
   <text x="40" y="77" font-size="9" font-weight="700" fill="#8b5db8" letter-spacing="0.5">MENTAL MODEL</text>

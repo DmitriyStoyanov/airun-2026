@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 372" font-family="system-ui,sans-serif" font-size="12">
-  <rect width="820" height="372" fill="#fafafa" rx="8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 464" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="820" height="464" fill="#fafafa" rx="8"/>
   <defs>
     <marker id="acba--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
       <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
@@ -38,11 +38,16 @@
   <text x="38" y="294" font-size="10.5" font-weight="600" fill="#1d5f8a">(a) Observable behaviour</text>
   <text x="38" y="312" font-size="10" fill="#333">named — not a wish</text>
   <rect x="286" y="272" width="248" height="84" fill="#eef4f8" stroke="#cdddea" rx="4"/>
-  <text x="300" y="294" font-size="10.5" font-weight="600" fill="#1d5f8a">(b) Risk flagged on the story</text>
-  <text x="300" y="312" font-size="10" fill="#333">revenue · regulatory ·</text>
-  <text x="300" y="330" font-size="10" fill="#333">customer-facing or not</text>
+  <text x="300" y="294" font-size="10.5" font-weight="600" fill="#1d5f8a">(b) User and risk named</text>
+  <text x="300" y="312" font-size="10" fill="#333">revenue · regulatory exposure</text>
   <rect x="548" y="272" width="248" height="84" fill="#eef4f8" stroke="#cdddea" rx="4"/>
-  <text x="562" y="294" font-size="10.5" font-weight="600" fill="#1d5f8a">(c) Upstream artefacts ready</text>
-  <text x="562" y="312" font-size="10" fill="#333">API contract · test data ·</text>
-  <text x="562" y="330" font-size="10" fill="#333">personas</text>
+  <text x="562" y="294" font-size="10.5" font-weight="600" fill="#1d5f8a">(c) Sized for the test depth</text>
+  <text x="562" y="312" font-size="10" fill="#333">the team can plan depth</text>
+  <rect x="155" y="366" width="248" height="84" fill="#eef4f8" stroke="#cdddea" rx="4"/>
+  <text x="169" y="388" font-size="10.5" font-weight="600" fill="#1d5f8a">(d) Upstream artefacts ready</text>
+  <text x="169" y="406" font-size="10" fill="#333">API contract · test data ·</text>
+  <text x="169" y="424" font-size="10" fill="#333">personas</text>
+  <rect x="417" y="366" width="248" height="84" fill="#eef4f8" stroke="#cdddea" rx="4"/>
+  <text x="431" y="388" font-size="10.5" font-weight="600" fill="#1d5f8a">(e) Test item &amp; QA env</text>
+  <text x="431" y="406" font-size="10" fill="#333">both ready to run</text>
 </svg>

@@ -1,40 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 384" font-family="system-ui,sans-serif" font-size="12">
   <rect width="820" height="384" fill="#fafafa" rx="8"/>
 
-  <text x="410" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Wide Theory recap — the architect's materials at a glance</text>
+  <text x="410" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Wide Theory recap — four activities, five takeaways</text>
 
   <!-- Mental model strip -->
   <rect x="20" y="42" width="780" height="52" fill="#ede0f5" stroke="#8b5db8" rx="6"/>
-  <text x="410" y="66" text-anchor="middle" font-size="12" font-weight="600" fill="#55237d">Architecture produces the materials your AI tools consume —</text>
-  <text x="410" y="84" text-anchor="middle" font-size="12" font-weight="600" fill="#55237d">if it's not in the repo in a structured format, it doesn't exist for an agent.</text>
+  <text x="410" y="66" text-anchor="middle" font-size="12" font-weight="600" fill="#55237d">Four activities produce five core materials for people and authorised agents:</text>
+  <text x="410" y="84" text-anchor="middle" font-size="12" font-weight="600" fill="#55237d">context pack · diagrams · boundary contracts · ADRs · enforceable NFRs.</text>
 
   <!-- Chip 1 -->
   <rect x="20" y="106" width="780" height="46" fill="#eef5fc" stroke="#cde1f0" rx="6"/>
   <circle cx="46" cy="129" r="14" fill="#5b9ec9"/>
   <text x="46" y="133" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">1</text>
-  <text x="72" y="126" font-size="11" fill="#333">Discovery comes first — surface tribal knowledge into a</text>
-  <text x="72" y="143" font-size="11" fill="#333">version-controlled context pack before any diagram or decision.</text>
+  <text x="72" y="126" font-size="11" fill="#333">Constraint discovery starts first, then iterates — surface tribal knowledge</text>
+  <text x="72" y="143" font-size="11" fill="#333">into a version-controlled context pack, challenge list, and current-state map.</text>
 
   <!-- Chip 2 -->
   <rect x="20" y="160" width="780" height="46" fill="#eef5fc" stroke="#cde1f0" rx="6"/>
   <circle cx="46" cy="183" r="14" fill="#5b9ec9"/>
   <text x="46" y="187" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">2</text>
-  <text x="72" y="180" font-size="11" fill="#333">Solution structure = diagrams-as-code (C4) + boundaries as explicit</text>
-  <text x="72" y="197" font-size="11" fill="#333">contracts — MCP for an agent's reach, a Skill for the procedure.</text>
+  <text x="72" y="180" font-size="11" fill="#333">Solution structure maintains the diagrams-as-code and adds boundary contracts —</text>
+  <text x="72" y="197" font-size="11" fill="#333">MCP exposes tools &amp; resources; the contract governs; a Skill packages procedure.</text>
 
   <!-- Chip 3 -->
   <rect x="20" y="214" width="780" height="46" fill="#eef5fc" stroke="#cde1f0" rx="6"/>
   <circle cx="46" cy="237" r="14" fill="#5b9ec9"/>
   <text x="46" y="241" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">3</text>
-  <text x="72" y="234" font-size="11" fill="#333">A decision record captures what, why, and what was rejected — its</text>
-  <text x="72" y="251" font-size="11" fill="#333">Agent-Readable Summary turns it into a constraint an agent applies.</text>
+  <text x="72" y="234" font-size="11" fill="#333">An ADR captures what, why, and what was rejected; the course's</text>
+  <text x="72" y="251" font-size="11" fill="#333">Agent-Readable Summary extension gives agents the durable constraint.</text>
 
   <!-- Chip 4 -->
   <rect x="20" y="268" width="780" height="46" fill="#eef5fc" stroke="#cde1f0" rx="6"/>
   <circle cx="46" cy="291" r="14" fill="#5b9ec9"/>
   <text x="46" y="295" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">4</text>
-  <text x="72" y="288" font-size="11" fill="#333">An NFR is a number with an enforcement chain, not a wish (fitness</text>
-  <text x="72" y="305" font-size="11" fill="#333">function → CI gate); cost and quality are the new AI budget families.</text>
+  <text x="72" y="288" font-size="11" fill="#333">An enforceable NFR entry has six fields — metric/invariant, target, conditions,</text>
+  <text x="72" y="305" font-size="11" fill="#333">enforcement, owner, review trigger; the governed set records source, freshness, status.</text>
 
   <!-- Chip 5 -->
   <rect x="20" y="322" width="780" height="46" fill="#eef5fc" stroke="#cde1f0" rx="6"/>

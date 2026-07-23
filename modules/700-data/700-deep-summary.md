@@ -5,7 +5,7 @@ track: deep
 prerequisites: [10, 20, 100, 200, 300, 400, 500, 600]
 time_minutes: 180
 page_budget: 2-3-a4
-last_reviewed: 2026-06-18
+last_reviewed: 2026-07-12
 ---
 
 # Module 700 — Data · Deep summary
@@ -49,13 +49,13 @@ The track runs ten data-delivery disciplines in EPAM ADLC phase order, grouped i
 
 | Term | Plain meaning |
 |---|---|
-| [ADLC](../000-glossary.md#analytics-development-lifecycle-adlc) | EPAM's Analytics Development Life Cycle — the eight-phase data-delivery lifecycle this track maps to. |
-| [Medallion (bronze/silver/gold)](../000-glossary.md#medallion-architecture) | The three-layer pipeline pattern: raw landing → cleaned → business-ready tables. |
-| [STTM](../000-glossary.md#sttm-source-to-target-mapping) | Source-to-target mapping — the per-column spec of source, transformation, business rule, and type. |
-| [ODCS](../000-glossary.md#odcs-open-data-contract-standard) | Open Data Contract Standard — a machine-readable YAML contract validated on every pipeline run. |
-| [SCD Type 2](../000-glossary.md#scd-type-2-slowly-changing-dimension) | Slowly Changing Dimension Type 2 — preserves history with `valid_from` / `valid_to` / `is_current`. |
-| [DAX](../000-glossary.md#dax-data-analysis-expressions) | Power BI's formula language; a measure defines a metric once for every visual that references it. |
-| [Semantic model](../000-glossary.md#semantic-model) | The relationships-and-measures layer a Power BI report sits on over gold tables. |
+| **ADLC** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#analytics-development-lifecycle-adlc`) | EPAM's Analytics Development Life Cycle — the eight-phase data-delivery lifecycle this track maps to. |
+| **Medallion architecture** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#medallion-architecture`) | The three-layer pipeline pattern: raw landing → cleaned → business-ready tables. |
+| **STTM** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#sttm-source-to-target-mapping`) | Source-to-target mapping — the per-column spec of source, transformation, business rule, and type. |
+| **ODCS** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#odcs-open-data-contract-standard`) | Open Data Contract Standard — a machine-readable YAML contract validated on every pipeline run. |
+| **SCD Type 2** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#scd-type-2-slowly-changing-dimension`) | Slowly Changing Dimension Type 2 — preserves history with `valid_from` / `valid_to` / `is_current`. |
+| **DAX** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#dax-data-analysis-expressions`) | Power BI's formula language; a measure defines a metric once for every visual that references it. |
+| **Semantic model** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#semantic-model`) | The relationships-and-measures layer a Power BI report sits on over gold tables. |
 | Grain | The level of detail one fact row represents (e.g. one order line). |
 | DAG | Directed acyclic graph — pipeline jobs as nodes, dependencies as edges. |
 | Dead-letter | The quarantine location an ingestion job routes records that fail ingress validation. |

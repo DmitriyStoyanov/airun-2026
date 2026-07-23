@@ -8,7 +8,7 @@
 
   <rect x="0" y="0" width="820" height="46" rx="10" fill="#1a1a2e"/>
   <rect x="0" y="34" width="820" height="12" fill="#1a1a2e"/>
-  <text x="410" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" letter-spacing="0.3">AI Autonomy Tiers — escalating governance</text>
+  <text x="410" y="27" text-anchor="middle" font-size="14" font-weight="600" fill="#fff" letter-spacing="0.3">AI Autonomy Tiers — escalating governance</text>
   <text x="410" y="64" text-anchor="middle" font-size="10" fill="#666">A human classifies the tier · more autonomy → more governance required</text>
 
   <line x1="272" y1="322" x2="292" y2="322" stroke="#999" stroke-width="1.5" marker-end="url(#autonomy--arrow)"/>

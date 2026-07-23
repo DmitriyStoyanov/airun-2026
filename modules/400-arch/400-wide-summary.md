@@ -5,7 +5,7 @@ track: wide
 prerequisites: [10, 20, 100, 200, 300]
 time_minutes: 50
 page_budget: 1.5-a4
-last_reviewed: 2026-06-18
+last_reviewed: 2026-07-12
 ---
 
 # Module 400 — Architecture · Wide Summary
@@ -35,8 +35,8 @@ The track runs in four short blocks plus the tool that produces them — here's 
 - **Discovery (Block 1).** The architect's first job: surface what the team knows but never wrote down into a four-layer context pack — business, product, engineering, regulatory — that an agent can read. Implicit constraints are the biggest risk to AI-assisted delivery, and the quality test is whether an agent could ingest the artefact directly and produce measurably better output. Discovery also produces a challenge list and a current-state map; without the challenge list, the pack is a description, not a diagnosis.
 - **Solution structure (Block 2).** How the system's parts relate, written as diagrams-as-code (C4 in the repo) instead of PNGs in slides, so agents can parse, diff, and update them. Integration boundaries become explicit contracts — MCP gives an agent its reach, a Skill gives it a repeatable procedure — instead of "ask Team B." A prior decision sits above all of it: pick the simplest feature shape that fits (standard service, automation, workflow, or agent).
 - **Decisions / ADRs (Block 3).** A decision record captures what was decided, why, and what was rejected, living in the repo as markdown rather than a wiki page. The line that matters is the Agent-Readable Summary — it turns a document for humans into a constraint a tool applies, so the AI stops re-proposing options the team already rejected. Accepted ADRs are never edited; a new ADR supersedes them.
-- **NFR budgets (Block 4).** "Should be fast" becomes a number with units across five families — latency, cost, quality, reliability, and security & compliance — backed by an enforcement chain (budget → fitness function → CI gate). Cost and quality are new families AI features add, because LLM calls cost money per request and their output varies every time.
-- **EPAM Technology Copilot (the tool behind the materials).** EPAM's official tool for producing all four materials: feed it an engagement's existing documents and it mines and generates Business, Product, Architecture, and Engineering context, exposed through one MCP server every role's tools can read. The judgment stays human — the tool drafts the materials; the architect still decides which option, which boundary, which budget.
+- **NFR definition and enforcement (Block 4).** "Should be fast" becomes a complete requirement: metric or invariant, target, conditions, and enforcement across five families — latency, cost, quality, reliability, and security & compliance. Cost and quality already exist in software architecture; AI makes per-request cost and statistically evaluated output quality first-class operating constraints.
+- **EPAM Technology Copilot (implementation example).** Technology Copilot is one implementation path for mining and drafting the module's five materials from existing project documents. It generates four linked context sets — Business, Product, Architecture, and Engineering — and exposes them through an MCP server as the access mechanism. A separate boundary contract governs roles, permissions, data scope, rate limits, ownership, and escalation. The tool drafts; the architect reviews, corrects, and decides.
 
 ![The four materials in the order an architect produces them — Discovery (→ context pack and challenge list) feeds Solution structure (→ C4 and boundary contracts), which feeds Decisions/ADRs (→ constraints with Agent-Readable Summaries), which feeds NFR budgets (→ numbers with an enforcement chain); all four land in the repo, where every downstream role's AI tools read them.](diagrams/wide-summary-materials-flow.svg)
 

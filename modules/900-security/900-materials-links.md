@@ -38,6 +38,7 @@
 | E-R2 | Microsoft — *Threat Modeling AI/ML Systems and Dependencies* (Marshall, Parikh, Kiciman & Siva Kumar, 2019) | [link](https://learn.microsoft.com/en-us/security/engineering/threat-modeling-aiml) | Block 2 (canonical SDL-on-AI extension) | 📖 Pre-reading (⏱ ~30 min) |
 | E-R3 | OWASP Risk Rating Methodology | [link](https://owasp.org/www-community/OWASP_Risk_Rating_Methodology) | Block 2 (rubric source) | 📌 Required (⏱ ~10 min) |
 | E-R4 | NIST AI 100-1 — AI Risk Management Framework 1.0 | [link](https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf) | Block 6 | 📖 Pre-reading (⏱ ~30 min) |
+| E-R5 | European Commission — *Navigating the AI Act* | [link](https://digital-strategy.ec.europa.eu/en/faqs/navigating-ai-act) | Block 6 (classification orientation) | 📌 Required (⏱ ~10 min) |
 
 ### External references (additional)
 
@@ -104,6 +105,58 @@ The Wide kata series (K 9.W.1 → K 9.W.5) runs on **any solution** — a real p
 | W-4 | **Mobile-app backend** | A mobile client talking to an auth service and a backend-for-frontend over a public API. | device ↔ API; API ↔ auth service; service ↔ data store |
 
 > 📌 Meridian Retail Group — **Reference Cases** — Case A (Learn portal or curriculum repo: `./modules/001-reference-cases.md#case-a--omnichannel-commerce-platform-for-a-global-retailer`) maps to W-1 — the checkout and order-processing service. Kepler Insurance — **Reference Cases** — Case B (Learn portal or curriculum repo: `./modules/001-reference-cases.md#case-b--cloud-to-cloud-migration-of-50-legacy-applications`) maps to W-2/W-4 — the claims-intake web service. Use a reference case if you don't have a real project to model.
+
+---
+
+## Copy-ready security evidence review prompt
+
+Use this prompt after K 9.W.5 to review the five Wide artefacts before security intake.
+
+```text
+ROLE
+You are reviewing a delivery-team security evidence chain.
+You draft findings. Accountable humans make risk, legal, release, and kill-switch decisions.
+
+APPROVED INPUTS
+Use only these supplied artefacts:
+- solution description and architect-approved DFD;
+- 00-assets.md;
+- 01-threats.md;
+- 02-risks.xlsx or .csv;
+- 03-mitigation.md;
+- 04-evidence.md;
+- approved usage, intake, and gateway policies;
+- cited scanner output, logs, commits, and test results.
+
+TASK
+Determine whether the top-ranked risk is traced from asset and threat
+through control design to reproducible evidence.
+
+REQUIRED OUTPUT
+Return these sections:
+1. Scope and source inventory.
+2. Asset and AI-surface check.
+3. Threat classification: OWASP category, another named taxonomy, or classical; CIA property; asset.
+4. Risk-scoring check: Likelihood, Impact, band, rationale, and blast-radius count.
+5. Control triple: preventive, detective, responsive, and protected property.
+6. Residual-risk contract: statement, named owner, expiry, triggers, approver.
+7. Verification: implementation reference, exact command, bypass input, output, date.
+8. Governance: approved gateway/intake, licence flags, EU AI Act question, escalation owner.
+9. Operations: kill-switch owner, out-of-band path, last test, and three project-calibrated alerts.
+10. Verdict: READY / READY WITH CONDITIONS / BLOCKED, with ordered reasons.
+
+EVIDENCE RULES
+- Cite each claim as file:line, spreadsheet row, commit SHA, log path, or test ID.
+- Separate direct evidence from inference.
+- Mark absent proof as MISSING EVIDENCE — OWNER NEEDED.
+- List conflicts, assumptions, and unverified claims.
+- Never turn design intent into evidence of implementation.
+
+HUMAN DECISION BOUNDARY
+Do not accept residual risk, approve release, classify legal obligations,
+choose the client risk appetite, or operate a kill switch.
+Name the accountable human for each decision.
+```
 
 ---
 

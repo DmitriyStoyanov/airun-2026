@@ -20,8 +20,8 @@
   <!-- Relationship lines -->
   <line x1="118" y1="100" x2="134" y2="100" stroke="#c9956a" stroke-width="1.5"/>
   <text x="126" y="135" text-anchor="middle" fill="#c9956a" font-size="10">places</text>
-  <line x1="178" y1="118" x2="178" y2="152" stroke="#c9956a" stroke-width="1.5" stroke-dasharray="3,2"/>
-  <text x="168" y="140" fill="#888" font-size="9">contains</text>
+  <polyline points="178,118 178,136 118,170" fill="none" stroke="#c9956a" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <text x="138" y="146" fill="#888" font-size="9">contains</text>
 
   <text x="126" y="228" text-anchor="middle" fill="#7a4a1e" font-size="10">AI helps: ask "what entities</text>
   <text x="126" y="241" text-anchor="middle" fill="#7a4a1e" font-size="10">does this domain have?"</text>

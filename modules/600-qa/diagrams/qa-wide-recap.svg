@@ -41,8 +41,8 @@
   <rect x="30" y="348" width="420" height="44" fill="#eef4f8" stroke="#cdddea" rx="6"/>
   <circle cx="52" cy="370" r="12" fill="#5b9ec9"/>
   <text x="52" y="374" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">6</text>
-  <text x="74" y="366" font-size="10.5" fill="#333">A defect you cannot reproduce in three steps is a</text>
-  <text x="74" y="381" font-size="10.5" fill="#333">story, not a defect.</text>
+  <text x="74" y="366" font-size="10.5" fill="#333">A defect needs a reproduction path or evidence —</text>
+  <text x="74" y="381" font-size="10.5" fill="#333">trim the steps to the smallest known trigger.</text>
 
   <!-- right column chips 7-11 -->
   <rect x="470" y="98" width="420" height="44" fill="#eef4f8" stroke="#cdddea" rx="6"/>
@@ -72,8 +72,8 @@
   <rect x="470" y="298" width="420" height="44" fill="#eef4f8" stroke="#cdddea" rx="6"/>
   <circle cx="492" cy="320" r="12" fill="#5b9ec9"/>
   <text x="492" y="324" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">11</text>
-  <text x="514" y="316" font-size="10.5" fill="#333">Engineers own the most — the CI gate, the automated</text>
-  <text x="514" y="331" font-size="10.5" fill="#333">suite, and the guard test in the same PR as the fix.</text>
+  <text x="514" y="316" font-size="10.5" fill="#333">Engineers own code-level enforcement — the CI gate,</text>
+  <text x="514" y="331" font-size="10.5" fill="#333">automated suite, and guard test in the fix PR.</text>
 
   <text x="680" y="374" text-anchor="middle" font-size="10" fill="#888">When the feature is itself an AI feature, the Deep path adds rubric, eval,</text>
   <text x="680" y="388" text-anchor="middle" font-size="10" fill="#888">red-team, drift, and bias on top of all of the above.</text>

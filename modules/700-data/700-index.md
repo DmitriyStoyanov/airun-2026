@@ -3,7 +3,7 @@ type: role-module
 module_id: 700
 title: Data
 created: 2026-05-26
-last_reviewed: 2026-06-18
+last_reviewed: 2026-07-23
 status: review
 role_focus: [data-engineer, analytics-engineer, ml-engineer, data-scientist]
 audience_wide: all
@@ -44,7 +44,7 @@ Most modules in this course treat data as something your role consumes — a das
 
 ## 0 — Role Context
 
-> **How to read this section.** Two audiences share it. If Data is your role, this is your own role description — read it as the L3 standard you produce against. If you take this module Wide — PROD/BA, design, architecture, engineering, QA, infrastructure, security, delivery, or management — read it to understand the role you collaborate with and the evidence a trustworthy data product should hand you. You are not expected to build the pipeline; you are expected to recognise a governed data product and ask for the lineage, contract, and quality guarantees when they are missing.
+> **How to read this section.** Two audiences share it. If Data is your role, this is your own role description — read it as the L3 standard you produce against. If you take this module Wide — PROD/BA, design, architecture, engineering, QA, infrastructure, security, delivery, or management — read it to understand the role you collaborate with and the evidence a trustworthy data product should hand you. You build one small synthetic pipeline with AI to see the evidence at each layer; you are not expected to design a production pipeline. Your target is to recognise a governed data product and ask for lineage, contracts, and quality guarantees when they are missing.
 
 This section is anchored to the EPAM ADLC (Analytics Development Life Cycle) — the data-delivery lifecycle framework that structures how EPAM runs data projects from discovery to operation. The phase names and the discipline areas below come from it; the Materials and Links file points to the source.
 
@@ -130,7 +130,7 @@ At L3 the workflow restructures around specification files, contracts, and an au
 - **Lineage as generated infrastructure.** Lineage is auto-generated from pipeline code on every CI run and published to the catalog. When a source schema changes, an agent detects affected downstream datasets, drafts an impact analysis, and prepares consumer notifications — with human approval before they are sent.
 - **The metric as a served product.** Gold-layer numbers are exposed through a dashboard or API endpoint that downstream roles consume directly, not a one-off export.
 
-The Wide path teaches you to *recognise and evaluate* a governed data product. The Deep path teaches you to *build* it.
+The Wide path uses one small synthetic pipeline to teach you to *recognise and evaluate* a governed data product. The Deep path teaches you to *design, build, and operate* one for production.
 
 ---
 

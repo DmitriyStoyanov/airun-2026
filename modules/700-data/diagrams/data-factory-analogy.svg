@@ -42,7 +42,7 @@
   <!-- Analogy labels -->
   <text x="100" y="150" text-anchor="middle" fill="#c9956a" font-size="10">timber</text>
   <text x="325" y="150" text-anchor="middle" fill="#5b9ec9" font-size="10">sawmill</text>
-  <text x="555" y="150" text-anchor="middle" fill="#4a9e58" font-size="10">graded lumber → furniture</text>
+  <text x="555" y="150" text-anchor="middle" fill="#4a9e58" font-size="10">furniture (chairs)</text>
 
   <defs>
     <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">

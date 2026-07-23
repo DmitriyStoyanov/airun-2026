@@ -33,7 +33,7 @@
   <rect x="40" y="192" width="680" height="66" fill="#d8eaf6" stroke="#5b9ec9" rx="4"/>
   <text x="58" y="218" font-size="13" font-weight="600" fill="#1d5f8a">Layer 2 — LLM-as-judge</text>
   <text x="58" y="240" font-size="10.5" fill="#444">Scores each output per rubric rule (1–5) with brief reasoning</text>
-  <text x="702" y="218" text-anchor="end" font-size="10" fill="#1d5f8a">Cents/input · seconds</text>
+  <text x="702" y="218" text-anchor="end" font-size="10" fill="#1d5f8a">Costs tokens · adds latency</text>
   <text x="702" y="240" text-anchor="end" font-size="9.5" fill="#777">pass → accept</text>
 
   <line x1="120" y1="258" x2="120" y2="280" stroke="#999" stroke-width="1.5" marker-end="url(#e3l--arrow)"/>

@@ -16,7 +16,7 @@
   <!-- Header -->
   <rect x="0" y="0" width="720" height="46" rx="10" fill="#1a1a2e"/>
   <rect x="0" y="34" width="720" height="12" fill="#1a1a2e"/>
-  <text x="360" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" letter-spacing="0.3">AI System DFD: Trust Boundaries + STRIDE-per-Element</text>
+  <text x="360" y="27" text-anchor="middle" font-size="14" font-weight="600" fill="#fff" letter-spacing="0.3">AI System DFD: Trust Boundaries + STRIDE-per-Element</text>
 
   <!-- Application Trust Boundary box -->
   <rect x="100" y="58" width="430" height="250" rx="8" fill="none" stroke="#e74c3c" stroke-width="2" stroke-dasharray="10 5"/>

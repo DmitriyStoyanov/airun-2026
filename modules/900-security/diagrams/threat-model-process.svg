@@ -8,7 +8,7 @@
 
   <rect x="0" y="0" width="904" height="46" rx="10" fill="#1a1a2e"/>
   <rect x="0" y="34" width="904" height="12" fill="#1a1a2e"/>
-  <text x="452" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" letter-spacing="0.3">AI Threat-Modeling Process (six steps)</text>
+  <text x="452" y="27" text-anchor="middle" font-size="14" font-weight="600" fill="#fff" letter-spacing="0.3">AI Threat-Modeling Process (six steps)</text>
 
   <line x1="150" y1="126" x2="168" y2="126" stroke="#999" stroke-width="1.5" marker-end="url(#process--arrow)"/>
   <line x1="296" y1="126" x2="314" y2="126" stroke="#999" stroke-width="1.5" marker-end="url(#process--arrow)"/>

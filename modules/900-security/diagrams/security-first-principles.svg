@@ -4,7 +4,7 @@
   <!-- Header -->
   <rect x="0" y="0" width="760" height="46" rx="10" fill="#1a1a2e"/>
   <rect x="0" y="34" width="760" height="12" fill="#1a1a2e"/>
-  <text x="380" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Three ideas behind every security decision</text>
+  <text x="380" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">Three ideas behind every security decision</text>
   <text x="380" y="63" text-anchor="middle" font-size="10" fill="#555">Mental models first — each one recurs across the blocks of this module.</text>
 
   <!-- Panel 1 — CIA triad (blue) -->
@@ -36,9 +36,9 @@
   <text x="279" y="278" font-size="9" font-style="italic" fill="#7a4a1e">Limits how far a compromise</text>
   <text x="279" y="291" font-size="9" font-style="italic" fill="#7a4a1e">can spread.</text>
 
-  <!-- Panel 3 — Defense in depth (purple) -->
+  <!-- Panel 3 — Defence in depth (purple) -->
   <rect x="510" y="78" width="230" height="34" rx="5" fill="#55237d"/>
-  <text x="625" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Defense in depth</text>
+  <text x="625" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Defence in depth</text>
   <rect x="510" y="116" width="230" height="184" rx="5" fill="#ede0f5" stroke="#8b5db8" stroke-width="1.5"/>
   <text x="524" y="138" font-size="9.5" fill="#444">Never rely on one control.</text>
   <text x="524" y="152" font-size="9.5" font-weight="700" fill="#55237d">Layer them:</text>

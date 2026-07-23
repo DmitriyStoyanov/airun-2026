@@ -8,7 +8,7 @@
   <!-- Header -->
   <rect x="0" y="0" width="800" height="46" rx="10" fill="#1a1a2e"/>
   <rect x="0" y="34" width="800" height="12" fill="#1a1a2e"/>
-  <text x="400" y="27" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">LLM Top 10 vs. Agentic Top 10 — Risk Evolution Map</text>
+  <text x="400" y="27" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">LLM Top 10 vs. Agentic Top 10 — Risk Evolution Map</text>
 
   <!-- Panel headers -->
   <rect x="16" y="48" width="376" height="22" rx="4" fill="#1a5276"/>

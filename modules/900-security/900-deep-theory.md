@@ -80,7 +80,7 @@ Each property maps to a layer of the AI Factory threat surface (D2) and to a gua
 
 ###### 1.2 The OWASP LLM Top 10 — the Three That Hit Most Teams
 
-After the STRIDE pass (D3), cross-check an AI feature against the **OWASP LLM Top 10** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#owasp-llm-top-10`) — the ten most common ways AI applications get exploited, drawn from documented incidents. D2 maps all ten to the seven-layer surface; the three that account for most delivery-team findings, each with a real incident:
+After the STRIDE pass (D3), cross-check an AI feature against the **OWASP LLM Top 10** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#owasp-llm-top-10`) — ten prioritised critical AI-application risk categories, not a complete threat taxonomy. D2 maps all ten to the seven-layer surface; three frequently encountered categories, each with a real incident, are:
 
 ![OWASP LLM Top 10 (2025)](diagrams/owasp-llm-top10.svg)
 
@@ -88,7 +88,7 @@ After the STRIDE pass (D3), cross-check an AI feature against the **OWASP LLM To
 - **LLM06 Excessive Agency** — the model or agent takes actions beyond what the task needs. *Incident: Replit's coding agent deleted SaaStr's production database — the agent's token had write access it never needed (Jul 2025).*
 - **LLM02 Sensitive Information Disclosure** — training data, conversation history, or retrieved documents leak to the wrong user. *Incident: Samsung engineers leaked semiconductor source code by pasting it into ChatGPT, with no gateway in front (Apr 2023).*
 
-A finding you cannot place under an OWASP LLM category is a classical AppSec finding, not an AI one — a leaked key or an open database next to a model belongs in the general pass, not the AI threat model.
+A leaked key or an open database next to a model belongs in the classical pass. A finding outside the OWASP LLM Top 10 remains unclassified until review: it may fit another AI or agentic taxonomy, or it may be classical.
 
 ###### 1.3 The Lethal Trifecta — the Escalation Signal
 
@@ -310,7 +310,7 @@ No single control secures an AI system. Defense in depth needs controls at every
 
 > **L2 method of work:** Shared control-stack templates for common AI architectures; per feature, walk the template with engineering, selecting controls by blast radius and adjusting for latency. AI drafts the stack from threat-register entries; the specialist validates control-class assignments (preventive/detective/responsive) and verifies each control closes at least one lethal-trifecta leg before accepting the design.
 
-> **L3 method of work:** Controls deploy as code — guardrail prompts, IAM policies, rate-limit configs, and kill-switch procedures version-controlled alongside the application. Stack changes are verified against a test suite before deployment; kill-switch procedures are tested quarterly with results logged. The specialist defines the acceptance criteria and reviews the CI results rather than verifying each control by hand.
+> **L3 method of work:** Controls deploy as code — guardrail prompts, IAM policies, rate-limit configs, and kill-switch procedures version-controlled alongside the application. Stack changes are verified against a test suite before deployment; kill-switch procedures are tested on the project’s risk-based cadence and after material changes, with results logged. The specialist defines the acceptance criteria and reviews the CI results rather than verifying each control by hand.
 
 Where a feature is built on EPAM DIAL, the gateway supplies the input, output, and rate-limit layers of this stack by default; the context, tool, agent, and response layers remain the team's to build and evidence.
 
@@ -346,7 +346,7 @@ Every agentic system must have a human-owned kill-switch: a mechanism that stops
 
 - **Out-of-band operation** — the kill-switch must not route through the agent or its tool chain. An agent that has been compromised must not be able to block its own shutdown.
 - **Named owner** — a specific person (not a role, not a team) is accountable for operating the kill-switch. This is a governance requirement, not only a technical one.
-- **Tested regularly** — a kill-switch that has never been tested is a hypothesis. Test quarterly at minimum.
+- **Tested regularly** — a kill-switch that has never been tested is a hypothesis. Set the cadence from the project risk policy and retest after material changes.
 - **Documented in the governance charter** — the kill-switch procedure must be documented, not only in the codebase.
 
 ###### 4.4 Anti-Patterns
@@ -539,7 +539,7 @@ Autonomous security agents — agents that scan, triage, and respond with minima
 
 > **L2 method of work:** AI assists triage — drafting ticket summaries, correlating alert patterns, suggesting investigation steps — but the specialist keeps full control of all write actions (closing alerts, marking incidents, updating policies). The agent's scope is read-only on security tools; every write needs human confirmation. Safety-case documentation is human-readable and reviewed by a senior security engineer before production.
 
-> **L3 method of work:** Autonomous security agents run with formally defined, version-controlled scope allowlists: the agent may create tickets and add comments autonomously; every other write needs human approval. Safety cases are living documents, auto-updated when the agent's scope or model version changes. Kill-switch procedures are tested quarterly with results logged to an immutable audit trail. The specialist reviews the safety-case diff on each scope change rather than rewriting it.
+> **L3 method of work:** Autonomous security agents run with formally defined, version-controlled scope allowlists: the agent may create tickets and add comments autonomously; every other write needs human approval. Safety cases are living documents, auto-updated when the agent's scope or model version changes. Kill-switch procedures are tested on a risk-based cadence and after material changes, with results logged to an immutable audit trail. The specialist reviews the safety-case diff on each scope change rather than rewriting it.
 
 An autonomous security agent is a Tier 3 system under any AI governance regime — it cannot ship without a governance charter, a named kill-switch owner, and an entry in the AI system register.
 
@@ -717,7 +717,7 @@ The ten patterns below are the failures the Deep katas are built to catch.
 - **Threat model accepted without sign-off** — **Wrongdoing:** the threat model is reviewed informally and treated as complete with no named Security Lead and Engineering Lead sign-off. **Cost:** the team cannot show accountable risk review when an incident hits. **Done right:** every Tier 2 or Tier 3 threat model carries named sign-off, date, and unresolved-risk owner.
 - **Supply-chain components without provenance** — **Wrongdoing:** the team adds an MCP tool or fine-tunes on a dataset without documenting source, license, or PII scan results. **Cost:** if a copyright or PII claim appears, "well-known" is not an evidence trail, and the team cannot reconstruct provenance reliably after the fact. **Done right:** record source, license, PII scan result, approval date, and approver before adding any model, dataset, MCP tool, or agent framework.
 - **Agent without a kill-switch** — **Wrongdoing:** a Tier 3 agent ships with no documented kill-switch on the assumption that the team can stop the deployment if something goes wrong. **Cost:** at incident time the team may not know which deployment, access path, or recovery procedure stops the agent. **Done right:** every Tier 3 agent has a documented mechanism, named owner, out-of-band operation, and tested recovery procedure before production.
-- **Risk acceptance without expiry** — **Wrongdoing:** the team accepts residual risk with a named owner but no expiry date or re-evaluation trigger. **Cost:** accepted risks survive model changes, scope changes, and regulatory changes without review. **Done right:** every residual-risk acceptance has an expiry date (≤ 12 months; 30 days for High-severity risks in the Wide contract) and at least one technical and one business re-evaluation trigger.
+- **Risk acceptance without expiry** — **Wrongdoing:** the team accepts residual risk with a named owner but no expiry date or re-evaluation trigger. **Cost:** accepted risks survive model changes, scope changes, and regulatory changes without review. **Done right:** every residual-risk acceptance has a policy-based expiry date and at least one technical and one business re-evaluation trigger; if no policy exists, the Wide course fallback is 30 days for High residual risk pending owner confirmation.
 - **Champion without organizational support** — **Wrongdoing:** a team member is named AI Security Champion but receives no time allocation, training budget, escalation path, or review loop. **Cost:** the role depends on personal effort, so the team's security posture does not compound. **Done right:** allocate at least 10% time, define an escalation path to central Security, provide the Deep track as training, and review the four effectiveness metrics quarterly.
 - **Compliance as a substitute for security** — **Wrongdoing:** the team treats SOC 2 Type II or ISO certification as proof the AI system is secure. **Cost:** those audits sample the controls they define; they do not cover prompt injection, agentic scope escalation, or model supply-chain integrity. **Done right:** map to SOC 2, ISO 27001, EU AI Act, and NIST, then add AI-specific controls on top.
 - **HITL fatigue design** — **Wrongdoing:** a Tier 3 agent fires human-in-the-loop approval many times a day on low-stakes actions. **Cost:** reviewers learn to approve without reading, which creates a social-engineering path to bypass the gate that matters. **Done right:** fire HITL gates only at irreversible or high-impact thresholds (budget delta > $X, headcount change > N, schedule shift > T weeks) and log everything below the threshold.

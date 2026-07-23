@@ -8,7 +8,7 @@
 
   <rect x="0" y="0" width="820" height="46" rx="10" fill="#1a1a2e"/>
   <rect x="0" y="34" width="820" height="12" fill="#1a1a2e"/>
-  <text x="410" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" letter-spacing="0.3">Chain Risk — low + low + low = high</text>
+  <text x="410" y="27" text-anchor="middle" font-size="14" font-weight="600" fill="#fff" letter-spacing="0.3">Chain Risk — low + low + low = high</text>
   <text x="410" y="64" text-anchor="middle" font-size="10" fill="#666">An injected instruction chains individually low-risk actions into a high-impact sequence</text>
 
   <rect x="36" y="104" width="168" height="72" rx="6" fill="#d8eaf6" stroke="#5b9ec9"/>

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 322" font-family="system-ui,sans-serif" font-size="12">
-  <rect width="720" height="322" fill="#fafafa" rx="8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 336" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="720" height="336" fill="#fafafa" rx="8"/>
 
   <!-- Title -->
   <text x="360" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">AI drafts SQL on request vs. the governed data product</text>
@@ -48,5 +48,6 @@
   <text x="462" y="278" font-size="10" fill="#333">Auto-generated each run · 4h RCA → 15 min</text>
 
   <!-- Footer -->
-  <text x="360" y="306" text-anchor="middle" font-size="11" fill="#888">Same AI tool on both sides — L3 is whether any number traces to its source, and a breaking change reaches consumers before it lands.</text>
+  <text x="360" y="307" text-anchor="middle" font-size="10" fill="#888">Same AI tool on both sides: L3 means any number traces to its source,</text>
+  <text x="360" y="322" text-anchor="middle" font-size="10" fill="#888">and a breaking change reaches consumers before it lands.</text>
 </svg>

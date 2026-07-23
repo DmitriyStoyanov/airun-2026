@@ -1,37 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="system-ui,sans-serif" font-size="12">
-  <rect width="760" height="300" fill="#fafafa" rx="8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 350" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="780" height="350" fill="#fafafa" rx="8"/>
 
-  <text x="380" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Two ways to equip an agent</text>
+  <text x="390" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Two ways to equip an agent — MCP vs an Agent Skill</text>
 
   <!-- MCP server panel (left, blue) -->
-  <rect x="20" y="44" width="350" height="200" fill="#eef5fc" stroke="#5b9ec9" rx="6"/>
-  <rect x="20" y="44" width="350" height="28" fill="#d8eaf6" stroke="#5b9ec9" rx="6"/>
-  <text x="195" y="63" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5f8a">MCP server</text>
+  <rect x="20" y="44" width="360" height="234" fill="#eef5fc" stroke="#5b9ec9" rx="6"/>
+  <rect x="20" y="44" width="360" height="28" fill="#d8eaf6" stroke="#5b9ec9" rx="6"/>
+  <text x="200" y="63" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5f8a">MCP server</text>
 
-  <text x="34" y="98" font-size="11" font-weight="600" fill="#1d5f8a">Packages</text>
-  <text x="34" y="116" font-size="11" fill="#333">capabilities + data</text>
+  <text x="34" y="96" font-size="11" font-weight="600" fill="#1d5f8a">What it is</text>
+  <text x="34" y="112" font-size="10.5" fill="#333">an open protocol ("USB-C for AI tools")</text>
 
-  <text x="34" y="150" font-size="11" font-weight="600" fill="#1d5f8a">Gives the agent</text>
-  <text x="34" y="168" font-size="11" fill="#333">its reach — what it can touch</text>
+  <text x="34" y="142" font-size="11" font-weight="600" fill="#1d5f8a">Delivers</text>
+  <text x="34" y="158" font-size="10.5" fill="#333">tools, resources, and user-selected</text>
+  <text x="34" y="173" font-size="10.5" fill="#333">prompt templates — served over a protocol</text>
 
-  <text x="34" y="202" font-size="11" font-weight="600" fill="#1d5f8a">Example</text>
-  <text x="34" y="220" font-size="11" fill="#333">read a database, trigger a pipeline</text>
+  <text x="34" y="203" font-size="11" font-weight="600" fill="#1d5f8a">How it activates</text>
+  <text x="34" y="219" font-size="10.5" fill="#333">a client connects to the server</text>
+  <text x="34" y="234" font-size="10.5" fill="#333">and discovers its features</text>
+
+  <text x="34" y="258" font-size="11" font-weight="600" fill="#1d5f8a">Example</text>
+  <text x="34" y="273" font-size="10.5" fill="#333">read a database, trigger a pipeline</text>
 
   <!-- Agent Skill panel (right, orange) -->
-  <rect x="390" y="44" width="350" height="200" fill="#fff8f0" stroke="#c9956a" rx="6"/>
-  <rect x="390" y="44" width="350" height="28" fill="#f5e6d3" stroke="#c9956a" rx="6"/>
-  <text x="565" y="63" text-anchor="middle" font-size="13" font-weight="600" fill="#7a4a1e">Agent Skill</text>
+  <rect x="400" y="44" width="360" height="234" fill="#fff8f0" stroke="#c9956a" rx="6"/>
+  <rect x="400" y="44" width="360" height="28" fill="#f5e6d3" stroke="#c9956a" rx="6"/>
+  <text x="580" y="63" text-anchor="middle" font-size="13" font-weight="600" fill="#7a4a1e">Agent Skill</text>
 
-  <text x="404" y="98" font-size="11" font-weight="600" fill="#7a4a1e">Packages</text>
-  <text x="404" y="116" font-size="11" fill="#333">procedures + instructions</text>
+  <text x="414" y="96" font-size="11" font-weight="600" fill="#7a4a1e">What it is</text>
+  <text x="414" y="112" font-size="10.5" fill="#333">a portable package — a folder with SKILL.md</text>
 
-  <text x="404" y="150" font-size="11" font-weight="600" fill="#7a4a1e">Gives the agent</text>
-  <text x="404" y="168" font-size="11" fill="#333">a reusable how-to, loaded on demand</text>
+  <text x="414" y="142" font-size="11" font-weight="600" fill="#7a4a1e">Delivers</text>
+  <text x="414" y="158" font-size="10.5" fill="#333">reusable instructions + supporting files</text>
+  <text x="414" y="173" font-size="10.5" fill="#333">(scripts, references, templates)</text>
 
-  <text x="404" y="202" font-size="11" font-weight="600" fill="#7a4a1e">Example</text>
-  <text x="404" y="220" font-size="11" fill="#333">“how we review a PR”, write an ADR</text>
+  <text x="414" y="203" font-size="11" font-weight="600" fill="#7a4a1e">How it activates</text>
+  <text x="414" y="219" font-size="10.5" fill="#333">a compatible agent discovers and loads it</text>
+  <text x="414" y="234" font-size="10.5" fill="#333">when the task matches</text>
+
+  <text x="414" y="258" font-size="11" font-weight="600" fill="#7a4a1e">Example</text>
+  <text x="414" y="273" font-size="10.5" fill="#333">"how we review a PR", how we write an ADR</text>
 
   <!-- Footer -->
-  <text x="380" y="270" text-anchor="middle" font-size="11" fill="#555">Rule of thumb: MCP = capabilities &amp; data  ·  Skill = procedures &amp; instructions</text>
-  <text x="380" y="288" text-anchor="middle" font-size="10" fill="#888">A third primitive — one-off prompt content — and the full choice: specialist depth (Deep §4.7.3.2)</text>
+  <text x="390" y="300" text-anchor="middle" font-size="11" fill="#555">Choose by delivery, not a "data vs procedure" split — both may carry instructions.</text>
+  <text x="390" y="318" text-anchor="middle" font-size="10" fill="#888">MCP: must be served over a protocol  ·  Skill: guidance + files travel as a versioned package, load on a match.</text>
+  <text x="390" y="334" text-anchor="middle" font-size="10" fill="#888">One-off prompt content is the third option — the full choice is specialist depth in Deep Theory.</text>
 </svg>

@@ -3,7 +3,7 @@
 
   <rect x="0" y="0" width="880" height="46" rx="10" fill="#1a1a2e"/>
   <rect x="0" y="34" width="880" height="12" fill="#1a1a2e"/>
-  <text x="440" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" letter-spacing="0.3">Security Champion — Effectiveness Metrics</text>
+  <text x="440" y="27" text-anchor="middle" font-size="14" font-weight="600" fill="#fff" letter-spacing="0.3">Security Champion — Effectiveness Metrics</text>
 
   <rect x="24" y="70" width="196" height="126" rx="6" fill="#e3f1e6" stroke="#9ccaa6"/>
   <text x="122" y="94" text-anchor="middle" font-size="11" font-weight="600" fill="#2c3e50">Intake submission rate</text>

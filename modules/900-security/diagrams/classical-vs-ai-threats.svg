@@ -4,7 +4,7 @@
   <!-- Header -->
   <rect x="0" y="0" width="740" height="46" rx="10" fill="#1a1a2e"/>
   <rect x="0" y="34" width="740" height="12" fill="#1a1a2e"/>
-  <text x="370" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Classical vs AI-specific threats</text>
+  <text x="370" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">Classical vs AI-specific threats</text>
   <text x="370" y="63" text-anchor="middle" font-size="10" fill="#555">Two buckets: the threats every system has had for decades, and the ones a model adds on top.</text>
 
   <!-- Divider -->
@@ -19,7 +19,7 @@
   <text x="36" y="154" font-size="10.5" fill="#444">Injection · broken access control ·</text>
   <text x="36" y="170" font-size="10.5" fill="#444">leaked secrets · denial of service.</text>
   <line x1="36" y1="190" x2="342" y2="190" stroke="#cbe0ef" stroke-width="1"/>
-  <text x="36" y="212" font-size="8.5" font-weight="600" fill="#888" letter-spacing="0.5">ALREADY COVERED BY</text>
+  <text x="36" y="212" font-size="8.5" font-weight="600" fill="#888" letter-spacing="0.5">COMMONLY FOUND BY</text>
   <text x="36" y="234" font-size="10" fill="#1d5f8a">▸ your scanners (Block 5)</text>
   <text x="36" y="252" font-size="10" fill="#1d5f8a">▸ the architect's design review</text>
   <line x1="36" y1="272" x2="342" y2="272" stroke="#cbe0ef" stroke-width="1"/>
@@ -29,7 +29,7 @@
   <!-- RIGHT — AI-specific (orange) -->
   <rect x="382" y="80" width="338" height="42" rx="5" fill="#7a4a1e"/>
   <text x="551" y="100" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">AI-SPECIFIC</text>
-  <text x="551" y="115" text-anchor="middle" font-size="9" fill="#f5e6d3">what a model adds — a scanner won't see these</text>
+  <text x="551" y="115" text-anchor="middle" font-size="9" fill="#f5e6d3">what a model adds — classical scanners do not cover this pass</text>
 
   <rect x="382" y="128" width="338" height="240" rx="5" fill="#fdf0e8" stroke="#c9956a" stroke-width="1.5"/>
 
@@ -53,5 +53,5 @@
   <text x="398" y="318" font-size="10.5" font-weight="700" fill="#7a4a1e">Top 10 checklist.</text>
 
   <!-- Footer -->
-  <text x="370" y="392" text-anchor="middle" font-size="9.5" fill="#888">A finding you can't place under the OWASP LLM Top 10 is a classical finding, not an AI one.</text>
+  <text x="370" y="392" text-anchor="middle" font-size="9.5" fill="#888">The OWASP LLM Top 10 is prioritised, not exhaustive; review uncategorised findings.</text>
 </svg>

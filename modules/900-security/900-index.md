@@ -3,7 +3,7 @@ type: role-module
 module_id: 900
 title: Security
 created: 2026-05-29
-last_reviewed: 2026-06-19
+last_reviewed: 2026-07-12
 status: review
 role_focus: [security-engineer, security-champion, tech-lead]
 audience_wide: all
@@ -11,13 +11,13 @@ audience_deep: role_focus
 prerequisites: [10, 20, 100, 200, 300, 400, 500, 600, 700, 800]
 consumes_from: [200, 500, 800]
 carries_forward_to: [1000, 1111]
-wide_theory_minutes: 55
+wide_theory_minutes: 45
 wide_katas_minutes: 75
 final_kata_minutes: 60
 deep_theory_minutes: 180
 deep_katas_minutes: 210
-total_minutes_wide_only: 190
-total_minutes_with_deep: 580
+total_minutes_wide_only: 180
+total_minutes_with_deep: 570
 tags: [security, threat-modeling, STRIDE, risk-register, secure-design-review, evidence-pack, OWASP, AI-security, guardrails, agentic-security]
 ---
 
@@ -28,7 +28,7 @@ tags: [security, threat-modeling, STRIDE, risk-register, secure-design-review, e
 *Deep for: security engineers, security champions, tech leads responsible for security and AI governance.*
 
 *Total time per learner:*
-- *Wide path: 55 min Theory + 75 min kata series + 60 min Final Kata ≈ 3.2h*
+- *Wide path: 45 min Theory + 75 min kata series + 60 min Final Kata ≈ 3h*
 - *Deep path (own role): + 180 min Theory + 210 min, 7-kata Deep series ≈ +6.5h*
 
 *(Per-role times are firm; the program-wide ~40h total is under recomputation.)*
@@ -123,7 +123,7 @@ As the work becomes more automated, it is restructured around agents and policy-
 | **Block 3 — Reviewing the Design** | Bring the access-scope and blast-radius lens to the architect's design; quantify blast radius as a count | Reading the architect's trust boundaries; access-scope review; blast radius as a count; the AI/human decision split (what AI drafts, what a human must decide) |
 | **Block 4 — Secure Engineering Support** | Design a preventive/detective/responsive control triple; write a residual-risk contract | Threat-class (CIA / OWASP) → control-class mapping; three control classes and the control stack; five-field residual-risk acceptance contract |
 | **Block 5 — Security Testing** | Name one test tool per threat category; write a bypass-case verification log | Bypass-case testing; SAST/DAST and dependency/secret scanners (Semgrep, Snyk, gitleaks); AI red-team tools (Garak/Promptfoo) for features with a model; verification log requirements |
-| **Block 6 — Governance & Compliance** | Classify a feature against EU AI Act tiers; name an approved-gateway control for data-leakage risk | Data-leakage and usage policy; approved-gateway routing for model calls; license scanning; EU AI Act four tiers |
+| **Block 6 — Governance & Compliance** | Screen a feature for EU AI Act obligations; name an approved-gateway control for data-leakage risk | Data-leakage and usage policy; approved-gateway routing for model calls; license scanning; EU AI Act risk buckets and qualified classification |
 | **Block 7 — Security Operations** | State the three requirements for a production-ready kill switch; walk the four-step incident loop and map it to the NIST CSF 2.0 Respond/Recover functions | Kill-switch design for any irreversible-action component; the operational incident loop; NIST SP 800-61 Rev.3 (organized around the CSF 2.0 functions); monitoring thresholds |
 
 ### [Deep Theory](900-deep-theory.md) — for specialists
@@ -191,7 +191,7 @@ AI drafts in this module. Humans decide:
 - **Kill-switch decisions** — the human who can stop an agent at 03:00 must be named before the agent ships. An untested kill-switch is a hypothesis.
 - **Autonomy tier classification** — classifying a Tier 3 system as Tier 2 to avoid governance overhead is a governance failure, not a design decision.
 - **Governance charter approval** — a charter signed only by Security is incomplete. The requesting-side owner must also sign, accepting the autonomy tier and residual risks.
-- **EU AI Act classification** — every production AI system must be classified against Article 6 / Annex III with documented reasoning. This is a legal determination that AI can assist but cannot make.
+- **EU AI Act classification** — screen every in-scope production AI system by intended purpose and document whether Article 6 and a relevant Annex I or Annex III category apply. This is a legal determination that AI can assist but cannot make.
 
 See the Deep Theory (**900-SECURITY:Deep:Theory**, curriculum repo: `./modules/900-security/900-deep-theory.md`) — Autonomous Security Agents (D8) and AI Governance Building Blocks (D9) — for the full accountability discussion.
 

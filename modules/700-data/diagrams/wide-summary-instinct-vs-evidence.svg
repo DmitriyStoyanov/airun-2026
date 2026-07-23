@@ -37,10 +37,10 @@
   <line x1="16" y1="230" x2="704" y2="230" stroke="#eee" stroke-width="1"/>
 
   <!-- Row 5 -->
-  <text x="24" y="254" font-size="10" font-weight="600" fill="#555">Same question, asked again</text>
+  <text x="24" y="254" font-size="10" font-weight="600" fill="#555">Same question, same snapshot</text>
   <text x="200" y="254" font-size="10" fill="#333">A different answer</text>
-  <text x="461" y="254" font-size="10" fill="#333">The same number, every time</text>
+  <text x="461" y="254" font-size="10" fill="#333">The same number for every consumer</text>
 
   <!-- Footer -->
-  <text x="360" y="286" text-anchor="middle" font-size="11" fill="#888">A data product is the trustworthy answer — traceable, owned, and the same for everyone who asks.</text>
+  <text x="360" y="286" text-anchor="middle" font-size="11" fill="#888">A data product makes the answer traceable, owned, and reproducible for the same data snapshot.</text>
 </svg>

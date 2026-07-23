@@ -4,7 +4,7 @@
 
 **Module artefacts (in this directory):**
 
-- **Theory diagrams** (`diagrams/`) — 17 SVG diagrams, one per theory topic, embedded inline in the Wide and Deep Theory. They render in GitHub, VS Code, and any Markdown viewer:
+- **Theory and summary diagrams** (`diagrams/`) — 32 SVG diagrams embedded in the Wide and Deep Theory and their summaries. They render in GitHub, VS Code, and any Markdown viewer:
   - `diagrams/adlc-data-phases.svg` — the EPAM ADLC data-delivery phases.
   - `diagrams/pipeline-overview.svg` — the bronze/silver/gold pipeline shape.
   - `diagrams/sttm-spec.svg` — the source-to-target mapping (STTM) spec.
@@ -22,6 +22,21 @@
   - `diagrams/collaboration-model.svg` — the data-team collaboration model.
   - `diagrams/adoption-exploration.svg` — the AI-adoption exploration curve.
   - `diagrams/data-factory-analogy.svg` — the data-factory analogy.
+  - `diagrams/l2-l3-operating-modes.svg` — the L2-to-L3 operating-mode comparison.
+  - `diagrams/data-platform-landscape.svg` — the organisational data-platform landscape.
+  - `diagrams/pipeline-vs-product.svg` — pipeline thinking versus data-product thinking.
+  - `diagrams/wide-antipatterns.svg` — the Wide-path anti-patterns.
+  - `diagrams/wide-recap-card.svg` — the Wide Theory recap.
+  - `diagrams/depth-ladder.svg` — the ten disciplines across three depth layers.
+  - `diagrams/ingestion-error-handling.svg` — ingress validation, retry, checkpoint, and dead-letter flow.
+  - `diagrams/star-schema.svg` — the gold-layer star schema.
+  - `diagrams/dq-e2e-flow.svg` — the rule-to-alert data-quality flow.
+  - `diagrams/antipattern-cost-panel.svg` — the cost panel for Deep anti-patterns.
+  - `diagrams/deep-recap-card.svg` — the Deep Theory recap.
+  - `diagrams/wide-summary-instinct-vs-evidence.svg` — instinct versus evidence in the Wide summary.
+  - `diagrams/wide-summary-medallion-flow.svg` — the medallion flow in the Wide summary.
+  - `diagrams/deep-summary-drafts-vs-product.svg` — AI drafts versus a governed product in the Deep summary.
+  - `diagrams/deep-summary-depth-ladder.svg` — the depth ladder in the Deep summary.
 - **Runnable notebook** (`notebooks/700-wide-katas.ipynb`) — a Jupyter / Google Colab notebook that runs every Wide kata (K 7.W.1 through K 7.W.7) end to end on a laptop. Open it in Colab or any local Jupyter and work the cells in order.
 - **Wide Theory** (**700-DATA:Wide:Theory**, curriculum repo: `./modules/700-data/700-wide-theory.md`) — 45 minutes, for every learner: the data-delivery lifecycle, the STTM and KPI definitions, schema and contract basics, ingestion and quality, lineage, and the AI / human split.
 - **Deep Theory** (**700-DATA:Deep:Theory**, curriculum repo: `./modules/700-data/700-deep-theory.md`) — 180 minutes, for data specialists: physical modeling, ODCS contracts, validation at ingress with retry and dead-letter handling, SCD2 idempotency, end-to-end DQ across bronze/silver/gold, lineage and cataloguing, and the human-owned decisions a data team keeps.

@@ -1,420 +1,671 @@
 ### 1.1 — Wide Theory
 
-On most delivery teams, no dedicated security engineer is in the room when the decisions that matter get made. The Wide path assumes that is your situation: you cover the security role with AI. You model any solution your team builds, produce the three artefacts a security partner expects, and know when a risk is big enough to escalate to a real specialist. Blocks 1–7 build that baseline. (The threat class a model adds on top of it — and the specialist governance for that — is the subject of the Deep track.)
-
 #### Why This Matters for You
 
-Security decisions are made in every sprint, by every role, on every solution — which data crosses which boundary, which service can call which API, whether a control closes a gap or only describes it. If you can model a system, score its risks, and evidence one mitigation, you make those decisions deliberately instead of discovering them in an incident.
+On most delivery teams, no dedicated security engineer is in the room when the decisions that matter get made. The Wide path assumes that is your situation: with AI support, you perform the first-pass security work that the delivery team owns.
+
+You model the solution, produce the three artefacts a security partner expects, and recognise when a risk needs a specialist.
+
+The team decides which data crosses each boundary. It decides which service can call an API. It also decides whether a control closes a gap or only describes one.
+
+Those choices happen on every solution. A model adds threats, but it does not create the need for security.
+
+If you can map a solution, rank its risks, and evidence one mitigation, you improve the decision before an incident.
+
+> **Security gets decided at design time or discovered in an incident.**
+
+The Wide path gives every role that baseline. Blocks 1–7 cover the shared delivery practice. The Deep track covers specialist AI-security governance and engineering.
 
 #### Goal
 
-After this Wide Theory you can tell an AI-specific threat from a classical one, run the OWASP LLM Top 10 checklist against a feature, score threats on Likelihood × Impact, and name the control + evidence that closes the top risk for any solution.
+After this Wide Theory, you can trace one solution from threat model through ranked risk and control evidence, distinguish AI-specific from classical findings, and escalate security or legal decisions to a named owner.
 
 #### Time
 
-~55 min.
+~55 min for guided reading and reflection. Applying all seven checks to a real solution may take longer.
 
 #### Audience
 
-Everyone
+Everyone. No security background is required.
+
+The Wide reader learns to read, challenge, and hand off security evidence. The security specialist still owns specialist design, legal interpretation, and formal sign-off.
 
 #### Prerequisites
 
-The Onboarding and Fundamentals modules (AI fundamentals). No security background required.
+The Onboarding and Fundamentals modules, including the AI fundamentals.
 
 #### Must Cover
 
-> *Security gets decided at design time or discovered in an incident — on every solution your team ships, with or without a model in it.*
+> **A secure solution carries three linked artefacts: a threat model, a scored risk register, and evidence that the required controls for the top risk work.**
 
-- **The shared vocabulary** (Block 1): CIA triad, least privilege, defense in depth, and the three artefacts any secure solution ships with.
-- **The core process** (Block 2): classical vs AI-specific threats → the OWASP LLM Top 10 checklist → mapping each to a CIA property and an asset → 1–5 Likelihood × Impact scoring.
-- **Reviewing a design** (Block 3): blast radius as a count, and the access-scope lens you bring to the architect's design.
-- **How to close a risk** (Blocks 4–5): threat-class → control-class mapping, preventive/detective/responsive triples, the residual-risk contract, one test tool per category, the verification log.
-- **What to govern and escalate** (Blocks 6–7): EU AI Act tiers, approved-gateway routing, license scanning, kill-switch requirements, the incident loop.
+The seven blocks follow one risk from design to operation:
+
+- **Security planning** — define scope, requirements, applicable regimes, and acceptance criteria through three delivery-team artefacts.
+- **Threats and risk** — separate classical and AI-specific threats, apply the OWASP checklist, and rank the result on a 1–25 scale.
+- **Reviewing the design** — read trust boundaries, challenge access scope, and express blast radius as a count.
+- **Secure engineering support** — match threat classes to preventive, detective, and responsive controls, then contract the residual risk.
+- **Security testing** — exercise the bypass case, triage scanner findings by severity and reachability, and record reproducible evidence.
+- **Governance and compliance** — govern outbound data, licences, AI usage, intake, and the applicable EU AI Act obligations.
+- **Security operations** — prepare a tested kill switch, a four-step incident loop, and three project-calibrated production alerts.
 
 #### Key Messages / Ideas
 
-- Any secure solution ships with three delivery-team artefacts: a threat model, a scored risk register, and an evidence pack.
-- Threats split into classical and AI-specific — the OWASP LLM Top 10 is the checklist for the AI ones, and each maps to a CIA property and an asset.
-- Blast radius is a count, not an adjective — size the exposure before you size the mitigation.
-- A control that protects one CIA property does not protect the others — match the control class to the threat class.
-- "Tested manually" is not evidence; named test artefacts are.
-- Anything leaving your boundary routes through an approved gateway and intake review — a consumer endpoint has no audit trail, no deletion, and no data-processing agreement.
-- Every irreversible action needs a named, out-of-band, tested kill switch — an untested kill switch is a hypothesis, not a control.
+1. **Security starts with three artefacts.** The threat model sets scope, the risk register ranks work, and the evidence pack proves the required controls were tested.
+2. **AI adds a threat bucket.** Use the OWASP LLM Top 10, then map each finding to a CIA property and asset.
+3. **Blast radius is a count.** Size the exposure before you size the mitigation.
+4. **Controls must match threats.** Confidentiality, integrity, availability, and excessive agency need different control patterns.
+5. **A record containing only “tested manually” is not evidence.** Record the procedure or command, attack input, output, date, and implementation reference.
+6. **Data leaving the boundary needs an approved route.** Model calls use the approved AI gateway; new third-party components go through intake review. Do not assume that an unapproved consumer endpoint provides the required audit, deletion, access-policy, or contractual controls.
+7. **Irreversible action needs a tested stop.** Name the kill-switch owner, keep the control out-of-band, and test it on the project’s defined cadence. An untested stop is a hypothesis.
 
 #### Structure (Per-topic context blocks)
 
-Each block elaborates one topic from the Must-Cover list above — mental model first, then the precise definition.
+Each block starts with a mental model. It then names the evidence, decision boundary, and next hand-off.
+
+##### Terms used in this section
+
+| Term | Plain meaning |
+|---|---|
+| **Threat model** | A map of the solution, its assets, boundaries, and credible attack paths. |
+| **Risk register** | A ranked list of threats, scores, owners, mitigations, and residual risks. |
+| **Evidence pack** | Proof that the required controls exist, were tested against the attack, and have accountable owners. |
+| **Data-flow diagram (DFD)** | The architect’s map of how data moves and where trust changes hands. |
+| **Trust boundary** | A line where data crosses from one trust level into another. |
+| **CIA triad** | Confidentiality, integrity, and availability: three properties a threat can damage. |
+| **Least privilege** | Give each person, service, or agent only the access its task requires. |
+| **Defence in depth** | Layer controls so another control can catch or contain each failure. |
+| **OWASP LLM Top 10** | A prioritised checklist of critical AI-application risks, not a complete threat taxonomy. See **OWASP LLM Top 10** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#owasp-llm-top-10`). |
+| **IAM** | Identity and access management: the policies controlling which systems a component can use. |
+| **PII** | Personally identifiable information: data that identifies or can identify a person. |
+| **Residual risk** | Risk remaining after the controls work as designed. See **residual risk** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#residual-risk`). |
+| **SAST / DAST** | Static and dynamic application security testing: scans over code and running behaviour. |
+| **DPA** | A data-processing agreement covering how a third party handles personal data. |
+| **Approved route** | A project-authorised channel for data leaving the project boundary. |
+| **AI gateway** | The approved runtime path for model calls, with the project’s authentication, logging, and policy controls. |
+| **Intake review** | The account process that approves a new third-party component before production. |
+| **Kill switch** | An independent control that stops further action without redeploying the component. See **Kill-switch** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#kill-switch`). |
 
 ##### Block 1 — Security Planning
 
-*Security decisions happen at design time — not at the PR review.*
+Security work starts while the design can still change cheaply. The first task is to turn broad concern into three reviewable artefacts.
 
-Every delivery team makes security decisions, whether it knows it or not. Which data crosses which boundary? Can this service delete a record or call the billing API? Who reviews the output before it reaches a customer? Making those decisions in a rush at a late-stage code review is expensive. Making them early — with a short threat model, a scored risk register, and a named control owner — is what this module teaches.
+**Security decisions happen at design time, rather than at pull-request review.**
 
-**What a secure solution ships with**
+A late review asks expensive questions:
 
-Three artefacts:
-1. A **threat model** — a map of the system with the ways it can be attacked, drawn early in design.
-2. A **risk register** — the threats ranked by likelihood and impact so you know which one to fix first.
-3. An **evidence pack** — proof that the top risk has a control, a named owner, and a test that confirms it works.
+- Which data crosses this boundary?
+- Can this service delete a record?
+- Can the component call the billing API?
+- Who reviews output before a customer sees it?
+- What evidence must pass before release?
 
-These are not security-team documents. They are delivery-team documents. The security team reviews them; your team produces them.
+A secure solution answers those questions through three artefacts:
 
-Producing them also answers the four questions a security review opens with: **scope** (which data, tools, and actions the feature touches), the **security requirements** it must meet, **which compliance regimes apply**, and the **acceptance criteria** — the pass/fail bar the evidence pack must clear before the feature ships. The threat model sets the scope; the risk register turns requirements into ranked work; the evidence pack is where the acceptance criteria are met. You flag which compliance regimes apply in Block 6 and clear the acceptance criteria in Block 5.
+1. **Threat model** — sets the scope and shows credible attack paths early.
+2. **Scored risk register** — ranks threats by likelihood and impact.
+3. **Evidence pack** — proves the top risk has the required controls, accountable owners, and passing tests.
 
-![Three security artefacts compared: the threat model sets the scope, the risk register ranks the work by likelihood and impact, and the evidence pack proves the top risk has a control, a named owner, and a passing test — meeting the acceptance criteria](diagrams/security-artefacts.svg)
+These are delivery-team documents. The security partner reviews them; the delivery team produces and maintains them.
 
-**Three ideas behind all security decisions**
+Together, they answer four review questions:
 
-**CIA triad.** Every security risk threatens one or more of three things:
-- *Confidentiality* — data stays private (only the right people can see it).
-- *Integrity* — data stays accurate (nobody tampered with it in transit).
-- *Availability* — the system keeps running (nobody overwhelmed it or locked it out).
+| Review question | Artefact that carries the answer |
+|---|---|
+| What data, tools, actions, and boundaries are in scope? | Threat model |
+| Which security requirements apply? | Threat model and risk register |
+| Which compliance regimes may apply? | Risk register, with qualified review in Block 6 |
+| What is the pass/fail acceptance bar? | Evidence pack |
 
-When you design a control, ask which of the three it protects. A control that protects confidentiality (encrypt at rest) does not protect integrity (sign the payload) — they are different problems.
+![Three security artefacts compared: the threat model sets the scope, the risk register ranks the work by likelihood and impact, and the evidence pack proves the top risk has the required controls, accountable owners, and passing tests — meeting the acceptance criteria](diagrams/security-artefacts.svg)
 
-**Least Privilege.** Give a component exactly the access it needs for its job, and nothing more. A reporting service that reads order history doesn't need write access to the customer table. A scheduled job that emails invoices doesn't need the admin role. (The same rule scopes an AI agent: a model that answers questions from a knowledge base doesn't need write access to the CRM.) When a component is compromised, least privilege limits how far the damage can spread.
+> 📎 **Upstream roles → Security:** Product/BA supplies requirements and behaviour boundaries. Engineering supplies implementation and test evidence. Infrastructure & Operations supplies gateway, deployment, monitoring, and support evidence. The architect supplies the DFD and trust boundaries.
 
-**Defense in depth.** Never rely on a single control. Layer them. If the input filter fails, the output filter catches it. If that fails, the audit log detects it. If that fails, the kill switch contains it. (Each of those controls is defined later in this module — the point here is the *layering*, not the specific tools.) Each layer assumes the previous one has already failed.
+Three principles guide every decision.
 
-![Three ideas behind every security decision: the CIA triad (confidentiality, integrity, availability — name which one a control protects), least privilege (give a component exactly the access its job needs and nothing more), and defense in depth (layer controls — input filter, output filter, audit log, kill switch — so each catches what the previous one missed)](diagrams/security-first-principles.svg)
+###### CIA triad
 
-The katas in this module give you a repeatable process for finding and closing that surface on any solution — producing three artefacts: a threat model, a scored risk register, and an evidence pack. These are the security deliverables your delivery team owns, produced and tracked under your program's delivery governance before a solution ships to production.
+Every security threat damages one or more properties:
 
-> **AI does the first pass.** Throughout this module, AI drafts the work and you review it: point a model at your feature and it drafts the threat checklist, proposes controls, and drafts test cases; a coding agent can run a security review over a repository (for example, Claude Code's `/security-review`). What stays yours is the judgment — which threats are real, which control is sufficient, who accepts the residual risk. AI turns hours of blank-page work into minutes of review; it does not make the decisions.
+- **Confidentiality** — only authorised people and systems can see the data.
+- **Integrity** — data and behaviour remain accurate and untampered.
+- **Availability** — the system remains usable when needed.
+
+Name the property before choosing the control. Encryption can protect confidentiality. Encryption alone does not prove payload integrity; use authenticated encryption, a message authentication code, or a signature when integrity must also be verified.
+
+###### Least privilege
+
+Give a component exactly the access its task requires.
+
+A reporting service needs read access to order history. It does not need customer-table write access. An invoice job needs email access. It does not need an administrator role.
+
+The same rule scopes an AI agent. A knowledge assistant does not need CRM write access.
+
+###### Defence in depth
+
+Assume every control can fail. Layer the response.
+
+If the input filter misses an attack, the output filter may catch it. If both miss, an audit alert may detect it. A kill switch then contains the damage.
+
+Each layer expects the previous layer to fail.
+
+![Three ideas behind every security decision: the CIA triad (confidentiality, integrity, availability — name which one a control protects), least privilege (give a component exactly the access its job needs and nothing more), and defence in depth (layer controls — input filter, output filter, audit log, kill switch — so each catches what the previous one missed)](diagrams/security-first-principles.svg)
+
+> **AI does the first pass.** Throughout this module, AI drafts the work and you review it. Point a model at your feature, and it can draft the threat checklist, propose controls, and draft test cases. A coding agent can also review a repository, using a tool such as Claude Code’s `/security-review`. The judgement stays with you: which threats are real, which control is sufficient, and who accepts the residual risk. AI accelerates blank-page work; it does not make the decisions.
+
+As a team’s automation matures, this extends into regenerated threat models, continuous-integration security gates, policy-as-code, and scoped triage agents. Humans still define “pass”, set guardrails, name the kill switch, and accept residual risk.
 
 **🔍 Check your thinking**
 
-Pick one solution your team shipped in the last 90 days. Carry this same solution through every section below — you will model, score, and mitigate it across the kata chain.
+Choose one solution your team shipped during the last 90 days. Carry it through all seven blocks.
 
-- Name which CIA property it most depends on, and one control that protects it.
-- Name one component that holds more access than its job needs — and what you would scope it down to.
-- If its first input filter failed, name the next layer that would catch the problem. If there is no second layer, that is a defense-in-depth gap.
+- Which CIA property matters most, and which control protects it?
+- Which component holds more access than its task requires, and what would you scope it down to?
+- If the first input filter fails, which layer acts next? If no second layer exists, that is a defence-in-depth gap.
+- Who owns the residual risk today?
 
-If you cannot name who would own the residual risk today, that is the first finding of the module.
+An unnamed residual-risk owner is your first finding.
 
 ##### Block 2 — Threats & Risk
 
-*Finding threats means naming how a feature gets attacked, before the attacker does. They come in two buckets: the classical threats every system has had for decades, and the AI-specific ones a model adds on top.*
+The threat model shows the attack surface. The risk register turns that surface into ranked work.
 
-**Classical vs AI-specific threats**
+A model adds threats, while classical threats remain. Run both checks.
 
-Your architect produces the system map — the data-flow diagram with trust boundaries that shows where data crosses from untrusted to trusted. Drawing that map is architecture work; you read it rather than produce it. Working from it, you sort a feature's threats into two buckets:
+###### Classical and AI-specific threats
 
-- **Classical threats** are the ones every system has had for decades — injection, broken access control, leaked secrets, denial of service. Your scanners (Block 5) and the architect's design review already cover these; as a non-specialist you mostly recognize and route them.
-- **AI-specific threats** are what a model adds on top, and a classical scanner will not see them. Three properties make a feature AI-specific:
-  1. **Natural-language input** — not a schema-validated field. The input can carry instructions that override the system's intended behaviour.
-  2. **Retrieved content becomes instructions** — documents the model pulls into the prompt are untrusted, even when they came from your own SharePoint; an attacker can plant instructions in one.
-  3. **Agents take irreversible actions** — send email, write to a database, call a billing API — without a human approving each step.
+The architect draws the DFD and trust boundaries. You read that design and sort threats into two buckets.
 
-Naming which of the three a feature has is the first move of every AI threat check.
+**Classical threats** affect systems with or without a model:
 
-![Classical versus AI-specific threats: classical threats — injection, broken access control, leaked secrets, denial of service — are caught by your scanners and the architect's design review, while AI-specific threats come from three properties (natural-language input, retrieved content becoming instructions, and agents taking irreversible actions) and are checked with the OWASP LLM Top 10](diagrams/classical-vs-ai-threats.svg)
+- injection;
+- broken access control;
+- leaked secrets;
+- denial of service.
 
-**The OWASP LLM Top 10 — the AI checklist**
+Design review and scanners cover many findings in this bucket. A Wide learner recognises and routes them.
 
-For the AI bucket you do not invent threats from a blank page — you run a checklist. The **OWASP LLM Top 10** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#owasp-llm-top-10`) is the ten most common ways AI applications get exploited, drawn from documented incidents. Cross-check the feature against all ten. A finding you cannot place under one of the ten is a classical finding, not an AI one — a leaked key or an open database next to a model belongs in the general pass, not the AI threat check.
+**A useful first pass for AI-specific threats** starts with three common properties:
 
-**Map each threat — to a CIA property, to an asset**
+1. **Natural-language input.** Free text can carry instructions that compete with intended behaviour.
+2. **Retrieved content becomes instructions.** A document remains untrusted, including one from internal SharePoint.
+3. **Agents take irreversible actions.** They send email, write records, or call billing APIs without per-step approval.
 
-A threat is only actionable once you know *what it puts at risk*. Map each OWASP category to the CIA property it threatens and the asset it targets. That mapping is what tells you, in Block 4, which class of control actually closes it — a confidentiality control does nothing for an integrity threat.
+Name which properties are present before running the AI checklist.
 
-![OWASP LLM Top 10 mapped to the CIA property each category threatens, the asset it targets, and whether it is AI-specific or an AI-amplified classical threat](diagrams/owasp-llm-cia-map.svg)
+![Classical versus AI-specific threats: design review and scanners cover many classical findings, while AI-specific threats come from natural-language input, retrieved content becoming instructions, and agents taking irreversible actions and are cross-checked with the OWASP LLM Top 10](diagrams/classical-vs-ai-threats.svg)
 
-The incident-by-incident treatment of these ten — plus the lethal trifecta and the OWASP Agentic Top 10 — is the Deep track.
+###### The OWASP LLM Top 10
 
-**Scoring risks**
+Use the OWASP LLM Top 10 as a prioritised AI checklist, not as a complete threat taxonomy. Cross-check the feature against all ten categories, then keep any additional AI, agentic, or classical findings from the rest of the threat-modeling pass.
 
-Not all threats are equal. Score each one on two dimensions, 1–5:
+Place every finding deliberately:
 
-| Dimension | 1–2 (low) | 3 (medium) | 4–5 (high) |
+- a prompt-injection path belongs in the AI pass;
+- a leaked key beside a model remains a classical finding;
+- an open database remains a classical finding.
+
+A finding outside the ten remains unclassified until you review it. It may be another AI or agentic risk, or it may belong in the classical pass.
+
+Map each threat to:
+
+1. its OWASP category, another named AI taxonomy, or its classical category;
+2. the primary CIA property or properties it threatens;
+3. the asset it targets.
+
+That mapping informs the control choice in Block 4. It does not select a control by itself: the attack path, asset, and project context still matter.
+
+![OWASP LLM Top 10 mapped to a primary CIA property and an asset at risk; one category can threaten more than one property, and the Top 10 is not exhaustive](diagrams/owasp-llm-cia-map.svg)
+
+> 📎 **Engineering ↔ Security:** Engineering provides the implemented feature and test evidence. The delivery team maps the classical and AI-specific surface; the security partner reviews the ranked risks, required controls, and escalation decisions.
+
+> 📎 **Wide ↔ Deep connection:** Wide recognises and routes AI-specific risk. Deep owns STRIDE and DFD production, incident-level treatment, the lethal trifecta, OWASP Agentic Top 10, and specialist governance packs.
+
+###### Scoring risks
+
+This module uses a course-specific 5×5 model: score Likelihood and Impact from **1–5**. It is not the OWASP Risk Rating Methodology, which uses different factors and scales. Calibrate the course anchors and band names to the project’s risk method before using the result for sign-off.
+
+| Dimension | 1–2: low | 3: medium | 4–5: high |
 |---|---|---|---|
-| **Likelihood** | Requires insider access or specialized expertise | Requires standard tooling | Automated tools available; no special access required |
-| **Impact** | Minor inconvenience, no data loss | Data exposed, service degraded | Data breach, financial loss, regulatory finding |
+| **Likelihood** | Requires insider access or specialist expertise | Requires standard tooling | Public automation exists; no special access is required |
+| **Impact** | Minor inconvenience; no data loss | Data exposure or service degradation | Breach, financial loss, or regulatory finding |
 
-Multiply the two into one severity score from 1 to 25, then read the band off the matrix: **Low** (1–4), **Medium** (5–9), **High** (10–14), **Critical** (15–25). Because severity is a product, a low rating on either axis caps it: a catastrophic but near-impossible threat (5 × 1) and a trivial but constant one (1 × 5) both land at Medium. One extreme rating alone never reaches Critical — score both axes honestly.
+Multiply them:
+
+```text
+Severity = Likelihood × Impact
+```
+
+Read the result through four bands:
+
+- **Low:** 1–4;
+- **Medium:** 5–9;
+- **High:** 10–14;
+- **Critical:** 15–25.
 
 ![Five-by-five risk matrix: Likelihood (Very Low to Very High) by Impact (1 to 5), each cell the product scored 1 to 25, coloured Low (green, 1–4), Medium (yellow, 5–9), High (orange, 10–14), and Critical (red, 15–25)](diagrams/severity-matrix.svg)
 
-One forcing rule: at least two threats must score low (1–2) on Likelihood and two must score high (4–5) on Impact, with rationale for each. If everything lands at 3 × 3, the scoring is not discriminating — and a flat register does not tell you which risk to fix first.
+Because severity is a product, one extreme caps the result:
+
+```text
+5 × 1 = 5: Medium
+1 × 5 = 5: Medium
+```
+
+One extreme rating alone never reaches Critical. **Score both axes honestly.**
+
+Challenge every `3 × 3` score against the same evidence anchors: required access, exploit availability, exposed records or actions, and recovery cost. Do not force a distribution. If many rows still remain `3 × 3`, record the uncertainty and ask the security or product owner to calibrate the anchors; a flat register without evidence still hides the order of work.
 
 **🔍 Check your thinking**
 
-Stay with the same solution. For it:
+For your chosen solution:
 
-- Name one classical threat and one AI-specific threat it carries. For the AI one, name the OWASP LLM Top 10 category it falls under.
-- For that AI threat, name the CIA property it puts at risk and the asset it targets.
-- Score both on Likelihood × Impact (1–5 each), and say which one you would fix first.
+- name one classical and one AI-specific threat;
+- map the AI threat to its OWASP category, CIA property, and asset;
+- score both on Likelihood × Impact;
+- choose which one you would fix first.
 
-If your AI threat reads "the model could be attacked," it is a category, not a threat — name the OWASP entry and the asset. You run the full pass in K 9.W.2.
+If your AI threat reads “the model could be attacked”, it is a category, not a threat. Name the OWASP entry and the asset.
 
 ##### Block 3 — Reviewing the Design
 
-*A design review asks: "how far can damage spread?" You bring that lens to the architect's design — you read the boundaries, you do not draw them.*
+The architect owns the design map. The Wide security reviewer brings two lenses: access scope and blast radius.
 
-**What you check in the design**
+**Read the boundaries; challenge the consequences.**
 
-Trust-boundary placement and the data-flow diagram are the architect's work. What a non-specialist brings to that design is a short, specific lens — two questions:
+###### Access scope
 
-1. **Access scope.** Does each component have exactly the access it needs — the least-privilege rule from Block 1, now applied to the design? A build runner doesn't need production database credentials; an AI agent that only reads documents doesn't need write access to the CRM. (Confirm, too, that every external input and every AI-retrieved document is treated as untrusted — even one from your own SharePoint.)
-2. **Blast radius.** If the worst threat in your register succeeds, what data could leak? What actions could trigger? How many users would be affected?
+Ask whether each component has exactly the access its job needs.
 
-**Blast radius is a number, not a category**
+- A build runner needs no production database credentials.
+- A document-reading agent needs no CRM write access.
+- Every external input remains untrusted.
+- Every AI-retrieved document remains untrusted, including internal content.
 
-"Many users could be affected" is not a blast radius. "All 1,200 delivery managers who have SharePoint access, with one client engagement per manager — up to 1,200 client engagements exposed" is a blast radius.
+###### Blast radius
 
-Calculate it for your top critical risk before designing a mitigation. A $50K mitigation is proportionate to a 1,200-engagement exposure. It is not proportionate to a 5-person internal tool.
+Ask what happens if the highest risk succeeds:
 
-**What AI does — and what humans must decide**
+- Which data can leak?
+- Which actions can fire?
+- How many users, records, systems, or engagements are exposed?
 
-AI tools can accelerate threat enumeration, control suggestion, and risk scoring. Some decisions require a named human:
+**Blast radius is a count, rather than an adjective.**
+
+Weak:
+
+> Many users could be affected.
+
+Useful:
+
+> All 1,200 delivery managers have SharePoint access, with one client engagement per manager. Up to 1,200 client engagements could be exposed.
+
+The count informs the mitigation decision, but does not make it alone. A `$50K` mitigation may fit a 1,200-engagement exposure and may exceed the proportionate response for a `5-person` internal tool; data sensitivity, potential loss, recovery cost, and project risk appetite still decide.
+
+###### AI and human decisions
+
+AI can draft threat enumeration, scoring suggestions, and control options. Three calls require a named human.
 
 ![What AI handles vs. what humans must own](diagrams/security-ai-human-split.svg)
 
-*The AI/human split: AI drafts threat enumeration, risk scoring, and control suggestions; a named human owns risk acceptance, kill-switch operation, and the compliance determination.*
+*AI drafts threat enumeration, risk scoring, and control suggestions. A named human owns risk acceptance, kill-switch operation, and the compliance determination.*
 
-The decisions that cannot be delegated to a model (each defined later in this module):
-- Risk acceptance with an expiry date — someone must own the residual risk.
-- Kill-switch ownership and operation — a specific named person, not "on-call."
-- The compliance determination for the feature — for example, the EU AI Act tier (Block 6) — a legal call a qualified person must certify.
+Human-owned calls:
+
+- **Residual-risk acceptance** — with an owner, expiry, and re-evaluation triggers.
+- **Kill-switch operation** — by a named person, rather than a generic on-call group.
+- **Compliance determination** — including EU AI Act classification by a qualified person.
+
+> 📎 **Architecture ↔ Security:** Architecture owns trust-boundary placement and the DFD. Security turns those boundaries into access-scope findings, blast-radius counts, and escalation decisions.
 
 **🔍 Check your thinking**
 
 For the same solution:
 
-- On the architect's design, is every external input — and every AI-retrieved document — treated as untrusted, not only what crosses the perimeter?
-- Write its blast radius as a count, not an adjective: how many users, records, or systems are exposed if the worst threat fires.
-- Name one component that holds more access than its job needs — and what you would scope it down to.
+- Is every external and retrieved input treated as untrusted?
+- What is the blast radius as a count?
+- Which component can lose an unnecessary permission?
 
-If no one has treated AI-retrieved content as untrusted, that is the first finding — internal does not mean safe.
+“Internal” describes location. It does not prove trust.
 
 ##### Block 4 — Secure Engineering Support
 
-*Controls are specific interventions that reduce risk. Every critical risk needs one that stops the attack, one that notices it, and one that contains the damage.*
+Risk scoring selects the problem. Control design changes the likelihood, impact, or containment path.
 
-**Three control classes**
+Every Critical risk needs prevention, detection, and response.
 
-Think of controls in three classes, because no single class is enough:
+###### Three control classes
 
-- **Preventive** — stops the attack before it reaches the asset. Example: an input classifier that rejects prompt-injection payloads; an IAM policy (the rule that says which systems a component may touch) that limits what the agent can call; an output filter that strips PII (personally identifiable information) before returning a response.
-- **Detective** — notices the attack after it has started, or catches it mid-flight. Example: an audit log of every tool call; an alert that fires when the input classifier's block rate spikes above 2% in 5 minutes; an evaluation rubric that scores model outputs for unexpected behavior.
-- **Responsive** — contains or reverses the damage after detection. Example: a kill switch that disables a specific tool; IAM credential revocation; model rollback to a pinned version.
+| Control class | Job | Examples |
+|---|---|---|
+| **Preventive** | Stops an attack before it reaches the asset | Input classifier; least-privilege IAM policy; PII output filter |
+| **Detective** | Identifies the attack or control failure | Tool-call audit log; block-rate alert; model-output evaluation rubric |
+| **Responsive** | Contains or reverses damage | Tool kill switch; credential revocation; rollback to a pinned model |
 
-Deploying only one class is not defense in depth. A preventive control that misses a novel attack leaves you blind. A detective control with no response capability gives you a log of what happened but no way to stop it.
+One class is insufficient. Prevention can miss a novel attack. Detection without response produces a record of uncontrolled damage.
 
-**Matching the control class to the threat class**
+###### Match control to threat
 
-The most common mitigation design mistake: applying a confidentiality control (encrypt at rest) to an integrity threat (which needs signing or validation). Match the control to the property the threat puts at risk — the CIA property and asset you mapped in Block 2.
+A control must protect the property the threat puts at risk.
 
-- **Confidentiality** threats (LLM02 disclosure, LLM07 prompt leakage, LLM08 vector leakage) → preventive: access scoping / encryption / PII output filter; detective: access-grant + retrieval audit log; responsive: revoke the over-broad grant.
-- **Integrity** threats (LLM01 injection, LLM03 supply chain, LLM04 poisoning, LLM05 output handling, LLM09 misinformation) → preventive: input classifier + output validation / provenance checks; detective: integrity check + eval rubric; responsive: quarantine the data / roll back to a pinned model version.
-- **Availability** threats (LLM10 unbounded consumption) → preventive: per-identity rate + cost limits; detective: cost / latency anomaly alert; responsive: revoke credentials / block the endpoint.
-- **Excessive agency** (LLM06 — an integrity-and-availability threat with its own control pattern) → preventive: least-privilege IAM allowlist; detective: tool-call audit log; responsive: feature-flag kill switch.
+The table gives primary starting patterns, not exclusive mappings. One concrete threat can affect several CIA properties and may need controls from more than one row.
 
-![Matrix mapping four threat classes to their control classes: Confidentiality, Integrity, Availability, and Excessive Agency each get a preventive control to stop it, a detective control to notice it, and a responsive control to contain it](diagrams/control-class-mapping.svg)
+| Threat class | Preventive | Detective | Responsive |
+|---|---|---|---|
+| **Confidentiality** — LLM02, LLM07, LLM08 | Access scope, encryption, PII output filter | Access-grant and retrieval audit | Revoke the broad grant |
+| **Integrity** — LLM01, LLM03, LLM04, LLM05, LLM09 | Input classification, output validation, provenance checks | Integrity checks and evaluation rubric | Quarantine data or roll back the model |
+| **Availability** — LLM10 | Per-identity rate and cost limits | Cost and latency anomaly alert | Revoke credentials or block the endpoint |
+| **Excessive agency** — LLM06, affecting integrity and availability | IAM allowlist | Tool-call audit log | Feature-flag kill switch |
 
-> Not your stack? You do not have to build any of these. For a non-specialist the skill is recognizing *which property* a proposed control actually closes — enough to tell whether a mitigation matches its threat, and to escalate when nothing addresses it.
+The feature flag is a kill switch only when its control path and permissions remain available independently of the component being stopped.
 
-**Residual risk**
+> **Not your stack?** You do not have to build every control. For a non-specialist, the skill is recognising which property a proposed control closes. That is enough to test whether the mitigation matches the threat and escalate when no control addresses it.
 
-After your three controls are deployed, some risk remains. That remaining risk is the **residual risk** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#residual-risk`) — what's still possible if all your controls are working as designed but the threat finds a way through anyway. The residual risk requires a formal contract with five fields:
+###### Residual-risk contract
 
-1. **Risk statement** — what could still happen, through what path, and what the consequence would be.
-2. **Named owner** — a specific person's name and role. "Engineering" cannot accept risk on behalf of a client. "K. Yoon (Eng Lead, Meridian checkout service)" can.
-3. **Expiry date** — a calendar date by which the risk must be reassessed. 30 days is the standard for High-severity residual risks.
-4. **Re-evaluation triggers** — what events require early reassessment before the expiry date. Common triggers: a new attack vector published against this threat class, the model provider's version changes, a new tool is added to the agent.
-5. **Approver** — who has organizational authority to accept this risk on behalf of the client. This is the person who answers the regulator's question.
+Controls reduce risk. They rarely erase it.
 
-A risk acceptance without all five fields is not an acceptance — it is a deferred decision with no owner.
+After the required controls are deployed and tested, re-score Likelihood and Impact against the same anchors and record the result in the risk register. The remaining possibility is residual risk. Acceptance requires five fields:
+
+1. **Risk statement** — cause, event, and consequence.
+2. **Named owner** — one person and role.
+3. **Expiry date** — the reassessment date.
+4. **Re-evaluation triggers** — events that force earlier review.
+5. **Approver** — the person authorised to accept the risk for the client.
+
+Set the expiry from the project’s risk-acceptance policy. If no policy exists, 30 days is this course’s default for High residual risk; ask an authorised owner to confirm or replace it.
+
+Possible early triggers include:
+
+- a published attack against the threat class;
+- a model-provider version change;
+- a new tool added to the agent.
+
+“Engineering” cannot accept client risk. `K. Yoon, Engineering Lead, Meridian checkout service` can own the action. An authorised client-side approver still accepts the residual risk.
 
 ![The five-field residual-risk acceptance contract — risk statement, named owner, expiry date, re-evaluation triggers, and approver; missing any one field makes it a deferred decision with no owner, not an acceptance](diagrams/residual-risk-contract.svg)
 
+> **An acceptance missing one field is a deferred decision with no owner.**
+
 **🔍 Check your thinking**
 
-Take the top threat for your solution. Design:
+For the top risk:
 
-- One preventive, one detective, and one responsive control — and name which threat property each one closes.
-- A named individual owner (not a team) and a date within 30 days for each control.
-- A one-line residual-risk statement with all five fields: statement, owner, expiry, re-evaluation triggers, approver.
+- design one preventive, one detective, and one responsive control;
+- name the threat property each control protects;
+- name an individual owner and due date for each control; if no project deadline exists, use a date within 30 days as the course default;
+- write all five residual-risk fields.
 
-If your residual line reads "risk is now acceptable," that is a feeling, not a contract. You build this in K 9.W.4.
+“Risk is now acceptable” records a feeling. The contract records accountability.
 
 ##### Block 5 — Security Testing
 
-*A control that is described but not tested is theater.*
+Control design is a claim. A bypass-case test supplies the evidence.
 
-**Why testing the bypass case matters**
+**A control that is described but untested is theatre.**
 
-After implementing a control, verify that it actually closes the gap. This means testing the bypass case — feeding the attack input to the control and confirming it is blocked or detected.
+###### Test the attack
 
-Testing the happy path (normal input, normal output) proves nothing about security. If you configure an output filter and then test it with a clean output that never would have been blocked, you have not tested the filter. You must feed it the PII string, the injected payload, the credential pattern — the thing it is supposed to stop — and confirm it stops it.
+Feed the control the thing it must stop:
 
-The bypass-case test is the artefact. The test command, the malicious input, and the confirmed-blocked output are what goes into the verification log.
+- the PII string;
+- the injected payload;
+- the credential pattern;
+- the cross-resource request.
 
-**Tools for security testing**
+Then confirm the expected block, detection, or containment.
 
-You do not need to master these. The third column is the point for a non-specialist: what each tool means for *you*, and when you would actually touch it.
+A clean input proves the happy path. It does not prove the security control.
 
-| Tool | What it does | When it's your concern |
+The bypass-case evidence contains:
+
+- exact test command;
+- malicious or prohibited input;
+- output showing the block or detection;
+- implementation reference.
+
+###### Tools for the first pass
+
+The first-pass tools below cover SAST, dependency scanning, and secrets scanning. SAST inspects code before it runs. DAST probes the running application, but configuring an unfamiliar DAST scanner remains a QA or security-specialist task.
+
+The Wide learner checks whether the required static and dynamic evidence exists, then triages or routes the findings.
+
+| Tool | Function | Wide learner action |
 |---|---|---|
-| **Semgrep** | Pattern-based static analysis for injection risks and insecure code patterns. Free open-source rules. | Runs in CI on code; you respond to the issues it flags on a PR. |
-| **Snyk** | Finds vulnerabilities in code, dependencies, and containers. Free tier available. | Likely already in your pipeline; your job is to act on its findings, not configure it. |
-| **gitleaks** | Scans git history for secrets and credentials committed accidentally. Free and fast. | Anyone can run it locally before committing — the cheapest control on this list. |
+| **Semgrep** | A SAST scanner for injection and insecure code patterns. Free open-source rules. | Read the continuous-integration finding and route or fix it. |
+| **Snyk** | Scans code, dependencies, and containers. A free tier is available. | Act on findings from the existing pipeline. The Wide learner does not configure the scanner. |
+| **gitleaks** | Scans Git history for committed secrets. Free, fast, and local. | Run it before commit or verify the pipeline result. |
+| **ZAP** | Dynamically probes an authorised running web application or API for security weaknesses. | Read and route the report from the approved test environment. QA or a security specialist owns unfamiliar scan configuration. |
 
-**Prioritising what the scanners find**
+A scanner can return more findings than a sprint can resolve. Prioritise by two dimensions:
 
-A scanner like Snyk or Semgrep returns more findings than any sprint can fix. Triage them: fix first what is both **high-severity** and **reachable** — an exploitable path actually exists in your code, not only a flagged pattern — defer what is low-severity or unreachable, and record the call. An unranked backlog of 200 scanner findings is the same failure as a register of all-Medium risks: it tells you nothing about what to fix first.
+- **severity** — how much damage can occur;
+- **reachability** — whether an exploitable path exists in this code.
+
+Fix high-severity, reachable findings first. Defer lower-value work with a recorded rationale.
+
+An unranked backlog of 200 findings repeats the all-Medium-register failure. It hides the first action.
 
 ![Two-by-two triage of scanner findings on severity by reachability: fix first the findings that are both high-severity and reachable (an exploitable path exists in your code); defer and record everything that is low-severity or unreachable](diagrams/finding-triage-quadrant.svg)
 
-**The verification log**
+###### Verification log
 
-The verification log proves the test was run. It contains:
-- The control name and the file path or commit SHA of the implementation.
-- The exact test command that was run.
-- The test output — paste the relevant lines showing the attack was blocked or the credential was flagged.
-- The date.
+The log proves the test ran. Record:
 
-"Tested manually" in a verification log is an audit finding. "Tested manually" tells the auditor nothing about what was tested or what the outcome was. Name the command. Paste the output. A coding agent can run this bypass-case discipline against a repository for you: Anthropic's Claude Code ships a built-in `/security-review` command, which EPAM teams reach through the `codemie-claude` CLI for education purposes.
+1. control name;
+2. implementation file path or commit SHA;
+3. exact test command;
+4. relevant output lines;
+5. test date.
+
+“Tested manually” as the entire record is an audit finding. A reproducible manual test can be evidence when the log includes the exact procedure or command, attack input, result, implementation reference, and date.
+
+A coding agent can run a repository security review. Claude Code provides `/security-review`. EPAM learners can reach it through the `codemie-claude` command-line interface.
+
+> 📎 **QA ↔ Security:** QA contributes bypass inputs, evaluation evidence, and production-signal expectations. Security maps them to a threat, control, and auditor-readable verification line.
 
 **🔍 Check your thinking**
 
-Pick one control you could implement for your solution this week:
+Choose one control you can test this week:
 
-- Name the bypass input it must block — the PII string, the injected payload, the credential pattern. Not the happy path.
-- Name the exact test command and the output that would prove the gap is closed.
-- Name where the proof lives: commit SHA, log line, or test ID.
+- Which bypass input must it block?
+- Which command runs the test?
+- Which output line proves the result?
+- Where will the proof live?
 
-If your evidence would say "tested manually," an auditor reads that as untested. K 9.W.5 turns this into the evidence pack.
+If an auditor cannot reproduce the test, the evidence is incomplete.
 
 ##### Block 6 — Governance & Compliance
 
-*Compliance is the paper trail that proves your controls exist, are tested, and have a named person who can be reached at 03:00 on a Sunday.*
+Technical controls govern behaviour. Compliance evidence proves that the controls, owners, and approved routes exist.
 
-**IP and data leakage**
+The Wide learner identifies the applicable question and escalates it. Qualified owners make legal and regulatory determinations.
 
-The classic compliance failure: data leaves your control through a channel nobody reviewed — a developer pastes client source code, confidential requirements, or customer records into an unapproved third-party service (a consumer-grade model, a personal API key, a free online tool). There is no deletion mechanism, no audit trail, no Data Processing Agreement covering the transfer.
+###### IP and data leakage
 
-The fix is to route any data leaving your boundary through an approved channel rather than a consumer endpoint. For model calls specifically, that means an approved AI gateway. One such gateway is DIAL — a vendor-agnostic gateway fronting public and proprietary models, with authentication, logging, and policy enforcement built in. On a given project it may be a different approved gateway, or none yet — in which case the controls a gateway provides must be re-acquired before the feature ships.
+A common failure starts outside the architecture diagram. Someone pastes client code, confidential requirements, or customer records into an unapproved service.
 
-**Usage policy**
+That unapproved consumer endpoint may provide:
 
-A usage policy tells your team three things:
-1. **Allowed uses** with two worked examples: what the AI tool is designed and approved to help with.
-2. **Disallowed uses** with two worked examples: what must not be put into the model, under any circumstances.
-3. **Escalation path** for borderline cases: a specific named role (not "the Security team") who decides edge cases within one business day.
+- no deletion mechanism;
+- no audit trail;
+- no DPA;
+- no project-approved access policy.
 
-A policy without a named escalation path is aspirational documentation, not an enforced policy.
+Route data leaving the project boundary through an approved channel.
 
->For Meridian Retail Group (**Reference Cases** — Case A, Learn portal or curriculum repo: `./modules/001-reference-cases.md#case-a--omnichannel-commerce-platform-for-a-global-retailer`): A usage policy for the internal delivery assistant would allow summarizing project status and drafting client communications, and would disallow inputting any customer PII, payment data, or contract content into the model.
+For model calls, use the approved AI gateway. DIAL is one vendor-agnostic gateway with authentication, logging, and policy enforcement. A project may use another approved route.
 
->For Kepler Insurance (**Reference Cases** — Case B, Learn portal or curriculum repo: `./modules/001-reference-cases.md#case-b--cloud-to-cloud-migration-of-50-legacy-applications`): A usage policy would allow generating migration plans from sanitized architecture diagrams, and would disallow inputting claims data, policyholder records, or SOX-relevant financial data.
+If no gateway exists, implement equivalent authentication, logging, policy enforcement, deletion, and contractual controls before production.
 
-**License scanning**
+![Data leaving the project boundary needs an approved route: the approved routes — the AI gateway for model calls (authentication, logging, policy enforcement; DIAL as one example) and account intake review for new third-party components (SaaS, library, model, MCP tool, agent framework) — carry the required controls, while an unapproved consumer-endpoint shortcut leaves data without a deletion mechanism, audit trail, DPA, or project-approved access policy](diagrams/outbound-data-governance.svg)
 
-"It's open source" is not a compliance answer. Every dependency you add — libraries, SDKs, container base images, and (for AI features) model SDKs and vector-database clients — carries license obligations: GPL-licensed code in your dependency tree may require releasing your own modifications as GPL, and some models' licenses prohibit certain commercial uses.
+###### Usage policy
 
-Run a license scan before the first staging deployment. Snyk and FOSSA both scan dependency trees for license risks. Flag any GPL, AGPL, or non-commercial-use license before it ships.
+A useful policy contains:
 
-**EU AI Act risk tiers**
+1. **Allowed uses** — with two worked examples.
+2. **Disallowed uses** — what must not enter the model under any circumstances, with two worked examples.
+3. **Escalation path** — one named role and the project-defined response time for a borderline case. If the project has not defined one, use one business day as the course default and have the owner confirm it.
 
-The EU AI Act classifies AI systems into four tiers based on risk to fundamental rights:
+A policy without an escalation owner describes ambition. It does not govern an edge case.
 
-- **Unacceptable risk** — prohibited entirely: social scoring by public authorities, real-time biometric surveillance in public.
-- **High risk** — conformity assessment, registration, and technical documentation required before deployment: AI in recruitment, credit scoring, critical infrastructure control.
-- **Limited risk** — transparency obligations: chatbots must disclose they are AI; deepfakes must be labeled.
-- **Minimal risk** — everything else: spam filters, content recommendations, most internal productivity tools.
+> **Meridian Retail Group** — **Reference Cases**, Case A (Learn portal or curriculum repo: `./modules/001-reference-cases.md#case-a--omnichannel-commerce-platform-for-a-global-retailer`): allow status summaries and draft client communications. Keep customer PII, payment data, and contract content outside the model.
 
-Most enterprise AI features sit in Limited or Minimal risk. The classification that matters is the highest-risk use case in the feature — not the average. A document triage pipeline that routes legal matters (Minimal risk) plus a credit-worthiness signal extraction component (High risk) is classified as High risk overall.
+> **Kepler Insurance** — **Reference Cases**, Case B (Learn portal or curriculum repo: `./modules/001-reference-cases.md#case-b--cloud-to-cloud-migration-of-50-legacy-applications`): allow plans from sanitised architecture diagrams. Keep claims, policyholder, and SOX-relevant financial data outside the model.
 
-![EU AI Act four-tier risk ladder: Unacceptable risk is prohibited entirely, High risk requires conformity assessment and documentation before deployment, Limited risk carries transparency obligations, and Minimal risk has no specific obligations — most enterprise AI features sit in Limited or Minimal](diagrams/eu-ai-act-tiers.svg)
+###### Licence scanning
 
-Tier classification is a human decision (Block 3). AI tools can help prepare the analysis; a qualified person signs the determination.
+“Open source” does not settle compliance.
 
-**Intake before production**
+Scan these dependencies before the first staging deployment:
 
-Any new third-party component — a SaaS integration, a library, or (for AI features) a model, an MCP tool, or an agent framework — goes through your account's intake review before it reaches production, not in through a personal API key or an unreviewed dependency. Operating outside that path creates a governance gap: no incident-response (IR) playbook, no escalation path when an incident lands. On a mature program this intake and the standardized platforms (for example, DIAL and CodeMie) sit under a formal governance program.
+- libraries and SDKs;
+- container base images;
+- model SDKs;
+- vector-database clients.
+
+Snyk and FOSSA can scan dependency trees for licence risk. Flag GPL, AGPL, and non-commercial-use terms before release.
+
+GPL code may require releasing modifications under GPL. Some model licences restrict commercial use. Do not infer the obligation from the licence name alone: a qualified owner checks how the dependency is used, modified, combined, and conveyed.
+
+###### EU AI Act tiers
+
+Use the four broad risk buckets below for orientation. Formal classification starts from the system’s intended purpose, function, and modalities. A system is High risk only when it meets the conditions in Article 6 and the relevant Annex I or Annex III category; a qualified legal owner makes that determination.
+
+| Tier | Meaning | Examples or obligation |
+|---|---|---|
+| **Unacceptable risk** | Specific practices prohibited by Article 5 | Social scoring that meets the Article 5 conditions; certain real-time remote biometric identification for law enforcement in publicly accessible spaces, subject to the Act’s conditions and exceptions |
+| **High risk** | Article 6 conditions plus a relevant Annex I or Annex III use | Certain recruitment, credit-worthiness, and critical-infrastructure safety uses. Depending on the system and operator role, obligations include risk management, technical documentation, logging, human oversight, registration, and the applicable conformity assessment. |
+| **Transparency risk** | Article 50 transparency duties for specified systems | Disclose certain chatbot interactions; label specified AI-generated or manipulated content |
+| **Minimal or no risk** | No extra tier-specific obligation; other law and AI Act duties may still apply | Spam filters and many recommendation or productivity tools |
+
+![The EU AI Act’s four risk buckets as a severity pyramid — Unacceptable (Article 5 prohibited practices) narrowest at the top, then High risk (Article 6 conditions plus a relevant Annex I or III use, carrying risk-management, technical-documentation, logging, human-oversight, registration, and conformity-assessment duties), Transparency risk (Article 50 disclosure duties), and Minimal or no risk widest at the base; presented as orientation only, because a qualified legal owner determines the tier from the system’s intended purpose, function, and modalities](diagrams/eu-ai-act-risk-tiers.svg)
+
+Many enterprise features fall into the Transparency or Minimal/no-risk buckets. Treat that as orientation, not classification evidence.
+
+For example, recruitment ranking or credit-worthiness assessment requires qualified review against the relevant Annex III category. Do not infer the classification from the words “internal tool” or from the most severe function in isolation; document the intended purpose and assess each regulated use under current guidance.
+
+AI can prepare classification evidence. A qualified human signs the determination.
+
+###### Intake before production
+
+Every new third-party component enters through the account intake route:
+
+- SaaS integration;
+- library;
+- model;
+- Model Context Protocol (MCP) tool;
+- agent framework.
+
+A personal API key or unreviewed dependency bypasses the incident-response playbook, ownership, and escalation. Mature programmes place intake and approved platforms, such as DIAL and CodeMie, under formal governance.
+
+> 📎 **Infrastructure & Operations ↔ Security:** Operations provides gateway, deployment, alert, and kill-switch evidence. Security checks whether those controls match the risk and approved intake route.
 
 **🔍 Check your thinking**
 
 For the same solution:
 
-- If it includes an AI feature, classify it against the EU AI Act tiers (Unacceptable / High / Limited / Minimal) by its highest-risk use case, with a one-sentence reason.
-- If it calls a model, does it route through an approved gateway and go through intake? If it bypasses either, name which controls are therefore absent.
-- Write one disallowed input for its usage policy — the thing that must never leave your boundary or enter a model.
+- document the intended purpose, screen each regulated use against the four buckets, and route the formal classification to a qualified owner;
+- identify the approved gateway and intake route; if either is bypassed, name the missing controls;
+- name one prohibited input;
+- name the escalation owner for a borderline case.
 
-If you cannot name the escalation owner for a borderline case, the usage policy is aspirational, not enforced.
+An ownerless escalation path cannot resolve the decision.
 
 ##### Block 7 — Security Operations
 
-*Plan for when things go wrong. Who does what, in what order, at 03:00 on a Sunday.*
+Controls need an operational response. Prepare the stop mechanism, incident sequence, and alerts before production.
 
-**Kill switches**
+**Plan the 03:00 action while the team is awake.**
 
-Any component that takes irreversible real-world actions — a batch job that mutates records, a deploy script, or an AI agent that sends email, writes to a database, or calls a billing API — needs a kill switch: a mechanism that stops it from taking further action without going through the component itself.
+###### Kill switches
 
-Three requirements:
-1. **Named owner.** A specific person — first name, last name, role. Not "the on-call engineer." The person's name must be in the runbook, reachable at 03:00.
-2. **Out-of-band.** A kill switch that works by sending a message to the component it is meant to stop is not a kill switch — it assumes that component is still functioning. The kill switch must work independently.
-3. **Tested quarterly.** A kill switch that has never been tested has never been proven to work. Test it in staging at the start of each quarter. Log the test and its outcome.
+Any component taking irreversible action needs a kill switch. This includes a batch job, deploy script, or AI agent that sends, writes, or pays.
 
-The Replit/SaaStr incident (July 2025) is the canonical reference: an autonomous agent dropped a production database during a code freeze it could not be made to honour. The reported control gaps were structural — no separation between the agent's development access and production, and no enforceable way to stop it once it went off-script. That is exactly the gap a tested kill switch is meant to close.
+A production-ready kill switch has three properties:
 
-**Incident response**
+1. **Named owner.** Record first name, last name, and role in the runbook. The person is reachable at 03:00.
+2. **Out-of-band operation.** The stop path works independently of the component being stopped.
+3. **Risk-based test cadence.** Run it in staging on the cadence defined by the project’s risk policy and after material changes. If no cadence exists, quarterly is this course’s default for a production component taking irreversible action; record the owner’s decision, date, and outcome.
 
-When an incident lands, work the operational incident loop — four steps, in order:
+The runbook also names a backup or rotation path so the control does not depend on one person being continuously available. The accountable owner remains explicit.
 
-1. **Contain.** Stop further damage immediately. Revoke the compromised credentials, disable the feature, quarantine the affected data (for an agent, revoke its tool access). Speed matters more than understanding at this stage.
-2. **Investigate.** Find the root cause. Which threat was exploited? When did it start? What data was accessed or modified? What controls failed?
-3. **Remediate.** Fix the gap. "Add more monitoring" is not remediation. The specific control that failed must be strengthened or replaced.
-4. **Postmortem.** Document what happened, the full timeline, the remediation, and what will prevent recurrence. Postmortems are blameless: they blame systems, processes, and control gaps — not individuals.
+A message sent to the failing component is not out-of-band. It assumes that component still works.
 
-![Incident response as four ordered steps: Contain (stop damage now, speed before understanding), Investigate (find the root cause), Remediate (fix the specific control that failed), and Postmortem (document the timeline and prevention, blamelessly)](diagrams/incident-response-flow.svg)
+The Replit/SaaStr incident from July 2025 shows the structural gap. An autonomous agent dropped a production database during a code freeze it could not honour. The reported environment lacked production separation and an enforceable stop path.
 
-> The four-step loop above is the operational shorthand a delivery team runs. The formal standard — NIST SP 800-61 Rev.3 (April 2025) — maps it onto the six NIST CSF 2.0 Functions (Govern, Identify, Protect, Detect, Respond, Recover), retiring Rev.2's older four-phase lifecycle. Your security partner owns that framework mapping, not you.
+A tested kill switch exists to close that gap.
 
-**Monitoring and alerting**
+###### Incident response
 
-Three alert thresholds to configure before deploying a solution in production:
+Run four steps in order:
 
-1. **Error / block-rate spike.** Error responses, auth failures, or a security filter blocking more than 2% of requests in a 5-minute window → page on-call. This rate signals an active attack or a significant behavioral shift. (For an AI feature, watch the input-classifier / output-filter block rate.)
-2. **Cost anomaly.** Compute or inference cost more than 2× the rolling 7-day average → alert billing and security. Resource-abuse attacks start with unexplained cost spikes before they become visible as an outage — LLMjacking (Sysdig 2024: $46K/day on AWS Bedrock) is the AI-feature version.
-3. **Latency spike.** Response time suddenly doubles → first sign of resource exhaustion or denial of service. Catch it before it becomes a customer-facing incident.
+1. **Contain.** Stop damage immediately. Revoke credentials, disable the feature, or quarantine data.
+2. **Investigate.** Identify the exploited threat, timeline, affected data, and failed controls.
+3. **Remediate and recover.** Strengthen or replace the specific failed control, restore clean data and service, and validate the return to operation. “Add more monitoring” does not remediate that control.
+4. **Postmortem.** Record the timeline, remediation, and prevention without blaming individuals.
 
-None of the three needs a security platform — each is one dashboard query and one alert rule. Skip them and the first sign of an attack is the outage, not the metric.
+Speed precedes understanding during containment. Understanding drives the later steps.
 
-![Three production alert thresholds shown as stat cards: a block, error, or auth-fail rate above 2% in a 5-minute window pages on-call; compute or inference cost above 2× the rolling 7-day average alerts billing and security; and a 2× response-time spike signals resource exhaustion or denial of service](diagrams/monitoring-thresholds.svg)
+![Incident response as four ordered steps: Contain (stop damage now, speed before understanding), Investigate (find the root cause), Remediate and recover (fix the failed control and restore clean service), and Postmortem (document the timeline and prevention, blamelessly)](diagrams/incident-response-flow.svg)
 
-These operational primitives — the kill-switch owner and test cadence, the incident-response playbook, and these monitoring thresholds — are what a delivery team records before a solution ships to production — the operational evidence a governance program tracks.
+The four steps are delivery-team shorthand. NIST SP 800-61 Rev.3, published in April 2025, integrates incident-response considerations across all six NIST CSF 2.0 Functions:
+
+```text
+Preparation and improvement: Govern, Identify, Protect
+Incident handling: Detect, Respond, Recover
+```
+
+These Functions are not a strict six-step sequence. Rev.3 supersedes Rev.2 and replaces its older four-phase model with a CSF 2.0-based lifecycle. The security partner owns the formal mapping.
+
+###### Monitoring thresholds
+
+Configure three project-calibrated alerts before production:
+
+| Signal | Threshold | Action and reason |
+|---|---|---|
+| **Error or block-rate spike** | Deviation from the approved baseline or service objective. If none exists, use `>2%` in a `5-minute` window as the course starting threshold. | Page on-call; investigate attack or behaviour shift |
+| **Cost anomaly** | Breach of the project budget or anomaly rule. If none exists, use `>2×` the rolling `7-day` average as the course starting threshold. | Alert billing and security; check resource abuse |
+| **Latency spike** | Breach of the service-level objective. If none exists, use a sudden `2×` response-time increase as the course starting threshold. | Investigate exhaustion or denial of service before outage |
+
+For AI features, include input-classifier and output-filter block rates.
+
+Resource-abuse attacks often appear first as cost. In its 2024 LLMjacking research, Sysdig modelled a worst-case AWS Bedrock cost of more than `$46K/day`; this was an estimate, not a reported victim bill.
+
+Each threshold can often be implemented with one dashboard query and one alert rule, without a specialist security platform. Without useful alerting, the outage may become the first signal.
+
+> 📎 **Security → Delivery:** Delivery & Project Management receives the top risk, residual-risk owner, readiness evidence, and unresolved decisions (**900-SECURITY:Carry-Forward**). Assembly Line loads the evidence pack and Security role-agent into the final delivery system (**900-SECURITY:Final-Kata**).
 
 **🔍 Check your thinking**
 
 For the same solution:
 
-- Does it take real-world actions (send, write, pay)? If yes, name the kill-switch owner — a person reachable at 03:00, out-of-band, with a last-tested date.
-- Which of the three alert thresholds (flag-rate, cost, latency) is configured today? Name the one you would add first.
-- If an incident hit tonight, name the first containment move and who makes it.
+- name the kill-switch owner and last-tested date;
+- name which alert is configured today and choose the first missing alert;
+- name the first containment action;
+- name who performs that action tonight.
 
-An untested kill switch is a hypothesis, not a control.
-
----
+> **An untested kill switch is a hypothesis, not a control.**
 
 #### Anti-Patterns
 
-- **Late security** — making the data, access, and oversight decisions at PR review instead of design time.
-- **Register of Mediums** — every threat scored 3×3, so nothing is prioritized.
-- **Describe-not-close** — a control that documents closing the gap but is never tested.
-- **Treating the model as a normal service** — running only the classical pass and missing the AI-specific bucket; if you cannot name the OWASP LLM Top 10 category a finding falls under, you have not checked the AI surface.
+| Anti-pattern | Wrong signal | Cost | Done right |
+|---|---|---|---|
+| **Late security** | Pull-request review is early enough. | Structural risks become expensive release blockers. | Decide data, access, and oversight boundaries during design. |
+| **Register of unexplained Mediums** | Every threat at `3 × 3` looks balanced. | The register cannot choose the first fix. | Re-score against shared evidence anchors; record uncertainty instead of forcing a distribution. |
+| **Describe-not-close** | A written control means the gap is closed. | The attack path remains untested. | Run the bypass case and preserve reproducible evidence. |
+| **Model-as-normal-service** | Classical scanning covers the AI feature. | Prompt, retrieval, and agency threats remain invisible. | Tag the three AI properties and run the OWASP LLM Top 10. |
+| **Consumer-endpoint shortcut** | A working API call proves an approved route. | Data leaves without deletion, audit, or DPA controls. | Use approved intake and gateway controls. |
+| **Generic ownership** | “Security” or “on-call” names an owner. | Risk acceptance and emergency action stall. | Name one authorised and reachable person. |
 
 #### Outcomes
 
-By the end of Wide Theory, the non-specialist can:
+By the end of Wide Theory, you can:
 
-- Model any solution's threats, tell an AI-specific one from a classical one, and score them on Likelihood × Impact.
-- Design a preventive/detective/responsive control for the top risk and evidence that it closes the gap.
-- Route AI use through an approved gateway, classify it against the EU AI Act, and name a tested kill switch.
-- Name the risks and decisions that require a real security specialist, and who owns the residual risk.
+- classify and rank solution threats with evidence-based likelihood, impact, and blast-radius reasoning;
+- match the top risk to preventive, detective, and responsive controls and record residual-risk ownership;
+- specify a bypass-case test and preserve reproducible control evidence;
+- route governance, legal, gateway, kill-switch, and incident decisions to the qualified owner.
 
 ![Wide Security recap card: the mental model — security gets decided at design time or discovered in an incident — above the seven key takeaways covering the three artefacts, trust boundaries, blast radius as a count, matching control class to threat class, evidence over manual testing, approved-gateway routing, and tested kill switches](diagrams/wide-security-recap.svg)
 
@@ -426,4 +677,18 @@ By the end of Wide Theory, the non-specialist can:
 
 > 📎 [OWASP Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html)
 
+> 📎 [OWASP Top 10 for LLM and GenAI Applications — 2025 risks and mitigations](https://genai.owasp.org/llm-top-10/)
 
+> 📎 [OWASP Risk Rating Methodology — related methodology; the course 5×5 matrix is a separate customised model](https://owasp.org/www-community/OWASP_Risk_Rating_Methodology)
+
+> 📎 [European Commission — Navigating the AI Act](https://digital-strategy.ec.europa.eu/en/faqs/navigating-ai-act)
+
+> 📎 [Regulation (EU) 2024/1689 — AI Act legal text](https://eur-lex.europa.eu/eli/reg/2024/1689/)
+
+> 📎 [European Commission — Article 50 transparency guidelines, July 2026](https://digital-strategy.ec.europa.eu/en/library/guidelines-transparency-obligations-providers-and-deployers-ai-systems)
+
+> 📎 [Replit — response and safeguards after the SaaStr database incident](https://replit.com/blog/doubling-down-on-our-commitment-to-secure-vibe-coding)
+
+> 📎 [Sysdig — LLMjacking research and the modelled `$46K/day` cost](https://www.sysdig.com/blog/growing-dangers-of-llmjacking)
+
+> 📎 [ZAP documentation — dynamic scanning of authorised web applications and APIs](https://www.zaproxy.org/docs/)

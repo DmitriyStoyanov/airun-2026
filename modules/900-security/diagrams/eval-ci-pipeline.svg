@@ -14,7 +14,7 @@
 
   <rect x="0" y="0" width="960" height="46" rx="10" fill="#1a1a2e"/>
   <rect x="0" y="34" width="960" height="12" fill="#1a1a2e"/>
-  <text x="480" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" letter-spacing="0.3">Security Eval Pipeline in CI</text>
+  <text x="480" y="27" text-anchor="middle" font-size="14" font-weight="600" fill="#fff" letter-spacing="0.3">Security Eval Pipeline in CI</text>
   <text x="480" y="64" text-anchor="middle" font-size="10" fill="#666">Runs on every PR touching model config, system prompts, guardrail prompts, or tool definitions</text>
 
   <rect x="20" y="152" width="92" height="40" rx="4" fill="#d8eaf6" stroke="#5b9ec9"/>

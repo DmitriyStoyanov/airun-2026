@@ -18,12 +18,12 @@
 
   <!-- Right: every role gives back (green) -->
   <rect x="428" y="46" width="312" height="190" fill="#d4edd8" stroke="#4a9e58" stroke-width="1.5" rx="6"/>
-  <text x="584" y="72" text-anchor="middle" font-size="13" font-weight="600" fill="#1e6b2a">Every role gives back, each sprint</text>
+  <text x="584" y="72" text-anchor="middle" font-size="13" font-weight="600" fill="#1e6b2a">Every role gives back, on cadence</text>
   <text x="444" y="104" font-size="10" fill="#333">▸ carry-forwards in version control</text>
   <text x="444" y="130" font-size="10" fill="#333">▸ clear, testable acceptance criteria</text>
   <text x="444" y="156" font-size="10" fill="#333">▸ documented decisions (Decision Memory)</text>
   <text x="444" y="182" font-size="10" fill="#333">▸ honest maturity evidence</text>
-  <text x="444" y="208" font-size="10" fill="#333">▸ retros that produce artefacts</text>
+  <text x="444" y="208" font-size="10" fill="#333">▸ retros that produce artefacts (every two weeks)</text>
 
   <!-- reciprocal arrows -->
   <line x1="340" y1="116" x2="420" y2="116" stroke="#999" stroke-width="1.5" marker-end="url(#twoway--arrow)"/>

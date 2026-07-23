@@ -4,7 +4,7 @@
   <!-- Header -->
   <rect x="0" y="0" width="960" height="46" rx="10" fill="#1a1a2e"/>
   <rect x="0" y="34" width="960" height="12" fill="#1a1a2e"/>
-  <text x="480" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" letter-spacing="0.3">Security Maturity Ladder: L1 → L2 → L2.5 → L3</text>
+  <text x="480" y="27" text-anchor="middle" font-size="14" font-weight="600" fill="#fff" letter-spacing="0.3">Security Maturity Ladder: L1 → L2 → L2.5 → L3</text>
 
   <!-- Column headers -->
   <rect x="160" y="56" width="212" height="36" rx="6" fill="#d5d5d5" stroke="#aaa"/>
@@ -69,7 +69,7 @@
 
   <text x="486" y="292" text-anchor="middle" font-size="10" fill="#1a4e6e">Risk register per feature</text>
   <text x="486" y="306" text-anchor="middle" font-size="10" fill="#1a4e6e">Residual risk: named owner + expiry</text>
-  <text x="486" y="320" text-anchor="middle" font-size="9.5" fill="#2980b9">30-day expiry on High-severity risks</text>
+  <text x="486" y="320" text-anchor="middle" font-size="9.5" fill="#2980b9">Expiry follows the project risk policy</text>
 
   <text x="486" y="352" text-anchor="middle" font-size="10" fill="#1a4e6e">AI Champion per delivery team</text>
   <text x="486" y="366" text-anchor="middle" font-size="10" fill="#1a4e6e">Clear escalation to Security function</text>
@@ -94,7 +94,7 @@
 
   <text x="843" y="172" text-anchor="middle" font-size="10" fill="#1a5276">Guardrails as code, deployed in CI</text>
   <text x="843" y="186" text-anchor="middle" font-size="10" fill="#1a5276">Red-team evals run on every change</text>
-  <text x="843" y="200" text-anchor="middle" font-size="9.5" fill="#2471a3">Kill-switch tested quarterly</text>
+  <text x="843" y="200" text-anchor="middle" font-size="9.5" fill="#2471a3">Kill-switch tested on defined cadence</text>
 
   <text x="843" y="232" text-anchor="middle" font-size="10" fill="#1a5276">Register auto-updated on deploy</text>
   <text x="843" y="246" text-anchor="middle" font-size="10" fill="#1a5276">Governance charter (Tier-3 system)</text>

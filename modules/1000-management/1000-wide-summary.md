@@ -24,7 +24,7 @@ Two delivery teams both call themselves "AI-native." One says so in a steering m
 
 ## Why this matters for you
 
-Every role works inside the system the manager runs. When it's healthy the work barely shows — risks are handled before they become crises, stakeholders stay aligned, the sprint rhythm holds. When it breaks, the damage lands on everyone: unclear scope, unresolved dependencies, commitments no one can trace. This hour shows what the role actually does, so that whatever your role you can recognise a well-run delivery system, name what it needs from your own work, and read the warning signs when it's failing.
+Every role works inside the system the manager runs. When it's healthy the work barely shows — risks are handled before they become crises, stakeholders stay aligned, the sprint rhythm holds. When it breaks, the damage lands on everyone: unclear scope, unresolved dependencies, commitments no one can trace. This Wide path shows what the role actually does, so that whatever your role you can recognise a well-run delivery system, name what it needs from your own work, and read the warning signs when it's failing.
 
 ![Two delivery teams contrasted — an asserted "AI-native" claim voiced in a steering meeting with no evidence behind it, a claim a buyer cannot grade, versus a measured one: a one-page maturity profile naming the SDLC phase, level, artefact, owner, and AI cost per feature that a buyer can grade in six months.](diagrams/wide-summary-asserted-vs-measured.svg)
 

@@ -4,7 +4,7 @@
   <!-- Header -->
   <rect x="0" y="0" width="720" height="46" rx="10" fill="#1a1a2e"/>
   <rect x="0" y="34" width="720" height="12" fill="#1a1a2e"/>
-  <text x="360" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">The Three Security Artefacts Every Solution Ships With</text>
+  <text x="360" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">The Three Security Artefacts Every Solution Ships With</text>
   <text x="360" y="62" text-anchor="middle" font-size="10" fill="#555">Your team produces them; the security team reviews them.</text>
 
   <!-- Column 1 — Threat Model (blue) -->

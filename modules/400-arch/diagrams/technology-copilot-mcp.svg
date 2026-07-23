@@ -22,8 +22,9 @@
   <!-- MCP hub -->
   <rect x="250" y="124" width="150" height="80" fill="#d8eaf6" stroke="#5b9ec9" rx="6"/>
   <text x="325" y="158" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5f8a">MCP server</text>
-  <text x="325" y="178" text-anchor="middle" font-size="9.5" fill="#333">exposes every outcome</text>
-  <text x="325" y="222" text-anchor="middle" font-size="9.5" fill="#888">the boundary contract (Block 2)</text>
+  <text x="325" y="178" text-anchor="middle" font-size="9.5" fill="#333">exposes context + outcomes</text>
+  <text x="325" y="218" text-anchor="middle" font-size="9.5" fill="#888">access mechanism</text>
+  <text x="325" y="232" text-anchor="middle" font-size="9.5" fill="#888">separate contract governs use</text>
 
   <!-- fan arrows MCP -> consumers -->
   <line x1="400" y1="164" x2="444" y2="110" stroke="#999" stroke-width="1.5" marker-end="url(#mcp-arrow)"/>
@@ -50,5 +51,5 @@
 
   <!-- re-mine loop -->
   <path d="M676,352 L676,382 L114,382 L114,226" fill="none" stroke="#999" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#mcp-arrow)"/>
-  <text x="395" y="376" text-anchor="middle" font-size="9.5" fill="#888">re-mine: add more documents / URLs → the context pack gets more complete over time</text>
+  <text x="395" y="376" text-anchor="middle" font-size="9.5" fill="#888">re-mine (authorised roles): add documents / URLs → the shared context gets more complete over time</text>
 </svg>

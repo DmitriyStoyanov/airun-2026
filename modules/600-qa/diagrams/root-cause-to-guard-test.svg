@@ -45,6 +45,6 @@
   <rect x="390" y="312" width="220" height="24" fill="#ffffff" stroke="#4a9e58" rx="3"/>
   <text x="400" y="328" font-size="9.5" fill="#1e6b2a">▸ a retry after a timeout</text>
 
-  <text x="380" y="384" text-anchor="middle" font-size="10.5" fill="#555">Generate from the condition. Keep the variations that exercise it; discard the two that drift back to the symptom.</text>
+  <text x="380" y="384" text-anchor="middle" font-size="10.5" fill="#555">Keep the variations that exercise the condition; discard those that only repeat the symptom.</text>
   <text x="380" y="406" text-anchor="middle" font-size="10" fill="#888">Land the guard test in the same PR as the fix — or the next refactor quietly undoes it.</text>
 </svg>
