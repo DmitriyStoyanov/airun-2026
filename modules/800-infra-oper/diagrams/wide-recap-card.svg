@@ -50,7 +50,7 @@
   <rect x="484" y="194" width="452" height="66" rx="6" fill="#f4f6f7" stroke="#cdd5d8"/>
   <circle cx="514" cy="227" r="14" fill="#2980b9"/>
   <text x="514" y="231" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">6</text>
-  <text x="538" y="221" font-size="9.7" font-weight="600" fill="#333">Post-release support runs in tiers (L1–L3).</text>
+  <text x="538" y="221" font-size="9.7" font-weight="600" fill="#333">Post-release support runs in tiers (T1–T3).</text>
   <text x="538" y="240" font-size="9.5" fill="#555">Catch early, feed the improvement loop, let agents handle known cases.</text>
 
   <!-- Chip 7 -->

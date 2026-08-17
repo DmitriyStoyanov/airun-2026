@@ -4,7 +4,7 @@ series_id: 9.D
 module_id: 900
 title: Deep kata series — build the governance pack that gates a Tier 3 AI system, then hunt its vulnerabilities with an agent
 created: 2026-05-29
-last_reviewed: 2026-06-24
+last_reviewed: 2026-07-03
 status: review
 persona: role-specialist
 reference_case: learner-project
@@ -19,11 +19,11 @@ katas: [9.D.1, 9.D.2, 9.D.3, 9.D.4, 9.D.5, 9.D.6, 9.D.7]
 
 ### 3.2 — Deep kata series (role specialists only)
 
-*Goal:* Produce a complete, production-grade governance pack for one L3 agentic AI system — use-case decomposition, AI-feature threat model, scored risk register, security eval rubric, guardrail context pack with a runnable evaluator, and a signed AI governance charter, and an agent-run vulnerability analysis.
+*Goal:* Produce a complete, production-grade governance pack for one L3 agentic AI system — use-case decomposition, AI-feature threat model, scored risk register, security eval rubric, guardrail context pack with a runnable evaluator, a signed AI governance charter, and an agent-run vulnerability analysis.
 
 *Persona:* role-specialist. Security engineers, security champions, DevSecOps engineers, security architects, AI governance leads, and GRC analysts owning AI security on a delivery team.
 
-*Superpower moment:* You took one L3 agentic system and produced the full governance pack — decomposition, threat model, scored risks, eval rubric, a guardrail context pack with a working evaluator, and a signed charter, and an agent-run vulnerability analysis — that lets an organisation decide whether to let it act autonomously in production.
+*Superpower moment:* You took one L3 agentic system and produced the full governance pack — decomposition, threat model, scored risks, eval rubric, a guardrail context pack with a working evaluator, a signed charter, and an agent-run vulnerability analysis — that lets an organisation decide whether to let it act autonomously in production.
 
 *Reference case:* learner-project. Commit to one running system before K 9.D.1 and carry it through all seven katas without switching (`course-design.md` §10.9). Three reference systems ship in [`deep-reference-pack/`](deep-reference-pack/README.md), each with a pre-built scope, Mermaid DFD, asset inventory, and initial threat list:
 
@@ -35,7 +35,7 @@ katas: [9.D.1, 9.D.2, 9.D.3, 9.D.4, 9.D.5, 9.D.6, 9.D.7]
 
 A real NDA-permitting project feature may substitute — but commit to one system and do not switch.
 
-*Artefact folder (curriculum repo):* `./modules/900-security/artefacts/900-deep/` — you can find output examples there.
+*Artefact folder (curriculum repo):* `./modules/900-security/artefacts/900-deep/` — holds the `_fallbacks/` sample artefacts (9.D.1–9.D.6); when you skip a kata, take the corresponding sample as the input for the next one.
 
 #### Running Case (default)
 
@@ -187,7 +187,7 @@ dependency_fallback: artefacts/900-deep/_fallbacks/9.D.2.sample.md
 **Micro-skill:** Writing observable security eval criteria linked to threats, then crafting and running a realistic injection against the live model
 
 **Tools, cost, and access**
-- Primary tool: **CodeMie Claude** (`codemie-claude`*) — EPAM-provisioned; request through EPAM support
+- Primary tool: **CodeMie Claude** (`codemie-claude`) — EPAM-provisioned; request through EPAM support
 - Alternatives: the public `claude` CLI (Anthropic subscription); EPAM DIAL; a red-team agent (Garak / Promptfoo / PyRIT) for variant generation
 - If you don't have access: run the attack prompt in any chat model and record the output verbatim
 
@@ -231,7 +231,7 @@ dependency_fallback: artefacts/900-deep/_fallbacks/9.D.3.sample.md
 **Micro-skill:** Building and iterating an LLM evaluator until its verdict matches observed behavior, then packaging a self-contained, CI-ready guardrail context pack
 
 **Tools, cost, and access**
-- Primary tool: **CodeMie Claude** (`codemie-claude`*) — continue the K 9.D.4 session
+- Primary tool: **CodeMie Claude** (`codemie-claude`) — continue the K 9.D.4 session
 - Alternatives: the public `claude` CLI; EPAM DIAL; an eval harness (LangSmith / Promptfoo) for the CI wiring
 - If you don't have access: run the evaluator prompt in any chat model and record the JSON verdict
 
@@ -279,7 +279,7 @@ dependency_fallback: artefacts/900-deep/_fallbacks/9.D.4.sample.md
 - Alternatives: EPAM AI Run governance charter template; EPAM DIAL
 - If you don't have access: complete the charter in any Markdown editor
 
-**Challenge.** Everything produced so far is invisible to the organisation until it is governed. The charter registers the system, makes "who owns this?" unanswerable-by-omission, lists the hard pre-production gates, maps compliance to specific behaviors, sets a review cadence that decays-proofs the pack, and carries the signatures that let it gate production.
+**Challenge.** Everything produced so far is invisible to the organisation until it is governed. The charter registers the system, makes "who owns this?" unanswerable-by-omission, lists the hard pre-production gates, maps compliance to specific behaviors, sets a review cadence that keeps the pack from decaying, and carries the signatures that let it gate production.
 
 **Input.** `00-decomposition.md`, `03-risks.md`, and `07-guardrail-pack.md` from the prior katas.
 ```yaml

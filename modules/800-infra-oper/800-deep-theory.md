@@ -30,7 +30,7 @@ This Deep Theory covers three surfaces, each structured as a depth ladder from t
 
 - **Provisions** — drafting and auditing the substrate with agents: the draft→audit loop, two-gate policy-as-code, scoped agent identity, the plan/apply credential split, and drift reconciliation.
 - **Pipelines** — shipping change through agent-driven, gated workflows: agent-authored CI/CD and the supply-chain controls it must emit, dependency and CVE-patching agents, the agent-edits-CI hazard, the gates that hold an agent's work, and the grounded release-pack drafter.
-- **Operations** — running and supporting the platform with an agent fleet: incident triage and the L1–L3 support front line, the AI ticket/support pipeline with hypercare and KB authoring, runbook and postmortem drafting, observability synthesis and decision lineage, autoscaling on AI-load signals, SLOs and the burn-rate ladder, cost attribution, fleet governance, and the operational-improvement loop.
+- **Operations** — running and supporting the platform with an agent fleet: incident triage and the T1–T3 support front line, the AI ticket/support pipeline with hypercare and KB authoring, runbook and postmortem drafting, observability synthesis and decision lineage, autoscaling on AI-load signals, SLOs and the burn-rate ladder, cost attribution, fleet governance, and the operational-improvement loop.
 
 #### Key Messages / Ideas
 
@@ -49,7 +49,7 @@ The Deep Theory is organised into three area sub-sections — Provisions, Pipeli
 
 ##### Intermediate — The first execution patterns each area needs
 
-The day-one mechanics of doing the area's work with agents: the draft→audit loop and generating infrastructure-as-code in Provisions, authoring pipelines and the supply-chain controls the agent must emit in Pipelines, and incident triage and the L1–L3 support front line in Operations.
+The day-one mechanics of doing the area's work with agents: the draft→audit loop and generating infrastructure-as-code in Provisions, authoring pipelines and the supply-chain controls the agent must emit in Pipelines, and incident triage and the T1–T3 support front line in Operations.
 
 ##### Advanced — Reusable workflows and the gates that hold them
 
@@ -311,7 +311,7 @@ The human line for the whole area: the agent drafts the workflow, the dependency
 
 ##### Operations — running and supporting the platform with an agent fleet
 
-Operations is continuous work: watching what is live, diagnosing it when it breaks, supporting the people who use it across the L1–L3 tiers, costing it, and turning each incident into a backlog item. This is where agents do the most visible daily work — and where the limits matter most, because an operations agent acts on production. The whole area turns on one lesson from the 2025 incidents: **the agent is an untrusted narrator of its own blast radius** — *it cannot be trusted to report what it changed or whether it can undo it.*
+Operations is continuous work: watching what is live, diagnosing it when it breaks, supporting the people who use it across the T1–T3 tiers, costing it, and turning each incident into a backlog item. This is where agents do the most visible daily work — and where the limits matter most, because an operations agent acts on production. The whole area turns on one lesson from the 2025 incidents: **the agent is an untrusted narrator of its own blast radius** — *it cannot be trusted to report what it changed or whether it can undo it.*
 
 ###### Operations · Intermediate — incident triage and the support front line
 
@@ -333,12 +333,12 @@ Triage sits inside a tiered support model, and AI now assists every tier without
 
 | Tier | Owns | Where AI assists |
 |---|---|---|
-| **L1** | first line: takes the ticket, follows the playbook, resolves known cases | drafts the ticket from the conversation, suggests the known-case resolution |
-| **L1.5** | enriched first line: runs deeper diagnostic scripts before escalating | runs and summarises the diagnostic scripts |
-| **L2** | application-level investigation: reads logs, reproduces, applies a documented fix | correlates logs and ranks hypotheses (the first-responders above) |
-| **L3** | the engineering tier: changes code or platform when no playbook covers it | drafts the fix, the runbook, and the postmortem |
+| **T1** | first line: takes the ticket, follows the playbook, resolves known cases | drafts the ticket from the conversation, suggests the known-case resolution |
+| **T1.5** | enriched first line: runs deeper diagnostic scripts before escalating | runs and summarises the diagnostic scripts |
+| **T2** | application-level investigation: reads logs, reproduces, applies a documented fix | correlates logs and ranks hypotheses (the first-responders above) |
+| **T3** | the engineering tier: changes code or platform when no playbook covers it | drafts the fix, the runbook, and the postmortem |
 
-(These support tiers are not the L1/L2/L3 *maturity* levels the EPAM ladder uses — same letters, different axis.)
+(This course writes the support tiers T1–T3. Service-desk tooling writes the same tiers L1–L3; read T when you see it, so the tiers never collide with the EPAM ladder's L1–L3 *maturity* levels, which score AI adoption on a different axis.)
 
 Triage agents propose; humans approve any mutation — and you enforce that with runbook guardrails rather than trust. Pre-approve the runbooks and escalate when the situation falls outside approved parameters; run a blast-radius check that blocks a simultaneous restart across a whole service and forces a rolling one; evaluate every agent-proposed remediation through a **policy-as-code** admission gate; and add loop-breakers so a remediation that runs twice without success escalates to a human.
 
@@ -467,7 +467,7 @@ After this Deep Theory you can:
 - Bound an agent that edits CI behind CODEOWNERS and a read-only default token.
 - Drive a read-only incident-triage agent and gate its remediations with policy-as-code and loop-breakers.
 - Have an agent draft a postmortem while you own the causal attribution and the numbers.
-- Map AI assistance onto the L1–L3 support tiers without collapsing them.
+- Map AI assistance onto the T1–T3 support tiers without collapsing them.
 - Run an AI-assisted ticket/support pipeline with a routing-confidence threshold and a human fallback below it.
 - Draft a knowledge-base article in the Diátaxis shape and gate its publication.
 - Record decision lineage and redact telemetry before it is stored.

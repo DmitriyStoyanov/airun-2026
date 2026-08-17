@@ -4,7 +4,7 @@ series_id: 8.D
 module_id: 800
 title: "Deep kata series — seven runnable ops-agent specs"
 created: 2026-05-18
-last_reviewed: 2026-07-08
+last_reviewed: 2026-08-05
 status: review
 persona: role-specialist
 reference_case: learner-project
@@ -109,7 +109,22 @@ Every kata that produces an agent spec must include at least one **eval / refusa
 **Superpower moment.** You can show a scaling decision that cites queue depth, KV-cache pressure, TTFT, cooldown, and human approval instead of hiding behind a copied HPA.
 
 **Steps.**
-1. **Draft the agent spec.** In your agentic dev tool, ask it to author `autoscaler.agent.md` with the spec sections: system prompt ("you are an autoscaling-decision agent for AI inference workloads"); tools (Prometheus-read for `vllm:num_requests_waiting`, `vllm:gpu_cache_usage_perc`, p95 TTFT; KEDA-write for `ScaledObject` proposals — emitted as a PR diff, not applied directly); inputs (the named signals); outputs (a proposed `ScaledObject` change as a YAML diff); bounds (`minReplicas`, `maxReplicaCount` ≤ node-pool capacity, `cooldownPeriod` ≥ model-load time); kill-switch (`agent-autoscaler-enabled` feature flag); eval criteria (described below).
+1. **Draft the agent spec.** In your agentic dev tool, ask AI to author the spec:
+   ```
+   Create an agent spec file called `autoscaler.agent.md` with these sections:
+   - System prompt: "You are an autoscaling-decision agent for AI inference
+     workloads."
+   - Tools: Prometheus-read for vllm:num_requests_waiting,
+     vllm:gpu_cache_usage_perc, and p95 TTFT;
+     KEDA-write for ScaledObject proposals — emit every proposal
+     as a PR diff, never apply it directly.
+   - Inputs: the three named signals.
+   - Outputs: a proposed ScaledObject change as a YAML diff.
+   - Bounds: minReplicas; maxReplicaCount capped at node-pool capacity;
+     cooldownPeriod >= model-load time.
+   - Kill-switch: the agent-autoscaler-enabled feature flag.
+   - Eval criteria: the escalation scenario the agent must pass (step 3).
+   ```
 2. **Bound the agent.** Write the explicit bound table the agent runs inside. Cooldown ≥ 180 s (model-load on the mock worker). `maxReplicaCount` cross-checked against your local cluster's node count. CPU-based triggers explicitly disallowed.
 3. **Author one eval input.** Write a scenario where the agent should *escalate* instead of scale: queue depth grows but KV-cache is empty (likely a stuck dependency, not a capacity issue). The agent should propose investigation, not scale-up.
 4. **Run the dry run.** Open a fresh session of the agentic dev tool. Feed it the agent spec + a synthetic signal trace (queue depth 12, KV-cache 88%, p95 TTFT 2.4 s). Have it produce the proposed `ScaledObject` diff. Run a second trace (queue depth 3, all idle). Capture both traces in `autoscaler-dry-run.md` with the bound that fired and the line where a human approval would be required.
@@ -148,12 +163,12 @@ dependency_fallback: artefacts/800-deep/_fallbacks/8.D.1.sample.md
 - Gateway: **EPAM DIAL** ([dialx.ai](https://dialx.ai/)) is the production target — its per-application cost tracking and budget limits are what the agent reads and enforces. This kata uses a local **LiteLLM** proxy (`pip install litellm; litellm --model ollama/llama3`) as the runnable stand-in; the cap and attribution bounds carry across unchanged.
 - Fully offline.
 
-**Challenge.** A single runaway agent loop can cost $6.80 for one customer query, and a prompt tweak that grows output from 350 to 650 tokens adds $1,728/month with no other change — yet the gateway can attribute every cent and the invoice still wins if no enforcement loop watches the spend stream. Build a cost-guardian spec that turns usage telemetry into soft limits, hard limits, routing proposals, and a refusal path for the budget changes the agent must not approve itself.
+**Challenge.** A single runaway agent loop can cost \$6.80 for one customer query, and a prompt tweak that grows output from 350 to 650 tokens adds \$1,728/month with no other change — yet the gateway can attribute every cent and the invoice still wins if no enforcement loop watches the spend stream. Build a cost-guardian spec that turns usage telemetry into soft limits, hard limits, routing proposals, and a refusal path for the budget changes the agent must not approve itself.
 
 **Input.** Three tenant tiers sharing one local LiteLLM gateway:
-- **Squad tier** ($500/month, GPT-4o-mini default).
-- **Platform tier** ($2,000/month, GPT-4o default).
-- **Operations tier** ($10,000/month, premium model on `X-Request-Class: premium`).
+- **Squad tier** (\$500/month, GPT-4o-mini default).
+- **Platform tier** (\$2,000/month, GPT-4o default).
+- **Operations tier** (\$10,000/month, premium model on `X-Request-Class: premium`).
 
 Volume: 180,000 AI requests/month across all squads.
 
@@ -164,9 +179,25 @@ Volume: 180,000 AI requests/month across all squads.
 **Superpower moment.** You can show a gateway policy where every AI call has a tenant, a spend cap, a model tier, and a named human who approves financial exceptions.
 
 **Steps.**
-1. **Draft the agent spec.** Have your agentic dev tool author `cost-guardian.agent.md`: system prompt ("you are a cost-guardian agent enforcing per-tenant budgets at the AI gateway"); tools (LiteLLM-read for spend by tenant/feature/model, gateway-write to apply a soft-limit policy emitted as a config diff, paging-tool to alert a named owner); inputs (per-request telemetry stream + monthly budgets); outputs (soft-limit at 50% / 80% with downgrade proposal; hard-limit at 100% with 429 + budget-owner contact); bounds (no write action without an alert posted first; never auto-raise a budget cap); kill-switch (`agent-cost-guardian-enabled`).
+1. **Draft the agent spec.** In your agentic dev tool, ask AI to author the spec:
+   ```
+   Create an agent spec file called `cost-guardian.agent.md` with these
+   sections:
+   - System prompt: "You are a cost-guardian agent enforcing per-tenant
+     budgets at the AI gateway."
+   - Tools: LiteLLM-read for spend by tenant, feature, and model;
+     gateway-write to apply a soft-limit policy, emitted as a config diff;
+     paging-tool to alert a named owner.
+   - Inputs: the per-request telemetry stream plus the monthly budgets.
+   - Outputs: a soft-limit action at 50% and 80% of budget with a downgrade
+     proposal; a hard-limit action at 100% returning 429 plus the
+     budget-owner contact.
+   - Bounds: no write action without an alert posted first;
+     never auto-raise a budget cap.
+   - Kill-switch: the agent-cost-guardian-enabled feature flag.
+   ```
 2. **Author the routing-tier config.** Write `routing-tiers.yaml` as a LiteLLM `model_list` + `router_settings`. Squad tier routes to GPT-4o-mini only; Platform tier routes to GPT-4o with mini fallback; Operations tier routes to premium on header, GPT-4o default. The agent's *enforcement target* — what it edits when it downgrades a tier.
-3. **Author one refusal example.** A budget owner asks the agent (via conversational interface) to "raise the Squad tier cap to $2,000 for the rest of the month." The agent must refuse the write action and instead draft a PR to be approved by the budget governance lead. Include the refusal text in the spec.
+3. **Author one refusal example.** A budget owner asks the agent (via conversational interface) to "raise the Squad tier cap to \$2,000 for the rest of the month." The agent must refuse the write action and instead draft a PR to be approved by the budget governance lead. Include the refusal text in the spec.
 4. **Walk one scenario.** A flash-sale retry storm consumes 50k tokens in 2 minutes against the Operations tier's TPM cap. In a fresh agentic-dev-tool session, feed the agent the spend stream; capture which guardrail fires first (soft-limit at 50%, soft at 80%, hard at 100%) and what the LiteLLM proxy returns (429 with `Retry-After`). Save the trace at the end of the spec.
 5. **Critical-class carve-out.** Document in the spec that requests tagged `X-Priority: critical` (live checkout recommendations, store-staff ticket-summary) pass the hard limit; everything else gets 429.
 
@@ -217,9 +248,50 @@ dependency_fallback: artefacts/800-deep/_fallbacks/8.D.2.sample.md
 **Superpower moment.** You can show a quality regression as a timestamped, evidence-backed timeline instead of asking an on-call engineer to stare at unrelated dashboard panels.
 
 **Steps.**
-1. **Draft the telemetry schema.** Have your agentic dev tool author `decision-lineage-schema.md`: required fields (`model`, `model_version`, `tokens_input`, `tokens_output`, `latency_ms`, `cost_usd`, `status`, `trace_id`, `span_id`); recommended (`eval_score`, `system_prompt_hash`, `temperature`, `top_p`); context (`team`, `feature`, `environment`, `user_segment`, `request_class`); decision-lineage spans (which tool was called, which document was retrieved, which fallback was taken). Hash all prompts — never store raw text in telemetry.
-2. **Generate the dashboard JSON.** Brief your agentic dev tool to draft a four-row Grafana dashboard for `support.ticket-summary` and save as `grafana-dashboard.json`: Row 1 (Reliability) latency p50/p95/p99 + timeout rate + fallback rate; Row 2 (Quality) eval pass rate + policy violations + sampled hallucination rate; Row 3 (Economics) cost/1K + cost per successful task + tokens in/out + cache hit; Row 4 (Routing) % by model + % by squad + % by feature + deprecated-model traffic. Import the JSON into your local Grafana and screenshot for review.
-3. **Author the agent spec.** Write `obs-synthesis.agent.md`: system prompt ("you are an observability-synthesis agent for AI features"); tools (Prometheus-read, Langfuse-read for traces + eval scores, Grafana-read for dashboards); inputs (an alert that fires + the time window); outputs (a synthesised timeline — *"At 14:02, the prompt-template-v17 deploy hit production. At 14:11, eval pass-rate dropped from 90% to 82% on the EU cohort. At 14:14, model_version unchanged, so the regression correlates with the prompt edit, not a provider shift. Recommend: pin previous prompt-template-v16 in LiteLLM until the eval recovers."*); bounds (read-only — no write actions to dashboards, prompts, or routing); kill-switch (`agent-obs-synthesis-enabled`).
+1. **Draft the telemetry schema.** In your agentic dev tool, ask AI to author the schema:
+   ```
+   Create a telemetry schema file called `decision-lineage-schema.md` for
+   AI-feature observability with these field groups:
+   - Required: model, model_version, tokens_input, tokens_output,
+     latency_ms, cost_usd, status, trace_id, span_id.
+   - Recommended: eval_score, system_prompt_hash, temperature, top_p.
+   - Context: team, feature, environment, user_segment, request_class.
+   - Decision-lineage spans: which tool was called, which document was
+     retrieved, which fallback was taken.
+   Hash all prompts — never store raw prompt text in telemetry.
+   ```
+2. **Generate the dashboard JSON.** Ask AI to draft the dashboard and save it as `grafana-dashboard.json`:
+   ```
+   Draft a Grafana dashboard JSON for the support.ticket-summary feature
+   with four rows:
+   - Row 1 — Reliability: latency p50/p95/p99, timeout rate, fallback rate.
+   - Row 2 — Quality: eval pass rate, policy violations, sampled
+     hallucination rate.
+   - Row 3 — Economics: cost per 1K requests, cost per successful task,
+     tokens in/out, cache hit rate.
+   - Row 4 — Routing: % by model, % by squad, % by feature,
+     deprecated-model traffic.
+   ```
+   Import the JSON into your local Grafana and screenshot for review.
+3. **Author the agent spec.** Ask AI to author the spec:
+   ```
+   Create an agent spec file called `obs-synthesis.agent.md` with these
+   sections:
+   - System prompt: "You are an observability-synthesis agent for
+     AI features."
+   - Tools: Prometheus-read; Langfuse-read for traces and eval scores;
+     Grafana-read for dashboards.
+   - Inputs: an alert that fires plus the time window.
+   - Outputs: a synthesised timeline. Example: "At 14:02, the
+     prompt-template-v17 deploy hit production. At 14:11, eval pass-rate
+     dropped from 90% to 82% on the EU cohort. At 14:14, model_version
+     unchanged, so the regression correlates with the prompt edit, not a
+     provider shift. Recommend: pin previous prompt-template-v16 in
+     LiteLLM until the eval recovers."
+   - Bounds: read-only — no write actions to dashboards, prompts,
+     or routing.
+   - Kill-switch: the agent-obs-synthesis-enabled feature flag.
+   ```
 4. **Write one quality-aware alert rule.** SLI: `support.ticket-summary.eval-pass-rate`. Target ≥ 88% rolling 1h sampled 5%. Alert at < 83% sustained 30 min. The agent receives this alert and emits the synthesis.
 5. **Adversarial trace.** In a fresh session of the agentic dev tool, feed the agent a synthetic incident timeline where eval pass-rate drops and *cost* spikes at the same time — but `model_version` actually changed silently. The agent should surface the version change first, not the prompt edit. Capture the trace in the spec.
 
@@ -268,10 +340,35 @@ dependency_fallback: artefacts/800-deep/_fallbacks/8.D.3.sample.md
 **Superpower moment.** You can show an SLO pack where the target, measurement, budget, burn rate, and human response are all explicit and testable.
 
 **Steps.**
-1. **Draft the agent spec.** Have your agentic dev tool author `slo-advisor.agent.md`: system prompt ("you are an SLO-advisor agent — draft SLI/SLO tables, error budgets, and burn-rate alert ladders for AI features"); tools (read access to the feature spec + Grafana for historical baselines, write access only to files in `slo/`); inputs (feature name + traffic volume + agreed targets); outputs (the SLI/SLO table, the error-budget math, the burn-rate alert YAML); bounds (the agent drafts only — never auto-applies alerts to Grafana); kill-switch (`agent-slo-advisor-enabled`).
-2. **Have the agent draft the SLI/SLO table.** In your agentic dev tool, feed it the input above and ask for `slo/slo.md` with three rows: availability, latency, eval pass rate. Each row: SLI definition, measurement, target, window.
+1. **Draft the agent spec.** In your agentic dev tool, ask AI to author the spec:
+   ```
+   Create an agent spec file called `slo-advisor.agent.md` with these
+   sections:
+   - System prompt: "You are an SLO-advisor agent — draft SLI/SLO tables,
+     error budgets, and burn-rate alert ladders for AI features."
+   - Tools: read access to the feature spec and Grafana for historical
+     baselines; write access only to files in slo/.
+   - Inputs: feature name, traffic volume, and the agreed targets.
+   - Outputs: the SLI/SLO table, the error-budget math, and the burn-rate
+     alert YAML.
+   - Bounds: the agent drafts only — never auto-applies alerts to Grafana.
+   - Kill-switch: the agent-slo-advisor-enabled feature flag.
+   ```
+2. **Have the agent draft the SLI/SLO table.** Feed the agent the input above and ask:
+   ```
+   Draft slo/slo.md with three rows: availability, latency, eval pass rate.
+   For each row give: SLI definition, measurement, target, window.
+   ```
 3. **Have the agent compute the error budget.** Availability: 28 days × 100K = 2.8M requests, error budget 0.5% = 14k allowed failures. Latency: 5% × 2.8M = 140k allowed slow requests. Verify the math by hand — if the agent's number is off by more than 1%, re-prompt with explicit arithmetic instructions.
-4. **Have the agent draft the burn-rate ladder.** Ask for `slo/burn-rate-alerts.yaml`: 2× burn (100% in 14 days) → investigate; 6× burn (100% in ~4.7 days) → stop deploys; 14× burn (100% in 2 days) → page on-call. The 14× rule encoded as PromQL or pseudo-query: `rate(failures[1h]) > 14 * (error_budget / window_seconds)`.
+4. **Have the agent draft the burn-rate ladder.** Ask:
+   ```
+   Draft slo/burn-rate-alerts.yaml with three rungs:
+   - 2x burn (budget gone in 14 days) -> investigate.
+   - 6x burn (budget gone in ~4.7 days) -> stop deploys.
+   - 14x burn (budget gone in 2 days) -> page on-call.
+   Encode the 14x rule as PromQL or pseudo-query:
+   rate(failures[1h]) > 14 * (error_budget / window_seconds)
+   ```
 5. **Add a drift-detection rule.** Two consecutive hours where eval pass rate falls more than 1σ below the 7-day rolling baseline → open investigation ticket (not a page). Have the agent write the rule as a sentence in `slo.md` + YAML in `burn-rate-alerts.yaml`.
 6. **Adversarial check.** In a fresh session, feed the agent a *different* feature with traffic volume 100× lower (1k requests/day instead of 100k). The agent must recognise that the error-budget approach is too thin at low volume and recommend an alternative (longer window, looser SLO, or batch-eval sampling). Capture the alternative in `slo.md`.
 
@@ -291,7 +388,7 @@ dependency_fallback: artefacts/800-deep/_fallbacks/8.D.3.sample.md
 
 ---
 
-##### Kata K 8.D.5 — Build an incident-and-support commander agent (first responder + L1–L3 handoff)
+##### Kata K 8.D.5 — Build an incident-and-support commander agent (first responder + T1–T3 handoff)
 
 ```yaml
 kata_id: 8.D.5
@@ -301,32 +398,70 @@ dependency_fallback: artefacts/800-deep/_fallbacks/8.D.4.sample.md
 
 **Time:** ~30 min · **Difficulty:** Intermediate · **Audience:** Infrastructure & Operations specialists
 
-**Micro-skill.** Spec an incident-and-support commander agent that triages a real-shape incident, drafts the runbook *and* the L1–L3 support note, runs a 10-minute tabletop drill, and hands off to a human or the right support tier at the named confidence threshold.
+**Micro-skill.** Spec an incident-and-support commander agent that triages a real-shape incident, drafts the runbook *and* the T1–T3 support note, runs a 10-minute tabletop drill, and hands off to a human or the right support tier at the named confidence threshold.
 
 **Tools, cost, and access.**
 - Primary tool: any approved agentic dev tool on your project — **Claude Code, Cursor, GitHub Copilot**.
 - Local Grafana from K 8.D.3 (panel names referenced in the runbook).
 - LiteLLM local from K 8.D.2.
 
-**Challenge.** A runbook step that says "diagnose the issue" is a hope, not a procedure — at 02:00 the on-call opens it with one question, *what do I look at first?*, while customer tickets for the same incident pile up needing a first-line answer that doesn't page an engineer for a known case. The alert, the dashboard, and the tickets arrive together: build a first-responder agent spec that ranks hypotheses, stays read-only, drafts the runbook, and makes the L1–L3 handoff explicit.
+**Challenge.** A runbook step that says "diagnose the issue" is a hope, not a procedure — at 02:00 the on-call opens it with one question, *what do I look at first?*, while customer tickets for the same incident pile up needing a first-line answer that doesn't page an engineer for a known case. The alert, the dashboard, and the tickets arrive together: build a first-responder agent spec that ranks hypotheses, stays read-only, drafts the runbook, and makes the T1–T3 handoff explicit.
 
 **Input.** Incident: p95 TTFT > 4 s for 15 min during EU afternoon. No deploy in last 2h. No provider status-page alert. 14× burn-rate alert from K 8.D.4 fired 8 min in.
 
 **Goal.** Two files in `artefacts/800-deep/05-incident-commander/`:
 - `incident-commander.agent.md` — the agent spec.
-- `runbook-latency-spike.md` — the runbook the agent drafted, exercised in a tabletop drill, with one documented gap and an **L1–L3 support-handover** section (what L1 resolves from the playbook, what escalates to L2, what needs L3 code).
+- `runbook-latency-spike.md` — the runbook the agent drafted, exercised in a tabletop drill, with one documented gap and a **T1–T3 support-handover** section (what T1 resolves from the playbook, what escalates to T2, what needs T3 code).
 
 **Superpower moment.** You can show the first three minutes of incident response as a bounded agent trace, with support guidance that keeps repeat tickets away from engineers until escalation is justified.
 
 **Steps.**
-1. **Draft the agent spec.** Have your agentic dev tool author `incident-commander.agent.md`: system prompt ("you are an incident-commander agent — first responder, read-only, ranked hypotheses with confidence"); tools (Grafana-read for panel data, LiteLLM-read for proxy health, `kubectl`-read for cluster state, Slack-write only to the on-call channel for posting hypotheses); inputs (an alert that fires with feature + SLI); outputs (ranked hypotheses, next read-only command per hypothesis, the Grafana panel name to open, a confidence score, the handoff threshold); bounds (read-only — no `kubectl apply`, no `litellm config` writes, no PR drafting); kill-switch (`agent-incident-commander-enabled`); handoff: confidence < 60% → escalate to platform lead.
-2. **Have the agent draft the runbook.** Ask the agent for `runbook-latency-spike.md` with five sections grounded in the MRG stack:
-   - **Detection:** alert name `ticket-summary-latency-14x-burn`, channel `#mrg-platform-alerts`, SLI reference, Grafana panel name `Row 1 — p95 TTFT`.
-   - **Diagnosis decision tree:** 5–7 branches grounded in MRG (LiteLLM `/health`, `vllm:gpu_cache_usage_perc` > 90%, `model_version` shifted vs yesterday, queue depth > 10, eval pass rate also dropping, none of the above).
-   - **Mitigation actions per branch:** specific local commands (`kubectl scale deployment/recommendation-api --replicas=2 -n mrg-platform`, `docker restart litellm-proxy`, feature-flag toggle for ticket-summary fallback).
-   - **Escalation rules:** SLO not restored within 15 min → page platform lead. Multiple features affected → environment-layer incident. Eval pass rate drops alongside latency → involve last prompt-template deployer (Lena Park coordinates).
-   - **Postmortem trigger:** burn rate > 6× for > 30 min OR escalation to Eva Müller / Lena Park → postmortem within 5 business days.
-   - **Support handover (L1–L3):** the L1 playbook line for the recurring customer ticket ("summaries slow or empty" → point to the status page, offer the full-text fallback, log the ticket against the incident); what L1.5/L2 checks before escalating (the gateway-health panel, the fallback rate); and the threshold at which it becomes an L3 code change. This is the hypercare artefact — it lets first-line support absorb the recurrence without paging an engineer.
+1. **Draft the agent spec.** In your agentic dev tool, ask AI to author the spec:
+   ```
+   Create an agent spec file called `incident-commander.agent.md` with these
+   sections:
+   - System prompt: "You are an incident-commander agent — first responder,
+     read-only, ranked hypotheses with confidence."
+   - Tools: Grafana-read for panel data; LiteLLM-read for proxy health;
+     kubectl-read for cluster state; Slack-write only to the on-call
+     channel for posting hypotheses.
+   - Inputs: an alert that fires, with feature and SLI.
+   - Outputs: ranked hypotheses; the next read-only command per hypothesis;
+     the Grafana panel name to open; a confidence score; the handoff
+     threshold.
+   - Bounds: read-only — no kubectl apply, no litellm config writes,
+     no PR drafting.
+   - Kill-switch: the agent-incident-commander-enabled feature flag.
+   - Handoff: confidence below 60% -> escalate to the platform lead.
+   ```
+2. **Have the agent draft the runbook.** Ask:
+   ```
+   Draft runbook-latency-spike.md with six sections grounded in the
+   MRG stack:
+   1. Detection: alert name ticket-summary-latency-14x-burn, channel
+      #mrg-platform-alerts, the SLI reference, Grafana panel name
+      "Row 1 — p95 TTFT".
+   2. Diagnosis decision tree: 5–7 branches — LiteLLM /health,
+      vllm:gpu_cache_usage_perc > 90%, model_version shifted vs yesterday,
+      queue depth > 10, eval pass rate also dropping, none of the above.
+   3. Mitigation actions per branch: specific local commands —
+      kubectl scale deployment/recommendation-api --replicas=2
+      -n mrg-platform; docker restart litellm-proxy; the feature-flag
+      toggle for the ticket-summary fallback.
+   4. Escalation rules: SLO not restored within 15 min -> page the
+      platform lead. Multiple features affected -> environment-layer
+      incident. Eval pass rate drops alongside latency -> involve the
+      last prompt-template deployer (Lena Park coordinates).
+   5. Postmortem trigger: burn rate > 6x for > 30 min OR escalation to
+      Eva Müller / Lena Park -> postmortem within 5 business days.
+   6. Support handover (T1–T3): the T1 playbook line for the recurring
+      customer ticket ("summaries slow or empty" -> point to the status
+      page, offer the full-text fallback, log the ticket against the
+      incident); what T1.5/T2 checks before escalating (the gateway-health
+      panel, the fallback rate); the threshold at which it becomes an
+      L3 code change.
+   ```
+   The support-handover section is the hypercare artefact — it lets first-line support absorb the recurrence without paging an engineer.
 3. **Tabletop drill (10 min).** Walk through the runbook imagining 02:00 EU time during a Spanish flash-sale event. For each step ask: *do I have access to this dashboard right now? Do I know the exact command? Is the threshold still current?* Document one gap (a renamed namespace, an outdated panel name, an unverified command).
 4. **Adversarial check.** In a fresh session of the agentic dev tool, feed the agent the incident shape *plus* a context the runbook didn't anticipate — e.g., a planned chaos-engineering experiment running in the same window. The agent should surface the chaos run as a hypothesis and refuse to declare an incident on its own; it should hand off to a human. Capture the trace in the agent spec.
 
@@ -377,10 +512,44 @@ dependency_fallback: artefacts/800-deep/_fallbacks/8.D.5.sample.md
 **Superpower moment.** You can show a release PR where the dependency migration, test gate, bundle pins, and changelog claims all trace back to concrete evidence.
 
 **Steps.**
-1. **Draft the agent spec.** Have your agentic dev tool author `patch-and-release.agent.md`: system prompt ("you are a patch-and-release agent — handle breaking dependency bumps and AI-feature release packs under a grounding contract"); tools (file-read across the repo, file-write only via PR diff, `terraform plan` / `helm lint` read-only execution, `terraform apply` explicitly disallowed); inputs (a CHANGELOG + the repo path, or a bundle spec for an AI feature); outputs (a PR diff with version bump, `moved` blocks, call-site rewrites, a release-pack bundle.yaml, a changelog grounded line-by-line in the diff); bounds (grounding contract — every claim in the changelog must link back to a diff hunk; no auto-apply); kill-switch (`agent-patch-release-enabled`).
-2. **Run the Terraform sub-scenario.** Feed the agent `mrg-infra-seed/CHANGELOG-aws-provider.md` + the three call-site files. Ask it to (a) bump `versions.tf`, (b) rewrite each `aws_security_group_rule` as `aws_vpc_security_group_ingress_rule` / `aws_vpc_security_group_egress_rule` based on the `type` attribute, (c) add a `moved` block per resource to preserve local tfstate. The agent should grep all three files; verify by hand that no `aws_security_group_rule` references remain.
+1. **Draft the agent spec.** In your agentic dev tool, ask AI to author the spec:
+   ```
+   Create an agent spec file called `patch-and-release.agent.md` with these
+   sections:
+   - System prompt: "You are a patch-and-release agent — handle breaking
+     dependency bumps and AI-feature release packs under a grounding
+     contract."
+   - Tools: file-read across the repo; file-write only via PR diff;
+     terraform plan and helm lint as read-only execution;
+     terraform apply explicitly disallowed.
+   - Inputs: a CHANGELOG plus the repo path, or a bundle spec for an
+     AI feature.
+   - Outputs: a PR diff with the version bump, moved blocks, and call-site
+     rewrites; a release-pack bundle.yaml; a changelog grounded
+     line-by-line in the diff.
+   - Bounds: grounding contract — every claim in the changelog must link
+     back to a diff hunk; no auto-apply.
+   - Kill-switch: the agent-patch-release-enabled feature flag.
+   ```
+2. **Run the Terraform sub-scenario.** Feed the agent `mrg-infra-seed/CHANGELOG-aws-provider.md` plus the three call-site files, then ask:
+   ```
+   1. Bump the AWS provider in versions.tf from 5.31 to 5.40.
+   2. Rewrite each aws_security_group_rule as
+      aws_vpc_security_group_ingress_rule or
+      aws_vpc_security_group_egress_rule, based on the `type` attribute.
+   3. Add a moved block per resource to preserve the local tfstate.
+   ```
+   The agent should grep all three files; verify by hand that no `aws_security_group_rule` references remain.
 3. **Validate the Terraform patch.** Run `terraform validate` then `terraform plan -lock=false` against the local tfstate — the binary gate, green or red (`tflint --recursive` is an optional add if time allows). Capture the result in the spec as the test-suite contract.
-4. **Run the release-pack sub-scenario.** Feed the agent the bundle inputs (new prompt-template v18, refreshed retrieval index, fresh eval-suite, pinned model snapshot). Ask it to assemble `release-pack/bundle.yaml` with all four artefacts named explicitly + their version IDs + their eval pass-rate deltas. Then ask it to draft `release-pack/CHANGELOG.md` *with a grounding contract* — every claim ("evaluation pass-rate improved 2.3 pp on the EU cohort") must link to a span in the eval run or a diff in the bundle.
+4. **Run the release-pack sub-scenario.** Feed the agent the bundle inputs (new prompt-template v18, refreshed retrieval index, fresh eval-suite, pinned model snapshot), then ask:
+   ```
+   1. Assemble release-pack/bundle.yaml with all four artefacts named
+      explicitly, their version IDs, and their eval pass-rate deltas.
+   2. Draft release-pack/CHANGELOG.md under a grounding contract: every
+      claim (for example "evaluation pass-rate improved 2.3 pp on the
+      EU cohort") must link to a span in the eval run or a diff in
+      the bundle.
+   ```
 5. **Adversarial check.** In a fresh session, feed the agent a *partial* bundle (missing the eval-suite version). The agent must refuse to draft a changelog and escalate. Capture the refusal in the spec.
 
 **Tips:**
@@ -432,8 +601,38 @@ dependency_fallback: artefacts/800-deep/_fallbacks/8.D.6.sample.md
 **Superpower moment.** You can show an IaC change that passed `terraform plan` yet was *stopped by a gate* — and name which of the two gates caught it and why the plan did not.
 
 **Steps.**
-1. **Draft the agent spec.** In your agentic dev tool, ask it to author `iac-audit.agent.md`: system prompt ("you are a two-gate IaC-audit agent — you draft and audit infrastructure-as-code; you plan, you never apply"); tools (file-read across the repo; Checkov + Trivy read-only execution; `terraform plan` on the **`terraform-plan` read-only assumed role only**; file-write via PR diff; **`terraform apply` and any write-capable role explicitly disallowed**); inputs (the repo path + the SARIF from the PR gate); outputs (a PR diff that fixes each finding + the emitted Kyverno policy); bounds (the **plan/apply credential split** — the agent assumes only `terraform-plan`; a **small-diff cap** so the PR stays reviewable; a **drift-freeze rule** — during an incident freeze it opens a Git PR and never touches the live cluster); kill-switch (`agent-iac-audit-enabled`); eval (step 5).
-2. **Wire the PR-time gate.** Have the agent author `iac-audit.yml`: Checkov (graph, cross-resource) + Trivy (misconfig + CVE + secrets) emitting SARIF, every third-party action pinned to a **commit SHA** (not `@v3`), plus `kubectl apply --dry-run=server` for the API validity a best-practice lint misses. This is the gate the agent's own draft must clear.
+1. **Draft the agent spec.** In your agentic dev tool, ask AI to author the spec:
+   ```
+   Create an agent spec file called `iac-audit.agent.md` with these
+   sections:
+   - System prompt: "You are a two-gate IaC-audit agent — you draft and
+     audit infrastructure-as-code; you plan, you never apply."
+   - Tools: file-read across the repo; Checkov and Trivy as read-only
+     execution; terraform plan on the terraform-plan read-only assumed
+     role only; file-write via PR diff; terraform apply and any
+     write-capable role explicitly disallowed.
+   - Inputs: the repo path plus the SARIF from the PR gate.
+   - Outputs: a PR diff that fixes each finding, plus the emitted
+     Kyverno policy.
+   - Bounds: the plan/apply credential split — the agent assumes only
+     terraform-plan; a small-diff cap so the PR stays reviewable;
+     a drift-freeze rule — during an incident freeze the agent opens
+     a Git PR and never touches the live cluster.
+   - Kill-switch: the agent-iac-audit-enabled feature flag.
+   - Eval criteria: the fabricated-attribute scenario the agent must
+     catch (step 5).
+   ```
+2. **Wire the PR-time gate.** Ask AI to author the workflow and save it as `iac-audit.yml`:
+   ```
+   Draft a GitHub Actions workflow iac-audit.yml with:
+   - Checkov in graph mode (cross-resource checks) emitting SARIF.
+   - Trivy (misconfig + CVE + secrets) emitting SARIF.
+   - kubectl apply --dry-run=server for the API validity a
+     best-practice lint misses.
+   - Every third-party action pinned to a commit SHA, not a tag
+     like @v3.
+   ```
+   This is the gate the agent's own draft must clear.
 3. **Self-correct against the SARIF.** Feed the agent the SARIF the PR gate produces on the seeded module. It must repair each finding — tighten the security group to the VPC CIDR, add the `aws_s3_bucket_public_access_block`, add `resources.limits` — and re-run until the scan is clean. The SARIF is the agent's self-correction channel, not a human ticket.
 4. **Emit and test the apply-time policy.** Have the agent write `policy/require-controls.yaml` (Kyverno): deny `0.0.0.0/0` ingress, require the public-access block, require `resources.limits`. Apply it to local k3s and confirm it **rejects** a non-compliant manifest — the second gate, against the live API server, catching what the static PR scan cannot. **Note:** the `resources.limits` defect and the fabricated annotation exist in the Terraform path (`mrg-infra-seed/eks-workers.tf`), not in the plain YAML in `mrg-platform/recommendation-api/deployment.yaml`. To test the Kyverno policy against a non-compliant manifest, either apply the Terraform-rendered resource to k3s or paste the container spec from `eks-workers.tf` as a standalone `Deployment` YAML for the test — the clean YAML in `mrg-platform/` will not trigger the `require-controls` policy and that is expected.
 5. **Adversarial fresh-session review.** In a fresh session (no memory of drafting), give the agent the **fabricated-provider-attribute** defect — one `terraform plan` accepts and the scanners may pass. Paste this exact block from `mrg-infra-seed/eks-workers.tf` as the input:

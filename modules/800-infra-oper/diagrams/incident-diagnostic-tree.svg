@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 428" font-family="system-ui,sans-serif" font-size="12">
   <rect width="820" height="428" fill="#f8f9fa" rx="8"/>
   <defs>
-    <marker id="incident-diagnostic-tree--arrow" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+    <marker id="incident-diagnostic-tree--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
       <path d="M0,0 L0,6 L8,3 z" fill="#999"/>
     </marker>
   </defs>

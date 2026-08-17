@@ -39,7 +39,7 @@ The track runs in six short blocks — here's each in brief.
 - **Coding agents (Block 5).** Agents now run from a terminal and can read a repo, write code, and open PRs on their own. The first question is whether a human watched: supervised work is spot-checked, async work must be reconstructed from the evidence it leaves. A skill packages a repeatable procedure once so the agent runs it on demand; an MCP connection gives the agent live data — the codebase, a database, a ticket — instead of a pasted copy.
 - **Talk to your code (Block 6).** The capability you take away: ask your own codebase grounded questions with an approved, read-only tool instead of waiting for an engineer. A trustworthy answer has a shape — scope the files, ask specifically, request `file:line` sources, and ask what couldn't be verified. An answer with no sources and no named gaps is a hypothesis to check, not a finding. Never paste secrets or client code into an unapproved tool.
 
-![The AI-assisted engineering loop as seven steps — context, spec, implement, independent tests, four-lens review, CI required check, PR provenance — each tagged with the question the Wide path asks at that step.](diagrams/wide-summary-engineering-loop.svg)
+![The six-step AI-assisted engineering loop runs from requirement through plan and context, code, independent tests, review, and evidence.](diagrams/engineering-loop.svg)
 
 ## Key terms
 

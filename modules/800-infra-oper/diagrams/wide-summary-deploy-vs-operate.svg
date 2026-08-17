@@ -27,7 +27,7 @@
   <!-- Row 3 -->
   <text x="24" y="174" font-size="10" font-weight="600" fill="#555">A customer ticket goes</text>
   <text x="200" y="174" font-size="10" fill="#333">Straight to the one engineer</text>
-  <text x="461" y="174" font-size="10" fill="#333">L1 playbook → engineer only if needed</text>
+  <text x="461" y="174" font-size="10" fill="#333">T1 playbook → engineer only if needed</text>
   <line x1="16" y1="190" x2="704" y2="190" stroke="#eee" stroke-width="1"/>
 
   <!-- Row 4 -->

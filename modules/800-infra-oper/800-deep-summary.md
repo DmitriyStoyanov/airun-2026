@@ -5,7 +5,7 @@ track: deep
 prerequisites: [10, 20, 100, 200, 300, 400, 500, 600, 700]
 time_minutes: 240
 page_budget: 2-3-a4
-last_reviewed: 2026-06-18
+last_reviewed: 2026-08-05
 ---
 
 # Module 800 — Infrastructure & Operations · Deep summary
@@ -17,7 +17,7 @@ The L2 platform engineer runs an AI copilot: the agent drafts the Terraform, but
 ## Role Context
 
 - **Who it's for.** DevOps engineers, SREs, platform engineers, and build/release engineers.
-- **What the role does.** Provisions the cloud substrate (compute, network, storage, identity, secrets) and the platforms on top (Kubernetes, CI/CD, the gateway, observability); authors and reviews IaC, pipelines, dashboards, and runbooks — increasingly via agents it specs and gates; operates capacity, scaling, on-call, incidents, and postmortems; supports the released app across the L1–L3 tiers and runs hypercare after a launch; attributes and caps cost across cloud and AI; ships ops agents with kill-switches, bounds, and falsifiable evals.
+- **What the role does.** Provisions the cloud substrate (compute, network, storage, identity, secrets) and the platforms on top (Kubernetes, CI/CD, the gateway, observability); authors and reviews IaC, pipelines, dashboards, and runbooks — increasingly via agents it specs and gates; operates capacity, scaling, on-call, incidents, and postmortems; supports the released app across the T1–T3 tiers and runs hypercare after a launch; attributes and caps cost across cloud and AI; ships ops agents with kill-switches, bounds, and falsifiable evals.
 - **Where it sits.** Downstream of nearly everyone: you receive Architecture's Pack (400), Engineering's Feature Evidence Chain (500), and Data's Governed Data Product Pack (700), plus deployment requests and incident escalations. You hand SLO reports, cost readouts, the Operations & Support Pack, and the ops-agent specs to Security (900) and Delivery & Project Management (1000), and the agents themselves to the Final Assembly Line (1111).
 - **What you don't own.** Writing the application code; deciding whether an AI feature's *behaviour* is acceptable (Product and the building roles); threat-modelling the platform (Security); owning the cost narrative for management (Delivery & Project Management).
 - **The L2 → L3 shift.** From "AI is a copilot, the human executes everything" to becoming the *agent specifier, reviewer, and governor*: agents run the routine 80% inside bounds you set, and you own the 20% they must never decide — what gets a hard rollback, when to declare an incident, when an SLO needs renegotiating, when to deprecate a model in production.
@@ -44,20 +44,23 @@ The track runs in seven topics across three depth tiers — here is each in brie
 
 ## Key terms
 
+Full definitions live in the course Glossary (Learn portal or curriculum repo: `./modules/000-glossary.md`).
+
 | Term | Plain meaning |
 |---|---|
-| [AI gateway](../000-glossary.md#ai-gateway) | The single front door every model and agent call passes through — routing, auth, cost attribution, audit. |
-| [EPAM DIAL](../000-glossary.md#epam-ai-dial) | EPAM's open-source, vendor-agnostic AI gateway — the reference implementation of the four-stage pipeline. |
-| TPM | Tokens per minute — the throughput ceiling you size an AI workload against (peak traffic × tokens × calls). |
-| KV-cache | The growing per-conversation memory a model replica holds; its pressure, not CPU, is the scaling signal. |
-| TTFT / ITL | Time-to-first-token (prefill-bound) and inter-token-latency (decode-bound) — the two latency numbers to budget separately. |
-| Burn-rate ladder | Tiered alerting on how fast an error budget is being consumed, from slow-burn ticket to fast-burn page. |
-| [Decision lineage](../000-glossary.md#decision-lineage) | The telemetry that records why an agent made a given decision, so an incident can reconstruct it. |
-| GitOps | Desired state declared in Git; a controller pulls and reconciles reality toward it (ArgoCD, Flux). |
-| KEDA / Karpenter | Kubernetes scale-to-zero (KEDA) and spot-bidding node autoscaling (Karpenter) — core cost levers. |
-| [Hypercare](../000-glossary.md#hypercare) | The heightened-support window immediately after a launch, before steady-state operations take over. |
-| Diátaxis | The four-mode doc framework (tutorial / how-to / reference / explanation) that forces one mode per article. |
-| `lineage_id` | The foreign key on the gateway version record that ties telemetry, evals, feedback, and tickets together. |
+| **AI gateway** | The single front door every model and agent call passes through — routing, auth, cost attribution, audit. |
+| **EPAM DIAL** | EPAM's open-source, vendor-agnostic AI gateway — the reference implementation of the four-stage pipeline. |
+| **TPM** | Tokens per minute — the throughput ceiling you size an AI workload against (peak traffic × tokens × calls). |
+| **KV-cache** | The growing per-conversation memory a model replica holds; its pressure, not CPU, is the scaling signal. |
+| **TTFT / ITL** | Time-to-first-token (prefill-bound) and inter-token-latency (decode-bound) — the two latency numbers to budget separately. |
+| **Burn-rate ladder** | Tiered alerting on how fast an error budget is being consumed, from slow-burn ticket to fast-burn page. |
+| **Decision lineage** | The telemetry that records why an agent made a given decision, so an incident can reconstruct it. |
+| **GitOps** | Desired state declared in Git; a controller pulls and reconciles reality toward it (ArgoCD, Flux). |
+| **KEDA / Karpenter** | Kubernetes scale-to-zero (KEDA) and spot-bidding node autoscaling (Karpenter) — core cost levers. |
+| **Hypercare** | The heightened-support window immediately after a launch, before steady-state operations take over. |
+| **Support tiers (T1–T3)** | The post-release escalation ladder: first line (T1), enriched first line (T1.5), application support (T2), engineering (T3). |
+| **Diátaxis** | The four-mode doc framework (tutorial / how-to / reference / explanation) that forces one mode per article. |
+| **`lineage_id`** | The foreign key on the gateway version record that ties telemetry, evals, feedback, and tickets together. |
 
 ## Key takeaways
 

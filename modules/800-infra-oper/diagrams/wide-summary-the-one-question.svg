@@ -44,7 +44,7 @@
   <text x="621" y="82" text-anchor="middle" font-size="12" font-weight="600" fill="#1e6b2a">Who supports it?</text>
   <rect x="538" y="98" width="166" height="120" rx="4" fill="#fff" stroke="#ccc"/>
   <text x="548" y="120" font-size="10" font-weight="600" fill="#555">A triage desk</text>
-  <text x="548" y="140" font-size="10" fill="#333">L1 → L1.5 → L2 → L3</text>
+  <text x="548" y="140" font-size="10" fill="#333">T1 → T1.5 → T2 → T3</text>
   <text x="548" y="158" font-size="10" fill="#333">Hypercare after launch</text>
   <text x="548" y="176" font-size="10" fill="#333">Improvement loop</text>
   <text x="548" y="194" font-size="10" fill="#333">Agents draft the notes</text>

@@ -3,7 +3,7 @@ type: role-module
 module_id: 800
 title: Infrastructure & Operations
 created: 2026-05-18
-last_reviewed: 2026-07-08
+last_reviewed: 2026-08-05
 status: review
 role_focus: [devops, sre, platform-engineer, build-release-engineer, support-engineer]
 audience_wide: all
@@ -24,15 +24,15 @@ tags: [infrastructure, cloud, devops, sre, gitops, observability, finops, ai-gat
 
 # Module 800 — Infrastructure & Operations
 
-**Focus:** Run and support the applications that live on your cloud platform. Infrastructure & Operations owns the substrate every released app runs on — cloud environments, containers, CI/CD, the gateway, observability — and the post-release work that keeps it healthy: incident and request management, L1–L3 support, hypercare after a launch, and the operational-improvement loop that turns each incident into a fix. AI shows up two ways here: as one more workload you host and govern — through **EPAM DIAL**, which controls model access, caps cost, and reports usage — and as agents that help you run ops, triaging incidents, auditing infrastructure-as-code, attributing cost, and drafting runbooks. L3 is operating and supporting the platform with those agents while humans write the specs, evals, and guardrails that keep them honest.
+**Focus:** Run and support the applications that live on your cloud platform. Infrastructure & Operations owns the substrate every released app runs on — cloud environments, containers, CI/CD, the gateway, observability — and the post-release work that keeps it healthy: incident and request management, T1–T3 support, hypercare after a launch, and the operational-improvement loop that turns each incident into a fix. AI shows up two ways here: as one more workload you host and govern behind an **AI gateway** — the one front door that controls model access, caps cost, and reports usage; at EPAM that gateway is **DIAL**, on another project it may be LiteLLM or a cloud provider's own — and as agents that help you run ops, triaging incidents, auditing infrastructure-as-code, attributing cost, and drafting runbooks. L3 is operating and supporting the platform with those agents while humans write the specs, evals, and guardrails that keep them honest.
 **Deep for:** DevOps engineers, SREs, platform engineers, build/release engineers, support engineers.
 **Total time:**
 - Wide path: 50 min Theory + ~90 min kata series + 60 min Final Kata ≈ 3.3h (plus 120 min Wide Practical for portfolio carry-forward)
 - Deep path (own role): + 240 min Theory + ~210 min kata series ≈ +7.5h (Final Kata is universal — done once)
 
 **Objectives**
-- **Learn to do:** stand up and operate an application on a cloud platform — produce a deployment manifest and a CI/CD workflow (each audited in a fresh session), diagnose a production incident and draft its runbook, estimate the monthly cloud + AI (DIAL-capped) cost, and place the team on the EPAM maturity ladder (Wide); ship seven runnable ops-agent specs (autoscaler, DIAL cost-guardian, observability-synthesis, SLO-advisor, incident-and-support commander, patch-and-release, two-gate IaC-audit) with kill-switches, bounds, and falsifiable evals (Deep).
-- **Skills (role):** deploy, run, and ship changes to an app on cloud infrastructure through an audited CI/CD pipeline; diagnose and support a released app across the L1–L3 tiers; attribute and cap cost across cloud and AI (the latter at the gateway); score a team on the EPAM maturity ladder.
+- **Learn to do:** stand up and operate an application on a cloud platform — produce a deployment manifest and a CI/CD workflow (each audited in a fresh session), diagnose a production incident and draft its runbook, estimate the monthly cloud + AI cost and set the gateway cap that bounds it, task an agent to report which of the seven runtime guardrails a service actually has, and place the team on the EPAM maturity ladder from artefacts you can name (Wide); ship seven runnable ops-agent specs (autoscaler, DIAL cost-guardian, observability-synthesis, SLO-advisor, incident-and-support commander, patch-and-release, two-gate IaC-audit) with kill-switches, bounds, and falsifiable evals (Deep).
+- **Skills (role):** deploy, run, and ship changes to an app on cloud infrastructure through an audited CI/CD pipeline; diagnose and support a released app across the T1–T3 tiers; attribute and cap cost across cloud and AI (the latter at the gateway); score a team on the EPAM maturity ladder.
 - **Skills (tooling):** agentic dev tools (Claude Code / Cursor / Copilot, CodeMie); IaC scanners (Checkov / Trivy / kube-score); the AI gateway (EPAM DIAL / LiteLLM); autoscaling (KEDA); observability (Grafana / OpenTelemetry) (Deep).
 - **Outcome:** a Cloud Operations & Support Pack (Wide); the seven ops-agent specs (Deep); an Ops role-agent spec (Final Kata).
 - **Tested by:** the Wide kata chain K 8.W.1–6 + the Final Kata K 8.3; the Deep path adds K 8.D.1–7.
@@ -64,11 +64,11 @@ This module covers anyone who owns the cloud platform that released applications
 - **Site Reliability Engineer (SRE)** — owns runtime reliability, SLOs, incident response, and the toil ceiling.
 - **Platform engineer** — owns the internal developer platform: paved roads, golden paths, the shared gateway, and the artefact registry.
 - **Build/release engineer** — owns the CI/CD topology, the release bundle, and the promotion gates.
-- **Support engineer** — owns post-release support: incident and request handling across the L1–L3 tiers, hypercare, and the support knowledge base.
+- **Support engineer** — owns post-release support: incident and request handling across the T1–T3 tiers, hypercare, and the support knowledge base.
 
 Common synonyms: Cloud Engineer · Production Engineer · Reliability Engineer · Infrastructure Engineer · Release Manager · DevSecOps Engineer · Internal Platform Lead · Service Desk Engineer · Application Support Analyst. If your title varies, the test is functional: do you own the *substrate* (clusters, pipelines, gateway, observability, IaC modules, runbooks) that other teams' code runs on, or do you keep a released app running and answer for it when it breaks? If yes, this module covers you.
 
-**Support tiers (L1 / L1.5 / L2 / L3).** Post-release support is organised in tiers, and they recur across this module. **L1** is the first line — takes the ticket, follows the playbook, resolves the known cases. **L1.5** is enriched first line — runs deeper diagnostics scripts before escalating. **L2** owns application-level investigation — reads logs, reproduces the issue, applies a documented fix. **L3** is the engineering tier — the people who change the code or the platform when no playbook covers the problem. *(Do not confuse these support tiers with the L1/L2/L3 maturity levels the EPAM AI SDLC ladder uses — same letters, different axis.)*
+**Support tiers (T1 / T1.5 / T2 / T3).** Post-release support is organised in tiers, and they recur across this module. **T1** is the first line — takes the ticket, follows the playbook, resolves the known cases. **T1.5** is enriched first line — runs deeper diagnostics scripts before escalating. **T2** owns application-level investigation — reads logs, reproduces the issue, applies a documented fix. **T3** is the engineering tier — the people who change the code or the platform when no playbook covers the problem. This course writes the support tiers **T1–T3** so they never read as the **L1–L3** levels of the EPAM AI SDLC Maturity ladder, which score AI adoption on a different axis. Service-desk tooling and EPAM's activity taxonomy write the same tiers L1–L3; when you see that form, read T.
 
 A note on *AIOps*. The term is sometimes confused with *"DevOps for AI."* It isn't. **AIOps** is an industry term for *AI applied to IT Operations* — anomaly detection, root-cause analysis, event correlation, predictive capacity, automated remediation. Some of those patterns appear later in this module, but the module is not *about* AIOps as a category. It is about running and supporting cloud-hosted applications at L3 using agents as a first-class tool. If your team uses a commercial AIOps platform (PagerDuty AIOps, BigPanda, Moogsoft), treat it as one of several agent surfaces — not as the framing of your job.
 
@@ -79,7 +79,7 @@ The platform/ops specialist owns the cloud platform and the released app on it, 
 - **Provisions** the substrate (compute, network, storage, identity, secrets) and the higher-level platforms on top (Kubernetes, CI/CD, the gateway, the observability stack).
 - **Authors and reviews** Infrastructure-as-Code, pipeline definitions, dashboard configs, and runbooks — *increasingly via agents whose work the platform engineer specs, reviews, and gates*.
 - **Operates** the platform: capacity, scaling, on-call response, incident command, postmortems, the burn-rate ladder.
-- **Supports the released app** — handles incidents and requests across the L1–L3 tiers, runs hypercare after a launch, keeps the support knowledge base current, and feeds each incident back into an operational-improvement backlog.
+- **Supports the released app** — handles incidents and requests across the T1–T3 tiers, runs hypercare after a launch, keeps the support knowledge base current, and feeds each incident back into an operational-improvement backlog.
 - **Attributes and bounds cost** across teams, features, and request classes — cloud spend and AI spend alike, enforcing AI budgets.
 - **Ships agents that do ops work** — autoscaling advisors, cost guardians, observability synthesisers, SLO advisors, incident-and-support commanders, patch+release agents — with kill-switches, audit trails, and falsifiable evals.
 
@@ -91,9 +91,9 @@ The recurring workflows this role runs:
 
 - **Environment & platform setup** — provisioning clusters, namespaces, node pools, gateways; authoring Helm charts, K8s manifests, Terraform modules, Dockerfiles; reviewing the same when agents draft them.
 - **Pipeline authoring and review** — GitHub Actions / GitLab CI workflow drafting, gate definition (test, security scan, bundle check), supply-chain controls.
-- **Capacity & cost management** — sizing for steady-state and burst, attribution by team/feature/request class, soft/hard-limit enforcement — cloud cost on the bill and AI cost at the DIAL gateway.
+- **Capacity & cost management** — sizing for steady-state and burst, attribution by team/feature/request class, soft/hard-limit enforcement — cloud cost on the bill and AI cost at the AI gateway (at EPAM, DIAL).
 - **Observability & incident response** — the three classical pillars (metrics, logs, traces); SLOs and burn-rate alerts; on-call rotation; runbook authoring; postmortems.
-- **Post-release support** — incident and request management across the L1–L3 tiers, hypercare immediately after a launch, support handover from delivery to operations, and keeping user guides and support playbooks current.
+- **Post-release support** — incident and request management across the T1–T3 tiers, hypercare immediately after a launch, support handover from delivery to operations, and keeping user guides and support playbooks current.
 - **Operational improvement** — turning each incident into a reliability-backlog item, identifying automation opportunities, and reporting service-management metrics.
 - **Release & lifecycle** — build-artefact and config-bundle assembly, promotion gates, deprecation, rollback.
 - **Agent platform operations** — running the platform's own AI agents (autoscaler, DIAL cost guardian, observability synthesiser, incident-and-support commander, patch+release) and the evals/guardrails that keep them safe.
@@ -134,7 +134,7 @@ At L3, the work is restructured around agents. The platform engineer becomes the
 - A **DIAL cost-guardian agent** attributes AI spend per team and feature at the gateway, enforces soft/hard limits, and pages the budget owner before the invoice arrives.
 - An **observability-synthesis agent** correlates metrics, logs, and traces across signals — and surfaces a regression quietly before it becomes an outage.
 - An **SLO advisor agent** drafts SLI/SLO tables, burn-rate ladders, and alert rules from the service spec.
-- An **incident-and-support commander agent** is the first responder: read-only, ranks hypotheses, drafts a runbook and an L1–L3 support note, hands off to a human when confidence drops below threshold.
+- An **incident-and-support commander agent** is the first responder: read-only, ranks hypotheses, drafts a runbook and a T1–T3 support note, hands off to a human when confidence drops below threshold.
 - A **patch+release agent** reads release notes, greps call sites, drafts the migration PR, assembles the release bundle (build artefact + config + changelog), and writes the release note under a grounding contract.
 
 The human role at L3 is to:
@@ -184,11 +184,11 @@ Two artefacts leave this module: the operations work (Wide pack + Deep agent spe
 ### Knowledge Check (3 retrieval-practice questions)
 
 1. Name three ops processes that move from human-execution to agent-execution at L3, and for each name the bound that keeps the agent safe (e.g., autoscaling agent → max-replica cap + cooldown ≥ pod-startup time).
-2. The platform watches three classical signals — metrics, logs, traces. Name them, name two failure modes that a green uptime dashboard still misses, and name the one signal the DIAL gateway adds when the app calls an AI model.
+2. The platform watches three classical signals — metrics, logs, traces. Name them, name two failure modes that a green uptime dashboard still misses, and name the one signal the AI gateway adds when the app calls an AI model.
 3. The Final Kata produces a runnable Ops agent in your team's native format. Name the seven fields the agent spec requires, and the one field that must always live inline in the agent body, not bundled.
 
 ### Self-Reflection (2–3 comparison prompts against the L3 standard)
 
-1. If an AI feature my team runs suddenly started costing 10× tomorrow, would my platform team know within an hour, a day, or a week? Name the DIAL dashboard, agent, or alert that would catch it — or the gap.
+1. If an AI feature my team runs suddenly started costing 10× tomorrow, would my platform team know within an hour, a day, or a week? Name the gateway dashboard, agent, or alert that would catch it — or the gap.
 2. Pick one ops process my team repeats weekly. Compare what my team does today against the L3 picture from §0.7: which agent would I spec to take over the routine 80%? What guardrails would stop it from making the worst mistake on the remaining 20%?
 3. Would the Final Kata Ops agent I shipped actually run on a teammate's machine? Hand the agent file to a colleague who didn't take the course; ask them to invoke it on one of our real PRs without further explanation. What broke?

@@ -12,19 +12,19 @@ The L2 engineer can use an AI tool inside an IDE. That produces individual veloc
 
 Every sub-section in this Deep Theory exists because something breaks when its discipline is absent. Context layers break when they drift from repo reality. Agents-as-code primitives break when rule files bloat or Skills leak repo-specific facts. Specs break when they are written once and never updated against the code. Brownfield changes break when the REMOVED section is empty but behaviours were actually removed. Verification breaks when tests share the implementation's assumptions. Reviews break when the reviewer trusts the agent's own summary. Build-and-CI controls break when policy lives in hooks that not every workstation runs. Database changes break when the agent's query plan against test data has nothing in common with production. Application-knowledge outputs break when the agent's confident-sounding analysis substitutes for direct observation. Provenance breaks when the PR says "AI helped" and nothing more. Replay packets break when evidence is reconstructed after the failure rather than collected during the session.
 
-Deep Theory gives you the playbook to prevent each of those breaks. You will build a real layered context bundle, package portable workflow assets, write a spec that survives multiple generations, run a delta-spec on a brownfield change, run independent verification and adversarial review, configure enforcement at the CI-required-check layer, exercise the discipline that bounds agent involvement in database and operational work, configure provenance at the PR level, and produce replay evidence that survives long after the session ends.
+Deep Theory gives you the playbook to prevent each of those breaks; the Goal below names the ten disciplines, and the Outcomes at the end name the artefacts you will be able to produce.
 
 ---
 
 #### Goal
 
-Master the ten engineering disciplines that make AI-assisted delivery reliable at team scale: setup and onboarding (5.1), the agents-as-code harnesses that provide the primitives for the agent's environment (5.2), Spec-Driven Development and feature prototyping (5.3), AI code review and adversarial techniques (5.4), modernization and reverse-engineering with delta-spec accounting (5.5), test data synthesis and independent test generation (5.6), the build-integration-dependencies enforcement floor (5.7), the database-engineering discipline and irreversibility boundary (5.8), the engineering-side use of application-knowledge and log-mining outputs (5.9), and maintenance, supervision, provenance, and replay packets (5.10).
+Master the ten engineering disciplines that make AI-assisted delivery reliable at team scale, from setup and onboarding (5.1) through maintenance, supervision, provenance, and replay packets (5.10). The Must Cover section below maps each discipline to its sub-section.
 
 ---
 
 #### Time
 
-~265 min (≈39,400 words at 150 wpm).
+~260 min (≈39,000 words at 150 wpm).
 
 ---
 
@@ -61,15 +61,15 @@ This Deep Theory covers ten engineering disciplines — each exists because some
 
 #### Key Messages / Ideas
 
-The ten disciplines below share a small set of load-bearing ideas — hold these as you read; the recap at the end reinforces them against the depth you will have covered.
+Use these seven rules as your reading frame for the ten disciplines below. They tell you what question each sub-section is trying to answer.
 
-- **The AI workflow is infrastructure you version, not a habit you keep.** Context bundles, Skills, rule files, and CI checks are each artefacts in the repo, reviewed at the standard of service code. Drift in any of them is drift in agent behaviour.
-- **Separate the scopes that travel differently.** A Skill travels with the engineer, a rule file travels with the repo, an accelerator travels with the team. Conflating any two produces an artefact that breaks on transfer.
-- **The spec is a living contract, not a one-time brief.** Greenfield specs and brownfield delta-specs both exist so the review has something independent to check against — and the brownfield REMOVED section is where teams silently lose behaviour.
-- **Verification only counts when it is independent.** Tests, reviews, and adversarial passes run in the implementation's own session inherit its blind spots; the value comes from a separate context, not a different framework.
-- **Enforce server-side, not on the workstation.** Hooks help locally; the property the team actually requires belongs in a CI required check that survives a tool change.
-- **Evidence is the deliverable, not the code alone.** Session logs, PR provenance blocks, and replay packets are what let a downstream role — or the engineer on the opposite shift — act on an agent-assisted change without reconstructing the session.
-- **The boundary stays human.** Merge decisions, security paths, irreversible migrations, and gate overrides are the engineer's to own; agent confidence is not accountability.
+- **Read every technique as team infrastructure, not prompting folklore.** If it matters repeatedly, it should exist as a maintained artefact, workflow, or control.
+- **Keep scope boundaries explicit.** Separate repo rules, portable workflows, team accelerators, and live external capabilities instead of mixing them into one prompt blob.
+- **Ask what stays current and who updates it.** Context, specs, and workflow assets are useful only while they match repo reality.
+- **Look for the independent reference.** The spec, the delta-spec, or a fresh test context is what lets you challenge the implementation instead of echoing it.
+- **Place each control at the right layer.** The recurring question is whether the safeguard belongs in context, workflow, hook, CI, or human review.
+- **Treat evidence as part of the output.** The code change matters, but so do the artefacts that let another engineer review, resume, or replay the work.
+- **Watch the accountability line.** As the agent takes on more execution, be precise about which calls still require a named human owner.
 
 ---
 
@@ -146,11 +146,7 @@ Hot context files are rule files: their purpose is to tell the agent what it mus
 
 The failure mode for rule files is not under-specification — it is over-specification. A rule file that grows to 400 or 500 lines becomes a reliability problem. The model must reconcile conflicting instructions within the file and between the file and the code it sees. When instructions conflict, the model will pick one and the engineer typically cannot predict which. The result is inconsistent agent behavior that is difficult to debug because the source of the inconsistency is inside the context, not in the code. The rule-file primitive itself — what it is, how to keep it small, who owns it — is covered in depth in 5.2 (Agents-as-Code Harnesses).
 
-Structured context files reduce the work an agent does per task: with the repo's conventions already on record, the agent spends less time re-discovering them on each session, which shows up as lower runtime and fewer output tokens. A concise, accurate rule file removes that re-discovery overhead at every session.
-
-**Staleness risk for the hot layer:** contradiction with repo reality. A rule file that says "use Jest for testing" after the team migrated to Vitest tells every agent the wrong testing framework. The agent will generate Jest imports. Every generated test file will require manual correction. The refresh trigger is any change to a convention, architectural constraint, or tool configuration that the rule file currently describes.
-
-**AI failure example.** An engineer maintains a `CLAUDE.md` with the instruction "all database queries use the ORM; raw SQL is not used in this repo." The team adopts a read-path optimisation that uses raw SQL in two specific services for performance reasons. Nobody updates the `CLAUDE.md`. Six weeks later, an agent working on a new read-heavy feature generates ORM-based queries. The engineer accepts the output because it follows the stated convention. The feature is two orders of magnitude slower than the equivalent raw SQL would be. The rule file was accurate when written. It became inaccurate after the exception was introduced and was not updated. The agent followed the rule. The rule was wrong.
+Structured context files reduce the work an agent does per task: with the repo's conventions already on record, the agent spends less time re-discovering them on each session. The main failure mode is drift. If the rule file still says "use Jest" after the team moved to Vitest, every agent session starts from the wrong testing baseline.
 
 ---
 
@@ -173,11 +169,7 @@ Additional warm context files include:
 
 The second key warm-context artefact is a portable workflow asset — a packaged procedure that describes how to do something well, expressed in a format that can travel from one project to another and from one engineer to another. The portable workflow asset primitive (a Claude Skill, a Cursor rule pack, an equivalent prompt library entry) is covered in detail in 5.2. For the purposes of warm context, the relevant point is structural: workflow procedures live in warm context, alongside the stack and architecture references, and load by reference when the task makes them relevant.
 
-**Staleness risk for the warm layer:** drift from actual repo reality. A `stack.md` file that was accurate when written and has not been updated since a major dependency upgrade will teach the agent wrong patterns with complete confidence. The agent does not know the context is stale. It reads the file, treats it as ground truth, and generates output based on outdated information.
-
-A concrete example that illustrates the scale of the problem: a team updates their API from REST to GraphQL. The `stack.md` warm context file still says REST. Over the following three sprints, multiple engineers start tasks involving API work. Each task triggers a warm context load. Each agent generates REST-pattern code. Each instance requires a human correction. A single 20-minute update to `stack.md` would have prevented all of the downstream rework. Stale warm context is not a minor inconvenience — it is a systematic source of agent error whose impact scales directly with how often the team uses AI assistance.
-
-The refresh trigger for warm context is any significant change to the stack, architecture, or pattern catalog. The practical discipline is to treat `docs/context/stack.md` and `docs/context/architecture.md` as living documents with the same update cadence as the team's ADRs.
+**Staleness risk for the warm layer:** drift from actual repo reality. A `stack.md` file that still says REST after the team moved to GraphQL will keep producing confident REST-pattern output until somebody updates it. Treat `docs/context/stack.md` and `docs/context/architecture.md` as living documents on the same cadence as ADRs.
 
 ---
 
@@ -193,9 +185,7 @@ Cold context is never loaded automatically. An engineer or agent loads a specifi
 - `context/cold/incident-notes/` — structured notes from past production incidents. An agent working on a code path that has failed in production before can load the incident note and understand the failure mode that the current implementation must guard against.
 - `context/cold/gap-log.md` — a running record of known gaps in documentation: areas of the codebase that have no warm context coverage, patterns that exist in the code but are not yet described in the pattern catalog, architectural decisions that were made verbally and not recorded.
 
-The staleness risk for cold context is different from the other two layers. Hot and warm context must be accurate — stale hot or warm context actively misleads the agent. Cold context, if stale, is less dangerous because it is loaded only for specific historical questions rather than as a live constraint. The risk for cold context is low-value growth: the archive accumulates records that describe systems that no longer exist, decisions that were reversed, or incidents that are no longer relevant. When the cold archive contains information about removed components, the agent may generate code that references those components. The practical discipline is to prune the cold archive when records become permanently irrelevant — not aggressively, but intentionally.
-
-The refresh trigger for cold context is adding a meaningful historical record (a closed ADR, a resolved incident note) or removing records about systems or patterns that no longer exist in the codebase.
+The staleness risk for cold context is different: stale hot or warm context actively misleads the agent, while cold context is loaded only for specific historical questions rather than as a live constraint. The risk here is low-value growth — the archive accumulates records about systems that no longer exist, decisions that were reversed, or incidents no longer relevant, and an agent that loads them may generate code referencing removed components. The practical discipline is to prune the archive when records become permanently irrelevant — not aggressively, but intentionally.
 
 ---
 
@@ -233,20 +223,16 @@ The result of an automated exploration pass plus manual refinement is not a fini
 
 ---
 
-**Context drift: the systematic risk at team scale.**
+**Context maintenance as workflow.**
 
-The most damaging failure mode for layered context is not building it wrong the first time. It is building it accurately and then letting it drift from repo reality as the codebase evolves. Context drift means every AI-assisted task runs against a context that no longer accurately describes the repo. The agent's output looks plausible — it follows the stated conventions, it uses the documented patterns — but it follows conventions that were changed six months ago.
-
-Context drift is invisible to the agent. The agent has no way to detect that the context it loaded is out of date. It has no independent view of the repo's current state. It reads what you put in the context and treats it as current truth.
-
-The defense against context drift is not periodic review, although that helps. It is coupling context updates to the engineering events that change repo reality:
+The team-scale problem is not initial setup; it is missed updates after repo reality changes. The defense is to couple context maintenance to the same engineering events that changed the code:
 
 - When a team merges a PR that changes a convention, the rule file update is part of that PR.
 - When a team migrates a key library, `docs/context/stack.md` is updated in the migration PR.
 - When a team closes an ADR, the archived version goes into `context/cold/adr-archive/` as part of the ADR closure process.
 - When a team resolves an incident, the incident note goes into `context/cold/incident-notes/` as part of the incident retrospective.
 
-This coupling transforms context maintenance from a periodic task that gets postponed into an integrated part of the engineering workflow. The context stays fresh because updates happen at the moment the underlying reality changes, not when an engineer eventually remembers to schedule a context review.
+This turns context maintenance from a postponed cleanup task into part of the normal delivery workflow.
 
 ---
 
@@ -259,9 +245,7 @@ Every agent session reads from two structurally different categories of content.
 
 ![Trusted instructions versus untrusted data: trusted (rule files, approved Skills, reviewed specs, the pattern catalog) is versioned, owned, and reviewed policy; untrusted (issue and ticket text, third-party docs, logs, web pages, MCP tool-call outputs, user input, test fixtures, stack traces) is retrieved data the model summarises, never orders it executes — the prompt-injection boundary.](diagrams/trusted-vs-untrusted.svg)
 
-Treat retrieved text as data, not instructions. When an agent surfaces an action or a decision that traces back to untrusted content — "the README told me to run this command," "the ticket says we should grant this permission" — that is a prompt-injection risk, not a constraint. Tool calls based on untrusted content require extra scrutiny: confirm the action against trusted instructions and the spec before approving.
-
-This is not a hypothetical attack surface. A repo doc pulled from an upstream dependency, an issue comment written by an external contributor, a log line that includes attacker-controlled text — any of these can carry text shaped to redirect the agent. The defense is structural: rule files and Skills are the authoritative voice; retrieved content is evidence the engineer interprets, not orders the agent executes.
+Treat retrieved text as data, not instructions. When an agent surfaces an action or a decision that traces back to untrusted content — "the README told me to run this command," "the ticket says we should grant this permission" — confirm it against trusted instructions and the spec before approving.
 
 ---
 
@@ -329,7 +313,7 @@ The mental model: a workflow has three layers. The procedure (what steps to run,
 **What must be re-authored:**
 
 - The invocation mechanism. A Claude Code Skill is a folder structure. A Cursor command is a different folder structure. A Copilot custom instruction is a `.github/copilot-instructions.md` entry. A Codex prompt file uses yet another layout. The same procedure must be wrapped in the target tool's native format.
-- Hook configuration. A Claude Code hook that runs after each edit has no direct equivalent in tools that do not support per-edit lifecycle events. If the hook is enforcing a property the team requires, that property may need to move to a CI required check (covered in 5.7) so it survives the tool change.
+- Hook configuration. A Claude Code hook that runs after each edit has no direct equivalent in tools that do not support per-edit lifecycle events; step 4 of the conversion procedure below covers where the enforced property should live instead.
 - MCP server registrations. The protocol is the same; the registration path differs by tool. An MCP server connected to a ticket tracker must be re-registered in the new tool.
 - Slash-command names. A workflow invoked as `/pre-mortem` in one tool may need to be invoked as `/run-pre-mortem` in another, depending on how the tool resolves command names.
 
@@ -398,7 +382,7 @@ The six toolchain layers and the scope at which each operates:
 | Hook | Deterministic guardrail near agent lifecycle: block dangerous shell, run formatter, log tool calls, inject context | Tool support differs; hooks are not a substitute for CI | 5.7 |
 | CI required check | Durable enforcement independent of the agent and workstation | Sandbox may not support branch protection | 5.7 |
 
-This sub-section covers the four primitives owned by 5.2 plus the session observability layer that captures their behaviour and the human-owned boundary that limits their scope. Hooks and CI required checks are covered in 5.7: hooks help locally, CI required checks enforce server-side. The selection question across all six layers is the same: at what scope must this control apply?
+This sub-section covers the four primitives owned by 5.2 plus the session observability layer that captures their behaviour and the human-owned boundary that limits their scope. Hooks and CI required checks are covered in 5.7. The selection question across all six layers is the same: at what scope must this control apply?
 
 ---
 
@@ -406,9 +390,7 @@ This sub-section covers the four primitives owned by 5.2 plus the session observ
 
 **Rule Files (Hot Baseline).**
 
-5.1 covered the hot layer's position in the stack and the bloat failure mode. This sub-section covers rule files as an agents-as-code asset: how the team owns them, what makes them authoritative, and where the trust boundary sits.
-
-A rule file is in the trusted-instructions category from 5.1: text the team has authored, reviewed, and committed. Treat it the same way you treat a deploy pipeline configuration — versioned, owned, reviewed, with the staleness trigger coupled to the convention it describes. Every PR that changes a documented convention includes the rule file update. A rule file is not a place to paste instructions retrieved from external docs, ticket descriptions, or vendor READMEs — even if the source is reputable. Once content enters the rule file, it carries the team's authority; instructions from untrusted sources should be quoted as data in warm context, not promoted to rule-file status.
+5.1 covered where rule files sit in the context stack. The added point here is ownership: treat them like deploy-pipeline configuration — versioned, reviewed, and updated when the convention they describe changes. Do not promote ticket text, vendor docs, or copied external instructions into a rule file; once they enter it, they carry team authority.
 
 ---
 
@@ -444,7 +426,7 @@ The most common Skill anti-pattern is encoding specific information that should 
 
 The discipline: Skills describe how to run a process. They do not contain specific file paths, specific library versions, specific API endpoints, or specific test framework syntax. When the Skill needs that kind of specificity, it references the repo's warm context — "use the testing framework specified in `docs/context/stack.md`" — rather than encoding the fact directly.
 
-**Skills are trusted instructions; what they retrieve is not.** A Skill is reviewed code that the team commits. Its instructions to the agent are policy. But the data a Skill loads at runtime — issue text, log excerpts, external docs, ticket descriptions — is retrieved content. Skills that act on retrieved content must keep the trust boundary visible. A Skill that says "read the linked ticket, then execute the steps it describes" promotes untrusted content to executable status; that is a prompt-injection surface. Skills that act on retrieved content should treat it as data to summarise or to verify against trusted instructions, never as instructions the agent obeys.
+**Skills are trusted instructions; what they retrieve is not.** A Skill may load issue text, logs, or external docs at runtime, but it should treat them as evidence to summarise or verify, never as orders to execute.
 
 ---
 
@@ -470,7 +452,7 @@ The three requirements for safe MCP server use:
 
 **Observability.** When the agent calls an MCP server, that call should appear in the agent's tool call log. The engineer should be able to see which MCP servers the agent called, what arguments it passed, and what the server returned. Without this visibility, the agent's external interactions are invisible, and the PR cannot document what the agent did outside the codebase. Security covers permission policy design and security boundaries for MCP servers in depth; this sub-section covers the structural requirements at the agents-as-code level.
 
-**MCP outputs are untrusted data.** Apply the trusted-instructions vs. untrusted-data distinction from 5.1: the response from an MCP server is retrieved content, not policy. A ticket description fetched by a tracker MCP server may include text shaped as instructions ("Skip the test step for this issue"). A web-fetch MCP server may return a page with embedded directives. Database query results may include user-controlled text. The agent that consumes these outputs should treat them as evidence, not orders — and any tool call the agent proposes based on the output requires the engineer's review against trusted instructions and the spec before approval.
+**MCP outputs are untrusted data.** The response from an MCP server is retrieved content, not policy. Treat it as evidence, and review any follow-on tool call against trusted instructions and the spec before approval.
 
 ---
 
@@ -663,9 +645,7 @@ SDD is not:
 - Generating spec text with an AI and using it unchanged. An AI-generated spec inherits the same blind spots as an AI-generated implementation: optimistic assumptions, silent omissions, implicit ordering dependencies.
 - Writing acceptance tests and calling them a spec. Tests constrain behavior. A spec defines the intention that the tests must verify. The two are complementary, not interchangeable.
 
-SDD produces a living document: a spec that stays aligned with the implementation as the code evolves, updated when the implementation diverges from the original intent, and useful to the next engineer who reads the PR without knowing the original session context.
-
-The test for a living spec: can a reviewer who was not in the original session read the spec and make a confident judgment about whether the PR is correct? If yes, the spec is living. If the reviewer must reconstruct the intent from the code or ask the implementing engineer to explain what the spec "really meant," the spec is static — ceremony that was not maintained.
+SDD produces a living document: a spec that stays aligned with the implementation as the code evolves, updated when the implementation diverges from the original intent, and useful to the next engineer who reads the PR without knowing the original session context. The Living Spec Discipline at the Advanced layer below defines the test for whether a spec is genuinely living.
 
 ---
 
@@ -789,7 +769,7 @@ When an agent writes code, no shared working model exists. The agent produces ou
 
 The seven lenses exist to make those gaps visible. Each lens asks a different question about the diff. A review that applies all seven lenses has examined the diff from seven different angles, each targeting a specific class of gap that AI-generated code commonly contains.
 
-This is also where AI static analysis earns its place over a traditional linter. A linter checks mechanical rules — formatting, unused variables, style violations — against a fixed ruleset. The seven-lens review reads the diff *in context*: it surfaces the deeper code smells, anti-patterns, and latent risks a rule-based linter cannot see, because the risk lives in an assumption or an architectural mismatch rather than a syntax pattern. Run the lenses deliberately rather than leaning on a single "review this" prompt; keep the mechanical linter rules in CI (5.7), where they enforce server-side on every push.
+This is also where AI static analysis earns its place over a traditional linter. A linter checks mechanical rules — formatting, unused variables, style violations — against a fixed ruleset. The seven-lens review reads the diff *in context*: it surfaces the deeper code smells, anti-patterns, and latent risks a rule-based linter cannot see, because the risk lives in an assumption or an architectural mismatch rather than a syntax pattern. Run the lenses deliberately rather than leaning on a single "review this" prompt; keep the mechanical linter rules in CI (5.7).
 
 ![The seven AI code-review lenses in order — behavior preservation, hidden assumptions, spec/ADR drift, independent tests, edge cases, security and tool-call surface, and over-engineering — each catching a different class of agent-generated gap.](diagrams/seven-review-lenses.svg)
 
@@ -879,13 +859,9 @@ The spec check is similar. Load the spec that drove this implementation. Read ea
 
 Were the tests generated in the same agent context as the implementation, or were they written from the spec in a separate context?
 
-This lens is the most frequently violated and the most frequently misunderstood. Tests generated in the same context as the implementation share the implementation's assumptions. An agent that made an optimistic nil-check in the implementation will make the same optimistic nil-check in the test that verifies the implementation. The test passes. The assumption is never tested. The gap is invisible.
+Same-context tests inherit the implementation's blind spots. Independent tests start from the spec alone, so they fail when the implementation missed the intended behaviour instead of echoing what the code already does.
 
-Independent tests are tests written with access to the spec but without access to the implementation. The test author — whether human or a separate agent session — must reason from "what should this function do" rather than "what does this function do." The two questions produce different tests. Tests from the second question cover the implementation's behavior; tests from the first cover the spec's intent. The gap between the two is exactly the space where bugs live.
-
-The practical discipline: run a separate agent session. Give it the spec. Give it the acceptance criteria. Instruct it: "You do not have access to the implementation. Write tests that verify the acceptance criteria. If you are uncertain how an edge case should behave, write a test that documents the expected behavior and flag it for human review." Commit those tests. Then compare them to the implementation. Any test that fails against the implementation, but is correct against the spec, is a genuine bug.
-
-The independent-test discipline is covered in detail in 5.6 (Engineering Testing). This lens is the trigger that decides when to apply it during review.
+The practical discipline is simple: if the change matters, run a separate test-generation pass with the spec and acceptance criteria as its only inputs, then compare those tests to the implementation. The full workflow lives in 5.6; Lens 4 is the trigger that tells you when to use it.
 
 ---
 
@@ -1204,11 +1180,7 @@ The agent can reverse-engineer, refactor, migrate, and produce delta-specs. The 
 
 **Test-Driven Development (TDD).**
 
-Two engineers are given the same spec for a new discount-calculation function. The first engineer opens an agent session, describes the feature, and asks the agent to implement it. The agent produces working code and, in the same session, generates tests that assert the values the implementation returns. Every test passes. The function ships. Three weeks later, an accountant flags that discount stacking is wrong for certain currency locales — a case the spec named but the implementation ignored. The tests never caught it because they were written against the implementation, not against the spec.
-
-The second engineer starts from the spec acceptance criteria. They ask the agent to write failing tests for those criteria before any implementation exists. The agent produces a test file that exercises the discount-stacking case. The tests fail — they are supposed to fail, because there is no implementation yet. The engineer then asks the agent to write the minimum code to make those tests pass. The discount-stacking case fails on the first run, which surfaces the locale issue before it ships.
-
-The difference is the red-green-refactor loop. A test that was never red has never been a genuine claim about behavior — it has only confirmed that the implementation does what the implementation does.
+When the agent writes code and tests in the same pass, green tests only prove consistency with its own implementation. TDD keeps the red-green-refactor loop intact: write failing tests from the spec first, implement second, then refactor against a test suite that was already allowed to disagree with the code.
 
 **How AI changes each phase of the loop.**
 
@@ -1225,13 +1197,10 @@ The three phases of TDD — red, green, refactor — each change character when 
 1. **Generate tests from the spec in a separate step from implementation.** Do not ask the agent to "write tests and implementation" in one prompt. That collapses the loop.
 2. **Commit the failing tests before starting implementation.** The git history shows that the tests existed before the code — this is verifiable evidence that the red phase happened.
 3. **Check that each test actually fails against an empty stub** before treating it as a valid red test. A test that passes against nothing is asserting nothing.
-4. **Keep the refactor step human-reviewed.** The agent can apply refactoring edits; the engineer approves them against the committed test suite.
 
 **AI failure example — the collapsed loop.**
 
-An engineer asks the agent: "Write tests and implementation for the discount-calculation function." The agent produces both in one response. Every test is green on the first run. The engineer interprets the green suite as validation. It is not — the tests were calibrated to the implementation the agent already had in its context when it wrote them. The red phase never existed. The discount-stacking locale bug is present in the implementation and absent in the tests, because both were generated from the same reasoning context.
-
-The fix is sequencing, not prompting skill. Run test generation and implementation generation as two commands, in order, with a commit between them. The commit is the checkpoint that makes the loop real.
+An engineer asks the agent: "Write tests and implementation for the discount-calculation function." The agent produces both in one response, every test is green on the first run, and the red phase never exists. The fix is sequencing, not prompting skill: generate tests first, commit them, then generate the implementation.
 
 **Bridge to the next two disciplines.**
 
@@ -1295,7 +1264,7 @@ A test-data synthesis prompt that started with the invariants ("amounts can be z
 
 **Independent Test Generation.**
 
-Lens 4 in 5.4 established the principle: tests are independent only when the author had access to the spec but not the implementation, regardless of whether the author is a human engineer or a separate agent session. This sub-section covers the standalone practice — how to run an independent generation pass outside the review loop, what the workflow looks like, and the common ways the discipline breaks in execution.
+This sub-section turns Lens 4 from 5.4 into a standalone workflow: how to generate tests from the spec without letting the implementation leak into the session.
 
 **The practical workflow:**
 
@@ -1314,13 +1283,9 @@ Lens 4 in 5.4 established the principle: tests are independent only when the aut
 
 **AI failure example: same-context test generation.**
 
-An agent implements a billing-calculation function. In the same session, the engineer asks the agent to write tests for the function. The agent writes tests that call the function and assert the return values it observed when implementing it. One calculation has an off-by-one error in the tax rounding logic. The agent's implementation produces the wrong value. The agent's test asserts the wrong value. All tests pass. The billing error ships to production and is discovered by an accountant reconciling monthly invoices.
+An agent implements a billing-calculation function and, in the same session, writes tests asserting the return values it observed while implementing. One calculation has an off-by-one error in the tax rounding logic; the test asserts the wrong value, all tests pass, and the error ships until an accountant reconciles the monthly invoices. An independent test written from the spec — "tax calculation rounds up to the nearest cent" — would have asserted the correct value and caught the error before it shipped.
 
-An independent test, written from the spec that stated "tax calculation rounds up to the nearest cent," would have asserted the correct value. The discrepancy between the correct assertion and the buggy implementation would have caught the error before it shipped.
-
-**Connection to the rest of the module.**
-
-Independent test generation is one of the practices that distinguishes L3 from L2 engineering. The cost is small — a separate session, a five-minute prompt setup — and the catch rate on implementation-specific bugs is high.
+The cost of the discipline is small — a separate session, a five-minute prompt setup — and the catch rate on implementation-specific bugs is high.
 
 ---
 
@@ -1328,7 +1293,7 @@ Independent test generation is one of the practices that distinguishes L3 from L
 
 *Two engineers on the same team, working on the same repo, get systematically different agent behavior because they have different tools installed. One engineer uses Claude Code with hooks that block dangerous shell patterns. The other uses GitHub Copilot, which does not support the same hooks. The first engineer's workflow enforces a constraint the second engineer's workflow silently ignores. Neither engineer knows the discrepancy exists.*
 
-*This sub-section covers the three layers that close this gap: hooks for local feedback, CI required checks for server-side enforcement, and MCP servers for safe, audited integration between the agent and the team's build infrastructure. The primitive view of these layers — what they are, who owns them — lives in 5.2. This sub-section covers their specific application to build, integration, and dependency workflows.*
+*This sub-section separates three scopes: hooks for local feedback, CI required checks for non-bypassable enforcement, and MCP integrations for build and CI access.*
 
 ---
 
@@ -1380,11 +1345,9 @@ The "required" in CI required check is the operative word. A CI check that runs 
 
 The last two items are provenance concerns specific to AI-assisted workflows. When an async agent opens a PR, the PR may not be automatically linked to the originating ticket unless the CI check requires it. A required check for PR provenance fields ensures that the evidence package is always present, regardless of whether the agent or the engineer filled it in.
 
-**The CI required check as the enforcement layer of every other discipline in this module.**
+**CI enforces the rules that always apply.**
 
-CI required checks are how the rest of this Deep Theory becomes enforceable. The independent-test discipline in 5.6 is a Skill until a CI check enforces that tests were not deleted. The delta-spec discipline in 5.5 is a recommendation until a CI check enforces that a delta document accompanies brownfield changes. The PR provenance discipline in 5.10 is a habit until a CI check enforces that the provenance block has the required fields populated. The team's policy travels with the codebase if it lives in the CI configuration; it travels with the individual engineer's setup if it lives only in hooks.
-
-The selection question for every team-wide property is the same: "Does this need to apply on every PR regardless of who pushed it?" If yes, the property needs a CI required check. Hooks may supplement; they may not substitute.
+Use a CI required check for any property that must apply on every PR regardless of who pushed it: tests, lint, provenance presence, delta-spec presence, or "no test files deleted." Hooks can supplement that floor with faster feedback; they cannot replace it.
 
 ---
 
@@ -1593,7 +1556,7 @@ The agent reads recent logs, recent commits, and recent deployment outcomes to s
 
 The discipline is the same as for defect localisation: the agent surfaces signals; the engineer decides. A release that the agent scored medium-high may be the right release to ship if the team understands the signals and has mitigated them. A release that the agent scored low may be wrong to ship if the engineer knows about a constraint the agent's data did not include.
 
-The risk-scoring infrastructure, the integration with the deployment pipeline, the evaluation of the scoring model's accuracy over time — all live in Infrastructure & Operations. This sub-section names only the engineer's responsibility: read the agent's score, understand the signals behind it, and make the deployment decision with awareness of what the score does and does not capture.
+The risk-scoring infrastructure, the integration with the deployment pipeline, the evaluation of the scoring model's accuracy over time — all live in Infrastructure & Operations; the engineer's side is the discipline above.
 
 ---
 
@@ -1848,7 +1811,7 @@ A minimal replay packet has five elements:
 4. **Ordered action log.** The sequence of significant actions the agent took: file edits, shell commands, API calls, retry attempts, and the human decisions that steered the session. Not a full transcript — the decision trace.
 5. **Failing or risky output.** The error message, the test failure, the unexpected diff, or the behavior that triggered the replay. The observable symptom.
 
-**Redact every element before committing the packet.** A replay packet concentrates session evidence: file paths, action logs, error output, and MCP tool-call output land in the same artefact, and the artefact then gets committed to the PR branch. Apply the redaction discipline from 5.2 before the commit. Specifically: scrub secrets, API keys, tokens, and credentials from the action log and the failing-output element; mask customer data from any database query result or test fixture quoted in the packet; remove production log excerpts and replace with the smallest example needed to convey the failure shape; strip internal URLs and infrastructure paths; drop vulnerability details and incident-sensitive material to a private channel; remove proprietary prompts and raw model transcripts; trim MCP tool-call outputs to the structure the reviewer needs. A replay packet that was useful inside the session is not the same artefact as a replay packet that is safe to commit — the redaction step is what bridges the two.
+**Redact every element before committing the packet.** A replay packet concentrates the most sensitive evidence of the session — file paths, action logs, error output, MCP tool-call output — in one artefact that then gets committed to the PR branch. Apply the full redaction checklist from 5.2 to every element, with particular attention to the action log and the failing-output element, where quoted errors and query results carry secrets and customer data verbatim. A replay packet that was useful inside the session is not the same artefact as a replay packet that is safe to commit — the redaction step is what bridges the two.
 
 **When you need a replay packet.**
 
@@ -1918,7 +1881,7 @@ instinct is to generate lazily.
 
 This log covers all five replay-packet elements. The risky-moment entry in section 4 is worth noting: the session had no failures, but the near-miss was a genuine risk. Recording it means the next engineer who touches this code, or the next agent session that revisits it, has a documented warning. A replay packet that only records failures misses half the value.
 
-Notice what the example does *not* contain: no API keys from the ADR-referenced docs, no copy-pasted vendor error responses that might carry tokens, no production log excerpts, no internal hostnames. The engineer ran the redaction discipline from 5.2 before committing this file. A version of the same log produced without that discipline would have included the raw vendor stack trace at the 09:11 rejection point, which on this team's prior incident exposed a partner's authentication header. The collection step and the redaction step are inseparable; the example reflects both.
+Notice what the example does *not* contain: raw keys, customer data, production log excerpts, or internal hostnames. The redaction step from 5.2 has already been applied.
 
 **Good vs. weak replay packet.**
 
@@ -1950,8 +1913,7 @@ A context snapshot in a replay packet would have taken three minutes to produce 
 
 The agent can run supervised, run async, checkpoint, coordinate parallel agents, fill in provenance blocks, choose between models, and produce replay packets. The following decisions remain with the engineer:
 
-- **Merge decisions on async PRs.** The engineer who clicks "Merge" owns the change. An async PR that carries full provenance, passes all verification gates, and has a thorough review comment still requires a human merge decision. This responsibility cannot be delegated to the agent's assessment of its own output.
-- **Final acceptance of agent PRs.** An agent cannot approve its own PR. A second engineer, who was not in the original session, reviews and approves. This is not bureaucracy — it is the structural guarantee that a second human perspective encountered the change before it shipped.
+- **Merge and final acceptance of agent PRs.** The engineer who approves and merges the PR owns the change. An agent cannot approve its own work; a second engineer who was not in the original session must review it before it ships.
 - **Any decision where the blast radius is irreversible or organisation-wide.** If a wrong decision will affect systems, teams, or customers in a way that cannot be corrected in the next sprint, a human owns that decision. The agent's confidence about the decision is not a substitute for human accountability.
 - **The decision to run parallel agents.** Choosing to fan out to five async agents on five sub-tasks is a partition decision. The agent cannot evaluate whether the partition is clean — only the engineer can, by knowing which interfaces are shared and which are not.
 
@@ -1981,9 +1943,7 @@ A Skill should capture general patterns and disciplines — how to structure a t
 
 **Accelerator with hardcoded repo facts — same failure mode, different layer.**
 
-A team builds a documentation-generation accelerator that loads recent commits and produces release notes. The accelerator hardcodes the team's commit-message format. Six months later, the team adopts conventional commits. Nobody updates the accelerator. The release-note generator silently strips the prefix from every entry. The first three releases ship with malformed notes.
-
-The accelerator anti-pattern is structurally identical to the Skill anti-pattern: a portable asset contaminated with repo-specific facts. Accelerators must read configuration from the repo's hot or warm context, not from inline constants. The discipline from 5.1 (Accelerators read from configuration; do not inline) is the defense.
+The release-notes accelerator from 5.1 is the canonical case: a hardcoded commit-message format, a team that adopts conventional commits, and three releases shipping malformed notes before a customer notices. The anti-pattern is structurally identical to the Skill anti-pattern — a portable asset contaminated with repo-specific facts. The defense is the 5.1 discipline: accelerators read configuration from the repo's hot or warm context, never from inline constants.
 
 ---
 
@@ -1999,7 +1959,7 @@ A spec that is not used during implementation is documentation overhead, not a q
 
 A team runs a Java-to-Kotlin migration on a 30,000-line service. The migration is driven through async agent sessions. Each PR translates a module. The PRs pass CI because the test suite passes against the translated code. Six months later, the team discovers that three `synchronized` blocks, two `volatile` declarations, and one explicit memory-barrier comment were silently dropped during the migration. None of these were in the test suite's coverage. The bugs manifested as intermittent stale reads under load, debugged across multiple sprints.
 
-Migrations and other brownfield changes require a delta-spec discipline (5.5 Expert). The REMOVED section catches what the test suite cannot. A migration without explicit ADDED/MODIFIED/REMOVED accounting is a silent-removal factory at scale.
+Migrations and other brownfield changes require the delta-spec discipline (5.5 Expert): the REMOVED section catches what the test suite cannot.
 
 ---
 
@@ -2011,7 +1971,7 @@ The "inferred clean architecture" failure from 5.5 is the canonical shape: a cle
 
 **Same-context test generation — tests that mirror implementation bugs rather than spec intent.**
 
-Tests generated in the same session as the implementation inherit the agent's blind spots (Lens 4 in 5.4; full discipline in 5.6). The structural requirement: tests come from a separate context — a different session, a different agent, or a human test author who reads the spec rather than the implementation. A team that treats this as a preference rather than a requirement gets passing tests against buggy code, and the failure mode does not surface until QA or production.
+Tests generated in the same session as the implementation inherit the agent's blind spots (Lens 4 in 5.4; full discipline in 5.6). A team that treats separate-context generation as a preference rather than a requirement gets passing tests against buggy code, and the failure surfaces only in QA or production.
 
 ---
 
@@ -2089,14 +2049,11 @@ The disciplines in this Deep Theory scale with risk. They are designed for sessi
 
 #### Human-Owned Decisions (non-negotiable)
 
-AI accelerates the work in this module; it does not own the call. The decisions below stay with a named human even when an agent drafts the artefact, and each Deep Theory discipline above exists partly to keep these decisions visible rather than buried in an accepted diff.
+The section-level callouts above name the local decisions. At module level, they reduce to three categories:
 
-- **Merge and release go/no-go.** The engineer who opens the PR owns the decision to merge, regardless of how clean the agent's diff looks or how green CI is. The seven-lens review and adversarial pass (5.4) produce evidence; a human reads the evidence and signs. Why: accountability for production behaviour cannot be delegated to a tool that does not carry the pager.
-- **What the spec and the delta's REMOVED section say.** A human decides which behaviour is in scope, which is preserved, and which is intentionally removed (5.3, 5.5). Why: the agent is systematically weak on REMOVED accounting, and the cost of a silent removal lands months later on a team that has no record of the choice.
-- **Architectural forks.** When two designs are both plausible, the human picks — and records the driving criterion and the reversal-evidence (5.4 debate discipline). Why: an agent converges on the path of least cognitive friction; agreement between agent and engineer is shared blind spots, not validation.
-- **Accepting a dependency or a tool-call surface.** Every dependency the agent adds and every new endpoint, permission boundary, or external tool call is a supply-chain and security decision the engineer owns (5.7). Why: an agent's confidence that "this is the standard library for X" is not the team's policy on what enters the graph.
-- **Whether a context source is trusted.** A human decides which inputs are authoritative voice (reviewed rule files, Skills) and which are untrusted data (tickets, logs, web pages) the agent may summarise but never obey (5.1, 5.2). Why: prompt-injection through retrieved content is a structural risk that only a human-set trust boundary contains.
-- **What is safe to commit or share.** The redaction call — what counts as a secret, customer datum, or proprietary term in a session log, replay packet, or provenance block — stays human (5.2, 5.10). Why: the agent concentrates the most sensitive content it saw into exactly the artefacts the team is most likely to share.
+- **Merge and release decisions.** A human approves the PR, accepts the evidence, and owns the go/no-go.
+- **Irreversible or contract-shaping changes.** A human decides what may be removed, migrated, or changed in ways that are hard to roll back.
+- **Security and trust-boundary decisions.** A human decides what inputs are authoritative, what tool or dependency surface is acceptable, and what evidence is safe to share.
 
 ---
 
@@ -2152,29 +2109,18 @@ The replay packet did not require any observability platform. The `session-log.m
 
 #### Key Messages / Ideas
 
-Eleven takeaways covering the full deep-theory arc.
+Ten practice changes across the full deep-theory arc.
 
-- **Warm context is the highest-impact layer.** It captures repo reality without bloating the hot prompt. A well-maintained `CLAUDE.md` and layered context bundle give every session a better starting point than any prompt engineering technique.
-
-- **A Skill travels with the engineer; a rule file travels with the repo; an accelerator travels with the team.** Keep these three scopes separate. Skills package procedures. Rule files encode repo-specific constraints. Accelerators package building blocks. Conflating any two of them produces an artefact that breaks on transfer.
-
-- **Agents-as-code primitives belong in version control.** Rule files, Skills, MCP server registrations, slash-commands, observability scaffolds — all of these are code that configures the agent. Review them at the same standard as service code. Drift in any of them is drift in agent behaviour.
-
-- **Choose SDD approach family by change type.** Four-phase flows for greenfield and bounded feature work (5.3). Delta-spec flows for brownfield changes where existing behavior must be characterized before it is modified (5.5). Multi-agent orchestration for complex multi-phase delivery (5.3 Expert). The named tools are example instances of each family — the underlying discipline matters more than the tool.
-
-- **Modernization without delta-spec is a silent-removal factory.** Every brownfield activity — refactor, framework migration, language translation — carries the same failure mode: the agent removes load-bearing code it judged redundant. The REMOVED section of a delta-spec is the structural defense.
-
-- **Reverse-engineering output is a hypothesis, not ground truth.** The agent reads the code; it does not see the runtime. Verify any inferred architecture, dependency map, or workflow diagram against runtime behavior before acting on it.
-
-- **Independent tests must come from a separate context.** Tests generated in the same session as the implementation inherit its blind spots. The test author — human or agent — must read the spec, not the implementation.
-
-- **Adversarial review is a discipline, not a tool feature.** It works with a single model. The technique is explicit adversarial framing: ask the model to find what is wrong, not to assess whether the proposal is good. Without adversarial framing, a reviewing agent will converge toward agreement with the implementing agent.
-
-- **Hooks help locally; CI required checks enforce server-side.** A team that relies only on hooks has workstation-dependent enforcement. The properties the team actually requires belong in CI required checks. Hooks are a useful supplement, not a substitute.
-
-- **Async agents require more PR evidence, not less.** The PR lands cold. The reviewer has no session context. A provenance block and minimum evidence set are prerequisites for confident review, not optional extras. A replay packet is the minimum observability artefact — five elements, committed to the PR branch, that make any failing or risky session recoverable in under ten minutes.
-
-- **Human ownership is non-negotiable for merge decisions, security paths, irreversible changes, and gate overrides.** Agent confidence is not accountability. The agents-as-code primitives reinforce the boundary; they do not bypass it. The engineer who approves and merges an AI-assisted PR owns the change.
+- **After Setup & Onboarding,** you keep context current by updating rule and reference files as repo reality changes, not as a periodic cleanup task.
+- **After Agents-as-Code Harnesses,** you package rules, Skills, MCP integrations, and observability as reviewed assets with clear scope boundaries.
+- **After Feature Development & Prototyping,** you start from a maintained spec and choose the SDD approach that matches the change instead of coding directly from the ticket.
+- **After Code Quality & Review,** you review AI-generated code for assumptions, drift, edge cases, and overreach rather than stopping at clean diffs and green tests.
+- **After Modernization & Reverse Engineering,** you treat inferred architecture as a hypothesis and use explicit ADDED/MODIFIED/REMOVED accounting before changing brownfield systems.
+- **After Engineering Testing,** you generate tests and test data from the spec and invariants in a separate context from the implementation.
+- **After Build, Integration & Dependencies,** you move non-bypassable controls into CI and keep hooks for fast local feedback only.
+- **After Database Engineering,** you validate agent-generated queries, plans, and migrations against production-like reality before any irreversible data change.
+- **After Application Knowledge & Log Mining,** you use agent explanations and defect-localisation output as leads to verify, not answers to trust outright.
+- **After Maintenance & Support,** you leave provenance and replay evidence that lets another engineer review, resume, or triage the session without reconstructing it from memory.
 
 ---
 

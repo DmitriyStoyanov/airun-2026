@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 392" font-family="system-ui,sans-serif" font-size="12">
-  <rect width="800" height="392" fill="#fafafa" rx="8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 358" font-family="system-ui,sans-serif" font-size="12">
+  <rect width="800" height="358" fill="#fafafa" rx="8"/>
 
   <!-- Title -->
   <text x="400" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Wide Theory — recap</text>
@@ -14,44 +14,38 @@
   <rect x="24" y="114" width="752" height="30" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1"/>
   <circle cx="44" cy="129" r="10" fill="#5b9ec9"/>
   <text x="44" y="133" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">1</text>
-  <text x="64" y="133" font-size="10.5" fill="#1d5f8a">Trustworthy AI work is reconstructable by someone else — that's what the shared vocabulary is for.</text>
+  <text x="64" y="133" font-size="10.5" fill="#1d5f8a">Trustworthy AI work is reconstructable: ask what was checked, by whom, and against what.</text>
 
   <!-- Takeaway chip 2 -->
   <rect x="24" y="148" width="752" height="30" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1"/>
   <circle cx="44" cy="163" r="10" fill="#5b9ec9"/>
   <text x="44" y="167" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">2</text>
-  <text x="64" y="167" font-size="10.5" fill="#1d5f8a">Context is infrastructure, not a prompt: what's loaded before the AI starts shapes the output most.</text>
+  <text x="64" y="167" font-size="10.5" fill="#1d5f8a">Context, written intent, and model choice shape the result before code exists.</text>
 
   <!-- Takeaway chip 3 -->
   <rect x="24" y="182" width="752" height="30" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1"/>
   <circle cx="44" cy="197" r="10" fill="#5b9ec9"/>
   <text x="44" y="201" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">3</text>
-  <text x="64" y="201" font-size="10.5" fill="#1d5f8a">Plan before you build, and match the model tier to the task — not always the most capable one.</text>
+  <text x="64" y="201" font-size="10.5" fill="#1d5f8a">Hooks help; CI enforces; provenance scales with the change's blast radius.</text>
 
   <!-- Takeaway chip 4 -->
   <rect x="24" y="216" width="752" height="30" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1"/>
   <circle cx="44" cy="231" r="10" fill="#5b9ec9"/>
   <text x="44" y="235" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">4</text>
-  <text x="64" y="235" font-size="10.5" fill="#1d5f8a">Hooks help, CI required checks enforce — and provenance scales with what a change can break.</text>
+  <text x="64" y="235" font-size="10.5" fill="#1d5f8a">Independent tests start from the requirement in a fresh context.</text>
 
   <!-- Takeaway chip 5 -->
   <rect x="24" y="250" width="752" height="30" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1"/>
   <circle cx="44" cy="265" r="10" fill="#5b9ec9"/>
   <text x="44" y="269" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">5</text>
-  <text x="64" y="269" font-size="10.5" fill="#1d5f8a">Independent verification is workflow, not a tool feature: who wrote the tests, against what.</text>
+  <text x="64" y="269" font-size="10.5" fill="#1d5f8a">Agent mode changes review depth; Skills and MCP shape procedure and access.</text>
 
   <!-- Takeaway chip 6 -->
   <rect x="24" y="284" width="752" height="30" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1"/>
   <circle cx="44" cy="299" r="10" fill="#5b9ec9"/>
   <text x="44" y="303" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">6</text>
-  <text x="64" y="303" font-size="10.5" fill="#1d5f8a">Supervised vs async changes the review; skills and MCP set what an agent can do.</text>
-
-  <!-- Takeaway chip 7 -->
-  <rect x="24" y="318" width="752" height="30" rx="4" fill="#d8eaf6" stroke="#5b9ec9" stroke-width="1"/>
-  <circle cx="44" cy="333" r="10" fill="#5b9ec9"/>
-  <text x="44" y="337" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">7</text>
-  <text x="64" y="337" font-size="10.5" fill="#1d5f8a">Source-backed answers, not fluent ones — sources, honest gaps, conflicts flagged.</text>
+  <text x="64" y="303" font-size="10.5" fill="#1d5f8a">Grounded repository answers cite sources and keep gaps and conflicts visible.</text>
 
   <!-- Footer -->
-  <text x="400" y="372" text-anchor="middle" font-size="11" fill="#888">Seven messages, one principle: make AI work reconstructable by someone outside the author's head.</text>
+  <text x="400" y="338" text-anchor="middle" font-size="11" fill="#888">Six review moves, one principle: make AI-assisted work reconstructable.</text>
 </svg>

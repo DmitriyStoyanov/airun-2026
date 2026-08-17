@@ -3,7 +3,7 @@ type: role-module
 module_id: 500
 title: Engineering
 created: 2026-05-27
-last_reviewed: 2026-06-19
+last_reviewed: 2026-07-24
 status: review
 role_focus: [software-engineer, frontend-developer, backend-developer, full-stack-developer]
 audience_wide: all
@@ -14,10 +14,10 @@ carries_forward_to: [600, 800, 900, 1000, 1111]
 wide_theory_minutes: 60
 wide_katas_minutes: 135
 final_kata_minutes: 60
-deep_theory_minutes: 265
+deep_theory_minutes: 260
 deep_katas_minutes: 330
 total_minutes_wide_only: 255
-total_minutes_with_deep: 850
+total_minutes_with_deep: 845
 tags: [engineering, rule-file, context-engineering, layered-context, hot-warm-cold, agents-as-code, skills, MCP-server, hooks, CI-required-checks, spec-driven-development, greenfield-spec, brownfield-delta, REMOVED-accounting, seven-lenses, adversarial-review, pre-mortem, edge-case-hunter, independent-tests, context-isolation, session-log, PR-provenance, replay-packet, session-observability, model-tiers, subagents, CLAUDE-md, AGENTS-md, reference-cases]
 ---
 

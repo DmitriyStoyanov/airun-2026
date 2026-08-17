@@ -4,15 +4,11 @@
 
 #### Why This Matters for You
 
-Two engineers use about the same amount of AI for the same task. Both produce working code. Only one leaves evidence that another person can follow.
+Two engineers use about the same amount of AI for the same task. Both produce working code. Only one leaves evidence another person can follow.
 
-**The shortcut.** An engineer gives AI a vague request. The tests turn green, so the engineer opens a pull request. The description says, "AI helped write this."
+**The shortcut.** An engineer gives AI a vague request. Tests turn green, so the engineer opens a pull request (PR). Its description says, "AI helped write this." The request, context, test origin, and human changes are missing. When a problem appears, the team cannot reconstruct how it entered the code.
 
-The request is missing. The AI's context is missing. The test origin and human changes are missing. Two weeks later, a problem appears. The team cannot reconstruct how it entered the code.
-
-**The workflow.** Another engineer begins with the requirement and project context. AI drafts the implementation. A separate session writes tests from the requirement.
-
-The engineer checks the result against the spec. She records manual changes and open gaps. The pull request gives QA, Security, Infrastructure, and future engineers a trail they can audit.
+**The workflow.** Another engineer starts from the requirement and project context. AI drafts the implementation. A separate session writes tests from the requirement. The engineer checks the result against the specification (spec), records manual changes, and names open gaps. The PR gives every downstream role an evidence trail.
 
 The difference becomes visible across five dimensions:
 
@@ -26,23 +22,17 @@ The difference becomes visible across five dimensions:
 
 ![The shortcut and the workflow compared across context, test origin, PR evidence, review, and investigation cost.](diagrams/shortcut-vs-workflow.svg)
 
-Your role may stay outside production code. Your team will still ship code that AI helped produce. You may schedule, sell, secure, deploy, test, or design around it.
+Your role may stay outside production code. You may still schedule, sell, secure, deploy, test, or design around code that AI helped produce.
 
-This Wide Theory gives you the vocabulary and questions to act without taking an engineer's word for everything. You can challenge thin evidence before it becomes a delivery promise or production risk.
+This Wide Theory gives you two practical moves. First, challenge thin engineering evidence before it becomes a delivery promise or production risk. Second, ask the codebase grounded questions through an approved tool instead of treating the repository as a black box.
 
-It also gives you a capability many non-engineers leave unused: asking the codebase grounded questions through an approved AI tool. The repository stops being a black box reserved for Engineering.
-
-That changes everyday handoffs. QA can trace a test to its requirement. Security can inspect how a sensitive path was produced. Delivery can separate reported progress from verified progress.
-
-Repository self-service removes another delay. A PM can inspect status rules. A designer can confirm the frontend stack. Infrastructure can locate service dependencies.
-
-Instead of waiting for someone to answer, "What statuses can an order have?", you can begin the investigation yourself. A useful answer cites its sources and exposes its gaps. Block 6 teaches that move safely.
+QA can trace a test to its requirement. Security can inspect how a sensitive path was produced. A PM can inspect order-status rules. Infrastructure can locate service dependencies. In each case, a useful answer cites its sources and exposes its gaps.
 
 ---
 
 #### Goal
 
-Learn to recognise reliable AI-assisted engineering. Ask for missing evidence. Use approved tools to investigate a codebase without becoming its engineer.
+After this Wide Theory, you can recognise reliable AI-assisted engineering, ask for missing evidence, and investigate a codebase safely without becoming its engineer.
 
 ---
 
@@ -69,7 +59,7 @@ Keep these upstream materials available:
 - opportunity brief from Consulting & SME;
 - **Spec Package** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#spec-package`);
 - prototype, `CONTEXT.md`, and `SPEC.md` from Design & Experience;
-- **Architecture Context Pack** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#context-pack`) with ADRs and enforceable NFRs.
+- **Architecture Context Pack** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#context-pack`) with **Architecture Decision Records** (ADRs; course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#adr-architecture-decision-record`) and enforceable non-functional requirements (NFRs).
 
 These materials define intent and constraints. Engineering turns them into code and evidence.
 
@@ -79,52 +69,35 @@ These materials define intent and constraints. Engineering turns them into code 
 
 > **AI-assisted work is trustworthy only when someone else can reconstruct what was checked, by whom, and against what.**
 
-The path starts with shared language. It then follows an AI-assisted change from setup to source-backed investigation.
+The six blocks follow one AI-assisted change from safe setup to source-backed investigation.
 
-- **Shared vocabulary** — PR, repo, spec, CI, ADR, context, rule file, model tier, and provenance.
-- **Local setup and guardrails** — repository, rule file, context layers, approved tools, and read-only access (Block 1).
-- **AI-assisted development** — the mini-cycle, context before prompting, planning before building, and model tiers (Block 2).
-- **How a change moves and where controls run** — commits, branches, PRs, hooks, CI, and risk-based provenance (Block 3).
-- **Independent verification** — fresh-session tests and four review lenses for any role (Block 4).
-- **Coding agents** — supervised and async work, Agent Skills, and MCP connections (Block 5).
-- **Talk to your code** — safe, grounded repository questions with source-backed answers (Block 6).
+- **Local setup and guardrails** — repository, rule file, context layers, approved tools, and read-only access.
+- **AI-assisted development** — the mini-cycle, context before prompting, planning before building, and model tiers.
+- **How a change moves and where controls run** — commits, branches, PRs, hooks, Continuous Integration (CI), and risk-based provenance.
+- **Independent verification** — fresh-session tests and four review lenses for any role.
+- **Coding agents** — supervised and async work, reusable procedures, governed live access, and human gates.
+- **Talk to your code** — safe, grounded repository questions with source-backed answers.
 
-The blocks use the terms below repeatedly. Learn their plain meaning before following the workflow.
-
-| Term | Plain meaning |
-|---|---|
-| **PR** (pull request) | A proposal to merge a branch. Reviewers and automated checks act here. |
-| **repo** (repository) | Code and related files under version control, usually in GitHub or GitLab. |
-| **spec** (specification) | The written requirement and acceptance criteria that implementation must satisfy. |
-| **CI / CI/CD** | Shared-server checks that run for repository changes. CI means Continuous Integration. |
-| **ADR** | An **Architecture Decision Record** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#adr-architecture-decision-record`). It records one architectural choice and its reasoning. |
-| **context** | Files, instructions, and references an AI tool can read for the task. |
-| **rule file** | Persistent repository instructions for an AI tool, such as `CLAUDE.md` or `AGENTS.md`. |
-| **hot / warm / cold context** | Three engineering context layers: always loaded, task-loaded, and loaded for history. |
-| **model tier** | A model category based on speed, cost, and capability. |
-| **supervised / async agent** | A human watches supervised work. An async agent returns completed work for later review. |
-| **Agent Skill** | A reusable procedure packaged for an agent. See **Agent Skill** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#agent-skill`). |
-| **MCP** | **Model Context Protocol** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#mcp-model-context-protocol`). It connects AI tools to live capabilities and data. |
-| **provenance** | Evidence showing the work's sources, context, checks, and human decisions. |
-| **L2 / L3** | L2 uses AI for personal productivity. L3 makes AI work auditable by other roles. |
+Here, **provenance** means evidence showing the work's sources, context, checks, and human decisions.
 
 ---
 
 #### Key Messages / Ideas
 
-Seven messages connect the theory. Each answers one review question you can use outside Engineering.
+Six messages connect the theory. Each gives you one review move outside Engineering.
 
 1. **Trustworthy AI work is reconstructable.** Ask what was checked, by whom, and against what.
-2. **Context is infrastructure.** Ask what the AI could read before it started.
-3. **Plan before building and match the model to the task.** Ask which written intent guided the output. Check whether the model tier fits the task's risk, cost, and complexity.
-4. **Hooks help; CI enforces; provenance scales with risk.** Ask whether important controls block every shared-server change. Match the evidence to the change's blast radius.
-5. **Verification needs independent context.** Ask whether tests came from the requirement or the implementation session.
-6. **Agent mode changes review depth; Skills and MCP shape capability.** Ask whether a human watched the work. Check which procedure and live access the agent used.
-7. **Grounded answers cite sources.** Ask for files, lines, conflicts, confidence, and unverified gaps.
+2. **Context, written intent, and model choice shape the result before code exists.** Ask what the AI could read, which plan guided it, and whether the model tier fits the task.
+3. **Hooks help; CI enforces; provenance scales with risk.** Ask which controls block every shared-server change and whether the evidence matches the blast radius.
+4. **Verification needs independent context.** Ask whether tests came from the requirement or from the implementation session.
+5. **Agent mode changes review depth; procedure and access shape capability.** Ask who watched the work, which reusable procedure ran, and which live systems the agent could reach.
+6. **Grounded repository answers cite sources and expose gaps.** Ask for files, lines, conflicts, confidence, and unverified areas.
 
 ---
 
 #### Structure (Per-topic context blocks)
+
+Each block starts with the working model. It then names the evidence, failure signal, ownership boundary, and handoff.
 
 ##### Block 1 — Local Setup and Foundational Knowledge
 
@@ -132,11 +105,7 @@ Reliable output starts before the first prompt. The repository, rule file, conte
 
 ###### The repository and the assistant
 
-A *repository* stores code and related files under version control. Its history shows how the code changed. Engineering investigations often begin there.
-
-An *AI coding assistant* can read, explain, edit, and test repository code. Its answer depends on the files and instructions it can access.
-
-Reliable output also needs a current, relevant, and approved source.
+A **repository** stores code and related files under version control. Its history shows how the code changed. An AI coding assistant can read, explain, edit, and test that material, but its answer depends on the sources and instructions it can access.
 
 ###### The rule file
 
@@ -149,13 +118,9 @@ Common names include:
 - `.github/copilot-instructions.md` for GitHub Copilot;
 - `AGENTS.md` for several agent tools.
 
-The filename varies. The job stays the same: give each session a short, maintained starting point.
+The filename varies. The job stays the same: give each session a short, maintained starting point. Use the rule file as an index and point to deeper sources for task-specific detail.
 
-A current rule file grounds the AI in project reality. A stale file sends the AI toward old patterns. A missing file makes each session depend on pasted context and model training.
-
-Use the rule file as a project index. Point to deeper sources when the task needs them. This keeps the always-loaded layer focused and reduces conflicting instructions.
-
-Maintenance matters as much as creation. Update the file when a convention, toolchain, or system boundary changes. A named owner and review trigger make that update more reliable than memory.
+A stale rule file sends every session toward old patterns. Name an owner and a review trigger for changes to conventions, toolchains, or system boundaries.
 
 ###### The three context layers
 
@@ -171,41 +136,39 @@ A **context layer** is a group of information loaded at a defined moment. See **
 | **Warm** | When relevant | Architecture or stack reference | New work follows an old system shape. |
 | **Cold** | On demand | ADR archive or incident notes | Superseded history is mistaken for current policy. |
 
-Warm context usually carries the repository's working shape. It does the most task-specific work. This also makes warm-context drift expensive.
+Hot context gives every session a safe starting point. Warm context supplies task-specific depth. Cold context preserves history without crowding current work.
 
-Hot context should stay short. Hundreds of competing instructions force the AI to guess which rule applies.
+Warm-context drift is especially expensive. If a stack document still says REST after a GraphQL migration, AI will keep generating the wrong client pattern until someone corrects the source.
 
-A rule file with several hundred lines is a warning sign. Move task-specific detail into warm context and link to it.
-
-Consider a team that migrates from REST to GraphQL. Its warm stack document still says REST. Three sprints later, AI keeps generating REST clients.
-
-Every output needs human correction. A twenty-minute context refresh would have prevented that repeated cost.
-
-The three layers solve different problems. Hot context gives every session a safe starting point. Warm context gives one task enough technical depth. Cold context preserves history without crowding current work.
-
-Loading everything at once defeats the model. The session becomes slower, more expensive, and harder to direct. Load the smallest current set that can support the task.
+Keep hot context short and load the smallest current set that supports the task. Loading everything adds noise, cost, and conflicting instructions.
 
 ###### Approved tools only
 
-**Use approved tools for project work.** Approval should cover data handling, logging, access, retention, and contractual boundaries.
+**Use approved tools for project work.** Approval covers data handling, logging, access, retention, and contractual boundaries. It applies to both the assistant and each repository, tracker, database, or Model Context Protocol connection it can reach.
 
-Public tools may sit outside those controls. Ask Security or your project owner when approval is uncertain.
-
-Approval applies to both the tool and the connection. An approved assistant connected to an unapproved data source still crosses a boundary. Check which repositories, trackers, and databases the setup may access.
+Ask Security or the project owner when approval is unclear.
 
 ###### Read-only by default
 
-Begin repository investigation with read-only access. The tool may read files, while edit, shell, database, and external-service actions stay disabled.
+Begin repository investigation with read-only access. Keep edit, shell, database, and external-service actions disabled until an authorised task needs them.
 
-Escalate access only when the role, task, and environment require it. This keeps a learning question from becoming a system change.
+Read-only limits action, not exposure. Source code can still contain confidential logic or embedded secrets, so normal data-classification rules still apply.
 
-Read-only is a starting posture. Source code can still contain confidential logic or embedded secrets. Use the same data-classification rules that apply to human access.
+> 📎 **Architecture and Security → Engineering:** Keep rule files, ADRs, access boundaries, and approved connections current before an AI session starts.
 
 ---
 
 ##### Block 2 — Application Development and AI Assistance
 
 The environment provides safe context. The delivery loop then turns written intent into code, independent tests, review, and evidence.
+
+| Level | Engineering operating model | Evidence boundary |
+|---|---|---|
+| **L1 — At Risk** | Work is mostly manual and context stays with individuals. | Another role reconstructs the change through meetings and memory. |
+| **L2 — Baseline** | Individuals use AI to draft code, tests, or explanations. | Evidence may exist, but it remains person-bound or tool-bound. |
+| **L3 — Frontier** | Governed workflows or agents use reusable context, independent checks, and explicit human gates. | Another role can audit the change from durable artefacts. |
+
+No single practice proves L3. A current rule file, an agent, or green CI is one marker inside the shared operating model.
 
 ###### The mini-cycle
 
@@ -237,23 +200,19 @@ The slow questions now require judgement:
 - Are the tests genuinely independent?
 - Can another team safely pick up the result?
 
-The engineer's work shifts from typing toward intent, supervision, and evidence review. Generation became cheaper. Trust still has to be earned.
+The engineer's work shifts from typing toward intent, supervision, and evidence review. A fast first draft may still need integration, security, and evidence work.
 
-This shift changes planning conversations. A fast first draft can make a task look nearly complete. Review, integration, security, and evidence work may still remain.
-
-Review the state of the evidence alongside the state of the code. "Generated" and "ready for merge" describe different workflow points.
+Review the state of the evidence beside the state of the code. "Generated" and "ready for merge" describe different workflow points.
 
 ###### Context matters more than prompting
 
 *Prompt engineering* improves the wording of one request. *Context engineering* controls the sources and instructions available before the request.
 
-A clever prompt cannot supply missing architecture decisions or current conventions. It also disappears when the team changes tools.
+A clever prompt cannot supply missing architecture decisions or current conventions. Maintained context survives across tasks and tools; prompt wording does not.
 
-Maintained context survives across tasks and tools. A good prompt against stale context still produces stale output.
+Context engineering also decides what stays outside the session. Irrelevant files create noise, sensitive sources may cross an approval boundary, and historical records may conflict with current rules.
 
-Context engineering also decides what stays outside the session. Irrelevant files create noise. Sensitive sources may exceed the tool's approved boundary. Historical records may conflict with current rules.
-
-The engineer should be able to name the selected sources and explain why they fit the task. That explanation becomes part of the review trail.
+The engineer should name the selected sources and explain why they fit the task. That explanation belongs in the review trail.
 
 For review, ask:
 
@@ -273,11 +232,9 @@ The brief should answer:
 - Which boundaries must it respect?
 - What sits outside scope?
 
-AI fills gaps with plausible guesses. Written intent makes those guesses visible and gives review a comparison point.
+AI fills gaps with plausible guesses. Written intent makes those guesses visible. The plan adds a cheaper checkpoint where reviewers can challenge scope, dependencies, and architectural fit.
 
-The plan adds another checkpoint. It turns the brief into an approach before code makes the approach expensive to change. Reviewers can challenge scope, dependencies, and architectural fit at this cheaper stage.
-
-Watch for a spec that emerged from the code. Acceptance criteria written after implementation often describe current behaviour. They may fail to represent the original intent.
+Watch for a spec that emerged from the code. Acceptance criteria written after implementation often describe current behaviour instead of the original intent.
 
 This creates a circular proof: the code defines the tests, then the tests confirm the code. The original business need disappears from the chain.
 
@@ -285,7 +242,7 @@ The terms connect in order. The requirement states the need. The spec makes that
 
 ###### The model spectrum
 
-Model names change, but most providers offer several capability and cost tiers. The task should determine the tier.
+Model names change, but the task should still determine the capability and cost tier.
 
 | Tier | Characteristics | Typical use |
 |---|---|---|
@@ -293,19 +250,15 @@ Model names change, but most providers offer several capability and cost tiers. 
 | **Mid-range** | Balanced cost and capability | Feature work, explanation, review, refactoring |
 | **Capable** | Higher cost and stronger reasoning | Complex debugging, architecture, novel ambiguity |
 
-Claude Code commonly presents Haiku, Sonnet, and Opus families. GitHub Copilot may change or partly abstract its underlying models. Cursor lets engineers select provider models by task.
+The most capable model is not always the best choice. Routine boilerplate may fit a fast tier; a risky refactor deserves stronger reasoning.
 
-Names can change while the tiering idea survives.
-
-The most capable model is not always the best choice. A stronger model adds little value to routine boilerplate.
-
-A risky refactor deserves stronger reasoning. Compare the same output across two or three capability levels. Judge every result against the same pre-written quality criteria.
-
-The cheaper tier may already satisfy the need.
+For an uncertain choice, compare two tiers against the same pre-written quality criteria. The cheaper tier may already satisfy the need.
 
 The comparison only works when "good" is defined first. Otherwise the most polished answer wins, even when it misses the requirement.
 
 Model choice also affects provenance. Record the tier or model when it materially changes cost, risk, or reproducibility. Routine drafting rarely needs a full model history.
+
+> 📎 **Product, Design, and Architecture → Engineering:** Written intent and current constraints enter before code. Engineering returns an implementation tied to those sources.
 
 ---
 
@@ -315,15 +268,9 @@ The mini-cycle produces a change. Git and CI then make that change reviewable, e
 
 ###### How a change moves
 
-A *commit* is a saved snapshot with a message. A *branch* isolates a line of work from the main codebase.
+A **commit** is a saved snapshot with a message. A **branch** isolates unfinished work from the main codebase. A **pull request** proposes merging that branch and connects the diff to review discussion and automated checks.
 
-A *pull request* proposes merging that branch. It shows the diff, carries review discussion, and links automated checks.
-
-For a Wide learner, the PR is the main audit surface. This is where AI-assisted evidence either appears or goes missing.
-
-The branch keeps unfinished work away from the main codebase. Commits divide that work into reviewable snapshots. The PR then connects those snapshots to discussion and controls.
-
-These records answer different questions. Commits show how the implementation moved. The PR shows why the team accepted it.
+For a Wide learner, the PR is the main audit surface. Commits show how the implementation moved; the PR shows why the team accepted it.
 
 ###### Hooks and CI
 
@@ -339,11 +286,9 @@ If a process says, "our hooks prevent dangerous patterns," ask one more question
 
 > Does a server-side required check block the same pattern?
 
-A workstation control can disappear after a tool, version, machine, or environment change. A required check blocks merge for every contributor.
+A workstation control can disappear after a tool, version, machine, or environment change. Hooks still provide fast local feedback, while CI supplies the shared enforcement floor.
 
-Hooks still have value. They provide fast feedback before the engineer pushes a change. Their speed improves flow, while CI supplies the shared enforcement floor.
-
-Use both when the control benefits from early feedback and universal enforcement. Keep the server-side check authoritative when results disagree.
+Use both when a control benefits from early feedback and universal enforcement. Keep the server-side check authoritative when results disagree.
 
 ![Hooks run on one workstation. CI required checks run on the shared server and apply to every change.](diagrams/hooks-vs-ci-controls.svg)
 
@@ -386,15 +331,11 @@ Higher blast radius needs stronger reconstruction. Reviewers should see the orig
 
 | Change risk | Example | Evidence to expect |
 |---|---|---|
-| **Low** | Variable rename, comment, formatting | Normal PR evidence is enough. |
-| **Medium** | New endpoint or refactored function | Context used and verification performed. |
-| **High** | Authentication, billing, data migration | Full provenance plus independent review before merge. |
+| **Low** | Variable rename, comment, formatting | A short PR note covering the minimum questions above. |
+| **Medium** | New endpoint or refactored function | Source references and verification details for the minimum questions above. |
+| **High** | Authentication, billing, data migration | The complete trail — original intent, AI context, independent checks, human decisions, and unresolved risk — plus independent review before merge. |
 
-A team once ships an async feature with passing tests. The PR only says, "AI assisted with implementation."
-
-Two months later, Security finds unsafe input validation. The team needs to know whether AI introduced the pattern. Missing provenance stretches the investigation to one week.
-
-A two-paragraph PR note would have answered the question in five minutes.
+If Security later finds unsafe input validation, a bare "AI assisted" note cannot show which context, decision, or edit introduced the pattern. A short provenance block narrows that investigation.
 
 ###### Your part in the change
 
@@ -406,29 +347,27 @@ A non-engineering role shapes quality before, during, and after implementation. 
 
 **At escalation:** involve Engineering when context is missing or tests share the implementation session. Escalate high-risk authentication, billing, and data changes when evidence is thin.
 
-Your role still owns its part of the evidence. Product owns the requirement. Design owns experience constraints. Architecture owns recorded boundaries. Security owns its risk decision.
+Your role still owns its part of the evidence. Product owns the requirement, Design owns experience constraints, Architecture owns recorded boundaries, and Security owns its risk decision.
 
-Engineering should link those inputs rather than silently reinterpret them. A missing upstream decision should return to its owner.
+Engineering links those inputs rather than silently reinterpreting them. A missing upstream decision returns to its owner.
+
+> 📎 **Engineering → QA, Security, Infrastructure, and Delivery:** The PR carries the requirement, context, checks, human overrides, and unresolved risk into downstream review.
 
 ---
 
-##### Block 4 — Simple Modernisation with AI
+##### Block 4 — Independent Verification and Review
 
-AI can modernise code quickly. The review must prove that required behaviour survived the rewrite.
+AI can change code quickly. Review must prove that the result still satisfies the requirement and preserves behaviour the team needs.
 
 ###### Why independent tests matter
 
 A test should begin from the requirement, independently from the implementation it checks.
 
-When one session writes both code and tests, both share its assumptions. The tests may confirm the code's behaviour instead of the intended behaviour.
+When one session writes both code and tests, both share its assumptions. The tests may confirm current behaviour instead of intended behaviour.
 
-Imagine one person writing a crossword and then solving it immediately. They already know every answer. The puzzle cannot test their reasoning.
+Independent verification breaks that loop. A separate session receives the requirement and public interface, while implementation details stay outside its context.
 
-Independent verification breaks that loop. A separate session receives the requirement and public interface, while the implementation stays outside its context.
-
-Separate sessions create structural independence. Correctness still needs review. The test session can misunderstand the requirement. The engineer must compare coverage with acceptance criteria and known edge cases.
-
-The key advantage is different information. The test writer sees intent and public behaviour. Internal implementation choices stay outside its assumed truth.
+Separate sessions create structural independence, not automatic correctness. The engineer still compares coverage with acceptance criteria and known edge cases.
 
 ![Tests from the implementation session share its blind spots. Tests from the requirement in a separate session can expose missed behaviour.](diagrams/independent-verification.svg)
 
@@ -438,7 +377,7 @@ The tests only check that a positive amount creates a payment. Everything passes
 
 A fresh-session test begins from the requirement. It asks what should happen when an amount is negative. That test catches the bug on day one.
 
-The contrast is sharp. Same-session tests ask whether the implementation behaves consistently with itself. Independent tests ask whether it satisfies an external contract.
+Same-session tests ask whether the implementation behaves consistently with itself. Independent tests ask whether it satisfies an external contract.
 
 You can apply this boundary without reading the tests:
 
@@ -457,9 +396,7 @@ Independent tests cover one part of review. Four lenses help any role challenge 
 
 The last lens has a mechanical check: trace each claim to a specific artefact. An untraceable summary is decorative.
 
-The lenses expose different failure classes. Behaviour review protects existing users. Assumption review finds invented rules. Drift review protects scope and architecture. Evidence review checks the claims themselves.
-
-One pass cannot replace the others. A change may preserve behaviour while violating an ADR. It may follow the spec while relying on an unsafe silent default.
+Each lens exposes a different failure class. A change may preserve behaviour while violating an ADR, or follow the spec while relying on an unsafe silent default.
 
 ###### Which lens your role uses first
 
@@ -480,17 +417,15 @@ Evidence may appear in a PR, ticket, release note, QA handoff, architecture revi
 
 > What was checked, by whom, and against what?
 
-Use the answer to choose the next action. Strong evidence can move the handoff forward. Thin evidence should trigger a focused request instead of a general demand for more documentation.
+Use the answer to choose the next action. Strong evidence moves the handoff forward. Thin evidence triggers a focused request instead of a general demand for more documentation.
+
+> 📎 **Engineering → QA:** Independent tests and the four review lenses turn implementation claims into evidence QA can challenge without sharing the coding session's assumptions.
 
 ---
 
-##### Block 5 — Working Without an IDE: Coding Agents
+##### Block 5 — Review Coding Agents by Mode, Procedure, and Access
 
-AI assistants now work beyond IDE plugins. *AI coding assistant* is the broad tool category. A *coding agent* can act through several steps toward an outcome.
-
-Agents can read repositories, edit code, run checks, and open pull requests.
-
-Their operating mode and access determine the review burden.
+An **AI coding assistant** is the broad tool category. A **coding agent** can act through several steps: read a repository, edit code, run checks, and open a PR. Its operating mode, procedure, and access determine the review burden.
 
 ###### Supervised and async work
 
@@ -501,11 +436,9 @@ Two modes require different evidence:
 | **Supervised** | Yes, throughout | Confirm the result and recorded human judgement. |
 | **Async** | Only after completion | Reconstruct the work from context, logs, checks, and output. |
 
-In supervised work, the engineer redirects the agent while it acts. Errors can surface early.
+In supervised work, the engineer redirects the agent while it acts. In async work, review starts from a completed PR, draft, or file, so the output must carry more evidence.
 
-In async work, the engineer receives a completed PR, draft, or file. Review begins cold. The output must therefore carry more evidence.
-
-Tool names reveal little about this distinction. The same product may support an interactive terminal session and a background task. Review the operating mode, permissions, and evidence rather than the brand.
+The same product may support both modes. Review the operating mode, permissions, and evidence rather than the brand.
 
 Ask first:
 
@@ -513,29 +446,17 @@ Ask first:
 
 The less the engineer watched, the more the PR must carry. Expect context, requirement, checks, agent decisions, and unreviewed areas.
 
-Async work can increase throughput. It also moves judgement from the moment of action to the review of a finished result. That delay makes omissions harder to notice.
+Async work moves judgement from the moment of action to review of a finished result. For high-blast-radius work, keep execution supervised or add an explicit human gate. Choose the mode from risk, reversibility, and observability.
 
-For high-blast-radius work, teams may keep execution supervised or add an explicit human gate. The mode should follow risk, reversibility, and observability.
-
-A team uses an async agent to refactor a data-access layer. Tests pass, and the PR says, "refactored per spec."
-
-Three weeks later, a migration exposes a removed retry mechanism. That mechanism handled transient connection failures. The requirement omitted this existing behaviour, so the generated tests missed it.
-
-Supervision could have caught the deletion as it happened. An adversarial review could also ask which existing behaviour changed beyond the requirement.
+For example, an async refactor can remove an undocumented retry mechanism while every generated test still passes. The reviewer must ask which existing behaviour changed beyond the requirement.
 
 ###### Agent Skills package repeatable work
 
-An **Agent Skill** packages a reusable procedure. The team defines the steps once and invokes them by name.
+An **Agent Skill** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#agent-skill`) packages a reusable procedure. Different tools may call it a skill, slash command, custom command, or workflow.
 
-Different tools call this a skill, slash command, custom command, or workflow. The portable concept is a precise procedure with a repeatable output.
+Skills fit work with a stable sequence and a checkable result, such as a review checklist, data-quality report, or repository investigation. Each invocation starts from the same steps, threshold, and output shape.
 
-This is a practical capability threshold for non-engineers. If you keep asking for the same review, report, or data check, package the procedure once. A few careful minutes can replace repeated prompting across future tasks.
-
-Skills suit work with a stable sequence and a checkable result. Examples include a review checklist, a data-quality report, or a standard repository investigation.
-
-The value comes from consistency rather than novelty. Each invocation starts from the same steps, threshold, and output shape. That makes the result easier to compare and review.
-
-The human still owns the procedure's boundaries. A packaged mistake repeats more consistently, so the team should version and review important skills.
+Consistency also repeats mistakes. Version and review important Skills, and keep their boundaries human-owned.
 
 "Analyse this data for problems" is a broad prompt. It leaves the meaning of "problem" open.
 
@@ -543,33 +464,31 @@ A stronger skill says:
 
 > Check every numeric column against expected bounds. List each outlier with its row identifier. Flag any column where more than `5%` of values are outliers.
 
-The second instruction defines scope, output, and a threshold. That shape makes repeated use more consistent.
-
-The threshold also creates a reviewable decision. Another person can challenge `5%`, change it, or test whether the skill applied it correctly.
+The second instruction defines scope, output, and a reviewable threshold. Another person can challenge `5%` or test whether the Skill applied it correctly.
 
 ###### MCP connects agents to live systems
 
-A Skill tells an agent *what procedure to follow*. MCP gives the tool live capabilities and data it may use.
+A Skill tells an agent *what procedure to follow*. Model Context Protocol (MCP) gives the tool live capabilities and data it may use.
 
 An approved **MCP server** (course Glossary — Learn portal or curriculum repo: `./modules/000-glossary.md#mcp-server`) can expose a codebase, development database, or ticket tracker.
 
-For example, an agent may read a Jira ticket and the relevant code. It can then propose a grounded fix without manual copy-and-paste.
+An agent may read a ticket and relevant code, then propose a grounded fix without manual copy-and-paste. Live access improves freshness, but a ticket may conflict with an accepted ADR or migration plan.
 
-Live access improves freshness. Authority still depends on governance. A ticket may conflict with an accepted ADR. Code may lag behind an approved migration plan.
+The agent reports the conflict. The responsible human decides which source governs the task.
 
-The agent should report those conflicts. The responsible human decides which source governs the task.
+MCP access needs the boundaries from Local Setup and Foundational Knowledge. Use approved connections, least privilege, and read-only access for investigation.
 
-MCP access needs the Block 1 boundaries. Use approved connections, least privilege, and read-only access for investigation.
-
-A boundary contract should define who may call the connection, which data it exposes, and which actions it permits. The MCP server transports the capability; governance controls its use.
+A boundary contract names who may call the connection, which data it exposes, and which actions it permits. The MCP server transports the capability; governance controls its use.
 
 ![An Agent Skill packages a procedure. MCP connections expose current code, tickets, or development data for that procedure.](diagrams/agent-skills-mcp.svg)
+
+> 📎 **Security and Infrastructure ↔ Engineering:** Agent review includes operating mode, approved procedure, permissions, live connections, and the human gate for high-risk work.
 
 ---
 
 ##### Block 6 — Talk to Your Code
 
-> **Short on time?** Spend 15 minutes here. Read the safety frame and prompt shape. Then choose one role example.
+> **Short on time?** Spend 15 minutes here. Read the safety frame and prompt shape. Then choose one role question.
 
 This block gives every non-specialist a practical capability. An approved AI tool can act like a fast project colleague who cites the evidence behind each answer.
 
@@ -623,35 +542,42 @@ Use this copy-ready template:
 >
 > Add a final section named **Gaps and conflicts**. List missing evidence, conflicting sources, assumptions, and anything you could not verify.
 
-###### Cross-role examples
+###### Choose a role question
 
-The examples below share one structure. Each scopes sources, asks for evidence, and invites uncertainty.
+Start from one decision your role needs to make. Do not ask for a general repository summary.
 
-**Order states and transitions** — PROD/BA, Design, QA
+| # | Role | Focused question | Start with | Useful output |
+|---|---|---|---|---|
+| 1 | **PROD / BA, Design, QA** | Which order states and transitions exist? | Rule file, context docs, entity definitions, handlers | Sourced status and transition tables |
+| 2 | **New joiner, Design, BA** | How does this repository run locally? | `README.md`, `CONTRIBUTING.md`, manifests, compose files | Command-ordered runbook with unverified steps |
+| 3 | **Design, PM** | Which frontend stack and versions are active? | Package manifest, frontend README, build configuration | Technology table with migration conflicts |
+| 4 | **Infrastructure, Security, PM** | Which external services does the application require? | Compose files, environment templates, manifests, configuration | Dependency table with local startup paths |
+| 5 | **Architecture, Security, PM** | What are the components and system boundaries? | Architecture docs, ADRs, manifests, repository layout | Component table and one request or event flow |
+| 6 | **PROD / BA** | Where is one business rule implemented? | Code, tests, validation, configuration, documentation | Location table with duplicates and conflicts |
+
+Read only the copy-ready prompt that matches your question.
+
+**Order states and transitions — PROD/BA, Design, QA**
 
 > Read the repository rule file, relevant files under `docs/context/`, and every definition or handler for the `Order` entity.
 >
-> List every status an `Order` can have. Then list every valid transition between statuses, including the condition or event that triggers it.
+> List every status an `Order` can have and every valid transition. Include the condition or event that triggers each transition.
 >
-> Return two tables: **Statuses** and **Transitions**. Cite `file:line` evidence for every row. Mark confidence per item. Add **Gaps and conflicts** for incomplete, duplicated, or contradictory rules.
+> Return **Statuses** and **Transitions** tables. Cite `file:line` evidence for every row. Mark confidence and add **Gaps and conflicts** for incomplete, duplicated, or contradictory rules.
 
-A useful answer contains a sourced status table and transition list. Missing references mean the answer still needs validation.
+A useful answer contains sourced rows rather than one fluent summary. Check whether transitions live in one state machine or across several handlers.
 
-Check whether transitions live in one state machine or across several handlers. Conflicting paths may expose a real product or maintenance problem.
-
-**Run the repository locally** — any new joiner, Design, BA
+**Run the repository locally — New joiner, Design, BA**
 
 > Read `README.md`, `CONTRIBUTING.md`, `package.json`, `Makefile`, `docker-compose.yml`, and environment templates where present.
 >
 > Give me a step-by-step local setup runbook with exact commands in execution order. Include prerequisites, required environment variables, required services, database setup, and the command that starts the application.
 >
-> For each service, explain how it starts and how I can confirm it is ready. Flag likely failure points and their visible symptoms. Cite each instruction to `file:line` evidence. End with **Unverified steps**.
+> For each service, explain how it starts and how I can confirm it is ready. Flag likely failure points, their visible symptoms, and any conflicting instructions. Cite each instruction to `file:line` evidence. End with **Unverified steps**.
 
-The answer is a draft runbook. Running the commands remains the verification step. It may also expose a stale README.
+The answer is a draft runbook. Running the commands remains the verification step. Record where the run fails: the failure can reveal a missing service, undocumented environment variable, or version mismatch.
 
-Record where the run fails. The failure can reveal a missing service, undocumented environment variable, or version mismatch.
-
-**Identify the frontend stack** — Design, PM
+**Identify the frontend stack — Design, PM**
 
 > Read `package.json`, the frontend README, `docs/context/stack.md`, and relevant build configuration.
 >
@@ -659,7 +585,7 @@ Record where the run fails. The failure can reveal a missing service, undocument
 >
 > List major dependencies under active migration or replacement. Return a table with **Area**, **Technology**, **Version**, **Evidence**, and **Confidence**. Cite the relevant `file:line` for every row. Flag conflicting or missing version evidence.
 
-**Identify external services** — Infrastructure, Security, PM
+**Identify external services — Infrastructure, Security, PM**
 
 > Read compose files, environment templates, dependency manifests, and top-level configuration. Search for every external service the application expects.
 >
@@ -667,11 +593,9 @@ Record where the run fails. The failure can reveal a missing service, undocument
 >
 > Return a table with **Service**, **Purpose**, **Required or optional**, **Where configured**, **Local startup path**, and **Evidence**. Cite `file:line` for each dependency. Flag services referenced in code but missing from local setup, plus any files that disagree.
 
-Conflicting configuration is itself a finding. It can explain failed onboarding and deployment.
+Conflicting configuration is itself a finding. Ask which source is authoritative before turning the list into an infrastructure plan; a declared service may be optional, retired, or environment-specific.
 
-Ask which source is authoritative before turning the list into an infrastructure plan. A declared service may be optional, retired, or environment-specific.
-
-**Describe the high-level architecture** — Architecture, Security, PM
+**Describe the high-level architecture — Architecture, Security, PM**
 
 > Read the architecture document, ADR archive, top-level README, service manifests, and repository layout.
 >
@@ -679,7 +603,7 @@ Ask which source is authoritative before turning the list into an infrastructure
 >
 > Return a component table and a short request or event flow. List accepted, open, and superseded architectural decisions with source references. Cite `file:line` for every claim. End with **Unverified areas and conflicting evidence**.
 
-**Locate a business rule** — PROD/BA
+**Locate a business rule — PROD/BA**
 
 > Find every implementation, validation, configuration entry, test, and documentation reference for this rule: `[describe the rule]`.
 >
@@ -687,9 +611,7 @@ Ask which source is authoritative before turning the list into an infrastructure
 >
 > Return a table with **Location**, **Role in the rule**, **Observed behaviour**, and **Evidence**. Cite `file:line` for every row. Flag duplicate implementations, missing tests, and any code that conflicts with the rule as described. Leave the final product decision to the responsible human.
 
-Two contradictory implementations are useful evidence. Bring that finding back to Engineering for resolution.
-
-Avoid asking the tool to choose which rule is correct. Product or Engineering owns that decision, depending on whether intent or implementation is unclear.
+Conflicting sources are a finding, not a reason for the tool to choose a winner. Bring the conflict to Product, Engineering, Architecture, or Security according to who owns the decision.
 
 ###### Read answers critically
 
@@ -702,6 +624,23 @@ A useful repository answer has three signals:
 A fluent answer without these signals is a hypothesis. Validate it before acting.
 
 Validation can stay lightweight. Open the cited lines, compare conflicting files, or ask the owning engineer one focused question. The tool reduces investigation time while accountable judgement stays human.
+
+> 📎 **Every role ↔ Engineering:** Use approved read-only investigation to narrow the question. Return source-backed findings and leave code changes and final technical calls with their accountable owners.
+
+---
+
+#### Pressure-Test One Change
+
+Use one current or recent PR across all six questions:
+
+- Which rule, context, requirement, and plan did the AI use?
+- Which model tier was selected, and did the choice match the task's risk and complexity?
+- Which controls ran locally, which ran in CI, and what provenance matches the blast radius?
+- Did independent tests begin from the requirement in a fresh context?
+- Was agent work supervised or async, and which Skills, connections, permissions, and human gates shaped it?
+- Can a reader verify every important claim from cited sources and named gaps?
+
+The first weak answer shows where reconstruction will fail.
 
 ---
 
@@ -741,4 +680,16 @@ By the end of Wide Theory, you can:
 - recognise useful answers through sources, honest gaps, and visible conflicts;
 - enforce the hard boundary against sensitive data in unapproved tools.
 
-![Wide Theory recap: one reconstructability principle and seven messages covering context, plans, CI, independent tests, agent review, and grounded answers.](diagrams/wide-theory-recap.svg)
+![Wide Theory recap: one reconstructability principle and six review moves covering context and intent, CI and provenance, independent tests, agent review, and grounded repository answers.](diagrams/wide-theory-recap.svg)
+
+---
+
+#### Next Step — Run the Engineering Evidence Chain
+
+Use one private sandbox repository across Katas K 5.W.1–K 5.W.9. You will set up context, write a specification, implement, generate independent tests, configure CI, review refactor and async agent work, and ask grounded code questions.
+
+Keep one case across the chain and save it under `./modules/500-eng/artefacts/500-wide/`. The final comparison, `by-hand-vs-agent.md`, names where the agent saved time, where it missed context, and which evidence a reviewer needs.
+
+> 📎 **Engineering → Quality:** Carry the specification, implementation, independent tests, CI evidence, and reconstruction notes into downstream verification.
+
+If another role can trace the change without reconstructing it in a meeting, the engineering evidence chain is working.

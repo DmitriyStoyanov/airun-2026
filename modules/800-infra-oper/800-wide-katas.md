@@ -4,7 +4,7 @@ series_id: 8.W
 module_id: 800
 title: "Wide kata series — read and ready one cloud-hosted app end-to-end"
 created: 2026-05-30
-last_reviewed: 2026-07-08
+last_reviewed: 2026-08-05
 status: review
 persona: non-role-learner
 reference_case: learner-project
@@ -19,7 +19,7 @@ katas: [8.W.1, 8.W.2, 8.W.3, 8.W.4, 8.W.5, 8.W.6]
 
 ### 3.1 — Wide kata series (all learners)
 
-Six katas, ~15 min each, ~90 min total. None requires a cloud account, a credit card, Docker, or `kubectl` — only the AI surface you already have (EPAM DIAL / CodeMie / your one agentic dev tool), a published price list, and a text editor. You read one cloud-hosted app like an operator: map where it runs, generate and audit its deployment manifest and pipeline, diagnose an incident and write its runbook, cost it for a month, and assemble a one-page readiness brief the security and delivery teams downstream can act on.
+Six katas, ~15 min each, ~90 min total. None requires a cloud account, a credit card, Docker, or `kubectl` — only the AI surface you already have (the EPAM DIAL chat / CodeMie / your one agentic dev tool), a published price list, and a text editor. You read one cloud-hosted app like an operator: map where it runs, generate and audit its deployment manifest and pipeline, diagnose an incident and write its runbook, cost it for a month, and assemble a one-page readiness brief the security and delivery teams downstream can act on.
 
 *Goal:* produce a **Cloud Operations & Support Pack** for one service your team runs — a cloud stack/ownership map, a deployment manifest with a fresh-session audit, a CI/CD workflow with a supply-chain audit, an incident diagnosis with a drafted runbook, a monthly cloud + AI cost estimate, and a one-page readiness-and-support readout.
 
@@ -48,13 +48,13 @@ The artefacts compound into one pack, so switching subject mid-series breaks the
 **Micro-skill:** reading a released app's brief and naming the cloud components it runs on, then labelling which ones the operations team owns.
 
 **Tools, cost, and access:**
-- Primary tool: [EPAM DIAL](https://chat.lab.epam.com/) or CodeMie (available to EPAM staff) — any general AI chat works.
+- Primary tool: your AI chat surface — the [EPAM DIAL chat](https://chat.lab.epam.com/) or CodeMie (EPAM staff); any general AI chat works.
 - Diagram: [Mermaid Live](https://mermaid.live) — free, no account; or ask the AI to emit Mermaid and paste it.
 - If you don't have access: sketch the boxes on paper from the component list in Wide Theory.
 
 **Challenge.** Before you can judge what an app costs or how it fails, you have to see the floor it runs on. `cart-api` is not one box — it is a request crossing a load balancer, hitting a container on a cluster, reading a database and a cache, and (for the summarise step) calling a model through the gateway, all watched by an observability stack. Most of that is owned by a team that is not you.
 
-**Input.** The service brief: *"`cart-api`, a checkout service. Runs as containers on a Kubernetes cluster behind a load balancer; reads and writes a Postgres database; caches in Redis; for the 'summarise my cart' step it calls a language model through the company gateway (EPAM DIAL). ~3,000,000 AI calls/month."* (Substitute your own service's shape if you have one.)
+**Input.** The service brief: *"`cart-api`, a checkout service. Runs as containers on a Kubernetes cluster behind a load balancer; reads and writes a Postgres database; caches in Redis; for the 'summarise my cart' step it calls a language model through the company AI gateway (at EPAM, DIAL). ~3,000,000 AI calls/month."* (Substitute your own service's shape if you have one.)
 
 **Goal.** One file, `artefacts/800-wide/01-stack-map.md`, holding a Mermaid diagram of the components a request passes through, with each component tagged **[ops]** or **[mine/Product]**.
 
@@ -105,7 +105,7 @@ dependency_fallback: artefacts/800-wide/_fallbacks/8.W.1.sample.md
 
 **Challenge.** An AI will hand you a Kubernetes manifest in seconds — and the first draft almost always ships without the controls that keep a service alive in production: no resource limits, no health probes, no rollback strategy, secrets in plaintext. The skill is not generating the YAML; it is reading it back, in a clean session, and naming what is missing before it reaches a customer.
 
-**Input.** The service shape from your stack map: *"`cart-api`: 3 replicas, ~512Mi memory each, listens on port 8080, has a `/healthz` endpoint, needs a `DATABASE_URL` and a `DIAL_API_KEY`."*
+**Input.** The service shape from your stack map: *"`cart-api`: 3 replicas, ~512Mi memory each, listens on port 8080, has a `/healthz` endpoint, needs a `DATABASE_URL` and an `AI_GATEWAY_API_KEY`."*
 
 > If you skipped K 8.W.1, paste the sample stack map from `artefacts/800-wide/_fallbacks/8.W.1.sample.md` for context.
 
@@ -136,6 +136,7 @@ dependency_fallback: artefacts/800-wide/_fallbacks/8.W.1.sample.md
 
 **Links.**
 - Wide Theory → Block 2 — Getting a released app onto the floor (**800-INFRA-OPER:Wide:Theory**, curriculum repo: `./modules/800-infra-oper/800-wide-theory.md`)
+- Wide Theory → Block 4 — What stops it when it fails (the same fresh-session move, run against the seven guardrails) (**800-INFRA-OPER:Wide:Theory**, curriculum repo: `./modules/800-infra-oper/800-wide-theory.md`)
 
 ---
 
@@ -202,10 +203,10 @@ dependency_fallback: artefacts/800-wide/_fallbacks/8.W.2.sample.md
 **Micro-skill:** diagnosing a production incident from symptoms and logs with ranked hypotheses, then drafting the runbook entry a first-line engineer would follow next time.
 
 **Tools, cost, and access:**
-- Primary tool: EPAM DIAL or CodeMie — any general AI chat works.
+- Primary tool: your AI chat surface — the EPAM DIAL chat or CodeMie; any general AI chat works.
 - If you don't have access: rank the hypotheses and draft the runbook by hand from the symptoms below.
 
-**Challenge.** At 2 a.m. the page says `cart-api` is unhealthy. The job is not to guess — it is to rank the likely causes against the evidence, take the cheapest diagnostic step first, and then write down what you found so the next person (or the L1 agent) does not start from zero. A diagnosis nobody writes down is paid for in full every time the incident recurs.
+**Challenge.** At 2 a.m. the page says `cart-api` is unhealthy. The job is not to guess — it is to rank the likely causes against the evidence, take the cheapest diagnostic step first, and then write down what you found so the next person (or the T1 agent) does not start from zero. A diagnosis nobody writes down is paid for in full every time the incident recurs.
 
 **Input.** The incident: *"Half of `cart-api`'s pods are in `CrashLoopBackOff`. The events show `OOMKilled`. The crash started 20 minutes after a deploy that added the AI summarise step. Error rate is climbing; latency on healthy pods is rising as they absorb the load."*
 
@@ -234,7 +235,7 @@ dependency_fallback: artefacts/800-wide/_fallbacks/8.W.2.sample.md
 **Tips:**
 - Jumping to a fix before ranking causes — write the three hypotheses first; the cheapest confirming step usually settles it.
 - A runbook with no detection signal — if it doesn't name the alert or symptom that starts it, the next person won't find it in time.
-- Assigning every step to L3 — the recovery (roll back, bump the limit) is an L2 runbook step; reserve L3 for the code change.
+- Assigning every step to T3 — the recovery (roll back, bump the limit) is a T2 runbook step; reserve T3 for the code change.
 
 **Outcome.** You can diagnose a production incident with ranked hypotheses and leave a runbook that lets a lower support tier handle the recurrence.
 
@@ -275,7 +276,7 @@ dependency_fallback: artefacts/800-wide/_fallbacks/8.W.1.sample.md
 
 > If you skipped K 8.W.1, paste the sample stack map from `artefacts/800-wide/_fallbacks/8.W.1.sample.md` for the component list.
 
-**Goal.** One file, `artefacts/800-wide/05-cost-estimate.md`, with the agent's line-by-line breakdown (which you check), the monthly total split into **cloud rent** and **AI meter**, the team that owns the spend, a *ship / ship-with-mitigation / reject* line against a threshold, and the **DIAL cost-cap value** you would set.
+**Goal.** One file, `artefacts/800-wide/05-cost-estimate.md`, with the agent's line-by-line breakdown (which you check), the monthly total split into **cloud rent** and **AI meter**, the team that owns the spend, a *ship / ship-with-mitigation / reject* line against a threshold, and the **gateway cost cap** you would set (at EPAM, the DIAL budget limit).
 
 **Superpower moment.** You can put a defensible monthly dollar figure on any app — and name the cap that stops the meter running away.
 
@@ -290,7 +291,7 @@ dependency_fallback: artefacts/800-wide/_fallbacks/8.W.1.sample.md
    ```
 2. Check the agent's math by hand on one line — `3,000,000 × 1,200 × $2.50/M` is ~$9,000 input alone, so a total under $5,000 means the agent dropped the volume.
 3. Split the total: how much is sticky cloud rent, how much is the AI meter that scales with traffic? Name the **attribution owner** — the feature's team and P&L, not "the platform team".
-4. Write the recommendation and set the **DIAL hard cap** (e.g. "cap AI spend at $12,000/month, alert at $9,000") so the loop that hit Team A can't recur. Save to `05-cost-estimate.md`.
+4. Write the recommendation and set the **gateway hard cap** (e.g. "cap AI spend at $12,000/month, alert at $9,000") so the loop that hit Team A can't recur. Save to `05-cost-estimate.md`.
 
 **Tips:**
 - A total that "feels small" — recheck the AI volume; per-call cost hides the scale until you multiply by calls/month.
@@ -318,7 +319,7 @@ dependency_fallback: artefacts/800-wide/_fallbacks/8.W.5.sample.md
 **Micro-skill:** assembling the prior artefacts into a one-page brief that answers the questions deciding whether an app is ready to operate and support.
 
 **Tools, cost, and access:**
-- Primary tool: EPAM DIAL or CodeMie + a text editor.
+- Primary tool: your AI chat surface — the EPAM DIAL chat or CodeMie — plus a text editor.
 - If you don't have access: assemble the brief by hand from the five prior files.
 
 **Challenge.** The stack map, the manifest audit, the pipeline audit, the runbook, the cost — they only matter if someone acts on them. The deliverable a security or delivery lead can use is one page that answers six questions and flags the ones nobody can answer yet, because an unanswered question is the actual finding.
@@ -327,19 +328,21 @@ dependency_fallback: artefacts/800-wide/_fallbacks/8.W.5.sample.md
 
 > If you skipped K 8.W.5, paste the sample cost estimate from `artefacts/800-wide/_fallbacks/8.W.5.sample.md`.
 
-**Goal.** One file, `artefacts/800-wide/06-readiness-brief.md` — a one-page **Cloud Operations & Support Pack** readout: the deploy/rollback path, the top failure and its runbook, the monthly cost and cap, the maturity gap, the L1–L3 support handover for the top tickets, and the six questions answered or flagged `UNKNOWN — owner needed`.
+**Goal.** One file, `artefacts/800-wide/06-readiness-brief.md` — a one-page **Cloud Operations & Support Pack** readout: the deploy/rollback path, the top failure and its runbook, the monthly cost and cap, the weakest maturity dimension with the file that evidences it, the T1–T3 support handover for the top tickets, and the six questions answered or flagged `UNKNOWN — owner needed`.
 
 **Superpower moment.** You can hand a one-page brief to a security or delivery lead that says, for any app, how it deploys, what it costs, how it fails, and who supports it — and what nobody can yet answer.
 
 **Steps.**
 1. Pull the headline from each prior file: deploy/rollback (02, 03), top failure + runbook (04), monthly cost + cap (05), on one page.
 2. Answer the six questions for your service from your artefacts. Where the answer is not in your files, write `UNKNOWN — owner needed` — do not invent it.
-3. Add an **L1–L3 support handover** line: for the top two ticket types, name the tier that should resolve each and the playbook or runbook it follows.
-4. Write a two-line verdict: is this app ready to operate and support, and what is the one blocker? Save as `06-readiness-brief.md` — this is the carry-forward into the Security and Delivery & Project Management modules.
+3. Add a **T1–T3 support handover** line: for the top two ticket types, name the tier that should resolve each and the playbook or runbook it follows.
+4. Score the maturity row: name the weakest of the five dimensions, the file from `01`–`05` that evidences that score, and the **one agent you would spec to move it** (Block 6 maps dimension → agent). A dimension you cannot evidence is scored `UNKNOWN`, not L2.
+5. Write a two-line verdict: is this app ready to operate and support, and what is the one blocker? Save as `06-readiness-brief.md` — this is the carry-forward into the Security and Delivery & Project Management modules.
 
 **Tips:**
 - Filling every answer with a guess — an honest `UNKNOWN — owner needed` is the most valuable line in the brief; it names the next conversation.
 - A brief that restates the five files — compress to one headline each; the reader has two minutes.
+- A maturity score with no file behind it — that is the workshop answer this module exists to replace; cite the artefact or write `UNKNOWN`.
 - No verdict — end with "ready / not ready, because…"; a brief with no call is a status update.
 
 **Outcome.** You can assemble a Cloud Operations & Support Pack brief and run the readiness conversation that decides whether an app is safe to operate and support.

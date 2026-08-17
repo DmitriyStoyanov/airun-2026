@@ -4,7 +4,7 @@ series_id: 7.D
 module_id: 700
 title: Deep kata series — ship a governed data product pack
 created: 2026-05-26
-last_reviewed: 2026-06-24
+last_reviewed: 2026-07-02
 status: review
 persona: role-specialist
 reference_case: C
@@ -19,7 +19,7 @@ katas: [7.D.1, 7.D.2, 7.D.3, 7.D.4, 7.D.5, 7.D.6, 7.D.7]
 
 ### 3.2 — Deep kata series (role specialists only)
 
-*Goal:* Produce the governed data product pack a senior data engineer ships on a real engagement — a data product spec (PRD/STTM), a physical schema with an ODCS contract, an ingestion module with error handling, an SCD Type 2 dimension, end-to-end data quality with auto-ticketing, lineage with a catalog entry and an end-user doc, and a schema-change runbook — each kata producing an artefact the next one consumes.
+*Goal:* Produce the governed data product pack a senior data engineer ships on a real engagement — a data product spec (PRD/STTM), a physical schema with an ODCS contract, an ingestion module with error handling, an **SCD Type 2 (Slowly Changing Dimension)** dimension (course Glossary - Learn portal or curriculum repo: `./modules/000-glossary.md#scd-type-2-slowly-changing-dimension`), end-to-end data quality with auto-ticketing, lineage with a catalog entry and an end-user doc, and a schema-change runbook — each kata producing an artefact the next one consumes.
 
 *Persona:* role-specialist (data engineers, analytics engineers, data analysts, BI developers).
 
@@ -308,7 +308,7 @@ dependency_fallback: artefacts/700-deep/_fallbacks/7.D.3.sample.md
 - If you don't have access: implement the SCD2 SQL and Python by hand against the spec below in any DuckDB environment, then run the verification queries yourself.
 - Reads: the ingested bronze data from K 7.D.2; the schema and DDL from K 7.D.3.
 
-**Challenge.** When a product's category changes (Electronics reclassified as Home Tech), you have a choice: overwrite the old category (losing history) or preserve the old record and add a new one (SCD Type 2). Every historical fact-table join on that product will give the wrong answer if you do not implement SCD2 correctly. And if your SCD2 logic is not idempotent, running it twice creates duplicate active rows — a silent data corruption that shows up as doubled revenue figures.
+**Challenge.** SCD Type 2 — Slowly Changing Dimension, Type 2 — is the dimension-modelling pattern that preserves history when an attribute changes: instead of overwriting the value in place (that is SCD Type 1), it expires the old row (`valid_to` set, `is_current = FALSE`) and inserts a new version, so a report about a past period still sees the value that was true then. When a product's category changes (Electronics reclassified as Home Tech), you have that exact choice: overwrite the old category (losing history) or preserve the old record and add a new one (SCD Type 2). Every historical fact-table join on that product will give the wrong answer if you do not implement SCD2 correctly. And if your SCD2 logic is not idempotent, running it twice creates duplicate active rows — a silent data corruption that shows up as doubled revenue figures.
 
 **Input.** The ingested bronze data from K 7.D.2 and the product dimension definition from K 7.D.3 schema. If you skipped K 7.D.2, use: `artefacts/700-deep/_fallbacks/7.D.2.sample.md`. If you skipped K 7.D.3, use: `artefacts/700-deep/_fallbacks/7.D.3.sample.md`.
 

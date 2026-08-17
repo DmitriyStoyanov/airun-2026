@@ -3,7 +3,7 @@
 ### Required Materials
 
 - The cloud-floor mental model and the deploy assembly line (container → deployment manifest → CI/CD pipeline → one-click rollback) — the wide theory file.
-- The support tiers (L1 · L1.5 · L2 · L3) and the post-release support loop (incident & request management · hypercare · operational improvement) — the wide and deep theory files.
+- The support tiers (T1 · T1.5 · T2 · T3) and the post-release support loop (incident & request management · hypercare · operational improvement) — the wide and deep theory files.
 - The seven runtime bounds vocabulary (time budget · cost cap · retry cap · checkpointing · fallback · circuit breaker · kill-switch).
 - The three classical observability signals (metrics · logs · traces), plus the per-request cost and response signals the gateway adds for an AI workload.
 - **EPAM AI DIAL** — the open-source, vendor-agnostic AI gateway: access control, per-team cost caps, and usage analytics for LLMs and agents ([dialx.ai](https://dialx.ai/); EPAM staff at [chat.lab.epam.com](https://chat.lab.epam.com/)). Built on in Wide Kata 8.W.5 (cost) and Deep Kata 8.D.2 (cost-guardian).
@@ -16,8 +16,8 @@
 
 - Your team's allow-list of agentic dev tools (Claude Code, Cursor, GitHub Copilot, EPAM DIAL — whichever your project has approved). EPAM DIAL is the EPAM-owned general-AI gateway used as the first AI option for gateway routing, cost attribution, and observability work in this module's katas; confirm allow-list status against your data-class matrix before pasting any non-public material.
 - The data-classification rule for AI surfaces — per EPAM's *Acceptable use of AI at EPAM* guidelines, DIAL is approved for public and generally-available-confidential EPAM data; strictly confidential data and PII require approval, and client data requires the MSA/SOW to permit AI plus formal client approval.
-- **[`mrg-platform/`](./materials/seed-repos/mrg-platform/)** — Kubernetes manifests for the MRG platform namespace: `recommendation-api`, `support-ticket-summary`, the mock vLLM metrics server, and the Prometheus rules + Grafana dashboard (including the `ticket-summary-latency-14x-burn` alert and `Row 1 — p95 TTFT` panel). Used in Deep katas K 8.D.1, K 8.D.4, and K 8.D.5. The Wide series needs no repo, cloud account, or container runtime; it runs on your AI surface plus a text editor.
-- **[`mrg-infra-seed/`](./materials/seed-repos/mrg-infra-seed/)** — Terraform module for the MRG platform (AWS provider 5.31, pre-migration state) with three intentional plan-clean defects. Used in Deep katas K 8.D.6 (patch-and-release) and K 8.D.7 (IaC audit). Includes `CHANGELOG-aws-provider.md` with the 5.35 breaking-change migration table the patch agent reads. The Wide series needs no repo, cloud account, or container runtime; it runs on your AI surface plus a text editor.
+- **[`mrg-platform/`](./seed-repos/mrg-platform/)** — Kubernetes manifests for the MRG platform namespace: `recommendation-api`, `support-ticket-summary`, the mock vLLM metrics server, and the Prometheus rules + Grafana dashboard (including the `ticket-summary-latency-14x-burn` alert and `Row 1 — p95 TTFT` panel). Used in Deep katas K 8.D.1, K 8.D.4, and K 8.D.5. The Wide series needs no repo, cloud account, or container runtime; it runs on your AI surface plus a text editor.
+- **[`mrg-infra-seed/`](./seed-repos/mrg-infra-seed/)** — Terraform module for the MRG platform (AWS provider 5.31, pre-migration state) with three intentional plan-clean defects. Used in Deep katas K 8.D.6 (patch-and-release) and K 8.D.7 (IaC audit). Includes `CHANGELOG-aws-provider.md` with the 5.35 breaking-change migration table the patch agent reads. The Wide series needs no repo, cloud account, or container runtime; it runs on your AI surface plus a text editor.
 
 🏛 **EPAM perspective.** [EPAM DIAL](https://chat.lab.epam.com/) is EPAM's open-source, vendor-agnostic AI gateway (EPAM staff sign in at `chat.lab.epam.com`); it is the first-choice AI surface for the gateway-routing, cost-cap, and observability katas in this module, and the place your model-tier routing and audit trail can live.
 
@@ -27,7 +27,7 @@
 - [DORA Four Keys](https://dora.dev/) — delivery health metrics.
 - [OpenGitOps](https://opengitops.dev/) — the four GitOps principles.
 - [The Twelve-Factor App](https://12factor.net/) — the baseline for an app that runs cleanly on a cloud platform.
-- [Google SRE — Managing Incidents](https://sre.google/sre-book/managing-incidents/) — incident, request, and post-release support practice (the L1–L3 escalation, runbooks, hypercare).
+- [Google SRE — Managing Incidents](https://sre.google/sre-book/managing-incidents/) — incident, request, and post-release support practice (the T1–T3 escalation, runbooks, hypercare).
 - [DIAL documentation](https://docs.dialx.ai/) — the EPAM open-source AI gateway: access control, cost limits, usage analytics, and provider routing.
 - [OpenTelemetry](https://opentelemetry.io/docs/) — the metrics/logs/traces instrumentation contract (incl. the [GenAI semantic conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/) for an AI workload).
 - [LiteLLM](https://docs.litellm.ai/), [KEDA](https://keda.sh/), [Grafana](https://grafana.com/docs/) — the OSS surfaces the **Deep** kata series exercises (a local gateway stand-in, autoscaling, dashboards).
@@ -53,8 +53,8 @@ When a kata asks you to "name a real, recurring task," pick from this menu — t
 - Draft the GitHub Actions workflow that builds, scans, and signs the `cart-api` image, then promotes it to staging.
 - Configure the EPAM DIAL / LiteLLM gateway for the AI recommendations feature (model tier per squad, soft/hard cost caps, usage analytics, audit trail).
 - Wire the three observability signals (metrics, logs, traces) for `cart-api` into the platform Grafana, with one SLO burn-rate alert.
-- Define the L1–L3 support tiers and the first-line playbook for the top two `cart-api` ticket types, and set the hypercare window for the next release.
-- Stand up the autoscaling-decision agent for the `recommendation-api` against load signals (queue depth, latency, token throughput), then run a tabletop drill on the *latency spike* runbook with the incident-and-support commander agent as first responder, ending in an L1 support note.
+- Define the T1–T3 support tiers and the first-line playbook for the top two `cart-api` ticket types, and set the hypercare window for the next release.
+- Stand up the autoscaling-decision agent for the `recommendation-api` against load signals (queue depth, latency, token throughput), then run a tabletop drill on the *latency spike* runbook with the incident-and-support commander agent as first responder, ending in a T1 support note.
 
 **Case B — recurring tasks for this role:**
 - Inventory the IaC across 50 legacy apps and produce the migration prioritisation matrix (an agent reads the seed repos and proposes the order).

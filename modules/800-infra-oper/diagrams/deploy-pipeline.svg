@@ -39,22 +39,22 @@
 
   <!-- arrows forward -->
   <defs>
-    <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
-      <path d="M0,0 L9,4.5 L0,9 Z" fill="#4361ee"/>
+    <marker id="deploy-pipeline--arrow" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#4361ee"/>
     </marker>
-    <marker id="arrback" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
-      <path d="M0,0 L9,4.5 L0,9 Z" fill="#c0392b"/>
+    <marker id="deploy-pipeline--arrow-back" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="9" markerHeight="7" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#c0392b"/>
     </marker>
   </defs>
-  <line x1="152" y1="128" x2="174" y2="128" stroke="#4361ee" stroke-width="2" marker-end="url(#arr)"/>
-  <line x1="304" y1="128" x2="326" y2="128" stroke="#4361ee" stroke-width="2" marker-end="url(#arr)"/>
-  <line x1="456" y1="128" x2="478" y2="128" stroke="#4361ee" stroke-width="2" marker-end="url(#arr)"/>
-  <line x1="608" y1="128" x2="630" y2="128" stroke="#4361ee" stroke-width="2" marker-end="url(#arr)"/>
-  <line x1="760" y1="128" x2="782" y2="128" stroke="#4361ee" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="152" y1="128" x2="174" y2="128" stroke="#4361ee" stroke-width="2" marker-end="url(#deploy-pipeline--arrow)"/>
+  <line x1="304" y1="128" x2="326" y2="128" stroke="#4361ee" stroke-width="2" marker-end="url(#deploy-pipeline--arrow)"/>
+  <line x1="456" y1="128" x2="478" y2="128" stroke="#4361ee" stroke-width="2" marker-end="url(#deploy-pipeline--arrow)"/>
+  <line x1="608" y1="128" x2="630" y2="128" stroke="#4361ee" stroke-width="2" marker-end="url(#deploy-pipeline--arrow)"/>
+  <line x1="760" y1="128" x2="782" y2="128" stroke="#4361ee" stroke-width="2" marker-end="url(#deploy-pipeline--arrow)"/>
 
-  <!-- rollback arc: run back to deploy/previous version -->
-  <path d="M784 152 C 700 232, 600 232, 544 200" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrback)"/>
-  <text x="650" y="250" text-anchor="middle" font-size="11" font-weight="700" fill="#c0392b">One-click rollback → the previous known-good version</text>
+  <!-- rollback arc: Run back to Deploy — redeploy the previous known-good version -->
+  <path d="M860 160 C 860 214, 696 214, 696 167" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#deploy-pipeline--arrow-back)"/>
+  <text x="778" y="238" text-anchor="middle" font-size="11" font-weight="700" fill="#c0392b">One-click rollback → the previous known-good version</text>
 
   <!-- caption -->
   <text x="480" y="296" text-anchor="middle" font-size="10.5" fill="#555">"works on my machine" ends at Commit; "deployed, monitored, recoverable" is the whole line.</text>
