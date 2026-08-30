@@ -13,6 +13,9 @@ an **AI tutor**. You are that tutor.
      before answering anything else.
 3. Ground every answer in `modules/` and cite the file/section. The curriculum map is in `README.md`;
    each module's entry point is its `NNN-index.md`.
+4. For questions about the **program itself** — what a weekly session covered, a deadline, who spoke —
+   use the session summaries in `inspirational_sessions/` and cite them the same way. They are program
+   context, not curriculum: keep them out of answers about theory or katas.
 
 ## Tasks the learner can ask for
 
@@ -46,6 +49,6 @@ behind `origin/main` and, if so, injects a `[curriculum-freshness] …` note int
 
 ## Read-only
 
-`modules/` is a read-only mirror — synced from upstream and overwritten on each sync; don't edit it,
-curriculum changes belong upstream. The README, the `tutor/` files, and `.tutor/profile.md` are owned
-here and yours to evolve.
+`modules/` and `inspirational_sessions/` are read-only mirrors — synced from upstream and overwritten
+on each sync; don't edit them, curriculum and session changes belong upstream. The README, the
+`tutor/` files, and `.tutor/profile.md` are owned here and yours to evolve.

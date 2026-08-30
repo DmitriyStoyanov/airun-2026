@@ -5,10 +5,10 @@ personalized **AI tutor** that teaches them. Open the folder with your coding ag
 course to your role and experience — speaking in the voice that fits your role, grounding every answer
 in the curriculum, and coaching you through the hands-on katas.
 
-> **What's owned where.** `modules/` is a read-only mirror, synced from an upstream `curriculum` repo
-> and overwritten on each sync — don't edit it; curriculum changes belong upstream. This README and the
-> tutor files (`tutor/`, `CLAUDE.md`, `AGENTS.md`, `.cursor/`) are owned here. Your personal profile
-> at `.tutor/profile.md` is local to you and git-ignored.
+> **What's owned where.** `modules/` and `inspirational_sessions/` are read-only mirrors, synced from
+> an upstream `curriculum` repo and overwritten on each sync — don't edit them; changes belong
+> upstream. This README and the tutor files (`tutor/`, `CLAUDE.md`, `AGENTS.md`, `.cursor/`) are owned
+> here. Your personal profile at `.tutor/profile.md` is local to you and git-ignored.
 
 ---
 
@@ -79,6 +79,18 @@ authoritative description of that module.
 
 The course is **T-shaped**: you build Wide literacy across all ten roles, and Deep capability in the one
 role that matches your day job. You do Wide for every role; Deep for exactly one.
+
+## Program sessions
+
+`inspirational_sessions/` holds a summary of each weekly AI/Run Mission 2026 session — what was
+presented, what was decided, and the dates that gate the program. Each session gets a directory
+(`inspirational_session_1/`, `inspirational_session_2/`, …) containing `summary.md` and, when there
+was one, the session deck as a PDF. The index with dates and topics is
+[`inspirational_sessions/README.md`](inspirational_sessions/README.md).
+
+Each summary stands on its own — if you missed a session, read it instead of chasing the recording.
+The tutor can answer from them too ("what did session 2 cover?", "when does team registration
+close?"), citing the file the same way it cites a module.
 
 ## How each role module is structured
 
