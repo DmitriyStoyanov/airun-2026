@@ -23,6 +23,7 @@ This directory is published to the learner mirror (`curriculum-public`) by the
 | 10 | 12 Aug 2026 | Agents and AI Factories While You and Your Team Are Away — unattended overnight factories, reliability patterns, tokenomics; solving the C4 diagrams kata | Maksim Ramanau · Almaz Siraev · Mustafa Barak | [summary](inspirational_session_10/summary.md) | [deck](inspirational_session_10/AI%20Run%20Mission%202026%20-%20Inspirational%20Session%20%2310.pdf) |
 | 11 | 19 Aug 2026 | Tokenomics of AI SDLC — where tokens are burned across the AI SDLC and how to cut cost; solving the QA browser-agent defect-logging kata | Maksim Ramanau · Roman Kugot · Pavel Agurov | [summary](inspirational_session_11/summary.md) | [deck](inspirational_session_11/AI%20Run%20Mission%202026%20-%20Inspirational%20Session%20%2311.pdf) |
 | 12 | 26 Aug 2026 | DM Desktop — six self-contained AI skills for delivery managers, from M365 to-do lists to SoW-to-Staffing-Desk positions | Maksim Ramanau · Andrey Audzei | [summary](inspirational_session_12/summary.md) | [deck](inspirational_session_12/AI%20Run%20Mission%202026%20-%20Inspirational%20Session%20%2312.pdf) |
+| 13 | 2 Sep 2026 | Milestone 1 submission process; Discovery OS — a Claude Code plugin of 50 vetted discovery skills and 12 playbooks that runs client discovery in a Git repo | Maksim Ramanau · Ilya · Alex Goumans | [summary](inspirational_session_13/summary.md) | [deck](inspirational_session_13/AI%20Run%20Mission%202026%20-%20Inspirational%20Session%20%2313.pdf) |
 
 ## Layout
 
