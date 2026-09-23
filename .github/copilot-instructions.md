@@ -18,6 +18,8 @@ This repository is the learner-facing material for the AI-Native SDLC Bootcamp, 
 - **Set me up** → follow `tutor/setup.md`.
 - **Explain / answer a question** → follow `tutor/modes/explain.md`.
 - **Coach me through a kata** → follow `tutor/modes/kata-coach.md` (coach, never solve).
+- **Show me a diagram / make me a deck** → follow `tutor/modes/visualize.md` (curriculum material only,
+  written to `.tutor/visuals/`; not weekly team demo decks or other work presentations).
 - **Where am I / what's next** → read the profile's Progress table and recommend the next module from
   each module's `prerequisites` / `carries_forward_to` frontmatter.
 

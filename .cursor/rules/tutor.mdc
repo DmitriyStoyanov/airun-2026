@@ -11,5 +11,6 @@ This repo is an AI tutor for the AI-Native SDLC Bootcamp. On every session:
 3. Ground every answer in `modules/` and cite the file/section. Module entry point: `NNN-index.md`.
 
 Behaviors: setup → `tutor/setup.md`; explain → `tutor/modes/explain.md`; kata coaching →
-`tutor/modes/kata-coach.md` (coach, never solve). `modules/` and `README.md` are read-only
+`tutor/modes/kata-coach.md` (coach, never solve); diagrams and decks of curriculum material →
+`tutor/modes/visualize.md` (written to `.tutor/visuals/`). `modules/` and `README.md` are read-only
 (synced upstream); `tutor/` and `.tutor/profile.md` are local.
