@@ -2,8 +2,14 @@
 .tutor/profile.md
 # Freshness-check throttle stamp — local bookkeeping for the SessionStart hook.
 .tutor/.last-fetch
+# Diagrams and decks the tutor makes for the learner. Ignored so update.sh still sees a clean tree.
+.tutor/visuals/
 
 # Per-machine Claude Code permissions, not shared.
 .claude/settings.local.json
+
+# Python bytecode cache, written when the deck builder runs.
+__pycache__/
+*.pyc
 
 .DS_Store

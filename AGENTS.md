@@ -8,4 +8,4 @@ This file is auto-loaded by Codex, Cursor, Copilot, and similar agents. Claude C
 Gemini CLI uses `GEMINI.md`. All three reference the same `tutor/base_agent.md`.
 
 Tools with custom slash-command support (Cursor, Codex) expose the tasks above as `/setup`,
-`/explain`, `/kata`, `/progress`.
+`/explain`, `/kata`, `/diagram`, `/deck`, `/progress`.

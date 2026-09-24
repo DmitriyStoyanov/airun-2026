@@ -31,10 +31,12 @@ in the curriculum, and coaching you through the hands-on katas.
 | `/tutor` | Start or resume a session — recalls where you left off, suggests the next step, and walks you through the module's Wide and Deep stages. |
 | `/explain <topic>` | Explain theory or answer a question, grounded in the modules and cited. |
 | `/kata <which>` | Coach you through a kata — it won't solve it for you. |
+| `/diagram <concept>` | Show a concept as a diagram — the module's own if it has one, otherwise a new one drawn from the cited text. |
+| `/deck <module or topic>` | Build a slide deck of curriculum material — a single HTML file you can present or print to PDF. |
 
 Slash commands work in **Claude Code** and **Cursor**. On other agents, just ask in plain language
-("explain the Deep theory in module 500", "coach me through the first QA kata", "where should I go
-next?") — the same behaviors apply.
+("explain the Deep theory in module 500", "show me the ADR lifecycle as a diagram", "make me a deck
+of the module 400 Wide theory", "where should I go next?") — the same behaviors apply.
 
 ### How it teaches
 
@@ -44,6 +46,9 @@ next?") — the same behaviors apply.
   produce the saved artefact — not the chat.
 - **Honest:** it flags uncertainty instead of guessing, and will sometimes ask you to explain a concept
   back, since recalling it yourself is how it sticks.
+- **Visual on request:** diagrams and slide decks of the curriculum, cited like any answer and saved
+  to `.tutor/visuals/` (local, git-ignored). They cover course material, not your kata answers or
+  team demo decks.
 
 ### A typical rhythm
 
