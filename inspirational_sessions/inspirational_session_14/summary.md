@@ -1,7 +1,7 @@
 # AI/Run Mission 2026: Build Your AI Factory — Inspirational Session #14 — Summary
 
 **Date:** 9 September 2026 · **Session:** Inspirational Session #14 (Week 14 of AI/Run Mission 2026) · **Duration:** 49 min (scheduled 8:30–9:15 AM ET)
-**Speakers:** Ilya (host, program org team; surname not stated in the sources) · Roman Sinyakov (Director, Delivery Management) · Saniya Jeswani (Product Manager I, HiveMind) · Riyaj Shaikh (Systems Architect I, HiveMind). Akyl Zholonov (Senior Software Engineer, AI Coach) is credited on the deck for the HiveMind demo but did not speak.
+**Speakers:** Illia Hrybko (host, program org team) · Roman Sinyakov (Director, Delivery Management) · Saniya Jeswani (Product Manager I, HiveMind) · Riyaj Shaikh (Systems Architect I, HiveMind). Akyl Zholonov (Senior Software Engineer, AI Coach) is credited on the deck for the HiveMind demo but did not speak.
 **Sources:** slide deck (PDF) + session recording transcript (EPAM VideoPortal)
 
 ## TL;DR
@@ -10,7 +10,7 @@ Two ways to get governed AI into a team's hands. Roman Sinyakov showed how **one
 ## Context
 This was the fourteenth weekly inspirational session of AI/Run Mission 2026, EPAM's company-wide program to build end-to-end, AI-native delivery systems that run in production in 2026. Week 14 sits **six days before** the 15 September 2026 mid-checkpoint that closes Milestone 1 (teamwork). Milestone 2 (teamwork and scaling) runs 16 September to November 2026; the Grand Final winners are awarded in December 2026.
 
-The session ran in three blocks: Ilya on program status, the Milestone 1 submission window and the Week 14 focus; Roman Sinyakov on making LLM access work for AI/Run teams, with a live demo; then the first team demo of the program — Saniya Jeswani and Riyaj Shaikh presenting HiveMind. The HiveMind demo was cut short for time before it reached the end of the flow.
+The session ran in three blocks: Illia Hrybko on program status, the Milestone 1 submission window and the Week 14 focus; Roman Sinyakov on making LLM access work for AI/Run teams, with a live demo; then the first team demo of the program — Saniya Jeswani and Riyaj Shaikh presenting HiveMind. The HiveMind demo was cut short for time before it reached the end of the flow.
 
 ## Core message
 Two threads, one per talk.
@@ -21,19 +21,19 @@ Two threads, one per talk.
 
 ## Key points
 
-**Program status (Ilya; deck figures dated 9 September 2026)**
+**Program status (Illia Hrybko; deck figures dated 9 September 2026)**
 - **1,059 teams registered**, with **6,305 people on a team** and an **average team size of 6.0**. **10,297 registered participants are still not on a team.**
 - **Team size breakdown:** 104 teams with one person (9.7%), 71 with two (6.6%), 98 with three (9.1%), and **804 teams (74.7%) with four or more members** — the bar that qualifies a team for AI coach support.
 - **138 AI coaches** support the program. **32 qualifying teams are still waiting for a coach**; the **next assignment wave is Thursday 10 September 2026**.
 - **The most recent wave ran Thursday 3 September 2026** and assigned **12 additional AI coaches supporting 60 teams**.
 - **Self-study completion ratio inside a team remains a stated factor in AI coach allocation priority.**
 - **Self-study: 16,783 total participants.** 10,835 have started the course (64.5%); 3,786 have completed onboarding (22.5%); 965 have completed the WIDE part (5.7%); **878 have completed the full self-study course (5.2%)**.
-- **The self-study course stays open to all participants** through the teamwork phase. Ilya's stated message on the numbers was to keep going and apply the course directly to the team's AI factory.
+- **The self-study course stays open to all participants** through the teamwork phase. Illia Hrybko's stated message on the numbers was to keep going and apply the course directly to the team's AI factory.
 
-**Milestone 1 (Ilya)**
+**Milestone 1 (Illia Hrybko)**
 - **The submission window opens 15 September and closes 30 September 2026.** During that period the team completes the Milestone 1 check-in form as an HTML file and uploads it to LEAP, with any supporting artifacts that demonstrate progress.
 - **Review the form as a team before submitting**, so the answers reflect the current state of the AI factory and project delivery.
-- **It is a check-in, not an evaluation.** Its purpose is to show the org team where a team currently stands and — Ilya's stated main question — where support would be most useful.
+- **It is a check-in, not an evaluation.** Its purpose is to show the org team where a team currently stands and — Illia Hrybko's stated main question — where support would be most useful.
 - **Book up to one hour** with the team to fill it in; the deck states one hour should be enough.
 - **Start reviewing the [check-in template](https://epa.ms/milestone-1-guide) now**, so everyone knows what information the team will need to provide.
 
@@ -121,13 +121,13 @@ Two threads, one per talk.
 - **Anyone with an idea for CodeMie** — review the code on GitHub, star the repositories, fork and contribute. Roman Sinyakov's suggestion: point your own agentic tooling at the codebase first to have it explain how the part you want to change works.
 
 ## Notable details
-- **This was the program's first team demo.** Ilya opened by marking it as a milestone for the program — teams going through the bootcamp now presenting their own work rather than only hearing from EPAM's AI practices.
+- **This was the program's first team demo.** Illia Hrybko opened by marking it as a milestone for the program — teams going through the bootcamp now presenting their own work rather than only hearing from EPAM's AI practices.
 - **An outside contributor shipped the feature.** Roman Sinyakov stated plainly that he is not part of the CodeMie project: he wanted a centralised way of working, CodeMie was open source, VS Code had just added BYOK, so he built the VS Code path into CodeMie Proxy himself. He described the CodeMie CLI as the change that made this class of solution possible.
 - **The regulated-client angle is what makes the pattern general.** Telefónica Germany gives the team little room on the client side and VDI-based work, so AI enablement has to be EPAM-side, budgeted and auditable — the same constraints most regulated engagements face.
 - **A budget you can actually see.** The stated value of CodeMie Analytics is not the report itself but that spend per person, per model and per period is visible to the project without a separate tracking exercise.
 - **HiveMind's health check is a pre-condition, not a report.** Running gap and tech-debt analysis *before* onboarding is framed as protecting the agents from a codebase that will make them look wrong: known inconsistency, operational tech debt and poor test coverage are surfaced as things to fix rather than as reasons the AI underperformed.
 - **The specs are the enforcement mechanism.** Riyaj Shaikh's point about OpenSpec: a maintained spec looks like documentation but functions as a contradiction detector — every subsequent execution compares against it and raises where the code, the spec and the Jira ticket disagree.
-- **The demo ran out of time.** Ilya stopped Riyaj Shaikh at roughly the 46-minute mark, before the flow reached the end. Riyaj Shaikh's closing line on the development run — reconciliation report, dynamic options, human response — was "it's pretty much like a dark factory."
+- **The demo ran out of time.** Illia Hrybko stopped Riyaj Shaikh at roughly the 46-minute mark, before the flow reached the end. Riyaj Shaikh's closing line on the development run — reconciliation report, dynamic options, human response — was "it's pretty much like a dark factory."
 - **Deck arithmetic to be aware of.** On the participation slide the team-size breakdown (104 + 71 + 98 + 804) totals **1,077**, and the stated percentages are computed against that figure, while the headline reads **1,059 total teams**. The two figures on the slide do not reconcile. Separately, the transcript states 12 additional coaches were assigned in the 3 September wave, while the deck shows 138 coaches in total.
 - **Slides 14–18 of the deck are the HiveMind screenshots** and carry no extractable text; the platform detail in this summary comes from the recording.
 

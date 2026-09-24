@@ -1,7 +1,7 @@
 # AI/Run Mission 2026: Build Your AI Factory — Inspirational Session #13 — Summary
 
 **Date:** 2 September 2026 · **Session:** Inspirational Session #13 (Week 13 of AI/Run Mission 2026) · **Duration:** ~40 min (scheduled 8:30–9:15 AM ET)
-**Speakers:** Maksim Ramanau (host, program org team) · Ilya (lead coach — Milestone 1 walkthrough; surname not stated in the sources) · Sergey Krupenin (Project Manager, newly joined the program team) · Alex Goumans (Senior Product Manager, Applied AI, Amsterdam)
+**Speakers:** Maksim Ramanau (host, program org team) · Illia Hrybko (lead coach — Milestone 1 walkthrough) · Sergey Krupenin (Project Manager, newly joined the program team) · Alex Goumans (Senior Product Manager, Applied AI, Amsterdam)
 **Sources:** slide deck (PDF) + session recording transcript (EPAM VideoPortal)
 
 ## TL;DR
@@ -10,7 +10,7 @@ The Milestone 1 submission process went live: hold one recorded team conversatio
 ## Context
 This was the thirteenth weekly inspirational session of AI/Run Mission 2026, EPAM's company-wide program to build end-to-end, AI-native delivery systems orchestrated by humans and running in production in 2026. Week 13 sits **just under two weeks** from the 15 September 2026 mid-checkpoint that closes Milestone 1 (teamwork). Milestone 2 (teamwork and scaling) runs 16 September to November 2026; the Grand Final winners are awarded in December 2026.
 
-The session ran in three blocks: Ilya walking through the Milestone 1 check-in process and demoing the submission flow end to end; Maksim Ramanau on program status, the Week 13 focus, and a welcome for Sergey Krupenin joining the program team; then Alex Goumans on Discovery OS with a live demo and Q&A.
+The session ran in three blocks: Illia Hrybko walking through the Milestone 1 check-in process and demoing the submission flow end to end; Maksim Ramanau on program status, the Week 13 focus, and a welcome for Sergey Krupenin joining the program team; then Alex Goumans on Discovery OS with a live demo and Q&A.
 
 ## Core message
 Two threads, one per block.
@@ -21,16 +21,16 @@ Two threads, one per block.
 
 ## Key points
 
-**Milestone 1 submission — how it works (Ilya)**
+**Milestone 1 submission — how it works (Illia Hrybko)**
 - **Announced in a program message on 1 September 2026** carrying two links: a step-by-step guide page and a short video demo of the process. An **instructions button is available throughout the guide** if you lose track of the step you are on.
 - **Recommended path — record a team conversation.** Arrange a team meeting, invite your AI coach if one is assigned, enable Teams transcription (More → Record and transcribe → Start transcription), and talk through the guide's questions.
 - **There are 11 topics in total** — basic information, client landscape, north star, and so on — each with prompt questions that show what the org team wants covered. Tick them off one by one.
-- **No polished presentation is expected.** Ilya framed it as a conversation between the people actually building the solution. Maksim Ramanau added the one caveat: come prepared, review the questions up front.
+- **No polished presentation is expected.** Illia Hrybko framed it as a conversation between the people actually building the solution. Maksim Ramanau added the one caveat: come prepared, review the questions up front.
 - **If you don't have an answer yet, say so.** "Don't invent anything. Just say that you don't have the data." The goal is to understand the real status of the team, "nothing more."
 - **Generate the artifact.** Open the program AI assistant, select your transcription, click **Generate HTML artifact for Milestone 1 submission**, and send. The assistant analyzes the conversation and produces the presentation automatically.
 - **You can correct it two ways.** Edit the generated HTML directly (Edit → Save HTML), or give the assistant additional information or corrections in chat and have it regenerate the presentation.
 - **Alternative path — do it by hand.** Download the presentation template, fill it in manually, and upload the resulting HTML.
-- **Submit on LEAP.** Upload the HTML to your team page via **Add artifacts**. The LEAP team is still finalizing the upload functionality, so the button may not be on your team page yet — Ilya showed it from a development environment and expects it "shortly."
+- **Submit on LEAP.** Upload the HTML to your team page via **Add artifacts**. The LEAP team is still finalizing the upload functionality, so the button may not be on your team page yet — Illia Hrybko showed it from a development environment and expects it "shortly."
 - **Don't stop at the HTML.** Raw artifacts, supporting documents, slides, architecture diagrams, video recordings, and demos are all welcome — anything that helps the org team understand the solution, the journey, and the current state of the implementation.
 - **Questions go to your AI coach first**, if one is assigned; otherwise post them in the program chat.
 
@@ -80,7 +80,7 @@ Two threads, one per block.
 | **December 2026** | Grand Final; winners awarded, learnings promoted internally and externally. |
 | **Wednesday 9 September 2026** | Next inspirational session, 8:30–9:15 AM ET / 13:30–14:15 BST / 14:30–15:15 CEST / 18:00–18:45 IST. |
 
-- **LEAP's artifact-upload button is not live for every team yet.** The LEAP team is finalizing it; Ilya expects it "shortly" — no date was given.
+- **LEAP's artifact-upload button is not live for every team yet.** The LEAP team is finalizing it; Illia Hrybko expects it "shortly" — no date was given.
 - **Discovery OS on the LEAP Assets Marketplace:** Alex Goumans agreed to publish it when asked in the Q&A — "if requested, I have no problem with that." No date was set.
 
 ## Action items
