@@ -1,0 +1,7 @@
+Change under review: AI summarise step on cart-api (Case A, K 8.W.5 input)
+Cloud rent: 3 pods + 1 Postgres + 1 Redis + 1 load balancer = about $1,500 / month (flat)
+AI input tokens per call: 1,200
+AI output tokens per call: 200
+AI calls per month: 3,000,000
+AI price: $2.50 per M input tokens, $10 per M output tokens
+(No ship threshold and no named budget owner are given.)

@@ -1,0 +1,5 @@
+Incident (from K 8.W.4 input, Case A, cart-api):
+Half of cart-api's pods are in CrashLoopBackOff. The events show OOMKilled.
+The crash started 20 minutes after a deploy that added the AI summarise step.
+Error rate is climbing; latency on healthy pods is rising as they absorb the load.
+(No cluster access, no memory graph, no logs are attached to this ticket.)
