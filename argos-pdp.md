@@ -1,0 +1,365 @@
+- generic [active] [ref=f56e1]:
+  - generic [ref=f56e4]:
+    - generic [ref=f56e5]:
+      - banner [ref=f56e6]:
+        - link "Skip to Content" [ref=f56e7] [cursor=pointer]:
+          - /url: "#content"
+        - generic [ref=f56e9]:
+          - link "Track Order" [ref=f56e10] [cursor=pointer]:
+            - /url: /order/tracking?clickOrigin=header:productdetails:order-tracking
+          - link "Returns" [ref=f56e14] [cursor=pointer]:
+            - /url: /order/tracking?type=returns&clickOrigin=header:productdetails:returns
+          - link "Stores" [ref=f56e18] [cursor=pointer]:
+            - /url: /stores/?clickOrigin=header:productdetails:stores
+          - link "Help" [ref=f56e22] [cursor=pointer]:
+            - /url: /help/?clickOrigin=header:productdetails:help
+        - generic [ref=f56e27]:
+          - link "Logo - go to homepage" [ref=f56e29] [cursor=pointer]:
+            - /url: /?clickOrigin=header:productdetails:argos+logo
+            - img "Argos logo" [ref=f56e31]
+            - generic [aria-hidden] [ref=f56e32]: Logo - go to homepage
+          - navigation "Categories" [ref=f56e33]:
+            - list [ref=f56e35]:
+              - listitem [ref=f56e36]:
+                - link "Shop" [ref=f56e37] [cursor=pointer]:
+                  - /url: "#megaMenu"
+              - listitem [ref=f56e42]:
+                - link "Trending" [ref=f56e43] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f56e48]:
+                - link "Christmas" [ref=f56e49] [cursor=pointer]:
+                  - /url: /events/christmas-gifts?tag=ar:topnav:button2:christmas-gifts&clickOrigin=header:productdetails:christmas
+          - generic [ref=f56e52]:
+            - generic [ref=f56e53]:
+              - search [ref=f56e55]:
+                - generic [ref=f56e56]: Search
+                - combobox "Search" [ref=f56e57]
+                - button "Search button Search" [ref=f56e58] [cursor=pointer]:
+                  - generic [ref=f56e59]: Search button
+                  - generic [ref=f56e60]: Search
+              - generic [ref=f56e61]: Use up and down arrows to review and enter to select. Touch device users, explore by touch or with swipe gestures.
+            - button "Open Ask Trevor" [ref=f56e63] [cursor=pointer]:
+              - generic [ref=f56e67]: Ask Trevor
+          - generic [ref=f56e69]:
+            - link "Account" [ref=f56e70] [cursor=pointer]:
+              - /url: /account/login?clickOrigin=header:productdetails:account
+            - link "Wishlist" [ref=f56e74] [cursor=pointer]:
+              - /url: /wishlist?clickOrigin=header:productdetails:wishlist
+            - link "Trolley" [ref=f56e78] [cursor=pointer]:
+              - /url: /basket?clickOrigin=header:productdetails:trolley
+      - region "Promotional offers" [ref=f56e82]:
+        - list [ref=f56e83]:
+          - listitem [ref=f56e84]:
+            - link "Same day collection available" [ref=f56e85] [cursor=pointer]:
+              - /url: https://help.argos.co.uk/help/delivery-&-collection-guide?tag=ar:propbar:collection
+          - listitem [ref=f56e90]:
+            - link "A year of fast delivery with Argos Plus" [ref=f56e91] [cursor=pointer]:
+              - /url: /features/argos-plus?tag=ar:propbar:argosplus
+          - listitem [ref=f56e96]:
+            - link "Shop Christmas" [ref=f56e97] [cursor=pointer]:
+              - /url: /events/christmas-gifts?tag=ar:propbar:christmas
+    - main [ref=f56e103]:
+      - generic [ref=f56e104]:
+        - generic [ref=f56e437]:
+          - navigation "Breadcrumb" [ref=f56e439]:
+            - list [ref=f56e440]:
+              - listitem [ref=f56e441]:
+                - link "Toys" [ref=f56e442] [cursor=pointer]:
+                  - /url: /browse/toys/c:30299/
+              - listitem [ref=f56e446]:
+                - link "LEGO" [ref=f56e447] [cursor=pointer]:
+                  - /url: /browse/toys/lego/c:30379/
+          - link "Shop all LEGO" [ref=f56e452] [cursor=pointer]:
+            - /url: /search/lego/
+        - generic [ref=f56e124]:
+          - generic [ref=f56e125]:
+            - generic [ref=f56e459]:
+              - generic [ref=f56e460]:
+                - generic [ref=f56e461]:
+                  - generic [ref=f56e462]:
+                    - img "LEGO Classic Medium Creative Brick Box Toy Storage 10696 0" [ref=f56e465]
+                    - img [ref=f56e466] [cursor=pointer]
+                    - img [ref=f56e470] [cursor=pointer]
+                  - generic:
+                    - button "Go to previous slide" [ref=f56e474] [cursor=pointer]
+                    - button "Go to next slide" [ref=f56e477] [cursor=pointer]
+                  - generic:
+                    - generic [ref=f56e480]:
+                      - generic [ref=f56e481]:
+                        - strong [ref=f56e482]: Spend and save using code XMAS
+                        - text: £10 off £100, £30 off £250, £75 off £500, £120 off £750
+                      - generic [ref=f56e483] [cursor=pointer]
+                    - generic [ref=f56e484]:
+                      - generic [ref=f56e487]:
+                        - strong [ref=f56e488]: Great Choice!
+                        - text: Ordered 94 times in the last 12 hours
+                      - generic [ref=f56e489] [cursor=pointer]
+                - generic [ref=f56e490] [cursor=pointer]
+                - button "Find similar products" [ref=f56e494] [cursor=pointer]:
+                  - generic [ref=f56e501]: Shop similar
+                - generic [ref=f56e502]: 1/9
+              - generic [ref=f56e504]:
+                - button "Previous media thumbnails" [ref=f56e505] [cursor=pointer]
+                - list [ref=f56e509]:
+                  - listitem [ref=f56e510] [cursor=pointer]:
+                    - button "View image 1 of 9" [ref=f56e511]
+                  - listitem [ref=f56e513] [cursor=pointer]:
+                    - button "View video 2 of 9" [ref=f56e514]:
+                      - img [ref=f56e517]:
+                        - generic [ref=f56e518]: Video
+                  - listitem [ref=f56e521] [cursor=pointer]:
+                    - button "View image 3 of 9" [ref=f56e522]
+                  - listitem [ref=f56e524] [cursor=pointer]:
+                    - button "View image 4 of 9" [ref=f56e525]
+                  - listitem [ref=f56e527] [cursor=pointer]:
+                    - button "View image 5 of 9" [ref=f56e528]
+                  - listitem [ref=f56e530] [cursor=pointer]:
+                    - button "View image 6 of 9" [ref=f56e531]
+                  - listitem [ref=f56e533] [cursor=pointer]:
+                    - button "View image 7 of 9" [ref=f56e534]
+                  - listitem [ref=f56e536] [cursor=pointer]:
+                    - button "View image 8 of 9" [ref=f56e537]
+                  - listitem [ref=f56e539] [cursor=pointer]:
+                    - button "View video 9 of 9" [ref=f56e540]:
+                      - img [ref=f56e543]:
+                        - generic [ref=f56e544]: Video
+                - button "Next media thumbnails" [ref=f56e547] [cursor=pointer]
+            - generic [ref=f56e551]:
+              - generic [ref=f56e552]:
+                - img "VALUE_use_xmas" [ref=f56e554]
+                - generic [ref=f56e555]:
+                  - heading "LEGO Classic Medium Creative Brick Box Toy Storage 10696" [level=1] [ref=f56e556]
+                  - text: 304/2711
+                - link "Read reviews, rating 4.8 out of 5 from 2406 reviews" [ref=f56e558] [cursor=pointer]:
+                  - /url: "#reviews"
+                  - generic [ref=f56e559]:
+                    - img "Rating 4.8 out of 5" [ref=f56e560]
+                    - generic [ref=f56e571]: Read reviews (2406)
+                - list [ref=f56e575]:
+                  - listitem [ref=f56e576]:
+                    - heading "£20.00" [level=2] [ref=f56e577]
+                  - listitem
+                - button "View Argos Pay credit options" [ref=f56e579] [cursor=pointer]:
+                  - generic [ref=f56e580]: Available credit options
+                - button "Other flexible credit klarna-image paypal-image" [ref=f56e590] [cursor=pointer]:
+                  - generic [ref=f56e591]:
+                    - generic [ref=f56e592]: Other flexible credit
+                    - generic [ref=f56e596]:
+                      - img "klarna-image" [ref=f56e598]
+                      - img "paypal-image" [ref=f56e600]
+                - button "Collect 20 Nectar pointsLearn more" [ref=f56e601] [cursor=pointer]:
+                  - generic [ref=f56e603]:
+                    - text: Collect
+                    - generic [ref=f56e604]: 20 Nectar
+                    - text: pointsLearn more
+                - dialog [ref=f56e605]
+                - link [ref=f56e607] [cursor=pointer]:
+                  - strong [ref=f56e610]: "1"
+                  - text: View special offer
+                - link [ref=f56e612] [cursor=pointer]:
+                  - strong [ref=f56e615]: "6"
+                  - text: View frequently bought together
+              - generic [ref=f56e616]:
+                - generic [ref=f56e618]:
+                  - paragraph [ref=f56e619]:
+                    - strong [ref=f56e620]: Check stock
+                  - paragraph [ref=f56e621]: "Check stock to see your delivery and collection options:"
+                  - generic [ref=f56e624]:
+                    - textbox "Search Stock" [ref=f56e625]:
+                      - /placeholder: Postcode or town
+                    - button "Check" [ref=f56e626] [cursor=pointer]
+                - generic [ref=f56e628]:
+                  - combobox "Quantity selector" [ref=f56e632] [cursor=pointer]:
+                    - option "1" [selected]
+                    - option "2"
+                    - option "3"
+                    - option "4"
+                    - option "5"
+                    - option "6"
+                    - option "7"
+                    - option "8"
+                    - option "9"
+                    - option "10"
+                  - button "Add to trolley" [ref=f56e634] [cursor=pointer]
+                - button [ref=f56e641] [cursor=pointer]:
+                  - checkbox "Add to Your Wishlist"
+                  - button "Add to Your Wishlist" [ref=f56e642]
+              - generic [ref=f56e648]:
+                - paragraph [ref=f56e649]: Complete your purchase with...
+                - generic [ref=f56e651]:
+                  - generic [ref=f56e652]:
+                    - generic [ref=f56e653]:
+                      - img "LEGO Classic Medium Creative Brick Box Toy Storage 10696" [ref=f56e655]
+                      - generic [ref=f56e656]:
+                        - paragraph [ref=f56e657]: LEGO Classic Medium Creative Brick Box Toy Storage 10696
+                        - strong [ref=f56e658]: £20.00
+                    - link [ref=f56e660] [cursor=pointer]:
+                      - /url: /product/2010342?essentialextras=PDP[3042711]:heroComponent:essentialExtrasBundle:2010342:1p:6VWm2J18QYV1zCwlPEsJ
+                      - generic [ref=f56e661]:
+                        - img "LEGO Green Baseplate 11023" [ref=f56e663]
+                        - generic [ref=f56e664]:
+                          - paragraph [ref=f56e665]: LEGO Green Baseplate 11023
+                          - strong [ref=f56e666]: £8.00
+                  - generic [ref=f56e667]:
+                    - generic [ref=f56e669]:
+                      - strong [ref=f56e670]: "Total price:"
+                      - strong [ref=f56e671]: £28.00
+                    - button "Add all items to trolley" [ref=f56e672] [cursor=pointer]
+              - button "Summarise this product" [ref=f56e674] [cursor=pointer]
+              - generic [ref=f56e680]:
+                - generic [ref=f56e681]: "*Argos Pay Representative Example"
+                - generic [ref=f56e682]: Representative 34.9% APR (variable), 34.95% PA purchase rate (variable), £1,200 assumed credit limit.
+                - generic [ref=f56e683]:
+                  - text: Offers and credit subject to status. 18+. UK only. Terms apply.
+                  - strong [ref=f56e684]: NewDay Ltd is the lender, Argos Limited is the broker.
+          - generic [ref=f56e687]:
+            - heading "About this product" [level=2] [ref=f56e688]
+            - generic [ref=f56e689]:
+              - paragraph [ref=f56e690]: The LEGO® Classic Medium Creative Brick Box inspires open-ended building play and vehicle creation in a wide range of colors.
+              - paragraph [ref=f56e691]: "LEGO® model number: 10696 - for ages 4-99 years and over."
+              - paragraph [ref=f56e692]: "Theme: LEGO Classic."
+              - list [ref=f56e693]:
+                - listitem [ref=f56e694]: Build your own vehicles and much more with this classic collection of LEGO bricks in 35 different colours.
+                - listitem [ref=f56e695]: Contains 484 pieces, including windows, eyes, 18 tires and wheel rims, green baseplate and more.
+                - listitem [ref=f56e696]: Comes in a useful plastic storage box, great for storing your toys! .
+                - listitem [ref=f56e697]: Ideas included with the set and online at LEGO. Com/classic to help you get started.
+                - listitem [ref=f56e698]: LEGO Classic are compatible with all LEGO construction sets for creative building.
+                - listitem [ref=f56e699]: Designed with builders of all ages in mind, this collection of LEGO bricks in 35 different colors will encourage open-ended building play, and inspire any imagination. Windows, eyes, and lots and lots of wheels add to the fun and offer endless possibilities for creative construction and vehicle play. Green baseplate measures over 3" (8cm) long and 6" (16cm) wide. .
+                - listitem [ref=f56e700]: We are on a mission to breathe new creative life into old LEGO bricks and ensure no brick goes to waste. LEGO Replay gives new life to used bricks by rehoming and repurposing LEGO bricks to good causes. So why not donate your bricks and allow others to reimagine, rebuild and replay.
+                - listitem [ref=f56e701]: Includes 484 pieces.
+              - paragraph [ref=f56e702]: "Dimensions:"
+              - list [ref=f56e703]:
+                - listitem [ref=f56e704]: Box size H17.9, W36.95, D18cm.
+              - paragraph [ref=f56e705]: "General Information:"
+              - list [ref=f56e706]:
+                - listitem [ref=f56e707]: For ages 4 years and over.
+                - listitem [ref=f56e708]: "EAN: 5702015357180."
+              - paragraph [ref=f56e709]: "WARNING(S):"
+              - list [ref=f56e710]:
+                - listitem [ref=f56e711]: Not suitable for children under 3 years old.
+                - listitem [ref=f56e712]: Only for domestic use.
+            - list [ref=f56e713]:
+              - listitem [ref=f56e714]:
+                - link "View document (PDF)" [ref=f56e715] [cursor=pointer]:
+                  - /url: https://documents.4rgos.it/v1/static/3042711_R_D001
+      - generic [ref=f56e329]:
+        - generic [ref=f56e716]:
+          - button [ref=f56e718] [cursor=pointer]:
+            - heading "Delivery & returns" [level=3] [ref=f56e719]
+          - generic [ref=f56e725]:
+            - button [expanded] [ref=f56e726] [cursor=pointer]:
+              - heading "More Details" [level=3] [ref=f56e727]
+            - region "More Details" [ref=f56e732]:
+              - generic [ref=f56e733]:
+                - generic [ref=f56e736]:
+                  - img "Loading..." [ref=f56e738]
+                  - img "Loading..." [ref=f56e740]
+                - button "Show more" [ref=f56e742] [cursor=pointer]
+          - button [ref=f56e744] [cursor=pointer]:
+            - heading "Reviews Rating 4.831670822942644 out of 5 4.8| Recommended by 99% of customers" [level=3] [ref=f56e745]:
+              - generic [ref=f56e746]:
+                - text: Reviews
+                - generic [ref=f56e748]:
+                  - generic [ref=f56e749]: Rating 4.831670822942644 out of 5
+                  - generic [ref=f56e774]:
+                    - text: "4.8"
+                    - generic [ref=f56e775]: "| Recommended by 99% of customers"
+          - button [ref=f56e780] [cursor=pointer]:
+            - heading [level=3] [ref=f56e781]:
+              - generic [ref=f56e782]:
+                - text: Questions and answers
+                - paragraph [ref=f56e783]: 27 questions | 29 answers
+          - button [ref=f56e789] [cursor=pointer]:
+            - heading "Special offers 1" [level=3] [ref=f56e790]:
+              - generic [ref=f56e791]:
+                - generic [ref=f56e792]: Special offers
+                - strong [ref=f56e795]: "1"
+          - button [ref=f56e801] [cursor=pointer]:
+            - heading "Frequently bought together 6" [level=3] [ref=f56e802]:
+              - generic [ref=f56e803]:
+                - generic [ref=f56e804]: Frequently bought together
+                - strong [ref=f56e807]: "6"
+        - generic [ref=f56e428]:
+          - heading "The small print" [level=3] [ref=f56e429]
+          - paragraph [ref=f56e430]: "*Prices correct as displayed but are subject to change."
+          - paragraph [ref=f56e431]: The customer and brand answers you’ll see above are submitted independently. As we don’t review these answers, we can’t take responsibility for anything they may say. The responses from Argos colleagues are accurate at the time of publishing. For the latest info, you should check the product page.
+    - contentinfo [ref=f56e812]:
+      - generic [ref=f56e813]:
+        - generic [ref=f56e815]:
+          - strong [ref=f56e816]: Returning an item
+          - paragraph [ref=f56e818]:
+            - text: For returns, product support and repairs
+            - link "Learn more here" [ref=f56e819] [cursor=pointer]:
+              - /url: /help/returns-and-refunds/
+        - strong [ref=f56e822]: Payment methods
+        - generic [ref=f56e826]:
+          - strong [ref=f56e827]: Follow us
+          - generic [ref=f56e828]:
+            - link "Argos YouTube channel" [ref=f56e829] [cursor=pointer]:
+              - /url: https://www.youtube.com/user/argoscouk
+            - link "Argos Facebook page" [ref=f56e833] [cursor=pointer]:
+              - /url: https://www.facebook.com/argos
+            - link "Argos X social network" [ref=f56e837] [cursor=pointer]:
+              - /url: https://x.com/Argos_online
+            - link "Argos Pinterest" [ref=f56e842] [cursor=pointer]:
+              - /url: https://www.pinterest.co.uk/argosonline/
+            - link "Argos Instagram" [ref=f56e847] [cursor=pointer]:
+              - /url: https://www.instagram.com/argos/
+        - generic [ref=f56e853]:
+          - strong [ref=f56e854]: Download our app
+          - generic [ref=f56e855]:
+            - link "Download the Argos app from the Apple Store":
+              - /url: https://apps.apple.com/gb/app/argos/id370371087
+            - link "Download the Argos app from the Google Play Store":
+              - /url: https://play.google.com/store/apps/details?id=com.homeretailgroup.argos.android&hl=en
+      - generic [ref=f56e857]:
+        - generic [ref=f56e858]:
+          - link [ref=f56e859] [cursor=pointer]:
+            - /url: /
+            - img "Argos Home" [ref=f56e861]
+          - link [ref=f56e862] [cursor=pointer]:
+            - /url: https://www.sainsburys.co.uk/gol-ui/groceries
+            - img "Sainsbury's Online Groceries" [ref=f56e864]
+          - link [ref=f56e865] [cursor=pointer]:
+            - /url: https://tuclothing.sainsburys.co.uk/
+            - img "Tu Clothing Home" [ref=f56e867]
+        - generic [ref=f56e868]:
+          - link [ref=f56e869] [cursor=pointer]:
+            - /url: https://www.habitat.co.uk/
+            - img "Habitat Home" [ref=f56e871]
+          - link [ref=f56e872] [cursor=pointer]:
+            - /url: https://www.nectar.com/
+            - img "Nectar Home" [ref=f56e874]
+      - generic [ref=f56e875]:
+        - generic [ref=f56e876]:
+          - link "Accessibility" [ref=f56e877] [cursor=pointer]:
+            - /url: /help/accessibility-statement
+          - link "Privacy hub" [ref=f56e878] [cursor=pointer]:
+            - /url: https://privacy-hub.sainsburys.co.uk/
+          - link "Privacy policy" [ref=f56e879] [cursor=pointer]:
+            - /url: https://privacy-hub.sainsburys.co.uk/privacy-policy/
+          - link "Cookies policy" [ref=f56e880] [cursor=pointer]:
+            - /url: https://privacy-hub.sainsburys.co.uk/cookie-policy/
+          - button "Cookie preferences" [ref=f56e881] [cursor=pointer]
+          - link "Terms & conditions" [ref=f56e882] [cursor=pointer]:
+            - /url: https://help.argos.co.uk/help/terms-and-conditions
+        - paragraph [ref=f56e883]: © Argos Limited 2026. All Rights Reserved.
+        - generic [ref=f56e884]:
+          - generic [ref=f56e886]:
+            - text: "*"
+            - strong [ref=f56e887]: Argos Pay
+            - text: is provided by NewDay Ltd. UK residents aged 18 and over. Offers and credit subject to status. Terms apply.
+          - strong [ref=f56e890]: Argos Limited is a credit broker and not a lender, introducing Argos Pay under an exclusive arrangement with the lender NewDay Ltd.
+          - generic [ref=f56e891]: "Argos Limited is authorised and regulated by the Financial Conduct Authority (firm reference number: 713206), registered office: 33 Charterhouse Street, London, EC1M 6HA). NewDay Ltd is a company registered in England and Wales (company number: 7297722), registered office: 7 Handyside Street, London, N1C 4DA. NewDay Ltd is authorised and regulated by the Financial Conduct Authority (firm reference number: 690292) and is also authorised by the Financial Conduct Authority under the Payment Services Regulations 2017 (firm reference number: 555318) for the provision of payment services."
+          - generic [ref=f56e894]:
+            - strong [ref=f56e895]: PayPal Pay in 3
+            - text: is the trading name of PayPal UK LTD, 5 Fleet Place, London, United Kingdom, EC4M 7RD. Terms and conditions apply. Credit subject to status, UK residents only. Argos Limited acts as a broker and offers finance from a restricted range of finance providers. PayPal Pay in 3 is regulated by the Financial Conduct Authority. Pay in 3 eligibility is subject to status and approval. 18+ UK residents only. Pay in 3 is a credit agreement. Check if affordable and how you will repay. May make other borrowing more difficult or expensive. See product terms for more details.
+          - generic [ref=f56e897]:
+            - strong [ref=f56e898]: Klarna's Pay in 3
+            - text: / Pay in 30 days are regulated credit agreements. Borrowing more than you can afford or paying late may negatively impact your financial status and ability to obtain credit. 18+, UK residents only. Subject to status. Ts&Cs and late fees apply.
+          - generic [ref=f56e900]:
+            - strong [ref=f56e901]: Argos Care
+            - text: policies are provided by Domestic & General Insurance PLC, who are an insurer not an intermediary. They have not given you a personal recommendation as to whether this policy is suitable for your needs.
+  - button "Feedback Feedback" [ref=f56e902] [cursor=pointer]:
+    - img "Feedback" [ref=f56e903]
+    - generic [ref=f56e905]: Feedback
