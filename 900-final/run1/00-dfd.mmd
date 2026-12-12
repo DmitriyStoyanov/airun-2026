@@ -1,0 +1,39 @@
+flowchart LR
+  subgraph Z0["Untrusted zone: internet, store network, sellers"]
+    E1["E1 Shopper: web, 12 apps, 22 countries"]
+    E2["E2 In-store POS terminal (1,400)"]
+    E3["E3 Marketplace seller (product text)"]
+  end
+  subgraph Z1["MRG edge"]
+    P0(("P0 Load balancer"))
+  end
+  subgraph Z2["Kubernetes cluster: cart-api, 3 replicas"]
+    P1(("P1 cart-api checkout service"))
+    P2(("P2 Cart summary builder"))
+  end
+  subgraph Z3["MRG data and platform zone"]
+    D1[("D1 Postgres: carts, orders, PII")]
+    D2[("D2 Redis cache")]
+    D3[("D3 Kubernetes secrets")]
+    D4[("D4 Observability stack")]
+  end
+  subgraph Z4["Third parties"]
+    E4["E4 Payment provider SaaS"]
+    E5["E5 EPAM DIAL gateway and language model"]
+    D5[("D5 DIAL audit trail")]
+  end
+  E1 -- "F1 HTTPS requests (TB1)" --> P0
+  E2 -- "F2 POS requests (TB1)" --> P0
+  P0 -- "F3 forwarded requests (TB2)" --> P1
+  P1 <-- "F4 cart, order, PII read/write (TB3)" --> D1
+  P1 <-- "F5 cart state, summary cache (TB3)" --> D2
+  D3 -- "F7 secrets (TB3)" --> P1
+  P1 <-- "F6 amount out, token ref back (TB4)" --> E4
+  P1 -- "F13 cart lines, gift note (in cluster)" --> P2
+  P2 -- "F9 prompt (TB5)" --> E5
+  E5 -- "F10 summary markdown (TB5)" --> P2
+  E5 -- "F14 audit record (TB5)" --> D5
+  P2 -- "F11 summary response (TB2)" --> P0
+  P0 -- "F11b summary to shopper (TB1)" --> E1
+  E3 -- "F12 product title, description (TB7)" --> P2
+  P1 -- "F8 logs, metrics, traces (TB6)" --> D4
