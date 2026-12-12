@@ -1,0 +1,335 @@
+{
+  "_meta": {
+    "kata": "6.W.3",
+    "consumes": "600-wide/01-test-cases.md",
+    "pii": "all values fictional; emails use the reserved .test TLD, phones use 555 ranges, tokens are tok_fict_*; no production data",
+    "format_assumptions": "ID, store and loyalty formats are invented (Case A does not define them)",
+    "_cases": "numbers refer to rows in 01-test-cases.md"
+  },
+  "realistic": [
+    {
+      "customer_id": "C-IT-4821907",
+      "customer_name": "Giulia Ferraresi",
+      "email": "giulia.ferraresi@posta-prova.test",
+      "phone": "+39 02 5550 0142",
+      "order_id": "CC-261210-IT-00431",
+      "order_lines": 1,
+      "store_id": "IT-MI-014",
+      "payment_method": {
+        "type": "Postepay",
+        "token": "tok_fict_it_71a3"
+      },
+      "loyalty_number": "MRG-IT-0048-2210-7731",
+      "loyalty_status": "active",
+      "loyalty_tier": "gold",
+      "_cases": [
+        1,
+        2,
+        18,
+        19
+      ],
+      "_note": "Italian customer, Milano store, one item (kettle)."
+    },
+    {
+      "customer_id": "C-DE-3390561",
+      "customer_name": "Jonas Weißenborn",
+      "email": "j.weissenborn@post-test.test",
+      "phone": "+49 40 5550 0187",
+      "order_id": "CC-261210-DE-01207",
+      "order_lines": 3,
+      "store_id": "DE-HH-006",
+      "payment_method": {
+        "type": "SEPA Direct Debit",
+        "token": "tok_fict_de_52c9",
+        "account_ref": "DE00 0000 0000 0000 0000 00"
+      },
+      "loyalty_number": "MRG-DE-0112-8840-1093",
+      "loyalty_status": "active",
+      "loyalty_tier": "silver",
+      "_cases": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "_note": "German customer, Hamburg, three-item order for SAP stock checks."
+    },
+    {
+      "customer_id": "C-JP-7014456",
+      "customer_name": "佐藤 美咲",
+      "email": "misaki.sato@yubin-test.test",
+      "phone": "+81 3 5550 0173",
+      "order_id": "CC-261211-JP-00088",
+      "order_lines": 2,
+      "store_id": "JP-TK-003",
+      "payment_method": {
+        "type": "PayPay",
+        "token": "tok_fict_jp_90be"
+      },
+      "loyalty_number": "MRG-JP-0007-3351-6620",
+      "loyalty_status": "active",
+      "loyalty_tier": "basic",
+      "_cases": [
+        10,
+        11
+      ],
+      "_note": "Japanese customer, Tokyo, two items, one may be collected later."
+    },
+    {
+      "customer_id": "C-UK-2208835",
+      "customer_name": "Oliver Pemberton-Hayes",
+      "email": "o.pemberton@mail-trial.test",
+      "phone": "+44 20 5550 0129",
+      "order_id": "CC-261211-UK-00762",
+      "order_lines": 1,
+      "store_id": "UK-LD-021",
+      "payment_method": {
+        "type": "Visa debit",
+        "token": "tok_fict_uk_14df"
+      },
+      "loyalty_number": "MRG-UK-0093-5517-4082",
+      "loyalty_status": "active",
+      "loyalty_tier": "silver",
+      "_cases": [
+        3,
+        12
+      ],
+      "_note": "UK customer, London, card with SCA challenge."
+    },
+    {
+      "customer_id": "C-US-6659120",
+      "customer_name": "Tamika Okonkwo-Reyes",
+      "email": "t.okonkwo@inbox-sample.test",
+      "phone": "+1 512 555 0164",
+      "order_id": "CC-261212-US-00305",
+      "order_lines": 4,
+      "store_id": "US-AU-009",
+      "payment_method": {
+        "type": "Apple Pay",
+        "token": "tok_fict_us_a6e0"
+      },
+      "loyalty_number": "MRG-US-0201-9983-2275",
+      "loyalty_status": "active",
+      "loyalty_tier": "platinum",
+      "_cases": [
+        17,
+        20
+      ],
+      "_note": "US customer, Austin, four items, wallet payment."
+    }
+  ],
+  "edge_cases": [
+    {
+      "customer_id": "C-IT-4900001",
+      "customer_name": "Paolo Brunetti",
+      "email": "",
+      "phone": "",
+      "order_id": "CC-261212-IT-00502",
+      "order_lines": 1,
+      "store_id": "IT-MI-014",
+      "payment_method": {
+        "type": "Postepay",
+        "token": "tok_fict_it_0e11"
+      },
+      "loyalty_number": "",
+      "loyalty_status": "none",
+      "loyalty_tier": "",
+      "_cases": [
+        7
+      ],
+      "_category": "boundary: empty fields",
+      "_note": "Guest web customer, no loyalty number, no email or phone; first pickup in store."
+    },
+    {
+      "customer_id": "C-IT-4900002",
+      "customer_name": "Maria Concetta Bartolomea Esposito-Villanova De Santis Ferrari-Cavalcanti Pellegrino Dell'Orto Ciccarelli Montefiori Zanzotto Br",
+      "email": "m.esposito@posta-prova.test",
+      "phone": "+39 06 5550 0155",
+      "order_id": "CC-261212-IT-00503",
+      "order_lines": 1,
+      "store_id": "DE-BE-011",
+      "payment_method": {
+        "type": "Postepay",
+        "token": "tok_fict_it_3b72"
+      },
+      "loyalty_number": "MRG-IT-0048-2210-9904",
+      "loyalty_status": "active",
+      "loyalty_tier": "gold",
+      "_cases": [
+        4
+      ],
+      "_category": "boundary + cross-region",
+      "_note": "128-character name with accents and apostrophe; Italian customer, Berlin store."
+    },
+    {
+      "customer_id": "C-UK-2208900",
+      "customer_name": "Edward Whitcombe",
+      "email": "e.whitcombe@mail-trial.test",
+      "phone": "+44 161 5550 0111",
+      "order_id": "CC-261212-UK-00764",
+      "order_lines": 20,
+      "store_id": "UK-MC-017",
+      "payment_method": {
+        "type": "Visa credit",
+        "token": "tok_fict_uk_7c05"
+      },
+      "loyalty_number": "MRG-UK-0093-5517-6613",
+      "loyalty_status": "active",
+      "loyalty_tier": "basic",
+      "_cases": [
+        10,
+        11
+      ],
+      "_category": "boundary: max order",
+      "_note": "20 lines, assumed per-order maximum; large partial collection."
+    },
+    {
+      "customer_id": "C-DE-3390600",
+      "customer_name": "Hans Müller",
+      "email": "hans.mueller@post-test.test",
+      "phone": "+49 30 5550 0142",
+      "order_id": "CC-261212-DE-01211",
+      "order_lines": 1,
+      "store_id": "DE-BE-011",
+      "payment_method": {
+        "type": "SEPA Direct Debit",
+        "token": "tok_fict_de_81aa",
+        "account_ref": "DE00 0000 0000 0000 0001 00"
+      },
+      "loyalty_number": "",
+      "loyalty_status": "none",
+      "loyalty_tier": "",
+      "_cases": [
+        8
+      ],
+      "_category": "special chars: ü / stitch pair (web side)",
+      "_note": "Web sign-up spelled Müller; pair with the next record (same phone)."
+    },
+    {
+      "customer_id": "C-DE-3390601",
+      "customer_name": "Hans Mueller",
+      "email": "h.mueller@alt-mail.test",
+      "phone": "+49 30 5550 0142",
+      "order_id": "",
+      "order_lines": 0,
+      "store_id": "DE-BE-011",
+      "payment_method": {
+        "type": "none",
+        "token": "none"
+      },
+      "loyalty_number": "MRG-DE-0112-8841-2290",
+      "loyalty_status": "active",
+      "loyalty_tier": "silver",
+      "_cases": [
+        8
+      ],
+      "_category": "special chars: ue / stitch pair (in-store side)",
+      "_note": "In-store loyalty record, transliterated spelling, same phone; no order yet."
+    },
+    {
+      "customer_id": "C-JP-7014500",
+      "customer_name": "ﾔﾏﾀﾞ ﾀﾛｳ（山田 太郎）",
+      "email": "yamada.t@yubin-test.test",
+      "phone": "+81 6 5550 0190",
+      "order_id": "CC-261212-JP-00091",
+      "order_lines": 2,
+      "store_id": "JP-OS-005",
+      "payment_method": {
+        "type": "PayPay",
+        "token": "tok_fict_jp_c4d8"
+      },
+      "loyalty_number": "MRG-JP-0007-3352-0118",
+      "loyalty_status": "active",
+      "loyalty_tier": "basic",
+      "_cases": [
+        10
+      ],
+      "_category": "multilingual: half-width kana + kanji",
+      "_note": "Half-width katakana with a kanji reading in full-width brackets."
+    },
+    {
+      "customer_id": "C-SE-8100044",
+      "customer_name": "ليلى الحسن (Layla Alhasan)",
+      "email": "layla.alhasan@post-sample.test",
+      "phone": "+46 8 5550 0136",
+      "order_id": "CC-261212-SE-00219",
+      "order_lines": 2,
+      "store_id": "DK-CP-004",
+      "payment_method": {
+        "type": "Klarna split-pay",
+        "token": "tok_fict_se_5e93"
+      },
+      "loyalty_number": "MRG-SE-0033-4471-8820",
+      "loyalty_status": "active",
+      "loyalty_tier": "silver",
+      "_cases": [
+        5
+      ],
+      "_category": "multilingual: Arabic + Latin; cross-region; split-pay",
+      "_note": "Right-to-left name with Latin gloss; Swedish customer, Danish store, Klarna."
+    },
+    {
+      "customer_id": "C-IT-4900010",
+      "customer_name": "Elena Rinaldi",
+      "email": "e.rinaldi@posta-prova.test",
+      "phone": "+39 011 5550 0177",
+      "order_id": "CC-261212-IT-00510",
+      "order_lines": 1,
+      "store_id": "IT-TO-008",
+      "payment_method": {
+        "type": "Satispay",
+        "token": "tok_fict_it_aa42"
+      },
+      "loyalty_number": "MRG-IT-0050-6012-3345",
+      "loyalty_status": "active",
+      "loyalty_tier": "gold",
+      "_cases": [
+        9
+      ],
+      "_category": "semantic: merged identity (account A)",
+      "_note": "Loyalty number also resolves to C-IT-4900011; tiers conflict (gold vs basic)."
+    },
+    {
+      "customer_id": "C-IT-4900011",
+      "customer_name": "Elena Rinaldi",
+      "email": "elena.rinaldi@alt-posta.test",
+      "phone": "+39 011 5550 0178",
+      "order_id": "CC-261212-IT-00511",
+      "order_lines": 1,
+      "store_id": "IT-TO-008",
+      "payment_method": {
+        "type": "Postepay",
+        "token": "tok_fict_it_bb19"
+      },
+      "loyalty_number": "MRG-IT-0050-6012-3345",
+      "loyalty_status": "active",
+      "loyalty_tier": "basic",
+      "_cases": [
+        9
+      ],
+      "_category": "semantic: merged identity (account B)",
+      "_note": "Same loyalty number as C-IT-4900010, different customer; must not auto-merge."
+    },
+    {
+      "customer_id": "C-FR-5500077",
+      "customer_name": "Camille Lefèvre",
+      "email": "c.lefevre@courrier-test.test",
+      "phone": "+33 1 5550 0120",
+      "order_id": "CC-261212-FR-00044",
+      "order_lines": 1,
+      "store_id": "ZZ-XX-999",
+      "payment_method": {
+        "type": "Visa debit",
+        "token": "tok_fict_fr_0d6c"
+      },
+      "loyalty_number": "MRG-FR-0021-9000-0001",
+      "loyalty_status": "expired",
+      "loyalty_tier": "silver",
+      "_cases": [
+        6
+      ],
+      "_category": "malformed: impossible store + expired card",
+      "_note": "Store ID matches no country, plus an expired loyalty card; expect a clean refusal, no crash."
+    }
+  ]
+}
