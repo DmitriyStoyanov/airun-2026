@@ -1,0 +1,13 @@
+graph TD
+    POS[POS Client] -->|GraphQL, sync| GW[Apollo Gateway]
+    GW -->|gRPC, sync| ID[Identity Service]
+    GW -->|gRPC, sync| CART[Cart Service]
+    GW -->|Redis protocol, sync| INV[(Inventory Cache, Redis)]
+    GW -.->|inline read on cache miss, sync, slow| SAP[SAP ECC]
+    SAP -.->|stock change events, async| KAFKA[[Kafka]]
+    KAFKA -.->|warms cache, async| INV
+
+    %% POS Client reaches transitively (sync): Apollo Gateway, Identity Service, Cart Service, Inventory Cache.
+    %% Reaches on cache miss only: SAP ECC.
+    %% Async only (not on the request path, but decides cache freshness): Kafka, SAP ECC feed.
+    %% Not on this operation: Auth0 (behind Identity), Checkout, Stripe, Order DB.

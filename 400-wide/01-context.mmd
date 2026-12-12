@@ -1,0 +1,29 @@
+C4Context
+    title System Context — Meridian Commerce Platform, Phase 1 (identity + cart + checkout)
+
+    Person(customer, "Customer", "Shops on web and mobile; places click & collect and home-delivery orders")
+    Person(associate, "Store Associate", "Serves customers at the in-store POS; looks up online cart and loyalty")
+    Person(marketing, "Marketing Ops", "Runs campaigns for regional audiences")
+
+    System(meridian, "Meridian Commerce Platform", "Unified identity, cart and checkout for 22 regional stacks (Phase 1)")
+
+    System_Ext(auth0, "Auth0", "Customer identity provider")
+    System_Ext(stripe, "Stripe", "Card payments, PSD2 SCA")
+    System_Ext(sap, "SAP ECC", "Inventory ground truth, read-only to the platform")
+    System_Ext(crm, "Regional CRMs", "6 regional CRMs (Salesforce, Hubspot, Dynamics); not migrated")
+    System_Ext(sendgrid, "SendGrid", "Transactional email")
+    System_Ext(logistics, "Regional Logistics Provider", "Delivery and tracking (provider name is an assumption)")
+
+    Rel(customer, meridian, "Browses, builds cart and places orders via", "Web / Mobile app")
+    Rel(associate, meridian, "Finds customer cart and sells via", "POS")
+    Rel(marketing, meridian, "Defines campaign audiences in", "Web UI")
+
+    Rel(meridian, auth0, "Authenticates customers via", "OIDC / HTTPS")
+    Rel(meridian, stripe, "Authorises payment via", "HTTPS API")
+    Rel(stripe, meridian, "Confirms payment status asynchronously to", "Webhook / HTTPS")
+    Rel(meridian, sap, "Reads stock levels from", "TBD, see 01-options.md")
+    Rel(meridian, crm, "Looks up customer records in", "HTTPS API")
+    Rel(crm, meridian, "Pushes customer updates to", "Webhook / HTTPS")
+    Rel(meridian, sendgrid, "Sends order emails via", "HTTPS API")
+    Rel(meridian, logistics, "Books shipments with", "HTTPS API")
+    Rel(logistics, meridian, "Reports delivery tracking to", "Webhook / HTTPS")

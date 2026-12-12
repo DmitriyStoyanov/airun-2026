@@ -1,0 +1,35 @@
+sequenceDiagram
+    title In-store cart bridge: associate scans loyalty QR at POS (Phase 1)
+    autonumber
+    participant POS as POS Client
+    participant GW as Apollo Gateway
+    participant ID as Identity Service
+    participant CART as Cart Service
+    participant INV as Inventory Cache (Redis)
+    participant SAP as SAP ECC
+
+    POS->>GW: cartByLoyaltyQr(token), store-scoped OAuth (network ~15 ms)
+    Note over GW: Gateway overhead ~20 ms
+    GW->>ID: Resolve QR token to customerId (~20 ms)
+    ID-->>GW: customerId
+    GW->>CART: Get active cart for customerId (~15 ms)
+    CART-->>GW: Cart, 4 line items
+    GW->>INV: Batched availability read, 4 SKUs at store X (~5 ms)
+    INV-->>GW: Stock per SKU (hit)
+
+    alt All SKUs hit the cache (happy path)
+        GW-->>POS: Cart with availability (network ~15 ms)
+        Note over POS,SAP: Happy path total ~90 ms p95 (15+20+20+15+5+15)
+    else One SKU misses the cache
+        GW->>SAP: Inline stock read for the missed SKU (+~400 ms)
+        alt SAP answers within 600 ms
+            SAP-->>GW: Stock for SKU
+            GW-->>POS: Cart with availability (network ~15 ms)
+            Note over POS,SAP: Cache-miss path total ~490 ms p95 (90 + 400)
+        else SAP times out
+            GW-->>POS: Cart, SKU marked UNKNOWN, error INVENTORY_CACHE_MISS
+            Note over POS: UI shows "stock unknown, confirm with floor staff"
+        end
+    end
+
+    Note over POS,SAP: Bottleneck: SAP ECC inline lookup at ~400ms p95 dominates when the inventory cache misses. Primary mitigation lever: cache warm-up on Kafka stock events, secondary: degrade to 'stock unknown, confirm with floor staff' on cache miss.

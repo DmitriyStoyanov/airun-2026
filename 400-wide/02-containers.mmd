@@ -1,0 +1,45 @@
+C4Container
+    title Container diagram — Meridian Commerce Platform, Phase 1
+
+    Person(customer, "Customer", "Web and mobile shopper")
+
+    System_Ext(auth0, "Auth0", "Customer identity provider")
+    System_Ext(stripe, "Stripe", "Card payments, PSD2 SCA")
+    System_Ext(sap, "SAP ECC", "Inventory ground truth")
+    System_Ext(crm, "Regional CRMs", "Salesforce, Hubspot, Dynamics")
+    System_Ext(sendgrid, "SendGrid", "Transactional email")
+
+    System_Boundary(meridian, "Meridian Commerce Platform (Phase 1)") {
+        Container(web, "Web App", "Next.js", "Storefront for browsing, cart and checkout")
+        Container(mobile, "Mobile App", "React Native", "Storefront on iOS and Android")
+        Container(gateway, "Apollo GraphQL Gateway", "Node.js / Apollo Federation", "Single entry point; routes queries to services, holds no business logic")
+        Container(identity, "Identity Service", "Node.js on AWS EKS", "Customer profile and session; merges regional accounts")
+        Container(cart, "Cart Service", "Node.js on AWS EKS", "Owns the cart; shared by web, mobile and POS")
+        Container(checkout, "Checkout Service", "Node.js on AWS EKS", "Order placement, payment orchestration, SCA step")
+        ContainerQueue(bus, "Order Event Bus", "Kafka", "Order and cart events")
+        ContainerDb(invcache, "Inventory Read Cache", "Redis", "Per-store stock read copy for availability checks")
+        ContainerDb(orderdb, "Order Database", "PostgreSQL on AWS RDS", "Orders and payment state")
+    }
+
+    Rel(customer, web, "Browses and orders via", "HTTPS")
+    Rel(customer, mobile, "Browses and orders via", "HTTPS")
+    Rel(web, gateway, "Queries and mutates via", "GraphQL / HTTPS")
+    Rel(mobile, gateway, "Queries and mutates via", "GraphQL / HTTPS")
+
+    Rel(gateway, identity, "Resolves customer via", "gRPC")
+    Rel(gateway, cart, "Reads and updates cart via", "gRPC")
+    Rel(gateway, checkout, "Places order via", "gRPC")
+
+    Rel(identity, auth0, "Authenticates customers via", "OIDC / HTTPS")
+    Rel(crm, identity, "Pushes customer updates to", "Webhook / JSON/HTTPS")
+
+    Rel(cart, invcache, "Reads stock from", "Redis protocol")
+    Rel(checkout, invcache, "Re-checks stock in", "Redis protocol")
+    Rel(sap, invcache, "Feeds stock changes into (mechanism TBD)", "TBD, see 01-options.md")
+
+    Rel(checkout, stripe, "Authorises payment via", "JSON/HTTPS")
+    Rel(stripe, checkout, "Confirms payment status asynchronously to", "Webhook / JSON/HTTPS")
+    Rel(checkout, orderdb, "Stores orders in", "SQL/TCP")
+    Rel(checkout, bus, "Publishes order events to", "Kafka protocol")
+    Rel(cart, bus, "Publishes cart events to", "Kafka protocol")
+    Rel(checkout, sendgrid, "Sends order emails via", "JSON/HTTPS")
