@@ -1,0 +1,38 @@
+%% C4 Level 2 (containers) - Meridian live availability
+%% Status: PROPOSED. Drawn for O3 (recommended in 01-options.md), conditional on human acceptance of ADR-001.
+%% Not drawn for O1 or O2. A1 (SAP delta capability) is unconfirmed; the SAP edge is shown as "batch or events".
+%% Store boundary is one store; in deployment it repeats for each of 1,400 stores.
+C4Container
+  title L2 - Live availability, O3 (proposed, conditional on ADR-001)
+
+  Person(assoc, "Store associate", "Checks own-store stock and cart at POS")
+  Person(shopper, "Online shopper", "Click & collect and cart")
+
+  System_Ext(sap, "SAP ECC", "Inventory ground truth; read-only sync")
+
+  System_Boundary(plat, "Meridian platform (central, AWS EKS)") {
+    Container(channels, "Customer channels", "Next.js, React Native", "Online cart and click & collect UI")
+    Container(gw, "API gateway", "Apollo GraphQL", "Routes online channel requests")
+    Container(avail, "Availability API", "Service", "Central stock answer for online; circuit breaker on upstream; no sale-path use by POS")
+    Container(proj, "Stock projection", "Service", "Builds the central read model from SAP sync and events")
+    ContainerDb(readmodel, "Availability read model", "Database", "One stock answer per SKU and location; no personal data")
+    Container(bus, "Event stream", "Kafka", "Stock deltas")
+    Container(push, "Replica publisher", "Service", "Sends per-store deltas to store replicas")
+  }
+
+  System_Boundary(store, "Store (one of 1,400)") {
+    Container(pos, "POS", "In-store app", "Reads the local replica only; sells on stale stock with stock-age flag")
+    ContainerDb(replica, "Store stock replica", "Local store DB", "Last-known stock for this store only")
+  }
+
+  Rel(shopper, channels, "Uses")
+  Rel(channels, gw, "Queries", "HTTPS/GraphQL")
+  Rel(gw, avail, "Queries", "HTTPS")
+  Rel(avail, readmodel, "Reads")
+  Rel(sap, proj, "Stock sync", "batch or events (A1)")
+  Rel(proj, readmodel, "Writes")
+  Rel(proj, bus, "Publishes deltas")
+  Rel(bus, push, "Consumes")
+  Rel(push, replica, "Delta sync", "store link; retried, no sale-path call")
+  Rel(assoc, pos, "Uses")
+  Rel(pos, replica, "Reads locally")

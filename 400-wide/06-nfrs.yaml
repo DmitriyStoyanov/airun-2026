@@ -1,0 +1,103 @@
+# K 4.W.7 - Meridian Phase 1 NFR budgets (machine-checkable form of 06-nfrs.md)
+# Status: draft, review pending. All numbers are placeholders (see 06-nfrs.md section 4).
+# Container names follow ADR-001 (Availability API over SAP, no Redis cache).
+meta:
+  source: modules/001-reference-cases.md (Case A), 04-adr-001..003.md
+  last_reviewed: 2026-12-12
+  status: draft
+nfrs:
+  - id: NFR-01
+    family: latency
+    metric: p95 cart-to-checkout latency, EU, including PSD2 SCA
+    containers: [apollo-gateway, cart-service, checkout-service]
+    target:
+      p95_ms_max: 1500
+      constraint: availability check runs before the SCA step
+    conditions: EU regions, synthetic checkout, production-like load
+    test_approach: nightly synthetic checkout from each EU region
+    consequence: PR merge blocked after two consecutive nightly breaches
+    owner: checkout-squad-lead
+    review_trigger: new checkout step, new payment method, new region
+    justification: "PSD2 SCA for EU payments"
+  - id: NFR-02
+    family: latency
+    metric: Availability API read latency and degraded-answer rate
+    containers: [availability-api, sap-ecc]
+    target:
+      p95_ms_max: 700
+      sap_timeout_ms: 600
+      degraded_rate_pct_max: 3
+    conditions: SAP stub with injected 200-600 ms delay; daily window for the degraded rate
+    test_approach: load test on PR merge
+    consequence: deploy paused on breach
+    owner: availability-api-squad-lead
+    review_trigger: measured SAP p95 outside 200-600 ms, SAP read capacity change
+    justification: "~7% of click & collect orders are cancelled at pickup due to phantom stock"
+  - id: NFR-03
+    family: reliability
+    metric: sustained and burst request rate with error rate
+    containers: [apollo-gateway, cart-service, checkout-service, availability-api]
+    target:
+      rps_sustained_min: 8000
+      rps_burst_min: 12000
+      burst_duration_min: 10
+      error_rate_pct_max: 1
+    conditions: release-branch candidate, SAP stub with realistic latency
+    test_approach: load test on merge to release branch, pre-peak EU rehearsal
+    consequence: release blocked
+    owner: platform-sre-lead
+    review_trigger: Black Friday 2024 traffic data available, new region live
+    justification: "Black Friday 2024 had a 40-minute outage in the EU"
+  - id: NFR-04
+    family: reliability
+    metric: platform availability per region per month
+    containers: [apollo-gateway, checkout-service, cart-service]
+    target:
+      availability_pct_min: 99.95
+      excludes: planned maintenance
+      sap_outage_behaviour: degraded answer, not an outage
+    conditions: monthly window, per region
+    test_approach: SLO dashboard (page at 99.92%) plus monthly fault test with SAP down
+    consequence: page on-call; deploy freeze if budget exhausted
+    owner: platform-sre-lead
+    review_trigger: Auth0 or SAP SLA change, any Sev-1 incident
+    justification: "There is no acceptable downtime window - stores must keep selling throughout"
+  - id: NFR-05
+    family: cost
+    metric: cost per completed checkout, excluding payment-processor fees
+    containers: [apollo-gateway, cart-service, checkout-service, availability-api, kafka, order-db]
+    target:
+      usd_per_checkout_max: 0.04
+      alert_at_usd: 0.035
+    conditions: daily allocation by container from AWS CUR
+    test_approach: daily cost-allocation report
+    consequence: alert to squad lead; release gate if over budget for 7 days
+    owner: delivery-manager-with-finops
+    review_trigger: quarterly stage gate, instance mix or Kafka sizing change
+    justification: "$42M over 18 months, with quarterly stage gates"
+  - id: NFR-06
+    family: quality
+    metric: share of click & collect orders cancelled at pickup for stock reasons
+    containers: [availability-api, cart-service, checkout-service]
+    target:
+      cancellation_rate_pct_max: 2
+      baseline_pct: 7
+    conditions: monthly, per region, joined with the availability answer shown at order time
+    test_approach: monthly reconciliation report
+    consequence: two months over 2% triggers the ADR-001 tripwire review
+    owner: mrg-product-lead
+    review_trigger: rate above 2% for two months, ADR-001 tripwire fires
+    justification: "~7% of click & collect orders are cancelled at pickup due to phantom stock"
+  - id: NFR-07
+    family: security_compliance
+    metric: SCA completion and cardholder-data / PII boundary
+    containers: [checkout-service, stripe-integration, identity-service, logging-pipeline]
+    target:
+      eu_card_payments_sca_or_exemption_pct: 100
+      chd_pii_fields_outside_boundary_max: 0
+    conditions: all in-scope EU card payments; all log and event fields
+    test_approach: CI control-conformance check on every PR plus nightly egress and data-flow scan
+    consequence: release blocked on any violation
+    owner: head-of-privacy-and-legal
+    review_trigger: new payment method or region, PCI scope change, new log field
+    justification: "PSD2 SCA for EU payments; PCI-DSS Level 1"
