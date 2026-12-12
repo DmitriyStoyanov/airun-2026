@@ -1,0 +1,88 @@
+[
+  {
+    "check": "1_nulls",
+    "description": "No nulls in required silver columns or any gold column",
+    "metrics": {
+      "silver_null_counts": {
+        "event_id": 0,
+        "student_id": 0,
+        "event_date": 0,
+        "course_category": 0,
+        "time_spent_minutes": 0,
+        "status": 0
+      },
+      "gold_null_counts": {
+        "gold_daily": 0,
+        "gold_dropout": 0
+      }
+    },
+    "passed": true
+  },
+  {
+    "check": "2_ranges",
+    "description": "completion_pct 0-100, time_spent 10-480, student_id 1000-9999, event_id format, category and status domains",
+    "metrics": {
+      "completion_pct_outside_0_100": 0,
+      "time_spent_outside_10_480": 0,
+      "student_id_outside_1000_9999": 0,
+      "event_id_bad_format": 0,
+      "category_not_in_domain": 0,
+      "status_not_in_domain": 0
+    },
+    "passed": true
+  },
+  {
+    "check": "3_grain",
+    "description": "silver unique on event_id; gold_daily unique on (event_date, course_category); gold_dropout unique on event_date",
+    "metrics": {
+      "silver_dup_event_id_rows": 0,
+      "gold_daily_dup_keys": 0,
+      "gold_dropout_dup_keys": 0
+    },
+    "passed": true
+  },
+  {
+    "check": "4_rate_bounds",
+    "description": "dropout_rate_pct and avg_completion_pct within [0, 100]; dropped_count <= total_enrollments; rate recomputes",
+    "metrics": {
+      "dropout_rate_outside_0_100": 0,
+      "avg_completion_outside_0_100": 0,
+      "dropped_gt_total": 0,
+      "dropout_rate_mismatch_gt_0_01": 0
+    },
+    "passed": true
+  },
+  {
+    "check": "5_reconciliation",
+    "description": "bronze - silver = duplicates + null-dropped; gold totals equal silver totals",
+    "metrics": {
+      "bronze_rows": 500,
+      "silver_rows": 490,
+      "bronze_minus_silver_explained_by_dups": 0,
+      "gold_dropout_enrollments_minus_silver": 0,
+      "gold_dropout_dropped_minus_silver": 0,
+      "gold_daily_completed_minus_silver": 0
+    },
+    "passed": true
+  },
+  {
+    "check": "6_coverage",
+    "description": "all categories and statuses present; silver and gold_dropout cover the same days and date span",
+    "metrics": {
+      "missing_categories_silver": [],
+      "missing_categories_gold": [],
+      "missing_statuses": [],
+      "silver_days_without_dropout_row": 0,
+      "dropout_rows_without_silver_day": 0,
+      "silver_date_span": [
+        "2024-01-01",
+        "2024-06-30"
+      ],
+      "gold_date_span": [
+        "2024-01-01",
+        "2024-06-30"
+      ]
+    },
+    "passed": true
+  }
+]

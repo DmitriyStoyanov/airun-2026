@@ -1,0 +1,58 @@
+CLEAN: {1: {'violations': 0, 'pass': True}, 2: {'violations': 8, 'pass': False}, 3: {'violations': 0, 'pass': True}, 4: {'violations': 0, 'pass': True}, 5: {'violations': 0, 'pass': True}, 6: {'violations': 0, 'pass': True}, 7: {'violations': 0, 'pass': True}, 8: {'violations': 0, 'pass': True}} score 7
+FORCE 1: during=6 tripped=[1, 2] new=[1]
+FORCE 2: skipped, red on clean data
+FORCE 3: during=6 tripped=[2, 3] new=[3]
+FORCE 4: during=6 tripped=[2, 4] new=[4]
+FORCE 5: during=6 tripped=[2, 5] new=[5]
+FORCE 6: during=6 tripped=[2, 6] new=[6]
+FORCE 7: during=6 tripped=[2, 7] new=[7]
+AFTER: 7
+{
+  "gold1": [
+    {
+      "date": "2024-01-02",
+      "groups_pd": 2,
+      "groups_sql": 2,
+      "sum_revenue_pd": 397.6,
+      "sum_revenue_sql": 397.6,
+      "orders_pd": 2,
+      "orders_sql": 2,
+      "max_group_rev_diff": 0.0,
+      "max_group_cnt_diff": 0,
+      "all_groups_matched": true
+    },
+    {
+      "date": "2024-07-04",
+      "groups_pd": 2,
+      "groups_sql": 2,
+      "sum_revenue_pd": 222.66,
+      "sum_revenue_sql": 222.66,
+      "orders_pd": 2,
+      "orders_sql": 2,
+      "max_group_rev_diff": 0.0,
+      "max_group_cnt_diff": 0,
+      "all_groups_matched": true
+    }
+  ],
+  "gold2": [
+    {
+      "date": "2024-01-02",
+      "total_pd": 2,
+      "total_sql": 2,
+      "returned_pd": 0,
+      "returned_sql": 0,
+      "pct_pd": 0.0,
+      "pct_sql": 0.0
+    },
+    {
+      "date": "2024-07-04",
+      "total_pd": 2,
+      "total_sql": 2,
+      "returned_pd": 0,
+      "returned_sql": 0,
+      "pct_pd": 0.0,
+      "pct_sql": 0.0
+    }
+  ]
+}
+span: {'min': '2024-01-02', 'max': '2024-12-31', 'days': 364}

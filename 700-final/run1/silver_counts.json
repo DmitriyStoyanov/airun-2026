@@ -1,0 +1,44 @@
+{
+  "bronze_rows": 500,
+  "null_amount_rows": 25,
+  "after_null_drop": 475,
+  "non_numeric_amount_after_null_drop": 0,
+  "dedup_tie_groups": 0,
+  "silver_rows": 463,
+  "silver_distinct_order_id": 463,
+  "silver_null_order_date": 0,
+  "silver_negative_amount_rows": 10,
+  "silver_negative_by_status": [
+    [
+      "completed",
+      9
+    ],
+    [
+      "returned",
+      1
+    ]
+  ],
+  "silver_status_split": [
+    [
+      "completed",
+      371
+    ],
+    [
+      "pending",
+      22
+    ],
+    [
+      "returned",
+      70
+    ]
+  ],
+  "dropped_total": 37,
+  "dropped_by_dedup_after_null": 12,
+  "dup_extra_rows_in_bronze": 15,
+  "null_and_dup_extra": 2,
+  "dup_extra_nonnull_sibling_null": 1,
+  "overlap_formula_term": 3,
+  "reconcile": "500 - 25 - 15 + 3 = 463; distinct dropped = 37 (500 - 463)",
+  "gold_daily_sales_by_category_rows": 365,
+  "gold_returns_rate_rows": 271
+}

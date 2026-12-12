@@ -1,0 +1,34 @@
+bronze rows: 500
+distinct order_id: 485
+
+NULL / blank count per column:
+  order_id: 0
+  customer_id: 0
+  region: 0
+  order_date: 0
+  product_category: 0
+  amount: 25
+  quantity: 0
+  status: 0
+
+amount null rows: 25
+negative amount rows: 10
+negative amount status split: [('completed', 9), ('returned', 1)]
+
+order_id duplicate keys (rows sharing an order_id, count of such ids): 15
+extra rows beyond first per order_id: 15
+
+order_date format counts:
+  YYYY-MM-DD: 161
+  NN/NN/YYYY: 170
+  Mon DD YYYY: 169
+  other: []
+  NN/NN/YYYY first-field > 12 (day-first evidence): 104
+  NN/NN/YYYY second-field > 12 (month-first evidence): 0
+
+status values: [('completed', 400), ('pending', 25), ('returned', 75)]
+region values: [('East', 125), ('North', 125), ('South', 125), ('West', 125)]
+category values: [('Clothing', 101), ('Electronics', 105), ('Food', 102), ('Home', 90), ('Sports', 102)]
+
+overlap: rows that are both null-amount AND in a duplicate order_id group:
+4

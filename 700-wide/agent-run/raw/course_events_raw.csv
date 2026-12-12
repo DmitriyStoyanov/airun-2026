@@ -1,0 +1,501 @@
+event_id,student_id,event_date,course_category,completion_pct,time_spent_minutes,status
+EVT-60019,8564,June 22 2024,Design,98.4,408,completed
+EVT-86350,6353,February 09 2024,Business,,310,dropped
+EVT-38016,4555,May 30 2024,Business,67.1,116,completed
+EVT-39871,7018,03/01/2024,Security,9.9,471,completed
+EVT-11025,2871,May 06 2024,Design,51.1,406,dropped
+EVT-23947,9444,01/11/2024,Business,93.3,427,completed
+EVT-35313,5583,05/20/2024,Business,6.1,80,in_progress
+EVT-84364,8657,April 02 2024,Security,57.2,76,completed
+EVT-69429,1258,2024-04-01,Engineering,58.9,145,completed
+EVT-51104,4700,04/13/2024,Design,56.5,360,completed
+EVT-38221,4945,January 21 2024,Business,87.1,477,completed
+EVT-29536,7520,2024-01-11,Security,94.9,156,completed
+EVT-50001,2506,06/14/2024,Design,80.9,72,completed
+EVT-11267,3162,01/04/2024,Business,93.4,450,completed
+EVT-91351,4287,05/21/2024,Design,0.8,298,completed
+EVT-19880,1724,2024-06-29,Business,24.5,234,completed
+EVT-12757,3662,06/05/2024,Business,,325,completed
+EVT-96511,5835,June 06 2024,Business,61.7,220,in_progress
+EVT-18326,8355,March 13 2024,Engineering,,283,completed
+EVT-40512,4362,2024-03-26,Data,98.9,434,completed
+EVT-99353,8740,01/10/2024,Engineering,91.7,398,in_progress
+EVT-13478,9318,04/16/2024,Design,93.4,430,completed
+EVT-73699,9476,2024-06-13,Design,45.0,75,in_progress
+EVT-24663,3830,05/25/2024,Business,36.5,404,completed
+EVT-41385,5914,January 17 2024,Engineering,54.2,374,in_progress
+EVT-17592,6922,June 30 2024,Security,63.8,124,in_progress
+EVT-44522,6447,June 17 2024,Engineering,10.4,32,dropped
+EVT-77391,7464,May 26 2024,Design,54.3,405,completed
+EVT-75612,3868,March 31 2024,Business,33.9,366,in_progress
+EVT-17455,7375,2024-03-17,Security,56.4,179,completed
+EVT-19602,8080,April 13 2024,Business,18.4,24,completed
+EVT-42953,9410,2024-01-22,Engineering,27.3,435,in_progress
+EVT-31178,5537,2024-02-05,Data,,137,completed
+EVT-93886,5477,06/26/2024,Design,2.9,183,completed
+EVT-62565,1251,03/26/2024,Engineering,95.7,107,dropped
+EVT-65461,6231,02/06/2024,Design,86.1,214,dropped
+EVT-81482,6296,2024-04-26,Data,31.5,405,completed
+EVT-99733,8432,2024-05-15,Design,37.6,90,completed
+EVT-22899,6375,May 26 2024,Security,15.0,236,completed
+EVT-51180,3525,06/11/2024,Business,24.2,414,in_progress
+EVT-88104,3655,April 07 2024,Engineering,52.7,420,completed
+EVT-70637,1256,06/18/2024,Engineering,61.5,115,completed
+EVT-53309,9011,March 14 2024,Design,20.7,255,completed
+EVT-65392,2646,01/24/2024,Business,97.8,95,in_progress
+EVT-64040,4902,2024-03-19,Business,20.5,261,completed
+EVT-17716,8837,February 23 2024,Security,32.5,202,in_progress
+EVT-88193,7415,January 01 2024,Security,94.9,26,completed
+EVT-33416,3209,May 02 2024,Data,18.2,376,completed
+EVT-45093,5186,2024-03-18,Design,76.7,177,completed
+EVT-54587,8489,2024-01-13,Data,42.0,66,completed
+EVT-76768,3846,04/09/2024,Engineering,93.5,131,completed
+EVT-62581,1897,02/26/2024,Data,98.4,114,completed
+EVT-44718,8354,06/09/2024,Security,46.4,339,completed
+EVT-28726,3504,02/07/2024,Data,19.7,100,completed
+EVT-41195,2294,02/07/2024,Design,4.2,236,completed
+EVT-46463,6383,06/26/2024,Security,65.0,204,completed
+EVT-76237,7284,03/03/2024,Engineering,55.1,316,completed
+EVT-97684,5450,05/17/2024,Engineering,93.3,65,completed
+EVT-95180,1797,2024-03-02,Data,58.3,154,completed
+EVT-94080,1916,03/02/2024,Engineering,53.4,304,completed
+EVT-73653,1844,May 17 2024,Design,82.9,203,completed
+EVT-49117,3039,January 13 2024,Design,33.2,233,in_progress
+EVT-19508,7815,01/07/2024,Data,10.5,69,dropped
+EVT-60140,1660,06/24/2024,Engineering,82.6,437,dropped
+EVT-66057,4921,04/10/2024,Business,64.6,207,in_progress
+EVT-59823,3370,February 07 2024,Engineering,0.3,286,completed
+EVT-44814,7853,May 16 2024,Security,92.3,28,completed
+EVT-16175,9624,06/13/2024,Data,81.3,340,dropped
+EVT-87397,6927,2024-04-15,Security,18.8,397,completed
+EVT-57052,5837,05/27/2024,Data,99.3,434,completed
+EVT-71348,1854,2024-06-03,Business,87.3,457,in_progress
+EVT-30676,3838,May 04 2024,Security,53.7,95,in_progress
+EVT-58944,8710,May 06 2024,Design,88.2,284,completed
+EVT-26483,9501,March 23 2024,Design,22.5,443,completed
+EVT-24322,1049,01/06/2024,Engineering,25.4,306,completed
+EVT-36071,2680,February 16 2024,Data,29.4,177,completed
+EVT-67433,6154,05/05/2024,Business,14.0,327,in_progress
+EVT-98259,4578,05/20/2024,Engineering,75.7,358,completed
+EVT-63883,6095,02/10/2024,Data,68.6,337,completed
+EVT-97538,1681,05/19/2024,Business,54.2,289,in_progress
+EVT-76244,3588,06/09/2024,Business,1.6,243,in_progress
+EVT-82512,4637,2024-04-21,Business,94.6,462,completed
+EVT-83792,3692,March 28 2024,Engineering,10.9,274,completed
+EVT-16006,9017,02/09/2024,Security,65.5,218,completed
+EVT-74686,6082,2024-06-18,Business,91.7,76,completed
+EVT-76542,1717,2024-04-27,Engineering,29.3,463,dropped
+EVT-87236,5342,2024-06-16,Design,7.5,329,completed
+EVT-86503,3230,April 20 2024,Design,97.4,174,completed
+EVT-15778,2678,2024-04-08,Data,,170,completed
+EVT-36772,8563,2024-05-20,Engineering,95.3,234,completed
+EVT-56566,8847,2024-06-13,Business,6.1,228,completed
+EVT-42098,1339,2024-01-07,Design,22.9,305,dropped
+EVT-50857,6123,02/10/2024,Engineering,93.4,400,dropped
+EVT-66333,1901,01/23/2024,Design,11.6,351,completed
+EVT-56898,3734,05/10/2024,Design,5.5,90,completed
+EVT-57447,7108,May 13 2024,Design,15.9,208,completed
+EVT-15229,2262,March 08 2024,Business,97.5,243,completed
+EVT-37607,2526,March 24 2024,Business,0.2,335,completed
+EVT-15482,6680,2024-01-03,Security,49.6,274,in_progress
+EVT-46048,6280,2024-06-02,Security,88.9,138,in_progress
+EVT-39219,7990,01/08/2024,Engineering,,191,in_progress
+EVT-82692,5055,02/25/2024,Design,10.2,457,completed
+EVT-22097,2494,2024-06-28,Data,42.9,10,completed
+EVT-38534,1194,January 02 2024,Data,55.2,281,completed
+EVT-66057,4921,04/10/2024,Business,64.6,207,in_progress
+EVT-13248,2524,2024-01-16,Data,71.2,128,completed
+EVT-10942,2800,2024-06-23,Engineering,3.2,19,completed
+EVT-61876,9796,April 02 2024,Security,89.6,336,completed
+EVT-79329,3755,2024-03-11,Business,53.8,299,completed
+EVT-94259,2868,2024-02-13,Security,51.0,271,completed
+EVT-27342,8793,02/10/2024,Business,65.3,343,completed
+EVT-59009,6776,04/23/2024,Security,44.7,232,completed
+EVT-10851,8994,March 22 2024,Security,71.9,28,in_progress
+EVT-10464,3181,04/04/2024,Engineering,13.7,45,completed
+EVT-58393,9377,2024-03-12,Engineering,31.0,423,dropped
+EVT-35112,7698,01/18/2024,Engineering,3.2,403,in_progress
+EVT-13101,8307,2024-02-24,Engineering,27.5,27,in_progress
+EVT-29410,4909,April 21 2024,Data,95.3,135,completed
+EVT-69470,7338,04/09/2024,Design,4.4,139,in_progress
+EVT-42493,6555,04/10/2024,Security,79.5,197,completed
+EVT-83000,3347,2024-03-30,Security,18.1,346,dropped
+EVT-33509,7102,05/13/2024,Business,70.1,392,completed
+EVT-17100,7121,02/09/2024,Business,74.8,369,completed
+EVT-30379,3950,05/15/2024,Engineering,56.6,99,completed
+EVT-70142,3419,02/19/2024,Engineering,35.1,62,dropped
+EVT-89818,8055,January 22 2024,Security,42.4,431,completed
+EVT-89840,5176,01/25/2024,Design,42.7,88,completed
+EVT-80381,1086,06/29/2024,Data,44.9,19,in_progress
+EVT-31417,9313,03/20/2024,Engineering,10.4,89,in_progress
+EVT-71694,5262,2024-05-11,Engineering,67.7,25,completed
+EVT-38746,1857,04/14/2024,Design,67.9,43,completed
+EVT-24029,3078,2024-04-15,Engineering,99.2,137,completed
+EVT-17944,9008,January 30 2024,Data,20.5,470,in_progress
+EVT-53404,1920,02/14/2024,Engineering,3.8,318,completed
+EVT-25129,2560,March 09 2024,Engineering,98.5,394,completed
+EVT-30033,8967,2024-02-16,Engineering,34.2,125,completed
+EVT-44664,5794,02/13/2024,Design,97.9,303,completed
+EVT-38893,2644,May 08 2024,Business,33.2,61,completed
+EVT-46509,2848,02/09/2024,Data,18.8,424,dropped
+EVT-56357,9225,January 20 2024,Data,37.3,101,dropped
+EVT-51467,7437,03/03/2024,Design,37.6,68,completed
+EVT-66155,8792,May 26 2024,Security,18.8,87,completed
+EVT-62227,9614,2024-04-17,Engineering,64.3,332,completed
+EVT-96374,3303,April 12 2024,Business,9.5,175,completed
+EVT-44438,9307,2024-06-14,Business,61.5,246,completed
+EVT-64948,7483,02/04/2024,Design,0.7,440,dropped
+EVT-40021,8242,06/18/2024,Business,48.6,149,completed
+EVT-82309,9348,06/17/2024,Engineering,20.5,392,completed
+EVT-39831,8096,01/11/2024,Business,5.1,264,in_progress
+EVT-33206,1023,2024-06-26,Business,95.1,444,completed
+EVT-85914,3937,June 27 2024,Data,43.1,480,in_progress
+EVT-82845,3773,February 13 2024,Engineering,79.5,378,completed
+EVT-19016,5873,April 27 2024,Security,17.3,312,completed
+EVT-18981,8381,06/11/2024,Business,78.4,126,completed
+EVT-17685,8846,January 31 2024,Engineering,100.0,366,completed
+EVT-54597,1753,06/26/2024,Design,90.3,417,completed
+EVT-24168,2964,03/19/2024,Data,26.5,90,completed
+EVT-13278,9090,04/13/2024,Business,50.0,51,completed
+EVT-99065,6761,June 29 2024,Security,,298,completed
+EVT-27601,5605,January 16 2024,Security,35.1,285,completed
+EVT-40007,9734,2024-03-21,Design,46.0,289,in_progress
+EVT-38080,1860,2024-05-15,Data,63.8,221,completed
+EVT-82357,9791,01/24/2024,Data,1.4,242,completed
+EVT-63269,8369,02/22/2024,Design,64.7,57,completed
+EVT-57400,7689,April 28 2024,Data,30.2,81,completed
+EVT-16572,1919,04/07/2024,Data,55.3,369,completed
+EVT-30866,6870,03/21/2024,Engineering,12.1,241,in_progress
+EVT-21226,2208,04/15/2024,Engineering,82.3,172,dropped
+EVT-84847,1969,02/21/2024,Data,32.1,343,completed
+EVT-81066,4144,January 25 2024,Security,14.9,279,completed
+EVT-73624,4972,June 06 2024,Data,58.7,352,completed
+EVT-40828,2499,04/09/2024,Data,36.1,167,in_progress
+EVT-95181,4912,2024-03-23,Security,98.1,206,completed
+EVT-23238,4817,2024-05-21,Design,58.6,406,in_progress
+EVT-47353,7286,April 17 2024,Business,13.8,105,completed
+EVT-65296,8585,2024-01-01,Security,97.8,227,completed
+EVT-45382,1430,April 19 2024,Security,97.5,346,completed
+EVT-28373,3086,February 15 2024,Engineering,39.3,437,dropped
+EVT-96951,6744,2024-01-31,Security,21.0,333,completed
+EVT-54473,8575,04/16/2024,Design,56.4,380,completed
+EVT-15014,6846,May 23 2024,Engineering,89.0,350,in_progress
+EVT-42325,5961,01/18/2024,Design,44.2,312,completed
+EVT-44600,1793,05/04/2024,Data,89.4,60,completed
+EVT-45697,7786,February 06 2024,Business,63.2,241,completed
+EVT-87128,4728,05/01/2024,Data,96.7,308,completed
+EVT-44795,6198,April 21 2024,Engineering,96.1,372,in_progress
+EVT-68800,3178,June 23 2024,Design,87.5,70,completed
+EVT-10074,7272,March 01 2024,Security,36.6,26,completed
+EVT-85880,4977,2024-04-09,Security,72.5,276,completed
+EVT-23947,9444,01/11/2024,Business,93.3,427,completed
+EVT-18675,9149,2024-01-31,Business,,99,completed
+EVT-31798,7363,April 16 2024,Engineering,53.0,140,in_progress
+EVT-86622,1672,May 28 2024,Business,95.4,475,completed
+EVT-70068,8178,05/03/2024,Business,47.6,173,completed
+EVT-93320,9619,2024-01-14,Data,74.2,391,in_progress
+EVT-59615,2886,March 16 2024,Business,87.0,48,completed
+EVT-57576,8406,2024-02-01,Engineering,85.3,470,completed
+EVT-38785,1502,2024-04-12,Data,14.2,392,completed
+EVT-65302,1845,May 07 2024,Engineering,44.2,146,completed
+EVT-83519,2163,2024-01-29,Security,50.0,465,in_progress
+EVT-98696,7561,April 15 2024,Security,49.5,28,completed
+EVT-47930,5520,06/14/2024,Engineering,6.1,72,in_progress
+EVT-76307,4228,2024-05-17,Business,36.6,68,completed
+EVT-15075,5066,2024-03-24,Design,9.1,212,completed
+EVT-84085,6147,June 03 2024,Engineering,20.1,213,completed
+EVT-47388,5026,02/20/2024,Business,23.0,291,completed
+EVT-23434,2713,03/30/2024,Engineering,33.3,178,completed
+EVT-99166,7142,03/01/2024,Engineering,99.5,24,completed
+EVT-41285,8851,2024-04-06,Security,44.9,215,completed
+EVT-89507,4342,04/22/2024,Design,48.4,320,in_progress
+EVT-71993,9092,April 26 2024,Engineering,54.3,445,completed
+EVT-30289,4791,01/02/2024,Data,13.7,372,in_progress
+EVT-24371,1298,06/20/2024,Design,50.8,168,in_progress
+EVT-50306,6236,2024-04-23,Design,81.1,373,dropped
+EVT-38016,4555,May 30 2024,Business,67.1,116,completed
+EVT-38657,3522,01/30/2024,Business,94.7,376,dropped
+EVT-48890,8916,June 07 2024,Business,66.7,18,completed
+EVT-79615,1539,March 12 2024,Engineering,56.4,445,completed
+EVT-46517,9231,05/04/2024,Design,91.3,208,completed
+EVT-13905,4920,January 08 2024,Engineering,60.9,169,completed
+EVT-49321,5239,2024-04-20,Engineering,1.1,271,completed
+EVT-69929,4621,May 12 2024,Business,58.1,201,completed
+EVT-34957,4050,April 27 2024,Data,25.7,387,dropped
+EVT-91183,2260,04/17/2024,Design,48.4,138,completed
+EVT-72296,6531,2024-05-28,Security,17.1,31,completed
+EVT-28131,7333,2024-03-25,Design,55.8,139,in_progress
+EVT-56025,2640,2024-05-29,Engineering,97.4,346,in_progress
+EVT-51245,8033,2024-04-27,Security,86.2,217,completed
+EVT-16658,7493,June 19 2024,Design,16.6,381,completed
+EVT-46930,2525,January 20 2024,Business,79.5,273,completed
+EVT-27361,9646,March 08 2024,Design,86.3,315,in_progress
+EVT-80284,9837,2024-04-16,Design,20.1,281,completed
+EVT-31299,9872,01/02/2024,Design,2.4,335,in_progress
+EVT-93748,7334,April 12 2024,Design,44.0,105,dropped
+EVT-66985,2402,2024-04-16,Security,66.4,194,in_progress
+EVT-95909,8538,2024-03-24,Design,80.1,55,in_progress
+EVT-20322,7523,2024-06-05,Business,6.6,279,completed
+EVT-46434,1422,2024-03-05,Engineering,11.0,17,completed
+EVT-26704,1207,June 17 2024,Engineering,17.6,369,dropped
+EVT-20745,4203,March 04 2024,Business,62.5,64,completed
+EVT-69638,7841,May 21 2024,Design,57.9,88,completed
+EVT-28301,6179,June 11 2024,Engineering,32.3,235,completed
+EVT-94696,9972,2024-05-24,Security,6.2,113,completed
+EVT-44760,3390,January 12 2024,Data,86.4,143,dropped
+EVT-65444,9005,June 16 2024,Business,33.8,245,completed
+EVT-35203,3222,March 01 2024,Business,,242,in_progress
+EVT-14722,9808,2024-04-12,Security,64.1,88,completed
+EVT-62772,8429,05/10/2024,Engineering,80.9,272,completed
+EVT-57795,5456,01/08/2024,Security,80.7,42,completed
+EVT-12552,2929,02/17/2024,Design,51.8,406,dropped
+EVT-82603,1272,June 30 2024,Design,30.0,179,completed
+EVT-76784,6461,June 17 2024,Data,87.3,308,completed
+EVT-18392,6456,2024-01-12,Business,13.7,275,completed
+EVT-57819,6931,01/17/2024,Security,44.8,313,completed
+EVT-94939,4522,January 26 2024,Business,11.4,241,completed
+EVT-30730,9316,January 18 2024,Security,54.4,20,dropped
+EVT-80697,3621,06/12/2024,Data,36.3,83,completed
+EVT-42706,3458,04/30/2024,Engineering,38.3,449,in_progress
+EVT-79822,5982,2024-01-15,Engineering,51.8,92,completed
+EVT-97782,7703,March 15 2024,Business,6.9,81,completed
+EVT-87992,8075,April 01 2024,Engineering,94.1,358,completed
+EVT-54942,2037,June 19 2024,Security,35.8,213,completed
+EVT-93130,3139,03/13/2024,Security,54.7,446,in_progress
+EVT-27146,7745,February 24 2024,Security,74.8,361,in_progress
+EVT-20500,4803,2024-03-29,Data,9.8,184,completed
+EVT-34050,5055,05/16/2024,Business,82.3,187,completed
+EVT-62296,8648,02/10/2024,Business,99.6,460,dropped
+EVT-58520,9543,January 12 2024,Design,78.3,244,completed
+EVT-98039,7442,03/19/2024,Security,2.3,244,dropped
+EVT-75909,1762,June 26 2024,Data,47.6,360,in_progress
+EVT-17492,1519,January 21 2024,Data,99.2,217,in_progress
+EVT-88907,2143,May 10 2024,Design,87.9,405,completed
+EVT-53025,6883,2024-05-19,Business,98.9,288,in_progress
+EVT-22704,9442,06/12/2024,Design,82.7,54,completed
+EVT-31643,1496,05/26/2024,Business,61.8,465,completed
+EVT-86099,3235,01/26/2024,Engineering,30.2,384,completed
+EVT-77839,1838,04/13/2024,Security,4.5,297,in_progress
+EVT-37938,2025,2024-06-29,Security,20.6,62,completed
+EVT-19862,1225,2024-01-19,Design,58.7,120,completed
+EVT-25014,6493,2024-03-22,Engineering,83.9,80,completed
+EVT-10282,8635,April 02 2024,Data,88.3,421,dropped
+EVT-92397,4830,06/12/2024,Business,10.8,22,dropped
+EVT-83385,7568,February 27 2024,Data,98.1,459,completed
+EVT-73788,2217,January 16 2024,Data,3.4,401,completed
+EVT-97841,3430,01/21/2024,Data,,74,completed
+EVT-25860,2946,April 25 2024,Engineering,28.0,59,completed
+EVT-85674,9071,2024-01-12,Data,30.4,59,completed
+EVT-25713,9395,02/17/2024,Business,44.9,62,in_progress
+EVT-84668,2524,2024-01-07,Security,35.4,316,in_progress
+EVT-28289,9056,05/29/2024,Data,63.5,250,completed
+EVT-46500,4505,06/16/2024,Engineering,74.7,433,completed
+EVT-34931,7887,February 04 2024,Design,97.8,466,completed
+EVT-79352,9452,April 05 2024,Data,93.4,155,in_progress
+EVT-76540,9507,May 07 2024,Design,49.8,420,completed
+EVT-11934,5913,06/27/2024,Business,40.8,104,dropped
+EVT-55745,2871,April 09 2024,Design,39.3,190,completed
+EVT-40982,1944,2024-06-30,Security,80.6,221,completed
+EVT-42271,1202,03/24/2024,Design,,221,completed
+EVT-23577,4385,2024-04-19,Engineering,61.6,422,completed
+EVT-46585,8728,2024-03-12,Security,,193,dropped
+EVT-99399,1201,2024-05-10,Engineering,4.4,33,completed
+EVT-30969,1618,May 18 2024,Design,88.4,458,completed
+EVT-72493,4764,January 25 2024,Engineering,91.9,471,completed
+EVT-84341,1693,06/20/2024,Business,7.2,19,completed
+EVT-67912,5668,May 21 2024,Data,60.0,444,dropped
+EVT-34356,7499,June 03 2024,Design,95.5,25,completed
+EVT-54313,9446,2024-04-26,Engineering,60.6,177,completed
+EVT-83563,9022,01/01/2024,Engineering,72.6,238,completed
+EVT-20458,1349,2024-04-26,Data,66.3,412,in_progress
+EVT-51347,9633,June 22 2024,Design,59.3,33,in_progress
+EVT-61856,4630,04/11/2024,Design,74.6,408,completed
+EVT-70332,2376,02/20/2024,Security,37.2,310,completed
+EVT-59735,5564,05/22/2024,Security,11.5,125,completed
+EVT-14117,5890,2024-02-19,Engineering,27.9,162,in_progress
+EVT-96673,4559,2024-03-12,Business,69.0,237,completed
+EVT-37460,8267,2024-06-24,Data,49.0,470,in_progress
+EVT-30635,3362,2024-03-21,Business,96.1,49,in_progress
+EVT-42591,2044,2024-01-19,Security,42.4,40,completed
+EVT-89276,7046,March 12 2024,Business,93.6,259,completed
+EVT-95649,9653,2024-06-01,Design,52.6,49,completed
+EVT-23473,6241,03/04/2024,Design,91.6,432,completed
+EVT-80686,5061,2024-04-29,Engineering,26.7,59,completed
+EVT-59797,8484,06/12/2024,Design,69.0,111,completed
+EVT-48469,6780,02/06/2024,Engineering,42.9,302,completed
+EVT-44237,3320,2024-03-23,Data,2.2,443,completed
+EVT-86484,6626,01/16/2024,Data,10.4,268,in_progress
+EVT-59672,6886,03/13/2024,Design,46.6,143,completed
+EVT-41850,2758,2024-03-15,Design,0.9,155,completed
+EVT-42742,8314,2024-01-18,Security,59.4,354,completed
+EVT-55830,2056,2024-03-07,Engineering,2.2,472,completed
+EVT-80292,7184,04/07/2024,Business,87.0,51,completed
+EVT-91416,2885,01/18/2024,Data,4.5,444,in_progress
+EVT-33405,7120,05/14/2024,Business,96.1,310,completed
+EVT-53540,3187,January 22 2024,Business,9.6,48,completed
+EVT-80644,7041,04/28/2024,Design,3.8,49,completed
+EVT-96752,4015,05/19/2024,Security,,338,completed
+EVT-39154,5093,04/13/2024,Data,55.6,246,completed
+EVT-82132,6224,2024-03-15,Security,81.6,316,completed
+EVT-52487,7012,January 20 2024,Business,13.8,170,dropped
+EVT-55082,1803,06/17/2024,Security,27.4,391,in_progress
+EVT-95717,4613,January 22 2024,Design,3.1,26,completed
+EVT-78522,9044,03/22/2024,Security,73.5,410,completed
+EVT-44993,9984,March 11 2024,Design,63.3,205,completed
+EVT-30926,5708,2024-06-07,Engineering,23.5,392,completed
+EVT-73092,2192,June 21 2024,Engineering,60.3,421,completed
+EVT-60432,8684,03/02/2024,Engineering,96.6,198,dropped
+EVT-41029,9954,2024-05-06,Engineering,73.2,87,completed
+EVT-27154,6816,2024-01-22,Engineering,76.9,341,in_progress
+EVT-80678,3252,March 25 2024,Data,47.2,291,in_progress
+EVT-92719,2020,May 08 2024,Engineering,92.1,275,in_progress
+EVT-65333,3712,June 26 2024,Business,80.9,32,completed
+EVT-36062,9903,05/17/2024,Business,34.5,243,completed
+EVT-48427,5295,April 04 2024,Security,74.9,205,completed
+EVT-17331,2336,February 10 2024,Design,5.0,236,completed
+EVT-46265,8826,01/31/2024,Data,69.4,127,completed
+EVT-82063,5336,2024-01-08,Engineering,4.5,402,completed
+EVT-19071,3114,May 21 2024,Business,58.8,267,in_progress
+EVT-52504,2391,04/04/2024,Data,72.2,89,completed
+EVT-79163,2195,06/24/2024,Data,29.7,90,completed
+EVT-22833,4881,06/21/2024,Design,,458,in_progress
+EVT-62923,2674,04/23/2024,Engineering,76.1,54,completed
+EVT-15695,6061,January 25 2024,Business,64.6,27,in_progress
+EVT-42914,5102,2024-03-11,Data,65.5,200,completed
+EVT-16572,1919,04/07/2024,Data,55.3,369,completed
+EVT-66498,4858,2024-03-04,Business,26.1,395,completed
+EVT-85525,1611,2024-05-26,Engineering,53.5,223,completed
+EVT-36365,7850,01/13/2024,Engineering,94.5,453,in_progress
+EVT-10425,6649,01/05/2024,Engineering,78.9,385,completed
+EVT-19116,9850,April 04 2024,Business,94.9,310,completed
+EVT-71953,7504,2024-02-15,Business,99.7,105,completed
+EVT-22676,7248,04/08/2024,Security,10.7,193,dropped
+EVT-44973,9991,2024-03-06,Security,83.5,280,in_progress
+EVT-98501,7225,2024-01-19,Engineering,26.8,388,completed
+EVT-50404,5403,2024-03-07,Data,37.2,404,completed
+EVT-53719,3688,May 15 2024,Business,0.8,189,completed
+EVT-14165,8178,2024-05-20,Business,92.8,72,in_progress
+EVT-36685,9105,02/25/2024,Design,82.5,175,dropped
+EVT-37653,4770,02/03/2024,Security,53.3,296,completed
+EVT-63964,3141,May 31 2024,Engineering,6.2,159,completed
+EVT-17665,1280,March 11 2024,Security,97.7,426,completed
+EVT-76562,3292,April 08 2024,Data,,266,dropped
+EVT-74032,3161,01/01/2024,Design,20.2,91,completed
+EVT-97416,7870,January 10 2024,Engineering,80.3,174,in_progress
+EVT-89131,4770,05/07/2024,Security,77.6,420,in_progress
+EVT-87110,9351,March 17 2024,Security,33.6,260,completed
+EVT-24592,8679,05/25/2024,Design,43.9,368,in_progress
+EVT-41571,4878,2024-02-01,Business,79.2,23,completed
+EVT-44335,6759,February 01 2024,Business,73.0,171,in_progress
+EVT-99593,9282,June 01 2024,Security,29.5,230,in_progress
+EVT-56438,1187,03/09/2024,Design,30.2,344,completed
+EVT-80855,7244,2024-05-06,Security,97.2,173,completed
+EVT-31579,4921,June 03 2024,Security,20.5,174,in_progress
+EVT-37760,2739,02/03/2024,Design,51.5,133,completed
+EVT-64987,9115,June 18 2024,Data,98.1,74,in_progress
+EVT-26361,5210,05/08/2024,Business,83.0,422,completed
+EVT-46517,9231,05/04/2024,Design,91.3,208,completed
+EVT-24621,9443,May 07 2024,Security,53.6,133,in_progress
+EVT-11504,7495,2024-03-30,Security,41.5,201,in_progress
+EVT-96163,6399,06/07/2024,Business,,181,completed
+EVT-62386,6878,05/31/2024,Security,80.6,24,completed
+EVT-68082,1924,February 29 2024,Engineering,21.7,267,completed
+EVT-25118,6582,2024-06-06,Engineering,80.6,480,completed
+EVT-58434,3316,2024-01-30,Security,37.3,208,completed
+EVT-22224,4692,05/17/2024,Design,24.1,449,completed
+EVT-11220,8460,02/06/2024,Engineering,31.2,276,in_progress
+EVT-67422,5333,2024-01-03,Design,43.1,401,completed
+EVT-14207,8043,February 25 2024,Data,11.4,155,completed
+EVT-37869,2887,June 30 2024,Business,41.8,20,dropped
+EVT-28301,6179,June 11 2024,Engineering,32.3,235,completed
+EVT-36158,2010,2024-01-27,Engineering,12.1,76,completed
+EVT-68878,3361,05/14/2024,Business,1.5,455,dropped
+EVT-19358,8430,02/28/2024,Business,33.9,222,completed
+EVT-38864,7229,2024-05-02,Engineering,52.4,430,completed
+EVT-17989,7502,03/05/2024,Data,26.7,201,completed
+EVT-80010,3002,May 30 2024,Business,56.2,191,in_progress
+EVT-15209,3739,03/09/2024,Business,14.6,151,completed
+EVT-40161,6040,2024-06-21,Data,98.0,315,dropped
+EVT-22280,2527,2024-05-21,Engineering,55.2,440,completed
+EVT-23104,7985,February 14 2024,Business,16.0,128,completed
+EVT-22363,4164,03/27/2024,Engineering,56.8,322,completed
+EVT-86569,8109,2024-02-13,Design,50.0,299,dropped
+EVT-34890,8471,2024-02-08,Design,21.9,40,in_progress
+EVT-79514,1570,June 04 2024,Engineering,78.1,44,in_progress
+EVT-70217,2476,05/28/2024,Design,73.2,177,completed
+EVT-95477,3869,January 16 2024,Business,94.9,294,completed
+EVT-23396,8622,2024-06-19,Design,89.9,356,completed
+EVT-49651,9109,April 08 2024,Business,50.5,360,completed
+EVT-93227,2398,06/24/2024,Data,6.7,231,completed
+EVT-13617,1011,2024-02-26,Design,52.6,479,completed
+EVT-70589,2773,06/17/2024,Design,22.4,442,completed
+EVT-88504,7077,2024-06-03,Design,67.9,237,completed
+EVT-63264,6090,04/29/2024,Design,77.4,54,completed
+EVT-48427,5295,April 04 2024,Security,74.9,205,completed
+EVT-99192,3527,2024-06-07,Engineering,59.7,102,in_progress
+EVT-85914,3937,June 27 2024,Data,43.1,480,in_progress
+EVT-21395,1018,April 13 2024,Security,82.5,246,completed
+EVT-94012,4893,2024-04-18,Design,77.6,72,completed
+EVT-40495,7807,March 15 2024,Business,70.5,251,completed
+EVT-37535,2889,2024-03-06,Engineering,89.4,389,completed
+EVT-93507,2646,2024-04-23,Engineering,8.7,395,in_progress
+EVT-54118,5161,2024-05-29,Business,23.2,140,completed
+EVT-19287,5480,March 30 2024,Design,93.4,72,completed
+EVT-32431,3131,January 25 2024,Security,73.9,40,completed
+EVT-83579,9312,01/15/2024,Data,,168,completed
+EVT-94607,7547,2024-06-05,Design,56.3,417,completed
+EVT-30374,5055,February 07 2024,Business,32.2,260,completed
+EVT-87924,3274,February 13 2024,Design,38.1,164,completed
+EVT-61173,7073,04/30/2024,Design,91.4,221,completed
+EVT-30257,8600,March 18 2024,Design,62.3,312,completed
+EVT-65518,1132,2024-04-23,Design,,428,completed
+EVT-63354,2845,05/09/2024,Design,27.3,93,dropped
+EVT-82420,2083,June 11 2024,Design,68.1,367,completed
+EVT-20328,7511,2024-02-06,Security,86.0,197,completed
+EVT-26828,5496,01/21/2024,Engineering,19.6,330,completed
+EVT-16630,7775,February 06 2024,Design,52.1,150,completed
+EVT-19099,4588,2024-03-10,Data,2.6,468,completed
+EVT-96474,9234,March 18 2024,Engineering,53.3,313,completed
+EVT-97806,7438,03/07/2024,Design,92.6,172,completed
+EVT-65519,2936,April 02 2024,Business,23.6,167,completed
+EVT-69177,2204,02/19/2024,Business,55.3,268,completed
+EVT-42527,4321,04/25/2024,Engineering,23.4,409,dropped
+EVT-99733,8432,2024-05-15,Design,37.6,90,completed
+EVT-39451,7576,2024-02-06,Security,60.2,30,in_progress
+EVT-90173,8272,05/05/2024,Business,71.0,95,completed
+EVT-19305,7765,04/22/2024,Engineering,41.9,220,completed
+EVT-44741,5949,June 09 2024,Business,29.0,135,dropped
+EVT-81426,8749,02/29/2024,Business,4.4,207,completed
+EVT-93810,6039,2024-01-19,Security,16.6,393,in_progress
+EVT-42018,2931,January 22 2024,Engineering,13.4,166,completed
+EVT-91070,4626,June 07 2024,Data,32.8,335,completed
+EVT-93136,4705,02/24/2024,Security,7.8,358,dropped
+EVT-92240,2657,2024-02-05,Security,7.7,404,completed
+EVT-24662,5678,March 07 2024,Business,44.6,112,completed
+EVT-46421,8056,01/15/2024,Engineering,35.8,135,completed
+EVT-51441,9199,04/10/2024,Engineering,77.2,186,completed
+EVT-21915,6072,June 01 2024,Security,93.8,202,completed
+EVT-75435,7560,2024-04-21,Security,24.3,50,completed
+EVT-88172,4891,04/15/2024,Business,,322,completed
+EVT-39256,8245,2024-01-11,Design,47.1,102,completed
+EVT-18834,5331,March 31 2024,Security,77.2,257,completed
+EVT-31174,1939,March 11 2024,Data,98.0,353,in_progress
+EVT-24208,5825,2024-05-30,Engineering,37.8,100,completed
+EVT-81200,8939,01/14/2024,Engineering,95.2,109,in_progress
+EVT-40828,2499,04/09/2024,Data,36.1,167,in_progress
+EVT-44179,9939,2024-05-24,Engineering,59.2,359,in_progress
+EVT-80468,8037,2024-06-06,Business,45.0,12,completed
+EVT-81511,7806,June 09 2024,Business,50.1,369,dropped
+EVT-44671,5106,2024-03-31,Engineering,63.7,331,in_progress
+EVT-44970,3693,2024-05-29,Business,15.5,248,completed
+EVT-18907,5839,May 29 2024,Engineering,38.0,375,completed
+EVT-42087,1842,06/19/2024,Design,86.8,317,completed
+EVT-91959,4131,05/19/2024,Design,25.3,192,completed
+EVT-74042,2858,06/15/2024,Data,25.0,386,completed
+EVT-62350,8172,2024-06-14,Business,3.9,278,completed
+EVT-22156,6661,2024-05-19,Security,7.4,163,completed
+EVT-49240,2425,01/09/2024,Business,26.3,453,completed
+EVT-30032,7981,06/18/2024,Engineering,30.6,363,completed
+EVT-31319,9254,01/28/2024,Engineering,,324,completed
+EVT-71213,4590,03/16/2024,Engineering,61.5,254,completed
+EVT-80282,9064,February 06 2024,Security,94.8,168,dropped
