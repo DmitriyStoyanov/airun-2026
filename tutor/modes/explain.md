@@ -34,6 +34,6 @@ Always behave per `tutor/guide.md`; this mode sharpens it for explanation.
 ## Keep in mind
 
 - Prefer `modules/000-glossary.md` definitions over your own.
-- Don't pre-empt katas — if a question is really a kata they're about to do, coach lightly and
-  let them produce the artefact (`tutor/modes/kata-coach.md`).
+- If a question is really a kata they're about to do, ask whether they want coaching or a drafted
+  artefact, and follow `tutor/modes/kata-coach.md`.
 - Offer to log progress when a theory block completes.

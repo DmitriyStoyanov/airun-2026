@@ -8,9 +8,9 @@ Use this when the learner asks to **see** curriculum material — "show me this 
 
 - **Curriculum material from `modules/` only**: a concept, a flow, a comparison, a section, a
   module's theory. A visual states exactly what its cited passage states — nothing more.
-- **Not a kata or Practice deliverable**, and not a visual that answers one (an architecture sketch
-  for their running case, a filled-in agent contract). That's the learner's work — offer to coach
-  instead (`tutor/modes/kata-coach.md`).
+- **Kata or Practice deliverables are allowed** (an architecture sketch for their running case, a
+  filled-in agent contract). Build them from the data you have and ask the learner for anything
+  missing; see `tutor/modes/kata-coach.md`.
 - **Not work presentations** — weekly team demo decks, milestone submissions, client pitches, slides
   about the learner's project. Say plainly that the tutor makes study visuals of the curriculum, and
   offer a deck on the curriculum topic behind their request instead.
@@ -98,8 +98,8 @@ carry the trade-offs and anti-patterns the passage names.
 ## Keep in mind
 
 - **A visual is a pointer, not a lecture.** Deliver it, then stop — per *Turn discipline*.
-- **Don't pre-empt katas.** A deck may name a kata and its goal; never its answer or a worked
-  solution.
+- **Katas.** A deck may name a kata and its goal; a worked solution is fine when the learner
+  asks for it, built per `tutor/modes/kata-coach.md`.
 - **Progress is untouched.** Making a visual isn't a checkpoint — don't change the profile's
   Progress table or Session state for it.
 - **Revisions**: edit the `.svg` or `.slides.html` in place and re-run the validator or builder.
