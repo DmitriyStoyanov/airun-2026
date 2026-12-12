@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K 3.W.6 lo-fi mockup: graded confidence label</title>
+<style>
+  /* Lo-fi on purpose: grey, system font, no branding, no green. */
+  body { font: 15px/1.4 system-ui, sans-serif; background: #eee; color: #222; margin: 0; padding: 16px; }
+  .demo { max-width: 420px; margin: 0 auto 10px; background: #fff8c5; border: 1px dashed #999; padding: 8px 10px; font-size: 13px; }
+  .demo b { display: block; margin-bottom: 4px; }
+  .demo button { font: inherit; font-size: 12px; margin: 2px 2px 0 0; padding: 3px 7px; border: 1px solid #888; background: #fff; cursor: pointer; }
+  .demo button.on { background: #444; color: #fff; }
+  .phone { max-width: 420px; margin: 0 auto; background: #fff; border: 2px solid #555; min-height: 560px; padding: 14px; box-sizing: border-box; }
+  .screen { display: none; }
+  .screen.active { display: block; }
+  .tag { font-size: 11px; color: #777; text-transform: uppercase; letter-spacing: .05em; }
+  h1 { font-size: 18px; margin: 4px 0 10px; }
+  .img { background: #ddd; height: 90px; border: 1px solid #bbb; display: flex; align-items: center; justify-content: center; color: #888; margin-bottom: 10px; }
+  .store { border: 1px solid #999; padding: 10px; margin-bottom: 10px; }
+  .store .name { font-weight: 600; }
+  .label { display: inline-block; padding: 3px 8px; border: 2px solid #444; font-weight: 600; margin: 6px 0 2px; cursor: pointer; }
+  .label.likely { background: #fff; }
+  .label.low { background: #e6e6e6; border-style: dashed; }
+  .label.check { background: #444; color: #fff; }
+  .meta { font-size: 13px; color: #555; }
+  .disc { font-size: 12px; color: #555; margin-top: 4px; }
+  .pop { display: none; margin-top: 6px; padding: 6px 8px; background: #f3f3f3; border: 1px solid #bbb; font-size: 13px; }
+  .pop.open { display: block; }
+  .btn { display: block; width: 100%; box-sizing: border-box; text-align: center; padding: 10px; margin-top: 8px; border: 2px solid #444; background: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  .btn.primary { background: #444; color: #fff; }
+  .btn.ghost { font-weight: 400; border-color: #999; }
+  .next { margin-top: 8px; font-size: 14px; }
+  .skel { height: 14px; background: #ddd; width: 55%; margin: 8px 0; }
+  .row { display: flex; gap: 8px; }
+  .row .btn { margin-top: 8px; }
+  .log { margin-top: 12px; font: 12px/1.4 ui-monospace, monospace; background: #f3f3f3; border: 1px dashed #999; padding: 6px 8px; display: none; }
+  .map { font-size: 12px; color: #666; max-width: 420px; margin: 12px auto 0; }
+  .map table { border-collapse: collapse; width: 100%; }
+  .map td, .map th { border: 1px solid #bbb; padding: 3px 6px; text-align: left; vertical-align: top; }
+</style>
+</head>
+<body>
+
+<div class="demo">
+  <b>DEMO CONTROL (not part of the product)</b>
+  Model output for this SKU × store:
+  <div id="states"></div>
+</div>
+
+<div class="phone">
+
+  <!-- SCREEN 1: product page -->
+  <div class="screen active" id="s1">
+    <div class="tag">1 / 3 · Product page</div>
+    <h1>Daypack 25 L</h1>
+    <div class="img">[ product image ]</div>
+
+    <div class="store">
+      <div class="name">Store A (your store) · 2.1 km</div>
+      <div id="avail"></div>
+      <div class="disc">Estimate, not a guarantee.</div>
+      <div class="pop" id="pop"></div>
+      <div id="s1actions"></div>
+    </div>
+
+    <div class="meta">Other stores: tap to compare (not in this prototype).</div>
+  </div>
+
+  <!-- SCREEN 2: reserve / confirm -->
+  <div class="screen" id="s2">
+    <div class="tag">2 / 3 · Reserve / confirm</div>
+    <h1 id="s2title">Reserve at Store A</h1>
+    <div class="store">
+      <div>Daypack 25 L · Collect at Store A</div>
+      <div class="meta" id="s2state"></div>
+      <div class="disc">Estimate, not a guarantee.</div>
+    </div>
+    <div class="next" id="s2next"></div>
+    <button class="btn primary" id="s2go">Confirm request</button>
+    <button class="btn ghost" data-go="s1">Back</button>
+  </div>
+
+  <!-- SCREEN 3: pickup confirmation -->
+  <div class="screen" id="s3">
+    <div class="tag">3 / 3 · Pickup confirmation (after you collect)</div>
+    <h1>Pickup at Store A</h1>
+    <div class="store">
+      <div>Daypack 25 L · Store A · order #000000</div>
+      <div class="meta">Show this screen at the pickup counter.</div>
+    </div>
+    <div><b>Was the item there?</b></div>
+    <div class="row">
+      <button class="btn" id="yes">Yes</button>
+      <button class="btn" id="no">No</button>
+    </div>
+    <div class="log" id="log"></div>
+    <button class="btn ghost" data-go="s1" style="margin-top:14px">Restart flow</button>
+  </div>
+
+</div>
+
+<div class="map">
+  <p><b>What this shows vs 04-ai-ac.md</b></p>
+  <table>
+    <tr><th>Screen / state</th><th>AI-AC</th></tr>
+    <tr><td>S1 three bands, no "In stock"</td><td>AI-AC1, AI-AC6</td></tr>
+    <tr><td>S1 "last checked N min ago", tap label for signal age + "can't hold"</td><td>AI-AC4</td></tr>
+    <tr><td>S1 "Check first" + phone, no positive state; also stale/no-score and 4 s timeout</td><td>AI-AC2, AI-AC3</td></tr>
+    <tr><td>S1 "Loading" skeleton</td><td>AI-AC3</td></tr>
+    <tr><td>S2 request wording, no hold promise</td><td>AI-AC6</td></tr>
+    <tr><td>S3 "Was the item there?" and logged fields</td><td>AI-AC5</td></tr>
+  </table>
+</div>
+
+<script>
+  // Placeholder data. Band edges, minutes and the phone number are [P], not Meridian facts.
+  var STATES = [
+    { id: 'likely', name: 'Likely (c=0.91)', label: 'Likely in stock', cls: 'likely', c: 0.91, age: 8 },
+    { id: 'low',    name: 'Low chance (c=0.62)', label: 'Low chance', cls: 'low', c: 0.62, age: 14 },
+    { id: 'check',  name: 'Check first (c=0.31)', label: 'Check first', cls: 'check', c: 0.31, age: 22 },
+    { id: 'stale',  name: 'Signal > 30 min', label: 'Check first', cls: 'check', c: null, age: 47, stale: true },
+    { id: 'timeout',name: 'Scoring timeout (4 s)', label: 'Check first', cls: 'check', c: null, age: null, timeout: true },
+    { id: 'loading',name: 'Loading (< 4 s)', loading: true }
+  ];
+  var PHONE = '+00 000 000 000 [P]';
+  var cur = STATES[0];
+  var shownBand = null;
+
+  function $(id) { return document.getElementById(id); }
+  function show(id) {
+    document.querySelectorAll('.screen').forEach(function (s) { s.classList.remove('active'); });
+    $(id).classList.add('active');
+  }
+
+  function renderStates() {
+    var box = $('states'); box.innerHTML = '';
+    STATES.forEach(function (s) {
+      var b = document.createElement('button');
+      b.textContent = s.name;
+      if (s === cur) b.className = 'on';
+      b.onclick = function () { cur = s; renderStates(); renderS1(); show('s1'); };
+      box.appendChild(b);
+    });
+  }
+
+  function stamp(s) {
+    return s.age === null ? 'No recent stock signal' : 'last checked ' + s.age + ' min ago';
+  }
+
+  function renderS1() {
+    var a = $('avail'), act = $('s1actions'), pop = $('pop');
+    pop.className = 'pop';
+    if (cur.loading) {
+      a.innerHTML = '<div class="skel"></div><div class="skel" style="width:35%"></div>';
+      act.innerHTML = '';
+      return;
+    }
+    a.innerHTML = '<span class="label ' + cur.cls + '" id="lbl">' + cur.label + '</span>' +
+      '<div class="meta">' + stamp(cur) + '</div>';
+    $('lbl').onclick = function () {
+      pop.innerHTML = (cur.age === null ? 'Stock signal age: unknown. ' : 'Stock signal age for this item at this store: ' + cur.age + ' min. ') +
+        'We can’t hold this item for you.';
+      pop.classList.toggle('open');
+    };
+    var html = '';
+    if (cur.cls === 'likely') {
+      html = '<button class="btn primary" data-go="s2">Request to collect here</button>';
+    } else if (cur.cls === 'low') {
+      html = '<div class="next">Ask the store before you travel.</div>' +
+             '<button class="btn" data-go="s2">Request to collect here</button>' +
+             '<button class="btn ghost" data-call="1">Call Store A</button>';
+    } else {
+      html = '<div class="next"><b>Can’t confirm this store right now.</b><br>Ask the store before you travel.</div>' +
+             '<button class="btn primary" data-call="1">Call Store A: ' + PHONE + '</button>' +
+             '<button class="btn ghost" data-go="s2">Request to collect anyway</button>' +
+             '<button class="btn ghost" data-alt="1">See other stores (release 2, not built)</button>';
+    }
+    act.innerHTML = html;
+    shownBand = cur.label;
+  }
+
+  function renderS2() {
+    $('s2state').textContent = cur.label + ' · ' + stamp(cur);
+    var t = 'The store checks your request and confirms by message. We can’t hold this item for you.';
+    if (cur.cls !== 'likely') t = 'This store may not have the item. ' + t + ' If it is not there, the request is cancelled.';
+    $('s2next').textContent = t;
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.dataset.go) {
+      if (t.dataset.go === 's2') renderS2();
+      if (t.dataset.go === 's1') { $('log').style.display = 'none'; }
+      show(t.dataset.go);
+    }
+    if (t.dataset.call) alert('Demo: would dial ' + PHONE);
+    if (t.dataset.alt) alert('Demo: nearest stores is I3, next release.');
+  });
+
+  $('s2go').onclick = function () { show('s3'); };
+  function logIt(found) {
+    var l = $('log');
+    l.style.display = 'block';
+    l.textContent = found
+      ? 'Logged: found=yes. Thanks.'
+      : 'Logged (not shown to shopper): store=A, sku=daypack-25, band="' + shownBand + '", c=' +
+        (cur.c === null ? 'n/a' : cur.c) + ', signal_age=' + (cur.age === null ? 'n/a' : cur.age + ' min') +
+        ', ts=<now>. We’re sorry. Your request is cancelled; ask the counter for alternatives.';
+  }
+  $('yes').onclick = function () { logIt(true); };
+  $('no').onclick = function () { logIt(false); };
+
+  renderStates(); renderS1();
+</script>
+</body>
+</html>
