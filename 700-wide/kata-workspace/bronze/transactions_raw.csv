@@ -1,0 +1,501 @@
+order_id,customer_id,region,order_date,product_category,amount,quantity,status
+ORD-93810,1803,North,Oct 12 2024,Food,222.39,7,returned
+ORD-24592,7965,North,2024-09-22,Food,323.78,7,completed
+ORD-13278,6891,West,12/06/2024,Sports,307.15,2,completed
+ORD-46048,4949,South,Mar 11 2024,Food,389.44,6,completed
+ORD-42098,4897,North,Dec 06 2024,Food,406.21,6,completed
+ORD-39256,8727,East,2024-11-01,Electronics,357.29,4,completed
+ORD-28289,1773,North,Aug 12 2024,Electronics,55.88,8,completed
+ORD-23434,7276,South,2024-02-01,Clothing,240.14,7,completed
+ORD-98696,2813,South,Jan 13 2024,Sports,303.69,6,completed
+ORD-81482,1847,North,25/04/2024,Sports,126.56,8,returned
+ORD-21395,5738,North,2024-02-27,Home,26.06,8,pending
+ORD-87397,9780,West,10/11/2024,Home,115.68,6,returned
+ORD-65302,7621,East,2024-03-16,Clothing,230.17,3,completed
+ORD-44522,7850,East,Apr 13 2024,Electronics,209.9,8,completed
+ORD-13905,7457,East,2024-12-23,Electronics,92.45,8,completed
+ORD-22280,8074,South,2024-10-26,Clothing,413.09,10,completed
+ORD-38657,5619,West,21/03/2024,Clothing,463.21,2,completed
+ORD-40495,2153,East,May 20 2024,Electronics,104.67,5,completed
+ORD-76237,8557,East,07/07/2024,Clothing,465.14,10,completed
+ORD-88907,5053,East,31/08/2024,Electronics,13.84,6,completed
+ORD-13478,5503,West,08/12/2024,Home,462.86,10,pending
+ORD-83563,4337,West,Nov 14 2024,Sports,476.2,1,completed
+ORD-36062,2642,West,23/12/2024,Home,10.97,1,pending
+ORD-95181,9340,East,Jan 15 2024,Food,382.69,8,completed
+ORD-81426,8034,North,Mar 27 2024,Food,485.25,4,returned
+ORD-64987,6794,West,Jul 25 2024,Clothing,453.42,6,returned
+ORD-38893,4621,North,Jan 18 2024,Electronics,485.5,5,completed
+ORD-21915,8404,West,May 10 2024,Food,277.41,5,completed
+ORD-87236,5908,East,2024-02-26,Food,43.69,10,completed
+ORD-46463,4990,North,Dec 07 2024,Electronics,425.65,1,returned
+ORD-10851,5054,South,Jan 24 2024,Food,308.84,8,completed
+ORD-30926,3045,West,2024-02-24,Clothing,309.29,9,returned
+ORD-65392,1829,North,Mar 12 2024,Electronics,211.54,7,completed
+ORD-54597,5991,North,2024-02-24,Home,288.06,4,completed
+ORD-46421,8991,South,27/07/2024,Food,81.02,2,completed
+ORD-48427,1574,North,May 13 2024,Home,371.19,7,completed
+ORD-38221,8724,West,2024-11-29,Home,42.13,5,returned
+ORD-54118,8448,East,05/04/2024,Sports,366.24,2,completed
+ORD-23396,3490,South,Jul 15 2024,Sports,425.24,4,completed
+ORD-22156,6684,South,29/08/2024,Home,238.87,10,completed
+ORD-59797,2487,East,Aug 17 2024,Sports,257.37,3,completed
+ORD-22676,7822,North,2024-10-18,Food,159.55,2,completed
+ORD-57052,7304,West,Mar 14 2024,Sports,484.88,7,pending
+ORD-19116,4190,North,Jul 04 2024,Home,367.9,2,completed
+ORD-89131,1611,North,Oct 20 2024,Home,187.65,10,completed
+ORD-44671,9736,South,2024-11-11,Sports,91.53,9,completed
+ORD-15695,5011,North,Aug 14 2024,Food,113.69,10,completed
+ORD-70217,9038,West,26/08/2024,Home,234.64,10,completed
+ORD-80284,7101,North,12/11/2024,Clothing,471.57,3,completed
+ORD-26361,8005,West,16/08/2024,Sports,368.4,3,completed
+ORD-59615,7839,South,13/12/2024,Home,111.55,4,completed
+ORD-20328,2751,North,16/02/2024,Home,430.48,5,completed
+ORD-82357,4275,East,07/05/2024,Food,192.21,9,completed
+ORD-48427,5200,South,2024-02-11,Sports,426.6,8,completed
+ORD-92397,5480,South,Feb 03 2024,Electronics,124.64,7,completed
+ORD-91070,1394,South,2024-06-21,Electronics,311.24,9,returned
+ORD-57400,5919,South,2024-03-23,Food,463.7,7,completed
+ORD-85674,2388,East,29/05/2024,Home,132.66,4,completed
+ORD-35203,7690,North,09/06/2024,Sports,348.0,5,returned
+ORD-19116,7147,North,15/08/2024,Food,493.72,6,completed
+ORD-16006,9302,North,Dec 12 2024,Home,79.55,1,completed
+ORD-96673,7702,East,2024-11-06,Food,48.76,8,returned
+ORD-39871,4299,South,2024-05-18,Sports,338.73,7,completed
+ORD-47930,9707,North,29/04/2024,Home,173.17,8,returned
+ORD-20458,4697,East,Oct 09 2024,Food,40.27,6,completed
+ORD-40512,3932,East,15/02/2024,Sports,240.28,8,returned
+ORD-23238,9149,West,16/07/2024,Electronics,378.12,10,completed
+ORD-59823,4334,South,03/06/2024,Sports,146.14,6,completed
+ORD-46434,1687,East,Mar 07 2024,Electronics,170.85,5,completed
+ORD-69429,5226,North,13/08/2024,Clothing,423.62,2,returned
+ORD-93320,8161,East,Apr 27 2024,Sports,262.44,8,completed
+ORD-57819,2705,South,Mar 08 2024,Home,422.15,10,completed
+ORD-31319,5166,West,2024-08-27,Sports,225.96,7,completed
+ORD-58520,2169,South,2024-03-04,Home,476.72,9,completed
+ORD-56566,7178,West,Sep 03 2024,Home,327.14,9,completed
+ORD-37460,5281,North,2024-02-29,Clothing,62.37,8,returned
+ORD-97841,3971,East,08/06/2024,Electronics,443.12,6,completed
+ORD-44993,3042,West,2024-10-22,Electronics,247.19,1,completed
+ORD-99593,6080,East,24/03/2024,Clothing,75.11,1,completed
+ORD-94939,7028,North,2024-10-07,Electronics,80.58,3,completed
+ORD-44664,9462,North,21/09/2024,Food,345.33,5,completed
+ORD-89840,4934,South,Nov 26 2024,Home,28.45,8,pending
+ORD-93227,2446,West,Mar 02 2024,Sports,146.86,5,completed
+ORD-32431,8494,North,Sep 18 2024,Food,74.19,1,returned
+ORD-80010,6667,North,2024-12-08,Sports,223.33,3,completed
+ORD-42087,7302,West,06/10/2024,Sports,210.11,10,pending
+ORD-31417,1875,South,2024-03-09,Sports,263.33,10,completed
+ORD-70589,3811,North,Oct 27 2024,Food,143.42,4,returned
+ORD-59735,7910,North,Feb 09 2024,Clothing,20.86,9,returned
+ORD-45382,8490,West,2024-08-03,Sports,309.12,8,completed
+ORD-93886,4916,South,01/07/2024,Clothing,189.99,10,completed
+ORD-83000,8242,North,13/07/2024,Food,327.41,9,completed
+ORD-38785,8575,South,09/07/2024,Electronics,58.79,7,completed
+ORD-99733,4487,West,12/01/2024,Home,11.82,4,completed
+ORD-52504,9082,South,2024-07-04,Home,127.91,7,completed
+ORD-17331,3594,West,08/12/2024,Electronics,230.99,4,completed
+ORD-40021,3156,West,08/06/2024,Clothing,200.07,4,completed
+ORD-14207,7142,North,Apr 11 2024,Food,406.1,7,completed
+ORD-51347,6730,West,Dec 30 2024,Food,192.03,6,pending
+ORD-62581,2257,East,Feb 06 2024,Sports,267.57,6,completed
+ORD-45093,8494,South,2024-06-26,Clothing,298.79,4,completed
+ORD-18675,2799,North,Jul 06 2024,Sports,15.81,5,completed
+ORD-37653,8244,West,23/06/2024,Food,259.99,1,completed
+ORD-84341,1066,West,03/12/2024,Sports,,7,completed
+ORD-51245,8171,West,Jun 03 2024,Clothing,213.53,6,pending
+ORD-37869,8082,North,Dec 22 2024,Electronics,54.64,10,returned
+ORD-95909,8023,West,2024-01-25,Electronics,392.5,6,completed
+ORD-75435,6983,North,25/09/2024,Clothing,471.49,5,completed
+ORD-61856,5244,West,Aug 05 2024,Sports,16.02,1,completed
+ORD-94259,7346,East,29/03/2024,Electronics,302.68,2,completed
+ORD-70142,3494,North,2024-03-24,Clothing,,4,pending
+ORD-28726,8026,East,20/09/2024,Electronics,145.98,4,completed
+ORD-44718,6000,East,Aug 21 2024,Sports,394.84,4,completed
+ORD-28301,5130,South,2024-08-11,Home,318.02,4,completed
+ORD-42325,5550,South,Jan 19 2024,Home,464.94,8,completed
+ORD-83579,6118,North,Aug 06 2024,Home,490.6,2,completed
+ORD-80644,1335,West,Dec 25 2024,Home,25.96,4,returned
+ORD-44438,2258,West,2024-01-07,Home,-225.24,2,completed
+ORD-86622,3209,South,2024-06-20,Electronics,275.76,4,completed
+ORD-66155,2030,East,29/06/2024,Sports,77.64,7,completed
+ORD-86484,4956,North,24/11/2024,Home,171.46,1,completed
+ORD-62350,7015,North,13/04/2024,Home,493.89,4,completed
+ORD-57447,6889,North,Jun 23 2024,Clothing,13.03,1,returned
+ORD-38746,5239,West,Sep 19 2024,Sports,228.99,10,completed
+ORD-28131,8695,East,2024-01-23,Clothing,422.11,8,completed
+ORD-76784,6087,South,Oct 20 2024,Electronics,165.33,3,completed
+ORD-74686,1712,East,2024-10-27,Sports,242.5,2,completed
+ORD-21915,7884,East,20/09/2024,Clothing,489.13,1,completed
+ORD-16175,6171,North,2024-08-25,Electronics,240.06,5,completed
+ORD-24371,6712,East,30/09/2024,Home,69.81,8,completed
+ORD-30033,6088,West,Oct 13 2024,Clothing,30.6,6,completed
+ORD-92240,5982,East,26/11/2024,Sports,472.98,9,returned
+ORD-30969,1815,South,Jun 05 2024,Food,136.58,4,completed
+ORD-99192,6032,West,2024-06-15,Electronics,254.51,3,completed
+ORD-65333,8154,West,21/08/2024,Sports,-49.9,5,returned
+ORD-88172,3735,East,11/03/2024,Food,,3,completed
+ORD-18326,6425,East,Nov 09 2024,Clothing,465.4,10,completed
+ORD-60432,1277,East,Oct 09 2024,Home,253.69,2,completed
+ORD-60019,4127,North,18/08/2024,Food,485.71,5,completed
+ORD-88104,4930,North,2024-04-20,Electronics,,6,completed
+ORD-71348,9844,East,07/05/2024,Home,254.75,1,completed
+ORD-94696,2931,North,2024-06-08,Food,430.47,5,completed
+ORD-42953,3488,North,30/08/2024,Home,,5,completed
+ORD-82512,4676,South,2024-10-11,Sports,143.35,3,returned
+ORD-11504,9933,North,02/09/2024,Home,428.46,2,completed
+ORD-99166,8680,South,2024-12-06,Home,198.0,1,completed
+ORD-25014,1312,North,2024-12-17,Clothing,267.71,1,completed
+ORD-99353,3105,South,2024-09-14,Clothing,488.38,5,completed
+ORD-80381,8395,East,May 15 2024,Food,97.31,1,pending
+ORD-97538,1524,East,Aug 07 2024,Sports,154.19,10,completed
+ORD-94012,8701,West,Jun 04 2024,Food,20.38,3,completed
+ORD-54587,3532,West,2024-08-18,Clothing,198.96,7,completed
+ORD-24621,9258,North,24/10/2024,Home,104.09,7,completed
+ORD-48469,3642,East,May 15 2024,Sports,341.62,5,completed
+ORD-66985,4908,East,04/07/2024,Sports,94.75,9,completed
+ORD-30730,6957,South,2024-01-17,Clothing,339.03,2,returned
+ORD-69470,2136,South,2024-09-26,Home,135.42,3,completed
+ORD-10425,6013,East,2024-06-28,Food,180.83,3,completed
+ORD-44522,5545,North,Jun 17 2024,Food,177.69,2,completed
+ORD-75612,8055,East,2024-07-13,Clothing,359.79,3,completed
+ORD-33416,9964,South,Mar 19 2024,Electronics,235.92,4,completed
+ORD-76542,6978,North,Aug 06 2024,Clothing,183.84,8,completed
+ORD-23947,4682,North,Sep 29 2024,Food,427.05,4,completed
+ORD-91959,4657,West,May 07 2024,Sports,,9,pending
+ORD-49117,4761,West,2024-02-18,Sports,110.85,8,pending
+ORD-93748,8326,South,May 21 2024,Electronics,,10,completed
+ORD-76540,3890,East,2024-03-13,Home,174.61,2,completed
+ORD-89818,2502,North,2024-05-16,Electronics,24.29,10,completed
+ORD-36071,4008,East,2024-08-17,Home,249.83,7,completed
+ORD-30032,1204,East,2024-02-11,Clothing,66.35,10,completed
+ORD-59009,1955,East,2024-09-30,Food,123.04,4,completed
+ORD-31174,1810,West,2024-03-23,Home,374.82,10,returned
+ORD-80697,7943,South,2024-11-23,Food,69.72,6,completed
+ORD-79514,7501,West,25/09/2024,Sports,404.44,1,completed
+ORD-10074,7270,West,2024-04-09,Food,468.77,5,completed
+ORD-88504,5156,South,2024-07-25,Sports,305.23,2,completed
+ORD-52487,7453,West,Feb 10 2024,Home,356.63,10,completed
+ORD-74042,2451,East,2024-02-06,Clothing,358.23,4,completed
+ORD-12552,9105,South,2024-12-15,Home,496.44,3,completed
+ORD-24662,5509,South,2024-10-20,Food,174.06,6,completed
+ORD-57576,9442,South,2024-02-26,Food,85.61,5,completed
+ORD-50306,2370,East,13/04/2024,Electronics,261.99,1,completed
+ORD-41385,5475,West,Mar 13 2024,Electronics,268.96,9,completed
+ORD-17592,7266,South,May 24 2024,Food,93.07,9,completed
+ORD-41571,5460,East,16/04/2024,Electronics,308.49,8,completed
+ORD-84364,5015,East,2024-04-30,Sports,11.99,7,completed
+ORD-20322,2495,West,Jul 12 2024,Sports,464.2,5,completed
+ORD-21226,4429,West,2024-03-10,Home,135.96,6,returned
+ORD-73699,3148,East,19/11/2024,Home,24.58,6,returned
+ORD-19071,3713,East,23/09/2024,Food,58.58,2,completed
+ORD-79822,7153,North,Oct 05 2024,Electronics,,1,returned
+ORD-26483,6672,North,2024-03-03,Clothing,140.58,3,completed
+ORD-26828,6464,East,16/09/2024,Food,21.24,5,completed
+ORD-96474,4256,East,02/11/2024,Sports,143.28,2,completed
+ORD-72296,9637,West,05/03/2024,Clothing,100.51,2,returned
+ORD-82063,1788,South,Oct 01 2024,Food,192.42,9,completed
+ORD-31643,4083,North,May 10 2024,Clothing,195.66,4,completed
+ORD-44741,2062,North,15/10/2024,Electronics,172.81,6,completed
+ORD-79163,4050,North,24/06/2024,Electronics,167.32,6,completed
+ORD-89507,9657,West,Oct 20 2024,Clothing,49.42,8,completed
+ORD-65461,4296,North,23/02/2024,Electronics,17.48,8,completed
+ORD-37760,9177,South,2024-05-22,Electronics,105.05,3,returned
+ORD-80686,5455,North,10/04/2024,Clothing,379.54,9,completed
+ORD-36365,7297,North,2024-03-31,Clothing,495.45,4,completed
+ORD-50857,5116,North,2024-04-22,Food,464.62,9,returned
+ORD-62296,3392,North,19/05/2024,Electronics,254.59,5,completed
+ORD-98039,7878,South,Feb 16 2024,Clothing,268.25,2,pending
+ORD-95180,9722,South,Sep 15 2024,Food,160.72,8,completed
+ORD-58944,3371,East,2024-07-20,Sports,388.1,1,completed
+ORD-67422,8008,South,30/10/2024,Home,383.55,8,completed
+ORD-77839,3350,West,2024-09-15,Sports,422.91,1,completed
+ORD-69177,7452,West,Feb 24 2024,Clothing,448.27,3,completed
+ORD-25860,8101,South,2024-01-26,Food,220.0,7,completed
+ORD-42493,5044,North,Jun 03 2024,Food,384.6,10,completed
+ORD-39451,7632,East,Jun 25 2024,Sports,404.17,5,completed
+ORD-18392,3450,South,Mar 28 2024,Sports,157.69,2,pending
+ORD-54313,1713,South,2024-10-13,Sports,464.97,3,completed
+ORD-12757,1867,North,Jul 31 2024,Home,51.7,9,completed
+ORD-52487,5023,East,Sep 30 2024,Food,497.16,8,returned
+ORD-82603,9123,West,09/02/2024,Food,386.19,2,completed
+ORD-40161,2148,South,Oct 25 2024,Sports,51.17,4,returned
+ORD-87128,5101,North,Mar 16 2024,Clothing,329.83,3,returned
+ORD-38864,7336,East,2024-06-13,Clothing,21.92,2,completed
+ORD-10942,2821,South,Jun 09 2024,Sports,386.24,9,returned
+ORD-19305,7494,West,Oct 27 2024,Clothing,400.62,7,returned
+ORD-92719,3753,West,2024-04-11,Clothing,303.19,2,completed
+ORD-17716,8277,South,2024-03-29,Food,429.15,7,completed
+ORD-40007,6212,South,May 04 2024,Clothing,53.45,5,completed
+ORD-18834,5922,South,2024-05-12,Sports,141.58,1,completed
+ORD-14117,2590,North,07/03/2024,Sports,210.02,5,completed
+ORD-53309,5168,South,Mar 05 2024,Clothing,26.02,2,completed
+ORD-19287,8709,North,25/03/2024,Food,226.87,3,returned
+ORD-77391,1175,East,Jun 20 2024,Sports,136.28,9,completed
+ORD-41195,7826,East,2024-05-05,Home,199.4,8,completed
+ORD-46500,5434,East,2024-05-23,Clothing,215.43,2,completed
+ORD-97684,7475,West,Sep 20 2024,Food,440.31,9,completed
+ORD-73624,6969,East,29/03/2024,Home,138.82,6,returned
+ORD-38080,4888,South,2024-11-29,Home,447.4,9,completed
+ORD-80678,3778,East,2024-10-02,Electronics,215.86,8,completed
+ORD-27342,6645,West,04/03/2024,Clothing,167.26,4,completed
+ORD-84847,2262,East,24/04/2024,Sports,253.74,6,returned
+ORD-85525,6256,South,2024-03-08,Clothing,211.78,6,completed
+ORD-71953,1852,South,09/04/2024,Clothing,132.4,8,completed
+ORD-41850,6848,West,13/05/2024,Clothing,253.83,3,completed
+ORD-71993,6658,North,17/02/2024,Electronics,80.14,4,completed
+ORD-63354,1759,South,2024-01-06,Electronics,179.21,3,completed
+ORD-34957,7817,West,09/06/2024,Clothing,285.07,3,completed
+ORD-51180,4742,East,Sep 13 2024,Sports,209.64,2,returned
+ORD-22704,8081,North,2024-04-20,Electronics,412.84,1,returned
+ORD-96374,1374,East,2024-11-10,Clothing,,10,completed
+ORD-66498,2615,South,May 15 2024,Electronics,485.04,1,completed
+ORD-56438,5445,South,25/11/2024,Food,393.44,9,completed
+ORD-65519,2694,East,Mar 27 2024,Clothing,483.96,1,pending
+ORD-63883,3968,West,16/07/2024,Home,,8,completed
+ORD-71213,6945,West,Oct 06 2024,Food,75.34,4,completed
+ORD-17100,2300,East,22/01/2024,Home,265.6,6,completed
+ORD-98259,7099,North,2024-12-06,Home,89.14,3,completed
+ORD-95649,1930,West,May 13 2024,Food,410.02,5,completed
+ORD-94696,2576,South,01/07/2024,Sports,294.16,5,pending
+ORD-22899,6288,South,2024-08-18,Food,135.41,6,completed
+ORD-17944,8141,North,23/08/2024,Sports,465.15,4,completed
+ORD-62772,2535,West,09/01/2024,Sports,62.02,6,completed
+ORD-54473,3699,North,2024-11-13,Food,284.11,9,returned
+ORD-24322,9326,North,Aug 16 2024,Home,361.92,5,completed
+ORD-42591,9907,West,2024-12-31,Clothing,34.13,4,completed
+ORD-35112,6229,West,2024-06-21,Sports,300.94,2,completed
+ORD-34931,5023,South,12/08/2024,Home,408.87,4,completed
+ORD-80292,4121,West,Jun 10 2024,Sports,-38.43,2,completed
+ORD-68800,6512,East,Nov 21 2024,Clothing,258.56,2,completed
+ORD-28373,6318,North,Oct 31 2024,Home,132.99,10,completed
+ORD-65296,3652,West,2024-11-28,Food,-333.15,1,completed
+ORD-34050,1205,West,Jul 03 2024,Electronics,63.75,5,completed
+ORD-46509,2363,East,Oct 16 2024,Electronics,468.84,9,completed
+ORD-70637,9627,North,11/05/2024,Food,447.89,10,completed
+ORD-42742,4763,West,17/06/2024,Clothing,97.06,2,completed
+ORD-19880,5340,East,2024-10-05,Electronics,165.02,2,completed
+ORD-68082,5203,West,Jan 30 2024,Food,295.88,4,returned
+ORD-82132,8044,East,Sep 17 2024,Home,360.44,6,completed
+ORD-22833,1584,North,06/01/2024,Clothing,224.11,10,completed
+ORD-16630,1744,South,31/07/2024,Sports,82.36,3,completed
+ORD-95477,3482,West,23/06/2024,Home,56.55,2,completed
+ORD-80855,5379,South,2024-06-20,Food,499.88,3,returned
+ORD-11934,7040,North,29/06/2024,Sports,,9,returned
+ORD-22224,5416,North,Jun 29 2024,Food,436.9,1,completed
+ORD-40982,4970,East,May 29 2024,Electronics,243.78,4,completed
+ORD-31798,9440,South,Jun 14 2024,Electronics,461.57,2,completed
+ORD-63269,2449,North,26/07/2024,Sports,48.44,2,completed
+ORD-73653,6145,South,Oct 06 2024,Sports,61.44,10,pending
+ORD-94259,5880,West,21/07/2024,Home,,1,completed
+ORD-38016,5261,West,23/08/2024,Electronics,,4,completed
+ORD-62565,8268,West,02/11/2024,Clothing,,10,completed
+ORD-17685,3402,East,Dec 28 2024,Electronics,180.81,7,completed
+ORD-31579,9583,South,Feb 09 2024,Electronics,228.96,1,completed
+ORD-59672,3984,South,2024-09-17,Clothing,211.0,5,completed
+ORD-10282,5905,South,2024-03-23,Food,99.07,10,completed
+ORD-61173,5686,East,13/03/2024,Electronics,449.7,5,completed
+ORD-44760,8648,West,17/10/2024,Sports,130.39,6,pending
+ORD-69638,4950,South,Jan 26 2024,Food,,6,completed
+ORD-47388,3561,West,06/11/2024,Clothing,38.24,7,completed
+ORD-65444,1194,West,09/10/2024,Food,24.18,2,completed
+ORD-82845,4273,North,Dec 30 2024,Home,328.6,9,completed
+ORD-96752,8436,East,01/09/2024,Clothing,172.81,10,completed
+ORD-73788,1089,South,15/11/2024,Electronics,329.45,2,completed
+ORD-30289,9065,East,13/02/2024,Electronics,51.54,9,returned
+ORD-34890,5885,East,21/11/2024,Sports,475.18,9,completed
+ORD-48890,2262,North,Feb 28 2024,Electronics,,8,completed
+ORD-38534,3719,East,Apr 25 2024,Home,438.75,4,completed
+ORD-17665,5986,South,16/02/2024,Clothing,72.55,5,returned
+ORD-85914,3841,West,27/05/2024,Home,163.48,9,completed
+ORD-81066,1977,West,01/10/2024,Electronics,187.33,2,completed
+ORD-17989,6993,South,2024-04-08,Sports,270.9,9,completed
+ORD-51104,7050,North,27/10/2024,Home,151.95,10,completed
+ORD-17492,2069,East,2024-08-09,Food,35.01,7,completed
+ORD-16572,3531,East,2024-08-18,Clothing,187.59,4,completed
+ORD-86569,3194,West,2024-12-09,Sports,-131.0,6,completed
+ORD-72493,6934,North,07/06/2024,Clothing,,1,completed
+ORD-75909,7572,North,2024-05-06,Food,102.49,10,completed
+ORD-79615,7542,South,30/12/2024,Clothing,134.64,4,returned
+ORD-30635,9448,South,22/07/2024,Clothing,315.34,1,returned
+ORD-17455,7917,East,12/08/2024,Food,197.14,8,completed
+ORD-76562,3886,East,Apr 18 2024,Electronics,175.96,7,completed
+ORD-20500,1969,East,19/03/2024,Electronics,269.28,7,completed
+ORD-34356,6531,West,Mar 03 2024,Clothing,387.07,1,completed
+ORD-18981,9244,West,Mar 22 2024,Electronics,192.54,8,completed
+ORD-87992,9776,West,2024-03-12,Food,295.82,7,completed
+ORD-18907,3071,North,2024-09-30,Sports,483.27,8,completed
+ORD-98501,3128,East,22/01/2024,Electronics,263.38,9,returned
+ORD-40828,1336,North,Aug 18 2024,Electronics,455.35,3,completed
+ORD-62923,2271,South,2024-12-13,Electronics,397.87,3,completed
+ORD-25713,5993,East,2024-10-07,Food,34.07,10,completed
+ORD-84668,5921,West,May 27 2024,Clothing,217.4,6,completed
+ORD-42271,4338,North,Jan 22 2024,Food,350.67,5,completed
+ORD-72493,3789,West,2024-11-01,Electronics,493.42,3,completed
+ORD-87924,8468,East,02/01/2024,Clothing,231.9,7,completed
+ORD-15209,5140,South,06/09/2024,Food,,8,completed
+ORD-91183,8274,East,2024-09-02,Food,283.19,1,pending
+ORD-20745,9668,North,2024-03-11,Food,67.65,6,completed
+ORD-64948,3854,North,27/09/2024,Home,377.0,10,completed
+ORD-96163,2824,South,05/03/2024,Food,256.3,3,completed
+ORD-86503,9576,East,2024-03-23,Sports,363.1,3,completed
+ORD-84085,6713,West,24/10/2024,Food,435.33,9,completed
+ORD-78522,3618,South,2024-12-24,Clothing,316.33,1,pending
+ORD-51467,6596,East,Apr 06 2024,Clothing,308.16,4,completed
+ORD-44179,5635,West,2024-12-03,Clothing,378.51,5,completed
+ORD-36772,9149,East,2024-11-30,Food,422.02,8,completed
+ORD-97782,3303,South,2024-10-08,Clothing,435.18,2,completed
+ORD-51180,9922,West,Feb 21 2024,Sports,23.03,5,completed
+ORD-41285,9424,North,Apr 19 2024,Food,280.31,2,completed
+ORD-44814,2626,West,05/09/2024,Sports,112.05,8,returned
+ORD-61876,2481,North,2024-12-31,Home,430.87,7,completed
+ORD-27154,5798,North,Oct 25 2024,Clothing,,5,returned
+ORD-94607,1404,West,02/06/2024,Clothing,-213.01,4,completed
+ORD-49321,3689,West,Mar 27 2024,Home,98.11,2,returned
+ORD-69929,4915,North,17/12/2024,Clothing,172.82,10,completed
+ORD-51441,9724,North,Apr 11 2024,Clothing,353.37,7,completed
+ORD-19508,9931,East,May 05 2024,Sports,106.16,4,returned
+ORD-11220,2363,North,2024-12-19,Food,51.32,5,completed
+ORD-70068,9025,West,Jul 24 2024,Electronics,444.57,8,completed
+ORD-91416,1818,West,2024-04-06,Food,383.28,8,completed
+ORD-83792,7737,South,02/01/2024,Food,,5,completed
+ORD-23104,8610,West,2024-06-06,Sports,,4,completed
+ORD-19602,9017,West,Dec 26 2024,Home,486.17,7,completed
+ORD-80468,3010,South,2024-06-07,Electronics,355.55,7,returned
+ORD-37938,9041,South,13/09/2024,Electronics,307.21,6,completed
+ORD-76307,2043,South,02/04/2024,Home,157.28,1,completed
+ORD-27361,5669,West,Oct 10 2024,Electronics,153.07,5,completed
+ORD-55745,5225,East,Oct 10 2024,Clothing,24.56,7,completed
+ORD-19016,3843,South,2024-08-10,Electronics,365.6,10,completed
+ORD-42018,1199,South,Oct 09 2024,Electronics,26.37,6,completed
+ORD-58434,7948,South,2024-07-30,Sports,7.4,4,completed
+ORD-47353,4020,North,18/05/2024,Electronics,366.1,6,completed
+ORD-30676,6954,South,27/09/2024,Electronics,474.69,2,completed
+ORD-67433,4691,South,01/11/2024,Sports,379.47,1,completed
+ORD-81200,4362,West,Nov 03 2024,Electronics,238.46,7,completed
+ORD-49651,8976,West,Mar 18 2024,Sports,245.59,10,completed
+ORD-90173,1850,South,04/09/2024,Electronics,220.89,9,returned
+ORD-95717,7629,South,Jan 02 2024,Electronics,165.7,6,completed
+ORD-79329,7721,West,2024-07-28,Electronics,263.25,1,completed
+ORD-11025,4419,North,2024-07-28,Home,218.42,10,completed
+ORD-97538,3362,South,13/05/2024,Home,301.09,5,completed
+ORD-82692,1047,East,29/12/2024,Food,449.57,3,completed
+ORD-49240,9431,West,Nov 19 2024,Clothing,497.53,9,completed
+ORD-96951,9529,North,Jan 15 2024,Electronics,43.98,8,completed
+ORD-23577,3168,East,2024-03-17,Food,195.42,8,pending
+ORD-27601,1287,North,2024-03-17,Clothing,94.45,3,returned
+ORD-44664,2104,West,Nov 24 2024,Food,179.3,10,completed
+ORD-25129,1608,East,08/07/2024,Home,147.3,5,returned
+ORD-24029,8480,North,2024-09-23,Sports,91.4,6,returned
+ORD-30374,9027,North,Oct 23 2024,Food,383.22,8,completed
+ORD-45697,2379,South,07/10/2024,Electronics,250.66,7,completed
+ORD-46930,7720,South,Feb 02 2024,Clothing,460.03,2,returned
+ORD-89276,2613,South,Feb 21 2024,Sports,21.13,4,returned
+ORD-37607,4304,West,May 24 2024,Food,38.15,4,completed
+ORD-54942,6394,South,03/05/2024,Home,-204.62,10,completed
+ORD-36685,7479,South,Sep 30 2024,Food,44.74,8,completed
+ORD-93130,8871,East,Feb 27 2024,Electronics,135.05,4,returned
+ORD-44600,1403,South,2024-05-15,Sports,493.08,8,completed
+ORD-76244,2767,North,2024-03-27,Home,108.44,8,completed
+ORD-74032,3524,West,2024-03-10,Sports,103.07,4,completed
+ORD-42914,3792,West,04/03/2024,Sports,288.95,5,completed
+ORD-16658,9982,West,12/03/2024,Clothing,251.51,9,completed
+ORD-22097,7996,East,2024-07-25,Clothing,292.32,6,returned
+ORD-93136,3883,West,30/05/2024,Clothing,191.48,2,completed
+ORD-65518,9746,North,2024-06-08,Sports,414.25,8,completed
+ORD-59823,5493,East,24/06/2024,Food,73.6,6,completed
+ORD-15778,5506,South,28/09/2024,Food,217.05,6,completed
+ORD-10464,4903,North,11/11/2024,Sports,346.43,8,completed
+ORD-53719,2295,East,11/07/2024,Home,434.78,10,completed
+ORD-27146,9409,North,23/08/2024,Sports,187.94,4,completed
+ORD-93507,1125,East,Sep 27 2024,Sports,286.03,5,completed
+ORD-44335,2568,West,Sep 09 2024,Electronics,39.22,2,returned
+ORD-31178,3066,South,Feb 19 2024,Clothing,89.31,7,returned
+ORD-67912,3513,East,25/12/2024,Home,39.22,5,pending
+ORD-82309,2186,South,01/03/2024,Sports,365.3,4,completed
+ORD-66057,1161,South,2024-05-30,Electronics,147.59,7,completed
+ORD-83519,7098,East,26/08/2024,Clothing,363.25,5,returned
+ORD-80284,9723,North,2024-05-27,Food,37.87,5,completed
+ORD-24663,2096,South,29/03/2024,Home,431.96,5,returned
+ORD-19862,3668,North,2024-12-03,Electronics,418.59,3,completed
+ORD-29536,5556,East,27/01/2024,Home,49.02,2,completed
+ORD-81511,9347,North,Mar 30 2024,Clothing,16.76,9,pending
+ORD-14722,7248,North,Dec 29 2024,Clothing,32.86,1,completed
+ORD-58393,7895,South,24/09/2024,Food,427.55,4,completed
+ORD-86350,6230,West,2024-02-01,Food,121.18,7,completed
+ORD-82420,4753,East,2024-10-03,Home,276.4,2,completed
+ORD-29410,2797,North,2024-12-20,Clothing,,7,completed
+ORD-66333,8778,North,Feb 05 2024,Sports,398.79,8,completed
+ORD-26704,8237,East,May 31 2024,Electronics,247.0,7,completed
+ORD-15482,1225,North,20/06/2024,Sports,252.83,4,completed
+ORD-50404,7438,East,2024-02-17,Electronics,494.6,1,completed
+ORD-57795,1759,South,2024-03-14,Home,79.31,9,completed
+ORD-15229,7650,North,Mar 04 2024,Clothing,-416.2,4,completed
+ORD-56898,8433,West,2024-03-08,Clothing,30.62,9,completed
+ORD-37535,2179,South,2024-05-27,Electronics,241.44,2,completed
+ORD-99399,4904,East,2024-06-18,Home,443.74,2,completed
+ORD-42706,2113,South,2024-03-28,Electronics,334.28,8,completed
+ORD-97416,6105,East,15/04/2024,Home,344.18,10,completed
+ORD-23473,9348,North,Mar 11 2024,Home,135.34,9,completed
+ORD-56357,1727,East,2024-10-18,Sports,212.19,8,completed
+ORD-83385,4578,South,Mar 18 2024,Home,186.46,3,completed
+ORD-63264,9758,North,2024-11-28,Clothing,263.11,10,completed
+ORD-91351,3708,East,2024-07-16,Home,233.8,7,completed
+ORD-30257,2189,East,2024-10-20,Sports,166.81,2,returned
+ORD-41029,5397,South,Aug 20 2024,Clothing,156.21,2,completed
+ORD-31299,5575,South,07/04/2024,Electronics,129.17,9,completed
+ORD-33206,6965,West,Aug 08 2024,Sports,185.7,3,completed
+ORD-64040,3823,North,2024-04-10,Electronics,79.22,8,returned
+ORD-13248,9600,East,2024-02-13,Food,436.69,2,completed
+ORD-33509,5689,West,Apr 03 2024,Clothing,303.05,3,completed
+ORD-53540,3578,East,2024-04-10,Electronics,71.22,3,completed
+ORD-63964,9642,North,2024-02-19,Home,348.46,3,completed
+ORD-97806,9323,South,09/01/2024,Electronics,424.59,7,completed
+ORD-42527,5492,South,11/12/2024,Home,122.58,10,completed
+ORD-44970,1223,West,2024-07-06,Home,79.55,10,completed
+ORD-30866,6372,North,27/05/2024,Electronics,9.27,8,completed
+ORD-24168,5996,North,Dec 06 2024,Electronics,28.39,3,completed
+ORD-60140,2333,East,23/03/2024,Home,382.31,10,completed
+ORD-15075,6705,West,27/05/2024,Food,493.66,6,completed
+ORD-71694,8567,North,2024-11-05,Electronics,-27.22,6,completed
+ORD-39154,1953,South,19/08/2024,Sports,375.3,8,completed
+ORD-36158,7509,East,May 26 2024,Clothing,40.57,8,completed
+ORD-70332,2263,South,03/04/2024,Electronics,298.11,10,returned
+ORD-70142,7739,East,Jan 13 2024,Sports,,6,completed
+ORD-50001,4772,West,2024-02-01,Electronics,182.81,7,completed
+ORD-39831,1058,West,2024-02-29,Food,10.41,8,completed
+ORD-39219,9696,East,14/10/2024,Sports,299.62,3,completed
+ORD-13101,2493,East,2024-08-21,Food,495.67,4,completed
+ORD-96511,6364,North,07/06/2024,Food,132.52,7,completed
+ORD-35313,2633,East,Oct 13 2024,Clothing,98.8,1,completed
+ORD-62227,9397,West,28/02/2024,Electronics,66.34,4,completed
+ORD-53025,7644,North,18/03/2024,Food,279.85,8,completed
+ORD-46517,8239,South,May 23 2024,Sports,300.24,10,completed
+ORD-19099,4888,South,2024-12-01,Electronics,397.17,6,completed
+ORD-46585,5206,South,Aug 12 2024,Sports,377.77,4,pending
+ORD-56025,6708,West,2024-11-07,Food,446.81,5,pending
+ORD-94080,8062,West,Mar 31 2024,Food,403.86,7,completed
+ORD-76768,8622,West,06/11/2024,Electronics,127.4,6,completed
+ORD-62386,1160,East,2024-01-27,Home,,1,completed
+ORD-99065,6972,South,Mar 24 2024,Electronics,152.22,6,completed
+ORD-80282,1982,North,2024-07-10,Clothing,168.24,5,completed
+ORD-53404,3591,South,19/01/2024,Home,466.31,8,completed
+ORD-13617,8464,East,Nov 10 2024,Electronics,342.54,9,returned
+ORD-25118,3254,North,Nov 13 2024,Food,487.42,10,completed
+ORD-44237,8171,West,Jul 17 2024,Food,-211.37,7,completed
+ORD-33405,5167,East,21/04/2024,Electronics,271.03,4,completed
+ORD-86099,3093,West,06/02/2024,Clothing,246.12,5,completed
+ORD-44795,4008,South,2024-08-14,Clothing,58.11,2,completed
+ORD-15014,5776,East,Jul 15 2024,Home,122.17,10,returned
+ORD-24208,7886,South,05/10/2024,Sports,266.18,9,returned
+ORD-88193,6454,East,Aug 08 2024,Sports,38.35,9,completed
+ORD-66959,9399,West,16/02/2024,Electronics,466.07,4,completed
+ORD-55309,8809,East,Feb 14 2024,Electronics,66.3,4,completed
+ORD-41195,7780,West,2024-10-12,Electronics,103.0,9,completed
+ORD-67199,6427,South,Feb 28 2024,Food,383.83,6,completed
+ORD-89457,3608,North,2024-12-09,Electronics,52.98,8,completed
+ORD-77033,4713,West,2024-02-08,Clothing,450.64,5,completed
+ORD-25157,2070,West,23/09/2024,Sports,364.22,5,completed
+ORD-60488,4367,West,22/12/2024,Sports,38.97,7,returned
+ORD-85574,9338,West,Jun 10 2024,Sports,347.46,9,completed
+ORD-34914,4832,East,21/01/2024,Clothing,,4,completed
