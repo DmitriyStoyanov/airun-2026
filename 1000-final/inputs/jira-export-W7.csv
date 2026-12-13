@@ -1,0 +1,20 @@
+# SYNTHETIC TEST DATA - not a real MRG or EPAM export. Sprint 4 of P1 (K+W7 week), 2026-W07-test
+key,workstream,type,summary,status,committed_sprint4,carried_from_sprint3,labels,assignee_role
+PCR-101,Build,Story,Stock-confidence rule v1,Done,yes,no,ai-assisted,EPAM engineer
+PCR-102,Build,Story,Stock-confidence rule thresholds config,Done,yes,no,,EPAM engineer
+PCR-103,Build,Story,Customer message template (pickup-failure),Done,yes,no,ai-assisted,EPAM engineer
+PCR-104,Build,Story,Refund-timing text in message,In Review,yes,yes,ai-assisted,EPAM engineer
+PCR-105,Build,Story,Store confirm-or-hold task - event schema v1,In Progress,yes,yes,,EPAM tech lead
+PCR-106,Build,Story,Store-task adapter (N&N) - receive endpoint,Blocked,yes,yes,,N&N engineer
+PCR-107,Build,Story,Store-task adapter (N&N) - ack/timeout handling,Blocked,yes,yes,,N&N engineer
+PCR-108,Build,Story,SAP read-feed client,Done,yes,no,ai-assisted,EPAM engineer
+PCR-109,Build,Bug,Duplicate message on retry,Done,yes,no,,EPAM engineer
+PCR-110,Build,Bug,Stale stock timestamp ignored,In Progress,yes,no,ai-assisted,EPAM engineer
+PCR-111,Validate,Task,P1 exit test report - test case draft,In Progress,yes,no,ai-assisted,EPAM QA
+PCR-112,Validate,Task,Rollback test plan,To Do,yes,yes,,EPAM QA
+PCR-113,Baseline,Task,Baseline addendum: store cancellation reasons,Done,yes,no,,EPAM BA
+PCR-114,Handover,Task,Pairing session 1 with MRG product engineer,Done,yes,no,,EPAM engineer
+PCR-115,AI-native,Task,Shared prompt library in repo,Done,yes,no,ai-assisted,EPAM tech lead
+PCR-116,Build,Story,Message wording - Privacy & Legal review,Blocked,yes,yes,,MRG Privacy & Legal
+# Merged PRs this sprint: 11. PRs labelled ai-assisted: 6. PRs with a recorded human reviewer: 11. Change-failure (rollbacks/hotfixes): 2 of 11 merged (previous sprint: 0 of 9).
+# Defects opened 4, closed 3.
