@@ -1,0 +1,40 @@
+# bundle.yaml — release pack for support.ticket-summary (K 8.D.6)
+# DRAFT (write mode). All values marked [A] are placeholders, not Meridian facts.
+# Prompt v17 -> v18 comes from the kata; v17 is also the live annotation in
+# seed-repos/mrg-platform/support-ticket-summary/deployment.yaml.
+feature: support.ticket-summary
+release_id: ticket-summary-2026-12-r1        # [A]
+status: DRAFT-UNVERIFIED                     # becomes READY only after every field below is real and pinned
+artefacts:
+  model:
+    name: gpt-4o-mini                        # [A] seed shows this snapshot on recommendation-api, not ticket-summary
+    version: gpt-4o-mini-2024-07-18          # [A] same snapshot ID as before: unchanged
+    pin: snapshot
+    changed: false
+  prompt_template:
+    name: ticket-summary
+    version: v18                             # kata
+    previous: v17                            # seed annotation
+    pin: tag
+    digest: UNKNOWN                          # [A] fill with sha256 of the template file
+  retrieval_index:
+    name: ticket-kb
+    version: idx-UNKNOWN                     # [A] refreshed index id not provided
+    pin: digest
+    digest: UNKNOWN
+  eval_suite:
+    name: ticket-summary-evals
+    version: es-UNKNOWN                      # [A] fresh snapshot id not provided
+    run_id: UNKNOWN                          # [A]
+    pin: snapshot
+eval_deltas:                                 # copied from the eval run only; none available yet
+  overall_pass_rate_pp: UNKNOWN
+  cohorts:
+    EU: UNKNOWN                              # kata example "+2.3 pp" is an illustration, NOT a measurement
+integrity_check:
+  floating_pins_allowed: false
+  unknown_fields: 5                          # 3 digests/versions + run_id + deltas; refuse promotion while > 0
+rollback:
+  previous_bundle: prompt v17 + previous index + previous eval snapshot   # [A] ids unknown
+approver_role: platform lead                 # [A]
+kill_switch_flag: agent-patch-release-enabled

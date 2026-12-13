@@ -1,0 +1,68 @@
+# routing-tiers.yaml — what the cost-guardian enforces (K 8.D.2)
+# Status: DRAFT (write mode), Case A (Meridian). Items marked [A] are assumptions, not MRG facts.
+# Local stand-in: LiteLLM proxy. Production target: EPAM DIAL (same controls: routing, per-key cost, budget limits).
+# NOT run against a live LiteLLM in this session. Two blocks below are SPEC-LEVEL (not native LiteLLM keys):
+# `tenant_policy` and the header routing. Check each against your LiteLLM version before you load it.
+
+model_list:
+  - model_name: tier-squad            # Squad tier: mini only
+    litellm_params: { model: openai/gpt-4o-mini, api_key: os.environ/OPENAI_API_KEY }
+  - model_name: tier-platform         # Platform tier: GPT-4o, mini as fallback
+    litellm_params: { model: openai/gpt-4o, api_key: os.environ/OPENAI_API_KEY }
+  - model_name: tier-platform-fallback
+    litellm_params: { model: openai/gpt-4o-mini, api_key: os.environ/OPENAI_API_KEY }
+  - model_name: tier-ops-default      # Operations tier default: GPT-4o
+    litellm_params: { model: openai/gpt-4o, api_key: os.environ/OPENAI_API_KEY }
+  - model_name: tier-ops-premium      # only when X-Request-Class: premium
+    litellm_params: { model: openai/PREMIUM_MODEL_TBD, api_key: os.environ/OPENAI_API_KEY }   # [A] premium model not named in the kata
+
+router_settings:
+  # The tier is chosen by the key's allowed model list (gated in YAML), never by what the caller asks for at runtime.
+  fallbacks:
+    - { tier-platform: [tier-platform-fallback] }   # Squad has NO fallback upward; Ops premium has none either
+  allowed_fails: 3
+  cooldown_time: 30
+  retry_after: 15            # seconds, goes into Retry-After on 429   [A] value
+
+general_settings:
+  fail_closed_budget_enforcement: true   # theory: the hard cap is the reliable control (800-deep-theory.md, Cost analysis); VERIFY this key exists in your LiteLLM version
+
+# --- Keys and budgets. In LiteLLM these live on team/key objects (max_budget, soft_budget, budget_duration, tpm_limit),
+# --- not in this file; they are written here so the agent and the reviewer read one policy.
+tenant_policy:
+  budget_duration: 30d
+  squad:
+    monthly_budget_usd: 500
+    models_allowed: [tier-squad]
+    tpm_limit: 10000                     # [A]
+    soft_limits: { warn_at: 0.50, downgrade_proposal_at: 0.80 }
+    hard_limit: { at: 1.00, response: 429, retry_after_s: 3600, body_names: budget_owner }   # Retry-After for budget = until owner acts; [A] value
+    budget_owner: "squad lead, role [A]"
+  platform:
+    monthly_budget_usd: 2000
+    models_allowed: [tier-platform, tier-platform-fallback]
+    tpm_limit: 40000                     # [A]
+    soft_limits: { warn_at: 0.50, downgrade_proposal_at: 0.80 }   # downgrade = route to tier-platform-fallback (mini)
+    hard_limit: { at: 1.00, response: 429, retry_after_s: 3600, body_names: budget_owner }
+    budget_owner: "platform team lead, role [A]"
+  operations:
+    monthly_budget_usd: 10000
+    models_allowed: [tier-ops-default, tier-ops-premium]
+    premium_only_when: "header X-Request-Class: premium"   # [A] LiteLLM has no native header->model rule; needs a pre-call hook or a front proxy
+    tpm_limit: 20000                     # [A] chosen so the kata's retry storm (50k tokens / 2 min = 25k TPM) trips it
+    soft_limits: { warn_at: 0.50, downgrade_proposal_at: 0.80 }   # downgrade = drop premium, keep tier-ops-default
+    hard_limit: { at: 1.00, response: 429, retry_after_s: 3600, body_names: budget_owner }
+    budget_owner: "head of operations, role [A]"
+
+  # Critical-class carve-out (kata step 5). DESIGN CHOICE [A]: not a bypass of the hard limit.
+  # A bypass would break fail-closed. Instead: a separate key for X-Priority: critical traffic with its OWN hard cap.
+  critical_reserve:
+    applies_to: "X-Priority: critical (live checkout recommendations, store-staff ticket-summary)"
+    key: "critical-reserve"              # separate key, separate budget, separate alert
+    monthly_budget_usd: 1500             # [A] ~10% of the three tiers' 12,500 total; sized by the budget owner
+    models_allowed: [tier-ops-default]   # no premium, no mini->4o upgrade
+    hard_limit: { at: 1.00, response: 429, retry_after_s: 900, body_names: budget_owner }
+    note: "Critical traffic is exempt from its TENANT's cap, not from every cap. When the reserve is empty, it also gets 429 and the owner is paged."
+
+# Who may change this file: only a PR approved by the budget governance lead (role, not named in Case A).
+# The agent never edits `monthly_budget_usd` or `critical_reserve.monthly_budget_usd`.

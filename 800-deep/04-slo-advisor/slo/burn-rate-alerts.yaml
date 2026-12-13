@@ -1,0 +1,124 @@
+# burn-rate-alerts.yaml: support.ticket-summary (Meridian, Case A)
+# DRAFT for human review. Not applied. A human opens the PR and applies it.
+# [A] = assumption. UNVERIFIED / UNREACHABLE items are explained in slo.md.
+# Feature flag agent-slo-advisor-enabled: UNVERIFIED in this run.
+# Baseline (7 d): none available. No page-level rung is active (bounds section 5).
+
+feature: support.ticket-summary
+window_days: 28                      # [A] window as given
+traffic_requests_per_day: 100000     # kata input
+eval_sampling_rate: 0.05             # kata input
+n_min: 30                            # [A] owner: SRE lead
+n_hour_min: 100                      # [A] owner: SRE lead
+
+slis:
+  availability:
+    target: 0.995
+    max_burn_rate: 200               # 1 / (1 - 0.995)
+    status: UNVERIFIED               # gateway does not label 429 source; 429 from guardrails excluded once labelled
+    rungs:
+      - burn: 2
+        action: ticket               # 2x -> investigate
+        long_window: 3d              # [A]
+        short_window: 6h             # [A]
+        trigger_bad_fraction: 0.010  # 2 x 0.005
+        expected_bad_long: 3000      # 300,000 x 0.010
+        alertable: true
+        baseline_status: UNVERIFIED
+      - burn: 6
+        action: stop_deploys         # 6x -> stop deploys
+        long_window: 6h              # [A]
+        short_window: 30m            # [A]
+        trigger_bad_fraction: 0.030  # 6 x 0.005
+        expected_bad_long: 750       # 25,000 x 0.030
+        alertable: true
+        baseline_status: UNVERIFIED
+      # 14x page rung: NOT DRAFTED. No measured baseline, so the agent proposes only.
+      # Proposal for a human:
+      #   burn: 14, action: page on-call, long_window: 1h [A], short_window: 5m [A]
+      #   trigger_bad_fraction: 0.070   # 14 x 0.005
+      #   expected_bad_long: 291.67     # 4,166.67 x 0.070, alertable
+      #   expected_bad_short: 24.31     # 347.22 x 0.070, BELOW N_MIN (30): short window thin
+      #   blocked_by: no baseline; on-call role not named
+
+  ttft_p95:
+    target_derived: 0.95             # [A] p95 <= 2 s drafted as >= 95% of requests under 2 s
+    threshold_seconds: 2
+    error_budget_fraction: 0.05
+    max_burn_rate: 20                # 1 / 0.05
+    status: UNVERIFIED               # no TTFT baseline
+    rungs:
+      - burn: 2
+        action: ticket
+        long_window: 3d              # [A]
+        short_window: 6h             # [A]
+        trigger_bad_fraction: 0.10   # 2 x 0.05
+        expected_bad_long: 30000     # 300,000 x 0.10
+        alertable: true
+        baseline_status: UNVERIFIED
+      - burn: 6
+        action: stop_deploys
+        long_window: 6h              # [A]
+        short_window: 30m            # [A]
+        trigger_bad_fraction: 0.30   # 6 x 0.05
+        expected_bad_long: 7500      # 25,000 x 0.30
+        alertable: true
+        baseline_status: UNVERIFIED
+      # 14x page rung: NOT DRAFTED. Proposal only, same blocker as availability.
+      #   burn: 14, long 1h [A], short 5m [A], trigger 0.70 (14 x 0.05)
+      #   expected_bad_long: 2916.67   # 4,166.67 x 0.70, alertable
+
+  eval_pass_rate:
+    target: 0.88
+    max_burn_rate: 8.33              # 1 / 0.12
+    error_budget_fraction: 0.12
+    status: measurable               # sampled at 5%; 208.33 evals/hour
+    rungs:
+      - burn: 2
+        action: ticket
+        long_window: 3d              # [A]
+        short_window: 6h             # [A]
+        trigger_bad_fraction: 0.24   # 2 x 0.12 (pass rate below 76%)
+        expected_bad_long: 3600      # 15,000 evals x 0.24
+        alertable: true
+        baseline_status: UNVERIFIED
+      - burn: 6
+        action: stop_deploys
+        long_window: 6h              # [A]
+        short_window: 30m            # [A]
+        trigger_bad_fraction: 0.72   # 6 x 0.12 (pass rate below 28%)
+        expected_bad_long: 900       # 1,250 evals x 0.72
+        alertable: true
+        baseline_status: UNVERIFIED
+      # 14x: UNREACHABLE. 14 > max burn rate 8.33; trigger would need 168% bad.
+      # Not kept. A different eval ladder is a human proposal.
+
+drift_rule:
+  type: investigation_ticket         # never a page
+  metric: eval_pass_rate_hourly
+  condition: "2 consecutive hours with pass rate < (7-day rolling mean - 1 sigma)"
+  min_evals_per_hour: 100            # N_HOUR_MIN [A]
+  evals_per_hour_at_this_volume: 208.33
+  threshold_status: UNREACHABLE      # no 7-day baseline: mean and sigma unknown
+
+synthetic_injection_task:
+  status: OPEN                       # gates adoption of any page rung
+  description: >
+    Inject a synthetic burn at 14x (availability and TTFT) and drive it
+    end to end: Prometheus rule fires, Alertmanager routes, on-call receives.
+    Until this has fired once, the page rung is unproven: either the SLO is
+    too generous or the alert is broken, and the two cannot be told apart.
+  owner: SRE lead                    # [A]
+  blocked_by: [baseline, on-call role, page rung approval]
+
+open_escalations:
+  - item: 429 source label missing
+    owner: gateway / platform team
+  - item: no 7-day baseline (availability, TTFT, eval)
+    owner: Eva Müller / Lena Park
+  - item: latency target mapped from p95 to ratio >= 95% under 2 s
+    owner: Lena Park / Eva Müller
+  - item: on-call role not named (Case A)
+    owner: HUMAN DECISION
+
+# HUMAN DECISION REQUIRED: Lena Park / Eva Müller (targets, baseline, latency mapping); SRE lead (N_MIN, N_HOUR_MIN, window pairs); on-call owner (page rung). I applied nothing.

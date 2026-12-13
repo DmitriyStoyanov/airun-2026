@@ -1,0 +1,37 @@
+# These 7 moved blocks were rejected by terraform 1.5.7 plan: 'Resource type mismatch'.
+# Kept for evidence only; not valid .tf here.
+
+moved {
+  from = aws_security_group_rule.allow_ssh_admin
+  to   = aws_vpc_security_group_ingress_rule.allow_ssh_admin
+}
+
+moved {
+  from = aws_security_group_rule.allow_https
+  to   = aws_vpc_security_group_ingress_rule.allow_https
+}
+
+moved {
+  from = aws_security_group_rule.allow_all_egress
+  to   = aws_vpc_security_group_egress_rule.allow_all_egress
+}
+
+moved {
+  from = aws_security_group_rule.rds_ingress_eks
+  to   = aws_vpc_security_group_ingress_rule.rds_ingress_eks
+}
+
+moved {
+  from = aws_security_group_rule.eks_node_ingress_self
+  to   = aws_vpc_security_group_ingress_rule.eks_node_ingress_self
+}
+
+moved {
+  from = aws_security_group_rule.eks_node_ingress_cluster
+  to   = aws_vpc_security_group_ingress_rule.eks_node_ingress_cluster
+}
+
+moved {
+  from = aws_security_group_rule.eks_node_egress_all
+  to   = aws_vpc_security_group_egress_rule.eks_node_egress_all
+}

@@ -1,0 +1,574 @@
+{
+  "uid": "ai-ticket-summary",
+  "title": "support.ticket-summary - AI feature health",
+  "tags": [
+    "ai-feature",
+    "kata-8.D.3"
+  ],
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "1m",
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timezone": "utc",
+  "templating": {
+    "list": [
+      {
+        "name": "DS_PROM",
+        "type": "datasource",
+        "query": "prometheus",
+        "label": "Prometheus"
+      }
+    ]
+  },
+  "annotations": {
+    "list": [
+      {
+        "name": "Deploys and flag changes",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "${DS_PROM}"
+        },
+        "enable": true,
+        "iconColor": "blue",
+        "expr": "changes(ai_prompt_template_info{feature=\"support.ticket-summary\"}[1m]) > 0"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "row",
+      "title": "Row 1 - Reliability",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "panels": []
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Latency p50/p95/p99",
+      "description": "",
+      "gridPos": {
+        "h": 7,
+        "w": 6,
+        "x": 0,
+        "y": 1
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROM}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.5,sum by(le)(rate(ai_request_latency_ms_bucket{feature=\"support.ticket-summary\"}[5m])))",
+          "legendFormat": "p50"
+        },
+        {
+          "refId": "B",
+          "expr": "histogram_quantile(0.95,sum by(le)(rate(ai_request_latency_ms_bucket{feature=\"support.ticket-summary\"}[5m])))",
+          "legendFormat": "p95"
+        },
+        {
+          "refId": "C",
+          "expr": "histogram_quantile(0.99,sum by(le)(rate(ai_request_latency_ms_bucket{feature=\"support.ticket-summary\"}[5m])))",
+          "legendFormat": "p99"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Timeout rate",
+      "description": "",
+      "gridPos": {
+        "h": 7,
+        "w": 6,
+        "x": 6,
+        "y": 1
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROM}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(ai_request_total{feature=\"support.ticket-summary\",status=\"timeout\"}[5m]))/sum(rate(ai_request_total{feature=\"support.ticket-summary\"}[5m]))",
+          "legendFormat": "timeout"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Fallback rate",
+      "description": "Share of requests served by a fallback model",
+      "gridPos": {
+        "h": 7,
+        "w": 6,
+        "x": 12,
+        "y": 1
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROM}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(ai_fallback_total{feature=\"support.ticket-summary\"}[5m]))/sum(rate(ai_request_total{feature=\"support.ticket-summary\"}[5m]))",
+          "legendFormat": "fallback"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Error rate (non-2xx)",
+      "description": "Classic APM signal. Kept so a quality alert can be told apart from an outage.",
+      "gridPos": {
+        "h": 7,
+        "w": 6,
+        "x": 18,
+        "y": 1
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROM}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(ai_request_total{feature=\"support.ticket-summary\",status=\"error\"}[5m]))/sum(rate(ai_request_total{feature=\"support.ticket-summary\"}[5m]))",
+          "legendFormat": "error"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "row",
+      "title": "Row 2 - Quality",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 8
+      },
+      "panels": []
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Eval pass rate (rolling 1h)",
+      "description": "SLI support.ticket-summary.eval-pass-rate. Target >= 0.88, alert < 0.83 for 30 min.",
+      "gridPos": {
+        "h": 7,
+        "w": 6,
+        "x": 0,
+        "y": 9
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROM}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(increase(ai_eval_pass_total{feature=\"support.ticket-summary\"}[1h]))/sum(increase(ai_eval_total{feature=\"support.ticket-summary\"}[1h]))",
+          "legendFormat": "pass rate"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Eval samples per hour (n)",
+      "description": "Read the pass-rate panel only together with this one. ~5/h off-peak at 5% sampling.",
+      "gridPos": {
+        "h": 7,
+        "w": 6,
+        "x": 6,
+        "y": 9
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROM}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(increase(ai_eval_total{feature=\"support.ticket-summary\"}[1h]))",
+          "legendFormat": "n"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "Policy violations",
+      "description": "",
+      "gridPos": {
+        "h": 7,
+        "w": 6,
+        "x": 12,
+        "y": 9
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROM}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(ai_policy_violation_total{feature=\"support.ticket-summary\"}[15m]))",
+          "legendFormat": "violations/s"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "type": "timeseries",
+      "title": "Sampled hallucination rate",
+      "description": "",
+      "gridPos": {
+        "h": 7,
+        "w": 6,
+        "x": 18,
+        "y": 9
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROM}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(increase(ai_eval_hallucination_total{feature=\"support.ticket-summary\"}[1h]))/sum(increase(ai_eval_total{feature=\"support.ticket-summary\"}[1h]))",
+          "legendFormat": "hallucination"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "type": "row",
+      "title": "Row 3 - Economics",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 16
+      },
+      "panels": []
+    },
+    {
+      "id": 12,
+      "type": "timeseries",
+      "title": "Cost per 1K requests (USD)",
+      "description": "",
+      "gridPos": {
+        "h": 7,
+        "w": 6,
+        "x": 0,
+        "y": 17
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROM}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "1000*sum(rate(ai_cost_usd_total{feature=\"support.ticket-summary\"}[1h]))/sum(rate(ai_request_total{feature=\"support.ticket-summary\"}[1h]))",
+          "legendFormat": "USD/1K"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "type": "timeseries",
+      "title": "Cost per successful task (USD)",
+      "description": "Cost divided by passed tasks. eval counters are a 5% sample, so scale by sampling rate [A]. Check against a real count before trusting.",
+      "gridPos": {
+        "h": 7,
+        "w": 6,
+        "x": 6,
+        "y": 17
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROM}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(ai_cost_usd_total{feature=\"support.ticket-summary\"}[1h]))/sum(rate(ai_eval_pass_total{feature=\"support.ticket-summary\"}[1h]))*0.05",
+          "legendFormat": "USD/task"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "type": "timeseries",
+      "title": "Tokens in / out",
+      "description": "",
+      "gridPos": {
+        "h": 7,
+        "w": 6,
+        "x": 12,
+        "y": 17
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROM}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(ai_tokens_input_total{feature=\"support.ticket-summary\"}[5m]))",
+          "legendFormat": "in"
+        },
+        {
+          "refId": "B",
+          "expr": "sum(rate(ai_tokens_output_total{feature=\"support.ticket-summary\"}[5m]))",
+          "legendFormat": "out"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "type": "timeseries",
+      "title": "Cache hit rate",
+      "description": "",
+      "gridPos": {
+        "h": 7,
+        "w": 6,
+        "x": 18,
+        "y": 17
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROM}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(ai_cache_hit_total{feature=\"support.ticket-summary\"}[15m]))/sum(rate(ai_request_total{feature=\"support.ticket-summary\"}[15m]))",
+          "legendFormat": "cache hit"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "type": "row",
+      "title": "Row 4 - Routing",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 24
+      },
+      "panels": []
+    },
+    {
+      "id": 17,
+      "type": "timeseries",
+      "title": "Traffic by model_version",
+      "description": "A new model_version line appearing here is the first thing to look for on a quality alert.",
+      "gridPos": {
+        "h": 7,
+        "w": 6,
+        "x": 0,
+        "y": 25
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROM}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by(model,model_version)(rate(ai_request_total{feature=\"support.ticket-summary\"}[5m]))/ignoring(model,model_version) group_left sum(rate(ai_request_total{feature=\"support.ticket-summary\"}[5m]))",
+          "legendFormat": "{{model}} {{model_version}}"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "type": "timeseries",
+      "title": "Traffic by squad",
+      "description": "",
+      "gridPos": {
+        "h": 7,
+        "w": 6,
+        "x": 6,
+        "y": 25
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROM}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by(team)(rate(ai_request_total{feature=\"support.ticket-summary\"}[5m]))",
+          "legendFormat": "{{team}}"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "type": "timeseries",
+      "title": "Traffic by feature (gateway-wide)",
+      "description": "Only panel not filtered to this feature.",
+      "gridPos": {
+        "h": 7,
+        "w": 6,
+        "x": 12,
+        "y": 25
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROM}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by(feature)(rate(ai_request_total[5m]))",
+          "legendFormat": "{{feature}}"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "type": "timeseries",
+      "title": "Deprecated-model traffic",
+      "description": "Label model_deprecated comes from the gateway routing table [A].",
+      "gridPos": {
+        "h": 7,
+        "w": 6,
+        "x": 18,
+        "y": 25
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROM}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(ai_request_total{feature=\"support.ticket-summary\",model_deprecated=\"true\"}[15m]))",
+          "legendFormat": "deprecated"
+        }
+      ]
+    }
+  ],
+  "__comment": "Draft. Metric names ai_* are ASSUMED (recording rules over LiteLLM / Langfuse data); replace with the names your Prometheus really exposes. Not imported into Grafana by the tutor."
+}

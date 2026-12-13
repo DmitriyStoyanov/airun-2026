@@ -1,0 +1,5 @@
+vpc_id="vpc-0000"
+eks_cluster_endpoint="https://example.invalid"
+eks_cluster_ca="Zm9v"
+eks_cluster_token="x"
+eks_control_plane_sg_id="sg-0000"

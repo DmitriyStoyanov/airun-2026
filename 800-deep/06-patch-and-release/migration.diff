@@ -1,0 +1,125 @@
+diff -r ../../modules/800-infra-oper/seed-repos/mrg-infra-seed/eks-workers.tf mrg-infra-patched/eks-workers.tf
+12,20c12,18
+< # aws_security_group_rule is deprecated as of AWS provider 5.35 — see CHANGELOG-aws-provider.md.
+< resource "aws_security_group_rule" "eks_node_ingress_self" {
+<   type                     = "ingress"
+<   security_group_id        = aws_security_group.eks_workers.id
+<   source_security_group_id = aws_security_group.eks_workers.id
+<   from_port                = 0
+<   to_port                  = 65535
+<   protocol                 = "tcp"
+<   description              = "Allow inter-node communication"
+---
+> resource "aws_vpc_security_group_ingress_rule" "eks_node_ingress_self" {
+>   security_group_id            = aws_security_group.eks_workers.id
+>   referenced_security_group_id = aws_security_group.eks_workers.id
+>   from_port                    = 0
+>   to_port                      = 65535
+>   ip_protocol                  = "tcp"
+>   description                  = "Allow inter-node communication"
+23,31c21,27
+< # aws_security_group_rule is deprecated as of AWS provider 5.35 — see CHANGELOG-aws-provider.md.
+< resource "aws_security_group_rule" "eks_node_ingress_cluster" {
+<   type                     = "ingress"
+<   security_group_id        = aws_security_group.eks_workers.id
+<   source_security_group_id = var.eks_control_plane_sg_id
+<   from_port                = 1025
+<   to_port                  = 65535
+<   protocol                 = "tcp"
+<   description              = "Allow control plane to workers (ephemeral ports)"
+---
+> resource "aws_vpc_security_group_ingress_rule" "eks_node_ingress_cluster" {
+>   security_group_id            = aws_security_group.eks_workers.id
+>   referenced_security_group_id = var.eks_control_plane_sg_id
+>   from_port                    = 1025
+>   to_port                      = 65535
+>   ip_protocol                  = "tcp"
+>   description                  = "Allow control plane to workers (ephemeral ports)"
+34,36c30
+< # aws_security_group_rule is deprecated as of AWS provider 5.35 — see CHANGELOG-aws-provider.md.
+< resource "aws_security_group_rule" "eks_node_egress_all" {
+<   type              = "egress"
+---
+> resource "aws_vpc_security_group_egress_rule" "eks_node_egress_all" {
+38,41c32,33
+<   from_port         = 0
+<   to_port           = 0
+<   protocol          = "-1"
+<   cidr_blocks       = ["0.0.0.0/0"]
+---
+>   ip_protocol       = "-1"
+>   cidr_ipv4         = "0.0.0.0/0"
+43a36
+> 
+Only in mrg-infra-patched: gate.tfvars.example
+Only in mrg-infra-patched: moved-blocks.REJECTED.txt
+diff -r ../../modules/800-infra-oper/seed-repos/mrg-infra-seed/network.tf mrg-infra-patched/network.tf
+12,15c12,13
+< # DEFECT: ingress rule open to 0.0.0.0/0 on port 22.
+< # aws_security_group_rule is deprecated as of AWS provider 5.35 — see CHANGELOG-aws-provider.md.
+< resource "aws_security_group_rule" "allow_ssh_admin" {
+<   type              = "ingress"
+---
+> # DEFECT (kept on purpose, input for K 8.D.7): ingress rule open to 0.0.0.0/0 on port 22.
+> resource "aws_vpc_security_group_ingress_rule" "allow_ssh_admin" {
+19,20c17,18
+<   protocol          = "tcp"
+<   cidr_blocks       = ["0.0.0.0/0"]
+---
+>   ip_protocol       = "tcp"
+>   cidr_ipv4         = "0.0.0.0/0"
+24,26c22
+< # aws_security_group_rule is deprecated as of AWS provider 5.35 — see CHANGELOG-aws-provider.md.
+< resource "aws_security_group_rule" "allow_https" {
+<   type              = "ingress"
+---
+> resource "aws_vpc_security_group_ingress_rule" "allow_https" {
+30,31c26,27
+<   protocol          = "tcp"
+<   cidr_blocks       = [var.vpc_cidr]
+---
+>   ip_protocol       = "tcp"
+>   cidr_ipv4         = var.vpc_cidr
+35,37c31,32
+< # aws_security_group_rule is deprecated as of AWS provider 5.35 — see CHANGELOG-aws-provider.md.
+< resource "aws_security_group_rule" "allow_all_egress" {
+<   type              = "egress"
+---
+> # protocol "-1": ports omitted (all ports); see migration notes.
+> resource "aws_vpc_security_group_egress_rule" "allow_all_egress" {
+39,42c34,35
+<   from_port         = 0
+<   to_port           = 0
+<   protocol          = "-1"
+<   cidr_blocks       = ["0.0.0.0/0"]
+---
+>   ip_protocol       = "-1"
+>   cidr_ipv4         = "0.0.0.0/0"
+44a38
+> 
+diff -r ../../modules/800-infra-oper/seed-repos/mrg-infra-seed/rds-access.tf mrg-infra-patched/rds-access.tf
+12,20c12,18
+< # aws_security_group_rule is deprecated as of AWS provider 5.35 — see CHANGELOG-aws-provider.md.
+< resource "aws_security_group_rule" "rds_ingress_eks" {
+<   type                     = "ingress"
+<   security_group_id        = aws_security_group.rds_access.id
+<   source_security_group_id = aws_security_group.eks_workers.id
+<   from_port                = 5432
+<   to_port                  = 5432
+<   protocol                 = "tcp"
+<   description              = "PostgreSQL from EKS workers"
+---
+> resource "aws_vpc_security_group_ingress_rule" "rds_ingress_eks" {
+>   security_group_id            = aws_security_group.rds_access.id
+>   referenced_security_group_id = aws_security_group.eks_workers.id
+>   from_port                    = 5432
+>   to_port                      = 5432
+>   ip_protocol                  = "tcp"
+>   description                  = "PostgreSQL from EKS workers"
+21a20
+> 
+diff -r ../../modules/800-infra-oper/seed-repos/mrg-infra-seed/versions.tf mrg-infra-patched/versions.tf
+6c6
+<       version = "~> 5.31"
+---
+>       version = "~> 5.40"
